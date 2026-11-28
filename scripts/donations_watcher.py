@@ -6,8 +6,8 @@ pages/data/donations.json. When they differ and the folders have been stable for
 scripts/update_donations_site.py, which recomputes the stats, commits only the aggregate json files and pushes.
 On failure (e.g. a git lock while another commit runs) it retries on a later cycle with a growing back-off.
 Every 30 minutes it syncs the Fushi donation feed (scripts/fetch_fushi_batch.py; private URL kept outside the repo).
-Every 10 minutes it also runs scripts/ensure_pages_deployed.py: if GitHub's newest site deploy failed, a fresh
-deploy of main is dispatched (never a re-run of an old run, which would republish stale data).
+Every 10 minutes it also runs scripts/donations_health.py, which compares the LIVE page with the folders and fixes
+what is stale: a failed deploy (fresh deploy of main), stats written but not pushed, or stats older than the folders.
 
 Single instance: a lock file holds the watcher's pid; a second start exits. Log: %LOCALAPPDATA%/anki-rwkv-donations/
 watcher.log (outside the repository, aggregate lines only). Stop: create the file STOP next to the log, or kill
@@ -107,11 +107,12 @@ def main():
             if now >= next_deploy_check:
                 # every 10 minutes: if GitHub's last site deploy failed (transient artifact errors), deploy main afresh
                 next_deploy_check = now + 600
-                d = subprocess.run([str(PY), str(REPO / "scripts" / "ensure_pages_deployed.py")], cwd=REPO,
+                # self-healing: compare the LIVE page with the folders; re-deploy, refresh or push what is stale
+                d = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "donations_health.py")], cwd=REPO,
                                    capture_output=True, text=True, encoding="utf-8")
                 line = (d.stdout.strip().splitlines() or ["(no output)"])[-1]
-                if not line.startswith(("OK", "RUNNING")):
-                    log("site deploy: " + line)
+                if not line.startswith("OK"):
+                    log("health: " + line)
             time.sleep(args.interval)
         log("stop file found: exit")
     finally:

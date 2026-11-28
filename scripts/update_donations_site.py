@@ -7,6 +7,7 @@ Exit codes: 0 = nothing to do or pushed; 1 = failure (message printed; nothing h
 The donation folder is read-only here; extracted collections go to a temp folder that the publisher deletes.
 """
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -25,7 +26,33 @@ def git(*args, check=True):
     return r.stdout.strip()
 
 
+LOCK = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "anki-rwkv-donations" / "update.lock"
+
+
+def _alive(pid):
+    out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout
+    return str(pid) in out
+
+
 def main():
+    # one refresh at a time: the watcher, the health check and manual runs share the inventory's scratch folder
+    LOCK.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        held = int(LOCK.read_text().strip()) if LOCK.exists() else 0
+    except ValueError:
+        held = 0
+    if held and held != os.getpid() and _alive(held):
+        print(f"BUSY: another refresh is running (pid {held})")
+        return 0
+    LOCK.write_text(str(os.getpid()))
+    try:
+        return _main()
+    finally:
+        if LOCK.exists() and LOCK.read_text().strip() == str(os.getpid()):
+            LOCK.unlink()
+
+
+def _main():
     try:
         if git("branch", "--show-current") != "main":
             print("FAIL: the anki-rwkv checkout is not on main")
@@ -39,8 +66,12 @@ def main():
             return 1
         check = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "publish_donations_page.py"), "--check"],
                                cwd=REPO, capture_output=True, text=True, encoding="utf-8")
-        if check.returncode:
-            print("FAIL: privacy/consistency check: " + check.stdout.strip()[-300:])
+        # "the folder changed since the json was written" only means new uploads arrived during the inventory run:
+        # the json is still valid for the files it saw, so publish it and let the next cycle catch up
+        problems = [l for l in check.stdout.strip().splitlines() if l and "folder changed" not in l
+                    and "up to date" not in l]
+        if check.returncode and problems:
+            print("FAIL: privacy/consistency check: " + " | ".join(problems)[-300:])
             return 1
         if not git("status", "--porcelain", "--", DATA, HIST):
             print("UNCHANGED: " + pub.stdout.strip().splitlines()[-1])

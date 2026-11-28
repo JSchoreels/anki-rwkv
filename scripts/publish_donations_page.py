@@ -84,8 +84,14 @@ def _folders(folders):
     return [Path(folders)] if isinstance(folders, (str, Path)) else [Path(f) for f in folders]
 
 
+DONATION_SUFFIXES = (".apkg", ".colpkg", ".anki2", ".anki21", ".zip", ".revlog")
+
+
 def folder_files(folders):
-    return [e for f in _folders(folders) for e in sorted((e for e in f.iterdir() if e.is_file()), key=lambda e: e.name)]
+    """Donation files only: state files (the Fushi sync's _fushi_batches.json), partial downloads (.part, dotfiles)
+    and anything else that is not a collection never change the fingerprint."""
+    return [e for f in _folders(folders) for e in sorted((e for e in f.iterdir() if e.is_file()
+            and not e.name.startswith((".", "_")) and e.suffix.lower() in DONATION_SUFFIXES), key=lambda e: e.name)]
 
 
 def fingerprint(folders):
