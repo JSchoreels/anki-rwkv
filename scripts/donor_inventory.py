@@ -1,8 +1,12 @@
 """Inventory of donated Anki collections: reviews, cards, date range, duplicates and likely-same-donor groups.
 
-Reads .apkg / .colpkg / .anki2 / .anki21 files (and .zip archives of them) from a donation folder, read-only.
-Packages are extracted to a scratch directory outside the repository; zstd-compressed collections
-(collection.anki21b) are decompressed with the libzstd.dll that ships with Git for Windows (ctypes, no install).
+Reads .apkg / .colpkg / .anki2 / .anki21 files (and .zip archives of them) and .revlog research exports from a
+donation folder, read-only. Packages are extracted to a scratch directory outside the repository; zstd-compressed
+collections (collection.anki21b) are decompressed with the libzstd.dll that ships with Git for Windows (ctypes, no
+install). A .revlog file (Anki's "export dataset for research", protobuf anki.stats.Dataset, decoded by
+scripts/anki_dataset_proto.py) is converted to a small SQLite in the scratch directory with the tables the
+inventory queries (revlog, cards, decks; empty notes / notetypes) plus a one-row `research_export` table that marks
+it and keeps next_day_at. It has no deck names or note text, so its reviews get the subject "Unknown".
 
 Outputs:
   --report  local JSON with one row per collection (includes file names = donor labels: keep it local, never commit)
@@ -31,6 +35,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import anki_dataset_proto  # noqa: E402
 
 ZSTD_DLL = r"C:\Program Files\Git\mingw64\bin\libzstd.dll"
 COLLECTION_NAMES = ("collection.anki21b", "collection.anki21", "collection.anki2")
@@ -104,6 +111,47 @@ def extract_collection(zf, scratch, tag):
     return None, None
 
 
+def revlog_to_sqlite(src, out):
+    """Research export (.revlog) -> SQLite with the collection tables the scripts read. Columns as rslib's
+    revlog_entry_to_proto fills them: button_chosen = ease, review_kind = type, taken_millis = time,
+    ease_factor = factor, interval = ivl, last_interval = lastIvl. Cards have odid 0 (the export already gives the
+    original deck). Decks keep their exported parent and preset ids; the name is empty (not exported)."""
+    data = anki_dataset_proto.read_dataset(src)
+    out = Path(out)
+    out.unlink(missing_ok=True)
+    con = sqlite3.connect(out)
+    con.executescript("""
+        pragma journal_mode = off; pragma synchronous = off;
+        create table revlog (id integer primary key, cid integer, usn integer, ease integer, ivl integer,
+                             lastIvl integer, factor integer, time integer, type integer);
+        create table cards (id integer primary key, nid integer, did integer, odid integer);
+        create table decks (id integer primary key, name text, parent_id integer, preset_id integer);
+        create table notes (id integer primary key, mid integer, flds text);
+        create table notetypes (id integer primary key, name text);
+        create table research_export (next_day_at integer);
+    """)
+    r, c, d = data["revlogs"], data["cards"], data["decks"]
+    # "insert or replace": a repeated id keeps its last row, as the dict-like reads of the scripts would
+    con.executemany("insert or replace into revlog values (?,?,?,?,?,?,?,?,?)",
+                    zip(r["id"], r["cid"], r["usn"], r["button_chosen"], r["interval"], r["last_interval"],
+                        r["ease_factor"], r["taken_millis"], r["review_kind"]))
+    con.executemany("insert or replace into cards values (?,?,?,0)", zip(c["id"], c["note_id"], c["deck_id"]))
+    con.executemany("insert or replace into decks values (?,'',?,?)", zip(d["id"], d["parent_id"], d["preset_id"]))
+    con.execute("insert into research_export values (?)", (data["next_day_at"],))
+    con.commit()
+    con.close()
+    return out
+
+
+def research_export_next_day_at(cur):
+    """next_day_at (s) of a converted .revlog research export, None for a real collection."""
+    try:
+        row = cur.execute("select next_day_at from research_export").fetchone()
+    except sqlite3.OperationalError:
+        return None
+    return int(row[0] or 0) if row else 0
+
+
 def iter_sources(folder, scratch, prefix=""):
     """Yield (label, path_of_sqlite, container_kind, file_sha256)."""
     n = 0
@@ -114,6 +162,9 @@ def iter_sources(folder, scratch, prefix=""):
         low = entry.name.lower()
         if low.endswith((".anki2", ".anki21")):
             yield entry.name, entry, "sqlite", sha
+        elif low.endswith(".revlog"):
+            n += 1
+            yield entry.name, revlog_to_sqlite(entry, scratch / f"{prefix}r{n:04d}.sqlite"), "revlog", sha
         elif low.endswith((".apkg", ".colpkg")):
             n += 1
             with zipfile.ZipFile(entry) as zf:
@@ -137,10 +188,12 @@ def iter_sources(folder, scratch, prefix=""):
                             yield f"{entry.name}::{info.filename}", path, inner, nested_sha
 
 
-CATEGORIES = ("Japanese", "Chinese", "Korean", "Medicine", "Other languages", "Other")
+# "Unknown": research exports (.revlog) have no deck names or note text, so their subject cannot be told
+CATEGORIES = ("Japanese", "Chinese", "Korean", "Medicine", "Other languages", "Other", "Unknown")
 CODES = (*CATEGORIES, "Deleted cards")  # uint8 category code = index here
 CODE = {c: i for i, c in enumerate(CODES)}
 DELETED = CODE["Deleted cards"]
+UNKNOWN = CODE["Unknown"]
 WINDOW_MS = 600_000  # 10-minute review windows
 _MED = re.compile(r"anking|zanki|step ?[123]|usmle|comlex|mcat|nclex|nursing|medic|pharm|anatom|physio|patho|"
                   r"microbio|biochem|boards|lightyear|pepper|sketchy|pathoma|b&b|bnb|uworld|amboss|immunol|clinical",
@@ -212,7 +265,12 @@ def reviews_by_category(cur):
     out = dict.fromkeys(CATEGORIES, 0)
     out["Deleted cards"] = orphan
     deck_cat = {}
+    research = research_export_next_day_at(cur) is not None
     for did, n in per_deck.items():
+        if research:  # no deck name, no note text
+            deck_cat[did] = "Unknown"
+            out["Unknown"] += n
+            continue
         rows = cur.execute("select n.mid, n.flds from cards c join notes n on n.id = c.nid where c.did = ? "
                            "limit 300", (did,)).fetchall()
         mids = {models.get(m, "") for m, _ in rows}
@@ -278,8 +336,9 @@ def count_shared(a, b):
 def merge_group(idlist, catlist):
     """Unique reviews of one donor and its reviews per category, merging the donor's files in order.
 
-    Same rule as a dict filled file by file: a review takes the category of the first file that knows its card, else
-    "Deleted cards". The categories come back in the order a review of each first appears (file order, then id), so
+    Same rule as a dict filled file by file: a review takes the category of the first file that knows its card's
+    subject, else "Unknown" (a research export knows the card but not its subject), else "Deleted cards". The
+    categories come back in the order a review of each first appears (file order, then id), so
     the output and the tie-break of max() match the per-review dict this replaces."""
     if len(idlist) == 1:
         uid, ucat, first = idlist[0], catlist[0], None
@@ -287,7 +346,8 @@ def merge_group(idlist, catlist):
         allid = np.concatenate(idlist)
         allcat = np.concatenate(catlist)
         rank = np.concatenate([np.full(a.size, r, np.int32) for r, a in enumerate(idlist)])
-        order = np.lexsort((rank, allcat == DELETED, allid))  # by id, known subject first, then file order
+        weak = (allcat == UNKNOWN).astype(np.int8) + 2 * (allcat == DELETED)
+        order = np.lexsort((rank, weak, allid))  # by id, known subject first, then Unknown, Deleted, file order
         sid = allid[order]
         start = np.flatnonzero(np.r_[True, sid[1:] != sid[:-1]]) if sid.size else np.zeros(0, np.int64)
         uid, ucat = sid[start], allcat[order][start]
@@ -423,13 +483,15 @@ def main():
     # per donor: union of its review ids (collection + deck exports + backups count each review once) = its unique
     # reviews; subjects: a review keeps a known subject over "Deleted cards" when one of the files still has its
     # card; a donor's main subject is the category with most reviews (deleted cards excluded, since their deck is
-    # unknown)
+    # unknown; "Unknown" only when the donor sent research exports and nothing with a known subject)
     group_reviews, cat_reviews, cat_donors = {}, {}, {}
     for root, members in groups.items():
         group_reviews[root], per = merge_group([idsets[i] for i in members], [catsets[i] for i in members])
         for k, v in per.items():
             cat_reviews[k] = cat_reviews.get(k, 0) + v
-        known = {k: v for k, v in per.items() if k != "Deleted cards" and v > 0}
+        known = {k: v for k, v in per.items() if k not in ("Deleted cards", "Unknown") and v > 0}
+        if not known and per.get("Unknown", 0) > 0:  # research exports only: subject unknown
+            known = {"Unknown": per["Unknown"]}
         if known:
             main_cat = max(known, key=known.get)
             cat_donors[main_cat] = cat_donors.get(main_cat, 0) + 1

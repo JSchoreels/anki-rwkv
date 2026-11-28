@@ -20,7 +20,7 @@
 
 ## Merge rules
 
-1. **Files** are read with `scripts/donor_inventory.py`'s own functions (`iter_sources`, `read_collection`): `.apkg`, `.colpkg`, `.anki2`/`.anki21` and `.zip` archives of packages (zstd via Git's `libzstd.dll`). Other files (for example a `.revlog` research export) are ignored, by the inventory too.
+1. **Files** are read with `scripts/donor_inventory.py`'s own functions (`iter_sources`, `read_collection`): `.apkg`, `.colpkg`, `.anki2`/`.anki21`, `.zip` archives of packages (zstd via Git's `libzstd.dll`) and `.revlog` research exports (see below). Other files are ignored, by the inventory too.
 2. **Donors** are the inventory's groups (`donor_inventory.group_donors`, the same code its report uses): files that share 10%+ of their review ids, review in the same 10-minute windows at least half of the time, or come from one archive belong to one donor. Exact duplicates fall into their original's group.
 3. **Reviews**: a donor's reviews are the union of the answered review ids (ease 1-4) of its files, each review once. When several files hold the same review id, the row comes from the first file (in priority order) that still has the card, else from the first file. Priority order = the file with most answered reviews first, then file order.
 4. **Cards and decks** come from the first file in priority order that holds them. The cards table holds every card of the donor's files, the decks table every normal deck, as the research export does.
@@ -43,6 +43,17 @@
    build with the rule applied in place (SM178's `sm178_timefix.py`, same users and ids).
 8. **Counts**: `reviews_unique` is the inventory's unique count (`donor_inventory.merge_group`); `reviews` is smaller because of the builder rules in 6 (cram rows, history before the last Learning start, cards never in Learning).
 
+## Research exports (`.revlog`, added 11-28)
+
+A `.revlog` file is what Anki's "export dataset for research" writes (rslib `scheduler/fsrs/params.rs` `export_dataset`): an uncompressed protobuf `anki.stats.Dataset` (`proto/anki/stats.proto`) with `revlogs` (id, cid, usn, button_chosen, interval, last_interval, ease_factor, taken_millis, review_kind), `cards` (id, note_id, deck_id), `decks` (id, parent_id, preset_id) and `next_day_at`. It is the export the anki-revlogs-10k dataset was built from.
+
+- **Ids are not anonymised or remapped**: the export copies Anki's own review, card, note, deck and preset ids (only `usn` is written as 0). A donor's `.revlog` therefore shares its review ids with a `.colpkg` of the same collection, and the usual same-donor rule (rule 2) groups them.
+- **Rows exported**: revlog rows with ease 1-4 plus ease 0 with factor 0 (manual entries, which the pipeline drops like any ease 0 row); every card (deck = original deck for cards in a filtered deck); normal decks only. No deck names, no note text.
+- **Decoding**: `scripts/anki_dataset_proto.py`, a pure-Python decoder (varints and length-delimited fields; fixed 32/64-bit fields and unknown field numbers are skipped; `--self-test` round-trips a synthetic message with unknown fields). The inventory converts each file to a temporary SQLite in its scratch folder (`revlog_to_sqlite`) with the tables it already queries: `revlog` (`button_chosen` -> `ease`, `review_kind` -> `type`, `taken_millis` -> `time`, `ease_factor` -> `factor`), `cards` (`odid` 0), `decks` (empty name, exported parent and preset ids), empty `notes` / `notetypes`, and a `research_export` table that marks the file and keeps `next_day_at`. Counting, duplicates and same-donor grouping run unchanged on it; the SQLite is deleted after reading.
+- **Subject**: "Unknown" for all its reviews (no names or text to classify). When the same reviews also come from a collection with a known subject, the known subject wins; a donor's main subject is "Unknown" only when nothing else names it.
+- **Decks** in the converted user keep the exported `parent_id` / `preset_id` (the converter does not rebuild parents from names, which are missing).
+- **Day boundary**: see below.
+
 ## Day boundary
 
 The 10k export takes `next_day_at` from Anki's `timing_today` on the exporting machine: the next rollover at the rollover hour in the machine's current UTC offset, with fixed 86,400 s days (no daylight-saving shifts). The converter rebuilds it from each donor's collection config (the top-priority file that has one):
@@ -51,6 +62,8 @@ The 10k export takes `next_day_at` from Anki's `timing_today` on the exporting m
 - **UTC offset**: config `localOffset` (minutes west of UTC, written by the Anki client each time the collection is opened, so the donor's last-used timezone); if missing `creationOffset`; if both are missing **UTC** (`offset_source = fallback-utc`): the days then roll over at the rollover hour UTC;
 - **v1 scheduler** (`schedVer` 1): days start at the collection creation time `crt` + k days, as Anki's v1 timing does (`day_rule = v1-crt`);
 - `next_day_at` = the first such boundary after the donor's last review. Only its phase matters, since `day_offset` is shifted to start at 0.
+- **`.revlog` research exports** have no config, only Anki's `next_day_at` at export time. Its phase (seconds after UTC midnight) is the rollover hour in the exporting machine's UTC offset; rollover and timezone cannot be told apart. The converter takes the timezone as UTC (the missing-config fallback) and the rollover as the UTC time of that phase (`day_rule = export-next-day-at`, `rollover_source = export-utc-phase`, `rollover_hour` = its UTC hour, `offset_source = fallback-utc`), so the boundary is exactly the exported one, as the 10k dataset builder uses it. A file with no `next_day_at` (0) gets rollover 4 at UTC. When a donor also sent a collection, the top-priority file (most answered reviews) gives the boundary, as for any merge.
+- The 2006 rule (rule 7) applies to research exports too.
 
 `summary.json` (`day_boundary`) counts the users per rule and fallback.
 

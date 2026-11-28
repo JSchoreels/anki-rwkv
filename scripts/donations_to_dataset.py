@@ -4,6 +4,8 @@ Pipeline (docs/DONATIONS_DATASET.md has the full rules):
   pass 1  every collection of the donation folders is extracted, read and deleted one at a time with
           scripts/donor_inventory.py's own functions (iter_sources, read_collection); its answered reviews, cards,
           decks and day-boundary config are saved as numpy arrays in a scratch folder OUTSIDE the repository;
+          .revlog research exports come through the inventory's SQLite conversion (decks with their exported
+          parent / preset ids, the day boundary from the exported next_day_at);
   group   files are grouped into donors with donor_inventory.group_donors (shared review ids, shared 10-minute
           windows, same archive), exactly as the inventory does;
   pass 2  donor by donor: union of the review ids (each review once), cards/decks from the file that holds them,
@@ -149,6 +151,12 @@ def read_day_config(cur):
     return {k: (int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None) for k, v in conf.items()}
 
 
+def research_day_config(next_day_at_s):
+    """Day config of a .revlog research export: only the exported next_day_at (seconds) is known. Empty when it is
+    missing (0), so another file of the donor gives the config, else the missing-config rules apply."""
+    return {"next_day_at": int(next_day_at_s)} if next_day_at_s else {}
+
+
 def extract_arrays(path):
     """Answered revlog rows (ease 1..4, as the research export's button_chosen >= 1), cards and decks of one file.
     Values are read as rslib's row_to_revlog_entry decodes them: a taken time that is not an integer in u32 range
@@ -162,8 +170,13 @@ def extract_arrays(path):
         "cast(coalesce(factor, 0) as integer) from revlog where ease between 1 and 4"), dtype=REV_DT)
     cards = np.fromiter(cur.execute("select id, nid, case when odid = 0 then did else odid end from cards"),
                         dtype=CARD_DT)
-    decks = read_decks(cur)
-    day = read_day_config(cur)
+    research = inv.research_export_next_day_at(cur)
+    if research is None:
+        decks = read_decks(cur)
+        day = read_day_config(cur)
+    else:  # .revlog research export: decks as exported (normal decks, parent and preset ids), no config
+        decks = np.fromiter(cur.execute("select id, parent_id, preset_id from decks"), dtype=DECK_DT)
+        day = research_day_config(research)
     con.close()
     return rev, cards, decks, day
 
@@ -174,8 +187,19 @@ def extract_arrays(path):
 def next_day_at(day, max_review_ms):
     """Timestamp (s) of the first rollover after the donor's last review, as Anki's timing_today computes
     next_day_at at export time: v2 = the rollover hour in a fixed UTC offset (localOffset, else creationOffset,
-    else UTC); v1 (schedVer 1) = crt + k days. Only its phase matters: day_offset is shifted to start at 0."""
+    else UTC); v1 (schedVer 1) = crt + k days. Only its phase matters: day_offset is shifted to start at 0.
+    A .revlog research export carries Anki's own next_day_at of the export time: its phase (seconds after UTC
+    midnight) is the donor's rollover hour in the exporting machine's UTC offset, which cannot be split into
+    rollover and timezone. It is used as is, as the 10k dataset builder does: rollover = the UTC hour of that
+    phase, offset = UTC (the missing-config fallback), so the boundary is exactly the exported one. An export
+    without next_day_at (0) gets the missing-config rules: rollover 4, UTC."""
     now = int(max_review_ms // 1000)
+    if day.get("next_day_at"):
+        phase = int(day["next_day_at"]) % 86_400
+        nda = now + (phase - now - 1) % 86_400 + 1
+        return nda, {"rule": "export-next-day-at", "rollover_hour": phase // 3600,
+                     "rollover_source": "export-utc-phase", "utc_offset_minutes_west": 0,
+                     "offset_source": "fallback-utc"}
     if day.get("schedVer") == 1 and day.get("crt") is not None:
         return now + (int(day["crt"]) - now - 1) % 86_400 + 1, {"rule": "v1-crt", "offset_source": "crt"}
     rollover = day.get("rollover")

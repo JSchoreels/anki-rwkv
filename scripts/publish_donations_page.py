@@ -72,8 +72,9 @@ AGG_KEYS = (
     "reviews_by_category", "donors_by_category", "reviews_by_source", "donors_by_source",
 )
 SOURCES = ("campaign", "LMSherlock", "Expertium", "Fushi")  # public label per DEFAULT_FOLDERS entry (credited)
-CATEGORIES = ("Japanese", "Chinese", "Korean", "Medicine", "Other languages", "Other", "Deleted cards")
-GENERIC = {"anki", "collection", "collections", "export", "backup", "colpkg", "apkg", "anki2", "anki21",
+# "Unknown": .revlog research exports (no deck names or note text)
+CATEGORIES = ("Japanese", "Chinese", "Korean", "Medicine", "Other languages", "Other", "Unknown", "Deleted cards")
+GENERIC = {"anki", "collection", "collections", "export", "backup", "colpkg", "apkg", "anki2", "anki21", "revlog",
            "review", "reviews", "history", "deck", "decks", "data", "dataset",
            "current"}  # "current": common in file names, and part of a fixed milestone name
 BUCKETS = ("1-9,999", "10k-49,999", "50k-199,999", "200k-999,999", "1M+")

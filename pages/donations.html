@@ -173,7 +173,7 @@
     const sbox = $('subjects');
     sbox.replaceChildren();
     subj.forEach(([k, n]) => {
-      const lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = k === 'Deleted cards' ? 'Deleted cards (unknown)' : k;
+      const lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = k === 'Deleted cards' ? 'Deleted cards (unknown)' : k === 'Unknown' ? 'Unknown (research exports)' : k;
       const tr = document.createElement('span'); tr.className = 'track';
       const bar = document.createElement('i'); bar.style.width = `${(100 * n) / smax}%`; tr.append(bar);
       const num = document.createElement('span'); num.className = 'n';
