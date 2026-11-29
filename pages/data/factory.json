@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-29T06:01:30+01:00",
- "updated": "2026-11-29 06:01",
- "material": "f129e6d6bde2ba79",
- "summary": "running 001876, finished 001875",
+ "generated_at": "2026-11-29T06:02:05+01:00",
+ "updated": "2026-11-29 06:02",
+ "material": "80f816ec54258038",
+ "summary": "running 001877, finished 001876",
  "headline": [
   {
    "k": "Best, 732-user standard set, leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -413,14 +413,14 @@
  "now": [
   {
    "what": "Small cool-down with session inputs (SM185): the exact release cool-down of Small two-head (SM118) repeated with the six session inputs, as SM183 did for Tiny; the release model is the control after a bit-for-bit check of the recipe; the Small Instant-Only (SM113) counterpart is prepared but needs about 12 more GPU hours",
-   "id": "SM185, ticket 001876",
+   "id": "SM185, ticket 001877",
    "kind": "gpu",
    "decides": "Whether Small with session inputs beats the release Small enough to ship (go: instant at least 0.05% better, CI below 0, curve not worse by more than 0.05%)",
    "why": "",
-   "job": "Small cool-down with session inputs (SM185): scoring sm118-th-release (REF, inputs none, dump) on the decisive set, pass 2, cap 0.92",
+   "job": "Small cool-down with session inputs (SM185): scoring sm118-th-release (REF, inputs none, dump) on the decisive set, pass 3, cap 0.92",
    "linked": true,
    "track": "small model",
-   "ticket": "001876-sm185",
+   "ticket": "001877-sm185",
    "started": "06:01",
    "elapsed": "0:00",
    "progress": null,
@@ -597,6 +597,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "001876-sm185",
+   "id": "SM185",
+   "what": "Small cool-down with session inputs (SM185): scoring sm118-th-release (REF, inputs none, dump) on the decisive set, pass 2, cap 0.92",
+   "ended": "06:01",
+   "date": "11-29",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
    "ticket": "001875-sm185",
    "id": "SM185",
    "what": "Small cool-down with session inputs (SM185): scoring sm118-th-release (REF, inputs none, dump) on the decisive set, pass 1, cap 0.8",
@@ -640,15 +649,6 @@
    "date": "11-29",
    "exit": 0,
    "ran": "5:38"
-  },
-  {
-   "ticket": "001870-sm185",
-   "id": "SM185",
-   "what": "Small cool-down with session inputs (SM185): train sm185-th-ses-p1",
-   "ended": "23:41",
-   "date": "11-28",
-   "exit": 0,
-   "ran": "5:37"
   }
  ],
  "plan": [
@@ -2804,7 +2804,7 @@
    "state": "running",
    "started_at": "2026-11-28T17:44:16+01:00",
    "started": "06:01",
-   "ticket": "001876-sm185",
+   "ticket": "001877-sm185",
    "ends_at": "2026-11-29T06:54:16+01:00"
   },
   {
