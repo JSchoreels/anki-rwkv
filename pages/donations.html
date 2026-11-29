@@ -27,7 +27,9 @@
   .buckets .lab { font-size: 14px; color: var(--muted); }
   .buckets .track { height: 18px; background: var(--grid); border-radius: 6px; overflow: hidden; }
   .buckets .track i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
-  .buckets .n { font-weight: 600; min-width: 2ch; text-align: right; }
+  .buckets .n { font-weight: 600; min-width: 2ch; text-align: right; grid-column: 3; }
+  .buckets { grid-auto-flow: row dense; }
+  .buckets .track { grid-column: 2; }
   .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
   .facts .card .v { font-size: clamp(1.2rem, 2.6vw, 1.6rem); }
   .panel p { margin: 6px 0; }
@@ -43,11 +45,18 @@
   .buckets .track.stack i.s3 { background: var(--c-stack_candidate); }
   .src-legend { font-size: 14px; color: var(--muted); margin-top: 10px; }
   .src-legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 6px 0 0; vertical-align: -1px; background: var(--accent); }
-  .src-legend .sw.s1 { background: var(--c-accepted); margin-left: 14px; }
-  .src-legend .sw.s2 { background: var(--c-fastmode); margin-left: 14px; }
-  .src-legend .sw.s3 { background: var(--c-stack_candidate); margin-left: 14px; }
+  .src-legend .li { display: inline-block; white-space: nowrap; margin-right: 14px; }
+  .src-legend .sw.s1 { background: var(--c-accepted); }
+  .src-legend .sw.s2 { background: var(--c-fastmode); }
+  .src-legend .sw.s3 { background: var(--c-stack_candidate); }
   #sec-sources a { color: var(--accent); }
-  @media (max-width: 700px) { .facts { grid-template-columns: minmax(0, 1fr); } .cards .card .v { white-space: normal; } }
+  @media (max-width: 700px) {
+    .facts { grid-template-columns: minmax(0, 1fr); } .cards .card .v { white-space: normal; }
+    /* bars: label and number on one line, the bar full width below */
+    .buckets { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+    .buckets .n { grid-column: 2; }
+    .buckets .track { grid-column: 1 / -1; margin-bottom: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -101,7 +110,7 @@
   <section class="panel" id="sec-sources" hidden>
     <div class="panel-head"><h2>By source</h2></div>
     <div class="buckets" id="sources"></div>
-    <p class="src-legend"><span class="sw"></span>Donation campaign<span class="sw s1"></span>LMSherlock<span class="sw s2"></span>Expertium<span class="sw s3"></span>Fushi</p>
+    <p class="src-legend"><span class="li"><span class="sw"></span>Donation campaign</span><span class="li"><span class="sw s1"></span>LMSherlock</span><span class="li"><span class="sw s2"></span>Expertium</span><span class="li"><span class="sw s3"></span>Fushi</span></p>
     <p>Many collections were shared by <a href="https://www.reddit.com/user/LMSherlock/" target="_blank" rel="noopener">LMSherlock</a>, author of FSRS, and from <a href="https://github.com/Expertium" target="_blank" rel="noopener">Expertium</a>&rsquo;s button-usage survey, and opt-in donations from users of <a href="https://fushi.moe" target="_blank" rel="noopener">Fushi</a>. Thank you!</p>
   </section>
 
@@ -183,7 +192,7 @@
       const tr = document.createElement('span'); tr.className = 'track';
       const bar = document.createElement('i'); bar.style.width = `${(100 * n) / max}%`; tr.append(bar);
       const num = document.createElement('span'); num.className = 'n'; num.textContent = fmt(n);
-      box.append(lab, tr, num);
+      box.append(lab, num, tr);
     });
     const rc = a.reviews_by_category || {}, dc = a.donors_by_category || {};
     const subj = Object.entries(rc).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1]);
@@ -196,7 +205,7 @@
       const bar = document.createElement('i'); bar.style.width = `${(100 * n) / smax}%`; tr.append(bar);
       const num = document.createElement('span'); num.className = 'n';
       num.textContent = `${mill(n)}${dc[k] ? ` · ${dc[k]}` : ''}`;
-      sbox.append(lab, tr, num);
+      sbox.append(lab, num, tr);
     });
     $('sec-subjects').hidden = subj.length === 0;
 
@@ -217,7 +226,7 @@
       });
       const num = document.createElement('span'); num.className = 'n';
       num.textContent = SRC.map((s) => f(m[s] || 0)).join(' + ');
-      srcbox.append(lab, tr, num);
+      srcbox.append(lab, num, tr);
     });
     $('sec-sources').hidden = !Object.keys(rs).length;
 
