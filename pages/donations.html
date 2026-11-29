@@ -293,8 +293,8 @@
     if (!(days > 0.5)) return;
     const gained = a.reviews_unique - h[0].reviews;
     const oneShot = (rs.LMSherlock || 0) + (rs.Expertium || 0);
-    $('c-rate').textContent = `${mill(gained / days)}/day`;
-    $('c-rate-s').textContent = `${mill(Math.max(0, gained - oneShot) / days)}/day without LMSherlock & Expertium`;
+    $('c-rate').textContent = `${mill(Math.max(0, gained - oneShot) / days)}/day`;
+    $('c-rate-s').textContent = `ongoing flow; ${mill(gained / days)}/day with the one-off LMSherlock & Expertium shares`;
     $('c-rate-card').hidden = false;
     // pace for ETAs: the ongoing flow only (the one-shot LMSherlock and Expertium shares will not repeat)
     const ds = a.donors_by_source || {};
