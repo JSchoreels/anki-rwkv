@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-11-29
 
+- **Agent** - Session models at shipped formats (SM186): gains hold (-0.50 / -0.59 / -0.56% instant), budgets pass;
+  Small two-head with session inputs beats Big int8 on instant.
+- **You** - Small Instant-Only with session inputs: run with a matched control arm (~24 GPU h).
 - **You** - Review-level dedup of the donations (DQ06): each review counted once and kept in one training user
   (inherited shared-deck history, near-duplicate rows, whole-second copies); 53,410,970 -> 53,394,549 reviews
   (-0.05%). The converter reads the Fushi folder too. The 10k dataset keeps its inherited reviews (DQ05).

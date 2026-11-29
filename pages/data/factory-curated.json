@@ -3942,6 +3942,53 @@
   {
    "date": "11-29",
    "kind": "gpu",
+   "id": "SM186",
+   "track": "small model",
+   "name": "Session models at shipped formats (SM186): the new session-input models (Tiny from SM183, Small two-head from SM185) scored with the card-state formats Anki ships (T24 for Tiny, T24 with 6-bit factors for Small) against the release models at the same formats",
+   "eval": "GPU, 732 set (723 users), show-time inputs, paired user bootstrap 95%; release rows reused from SM148/SM152; budgets as in SM164 (CI upper bound vs Big at int8).",
+   "fork": "Nothing changed in the fork yet",
+   "takeaway": "<strong>The gains survive compression:</strong> &minus;0.50% (Tiny two-head), &minus;0.59% (Tiny Instant-Only) and &minus;0.56% (Small two-head) instant LogLoss at the shipped formats, with the same compression cost as before; Small two-head with session inputs is now better than Big at int8 on the instant head (CI upper &minus;0.25%).",
+   "inputs": "show-time",
+   "started_at": "2026-11-29T07:30+01:00",
+   "ended_at": "2026-11-29T08:18+01:00",
+   "gpu_minutes": 45,
+   "cpu_minutes": 15,
+   "tickets": 5,
+   "detail": {
+    "verdict": "All three fit their budgets. Branch sm186, commit 4037de67 (RESULT.md)",
+    "table": {
+     "head": [
+      "Model (shipped format)",
+      "Instant vs release [95% CI]",
+      "Budget vs Big at int8, curve / instant (CI upper)"
+     ],
+     "rows": [
+      [
+       "six-layer Tiny two-head with session inputs (T24)",
+       "&minus;0.496% [&minus;0.576, &minus;0.418]",
+       "+0.868% / +0.339% (ceiling +1.0%)"
+      ],
+      [
+       "six-layer Tiny Instant-Only with session inputs (T24)",
+       "&minus;0.591% [&minus;0.703, &minus;0.486]",
+       "&ndash; / +0.188% (ceiling +1.0%)"
+      ],
+      [
+       "Small two-head with session inputs (6-bit factors)",
+       "&minus;0.555% [&minus;0.656, &minus;0.458]",
+       "+0.372% / <strong>&minus;0.252%</strong> (ceiling +0.5%)"
+      ]
+     ]
+    },
+    "notes": [
+     "Format cost grows by at most +0.003% vs the release models.",
+     "The session-input code needed the low-rank codec files to score Small&rsquo;s 6-bit format; a combined run tree was used."
+    ]
+   }
+  },
+  {
+   "date": "11-29",
+   "kind": "gpu",
    "id": "SM185",
    "track": "small model",
    "name": "Small cool-down with session inputs (SM185): the exact release cool-down of Small two-head (SM118) repeated with the six session inputs; the release model is the control after a bit-for-bit check of the recipe",
