@@ -261,14 +261,19 @@
 
   // ETA per milestone at the current pace: a milestone needs both its users and its reviews, so the slower one decides
   let PACE = null;
-  function etaDays(x) {
-    if (!PACE) return null;
+  function etaParts(x) {
     const needU = Math.max(0, x.users_target - PACE.donors), needR = Math.max(0, x.reviews_target - PACE.reviews);
-    if (needU === 0 && needR === 0) return 0;
     const tu = needU ? (PACE.donorsPerDay > 0 ? needU / PACE.donorsPerDay : Infinity) : 0;
     const tr = needR ? (PACE.reviewsPerDay > 0 ? needR / PACE.reviewsPerDay : Infinity) : 0;
+    return { tu, tr };
+  }
+  function etaDays(x) {
+    if (!PACE) return null;
+    const { tu, tr } = etaParts(x);
     return Math.max(tu, tr);
   }
+  const span = (t) => (!isFinite(t) ? 'n/a' : t <= 0 ? 'reached' : t < 60 ? `~${Math.ceil(t)} days`
+    : t < 730 ? `~${(t / 30.4).toFixed(1)} months` : `~${(t / 365).toFixed(1)} years`);
   const etaText = (t) => {
     if (!isFinite(t)) return 'no ETA yet at the current pace';
     const date = new Date(Date.now() + t * 86400000).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
@@ -280,7 +285,10 @@
     let next = null;
     PACE.goals.forEach((x) => {
       const t = etaDays(x), el = $(`eta-${x.id}`);
-      if (el && t > 0) el.textContent = etaText(t);
+      if (el && t > 0) {
+        const { tu, tr } = etaParts(x);
+        el.textContent = `${etaText(t)} · users ${span(tu)}, reviews ${span(tr)}`;
+      }
       if (t > 0 && (!next || t < next.t)) next = { x, t };
     });
     if (next) {
