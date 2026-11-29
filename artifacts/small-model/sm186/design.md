@@ -31,6 +31,16 @@ stay inside the size budgets vs Big at int8?
   equal SM148 / SM152's rows, and the new models at REF must equal SM183 / SM185's rows (both heads, |diff| <= 1e-6);
   the new models at their shipped format must give finite rows. If the smoke fails the launcher stops.
 
+## Amendment 07:40 (before any SM186 row passed the smoke)
+
+The first smoke (ticket 001885) stopped on `unknown variant w8+lr2.16.4q6x8`: the run tree `wt/sm179-run` (`cd220759`)
+branches from SM148 and has no int6-factor codec (added by SM152, `a2554b1c`). New run tree `wt/sm186-run`, branch
+`sm186-run`, commit `2bf73744` = `cd220759` plus the three files `scripts/small_model_heldout.py`,
+`scripts/state_lowrank.py`, `scripts/state_lowrank_cuda.py` taken unchanged from `a2554b1c` (the two changes touch
+disjoint files). All SM186 scoring (T24 and F6) runs there; checkpoints stay in `wt/sm179-run`. The smoke is unchanged
+and is exactly the check this combination needs (release T24 = SM148, release F6 = SM152, new REF = SM183 / SM185 rows).
+The first attempt's 3 rows (release Tiny at T24, old tree) are kept as `gpu/smoke-rows-first-attempt.jsonl`, not used.
+
 ## Statistic
 
 As SM164 / SM183: % = 100 x (review-weighted LogLoss of the model / that of the reference - 1) per head, paired user

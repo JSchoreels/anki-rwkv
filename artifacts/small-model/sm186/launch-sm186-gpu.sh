@@ -8,13 +8,13 @@
 set -u
 PY=C:/Users/jonat/workspace/anki-rwkv/.venv/Scripts/python.exe
 QUEUE=C:/Users/jonat/workspace/anki-rwkv/scripts/r01_queue.py
-R=C:/Users/jonat/workspace/wt/sm179-run
-RUN_COMMIT=cd220759
+R=C:/Users/jonat/workspace/wt/sm186-run   # cd220759 + the SM152 codec files (a2554b1c), commit 2bf73744
+RUN_COMMIT=2bf73744
 S=C:/Users/jonat/workspace/wt/sm186/artifacts/small-model/sm186
 G=$S/gpu
 BLOCK=$R/artifacts/small-model/sm135/sm135_block.py
 SC=$R/scripts/small_model_heldout.py
-RS=$R/artifacts/small-model
+RS=C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model   # the session checkpoints
 USERS732=C:/Users/jonat/workspace/wt/sm72s/artifacts/small-model/sm72s/eval-users-732-fit.json
 TRACK=E89-F65e-F77a
 TINY=w64-c1-d2p1u1
