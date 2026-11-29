@@ -94,6 +94,7 @@
 
   <section class="panel" id="sec-history" hidden>
     <div class="panel-head"><h2>Progress over time (unique reviews &middot; donors)</h2></div>
+    <p class="muted">The one-off shares of LMSherlock and Expertium are counted from the first day, so the slope shows the ongoing rate of new submissions.</p>
     <div id="history"></div>
   </section>
 
@@ -257,7 +258,24 @@
       + `<text x="${W - R}" y="${H - 8}" font-size="12" fill="var(--muted)" text-anchor="end">${dl(t1)} &middot; ${mill(last.reviews)} &middot; ${last.donors} donors</text></svg>`;
     $('sec-history').hidden = false;
   }
-  fetch('data/donations-history.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).then(renderHistory).catch(() => {});
+  // The one-off shares (LMSherlock's collections and Expertium's survey) arrived in bulk on 11-26; the chart counts them
+  // from the first point so its slope shows the ongoing rate of new submissions.
+  const ONE_OFF_ARRIVAL = { LMSherlock: '2026-11-26T10:31', Expertium: '2026-11-26T11:50' };
+  Promise.all([
+    fetch('data/donations-history.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])),
+    fetch('data/donations.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
+  ]).then(([h, d]) => {
+    if (!Array.isArray(h)) return;
+    const rs = (d && d.donations.reviews_by_source) || {}, ds = (d && d.donations.donors_by_source) || {};
+    const adj = h.map((p) => {
+      const q = { ...p };
+      Object.entries(ONE_OFF_ARRIVAL).forEach(([src, at]) => {
+        if (new Date(p.t) < new Date(at)) { q.reviews += rs[src] || 0; q.donors += ds[src] || 0; }
+      });
+      return q;
+    });
+    renderHistory(adj);
+  }).catch(() => {});
 
   // ETA per milestone at the current pace: a milestone needs both its users and its reviews, so the slower one decides
   let PACE = null;
