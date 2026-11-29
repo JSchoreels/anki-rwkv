@@ -66,6 +66,7 @@
     <div class="card"><div class="k">Unique reviews</div><div class="v" id="c-reviews">&ndash;</div><div class="s" id="c-reviews-s"></div><div class="s" id="c-reviews-d"></div></div>
     <div class="card big"><div class="k">Of the 10k dataset&rsquo;s reviews</div><div class="v" id="c-pct">&ndash;</div><div class="s" id="c-pct-s"></div></div>
     <div class="card"><div class="k">Of its users</div><div class="v" id="c-users">&ndash;</div><div class="s" id="c-users-s"></div></div>
+    <div class="card" id="c-rate-card" hidden><div class="k">Reviews received</div><div class="v" id="c-rate">&ndash;</div><div class="s" id="c-rate-s"></div></div>
   </section>
 
   <section class="panel" id="sec-donate">
@@ -246,6 +247,22 @@
     $('sec-history').hidden = false;
   }
   fetch('data/donations-history.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).then(renderHistory).catch(() => {});
+
+  // reviews per day since the first recorded point, with and without the one-shot bulk shares (LMSherlock, Expertium)
+  Promise.all([
+    fetch('data/donations-history.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])),
+    fetch('data/donations.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
+  ]).then(([h, d]) => {
+    if (!d || !Array.isArray(h) || !h.length) return;
+    const a = d.donations, rs = a.reviews_by_source || {};
+    const days = (new Date(d.inventory_run || d.generated) - new Date(h[0].t)) / 86400000;
+    if (!(days > 0.5)) return;
+    const gained = a.reviews_unique - h[0].reviews;
+    const oneShot = (rs.LMSherlock || 0) + (rs.Expertium || 0);
+    $('c-rate').textContent = `${mill(gained / days)}/day`;
+    $('c-rate-s').textContent = `${mill(Math.max(0, gained - oneShot) / days)}/day without LMSherlock & Expertium`;
+    $('c-rate-card').hidden = false;
+  }).catch(() => {});
 
   fetch('data/donations.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
