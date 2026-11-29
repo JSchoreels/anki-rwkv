@@ -63,7 +63,7 @@
 <main class="wrap">
   <section class="cards" id="headline" aria-label="Headline numbers">
     <div class="card"><div class="k">Donors</div><div class="v" id="c-donors">&ndash;</div><div class="s" id="c-donors-s"></div></div>
-    <div class="card"><div class="k">Unique reviews</div><div class="v" id="c-reviews">&ndash;</div><div class="s" id="c-reviews-s"></div></div>
+    <div class="card"><div class="k">Unique reviews</div><div class="v" id="c-reviews">&ndash;</div><div class="s" id="c-reviews-s"></div><div class="s" id="c-reviews-d"></div></div>
     <div class="card big"><div class="k">Of the 10k dataset&rsquo;s reviews</div><div class="v" id="c-pct">&ndash;</div><div class="s" id="c-pct-s"></div></div>
     <div class="card"><div class="k">Of its users</div><div class="v" id="c-users">&ndash;</div><div class="s" id="c-users-s"></div></div>
   </section>
@@ -134,6 +134,11 @@
     $('c-donors-s').textContent = `avg ${mill(g.current_average_reviews_per_donor)} reviews`;
     $('c-reviews').textContent = mill(uniq);
     $('c-reviews-s').textContent = `${mill(a.reviews_raw_sum)} raw`;
+    // review-level dedup (near-duplicate rows, second-precision copies, inherited shared-deck history): the real total
+    const dedup = a.reviews_after_review_dedup;
+    $('c-reviews-d').textContent = dedup != null ? `${mill(dedup)} after review-level dedup` : '';
+    const final = dedup != null ? Math.min(dedup, uniq) : uniq;
+    const removed = Math.max(0, a.reviews_raw_sum - final);
     $('c-pct').textContent = pct(g.pct_of_dataset_reviews);
     $('c-pct-s').textContent = `of ${mill(ds.reviews)}`;
     $('c-users').textContent = pct(g.pct_of_dataset_users);
@@ -206,7 +211,8 @@
     const fact = (k, v) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
     $('facts').innerHTML = [
       fact('Collections received', fmt(a.collections)),
-      fact('Duplicates removed', fmt(a.exact_duplicates)),
+      fact('Duplicate reviews removed', `${short(removed)} (${pct(a.reviews_raw_sum ? (100 * removed) / a.reviews_raw_sum : 0)})`),
+      fact('Files merged', fmt(Math.max(0, a.collections - a.donors_estimated))),
       fact('Without review history', fmt(a.collections_without_review_history)),
       fact('Reviews from', `${a.first_review.slice(0, 4)}&ndash;${a.last_review.slice(0, 4)}`),
     ].join('');

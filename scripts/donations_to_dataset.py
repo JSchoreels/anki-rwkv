@@ -8,13 +8,17 @@ Pipeline (docs/DONATIONS_DATASET.md has the full rules):
           parent / preset ids, the day boundary from the exported next_day_at);
   group   files are grouped into donors with donor_inventory.group_donors (shared review ids, shared 10-minute
           windows, same archive), exactly as the inventory does;
-  pass 2  donor by donor: union of the review ids (each review once), cards/decks from the file that holds them,
-          then the anki-revlogs-dataset-builder rules (commit e299465, --raw-ids --show-time --emit-review-time)
+  dedup   donor by donor: union of the review ids (each review once), cards/decks from the file that holds them,
+          minus the review-level duplicates of scripts/review_dedup.py (near-duplicate rows, whole-second copies,
+          then inherited history held by several donors, kept by one), as the inventory's
+          reviews_after_review_dedup counts them;
+  pass 2  donor by donor: the anki-revlogs-dataset-builder rules (commit e299465, --raw-ids --show-time --emit-review-time)
           give revlogs/cards/decks parquet files with the schema of data/anki-revlogs-10k.
 
 Outputs (under --out, default data/donations-YYYYMMDD, gitignored):
   revlogs|cards|decks/user_id=N/data.parquet  N = 1,000,001, 1,000,002, ... (cannot collide with the 10k dataset)
-  sources.parquet   user_id -> source label (campaign / LMSherlock / Expertium), files merged, counts, day boundary
+  sources.parquet   user_id -> source label (campaign / LMSherlock / Expertium / Fushi), files merged, counts (with
+                    the review-level dedup per kind), day boundary
   summary.json      aggregate counts and the validation results (no names, no file names)
 --answer-time-out DIR also writes the answer-time layout of data/anki-revlogs-10k-original-20261011 (no review_time
 column; day_offset and intervals from the answer time), which the training run and the held-out scorer read.
@@ -47,9 +51,11 @@ import pandas as pd  # noqa: E402
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 import donor_inventory as inv  # noqa: E402
+import review_dedup as rd  # noqa: E402
 
-FOLDERS = ("D:/Dropbox/Anki Data", "D:/Dropbox/Jarrett User Collections", "D:/Dropbox/Expertium Survey Collections")
-SOURCES = ("campaign", "LMSherlock", "Expertium")
+FOLDERS = ("D:/Dropbox/Anki Data", "D:/Dropbox/Jarrett User Collections", "D:/Dropbox/Expertium Survey Collections",
+           "D:/Dropbox/Fushi Collections")  # the four folders of scripts/publish_donations_page.py
+SOURCES = ("campaign", "LMSherlock", "Expertium", "Fushi")
 USER_BASE = 1_000_000          # donor users are 1,000,001+; the 10k dataset uses 1..10,000
 DEFAULT_ROLLOVER = 4           # Anki's own correction when a v2 collection has no rollover set
 # Reviews answered before 2006-01-01 UTC (review id = answer time in ms) cannot be real: Anki's first release is
@@ -314,7 +320,7 @@ def validate_loader(root, users):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--folder", action="append", help="donation folder (repeatable; default: the three folders)")
+    ap.add_argument("--folder", action="append", help="donation folder (repeatable; default: the four folders)")
     ap.add_argument("--source-labels", default=",".join(SOURCES))
     ap.add_argument("--out", default=str(REPO / "data" / f"donations-{date.today():%Y%m%d}"))
     ap.add_argument("--answer-time-out", default="", help="also write the answer-time layout here")
@@ -374,10 +380,36 @@ def main():
         n, size, groups = inv.group_donors(rows, idsets)
         donors = sorted(groups.values(), key=lambda members: members[0])  # inventory's donor_group order
 
+        # dedup ----------------------------------------------------------------------------------------------
+        mismatches, cross, within = [], [], []
+        for gid, members in enumerate(donors):
+            prio = sorted(members, key=lambda i: (-answered[i], i))  # biggest file first, then file order
+            parts = [tuple(np.load(arrays_dir / f"{i}-{s}.npy") for s in ("rev", "cards", "decks")) for i in prio]
+            rev, cards, decks = merge_donor(parts)
+            del parts
+            inv_unique, _ = inv.merge_group([idsets[i] for i in members], [catsets[i] for i in members])
+            if int(rev.size) != inv_unique:
+                mismatches.append({"donor_group": gid, "converter": int(rev.size), "inventory": inv_unique})
+            drop_c, drop_b = rd.within_donor(rev)
+            within.append((int(drop_c.sum()), int(drop_b.sum())))
+            rev = rev[~(drop_c | drop_b)]
+            for suffix, arr in (("rev", rev), ("cards", cards), ("decks", decks)):
+                np.save(arrays_dir / f"donor{gid}-{suffix}.npy", arr)
+            cross.append(rd.cross_rows(rev))
+            del rev, cards, decks, drop_c, drop_b
+        cross_drops, cross_stats = rd.cross_donor(cross)
+        after_dedup_all = sum(int(c.size) for c in cross) - cross_stats["copies_dropped"]
+        del cross
+        print(f"[donations] review-level dedup: {sum(c for c, _ in within)} whole-second copies, "
+              f"{sum(b for _, b in within)} near-duplicates, {cross_stats['copies_dropped']} copies across donors "
+              f"({time.time() - t0:.0f} s, peak {peak_memory_gb()} GB)", file=sys.stderr, flush=True)
+
         # pass 2 ---------------------------------------------------------------------------------------------
-        meta, mismatches = [], []
+        meta = []
         totals = {"donors": len(donors), "users": 0, "skipped_no_reviews": 0, "skipped_no_learning_start": 0,
-                  "reviews_dropped_bad_time": 0}
+                  "reviews_dropped_bad_time": 0, "reviews_second_precision_copies": sum(c for c, _ in within),
+                  "reviews_near_duplicates": sum(b for _, b in within),
+                  "reviews_cross_donor_copies": cross_stats["copies_dropped"]}
         next_user = USER_BASE + 1
         for gid, members in enumerate(donors):
             inv_unique, _ = inv.merge_group([idsets[i] for i in members], [catsets[i] for i in members])
@@ -388,16 +420,13 @@ def main():
             for i in members:
                 weight[rows[i]["source"]] = weight.get(rows[i]["source"], 0) + size[i]
             source = max(weight, key=weight.get)
-            prio = sorted(members, key=lambda i: (-answered[i], i))  # biggest file first, then file order
-            parts = [tuple(np.load(arrays_dir / f"{i}-{s}.npy") for s in ("rev", "cards", "decks")) for i in prio]
-            rev, cards, decks = merge_donor(parts)
-            del parts
-            union = int(rev.size)
-            if union != inv_unique:
-                mismatches.append({"donor_group": gid, "converter": union, "inventory": inv_unique})
+            rev, cards, decks = (np.load(arrays_dir / f"donor{gid}-{s}.npy") for s in ("rev", "cards", "decks"))
+            rev = rev[~cross_drops[gid]]  # inherited history kept by another donor
+            prio = sorted(members, key=lambda i: (-answered[i], i))
+            n_dedup = int(rev.size)
             bad_time = rev["id"] < MIN_REVIEW_MS
             n_bad_time = int(bad_time.sum())
-            if n_bad_time:  # after the count check, which compares the full union with the inventory
+            if n_bad_time:  # after the count check (the full union vs the inventory) and the review-level dedup
                 rev = rev[~bad_time]
                 totals["reviews_dropped_bad_time"] += n_bad_time
             del bad_time
@@ -420,7 +449,10 @@ def main():
                 write_user(answer_out, user, build_revlogs(rev, nda, show_time=False), cards_df, decks_df)
             kept_cards = show["card_id"].unique()
             meta.append({"user_id": user, "source": source, "files": len(members),
-                         "reviews_unique": inv_unique, "reviews_dropped_bad_time": n_bad_time,
+                         "reviews_unique": inv_unique, "reviews_after_review_dedup": n_dedup,
+                         "reviews_second_precision_copies": within[gid][0], "reviews_near_duplicates": within[gid][1],
+                         "reviews_cross_donor_copies": int(cross_drops[gid].sum()),
+                         "reviews_dropped_bad_time": n_bad_time,
                          "reviews": int(len(show)),
                          "cards_reviewed": int(kept_cards.size),
                          "reviews_deleted_cards": int((~show["card_id"].isin(cards["id"])).sum()),
@@ -439,18 +471,23 @@ def main():
         sources_df.to_parquet(out / "sources.parquet", index=False)
         if answer_out is not None:
             sources_df.to_parquet(answer_out / "sources.parquet", index=False)
-        by_source = {s: {"users": int((sources_df["source"] == s).sum()),
-                         "reviews": int(sources_df.loc[sources_df["source"] == s, "reviews"].sum()),
-                         "reviews_unique": int(sources_df.loc[sources_df["source"] == s, "reviews_unique"].sum())}
-                     for s in labels}
+        in_source = {s: sources_df["source"] == s for s in labels}
+        by_source = {s: {"users": int(m.sum()), "reviews": int(sources_df.loc[m, "reviews"].sum()),
+                         "reviews_unique": int(sources_df.loc[m, "reviews_unique"].sum()),
+                         "reviews_after_review_dedup": int(sources_df.loc[m, "reviews_after_review_dedup"].sum())}
+                     for s, m in in_source.items()}
         summary = {
             "generated": time.strftime("%Y-%m-%dT%H:%M"), "collections": n,
             "collection_errors": sum(1 for r in rows if "error" in r), **totals,
             "reviews": int(sources_df["reviews"].sum()), "reviews_unique": int(sources_df["reviews_unique"].sum()),
+            "reviews_after_review_dedup": int(sources_df["reviews_after_review_dedup"].sum()),
+            # the inventory's reviews_after_review_dedup (all donors, before the 2006 rule and the builder rules)
+            "reviews_after_review_dedup_all_donors": after_dedup_all,
+            "review_dedup_cross_donor": cross_stats,
             "reviews_unique_all_donors": int(sum(inv.merge_group([idsets[i] for i in m], [catsets[i] for i in m])[0]
                                                  for m in donors)),
             "by_source": by_source,
-            "count_check": {"donors_compared": len(meta) + totals["skipped_no_learning_start"],
+            "count_check": {"donors_compared": len(donors),
                             "mismatches": mismatches, "ok": not mismatches},
             "day_boundary": {k: {str(v): int(c) for v, c in sources_df[k].value_counts(dropna=False).items()}
                              for k in ("day_rule", "rollover_source", "offset_source")},

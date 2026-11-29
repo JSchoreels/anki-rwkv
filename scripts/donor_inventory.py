@@ -22,6 +22,9 @@ Donors (group_donors): files sharing >= 10% of the smaller file's answered revie
 .revlog of the same collection), studied in the same sessions (window rule, see WINDOW_SHARE) or sent in one archive
 are one donor. reviews_unique = the union of each donor's review ids, minus reviews copied into several donors' files
 (cross_donor_copies: shared decks exported with their history). Tests: scripts/check_donor_grouping.py.
+reviews_after_review_dedup additionally removes review-level duplicates (scripts/review_dedup.py, DQ06): near-duplicate
+rows, whole-second copies of ms reviews and inherited history across donors; each file's review rows wait in
+<scratch>/review-events until then (deleted at the end). Tests: scripts/check_review_dedup.py.
 
 Privacy: never commit the --report output or any extracted collection; only the aggregate may be published.
 """
@@ -32,6 +35,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sqlite3
 import sys
 import time
@@ -43,6 +47,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import anki_dataset_proto  # noqa: E402
+import review_dedup  # noqa: E402
 
 ZSTD_DLL = r"C:\Program Files\Git\mingw64\bin\libzstd.dll"
 COLLECTION_NAMES = ("collection.anki21b", "collection.anki21", "collection.anki2")
@@ -299,24 +304,34 @@ def reviews_by_category(cur):
     # key: (rating, answer duration) of the row, to tell a copied review (same id, same row) from two different
     # reviews that share a millisecond id by chance (some clients write whole seconds); the card id is left out
     # because an exporter may remap it (Fushi's feed does)
+    # ev: the row's fields for the review-level dedup (scripts/review_dedup.py; time decoded as rslib does, as
+    # scripts/donations_to_dataset.py reads it; known = the file holds the card), aligned with the ids
     pairs = np.fromiter(cur.execute("select r.id, coalesce(c.did, -1), "
-                                    f"(r.ease * 1000003 + coalesce(cast(r.time as integer), 0)) & {KEY_MASK} "
+                                    f"(r.ease * 1000003 + coalesce(cast(r.time as integer), 0)) & {KEY_MASK}, "
+                                    "r.cid, r.ease, case when typeof(r.time) = 'integer' and r.time between 0 and "
+                                    "4294967295 then r.time else 0 end, "
+                                    "c.id is not null "
                                     "from revlog r left join cards c on c.id = r.cid where r.ease between 1 and 4"),
-                        dtype=[("rid", np.int64), ("did", np.int64), ("key", np.uint32)])
-    order = np.argsort(pairs["rid"], kind="stable")
-    rids, dids, keys = pairs["rid"][order], pairs["did"][order], pairs["key"][order]
-    del pairs, order
-    if rids.size > 1:  # a repeated id keeps its last row, as a dict would
-        last = np.append(rids[1:] != rids[:-1], True)
-        rids, dids, keys = rids[last], dids[last], keys[last]
+                        dtype=[("rid", np.int64), ("did", np.int64), ("key", np.uint32), ("cid", np.int64),
+                               ("ease", np.int8), ("time", np.int64), ("known", np.bool_)])
+    pairs = pairs[np.argsort(pairs["rid"], kind="stable")]
+    if pairs.size > 1:  # a repeated id keeps its last row, as a dict would
+        pairs = pairs[np.append(pairs["rid"][1:] != pairs["rid"][:-1], True)]
+    rids, dids, keys = pairs["rid"].copy(), pairs["did"].copy(), pairs["key"].copy()
+    ev = np.empty(pairs.size, review_dedup.EVENT_DT)
+    ev["id"] = rids
+    for name in ("cid", "ease", "time", "known"):
+        ev[name] = pairs[name]
+    del pairs
     udid, inv = np.unique(dids, return_inverse=True)
     table = np.array([CODE[deck_cat.get(int(d), "Deleted cards")] for d in udid], dtype=np.uint8)
     cats = table[inv.reshape(-1)] if rids.size else np.zeros(0, np.uint8)
-    return out, rids, cats, keys
+    return out, rids, cats, keys, ev
 
 
-def read_collection(path, keys=False):
-    """(row, ids, cats) of one collection; with keys=True also the uint32 row keys of the ids (review_keys)."""
+def read_collection(path, keys=False, events=False):
+    """(row, ids, cats) of one collection; with keys=True also the uint32 row keys of the ids (review_keys), with
+    events=True also the review_dedup.EVENT_DT rows of the ids (after the keys when both)."""
     con = sqlite3.connect(f"file:{Path(path).as_posix()}?mode=ro&immutable=1", uri=True)
     cur = con.cursor()
     q = lambda sql: cur.execute(sql).fetchone()  # noqa: E731
@@ -333,9 +348,9 @@ def read_collection(path, keys=False):
     row["last_review"] = datetime.fromtimestamp(hi / 1000, timezone.utc).date().isoformat() if hi else None
     row["review_days"] = q("select count(distinct id/86400000) from revlog where ease between 1 and 4")[0]
     # ids: the answered review ids (ease 1-4), sorted and unique; cats: their category codes
-    row["reviews_by_category"], ids, cats, row_keys = reviews_by_category(cur)
+    row["reviews_by_category"], ids, cats, row_keys, ev = reviews_by_category(cur)
     con.close()
-    return (row, ids, cats, row_keys) if keys else (row, ids, cats)
+    return (row, ids, cats) + ((row_keys,) if keys else ()) + ((ev,) if events else ())
 
 
 def count_shared(a, b):
@@ -426,6 +441,33 @@ def cross_donor_copies(groups, idsets, keysets):
     del order
     # one entry per (group, id): a run of k equal (id, key) entries is one review held by k groups = k - 1 copies
     return int(np.count_nonzero((ids[1:] == ids[:-1]) & (keys[1:] == keys[:-1]))) if ids.size > 1 else 0
+
+
+def review_dedup_total(groups, size, load_events, progress=None):
+    """Reviews after the review-level dedup (scripts/review_dedup.py) and its counts. groups: group_donors' groups;
+    size: answered reviews per file (priority: biggest file first, then file order, as the converter merges);
+    load_events(i): file i's review_dedup.EVENT_DT rows. Per donor: the exact-id union, minus (c) whole-second copies
+    across its files and (b) near-duplicate rows; then (a) copies of the same reviews held by several donors
+    (inherited history, kept by one holder). Returns (total, stats); stats are aggregate counts only."""
+    stats = {"reviews_union": 0, "second_precision_copies": 0, "donors_second_precision": 0,
+             "near_duplicates": 0, "donors_near_duplicates": 0}
+    cross = []
+    for members in sorted(groups.values(), key=lambda m: m[0]):
+        prio = sorted(members, key=lambda i: (-size[i], i))
+        ev, rank = review_dedup.donor_union([load_events(i) for i in prio])
+        drop_c, drop_b = review_dedup.within_donor(ev)
+        stats["reviews_union"] += int(ev.size)
+        stats["second_precision_copies"] += int(drop_c.sum())
+        stats["donors_second_precision"] += int(drop_c.any())
+        stats["near_duplicates"] += int(drop_b.sum())
+        stats["donors_near_duplicates"] += int(drop_b.any())
+        cross.append(review_dedup.cross_rows(ev[~(drop_c | drop_b)]))
+        del ev, rank
+    drops, cstats = review_dedup.cross_donor(cross, progress=progress)
+    stats.update({f"cross_donor_{k}": v for k, v in cstats.items()})
+    stats["donors_losing_reviews"] = int(sum(1 for k, d in enumerate(drops) if d.any()))
+    total = sum(int(c.size) for c in cross) - cstats["copies_dropped"]
+    return total, stats
 
 
 def group_donors(rows, idsets):
@@ -519,16 +561,20 @@ def main():
     scratch.mkdir(parents=True, exist_ok=True)
 
     t0 = time.time()
+    events_dir = scratch / "review-events"  # per-file review rows (no names), deleted at the end
+    events_dir.mkdir(parents=True, exist_ok=True)
     rows, idsets, catsets, keysets = [], [], [], []
     labels = (args.source_labels.split(",") if args.source_labels else ["campaign", "partner"])
     # lazy: one collection is extracted, read and deleted at a time
     sources = ((si, x) for si, f in enumerate(args.folder) for x in iter_sources(f, scratch, prefix=f"s{si}"))
     for si, (label, path, kind, sha) in sources:
         try:
-            row, ids, cats, keys = read_collection(path, keys=True)
+            row, ids, cats, keys, ev = read_collection(path, keys=True, events=True)
         except Exception as exc:  # noqa: BLE001 - one bad file must not stop the inventory
             row, ids, cats = {"error": str(exc)[:200]}, np.zeros(0, np.int64), np.zeros(0, np.uint8)
-            keys = np.zeros(0, np.uint32)
+            keys, ev = np.zeros(0, np.uint32), np.zeros(0, review_dedup.EVENT_DT)
+        np.save(events_dir / f"{len(rows)}.npy", ev)  # review-level dedup input, read back donor by donor
+        del ev
         row.update(label=label, kind=kind, file_sha256=sha, source=labels[min(si, len(labels) - 1)])
         rows.append(row)
         idsets.append(ids)
@@ -562,6 +608,10 @@ def main():
     # a review copied into several donors' files (a shared deck exported with its history) is counted once
     copies = cross_donor_copies(groups, idsets, keysets)
     unique_reviews = sum(group_reviews.values()) - copies
+    # review-level dedup (DQ06): near-duplicate rows, whole-second copies and inherited history across donors
+    dedup_total, dedup_stats = review_dedup_total(groups, size, lambda i: np.load(events_dir / f"{i}.npy"))
+    if not args.keep:
+        shutil.rmtree(events_dir, ignore_errors=True)
     # per source: each donor counted once, under the source holding most of its reviews
     src_reviews, src_donors = {}, {}
     for root, members in groups.items():
@@ -585,6 +635,10 @@ def main():
         "reviews_raw_sum": sum(r.get("reviews", 0) for r in ok),
         "reviews_unique": unique_reviews,
         "reviews_copied_across_donors": copies,
+        # each review once: the donors' unions minus near-duplicate rows, whole-second copies and inherited history
+        # (scripts/review_dedup.py); the counts behind it stay in review_dedup (not published)
+        "reviews_after_review_dedup": dedup_total,
+        "review_dedup": dedup_stats,
         "donors_with_reviews": sum(1 for root, c in group_reviews.items() if c > 0),
         "collections_without_review_history": sum(1 for r in ok if r.get("reviews", 0) == 0),
         "donors_10k_plus_reviews": sum(1 for c in group_reviews.values() if c >= 10_000),

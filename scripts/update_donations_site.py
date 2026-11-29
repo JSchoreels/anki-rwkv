@@ -3,6 +3,8 @@
 Steps: fast-forward main, rerun the inventory only if the donation folder changed (publish_donations_page.py),
 then commit ONLY pages/data/donations.json if it changed, merge origin/main and push. Prints one summary line.
 
+--force reruns the inventory although the folder is unchanged (after a change to the inventory's rules).
+
 Exit codes: 0 = nothing to do or pushed; 1 = failure (message printed; nothing half-committed is pushed).
 The donation folder is read-only here; extracted collections go to a temp folder that the publisher deletes.
 """
@@ -59,7 +61,8 @@ def _main():
             return 1
         git("fetch", "-q")
         git("merge", "-q", "--ff-only", "origin/main", check=False)
-        pub = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "publish_donations_page.py")], cwd=REPO,
+        force = ["--force"] if "--force" in sys.argv[1:] else []
+        pub = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "publish_donations_page.py"), *force], cwd=REPO,
                              capture_output=True, text=True, encoding="utf-8")
         if pub.returncode:
             print("FAIL: publish_donations_page.py: " + (pub.stderr or pub.stdout).strip()[-300:])

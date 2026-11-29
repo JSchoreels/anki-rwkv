@@ -70,6 +70,7 @@ AGG_KEYS = (
     "reviews_raw_sum", "reviews_unique", "donors_with_reviews", "collections_without_review_history",
     "donors_10k_plus_reviews", "first_review", "last_review", "donors_by_reviews",
     "reviews_by_category", "donors_by_category", "reviews_by_source", "donors_by_source",
+    "reviews_after_review_dedup",  # reviews_unique minus review-level duplicates (scripts/review_dedup.py, DQ06)
 )
 SOURCES = ("campaign", "LMSherlock", "Expertium", "Fushi")  # public label per DEFAULT_FOLDERS entry (credited)
 # "Unknown": .revlog research exports (no deck names or note text)
@@ -117,8 +118,15 @@ def run_inventory(folder):
         shutil.rmtree(SCRATCH, ignore_errors=True)  # extracted collections and the per-collection report
 
 
-def goals_block(agg):
+def milestone_reviews(agg):
+    """The review total the milestones count: the review-level deduplicated figure when it is lower."""
     unique = int(agg["reviews_unique"])
+    dedup = agg.get("reviews_after_review_dedup")
+    return min(unique, int(dedup)) if dedup is not None else unique
+
+
+def goals_block(agg):
+    unique = milestone_reviews(agg)
     donors = int(agg["donors_with_reviews"])
     avg = unique / donors if donors else 0
     mean10k = DATASET["reviews_per_user_mean"]
