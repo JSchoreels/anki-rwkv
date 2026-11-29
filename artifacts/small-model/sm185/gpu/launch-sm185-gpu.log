@@ -49,3 +49,36 @@
 [2026-11-29 06:21:42] Instant-Only chain not run (budget: 756 GPU minutes used + 740 estimated > 960; follow-up with BUDGET_TOTAL=<minutes>, main session's OK)
 [2026-11-29 06:21:43] GPU minutes used: 756
 [2026-11-29 06:21:43] SM185 DONE
+[2026-11-29 06:30:01] launch (DRYRUN=0)
+{"folders": {"sm185-io-ctlcheck": {"chain": "io", "arm": "ctlcheck", "pass": 1, "inputs": "(unset)", "users": 8000, "reviews": 581942724}, "sm185-io-ses-p1": {"chain": "io", "arm": "ses", "pass": 1, "inputs": "session", "users": 8000, "reviews": 581942724}, "sm185-th-ctlcheck": {"chain": "th", "arm": "ctlcheck", "pass": 1, "inputs": "(unset)", "users": 8000, "reviews": 581942724}, "sm185-th-ses-p1": {"chain": "th", "arm": "ses", "pass": 1, "inputs": "session", "users": 8000, "reviews": 581942724}, "sm185-th-ses-p2": {"chain": "th", "arm": "ses", "pass": 2, "inputs": "session", "users": 8000, "reviews": 581942724}}, "ok": true, "problems": [], "warnings": []}
+[2026-11-29 06:30:05] commit 4c27b3d5, run tree cd220759, GPU minutes so far 756, budget 1600
+[2026-11-29 06:30:05] G0 control reproduction: pass (the release models are the controls)
+[2026-11-29 06:30:05] sm185-th-ses-p1 complete: 581,942,724 reviews, 337.0 min, 28,777 reviews/s, peak allocated 7,442 MiB, reserved 12,894 MiB, process tree RSS 12,063 MiB, update offset end 596106, trained 90aa2d780229
+{"folders": {"sm185-io-ctlcheck": {"chain": "io", "arm": "ctlcheck", "pass": 1, "inputs": "(unset)", "users": 8000, "reviews": 581942724}, "sm185-io-ses-p1": {"chain": "io", "arm": "ses", "pass": 1, "inputs": "session", "users": 8000, "reviews": 581942724}, "sm185-th-ctlcheck": {"chain": "th", "arm": "ctlcheck", "pass": 1, "inputs": "(unset)", "users": 8000, "reviews": 581942724}, "sm185-th-ses-p1": {"chain": "th", "arm": "ses", "pass": 1, "inputs": "session", "users": 8000, "reviews": 581942724}, "sm185-th-ses-p2": {"chain": "th", "arm": "ses", "pass": 2, "inputs": "session", "users": 8000, "reviews": 581942724}}, "ok": true, "problems": [], "warnings": []}
+[2026-11-29 06:30:07] sm185-th-ses-p2 complete: 581,942,724 reviews, 338.1 min, 28,684 reviews/s, peak allocated 7,454 MiB, reserved 12,954 MiB, process tree RSS 12,173 MiB, update offset end 618184, trained 5fe1a1548426
+[2026-11-29 06:30:08] ticket: scoring sm118-th-release (REF, inputs none, dump) on the decisive set, pass 1, cap 0.8 (expected 35 min)
+[2026-11-29 06:30:38] exit 0: scoring sm118-th-release (REF, inputs none, dump) on the decisive set, pass 1, cap 0.8
+[2026-11-29 06:30:38] sm118-th-release (decisive): 761 users scored (target 765)
+[2026-11-29 06:30:38] sm118-th-release (decisive): no progress in the last pass, 761 users; moving on
+[2026-11-29 06:30:38] ticket: scoring sm185-th-ses (REF, inputs session, dump) on the decisive set, pass 1, cap 0.8 (expected 35 min)
+[2026-11-29 06:31:07] exit 0: scoring sm185-th-ses (REF, inputs session, dump) on the decisive set, pass 1, cap 0.8
+[2026-11-29 06:31:07] sm185-th-ses (decisive): 761 users scored (target 765)
+[2026-11-29 06:31:07] sm185-th-ses (decisive): no progress in the last pass, 761 users; moving on
+[2026-11-29 06:32:19] report exit 0 (0 decided, 2 pending): **Small two-head (SM118): GO** 
+[2026-11-29 06:32:19] SM185 TH read-out written (757 GPU minutes so far)
+[2026-11-29 06:32:19] ticket: trainer smoke of sm185-io-ses-p1 (2 users x 512 reviews, scratch copy) (expected 8 min)
+[2026-11-29 06:32:31] exit 0: trainer smoke of sm185-io-ses-p1 (2 users x 512 reviews, scratch copy)
+[2026-11-29 06:32:31] smoke sm185-io-ses-p1: {"smoke": "sm185-io-ses-p1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 10.7}
+[2026-11-29 06:32:32] train: sm185-io-ctlcheck (SM179_INPUTS=unset, expected ~25 min, until users-00400)
+[2026-11-29 06:51:37] snapshot stop of sm185-io-ctlcheck (reached users-00400)
+[2026-11-29 06:52:08] exit 1: train sm185-io-ctlcheck
+{"g0_ok": false, "problems": ["snapshot updates differs", "snapshot update_offset_end differs", "snapshot review_presentations differs"]}
+[2026-11-29 06:52:11] G0 control reproduction (Instant-Only): fail
+[2026-11-29 06:52:11] Instant-Only chain not run (its G0 failed: check-ctl-io-sm185.json)
+[2026-11-29 06:52:11] GPU minutes used: 777
+[2026-11-29 06:52:11] SM185 DONE
+[2026-11-29 10:48:06] launch (DRYRUN=0)
+{"folders": {"sm185-io-ctlcheck": {"chain": "io", "arm": "ctlcheck", "pass": 1, "inputs": "(unset)", "users": 8000, "reviews": 581942724}, "sm185-io-ses-p1": {"chain": "io", "arm": "ses", "pass": 1, "inputs": "session", "users": 8000, "reviews": 581942724}, "sm185-th-ctlcheck": {"chain": "th", "arm": "ctlcheck", "pass": 1, "inputs": "(unset)", "users": 8000, "reviews": 581942724}, "sm185-th-ses-p1": {"chain": "th", "arm": "ses", "pass": 1, "inputs": "session", "users": 8000, "reviews": 581942724}, "sm185-th-ses-p2": {"chain": "th", "arm": "ses", "pass": 2, "inputs": "session", "users": 8000, "reviews": 581942724}}, "ok": true, "problems": [], "warnings": []}
+[2026-11-29 10:48:08] commit b562f7d1, run tree cd220759, GPU minutes so far 777, budget 2400
+[2026-11-29 10:48:08] G0 control reproduction (Instant-Only): fail
+[2026-11-29 10:48:09] train: sm185-io-ses-p1 (SM179_INPUTS=session, expected ~360 min)
