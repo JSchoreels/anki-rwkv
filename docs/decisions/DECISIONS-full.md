@@ -13,6 +13,25 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1129-01 - Donor grouping: stricter window rule, shared-deck copies counted once (Agent)
+- **Decision:** `donor_inventory.group_donors` window rule (same person, disjoint review ids) now needs, besides
+  50% of the smaller file's 10-minute windows, at least 30 shared windows and 1.5x the shared windows of the same
+  pair with one file shifted by 1, 2 or 3 days. `reviews_unique` subtracts reviews held by two donors as the same
+  row (id + rating + duration: shared decks exported with history), new aggregate field
+  `reviews_copied_across_donors` (not published). Card / note ids are not used as evidence.
+- **Why / evidence (11-29 audit, 359 collections, counts only):** 21 window-only pairs; 9 were false: a 124-review
+  2-day file (5 windows) chained 4 heavy users with no shared ids or cards into one donor, a 160-review 5-day file
+  joined an unrelated donor, and 3 pairs had a shift lift of 1.0-1.1 (a 1M-review user covers about 45% of anyone's windows). The 12
+  kept pairs have lift 2.1-20.7 and 1-3 profile switches per window. Shared ids: 5,944 pairs, nearly all chance
+  collisions (different rows; one client writes whole-second ids, 49% of its ids end in 000); every unmerged
+  true copy is a shared-deck history (max 4.5% of the smaller file, the same 70-1,140 rows in 5-10 unrelated
+  collections); no missed subset or backup (all >= 99% containments merged). 495 unrelated pairs share 50%+ card ids
+  (shared decks); Fushi remaps card ids (its one real overlap was found by review ids). Totals (same folders):
+  donors with reviews 289 -> 297, unique reviews 53,421,235 -> 53,410,970 (-10,284 copies, +19 chance ids now in
+  separate donors). Tests: `scripts/check_donor_grouping.py` (8 synthetic cases).
+- **Scope:** page stats and `donations_to_dataset.py` grouping (same function); the converter keeps a copied review
+  in each user. **Undo:** `WINDOW_MIN_SHARED = 0`, `WINDOW_MIN_LIFT = 0`; drop the subtraction. **Status:** done.
+
 ### D-1127-02 - Donor reviews before 2006 dropped; SM178 keeps its 218-donor snapshot (Agent)
 - **Decision:** `scripts/donations_to_dataset.py` drops answered reviews whose review id is before 2006-01-01 UTC
   (Anki did not exist yet), after the inventory count check and before the dataset-builder rules. For the scoring of

@@ -18,6 +18,11 @@ aggregate's reviews_by_source / donors_by_source.
 Memory: review ids are kept as sorted unique int64 numpy arrays with a parallel uint8 array of category codes
 (about 9 bytes per review), so a few hundred collections stay well under a few GB.
 
+Donors (group_donors): files sharing >= 10% of the smaller file's answered review ids (subset, older/newer backup,
+.revlog of the same collection), studied in the same sessions (window rule, see WINDOW_SHARE) or sent in one archive
+are one donor. reviews_unique = the union of each donor's review ids, minus reviews copied into several donors' files
+(cross_donor_copies: shared decks exported with their history). Tests: scripts/check_donor_grouping.py.
+
 Privacy: never commit the --report output or any extracted collection; only the aggregate may be published.
 """
 
@@ -195,6 +200,17 @@ CODE = {c: i for i, c in enumerate(CODES)}
 DELETED = CODE["Deleted cards"]
 UNKNOWN = CODE["Unknown"]
 WINDOW_MS = 600_000  # 10-minute review windows
+DAY_WINDOWS = 86_400_000 // WINDOW_MS
+# window rule (same person, disjoint review ids: two profiles or collections studied in the same sessions): the
+# files share >= WINDOW_SHARE of the smaller file's windows, at least WINDOW_MIN_SHARED windows, and WINDOW_MIN_LIFT
+# times more windows than with one file shifted by 1-3 days. The shift is the baseline of two people who study at
+# the same hours every day (two evening studiers match as well at a 1-day shift as at none); the minimum count stops
+# a file of a few sessions from chaining heavy daily users together.
+WINDOW_SHARE = 0.5
+WINDOW_MIN_SHARED = 30
+WINDOW_MIN_LIFT = 1.5
+WINDOW_SHIFT_DAYS = (-3, -2, -1, 1, 2, 3)
+KEY_MASK = 0xFFFFFFFF
 _MED = re.compile(r"anking|zanki|step ?[123]|usmle|comlex|mcat|nclex|nursing|medic|pharm|anatom|physio|patho|"
                   r"microbio|biochem|boards|lightyear|pepper|sketchy|pathoma|b&b|bnb|uworld|amboss|immunol|clinical",
                   re.I)
@@ -280,22 +296,27 @@ def reviews_by_category(cur):
     # category of every answered review id, so a donor who sent both a collection and deck exports of it is
     # counted once per review (the same review id appears in both files): sorted unique int64 ids plus a parallel
     # uint8 array of category codes (numpy, not dicts: ~9 bytes per review instead of ~100)
-    pairs = np.fromiter(cur.execute("select r.id, coalesce(c.did, -1) from revlog r left join cards c "
-                                    "on c.id = r.cid where r.ease between 1 and 4"),
-                        dtype=[("rid", np.int64), ("did", np.int64)])
+    # key: (rating, answer duration) of the row, to tell a copied review (same id, same row) from two different
+    # reviews that share a millisecond id by chance (some clients write whole seconds); the card id is left out
+    # because an exporter may remap it (Fushi's feed does)
+    pairs = np.fromiter(cur.execute("select r.id, coalesce(c.did, -1), "
+                                    f"(r.ease * 1000003 + coalesce(cast(r.time as integer), 0)) & {KEY_MASK} "
+                                    "from revlog r left join cards c on c.id = r.cid where r.ease between 1 and 4"),
+                        dtype=[("rid", np.int64), ("did", np.int64), ("key", np.uint32)])
     order = np.argsort(pairs["rid"], kind="stable")
-    rids, dids = pairs["rid"][order], pairs["did"][order]
+    rids, dids, keys = pairs["rid"][order], pairs["did"][order], pairs["key"][order]
     del pairs, order
     if rids.size > 1:  # a repeated id keeps its last row, as a dict would
         last = np.append(rids[1:] != rids[:-1], True)
-        rids, dids = rids[last], dids[last]
+        rids, dids, keys = rids[last], dids[last], keys[last]
     udid, inv = np.unique(dids, return_inverse=True)
     table = np.array([CODE[deck_cat.get(int(d), "Deleted cards")] for d in udid], dtype=np.uint8)
     cats = table[inv.reshape(-1)] if rids.size else np.zeros(0, np.uint8)
-    return out, rids, cats
+    return out, rids, cats, keys
 
 
-def read_collection(path):
+def read_collection(path, keys=False):
+    """(row, ids, cats) of one collection; with keys=True also the uint32 row keys of the ids (review_keys)."""
     con = sqlite3.connect(f"file:{Path(path).as_posix()}?mode=ro&immutable=1", uri=True)
     cur = con.cursor()
     q = lambda sql: cur.execute(sql).fetchone()  # noqa: E731
@@ -312,9 +333,9 @@ def read_collection(path):
     row["last_review"] = datetime.fromtimestamp(hi / 1000, timezone.utc).date().isoformat() if hi else None
     row["review_days"] = q("select count(distinct id/86400000) from revlog where ease between 1 and 4")[0]
     # ids: the answered review ids (ease 1-4), sorted and unique; cats: their category codes
-    row["reviews_by_category"], ids, cats = reviews_by_category(cur)
+    row["reviews_by_category"], ids, cats, row_keys = reviews_by_category(cur)
     con.close()
-    return row, ids, cats
+    return (row, ids, cats, row_keys) if keys else (row, ids, cats)
 
 
 def count_shared(a, b):
@@ -371,6 +392,42 @@ def peak_memory_gb():
         return None
 
 
+def same_sessions(wa, wb):
+    """Window rule on two sorted unique arrays of 10-minute window indices (see WINDOW_SHARE)."""
+    small = min(wa.size, wb.size)
+    if not small:
+        return False
+    both = count_shared(wa, wb)
+    if both < WINDOW_MIN_SHARED or both < WINDOW_SHARE * small:
+        return False
+    shifted = np.mean([count_shared(wa, wb + k * DAY_WINDOWS) for k in WINDOW_SHIFT_DAYS])
+    return both >= WINDOW_MIN_LIFT * max(shifted, 1.0)
+
+
+def cross_donor_copies(groups, idsets, keysets):
+    """Reviews held by more than one donor group as the same row (same review id, rating and duration): a shared
+    deck exported with its history carries its author's reviews into other people's collections. Those donors stay
+    apart (the shared ids are a few % of either file), and each copied review is counted once overall. Ids shared
+    by chance (different rows: some clients write whole-second ids) stay separate reviews. Returns the number of
+    extra copies, to subtract from the sum of the groups' unique reviews."""
+    ids, keys = [], []
+    for members in groups.values():
+        gi = np.concatenate([idsets[i] for i in members])
+        gk = np.concatenate([keysets[i] for i in members])
+        gi, first = np.unique(gi, return_index=True)  # the group's union (key of the first file holding the id)
+        ids.append(gi)
+        keys.append(gk[first])
+        del gk, first
+    if not ids:
+        return 0
+    ids, keys = np.concatenate(ids), np.concatenate(keys)
+    order = np.lexsort((keys, ids))
+    ids, keys = ids[order], keys[order]
+    del order
+    # one entry per (group, id): a run of k equal (id, key) entries is one review held by k groups = k - 1 copies
+    return int(np.count_nonzero((ids[1:] == ids[:-1]) & (keys[1:] == keys[:-1]))) if ids.size > 1 else 0
+
+
 def group_donors(rows, idsets):
     """Exact duplicates, mostly-contained files and same-donor groups of the collections read by main().
 
@@ -423,11 +480,12 @@ def group_donors(rows, idsets):
         for j in range(i):
             sh = int(shared[i, j])
             small = min(size[i], size[j])
-            # same person: they share many exact review ids, or (deck exports of one collection, disjoint
-            # review ids) they review in the same 10-minute windows most of the time
+            # same person: they share many exact review ids (a subset, an older backup, a .revlog of the same
+            # collection), or (two profiles, disjoint review ids) they review in the same sessions (window rule)
             same = small > 0 and sh >= 0.1 * small
-            if not same and small > 0:
-                same = count_shared(windows[i], windows[j]) >= 0.5 * min(windows[i].size, windows[j].size)
+            if not same and small > 0 and same_sessions(windows[i], windows[j]):
+                same = True
+                rows[i].setdefault("window_links", []).append(rows[j]["label"])
             pair_notes.append((i, j, sh, small))
             if same:
                 parent[find(i)] = find(j)
@@ -461,19 +519,21 @@ def main():
     scratch.mkdir(parents=True, exist_ok=True)
 
     t0 = time.time()
-    rows, idsets, catsets = [], [], []
+    rows, idsets, catsets, keysets = [], [], [], []
     labels = (args.source_labels.split(",") if args.source_labels else ["campaign", "partner"])
     # lazy: one collection is extracted, read and deleted at a time
     sources = ((si, x) for si, f in enumerate(args.folder) for x in iter_sources(f, scratch, prefix=f"s{si}"))
     for si, (label, path, kind, sha) in sources:
         try:
-            row, ids, cats = read_collection(path)
+            row, ids, cats, keys = read_collection(path, keys=True)
         except Exception as exc:  # noqa: BLE001 - one bad file must not stop the inventory
             row, ids, cats = {"error": str(exc)[:200]}, np.zeros(0, np.int64), np.zeros(0, np.uint8)
+            keys = np.zeros(0, np.uint32)
         row.update(label=label, kind=kind, file_sha256=sha, source=labels[min(si, len(labels) - 1)])
         rows.append(row)
         idsets.append(ids)
         catsets.append(cats)
+        keysets.append(keys)
         if not args.keep and Path(path).parent == scratch:
             Path(path).unlink()
         print(f"[inventory] {len(rows):3d} {row.get('reviews', 'ERR')!s:>10} reviews  {kind}", file=sys.stderr)
@@ -499,7 +559,9 @@ def main():
                 rows[i]["donor_main_subject"] = main_cat
     Path(args.report).parent.mkdir(parents=True, exist_ok=True)
     Path(args.report).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
-    unique_reviews = sum(group_reviews.values())
+    # a review copied into several donors' files (a shared deck exported with its history) is counted once
+    copies = cross_donor_copies(groups, idsets, keysets)
+    unique_reviews = sum(group_reviews.values()) - copies
     # per source: each donor counted once, under the source holding most of its reviews
     src_reviews, src_donors = {}, {}
     for root, members in groups.items():
@@ -522,6 +584,7 @@ def main():
         "donors_estimated": len(groups),
         "reviews_raw_sum": sum(r.get("reviews", 0) for r in ok),
         "reviews_unique": unique_reviews,
+        "reviews_copied_across_donors": copies,
         "donors_with_reviews": sum(1 for root, c in group_reviews.items() if c > 0),
         "collections_without_review_history": sum(1 for r in ok if r.get("reviews", 0) == 0),
         "donors_10k_plus_reviews": sum(1 for c in group_reviews.values() if c >= 10_000),

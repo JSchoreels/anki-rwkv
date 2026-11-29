@@ -3,6 +3,12 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-11-29
+
+- **Agent** - Donor grouping audit: the 10-minute-window rule chained different people (a 2-day file linked 4 heavy
+  users; 4 more files attached to strangers); it now needs 30+ shared windows and 1.5x the overlap of a 1-3-day shift. No missed
+  duplicates; reviews copied by shared decks are counted once. Donors 289 -> 297, unique reviews -10,265.
+
 ## 2026-11-28
 
 - **Agent** - Tiny Instant-Only with session inputs (SM183): -0.589% instant; started the Small cool-down with session
