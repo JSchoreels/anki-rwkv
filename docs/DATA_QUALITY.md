@@ -14,9 +14,54 @@ steps. GPU and training optimization tracks belong in
 | DQ03 | Improve exact relation detector speed | R14 retained; stopped below updated 20% threshold | [Matched measurements](data-quality/performance.json): final full trial **270.77 seconds**, **4.88%** below the faster R13 control (308.58 / 284.65 seconds); 413.1 MiB sampled peak process RSS. Complete candidates and exact outputs agree. Controls varied by 7.75%, limiting precision of the speedup estimate. Earlier rounds and inconclusive trials remain in [continuation records](data-quality/performance-continuation.json). | Keep bounded two-worker preparation and the final viewer. No further rounds under the user's updated 20% stopping rule; preserve R15 as unmeasured. |
 | DQ04 | Freeze benchmark dataset identity during active-folder replacement | Resolved for GPU batch F01–F08; no filtering | The first short runner check stopped before updates with `review_time not found` after the timestamped export replaced the active folder. [Failed check](../artifacts/diagnostics/gpu-batch1-smoke/baseline/control/result.json), [replacement record](../artifacts/data/dataset-inspection/anki-revlogs-10k-id/replacement.json). The original export and count artifact share revision `75299740cff05894ef42d7ad990666691efdd2da`. | Pin the 500-user GPU batch to `data/anki-revlogs-10k-original-20261011` and record that path/revision. Timestamp-export training compatibility remains a separate, untested change. |
 | DQ05 | Explain the large high-coverage common-block cluster | Investigated; user decision: retain users and inherited reviews | [Findings](data-quality/cluster-95.html): 43 users / 40 groups / 447 links; 13,784 inherited events, 11,804 present in all users. Common deck hierarchy and 200,511 distinct personal reviews support copied history followed by separate activity. All 4,493 missing old review rows occur on cards with later learning restarts, consistent with the export's last-sequence filter. | Keep all currently exported histories, including inherited reviews. Lineage flags remain descriptive. The original package is unidentified; any future exclusion/deduplication needs a new decision and any claimed training benefit remains unmeasured. |
+| DQ06 | Review-level duplicates in the donated collections | Implemented 11-29 on request; applied to the inventory figure and the donations training data | [Detector](../scripts/review_dedup.py), [checks](../scripts/check_review_dedup.py), [section below](#dq06-review-level-duplicates-in-the-donations). 359 collections, 53,421,254 donor-union reviews: (a) 10,260 inherited copies across donors (99 donors give one up), (b) 9,385 near-duplicate rows (166 donors), (c) 7,060 whole-second copies (1 donor). 53,394,549 after review-level dedup (-0.05%). | Watch the counts as donations grow. Training impact unmeasured. The 10k dataset keeps its inherited reviews (DQ05 decision). |
 
 DQ01 was originally recorded as F12 in `GPU_OPTIMIZATIONS.md` and moved here
 because it concerns data quality.
+
+## DQ06: review-level duplicates in the donations
+
+**User request 11-29:** count each donated review once (the real review total) and give the training data each
+review once. `scripts/donor_inventory.py` already counted each review id once per donor (the union of a
+donor's files). [`scripts/review_dedup.py`](../scripts/review_dedup.py) removes three kinds of duplicates that
+survive that union. It reuses DQ02's event identity, hashes and `compare_histories` from
+[`review_relations.py`](../scripts/review_relations.py), with the answer second in place of the ms id and no card id.
+
+| Kind | Rule | Reviews | Donors |
+|---|---|---:|---:|
+| (a) inherited history across donors | the same answer second, rating and duration in two donors, counted once when the pair shares a block of 20+ such reviews or the same ms id; kept by the donor with most of its own reviews within 30 days | 10,260 | 99 give up copies; 105 hold shared reviews |
+| (b) near-duplicate rows | the same card and rating, each at most 1 s after the previous; one row kept | 9,385 | 166 |
+| (c) whole-second copies | an id equal to another row's ms id truncated to whole seconds, with the same rating and duration; only for systematic copies (50+ matches and 10x the chance count) | 7,060 | 1 |
+
+All counts are from the 11-29 snapshot (359 collections, 297 donors with reviews). The donors' unions hold
+53,421,254 reviews; **53,394,549** remain after review-level dedup, 26,705 fewer (0.05%). The earlier
+`reviews_unique` (53,410,970) had already removed most of (a), the copies with the same ms id.
+
+- **(a)** 63 donor pairs share 20+ matching reviews. 31 of them hold an uninterrupted block of 20+ reviews, up to
+  2,568 reviews long, and all 31 also pass DQ02's strict rule (consecutive in both histories). Every removed copy also has
+  the same ms id in the other donor; no inherited sequence with changed ids was found. 1,516 matches stay
+  separate: the same second, rating and duration in two donors without a block or a shared ms id, spread over
+  876 pairs (at most 41 in one pair). In the largest of those pairs the cards differ, the interval differs on 40 of 41
+  matches, the matches span 621 days, and 86% of all such matches have durations rounded to whole seconds: chance. The interval is
+  not part of the identity, because it differs in about 20% of the exact-id copies (10,284 -> 8,179 when
+  required).
+- **(b)** 2,561 of these rows are within 10 ms of each other (ids bumped by 1 ms on import); 2,750 also have
+  the same duration. The count of same-card same-rating rows grows to 22,579 within 2 s and 69,625 within 5 s.
+  Those are kept: the 1 s bar is the requested one, and a card can be shown again after a few seconds.
+- **(c)** Only one collection holds both a ms and a whole-second copy of the same history, with new card ids. Whole-second
+  ids make up 46% of its rows, and 7,060 of its 7,079 matches are exact truncations. In other donors, ms/whole-second
+  matches occur at the chance rate (about 2 in 1,000 of the 316,401 pairs of different reviews less than 1 s
+  apart with the same rating and duration) and are kept. No such copy was found between two files of one donor.
+- **Cross-check:** an independent count by another agent gave 27,029 (0.05%). It included 374 chance
+  whole-second matches in other donors and 595 chance whole-second matches between donors, which the rules above
+  keep, and counted 645 fewer near-duplicates (b). The cause of that last gap was not checked.
+
+**Where it applies.** The inventory publishes `reviews_after_review_dedup` (aggregate only; the page shows it
+under "Unique reviews", and the milestones use it when it is lower). `scripts/donations_to_dataset.py` applies the
+same rules before the 2006 rule and the builder rules, so a review appears in one user only. A recipient keeps
+its own later reviews of an inherited card. If the inherited part held the card's Learning start, the builder
+drops the card's remaining rows in that user. This differs from the DQ05 decision for the 10k dataset, which
+keeps inherited reviews; that decision is unchanged. Training impact is unmeasured.
 
 ## DQ05: the large 95% common-block component
 

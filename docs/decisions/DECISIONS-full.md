@@ -13,6 +13,22 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1129-02 - Review-level dedup of the donations, Fushi in the converter (You)
+- **Decision (user request):** `scripts/review_dedup.py` removes review-level duplicates after the donors' exact-id
+  union: (a) the same answer second, rating and duration in two donors, counted once when the pair shares an
+  uninterrupted block of 20+ such reviews or the same ms id, kept by the donor with most own reviews within 30 days;
+  (b) same card and rating within 1 s, one row kept; (c) whole-second copies of ms reviews (same rating and
+  duration, truncated id) in donors with a systematic copy (50+ matches, 10x chance). New published aggregate
+  `reviews_after_review_dedup` (milestones use it when lower); `donations_to_dataset.py` applies the same rules and
+  reads `D:/Dropbox/Fushi Collections` (label Fushi). The page replaces "Duplicates removed" (4 exact duplicate
+  files) with duplicate reviews removed (raw minus the deduplicated total) and files merged (collections minus
+  donors).
+- **Evidence (359 collections, counts only):** (a) 10,260 copies, 99 donors, 31 related pairs (longest block 2,568),
+  all also with the same ms id; 1,516 chance matches kept. (b) 9,385 rows, 166 donors. (c) 7,060 rows, 1 donor.
+  53,421,254 union -> 53,394,549. Details: `docs/DATA_QUALITY.md` DQ06. Tests: `scripts/check_review_dedup.py`.
+- **Scope:** donations only; the 10k dataset keeps its inherited reviews (DQ05 decision unchanged). **Undo:** skip
+  `within_donor` / `cross_donor` in the inventory and the converter. **Status:** done.
+
 ### D-1129-01 - Donor grouping: stricter window rule, shared-deck copies counted once (Agent)
 - **Decision:** `donor_inventory.group_donors` window rule (same person, disjoint review ids) now needs, besides
   50% of the smaller file's 10-minute windows, at least 30 shared windows and 1.5x the shared windows of the same

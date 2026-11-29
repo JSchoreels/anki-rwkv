@@ -5,6 +5,11 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-11-29
 
+- **You** - Review-level dedup of the donations (DQ06): each review counted once and kept in one training user
+  (inherited shared-deck history, near-duplicate rows, whole-second copies); 53,410,970 -> 53,394,549 reviews
+  (-0.05%). The converter reads the Fushi folder too. The 10k dataset keeps its inherited reviews (DQ05).
+- **Agent** - Data page: "Duplicates removed" (exact duplicate files only) replaced by duplicate reviews removed and
+  files merged (on request).
 - **Agent** - Donor grouping audit: the 10-minute-window rule chained different people (a 2-day file linked 4 heavy
   users; 4 more files attached to strangers); it now needs 30+ shared windows and 1.5x the overlap of a 1-3-day shift. No missed
   duplicates; reviews copied by shared decks are counted once. Donors 289 -> 297, unique reviews -10,265.

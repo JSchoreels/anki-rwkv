@@ -11,7 +11,7 @@
 | `revlogs/user_id=N/data.parquet` | `card_id`, `day_offset`, `rating`, `state`, `duration`, `elapsed_days`, `elapsed_seconds`, `review_time` (all int64) plus the pandas index column `__index_level_0__`: the schema of `data/anki-revlogs-10k` (the `-id` variant, builder flags `--raw-ids --show-time --emit-review-time`) |
 | `cards/user_id=N/data.parquet` | `card_id`, `note_id`, `deck_id` (int64; deck = original deck for cards in a filtered deck) |
 | `decks/user_id=N/data.parquet` | `deck_id`, `parent_id`, `preset_id` (int64; normal decks only, parent 0 when none) |
-| `sources.parquet` | one row per user: `user_id`, `source` (campaign / LMSherlock / Expertium), `files` merged, `reviews_unique` (the inventory's count), `reviews` (rows kept), `cards_reviewed`, `reviews_deleted_cards`, `cards`, `decks`, and the day boundary used (`day_rule`, `rollover_hour`, `rollover_source`, `utc_offset_minutes_west`, `offset_source`) |
+| `sources.parquet` | one row per user: `user_id`, `source` (campaign / LMSherlock / Expertium / Fushi), `files` merged, `reviews_unique` (the inventory's count), `reviews_after_review_dedup` and its parts (`reviews_second_precision_copies`, `reviews_near_duplicates`, `reviews_cross_donor_copies`; rule 9), `reviews` (rows kept), `cards_reviewed`, `reviews_deleted_cards`, `cards`, `decks`, and the day boundary used (`day_rule`, `rollover_hour`, `rollover_source`, `utc_offset_minutes_west`, `offset_source`) |
 | `summary.json` | aggregate counts, the count check and the loader check |
 
 - **User ids** are 1,000,001, 1,000,002, ... in the inventory's donor-group order, so they cannot collide with the 10k dataset (1..10,000). They are per snapshot: a rerun with new files can renumber donors.
@@ -23,7 +23,7 @@
 1. **Files** are read with `scripts/donor_inventory.py`'s own functions (`iter_sources`, `read_collection`): `.apkg`, `.colpkg`, `.anki2`/`.anki21`, `.zip` archives of packages (zstd via Git's `libzstd.dll`) and `.revlog` research exports (see below). Other files are ignored, by the inventory too.
 2. **Donors** are the inventory's groups (`donor_inventory.group_donors`, the same code its report uses): files that share 10%+ of their review ids, review in the same sessions, or come from one archive belong to one donor. Exact duplicates fall into their original's group. "Same sessions" (window rule, tightened 11-29) = at least 30 shared 10-minute windows, at least half of the smaller file's windows, and at least 1.5 times as many shared windows as with one file shifted by 1-3 days: two people who both study at the same hours every day match as well at a 1-day shift, and a file of a few sessions no longer chains heavy daily users together (the 11-29 audit split 5 such chains).
    - Card and note ids are **not** used as same-person evidence: shared decks keep their ids across people (hundreds of unrelated pairs share 50%+ of their card ids), and Fushi's feed remaps card ids.
-   - A shared deck exported with its history carries its author's reviews into other collections (a few % of either file, below the 10% rule): those donors stay apart, and the inventory's `reviews_unique` counts each copied review once (`reviews_copied_across_donors`: same review id, rating and duration in two donors). The converter keeps the copy in each user, as Anki shows it. Ids shared by chance (different rows; some clients write whole-second ids) stay separate reviews.
+   - A shared deck exported with its history carries its author's reviews into other collections (a few % of either file, below the 10% rule): those donors stay apart, and the inventory's `reviews_unique` counts each copied review once (`reviews_copied_across_donors`: same review id, rating and duration in two donors). Since 11-29 the converter also keeps such a review in one user only (rule 9). Ids shared by chance (different rows; some clients write whole-second ids) stay separate reviews.
 3. **Reviews**: a donor's reviews are the union of the answered review ids (ease 1-4) of its files, each review once. When several files hold the same review id, the row comes from the first file (in priority order) that still has the card, else from the first file. Priority order = the file with most answered reviews first, then file order.
 4. **Cards and decks** come from the first file in priority order that holds them. The cards table holds every card of the donor's files, the decks table every normal deck, as the research export does.
 5. **Deleted cards**: reviews whose card is in none of the donor's files are kept and the card stays out of `cards`, as in the 10k dataset. The loader then gives such a card its own note (`314159265358979323 + card id`), the shared placeholder deck and preset, and the flags 13-15.
@@ -43,7 +43,12 @@
    A card whose only Learning start was such a row loses its other rows too (rule 6). In the 11-26 build: 106 rows
    of 2 donors, plus 274 rows of 74 cards that lost their Learning start; `data/donations-20261126-timefix` is that
    build with the rule applied in place (SM178's `sm178_timefix.py`, same users and ids).
-8. **Counts**: `reviews_unique` is the inventory's unique count (`donor_inventory.merge_group`); `reviews` is smaller because of the builder rules in 6 (cram rows, history before the last Learning start, cards never in Learning).
+8. **Counts**: `reviews_unique` is the inventory's unique count (`donor_inventory.merge_group`); `reviews` is smaller because of the review-level dedup (rule 9), the 2006 rule (rule 7) and the builder rules in 6 (cram rows, history before the last Learning start, cards never in Learning).
+9. **Review-level dedup** (added 11-29, `scripts/review_dedup.py`, DQ06 in `docs/DATA_QUALITY.md`), after the union of rule 3 and before rule 7; the inventory's published `reviews_after_review_dedup` counts the same rows:
+   - **(b) near-duplicates**: rows of one card with the same rating, each at most 1 s after the previous, are one review (a double-logged answer or a re-import); the row with a ms id is kept before a whole-second one, then the earliest.
+   - **(c) whole-second copies**: a row whose id is another row's ms id truncated to whole seconds, with the same rating and duration, is a copy (the card id may differ: an import remapped it). Two different reviews less than 1 s apart with the same rating and duration are common when durations are rounded, and one ms id in 1,000 ends in 000 by chance, so the rule applies only when a donor has 50+ such matches and 10x the chance count.
+   - **(a) inherited history across donors**: the same review in two donors (same answer second, rating and duration; card ids and intervals are not compared: imports remap cards, and the interval differs in about 20% of exact copies) is counted once when the two donors share an uninterrupted block of 20+ such reviews (consecutive in one donor's history, in the same order in the other's) or the same ms id. The review stays with the donor that has most of its own reviews within 30 days of it (the author, who was studying then); ties go to the bigger donor. Matches without a block or a ms id (chance, mostly rounded durations) stay.
+   - The recipient's later reviews of an inherited card stay; when the inherited part held the card's Learning start, the builder rule 6 drops the card's remaining rows in that user, as for any card without a Learning start.
 
 ## Research exports (`.revlog`, added 11-28)
 
@@ -86,11 +91,30 @@ The 10k export takes `next_day_at` from Anki's `timing_today` on the exporting m
 - **Day boundary**: rollover from the config for 176 users, default 4 for 42; offset from `localOffset` 176, `creationOffset` 38, UTC fallback 4; no v1 collection.
 - **Smoke test** (information only): the six-layer Tiny two-head model (SM130), w8+s8, on 20 users spread over sizes up to 400k reviews (1,621,900 benchmark test reviews), CPU, the 732-set protocol (answer-time layout, `--inputs e2s-query`, `--deleted-cards neighbour`, FSRS-6 benchmark test reviews built with `rwkv/find_equalize_test_reviews.process` on the converted users): review-weighted LogLoss curve 0.3345 and instant 0.3237, against 0.3014 and 0.2780 on the 732 set. Per-user median curve 0.344 vs 0.307. Different users, so this is no accuracy comparison; the run only shows that the converted data scores end to end without errors. About 2,900 review-evaluations/s on 2 threads.
 
+## Build 2026-11-29 (four folders, review-level dedup)
+
+`data/donations-20261129` (and `-answer-time`), from the 359 collections of the four folders, Fushi included
+(0 read errors), 562 s, peak 3.9 GB:
+
+| Source | Users | Unique reviews (union) | After review-level dedup | Reviews kept |
+|---|---:|---:|---:|---:|
+| campaign | 107 | 25,865,338 | 25,850,735 | 23,804,249 |
+| LMSherlock | 109 | 17,411,459 | 17,406,695 | 16,797,423 |
+| Expertium | 57 | 9,055,647 | 9,048,439 | 8,529,036 |
+| Fushi | 24 | 1,088,810 | 1,088,680 | 1,079,467 |
+| **total** | **297** | **53,421,254** | **53,394,549** | **50,210,175** |
+
+- 305 donor groups; 8 have no answered review. 297 users, ids 1,000,001 to 1,000,297 (renumbered from the 11-26/27 builds).
+- Review-level dedup (rule 9): 10,260 inherited copies across donors, 9,385 near-duplicates, 7,060 whole-second
+  copies; the total equals the inventory's published `reviews_after_review_dedup`. 115 rows dated before 2006 dropped (rule 7).
+- **Count check**: the union count equals `merge_group`'s for all 305 donors (0 mismatches). **Loader check**: 5 users
+  build their features with `get_rwkv_data`.
+
 ## Privacy
 
 - The donation folders are opened read-only. Packages are extracted, read and deleted one at a time in a temp folder outside the repository; the per-file arrays live there too and the whole folder is deleted at the end (`--keep-scratch` keeps it, for debugging only).
 - The output holds no donor name, file name, deck name or note text: ids, ratings, times and the source label only. `sources.parquet` and `summary.json` are local data like the rest of `data/`.
-- Source labels (campaign / LMSherlock / Expertium) are the folder a donor's reviews mostly came from; a donor is never labelled by name.
+- Source labels (campaign / LMSherlock / Expertium / Fushi) are the folder a donor's reviews mostly came from; a donor is never labelled by name.
 - Never commit `data/donations-*`; published pages show aggregates only (`scripts/publish_donations_page.py`). Never read the live Anki profile folder (`%APPDATA%\Anki2`).
 
 ## Rerun
@@ -100,6 +124,6 @@ OMP_NUM_THREADS=4 .venv/Scripts/python -X utf8 scripts/donations_to_dataset.py \
     --out data/donations-YYYYMMDD --answer-time-out data/donations-YYYYMMDD-answer-time --validate 5
 ```
 
-`--folder` (repeatable) and `--source-labels` replace the three default folders and their labels. The output folders must be new or empty. The process runs at below-normal priority with at most 4 threads per library; memory stays well below 6 GB (one collection at a time in pass 1, one donor at a time in pass 2; review ids as numpy arrays).
+`--folder` (repeatable) and `--source-labels` replace the four default folders (campaign, LMSherlock, Expertium, Fushi; the same as `scripts/publish_donations_page.py`, Fushi added 11-29) and their labels. The output folders must be new or empty. The process runs at below-normal priority with at most 4 threads per library; memory stays well below 6 GB (one collection at a time in pass 1, one donor at a time in pass 2; review ids as numpy arrays).
 
 Validation built in: the per-donor union count must equal `donor_inventory.merge_group`'s count (`count_check`), and `--validate N` builds the training features of N users (spread over sizes) with `rwkv.data_processing.get_rwkv_data` (`loader_check`).
