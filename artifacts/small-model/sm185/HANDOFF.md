@@ -1,6 +1,6 @@
 # Small cool-down with session inputs (SM185): handoff
 
-Status: two-head arm DONE 2026-11-29 06:21, verdict GO for Small two-head (SM118) (instant -0.549% / -0.535%, curve -0.034% / -0.037%); `RESULT.md` written. Instant-Only arm: see the line below.
+Status: two-head arm DONE 2026-11-29 06:21, verdict GO for Small two-head (SM118) (instant -0.549% / -0.535%, curve -0.034% / -0.037%); `RESULT.md` written. Instant-Only arm (Small Instant-Only (SM113), `sm185-io-ses`) RELAUNCHED Sun 11-29 06:31 with `BUDGET_TOTAL=1600` (hidden via WMI, wrapper pid 53920; the two-head steps were skipped as done, its read-out `SM185 TH` was rewritten with 757 GPU minutes). First ticket: trainer smoke of `sm185-io-ses-p1` (06:32), then its own G0 (`sm185-io-ctlcheck` to 400 users, log line `G0 control reproduction`), then pass 1 (~340 min), pass 2 (~340 min), 732-set scoring of `sm113-io-release` and the arm (~25 min); decisive scoring only if minutes fit. ETA: G0 about 07:00, pass 1 ends about 13:00, pass 2 about 19:00, `SM185 IO` / `SM185 DONE` about 19:30 Sun 11-29. If the IO G0 fails the chain is not run (log `Instant-Only chain not run (its G0 failed ...)`). Stop with `touch gpu/STOP`; resume by the same relaunch command with `export BUDGET_TOTAL=1600;`. Read-out of the IO chain: same steps as below (`SM185 IO` pattern in the log; check `grep -E 'SM185 (IO|DONE|STOP)'`).
 
 ## Done
 
