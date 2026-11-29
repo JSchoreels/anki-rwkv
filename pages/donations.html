@@ -16,6 +16,10 @@
   .goal .t { font-weight: 600; }
   .goal .p { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
   .meter { position: relative; height: 12px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 8px 0 6px; }
+  .bar2 { display: grid; grid-template-columns: 5.5em 1fr; align-items: center; gap: 8px; }
+  .bar2 .bl { font-size: 13px; color: var(--muted); }
+  .bar2 .meter { margin: 4px 0; height: 10px; }
+  .meter.reviews i { background: var(--c-accepted); }
   .meter i { display: block; height: 100%; min-width: 3px; background: var(--accent); border-radius: 99px; }
   .goal .sub { font-size: 14px; color: var(--muted); margin: 2px 0 0; font-variant-numeric: tabular-nums; }
   .goal .sub b { color: var(--ink); font-weight: 600; }
@@ -85,7 +89,7 @@
   <section class="panel" id="sec-goals">
     <div class="panel-head"><h2>Milestones</h2></div>
     <div id="goals"></div>
-    <p class="muted">Bars show the lower of users and reviews. *LogLoss relative to a model trained with today&rsquo;s recipe, measured by training the Tiny model from scratch without a teacher on matching numbers of users of the 10k dataset.</p>
+    <p class="muted">A milestone is reached when both bars are full. *LogLoss relative to a model trained with today&rsquo;s recipe, measured by training the Tiny model from scratch without a teacher on matching numbers of users of the 10k dataset.</p>
   </section>
 
   <section class="panel" id="sec-history" hidden>
@@ -155,9 +159,13 @@
       const acc = x.train_users
         ? (x.accuracy_estimate_pct != null ? `&asymp;${x.accuracy_estimate_pct}% of today&rsquo;s accuracy*` : 'accuracy estimate: measuring*')
         : '';
-      el.innerHTML = `<div class="l1"><span class="t">${x.name || x.label}${x.provisional ? ' <span class="muted">(user count may change)</span>' : ''}</span><span class="p">${pct(x.progress_pct)}</span></div>`
+      el.innerHTML = `<div class="l1"><span class="t">${x.name || x.label}${x.provisional ? ' <span class="muted">(user count may change)</span>' : ''}</span><span class="p">${pct(x.users_pct)} users &middot; ${pct(x.reviews_pct)} reviews</span></div>`
         + `<p class="sub">${x.unlocks || ''} &middot; ${split}${acc ? ` &middot; ${acc}` : ''}</p>`
-        + `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w.toFixed(2)}" aria-label="${x.name || x.label}"><i style="width:${w}%"></i></div>`
+        + ['users', 'reviews'].map((k) => {
+          const v = Math.max(0, Math.min(100, x[`${k}_pct`]));
+          return `<div class="bar2"><span class="bl">${k === 'users' ? 'Users' : 'Reviews'}</span>`
+            + `<div class="meter ${k}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v.toFixed(2)}" aria-label="${x.name || x.label}, ${k}"><i style="width:${v}%"></i></div></div>`;
+        }).join('')
         + (done
           ? `<p class="sub">Reached.</p>`
           : `<p class="sub">users ${fmt(donors)} / ${fmt(x.users_target)} (${pct(x.users_pct)}) &middot; reviews ${mill(Math.max(0, x.reviews_target - x.reviews_needed))} / ${mill(x.reviews_target)} (${pct(x.reviews_pct)})</p>`
