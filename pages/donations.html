@@ -66,6 +66,7 @@
     <div class="card"><div class="k">Unique reviews</div><div class="v" id="c-reviews">&ndash;</div><div class="s" id="c-reviews-s"></div><div class="s" id="c-reviews-d"></div></div>
     <div class="card big"><div class="k">Of the 10k dataset&rsquo;s reviews</div><div class="v" id="c-pct">&ndash;</div><div class="s" id="c-pct-s"></div></div>
     <div class="card"><div class="k">Of its users</div><div class="v" id="c-users">&ndash;</div><div class="s" id="c-users-s"></div></div>
+    <div class="card" id="c-eta-card" hidden><div class="k">Next milestone</div><div class="v" id="c-eta">&ndash;</div><div class="s" id="c-eta-s"></div></div>
     <div class="card" id="c-rate-card" hidden><div class="k">Reviews received</div><div class="v" id="c-rate">&ndash;</div><div class="s" id="c-rate-s"></div></div>
   </section>
 
@@ -159,9 +160,11 @@
         + `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w.toFixed(2)}" aria-label="${x.name || x.label}"><i style="width:${w}%"></i></div>`
         + (done
           ? `<p class="sub">Reached.</p>`
-          : `<p class="sub">users ${fmt(donors)} / ${fmt(x.users_target)} (${pct(x.users_pct)}) &middot; reviews ${mill(Math.max(0, x.reviews_target - x.reviews_needed))} / ${mill(x.reviews_target)} (${pct(x.reviews_pct)})</p>`);
+          : `<p class="sub">users ${fmt(donors)} / ${fmt(x.users_target)} (${pct(x.users_pct)}) &middot; reviews ${mill(Math.max(0, x.reviews_target - x.reviews_needed))} / ${mill(x.reviews_target)} (${pct(x.reviews_pct)})</p>`
+            + `<p class="sub eta" id="eta-${x.id}"></p>`);
       return el;
     }));
+    fillEta();
 
     const b = a.donors_by_reviews, max = Math.max(1, ...Object.values(b));
     const box = $('buckets');
@@ -248,6 +251,37 @@
   }
   fetch('data/donations-history.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).then(renderHistory).catch(() => {});
 
+  // ETA per milestone at the current pace: a milestone needs both its users and its reviews, so the slower one decides
+  let PACE = null;
+  function etaDays(x) {
+    if (!PACE) return null;
+    const needU = Math.max(0, x.users_target - PACE.donors), needR = Math.max(0, x.reviews_target - PACE.reviews);
+    if (needU === 0 && needR === 0) return 0;
+    const tu = needU ? (PACE.donorsPerDay > 0 ? needU / PACE.donorsPerDay : Infinity) : 0;
+    const tr = needR ? (PACE.reviewsPerDay > 0 ? needR / PACE.reviewsPerDay : Infinity) : 0;
+    return Math.max(tu, tr);
+  }
+  const etaText = (t) => {
+    if (!isFinite(t)) return 'no ETA yet at the current pace';
+    const date = new Date(Date.now() + t * 86400000).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    const span = t < 60 ? `${Math.ceil(t)} days` : t < 730 ? `${(t / 30.4).toFixed(1)} months` : `${(t / 365).toFixed(1)} years`;
+    return `ETA ~${span} (${date}) at the current pace`;
+  };
+  function fillEta() {
+    if (!PACE) return;
+    let next = null;
+    PACE.goals.forEach((x) => {
+      const t = etaDays(x), el = $(`eta-${x.id}`);
+      if (el && t > 0) el.textContent = etaText(t);
+      if (t > 0 && (!next || t < next.t)) next = { x, t };
+    });
+    if (next) {
+      $('c-eta').textContent = isFinite(next.t) ? `~${next.t < 60 ? Math.ceil(next.t) + ' days' : (next.t / 30.4).toFixed(1) + ' months'}` : 'n/a';
+      $('c-eta-s').textContent = `to ${next.x.name} at ${fmt(PACE.donorsPerDay)} donors/day`;
+      $('c-eta-card').hidden = false;
+    }
+  }
+
   // reviews per day since the first recorded point, with and without the one-shot bulk shares (LMSherlock, Expertium)
   Promise.all([
     fetch('data/donations-history.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])),
@@ -262,6 +296,15 @@
     $('c-rate').textContent = `${mill(gained / days)}/day`;
     $('c-rate-s').textContent = `${mill(Math.max(0, gained - oneShot) / days)}/day without LMSherlock & Expertium`;
     $('c-rate-card').hidden = false;
+    // pace for ETAs: the ongoing flow only (the one-shot LMSherlock and Expertium shares will not repeat)
+    const ds = a.donors_by_source || {};
+    const oneShotDonors = (ds.LMSherlock || 0) + (ds.Expertium || 0);
+    PACE = {
+      donorsPerDay: Math.max(0, a.donors_with_reviews - h[0].donors - oneShotDonors) / days,
+      reviewsPerDay: Math.max(0, gained - oneShot) / days,
+      goals: (d.goals && d.goals.goals) || [], donors: a.donors_with_reviews, reviews: a.reviews_unique,
+    };
+    fillEta();
   }).catch(() => {});
 
   fetch('data/donations.json', { cache: 'no-store' })
