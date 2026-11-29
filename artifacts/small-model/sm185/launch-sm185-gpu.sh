@@ -235,16 +235,24 @@ else
   g0 io || die "G0 training (Instant-Only)"
   G0IO=$(g0_result io)
   log "G0 control reproduction (Instant-Only): $G0IO"
-  if [ "$G0IO" != pass ]; then
+  if [ "$G0IO" != pass ] && [ "$CONTROL_ARM" != 1 ]; then
     log "Instant-Only chain not run (its G0 failed: check-ctl-io-sm185.json)"
   else
     train sm185-io-ses-p1 session $MIN_PASS || die "train sm185-io-ses-p1"
     pass2 io ses session || die "pass 2 of sm185-io-ses"
-    score 732 sm113-io-release "$REL_IO" "" 25 || die "scoring sm113-io-release on the 732 set"
+    if [ "$G0IO" != pass ]; then   # G0 failed + CONTROL_ARM=1: the matched control arm (same run tree, flag unset)
+      [ "$DRYRUN" = 1 ] || [ -f "$RS/sm185-io-ctl-p1/decay.json" ] || "$PY" -X utf8 "$PREP" p1 --chain io --arm ctl --root "$R" >> "$LOG" 2>&1 || die "prepare sm185-io-ctl-p1"
+      train sm185-io-ctl-p1 "" $MIN_PASS || die "train sm185-io-ctl-p1"
+      pass2 io ctl "" || die "pass 2 of sm185-io-ctl"
+      CIO=sm185-io-ctl; CIOP=$(arm_end io ctl)
+    else
+      CIO=sm113-io-release; CIOP=$REL_IO
+    fi
+    score 732 $CIO "$CIOP" "" 25 || die "scoring $CIO on the 732 set"
     score 732 sm185-io-ses "$(arm_end io ses)" session 25 || die "scoring sm185-io-ses on the 732 set"
     U=$(used_minutes)
     if [ "$DRYRUN" = 1 ] || [ $(( U + IO_DEC_EST )) -le "$BUDGET_TOTAL" ]; then
-      score decisive sm113-io-release "$REL_IO" "" 35 || die "scoring sm113-io-release on the decisive users"
+      score decisive $CIO "$CIOP" "" 35 || die "scoring $CIO on the decisive users"
       score decisive sm185-io-ses "$(arm_end io ses)" session 35 || die "scoring sm185-io-ses on the decisive users"
     else
       log "Instant-Only decisive scoring skipped (budget: $U GPU minutes used + $IO_DEC_EST > $BUDGET_TOTAL)"
