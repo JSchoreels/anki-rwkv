@@ -1,0 +1,403 @@
+{
+ "models": {
+  "sm183-th-ses": {
+   "name": "six-layer Tiny two-head with session inputs (SM183)",
+   "release": "six-layer Tiny two-head (SM130)",
+   "format": "T24",
+   "size": "Tiny",
+   "ceiling": 1.0,
+   "big": "Big two-head (SM91s2)",
+   "a_vs_release_at_format": {
+    "curve": {
+     "value": -0.028,
+     "ci": [
+      -0.046,
+      -0.008
+     ],
+     "new": 0.303426,
+     "ref": 0.303511
+    },
+    "instant": {
+     "value": -0.496,
+     "ci": [
+      -0.576,
+      -0.418
+     ],
+     "new": 0.278888,
+     "ref": 0.280279
+    },
+    "users": 723
+   },
+   "b_own_format_cost": {
+    "curve": {
+     "value": 0.041,
+     "ci": [
+      0.032,
+      0.049
+     ],
+     "new": 0.303426,
+     "ref": 0.303303
+    },
+    "instant": {
+     "value": 0.077,
+     "ci": [
+      0.07,
+      0.084
+     ],
+     "new": 0.278888,
+     "ref": 0.278674
+    },
+    "users": 723
+   },
+   "release_format_cost": {
+    "curve": {
+     "value": 0.04,
+     "ci": [
+      0.031,
+      0.048
+     ],
+     "new": 0.303511,
+     "ref": 0.30339
+    },
+    "instant": {
+     "value": 0.074,
+     "ci": [
+      0.067,
+      0.082
+     ],
+     "new": 0.280279,
+     "ref": 0.280071
+    },
+    "users": 723
+   },
+   "budget_vs_big_int8": {
+    "curve": {
+     "value": 0.694,
+     "ci": [
+      0.521,
+      0.868
+     ],
+     "new": 0.301749,
+     "ref": 0.299671
+    },
+    "instant": {
+     "value": 0.248,
+     "ci": [
+      0.149,
+      0.339
+     ],
+     "new": 0.27667,
+     "ref": 0.275985
+    },
+    "users": 718
+   },
+   "report_new_vs_release_at_ref": {
+    "curve": {
+     "value": -0.029,
+     "ci": [
+      -0.047,
+      -0.008
+     ],
+     "new": 0.303303,
+     "ref": 0.30339
+    },
+    "instant": {
+     "value": -0.499,
+     "ci": [
+      -0.578,
+      -0.42
+     ],
+     "new": 0.278674,
+     "ref": 0.280071
+    },
+    "users": 723
+   },
+   "report_release_format_vs_big_int8": {
+    "curve": {
+     "value": 0.722,
+     "ci": [
+      0.548,
+      0.899
+     ],
+     "new": 0.301833,
+     "ref": 0.299671
+    },
+    "instant": {
+     "value": 0.746,
+     "ci": [
+      0.693,
+      0.802
+     ],
+     "new": 0.278045,
+     "ref": 0.275985
+    },
+    "users": 718
+   },
+   "nonfinite_users": [],
+   "rule1_budget": {
+    "curve": true,
+    "instant": true
+   },
+   "rule2_format_cost_growth": {
+    "curve": 0.0010000000000000009,
+    "instant": 0.0030000000000000027
+   },
+   "rule2_ok": {
+    "curve": true,
+    "instant": true
+   },
+   "gain_kept": {
+    "curve": false,
+    "instant": true
+   },
+   "verdict": "FITS"
+  },
+  "sm183-io-ses": {
+   "name": "six-layer Tiny Instant-Only with session inputs (SM183)",
+   "release": "six-layer Tiny Instant-Only (SM130)",
+   "format": "T24",
+   "size": "Tiny",
+   "ceiling": 1.0,
+   "big": "Big Instant-Only (SM99)",
+   "a_vs_release_at_format": {
+    "instant": {
+     "value": -0.591,
+     "ci": [
+      -0.703,
+      -0.486
+     ],
+     "new": 0.278108,
+     "ref": 0.279763
+    },
+    "users": 723
+   },
+   "b_own_format_cost": {
+    "instant": {
+     "value": 0.087,
+     "ci": [
+      0.079,
+      0.096
+     ],
+     "new": 0.278108,
+     "ref": 0.277866
+    },
+    "users": 723
+   },
+   "release_format_cost": {
+    "instant": {
+     "value": 0.09,
+     "ci": [
+      0.082,
+      0.099
+     ],
+     "new": 0.279763,
+     "ref": 0.279512
+    },
+    "users": 723
+   },
+   "budget_vs_big_int8": {
+    "instant": {
+     "value": 0.076,
+     "ci": [
+      -0.047,
+      0.188
+     ],
+     "new": 0.275901,
+     "ref": 0.27569
+    },
+    "users": 718
+   },
+   "report_new_vs_release_at_ref": {
+    "instant": {
+     "value": -0.589,
+     "ci": [
+      -0.699,
+      -0.484
+     ],
+     "new": 0.277866,
+     "ref": 0.279512
+    },
+    "users": 723
+   },
+   "report_release_format_vs_big_int8": {
+    "instant": {
+     "value": 0.668,
+     "ci": [
+      0.619,
+      0.717
+     ],
+     "new": 0.277531,
+     "ref": 0.27569
+    },
+    "users": 718
+   },
+   "nonfinite_users": [],
+   "rule1_budget": {
+    "instant": true
+   },
+   "rule2_format_cost_growth": {
+    "instant": -0.0030000000000000027
+   },
+   "rule2_ok": {
+    "instant": true
+   },
+   "gain_kept": {
+    "instant": true
+   },
+   "verdict": "FITS"
+  },
+  "sm185-th-ses": {
+   "name": "Small two-head with session inputs (SM185)",
+   "release": "Small two-head (SM118)",
+   "format": "F6",
+   "size": "Small",
+   "ceiling": 0.5,
+   "big": "Big two-head (SM91s2)",
+   "a_vs_release_at_format": {
+    "curve": {
+     "value": -0.032,
+     "ci": [
+      -0.054,
+      -0.013
+     ],
+     "new": 0.301986,
+     "ref": 0.302081
+    },
+    "instant": {
+     "value": -0.555,
+     "ci": [
+      -0.656,
+      -0.458
+     ],
+     "new": 0.277248,
+     "ref": 0.278795
+    },
+    "users": 723
+   },
+   "b_own_format_cost": {
+    "curve": {
+     "value": 0.035,
+     "ci": [
+      0.027,
+      0.043
+     ],
+     "new": 0.301986,
+     "ref": 0.301879
+    },
+    "instant": {
+     "value": 0.055,
+     "ci": [
+      0.05,
+      0.061
+     ],
+     "new": 0.277248,
+     "ref": 0.277095
+    },
+    "users": 723
+   },
+   "release_format_cost": {
+    "curve": {
+     "value": 0.033,
+     "ci": [
+      0.026,
+      0.04
+     ],
+     "new": 0.302081,
+     "ref": 0.301981
+    },
+    "instant": {
+     "value": 0.061,
+     "ci": [
+      0.056,
+      0.066
+     ],
+     "new": 0.278795,
+     "ref": 0.278625
+    },
+    "users": 723
+   },
+   "budget_vs_big_int8": {
+    "curve": {
+     "value": 0.214,
+     "ci": [
+      0.057,
+      0.372
+     ],
+     "new": 0.300312,
+     "ref": 0.299671
+    },
+    "instant": {
+     "value": -0.342,
+     "ci": [
+      -0.447,
+      -0.252
+     ],
+     "new": 0.275041,
+     "ref": 0.275985
+    },
+    "users": 718
+   },
+   "report_new_vs_release_at_ref": {
+    "curve": {
+     "value": -0.034,
+     "ci": [
+      -0.06,
+      -0.014
+     ],
+     "new": 0.301879,
+     "ref": 0.301981
+    },
+    "instant": {
+     "value": -0.549,
+     "ci": [
+      -0.65,
+      -0.453
+     ],
+     "new": 0.277095,
+     "ref": 0.278625
+    },
+    "users": 723
+   },
+   "report_release_format_vs_big_int8": {
+    "curve": {
+     "value": 0.246,
+     "ci": [
+      0.088,
+      0.409
+     ],
+     "new": 0.300407,
+     "ref": 0.299671
+    },
+    "instant": {
+     "value": 0.211,
+     "ci": [
+      0.185,
+      0.238
+     ],
+     "new": 0.276568,
+     "ref": 0.275985
+    },
+    "users": 718
+   },
+   "nonfinite_users": [],
+   "rule1_budget": {
+    "curve": true,
+    "instant": true
+   },
+   "rule2_format_cost_growth": {
+    "curve": 0.0020000000000000018,
+    "instant": -0.005999999999999998
+   },
+   "rule2_ok": {
+    "curve": true,
+    "instant": true
+   },
+   "gain_kept": {
+    "curve": false,
+    "instant": true
+   },
+   "verdict": "FITS"
+  }
+ },
+ "pending": false
+}

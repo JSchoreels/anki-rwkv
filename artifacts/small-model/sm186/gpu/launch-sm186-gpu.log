@@ -4,3 +4,23 @@
 [2026-11-29 07:33:51] exit 1: GPU smoke (3 users: release at T24 / F6, new models at REF and the shipped format)
 [2026-11-29 07:33:51] STOP: smoke scoring failed (see C:/Users/jonat/workspace/wt/sm186/artifacts/small-model/sm186/gpu/smoke.out)
 [2026-11-29 07:33:51] SM186 STOP
+[2026-11-29 07:35:46] launch (DRYRUN=0)
+[2026-11-29 07:35:46] commit f169a629, run tree 2bf73744
+[2026-11-29 07:35:46] ticket: GPU smoke (3 users: release at T24 / F6, new models at REF and the shipped format) (expected 6 min)
+[2026-11-29 07:36:35] exit 0: GPU smoke (3 users: release at T24 / F6, new models at REF and the shipped format)
+{"checks": [{"label": "sm130-th-dec2ep32k-t91s2/w8+lr2.16.4q8x8@e2s-query", "vs": "sm130-th-dec2ep32k-t91s2/w8+lr2.16.4q8x8@e2s-query", "ok": true, "worst": 0.0}, {"label": "sm118-e26-dec2ep32k-t91s2/w8+lr2.16.4q6x8@e2s-query", "vs": "sm118-e26-dec2ep32k-t91s2/w8+lr2.16.4q6x8@e2s-query", "ok": true, "worst": 0.0}, {"label": "sm183-th-ses/w8+s8hx8@e2s-query", "vs": "sm183-th-ses/w8+s8hx8@e2s-query", "ok": true, "worst": 0.0}, {"label": "sm185-th-ses/w8+s8hx8@e2s-query", "vs": "sm185-th-ses/w8+s8hx8@e2s-query", "ok": true, "worst": 0.0}, {"label": "sm183-th-ses/w8+lr2.16.4q8x8@e2s-query", "ok": true, "why": "finite rows at the shipped format"}, {"label": "sm185-th-ses/w8+lr2.16.4q6x8@e2s-query", "ok": true, "why": "finite rows at the shipped format"}], "ok": true}
+[2026-11-29 07:36:36] smoke OK
+[2026-11-29 07:36:37] ticket: scoring sm183-th-ses at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 20 min)
+[2026-11-29 07:49:26] exit 0: scoring sm183-th-ses at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[2026-11-29 07:49:26] sm183-th-ses: 723 users scored at w8+lr2.16.4q8x8 (target 723)
+[2026-11-29 07:49:27] ticket: scoring sm183-io-ses at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 20 min)
+[2026-11-29 08:02:11] exit 0: scoring sm183-io-ses at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[2026-11-29 08:02:11] sm183-io-ses: 723 users scored at w8+lr2.16.4q8x8 (target 723)
+[2026-11-29 08:02:11] ticket: scoring sm185-th-ses at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 25 min)
+[2026-11-29 08:17:52] exit 0: scoring sm185-th-ses at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[2026-11-29 08:17:52] sm185-th-ses: 722 users scored at w8+lr2.16.4q6x8 (target 723)
+[2026-11-29 08:17:52] ticket: scoring sm185-th-ses at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 25 min)
+[2026-11-29 08:18:23] exit 0: scoring sm185-th-ses at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92
+[2026-11-29 08:18:23] sm185-th-ses: 723 users scored at w8+lr2.16.4q6x8 (target 723)
+[2026-11-29 08:18:26] report exit 0 (0 decided, 2 pending)
+[2026-11-29 08:18:26] SM186 DONE

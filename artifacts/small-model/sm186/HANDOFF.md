@@ -1,6 +1,6 @@
 # Session models at shipped formats (SM186): handoff
 
-Status: RUNNING since 07:35 Sun 11-29 (relaunch after the first smoke stopped on the missing int6 codec; see design.md "Amendment").
+Status: DONE 08:18 Sun 11-29, read out (RESULT.md): all three models FIT at the shipped formats. Original run notes below.
 Launcher hidden via WMI (wrapper pid 41112). Tickets: GPU smoke (~3 min), then 732-set scoring of `sm183-th-ses` at T24,
 `sm183-io-ses` at T24, `sm185-th-ses` at F6 (~15-25 min each), then the CPU read-out. ETA `SM186 DONE` about 08:45.
 
