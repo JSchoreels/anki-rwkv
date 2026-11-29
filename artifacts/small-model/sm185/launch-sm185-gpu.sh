@@ -198,6 +198,7 @@ log "launch (DRYRUN=$DRYRUN)"
 log "commit $(git -C "$S" rev-parse --short HEAD | tr -d '\r'), run tree $RUN_COMMIT, GPU minutes so far $(used_minutes), budget $BUDGET_TOTAL"
 SCORE_FLAGS="--inputs e2s-query --split-existing --deleted-cards neighbour --nonfinite-rows --prior-buckets $EDGES"
 
+if [ "${SKIP_TH:-0}" != 1 ]; then   # SKIP_TH=1: the two-head steps are done (read-out written 11-29 06:32)
 # 1. trainer smoke of the two-head session arm
 smoke sm185-th-ses-p1 session || die "smoke"
 # 2. G0: SM118's pass 1 reproduced in the run tree (flag unset) to its 400-user snapshot, compared bit for bit
@@ -226,6 +227,7 @@ score decisive $CTH "$CTHP" "" 35 || die "scoring $CTH on the decisive users"
 score decisive sm185-th-ses "$(arm_end th ses)" session 35 || die "scoring sm185-th-ses on the decisive users"
 read_out
 log "SM185 TH read-out written ($(used_minutes) GPU minutes so far)"
+fi
 # 5. Instant-Only chain, only if the budget allows (minutes used + IO_EST <= BUDGET_TOTAL) or it already started
 U=$(used_minutes)
 if [ "$DRYRUN" != 1 ] && [ $(( U + IO_EST )) -gt "$BUDGET_TOTAL" ] && [ ! -e "$G/g0-io-done" ]; then
