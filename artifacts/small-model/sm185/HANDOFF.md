@@ -1,6 +1,6 @@
 # Small cool-down with session inputs (SM185): handoff
 
-Status: RUNNING since 2026-11-28 17:44 (hidden via WMI, wrapper pid 45128). Ticket 001868 (two-head trainer smoke) passed 17:44 (2 updates, 11.6 s); ticket 001869 (G0: `sm185-th-ctlcheck` to 400 users) started 17:44:29.
+Status: two-head arm DONE 2026-11-29 06:21, verdict GO for Small two-head (SM118) (instant -0.549% / -0.535%, curve -0.034% / -0.037%); `RESULT.md` written. Instant-Only arm: see the line below.
 
 ## Done
 

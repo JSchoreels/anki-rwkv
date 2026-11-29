@@ -1,0 +1,27 @@
+[2026-11-28 17:44:13] launch (DRYRUN=0)
+[2026-11-28 17:44:15] commit d01e7522, run tree cd220759, GPU minutes so far 0, budget 960
+[2026-11-28 17:44:28] smoke sm185-th-ses-p1: {"smoke": "sm185-th-ses-p1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 11.6}
+[2026-11-28 17:44:29] train: sm185-th-ctlcheck (SM179_INPUTS=unset, expected ~25 min, until users-00400)
+[2026-11-28 18:03:34] snapshot stop of sm185-th-ctlcheck (reached users-00400)
+[2026-11-28 18:04:05] exit 1: train sm185-th-ctlcheck
+[2026-11-28 18:04:06] G0 control reproduction: pass (the release models are the controls)
+[2026-11-28 18:04:06] train: sm185-th-ses-p1 (SM179_INPUTS=session, expected ~360 min)
+[2026-11-28 23:41:40] exit 0: train sm185-th-ses-p1
+[2026-11-28 23:41:40] sm185-th-ses-p1 complete: 581,942,724 reviews, 337.0 min, 28,777 reviews/s, peak allocated 7,442 MiB, reserved 12,894 MiB, process tree RSS 12,063 MiB, update offset end 596106, trained 90aa2d780229
+[2026-11-28 23:41:44] train: sm185-th-ses-p2 (SM179_INPUTS=session, expected ~360 min)
+[2026-11-29 05:20:20] exit 0: train sm185-th-ses-p2
+[2026-11-29 05:20:20] sm185-th-ses-p2 complete: 581,942,724 reviews, 338.1 min, 28,684 reviews/s, peak allocated 7,454 MiB, reserved 12,954 MiB, process tree RSS 12,173 MiB, update offset end 618184, trained 5fe1a1548426
+[2026-11-29 05:32:13] sm118-th-release (732): 723 users scored (target 723)
+[2026-11-29 05:43:57] sm185-th-ses (732): 722 users scored (target 723)
+[2026-11-29 05:44:26] sm185-th-ses (732): 723 users scored (target 723)
+[2026-11-29 06:01:01] sm118-th-release (decisive): 760 users scored (target 765)
+[2026-11-29 06:01:40] sm118-th-release (decisive): 761 users scored (target 765)
+[2026-11-29 06:02:11] sm118-th-release (decisive): 761 users scored (target 765)
+[2026-11-29 06:19:11] sm185-th-ses (decisive): 760 users scored (target 765)
+[2026-11-29 06:19:50] sm185-th-ses (decisive): 761 users scored (target 765)
+[2026-11-29 06:20:19] sm185-th-ses (decisive): 761 users scored (target 765)
+[2026-11-29 06:21:42] report exit 0 (0 decided, 2 pending): **Small two-head (SM118): GO** 
+[2026-11-29 06:21:42] SM185 TH read-out written (756 GPU minutes so far)
+[2026-11-29 06:21:42] Instant-Only chain not run (budget: 756 GPU minutes used + 740 estimated > 960; follow-up with BUDGET_TOTAL=<minutes>, main session's OK)
+[2026-11-29 06:21:43] GPU minutes used: 756
+[2026-11-29 06:21:43] SM185 DONE
