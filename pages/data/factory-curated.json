@@ -2573,7 +2573,7 @@
     "Small cool-down with session inputs (SM185): "
    ],
    "what": "Small cool-down with session inputs (SM185): the exact release cool-down of Small two-head (SM118) repeated with the six session inputs, as SM183 did for Tiny; the release model is the control after a bit-for-bit check of the recipe; the Small Instant-Only (SM113) counterpart is prepared but needs about 12 more GPU hours",
-   "when": "Launched 17:55 Sat 11-28; two-head result about 07:30 Sun 11-29 (about 13 GPU hours)",
+   "when": "Launched 17:55 Sat 11-28; two-head result 06:21 Sun 11-29: go, &minus;0.55% instant; the Small Instant-Only cool-down follows (about 12 more GPU hours)",
    "decides": "Whether Small with session inputs beats the release Small enough to ship (go: instant at least 0.05% better, CI below 0, curve not worse by more than 0.05%)",
    "state": "running",
    "started_at": "2026-11-28T17:55+01:00"
@@ -3939,6 +3939,50 @@
   "s-w64kd-gate-ctx2048c-dec8-1ep/w8+s8"
  ],
  "results": [
+  {
+   "date": "11-29",
+   "kind": "gpu",
+   "id": "SM185",
+   "track": "small model",
+   "name": "Small cool-down with session inputs (SM185): the exact release cool-down of Small two-head (SM118) repeated with the six session inputs; the release model is the control after a bit-for-bit check of the recipe",
+   "eval": "GPU, about 12.6 hours; 732 set (723 users) and 761 held-out users, int8 card states, show-time inputs, paired user bootstrap 95%; AUC report-only.",
+   "fork": "Nothing changed in the fork yet",
+   "takeaway": "<strong>Session inputs make Small clearly better too:</strong> &minus;0.55% instant LogLoss (&minus;0.54% on 761 more users) and &minus;0.03% curve, with within-user instant AUC up about 0.27%; slightly more than Tiny gained.",
+   "inputs": "show-time",
+   "started_at": "2026-11-28T17:55+01:00",
+   "ended_at": "2026-11-29T06:21+01:00",
+   "gpu_minutes": 756,
+   "cpu_minutes": 30,
+   "tickets": 10,
+   "detail": {
+    "verdict": "Go for Small two-head (SM118); the Small Instant-Only counterpart runs next. Branch sm185 (sm185-result.md). Scored with int8 card states.",
+    "table": {
+     "head": [
+      "Set",
+      "Curve [95% CI]",
+      "Instant [95% CI]",
+      "Instant within-user AUC"
+     ],
+     "rows": [
+      [
+       "732 set",
+       "&minus;0.034% [&minus;0.060, &minus;0.014]",
+       "<strong>&minus;0.549%</strong> [&minus;0.650, &minus;0.453]",
+       "0.8437 &rarr; 0.8459"
+      ],
+      [
+       "761 more users",
+       "&minus;0.037% [&minus;0.051, &minus;0.025]",
+       "<strong>&minus;0.535%</strong> [&minus;0.678, &minus;0.430]",
+       ""
+      ]
+     ]
+    },
+    "notes": [
+     "Same training speed as the release recipe."
+    ]
+   }
+  },
   {
    "date": "11-28",
    "kind": "gpu",
