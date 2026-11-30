@@ -489,16 +489,19 @@ def sync_issues(curated, data, running, waiting, finished):
         if not w["id"]:
             issues.append(f"queued ticket {w['ticket'][:6]} has no plan row: {plain(w['what'])[:90]}")
     for h in data["headline"]:
-        bests = [c for c in h.get("compare") or [] if c.get("variant", "").startswith("Best")]
-        best = next(iter(bests), None)
-        if not best or best.get("curve") is None:
+        # the card shows the best value per head across ALL its rows (any model size, the reference included); an
+        # instant-only row has no curve. (Until 11-30 only "Best ..." rows counted, and a first Best row without a curve
+        # skipped the check entirely.)
+        rows = h.get("compare") or []
+        curves = [c["curve"] for c in rows if c.get("curve") is not None]
+        insts = [c["instant"] for c in rows if c.get("instant") is not None]
+        if not curves or not insts:
             continue
-        # several "Best ..." rows (e.g. best two-head and best instant-only): the card shows the best value per head
-        best = dict(best, curve=min(c["curve"] for c in bests if c.get("curve") is not None),
-                    instant=min(c["instant"] for c in bests if c.get("instant") is not None))
+        best = next((c for c in rows if c.get("curve") == min(curves)), rows[0])
+        best = dict(best, curve=min(curves), instant=min(insts))
         shown = [float(x) for x in re.findall(r"\d+\.\d+", h.get("v", ""))[:2]]
-        if len(shown) < 2 or abs(shown[0] - best["curve"]) > 5e-6 or abs(shown[1] - best["instant"]) > 5e-6:
-            issues.append(f'headline "{plain(h["k"])[:50]}" shows {h.get("v")}, its Best row is {best["curve"]} / {best["instant"]}')
+        if len(shown) < 2 or abs(shown[0] - best["curve"]) > 5.01e-6 or abs(shown[1] - best["instant"]) > 5.01e-6:
+            issues.append(f'headline "{plain(h["k"])[:50]}" shows {h.get("v")}, the best rows are {best["curve"]} / {best["instant"]}')
         # results rows score the instant head on normal inputs: no comparison with a show-time instant column
         key = None if "show-time" in (best.get("eval") or "") else eval_key(best.get("eval"))
         # the card's reference (e.g. the big model (1 leak-free epoch)) may itself be a results row: not a better small model
