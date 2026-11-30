@@ -1,6 +1,6 @@
 # Top-down write-back to card and note states (SM189): handoff
 
-Status: LAUNCHED Mon 2026-11-30 (see the first lines of the log), hidden via WMI; waiting for SM188's launcher to log `SM188 DONE` (expected 13:30-16:00 Tue 12-01). Design pre-registered in `design.md` (idea and code: Logic, Anki RWKV Discord; ported from `Logiquo/anki-rwkv@e3ea08ff`).
+Status: LAUNCHED Mon 2026-11-30 23:00 hidden via WMI (outer pid 47964), commit `820c149f`; waiting for SM188's launcher to log `SM188 DONE` (expected 13:30-16:00 Tue 12-01). Design pre-registered in `design.md` (idea and code: Logic, Anki RWKV Discord; ported from `Logiquo/anki-rwkv@e3ea08ff`).
 
 ## Done
 
