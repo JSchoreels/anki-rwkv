@@ -30,3 +30,24 @@ The honest range for "same memorized, less work" is between the comparison with 
 - Cards never answered after the cut-off by users with at least a year of later data are treated as deleted or suspended after their last SM-2 answer, in both arms.
 - Memorized is flat in DR near the top, so the equal-memorized matching amplifies small memorized differences into large workload differences.
 - The DR grid floor is 0.70; users at the floor have ratios that are upper bounds.
+
+## Second view: FSRS at the same retention as SM-2 (added 11-30)
+
+Question from the user: equal memorized lets FSRS pick a lower retention at review time (about 0.84 against SM-2's
+87.7%), so what if FSRS instead matched SM-2's retention? Here each user's FSRS desired retention is chosen so that
+FSRS's simulated retention on review answers equals the reference retention (interpolated on the same per-user
+desired-retention grid as the main result, `per_user.jsonl.gz`; users whose retention falls outside the grid's range
+are left out).
+
+| matched to | users | workload ratio FSRS / SM-2 [95% CI] (median) | memorized ratio [95% CI] (median) | users with less work | users with more memorized |
+|---|---|---|---|---|---|
+| actual retention (no mitigation) | 3,095 | 1.011 [1.002, 1.020] (0.966) | 1.052 [1.049, 1.056] (1.024) | 61% | 89% |
+| actual retention (split-half mitigation) | 3,177 | 1.009 [0.996, 1.024] (0.957) | 1.051 [1.047, 1.055] (1.019) | 64% | 86% |
+| simulated SM-2 replay retention (no mitigation) | 3,219 | 1.022 [1.018, 1.026] (1.013) | 1.012 [1.011, 1.012] (1.007) | 40% | 79% |
+| simulated SM-2 replay retention (split-half mitigation) | 3,258 | 1.020 [1.014, 1.025] (1.015) | 1.011 [1.010, 1.012] (1.005) | 40% | 77% |
+
+At the same retention FSRS does about the same amount of work (1% to 2% more on average) and memorizes 1% to 5% more.
+The 9% to 16% saving of the main result therefore comes from FSRS spreading recall more evenly: at equal memorized
+(the same cards, so the same average recall over time) it reviews each card near one target instead of keeping easy
+cards near certain recall and letting hard ones drop, and that lets it review at a lower retention for the same
+memorized total. Computed by `retention_match.py`.
