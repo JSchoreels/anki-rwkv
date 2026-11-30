@@ -3939,6 +3939,7 @@
   "s-w64kd-gate-ctx2048c-dec8-1ep/w8+s8"
  ],
  "results": [
+  {"date": "11-30", "kind": "gpu", "id": "SM185", "track": "small model", "name": "Small Instant-Only cool-down with session inputs (SM185): the release cool-down of Small Instant-Only (SM113) repeated with the six session inputs, against a control arm trained the same way without them (the release recipe did not reproduce bit for bit in the run tree)", "eval": "GPU, about 24 hours (two arms of two passes); 732 set (723 users) and 761 held-out users, int8 card states, show-time inputs, paired user bootstrap 95%; AUC report-only.", "fork": "Nothing changed in the fork yet: the session inputs must first be computed there", "takeaway": "<strong>Session inputs help Small Instant-Only the most so far:</strong> &minus;0.62% instant LogLoss (&minus;0.60% on 761 more users), within-user instant AUC up about 0.3%, at the same training speed. All four small models now gain 0.5&ndash;0.6% on the instant head.", "inputs": "show-time", "started_at": "2026-11-29T10:48+01:00", "ended_at": "2026-11-30T10:21+01:00", "gpu_minutes": 1431, "cpu_minutes": 20, "tickets": 12, "detail": {"verdict": "Go for Small Instant-Only (SM113). The control is a matched arm (same tree, data order and seed, flag off) because the release pass did not reproduce bit for bit. Branch sm185 (sm185-result.md).", "table": {"head": ["Set", "Instant [95% CI]", "Instant within-user AUC"], "rows": [["732 set", "<strong>&minus;0.619%</strong> [&minus;0.743, &minus;0.505]", "0.8447 &rarr; 0.8472"], ["761 more users", "<strong>&minus;0.595%</strong> [&minus;0.758, &minus;0.476]", "0.8425 &rarr; 0.8452"]]}, "notes": ["An Instant-Only model trains its curve head with weight 0, so its curve number (+0.018%) is not used.", "Training speed: about 28,700 to 28,860 reviews/s per pass for both arms (the release passes ran at about 20,200 reviews/s on an older tree)."]}},
   {
    "date": "11-29",
    "kind": "gpu",
@@ -4002,7 +4003,7 @@
    "cpu_minutes": 30,
    "tickets": 10,
    "detail": {
-    "verdict": "Go for Small two-head (SM118); the Small Instant-Only counterpart runs next. Branch sm185 (sm185-result.md). Scored with int8 card states.",
+    "verdict": "Go for Small two-head (SM118). The Small Instant-Only counterpart ran next: go too (row above). Branch sm185 (sm185-result.md). Scored with int8 card states.",
     "table": {
      "head": [
       "Set",

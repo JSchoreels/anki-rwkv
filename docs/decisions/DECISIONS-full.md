@@ -13,6 +13,33 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1130-02 - Next screen: Big two-head cool-down with session inputs (SM187) (Agent)
+
+- **Decision:** repeat the Big two-head model's last training step (the show-time big model (SM91s2): one labels-only
+  epoch from the leak-free big model (SM72)) with the six session inputs, against the release step as control after a
+  bit-for-bit recipe check, or a matched control arm in the same tree if that check fails.
+- **Why:** session inputs gave -0.50% to -0.62% instant LogLoss on all four small models (SM183, SM185) and the gains
+  survive the shipped formats (SM186); Small two-head with session inputs now beats Big at int8 on the instant head,
+  so the next family needs Big with the same inputs. Follows the user's 11-27 request to keep exploring LogLoss features.
+- **Scope:** Big two-head only; Big Instant-Only (SM99) follows if this is a go. Budget cap ~30 GPU h, else stop
+  after the design and ask.
+- **Undo:** touch the launcher's STOP file; nothing ships from this experiment without a release decision.
+- **Status:** design and launch in progress (branch sm187).
+
+### D-1130-01 - Small Instant-Only with session inputs: go (SM185) (Agent)
+
+- **Decision:** the session inputs are a go for Small Instant-Only (SM113) and join the next family's recipe for all
+  small models.
+- **Evidence:** branch sm185 (`sm185-result.md`): 732 set (723 users) instant -0.619% [-0.743, -0.505], 761 more users
+  -0.595% [-0.758, -0.476]; within-user instant AUC 0.8447 -> 0.8472 (report only). Control: a matched arm in the
+  same run tree (same data order and seed, flag off), because the release pass did not reproduce bit for bit (G0
+  failed); the user approved the control arm on 11-29. The curve number (+0.018%) is not used: Instant-Only models train
+  the curve head with weight 0. Speed equal between arms (~28,700-28,860 reviews/s per pass); ~24 GPU h.
+- **Scope:** recipe only; nothing changes in the fork until the session inputs are computed there (Rust feature
+  builder with parity tests) and a family release is decided.
+- **Undo:** keep the release Small Instant-Only (SM113).
+- **Status:** done.
+
 ### D-1129-02 - Review-level dedup of the donations, Fushi in the converter (You)
 - **Decision (user request):** `scripts/review_dedup.py` removes review-level duplicates after the donors' exact-id
   union: (a) the same answer second, rating and duration in two donors, counted once when the pair shares an
