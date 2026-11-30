@@ -50,6 +50,12 @@
   .src-legend .sw.s2 { background: var(--c-fastmode); }
   .src-legend .sw.s3 { background: var(--c-stack_candidate); }
   #sec-sources a { color: var(--accent); }
+  .hist-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; }
+  .hist-hint { margin: 0; }
+  #hist-zoom .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #hist-svg { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  #hist-svg #hist-hit { cursor: crosshair; }
+  #hist-read { font-variant-numeric: tabular-nums; min-height: 1.4em; }
   @media (max-width: 700px) {
     .facts { grid-template-columns: minmax(0, 1fr); } .cards .card .v { white-space: normal; }
     /* bars: label and number on one line, the bar full width below */
@@ -104,7 +110,9 @@
   <section class="panel" id="sec-history" hidden>
     <div class="panel-head"><h2>Progress over time (unique reviews &middot; donors)</h2></div>
     <p class="muted">The one-off shares of LMSherlock and Expertium are counted from the first day, so the slope shows the ongoing rate of new submissions.</p>
+    <div class="hist-bar"><span id="hist-zoom" class="legend"><button class="chip" data-span="0">All</button><button class="chip" data-span="604800000">7 days</button><button class="chip" data-span="259200000">3 days</button><button class="chip" data-span="86400000">24 h</button></span><span class="muted hist-hint">Drag across the chart to zoom &middot; double-click to reset</span></div>
     <div id="history"></div>
+    <p class="muted" id="hist-read" aria-live="polite"></p>
   </section>
 
   <section class="panel" id="sec-sources" hidden>
@@ -244,29 +252,106 @@
   }
 
   const short = (n) => (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(Math.round(n)));
-  function renderHistory(h) {
+  // progress chart with zoom: preset ranges, drag across the plot to zoom into a window, double-click (or All) to reset;
+  // hovering shows the nearest refresh. Zoomed views fit the y axis to the visible data so the slope is readable.
+  let HIST = null, VIEW = null;
+  let HW = 720, HH = 220;
+  const HL = 60, HR = 16, HT = 12, HB = 34, MIN_SPAN = 30 * 60000;
+  const when = (t) => new Date(t).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+  function renderHistory() {
+    const h = HIST;
     if (!Array.isArray(h) || h.length < 2) return;
-    const W = 720, H = 200, L = 56, R = 16, T = 12, B = 28;
-    const ts = h.map((p) => new Date(p.t).getTime()), ys = h.map((p) => p.reviews);
-    const t0 = Math.min(...ts), t1 = Math.max(...ts), ymax = Math.max(...ys) * 1.1;
-    const x = (t) => L + ((t - t0) / Math.max(1, t1 - t0)) * (W - L - R);
-    const y = (v) => H - B - (v / ymax) * (H - T - B);
+    // draw at the box's real width so labels keep their size on phones
+    HW = Math.max(300, Math.min(720, $('history').clientWidth || 720)); HH = HW < 520 ? 200 : 220;
+    const ts = h.map((p) => new Date(p.t).getTime());
+    const a0 = ts[0], a1 = ts[ts.length - 1];
+    const [t0, t1] = VIEW || [a0, a1];
+    // keep the last point before the window (the step line holds its value) and the first one after it
+    let i0 = 0; while (i0 + 1 < h.length && ts[i0 + 1] <= t0) i0++;
+    let i1 = h.length - 1; while (i1 > 0 && ts[i1 - 1] >= t1) i1--;
+    const vis = h.slice(i0, i1 + 1), vts = ts.slice(i0, i1 + 1), vy = vis.map((p) => p.reviews);
+    let ylo = 0, yhi = Math.max(...vy) * 1.1;
+    if (VIEW) {
+      const lo = Math.min(...vy), hi = Math.max(...vy), pad = Math.max((hi - lo) * 0.12, hi * 0.002);
+      ylo = Math.max(0, lo - pad); yhi = hi + pad;
+    }
+    const x = (t) => HL + ((t - t0) / Math.max(1, t1 - t0)) * (HW - HL - HR);
+    const y = (v) => HH - HB - ((v - ylo) / (yhi - ylo)) * (HH - HT - HB);
     let path = '';
-    h.forEach((p, i) => {  // step line: totals hold until the next refresh
-      const px = x(ts[i]).toFixed(1), py = y(p.reviews).toFixed(1);
+    vis.forEach((p, i) => {  // step line: totals hold until the next refresh
+      const px = x(vts[i]).toFixed(1), py = y(p.reviews).toFixed(1);
       path += i === 0 ? `M${px},${py}` : `H${px}V${py}`;
     });
-    const dots = h.map((p, i) => `<circle cx="${x(ts[i]).toFixed(1)}" cy="${y(p.reviews).toFixed(1)}" r="3.5" fill="var(--accent)"><title>${new Date(p.t).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}: ${mill(p.reviews)} reviews, ${p.donors} donors</title></circle>`).join('');
+    const inView = vis.map((p, i) => [p, vts[i]]).filter(([, t]) => t >= t0 && t <= t1);
+    const r = inView.length > 80 ? 2.2 : 3.5;
+    const dots = inView.map(([p, t]) => `<circle cx="${x(t).toFixed(1)}" cy="${y(p.reviews).toFixed(1)}" r="${r}" fill="var(--accent)"/>`).join('');
+    const span = yhi - ylo, dec = span < 2e5 ? 3 : span < 2e6 ? 2 : span < 2e7 ? 1 : 0;
+    const ylab = (v) => (v >= 1e6 ? (v / 1e6).toFixed(dec) + 'M' : short(v));
+    const yt = VIEW ? [0, 1 / 3, 2 / 3, 1].map((f) => ylo + f * (yhi - ylo)) : [0, 0.5, 1].map((f) => (f * yhi) / 1.1);
+    const yticks = yt.map((v) => `<line x1="${HL}" x2="${HW - HR}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--grid)"/>`
+      + `<text x="${HL - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--muted)">${ylab(v)}</text>`).join('');
+    const tspan = t1 - t0, withTime = tspan <= 3 * 86400000;
+    const xl = (t) => new Date(t).toLocaleString('en-US', withTime
+      ? { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false } : { month: 'short', day: 'numeric' });
+    const nx = window.innerWidth < 520 ? 3 : 5;
+    const xticks = Array.from({ length: nx }, (_, k) => t0 + (k / (nx - 1)) * tspan).map((t, k) =>
+      `<text x="${x(t).toFixed(1)}" y="${HH - 10}" font-size="12" fill="var(--muted)" text-anchor="${k === 0 ? 'start' : k === nx - 1 ? 'end' : 'middle'}">${xl(t)}</text>`).join('');
+    $('history').innerHTML = `<svg id="hist-svg" viewBox="0 0 ${HW} ${HH}" width="100%" role="img" aria-label="Unique donated reviews over time">`
+      + `<defs><clipPath id="hist-clip"><rect x="${HL}" y="0" width="${HW - HL - HR}" height="${HH - HB + 4}"/></clipPath></defs>`
+      + `${yticks}<line x1="${HL}" x2="${HW - HR}" y1="${HH - HB}" y2="${HH - HB}" stroke="var(--line)"/>${xticks}`
+      + `<g clip-path="url(#hist-clip)"><path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>${dots}</g>`
+      + `<line id="hist-cross" y1="${HT}" y2="${HH - HB}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>`
+      + `<circle id="hist-hot" r="5.5" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>`
+      + `<rect id="hist-brush" y="${HT}" height="${HH - HT - HB}" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" visibility="hidden"/>`
+      + `<rect id="hist-hit" x="${HL}" y="0" width="${HW - HL - HR}" height="${HH - HB}" fill="transparent"/></svg>`;
     const last = h[h.length - 1];
-    const ticks = [0, 0.5, 1].map((f) => `<text x="${L - 8}" y="${(y(f * ymax / 1.1) + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--muted)">${short(f * ymax / 1.1)}</text>`).join('');
-    const dl = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    $('history').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Unique donated reviews over time">`
-      + `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>${ticks}`
-      + `<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>${dots}`
-      + `<text x="${L}" y="${H - 8}" font-size="12" fill="var(--muted)">${dl(t0)}</text>`
-      + `<text x="${W - R}" y="${H - 8}" font-size="12" fill="var(--muted)" text-anchor="end">${dl(t1)} &middot; ${mill(last.reviews)} &middot; ${last.donors} donors</text></svg>`;
+    const idle = `${VIEW ? `${xl(t0)} → ${xl(t1)} · ` : ''}latest ${mill(last.reviews)} reviews · ${last.donors} donors`;
+    $('hist-read').textContent = idle;
+    document.querySelectorAll('#hist-zoom .chip').forEach((b) => {
+      const s = +b.dataset.span;
+      b.classList.toggle('on', s ? !!VIEW && Math.abs(VIEW[1] - VIEW[0] - s) < 60000 && VIEW[1] === a1 : !VIEW);
+    });
+    const svg = $('hist-svg'), hit = $('hist-hit'), cross = $('hist-cross'), hot = $('hist-hot'), brush = $('hist-brush');
+    const sx = (ev) => { const b = svg.getBoundingClientRect(); return Math.min(HW - HR, Math.max(HL, ((ev.clientX - b.left) / b.width) * HW)); };
+    const tx = (px) => t0 + ((px - HL) / (HW - HL - HR)) * tspan;
+    let drag = null;
+    hit.addEventListener('pointerdown', (ev) => { drag = sx(ev); hit.setPointerCapture(ev.pointerId); });
+    hit.addEventListener('pointermove', (ev) => {
+      const px = sx(ev);
+      if (drag !== null && Math.abs(px - drag) > 3) {
+        brush.setAttribute('x', Math.min(px, drag)); brush.setAttribute('width', Math.abs(px - drag)); brush.setAttribute('visibility', 'visible');
+        $('hist-read').textContent = `${xl(tx(Math.min(px, drag)))} → ${xl(tx(Math.max(px, drag)))} · release to zoom`;
+        return;
+      }
+      if (!inView.length) return;
+      const t = tx(px);
+      const [p, pt] = inView.reduce((b, c) => (Math.abs(c[1] - t) < Math.abs(b[1] - t) ? c : b));
+      cross.setAttribute('x1', x(pt)); cross.setAttribute('x2', x(pt)); cross.setAttribute('visibility', 'visible');
+      hot.setAttribute('cx', x(pt)); hot.setAttribute('cy', y(p.reviews)); hot.setAttribute('visibility', 'visible');
+      $('hist-read').textContent = `${when(pt)} · ${mill(p.reviews)} reviews · ${p.donors} donors`;
+    });
+    hit.addEventListener('pointerup', (ev) => {
+      if (drag === null) return;
+      const px = sx(ev), a = tx(Math.min(px, drag)), b = tx(Math.max(px, drag)), wide = Math.abs(px - drag) > 8;
+      drag = null;
+      brush.setAttribute('visibility', 'hidden');
+      if (wide && b - a >= MIN_SPAN) { VIEW = [a, b]; renderHistory(); }
+    });
+    hit.addEventListener('pointercancel', () => { drag = null; brush.setAttribute('visibility', 'hidden'); });
+    hit.addEventListener('pointerleave', () => {
+      if (drag !== null) return;
+      cross.setAttribute('visibility', 'hidden'); hot.setAttribute('visibility', 'hidden'); $('hist-read').textContent = idle;
+    });
+    hit.addEventListener('dblclick', () => { VIEW = null; renderHistory(); });
     $('sec-history').hidden = false;
   }
+  document.querySelectorAll('#hist-zoom .chip').forEach((b) => b.addEventListener('click', () => {
+    if (!HIST || HIST.length < 2) return;
+    const s = +b.dataset.span, a0 = new Date(HIST[0].t).getTime(), a1 = new Date(HIST[HIST.length - 1].t).getTime();
+    VIEW = s && a1 - s > a0 ? [a1 - s, a1] : null;
+    renderHistory();
+  }));
+  window.addEventListener('resize', () => { if (HIST) renderHistory(); });
   // The one-off shares (LMSherlock's collections and Expertium's survey) arrived in bulk on 11-26; the chart counts them
   // from the first point so its slope shows the ongoing rate of new submissions.
   const ONE_OFF_ARRIVAL = { LMSherlock: '2026-11-26T10:31', Expertium: '2026-11-26T11:50' };
@@ -283,7 +368,7 @@
       });
       return q;
     });
-    renderHistory(adj);
+    HIST = adj; renderHistory();
   }).catch(() => {});
 
   // ETA per milestone at the current pace: a milestone needs both its users and its reviews, so the slower one decides
