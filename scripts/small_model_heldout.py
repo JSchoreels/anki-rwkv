@@ -617,6 +617,12 @@ def main():
             # CPU: the Hooks path (reference WKV + shift gather); CUDA: the eager model's state-VQ slots (SM44)
             layout = (state_vq.install(model) if cpu and not args.emulate_gpu_path
                       else state_vq.install_scoring(model))
+            if os.environ.get("SM189_WRITERS"):   # SM189 top-down write-back (opt-in; unset = this scorer unchanged)
+                if cpu and not args.emulate_gpu_path:
+                    raise SystemExit("SM189_WRITERS: the GPU scoring path only (on CPU add --emulate-gpu-path)")
+                from expertium.model import sm189_writeback
+                print(f"[small-model] SM189 {sm189_writeback.install_scorer(model, os.environ['SM189_WRITERS'])}",
+                      flush=True)
         return (kind, model.to(device), base, cq.linear_weight_names(base)), layout
 
     from scripts import state_lowrank
