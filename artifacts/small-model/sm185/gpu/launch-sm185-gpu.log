@@ -82,3 +82,49 @@
 [2026-11-29 10:48:08] commit b562f7d1, run tree cd220759, GPU minutes so far 777, budget 2400
 [2026-11-29 10:48:08] G0 control reproduction (Instant-Only): fail
 [2026-11-29 10:48:09] train: sm185-io-ses-p1 (SM179_INPUTS=session, expected ~360 min)
+[2026-11-29 16:26:16] exit 0: train sm185-io-ses-p1
+[2026-11-29 16:26:16] sm185-io-ses-p1 complete: 581,942,724 reviews, 337.7 min, 28,719 reviews/s, peak allocated 7,442 MiB, reserved 12,894 MiB, process tree RSS 12,339 MiB, update offset end 794808, trained e6d7fd6f8a50
+[sm185-prepare] p2 sm185-io-ses-p2: 8,000 users, 581,942,724 reviews, from sm185-io-ses-p1 master e33901c4ce5c, update offset 794808, lr_resume {"total_reviews": 1163885448, "reviews_offset": 581942724}
+{"folders": {"sm185-io-ctlcheck": {"chain": "io", "arm": "ctlcheck", "pass": 1, "inputs": "(unset)", "users": 8000, "reviews": 581942724}, "sm185-io-ses-p1": {"chain": "io", "arm": "ses", "pass": 1, "inputs": "session", "users": 8000, "reviews": 581942724}, "sm185-io-ses-p2": {"chain": "io", "arm": "ses", "pass": 2, "inputs": "session", "users": 8000, "reviews": 581942724}, "sm185-th-ctlcheck": {"chain": "th", "arm": "ctlcheck", "pass": 1, "inputs": "(unset)", "users": 8000, "reviews": 581942724}, "sm185-th-ses-p1": {"chain": "th", "arm": "ses", "pass": 1, "inputs": "session", "users": 8000, "reviews": 581942724}, "sm185-th-ses-p2": {"chain": "th", "arm": "ses", "pass": 2, "inputs": "session", "users": 8000, "reviews": 581942724}}, "ok": true, "problems": [], "warnings": []}
+[2026-11-29 16:26:22] train: sm185-io-ses-p2 (SM179_INPUTS=session, expected ~360 min)
+[2026-11-29 22:03:59] exit 0: train sm185-io-ses-p2
+[2026-11-29 22:03:59] sm185-io-ses-p2 complete: 581,942,724 reviews, 337.0 min, 28,780 reviews/s, peak allocated 7,454 MiB, reserved 12,954 MiB, process tree RSS 12,220 MiB, update offset end 816886, trained 2806520615a5
+[sm185-prepare] sm185-io-ctl-p1: 8,000 users, 581,942,724 reviews, inputs (unset), start master.pth of E89-F65e-F77a, lr_resume {"total_reviews": 1163885448, "reviews_offset": 0, "segment": true}
+[2026-11-29 22:04:03] train: sm185-io-ctl-p1 (SM179_INPUTS=unset, expected ~360 min)
+[2026-11-30 03:41:11] exit 0: train sm185-io-ctl-p1
+[2026-11-30 03:41:11] sm185-io-ctl-p1 complete: 581,942,724 reviews, 336.5 min, 28,825 reviews/s, peak allocated 7,428 MiB, reserved 12,840 MiB, process tree RSS 11,180 MiB, update offset end 794808, trained 1cdd169a0bd2
+[sm185-prepare] p2 sm185-io-ctl-p2: 8,000 users, 581,942,724 reviews, from sm185-io-ctl-p1 master 0053a00dfb74, update offset 794808, lr_resume {"total_reviews": 1163885448, "reviews_offset": 581942724}
+{"folders": {"sm185-io-ctl-p1": {"chain": "io", "arm": "ctl", "pass": 1, "inputs": "(unset)", "users": 8000, "reviews": 581942724}, "sm185-io-ctl-p2": {"chain": "io", "arm": "ctl", "pass": 2, "inputs": "(unset)", "users": 8000, "reviews": 581942724}, "sm185-io-ctlcheck": {"chain": "io", "arm": "ctlcheck", "pass": 1, "inputs": "(unset)", "users": 8000, "reviews": 581942724}, "sm185-io-ses-p1": {"chain": "io", "arm": "ses", "pass": 1, "inputs": "session", "users": 8000, "reviews": 581942724}, "sm185-io-ses-p2": {"chain": "io", "arm": "ses", "pass": 2, "inputs": "session", "users": 8000, "reviews": 581942724}, "sm185-th-ctlcheck": {"chain": "th", "arm": "ctlcheck", "pass": 1, "inputs": "(unset)", "users": 8000, "reviews": 581942724}, "sm185-th-ses-p1": {"chain": "th", "arm": "ses", "pass": 1, "inputs": "session", "users": 8000, "reviews": 581942724}, "sm185-th-ses-p2": {"chain": "th", "arm": "ses", "pass": 2, "inputs": "session", "users": 8000, "reviews": 581942724}}, "ok": true, "problems": [], "warnings": []}
+[2026-11-30 03:41:17] train: sm185-io-ctl-p2 (SM179_INPUTS=unset, expected ~360 min)
+[2026-11-30 09:17:54] exit 0: train sm185-io-ctl-p2
+[2026-11-30 09:17:54] sm185-io-ctl-p2 complete: 581,942,724 reviews, 336.1 min, 28,859 reviews/s, peak allocated 7,438 MiB, reserved 12,902 MiB, process tree RSS 11,307 MiB, update offset end 816886, trained e3d78e8b5b52
+[2026-11-30 09:17:55] ticket: scoring sm185-io-ctl (REF, inputs none, dump) on the 732 set, pass 1, cap 0.8 (expected 25 min)
+[2026-11-30 09:29:57] exit 0: scoring sm185-io-ctl (REF, inputs none, dump) on the 732 set, pass 1, cap 0.8
+[2026-11-30 09:29:58] sm185-io-ctl (732): 723 users scored (target 723)
+[2026-11-30 09:29:58] ticket: scoring sm185-io-ses (REF, inputs session, dump) on the 732 set, pass 1, cap 0.8 (expected 25 min)
+[2026-11-30 09:41:57] exit 0: scoring sm185-io-ses (REF, inputs session, dump) on the 732 set, pass 1, cap 0.8
+[2026-11-30 09:41:57] sm185-io-ses (732): 722 users scored (target 723)
+[2026-11-30 09:41:57] ticket: scoring sm185-io-ses (REF, inputs session, dump) on the 732 set, pass 2, cap 0.92 (expected 25 min)
+[2026-11-30 09:42:28] exit 0: scoring sm185-io-ses (REF, inputs session, dump) on the 732 set, pass 2, cap 0.92
+[2026-11-30 09:42:28] sm185-io-ses (732): 723 users scored (target 723)
+[2026-11-30 09:42:29] ticket: scoring sm185-io-ctl (REF, inputs none, dump) on the decisive set, pass 1, cap 0.8 (expected 35 min)
+[2026-11-30 09:59:18] exit 0: scoring sm185-io-ctl (REF, inputs none, dump) on the decisive set, pass 1, cap 0.8
+[2026-11-30 09:59:18] sm185-io-ctl (decisive): 760 users scored (target 765)
+[2026-11-30 09:59:18] ticket: scoring sm185-io-ctl (REF, inputs none, dump) on the decisive set, pass 2, cap 0.92 (expected 35 min)
+[2026-11-30 09:59:57] exit 0: scoring sm185-io-ctl (REF, inputs none, dump) on the decisive set, pass 2, cap 0.92
+[2026-11-30 09:59:57] sm185-io-ctl (decisive): 761 users scored (target 765)
+[2026-11-30 09:59:58] ticket: scoring sm185-io-ctl (REF, inputs none, dump) on the decisive set, pass 3, cap 0.92 (expected 35 min)
+[2026-11-30 10:00:28] exit 0: scoring sm185-io-ctl (REF, inputs none, dump) on the decisive set, pass 3, cap 0.92
+[2026-11-30 10:00:28] sm185-io-ctl (decisive): 761 users scored (target 765)
+[2026-11-30 10:00:29] ticket: scoring sm185-io-ses (REF, inputs session, dump) on the decisive set, pass 1, cap 0.8 (expected 35 min)
+[2026-11-30 10:17:21] exit 0: scoring sm185-io-ses (REF, inputs session, dump) on the decisive set, pass 1, cap 0.8
+[2026-11-30 10:17:21] sm185-io-ses (decisive): 760 users scored (target 765)
+[2026-11-30 10:17:21] ticket: scoring sm185-io-ses (REF, inputs session, dump) on the decisive set, pass 2, cap 0.92 (expected 35 min)
+[2026-11-30 10:18:01] exit 0: scoring sm185-io-ses (REF, inputs session, dump) on the decisive set, pass 2, cap 0.92
+[2026-11-30 10:18:01] sm185-io-ses (decisive): 761 users scored (target 765)
+[2026-11-30 10:18:01] ticket: scoring sm185-io-ses (REF, inputs session, dump) on the decisive set, pass 3, cap 0.92 (expected 35 min)
+[2026-11-30 10:18:30] exit 0: scoring sm185-io-ses (REF, inputs session, dump) on the decisive set, pass 3, cap 0.92
+[2026-11-30 10:18:31] sm185-io-ses (decisive): 761 users scored (target 765)
+[2026-11-30 10:21:06] report exit 0 (0 decided, 2 pending): **Small two-head (SM118): GO** **Small Instant-Only (SM113): GO** 
+[2026-11-30 10:21:06] GPU minutes used: 2187
+[2026-11-30 10:21:06] SM185 DONE
