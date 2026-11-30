@@ -665,6 +665,18 @@ def main():
         from scripts.heldout_fast_metrics import metrics_arrays as bench_metrics
     scorer_mode = {"metrics": "dict" if args.legacy_metrics else "array", "lanes": n_lanes}
     env = lmdb.open(str(cc.RUN / "label-db"), readonly=True, lock=False, map_size=10_000_000_000)
+    # SM187: HELDOUT_EXTRA_LABEL_DB = a second label LMDB (same builder, rwkv/find_equalize_test_reviews.py), read only
+    # for users the run's label DB lacks (its train users, e.g. the Big decisive users); unset = as before
+    extra = os.environ.get("HELDOUT_EXTRA_LABEL_DB", "")
+    extra_env = lmdb.open(extra, readonly=True, lock=False, map_size=10_000_000_000) if extra else None
+
+    def user_labels(user):
+        with env.begin() as txn:
+            found = read_labels(txn, user)
+        if found is None and extra_env is not None:
+            with extra_env.begin() as txn:
+                found = read_labels(txn, user)
+        return found
     prov = process_provenance()
     print(f"[small-model] {len(users)} users, {len(todo)} to score, grid {grid}, scorer {scorer_mode}", flush=True)
     WindowBatches.window = args.window
@@ -893,8 +905,7 @@ def main():
             if time.perf_counter() - started > args.time_limit:
                 print(f"[small-model] time limit reached after {index} users", flush=True)
                 break
-            with env.begin() as txn:
-                labels = read_labels(txn, user)
+            labels = user_labels(user)
             write(user, *score_user(lanes[0], user, batch, error, prep_seconds, labels))
     else:
         import queue
@@ -927,8 +938,7 @@ def main():
                 if time.perf_counter() - started > args.time_limit:
                     print(f"[small-model] time limit reached after {index} users", flush=True)
                     break
-                with env.begin() as txn:
-                    labels = read_labels(txn, user)
+                labels = user_labels(user)
                 reviews = counts[str(user)]
                 collect(False)
                 # GPU memory: start a user only while the reviews in flight stay within the budget (a user above
