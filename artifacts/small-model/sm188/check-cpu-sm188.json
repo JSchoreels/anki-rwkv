@@ -1,0 +1,176 @@
+{
+ "trees": {
+  "source_tree": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm99",
+   "head": "739c09973871e0308e341523a081d80265f972e9",
+   "dirty": false
+  },
+  "run_tree": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm179-run",
+   "head": "cd22075923ab092adec4abf06cac141b235c0b1e",
+   "dirty": false
+  },
+  "scorer_tree": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm187-run",
+   "head": "05c20ad58fbfeedab951cd477a01c2b8d33de1ae",
+   "dirty": false
+  },
+  "scorer_base_tree": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm186-run",
+   "head": "2bf7374479d247ca7e1f094056bceefa32327dc5",
+   "dirty": false
+  }
+ },
+ "checks": {
+  "k1": {
+   "training_5001": {
+    "users": 5001,
+    "rows": 370299909,
+    "inversions": 0,
+    "users_with_inversions": [],
+    "failed": {},
+    "nonfinite": [],
+    "expected_users": 5001,
+    "ok": true
+   },
+   "set_732": {
+    "users": 723,
+    "rows": 42811256,
+    "inversions": 0,
+    "users_with_inversions": [],
+    "failed": {},
+    "nonfinite": [],
+    "expected_users": 723,
+    "ok": true
+   },
+   "decisive_big": {
+    "users": 765,
+    "rows": 44225797,
+    "inversions": 0,
+    "users_with_inversions": [],
+    "failed": {},
+    "nonfinite": [],
+    "expected_users": 765,
+    "ok": true
+   },
+   "ok": true,
+   "seconds": 164
+  },
+  "k2": {
+   "a_flag_off_equals_source_tree": {
+    "ok": true,
+    "tree": "C:\\Users\\jonat\\workspace\\wt\\sm99",
+    "updates": 9,
+    "equal_fields": [
+     "loss_hex",
+     "start_sha256",
+     "grad_sha256",
+     "start_width"
+    ],
+    "losses": [
+     0.806723,
+     1.311648,
+     0.996455,
+     0.731846,
+     0.147251,
+     0.474616,
+     1.455163,
+     1.213675,
+     1.006389
+    ]
+   },
+   "c_curve_weight_zero": {
+    "ok": true,
+    "zero_grad_tensors": [
+     "rwkv_modules.0.blocks.0.time_mixer.v_lora_simple.A.weight",
+     "rwkv_modules.0.blocks.0.time_mixer.v_lora_simple.B_and_lamb.bias",
+     "rwkv_modules.0.blocks.0.time_mixer.v_lora_simple.B_and_lamb.weight",
+     "rwkv_modules.1.blocks.0.time_mixer.v_lora_simple.A.weight",
+     "rwkv_modules.1.blocks.0.time_mixer.v_lora_simple.B_and_lamb.bias",
+     "rwkv_modules.1.blocks.0.time_mixer.v_lora_simple.B_and_lamb.weight",
+     "rwkv_modules.2.blocks.0.time_mixer.v_lora_simple.A.weight",
+     "rwkv_modules.2.blocks.0.time_mixer.v_lora_simple.B_and_lamb.bias",
+     "rwkv_modules.2.blocks.0.time_mixer.v_lora_simple.B_and_lamb.weight",
+     "rwkv_modules.3.blocks.0.time_mixer.v_lora_simple.A.weight",
+     "rwkv_modules.3.blocks.0.time_mixer.v_lora_simple.B_and_lamb.bias",
+     "rwkv_modules.3.blocks.0.time_mixer.v_lora_simple.B_and_lamb.weight",
+     "rwkv_modules.4.blocks.0.time_mixer.v_lora_simple.A.weight",
+     "rwkv_modules.4.blocks.0.time_mixer.v_lora_simple.B_and_lamb.bias",
+     "rwkv_modules.4.blocks.0.time_mixer.v_lora_simple.B_and_lamb.weight"
+    ]
+   },
+   "b_flag_on_step0": {
+    "ok": true,
+    "first_loss_rel_diff_vs_flag_off": 0.0,
+    "width": 98,
+    "losses": [
+     0.806723,
+     1.311652,
+     0.996452,
+     0.731814,
+     0.147263,
+     0.474625,
+     1.455171,
+     1.213685,
+     1.006379
+    ],
+    "flag_off_losses": [
+     0.806723,
+     1.311648,
+     0.996455,
+     0.731846,
+     0.147251,
+     0.474616,
+     1.455163,
+     1.213675,
+     1.006389
+    ],
+    "extra_grad_abs_sum": [
+     0.42955806851387024,
+     0.33270344138145447,
+     0.8405135869979858,
+     0.7439839839935303,
+     0.23479002714157104,
+     0.26022669672966003,
+     0.3406446874141693,
+     0.37680941820144653,
+     0.2902650535106659
+    ]
+   },
+   "ok": true,
+   "seconds": 277
+  },
+  "k3": {
+   "a_flag_unset_equals_base_tree": {
+    "ok": true,
+    "users": [
+     2388,
+     4676
+    ]
+   },
+   "b_flag_on_zero_columns_equals_a": {
+    "ok": true,
+    "max_abs_prediction_diff": 0.0,
+    "max_abs_logloss_diff": 0.0
+   },
+   "c_flag_on_random_columns_are_read": {
+    "ok": true,
+    "max_abs_prediction_diff_vs_b": 0.1083727478981018,
+    "logloss": {
+     "2388": {
+      "ahead": 0.126406,
+      "instant": 0.07147
+     },
+     "4676": {
+      "ahead": 0.061298,
+      "instant": 0.038617
+     }
+    }
+   },
+   "ok": true,
+   "seconds": 67
+  }
+ },
+ "all_ok": true,
+ "seconds": 508
+}
