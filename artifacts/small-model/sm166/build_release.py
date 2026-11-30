@@ -472,6 +472,7 @@ def main():
         shutil.copyfile(HERE / "package_files/reference/answer_time_numpy.py", pkg / "reference/answer_time_numpy.py")
         shutil.copyfile(HERE / "package_files/testvectors/check_time_vectors.py",
                         pkg / "testvectors/check_time_vectors.py")
+        shutil.copyfile(HERE / "package_files/reference/run_reference.py", pkg / "reference/run_reference.py")
         tv = out / "time-vectors" / p["key"]
         time_report = json.loads((tv / "time-vectors-report.json").read_text(encoding="utf-8"))
         if time_report["result"] != "PASS":
