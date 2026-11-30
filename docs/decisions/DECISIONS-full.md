@@ -24,7 +24,11 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 - **Scope:** Big two-head only; Big Instant-Only (SM99) follows if this is a go. Budget cap ~30 GPU h, else stop
   after the design and ask.
 - **Undo:** touch the launcher's STOP file; nothing ships from this experiment without a release decision.
-- **Status:** design and launch in progress (branch sm187).
+- **Held-out users:** SM185's 761 decisive users (ids 5000 and above) are all training users of the Big model, so
+  scoring Big on them would measure fit on its own training data; SM187 uses 765 users the Big model never saw
+  (ids below 5000, from the 2,225 pool, none in the 732 set; `users-decisive-big.json`).
+- **Status:** launched 10:49; the recipe check passed (the release step reproduced bit for bit), so the show-time big
+  model (SM91s2) is the control; about 14 GPU h, done about 01:00 Tue 12-01 (branch sm187, 9d5890cc).
 
 ### D-1130-01 - Small Instant-Only with session inputs: go (SM185) (Agent)
 

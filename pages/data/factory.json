@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-30T10:57:28+01:00",
- "updated": "2026-11-30 10:57",
- "material": "e3941886213453b1",
- "summary": "running 001906, finished 001905",
+ "generated_at": "2026-11-30T10:58:26+01:00",
+ "updated": "2026-11-30 10:58",
+ "material": "36b583b880259473",
+ "summary": "running 001906",
  "headline": [
   {
    "k": "Best, 732-user standard set, leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -658,7 +658,7 @@
    "kind": "gpu",
    "minutes": 1200,
    "what": "Big cool-down with session inputs (SM187): the Big two-head model&rsquo;s last training step (the show-time big model (SM91s2): one labels-only epoch from the leak-free big model (SM72)) repeated with the six session inputs; the release step is the control after a bit-for-bit check of the recipe, otherwise a matched control arm",
-   "when": "Launched Mon 11-30 late morning (recipe check first); ETA follows the design on branch sm187",
+   "when": "Launched 10:49 Mon 11-30; the recipe reproduced bit for bit (10:57), so the show-time big model (SM91s2) itself is the control; session epoch ends about 20:30, scoring on the 732 set and 765 held-out users the Big model never saw, done about 01:00 Tue 12-01 (about 14 GPU hours)",
    "decides": "Whether Big with session inputs keeps the Big model ahead of Small on the instant head (go: instant at least 0.05% better, CI below 0, curve not worse by more than 0.05%)",
    "state": "running",
    "started_at": "2026-11-30T10:49:09+01:00",

@@ -8,7 +8,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 - **Agent** - Small Instant-Only with session inputs (SM185): go, -0.62% instant (-0.60% on 761 more users) vs a
   matched control arm; all four small models now gain 0.5-0.6% instant. Session inputs join the next family's recipe.
 - **Agent** - Next screen: Big two-head cool-down with session inputs (SM187), so Big keeps its lead on both heads;
-  design and launch by a fresh agent, matched control arm pre-approved if the recipe check fails, stop above ~30 GPU h.
+  recipe reproduced bit for bit, so the release Big is the control; ~14 GPU h; held-out check on 765 users Big never
+  saw (the small models' 761 decisive users are Big training users).
 
 ## 2026-11-29
 
