@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-11-30
 
+- **Agent** - Best card on one scale (best-rescore): every model rescored on the same 716 users (the old card's 722
+  vs 723-user gap was one hard user); best now Big with session inputs (SM187) curve 0.29765 and Small Instant-Only with
+  session inputs (SM185) instant 0.27176. Big with session inputs (SM187): -0.61% instant on the 732 set (held-out
+  set rescoring after a 0-user bug); next: Big Instant-Only with session inputs (SM188).
 - **You** - SM-2 vs FSRS workload study (WL01, CPU): SM-2 era = reviews before 2022-09 (date label); 3,433 users.
   At equal memorized FSRS needs 9% to 16% fewer answers (0.909 vs simulated SM-2, 0.841 vs actual; DR ~0.84-0.90);
   19% of users hit the 0.70 floor. py-fsrs 6.3.4 installed outside the locked venv (user OK). Branch wl01, 675d81fe.

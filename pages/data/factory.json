@@ -1,99 +1,182 @@
 {
- "generated_at": "2026-11-30T18:42:11+01:00",
- "updated": "2026-11-30 18:42",
- "material": "d8752548671cd5b4",
- "summary": "idle, finished 001914",
+ "generated_at": "2026-11-30T20:30:34+01:00",
+ "updated": "2026-11-30 20:30",
+ "material": "ab253b48905759ce",
+ "summary": "idle",
  "headline": [
   {
-   "k": "Best, 732-user standard set, leak-free scoring, show-time inputs for both heads (curve / instant)",
-   "v": "0.29942 / 0.27589",
+   "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
+   "v": "0.29765 / 0.27176",
    "compare": [
     {
-     "variant": "Big model (1 leak-free epoch)",
-     "curve": 0.29958,
-     "instant": 0.277157,
-     "eval": "722 users (732 set), 30.13M reviews, leak-free; show-time inputs (curve and instant)",
+     "variant": "Big model (1 leak-free epoch) (SM72)",
+     "curve": 0.297868,
+     "instant": 0.274715,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
      "quant": "w8+s8",
      "ref": true,
-     "note": "Reference: the fork&rsquo;s original 2.76M-parameter RWKV + one epoch on leak-free inputs. Was the fork&rsquo;s &ldquo;Big&rdquo; size until 11-11 (replaced by the show-time big model (SM91s2)). Every % on this table is against this row, on show-time inputs",
-     "ships": "fork main until 11-11 (Big)",
-     "ships_pending": true
+     "note": "Reference: the fork&rsquo;s original 2.76M-parameter RWKV + one epoch on leak-free inputs. Every % on this table is against this row, on show-time inputs. All rows rescored on the same 716 users on 11-30 (best-rescore); the old card used 722 users and one hard user (353k reviews) moved every value by about 0.7%",
+     "ships": "fork main until 11-11 (Big)"
     },
     {
-     "variant": "Big model, retrained on show-time inputs: the show-time big model (SM91s2) (best big model)",
-     "curve": 0.299415,
-     "instant": 0.276183,
-     "eval": "722 users (732 set), 30.13M reviews, leak-free; show-time inputs (curve and instant)",
+     "variant": "Best curve model: Big cool-down with session inputs (SM187)",
+     "curve": 0.297654,
+     "instant": 0.27204,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
+     "quant": "w8+s8",
+     "date": "11-30",
+     "note": "The show-time big model (SM91s2)&rsquo;s last epoch repeated with the six session inputs: instant &minus;0.61% vs SM91s2 (732 set; held-out check pending). Candidate for the next family",
+     "ships": "not yet (next family candidate)"
+    },
+    {
+     "variant": "Best instant model: Small Instant-Only with session inputs (SM185)",
+     "curve": null,
+     "instant": 0.271761,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
+     "quant": "w8+s8",
+     "date": "11-30",
+     "note": "The release cool-down of Small Instant-Only (SM113) with the six session inputs: &minus;0.62% instant vs a matched control. Candidate for the next family",
+     "ships": "not yet (next family candidate)"
+    },
+    {
+     "variant": "Big two-head: the show-time big model (SM91s2)",
+     "curve": 0.297709,
+     "instant": 0.273709,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
      "quant": "w8+s8",
      "date": "11-03",
-     "note": "The big model (1 leak-free epoch) + one epoch trained on show-time inputs. Better on both heads on show-time inputs. In fork main as the &ldquo;Big&rdquo; size since 11-11 (SM107); the show-time instant-only big model (SM99) was trained on top of it",
-     "ships": "fork main &middot; Big"
+     "note": "In fork main as the &ldquo;Big&rdquo; size since 11-11 and in the RWKV family release",
+     "ships": "family release 11-28 &middot; Big"
     },
     {
-     "variant": "Best instant model: the show-time instant-only big model (SM99)",
+     "variant": "Big Instant-Only: the show-time instant-only big model (SM99)",
      "curve": null,
-     "instant": 0.275894,
-     "eval": "722 users (732 set), 30.13M reviews, leak-free; show-time inputs (curve and instant)",
+     "instant": 0.273413,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
      "quant": "w8+s8",
      "date": "11-12",
-     "note": "The show-time big model (SM91s2) + 2 instant-only epochs on show-time inputs; its curve head is untrained. &minus;0.108% vs the Small Instant-Only model (SM98) on show-time instant. Not in the fork yet: the Big Instant-Only model of the coming RWKV family release",
-     "ships": "not yet (family release)"
+     "note": "SM91s2 + 2 instant-only epochs; RWKV-Instant of the Big size",
+     "ships": "family release 11-28 &middot; Big"
     },
     {
-     "variant": "Best two-head small model: the show-time retrain of the default small model (SM92)",
-     "curve": 0.300356,
-     "instant": 0.276876,
-     "eval": "722 users (732 set), 30.13M reviews, leak-free; show-time inputs (curve and instant)",
+     "variant": "Small two-head (SM118)",
+     "curve": 0.298353,
+     "instant": 0.274132,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
      "quant": "w8+s8",
-     "date": "11-04",
-     "note": "The default small model (SM63) + 1 epoch and the same cool-down on show-time inputs. Against the default small model (SM63): curve a tie (&minus;0.02% [&minus;0.09, +0.09]), instant &minus;0.30% [&minus;0.40, &minus;0.23]. The best single model for both heads, so in fork main (11-11, no release) it is the one model a profile runs with &ldquo;Use one model for RWKV&rdquo; and both schedulers",
-     "ships": "fork main &middot; one-model choice",
-     "ships_pending": true
+     "date": "11-15",
+     "note": "Release cool-down of the Small size",
+     "ships": "family release 11-28 &middot; Small"
     },
     {
-     "variant": "Shipped curve model: the default small model, 25 epochs (SM63)",
-     "curve": 0.300414,
-     "instant": 0.277718,
-     "eval": "722 users (732 set), 30.13M reviews, leak-free; show-time inputs (curve and instant)",
-     "quant": "w8+s8",
-     "date": "10-30",
-     "note": "The fork&rsquo;s default small model (leak-free, cool-down from epoch 25, Anki build 110), trained on normal inputs. In fork main it gives RWKV-Curve, intervals and S90 for the Small and Tiny sizes; RWKV-Instant runs on the instant-only models below. Ties the show-time retrain (SM92) on the curve, so it stays there (no state rebuild)",
-     "ships": "Anki build 110 &middot; default; fork main &middot; curve of Small and Tiny",
-     "ships_href": "https://github.com/JSchoreels/anki/releases/tag/26.09.3%2Bfsrs7.build.110"
-    },
-    {
-     "variant": "Best small instant-only model: the Small Instant-Only model (SM98)",
+     "variant": "Small Instant-Only (SM113)",
      "curve": null,
-     "instant": 0.276191,
-     "eval": "722 users (732 set), 30.13M reviews, leak-free; show-time inputs (curve and instant)",
+     "instant": 0.273461,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
      "quant": "w8+s8",
-     "date": "11-10",
-     "note": "Trained for RWKV-Instant only, on show-time inputs; its curve head is untrained. &minus;0.25% vs the show-time retrain (SM92) on instant. In fork main since 11-10 (no release yet): with the default small model, RWKV-Instant runs it alone when no preset uses RWKV-Curve (FSRS writes the due dates), and beside the default small model (SM63) when RWKV-Curve is used too",
-     "ships": "fork main &middot; Small (RWKV-Instant default)",
-     "ships_pending": true
+     "date": "11-15",
+     "note": "RWKV-Instant of the Small size",
+     "ships": "family release 11-28 &middot; Small"
     },
     {
-     "variant": "Smallest instant-only model: the Tiny Instant-Only model (SM101)",
+     "variant": "Small two-head with session inputs (SM185)",
+     "curve": 0.298255,
+     "instant": 0.272617,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
+     "quant": "w8+s8",
+     "date": "11-29",
+     "note": "&minus;0.55% instant vs SM118. Candidate for the next family",
+     "ships": "not yet (next family candidate)"
+    },
+    {
+     "variant": "six-layer Tiny two-head (SM130)",
+     "curve": 0.299759,
+     "instant": 0.27558,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
+     "quant": "w8+s8",
+     "date": "11-18",
+     "note": "Release Tiny",
+     "ships": "family release 11-28 &middot; Tiny"
+    },
+    {
+     "variant": "six-layer Tiny Instant-Only (SM130)",
      "curve": null,
-     "instant": 0.27672,
-     "eval": "722 users (732 set), 30.13M reviews, leak-free; show-time inputs (curve and instant)",
+     "instant": 0.275022,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
      "quant": "w8+s8",
-     "date": "11-11",
-     "ships": "fork main &middot; Tiny",
-     "ships_pending": true,
-     "note": "The Small Instant-Only model (SM98) with its card stream cut to 1 layer: 31% less state (2,622 vs 3,530 B per card + note in the default int4 cards + int8 notes format), +0.19% instant. Like the Small Instant-Only model (SM98) its curve head is untrained, so the curve comes from the default small model (SM63). In fork main since 11-11 (no release) as the &ldquo;Tiny&rdquo; size"
+     "date": "11-18",
+     "note": "RWKV-Instant of the Tiny size",
+     "ships": "family release 11-28 &middot; Tiny"
     },
     {
-     "variant": "Shipped big model (fork RWKV)",
-     "curve": 0.300225,
-     "instant": 0.277559,
-     "eval": "722 users (732 set), 30.13M reviews, leak-free; show-time inputs (curve and instant)",
+     "variant": "six-layer Tiny two-head with session inputs (SM183)",
+     "curve": 0.299677,
+     "instant": 0.274199,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
+     "quant": "w8+s8",
+     "date": "11-28",
+     "note": "&minus;0.50% instant vs SM130. Candidate for the next family",
+     "ships": "not yet (next family candidate)"
+    },
+    {
+     "variant": "six-layer Tiny Instant-Only with session inputs (SM183)",
+     "curve": null,
+     "instant": 0.273398,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
+     "quant": "w8+s8",
+     "date": "11-28",
+     "note": "&minus;0.59% instant vs SM130 Instant-Only. Candidate for the next family",
+     "ships": "not yet (next family candidate)"
+    },
+    {
+     "variant": "Shipped big model (fork RWKV, original weights)",
+     "curve": 0.298548,
+     "instant": 0.275125,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
      "quant": "w8+s8",
      "date": "10-28",
-     "leak": true,
-     "note": "Its training saw the leak. Still &ldquo;Legacy&rdquo; in Anki build 110; fork main replaced it with the big model (1 leak-free epoch) on 11-10",
-     "ships": "Anki build 110 &middot; Legacy",
-     "ships_href": "https://github.com/JSchoreels/anki/releases/tag/26.09.3%2Bfsrs7.build.110"
+     "note": "The fork&rsquo;s original 2.76M-parameter model before any of the factory&rsquo;s epochs",
+     "ships": "Anki build 110 (Big)"
+    },
+    {
+     "variant": "Older: the show-time retrain of the default small model (SM92)",
+     "curve": 0.298692,
+     "instant": 0.274404,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
+     "quant": "w8+s8",
+     "date": "11-04",
+     "note": "Scored with the older setup on the same 716 users (agrees with the new scorer within 4e-6)",
+     "ships": "fork main &middot; one-model choice until the family release"
+    },
+    {
+     "variant": "Older: the default small model, 25 epochs (SM63)",
+     "curve": 0.298743,
+     "instant": 0.275266,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
+     "quant": "w8+s8",
+     "date": "10-30",
+     "note": "Older setup, same 716 users",
+     "ships": "Anki build 110 &middot; default"
+    },
+    {
+     "variant": "Older: Small Instant-Only (SM98)",
+     "curve": null,
+     "instant": 0.273718,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
+     "quant": "w8+s8",
+     "date": "11-10",
+     "note": "Older setup, same 716 users",
+     "ships": "superseded by SM113"
+    },
+    {
+     "variant": "Older: Tiny Instant-Only (SM101)",
+     "curve": null,
+     "instant": 0.274238,
+     "eval": "716 users (732 set, every model scored), 28.05M reviews, leak-free; show-time inputs (curve and instant)",
+     "quant": "w8+s8",
+     "date": "11-11",
+     "note": "Older setup, same 716 users",
+     "ships": "superseded by SM130"
     }
    ],
    "big": true,
