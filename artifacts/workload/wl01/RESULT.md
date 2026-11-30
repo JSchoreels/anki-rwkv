@@ -29,7 +29,7 @@ The honest range for "same memorized, less work" is between the comparison with 
 - Cards are assumed independent (no daily limits); a due card waits until the next day the user actually studied. At most 4,000 cards per user are simulated.
 - Cards never answered after the cut-off by users with at least a year of later data are treated as deleted or suspended after their last SM-2 answer, in both arms.
 - Memorized is flat in DR near the top, so the equal-memorized matching amplifies small memorized differences into large workload differences.
-- The DR grid floor is 0.70; users at the floor have ratios that are upper bounds.
+- The DR grid floor is 0.70 (Anki's minimum); users at the floor have ratios that are upper bounds. Rerun without the floor (grid down to 0.40, 727 users, added 11-30): against actual SM-2 the average ratio goes from 0.841 to 0.799 and the users with more work from 357 to 199; against the simulated SM-2 almost nothing changes (0.909 to 0.906). See [floor_result.md](floor_result.md).
 
 ## Second view: FSRS at the same retention as SM-2 (added 11-30)
 

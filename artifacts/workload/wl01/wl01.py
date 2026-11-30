@@ -27,7 +27,7 @@ import pandas as pd
 CUTOFF_MS = 1661990400000  # 2022-09-01 00:00 UTC
 DAY_MS = 86400000
 CAP_MS = 60000  # duration cap for seconds/day
-DR_GRID = (0.70, 0.75, 0.80, 0.83, 0.86, 0.88, 0.90, 0.92, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99)
+DR_GRID = tuple(float(x) for x in os.environ["WL01_DR_GRID"].split(",")) if os.environ.get("WL01_DR_GRID") else (0.70, 0.75, 0.80, 0.83, 0.86, 0.88, 0.90, 0.92, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99)
 EVAL_STEP = 5  # memorized is averaged over every 5th day of the window (5 is coprime with 7)
 MAX_SIM_CARDS = 4000
 FIT_MAX_CARDS = 6000
