@@ -23,7 +23,7 @@ QUEUE=C:/Users/jonat/workspace/anki-rwkv/scripts/r01_queue.py
 R=C:/Users/jonat/workspace/wt/sm179-run
 RUN_COMMIT=cd220759
 SR=C:/Users/jonat/workspace/wt/sm187-run
-SCORE_COMMIT=3709e917
+SCORE_COMMIT=05c20ad5   # 3709e917 + HELDOUT_EXTRA_LABEL_DB (11-30 decisive-set fix)
 S=C:/Users/jonat/workspace/wt/sm187/artifacts/small-model/sm187
 G=$S/gpu
 DUMP=C:/Users/jonat/workspace/wt/sm187/work/sm187-dump
@@ -34,6 +34,10 @@ SC=$SR/scripts/small_model_heldout.py
 RS=$R/artifacts/small-model
 USERS732=C:/Users/jonat/workspace/wt/sm72s/artifacts/small-model/sm72s/eval-users-732-fit.json
 USERSDEC=$S/users-decisive-big.json
+# the decisive users are train users of the 8k split: their labels are not in the run's label DB (0 of 765 scored on
+# 11-30 18:23-18:42, "no labels"); sm187_labels.py builds them with the same builder (check-labels-*.json)
+LABELS=C:/Users/jonat/workspace/wt/sm187/work/label-db-decisive-big
+SKIP_732=${SKIP_732:-0}   # 1 = do not retry the 732 set (its 7 missing users are a hard OOM limit, RESULT.md)
 TRACK=big-showtime
 REL=C:/Users/jonat/workspace/wt/sm91s2/artifacts/small-model/sm91s2-big-showtime/expertium/$TRACK/master.pth
 REL_SHA=67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590
@@ -47,8 +51,9 @@ CONTROL_ARM=${CONTROL_ARM:-1}        # pre-approved: a failed G0 runs the matche
 MIN_EPOCH=${MIN_EPOCH:-575}          # SM91s2's epoch: 542 min training (11,387 reviews/s) + start-up
 mkdir -p "$G"
 [ "$DRYRUN" = 1 ] && { LOG=$G/launch-sm187-gpu-dryrun.log; MINF=$G/gpu-minutes-dryrun.jsonl; : > "$LOG"; : > "$MINF"; }
+END=$G/launcher-end   # written at SM187 DONE / STOP (SM188's launcher waits for it)
 log() { echo "[$(date '+%F %T')] $*" | tee -a "$LOG"; }
-die() { log "STOP: $*"; log "SM187 STOP"; exit 1; }
+die() { log "STOP: $*"; log "SM187 STOP"; [ "$DRYRUN" = 1 ] || date +%s > "$END"; exit 1; }
 block() { "$PY" -X utf8 "$BLOCK" | tr -d '\r'; }
 stopped() { [ -e "$G/STOP" ]; }
 result_status() { R2="$RS/$1/expertium/$TRACK/result.json" "$PY" -X utf8 -c "
@@ -139,9 +144,9 @@ except FileNotFoundError:
 print(len(n))" "$1" "$2" | tr -d '\r'
 }
 score() {  # score SET TAG PTH INPUTS MINUTES: REF through fork::, show-time inputs, with the dump; retry passes at 0.92
-  local set=$1 tag=$2 pth=$3 m=$4 minutes=$5 cap=0.8 pass n prev=-1 pool users rows target dump
+  local set=$1 tag=$2 pth=$3 m=$4 minutes=$5 cap=0.8 pass n prev=-1 pool users rows target dump xl=""
   case "$set" in
-    decisive) pool=2225; users=$USERSDEC; rows=$G/sm187-rows-decisive.jsonl; target=765;;
+    decisive) pool=2225; users=$USERSDEC; rows=$G/sm187-rows-decisive.jsonl; target=765; xl="HELDOUT_EXTRA_LABEL_DB=$LABELS";;
     732) pool=732; users=$USERS732; rows=$G/sm187-rows-732.jsonl; target=723;;
   esac
   dump=$DUMP/$set
@@ -151,7 +156,7 @@ score() {  # score SET TAG PTH INPUTS MINUTES: REF through fork::, show-time inp
     [ "$n" -ge "$target" ] && break
     [ "$n" = "$prev" ] && { log "$tag ($set): no progress in the last pass, $n users; moving on"; break; }
     prev=$n
-    q "$minutes" "scoring $tag (REF, fork::, inputs ${m:-none}, dump) on the $set set, pass $pass, cap $cap" -- bash -c "cd $SR && env -u RWKV_DELETED_CARDS -u EXPERTIUM_END_TO_START -u SM11_INPUTS $(envof "$m") PYTORCH_JIT=0 HELDOUT_GPU_MEMORY_FRACTION=$cap $PY -X utf8 $SC --pool $pool --users-file $users --model $tag=fork::$pth --only $tag/w8+s8hx8 $SCORE_FLAGS --dump $dump --time-limit 7200 --out $rows" >> "$G/score.out" 2>&1 || return 1
+    q "$minutes" "scoring $tag (REF, fork::, inputs ${m:-none}, dump) on the $set set, pass $pass, cap $cap" -- bash -c "cd $SR && env -u RWKV_DELETED_CARDS -u EXPERTIUM_END_TO_START -u SM11_INPUTS $(envof "$m") $xl PYTORCH_JIT=0 HELDOUT_GPU_MEMORY_FRACTION=$cap $PY -X utf8 $SC --pool $pool --users-file $users --model $tag=fork::$pth --only $tag/w8+s8hx8 $SCORE_FLAGS --dump $dump --time-limit 7200 --out $rows" >> "$G/score.out" 2>&1 || return 1
     [ "$DRYRUN" = 1 ] && break
     log "$tag ($set): $(users_for "$rows" "$tag/w8+s8hx8@e2s-query") users scored (target $target)"
     cap=0.92
@@ -176,6 +181,7 @@ g0() {  # the control reproduction check (once; result in gpu/g0-done)
 g0_result() { local r; r=$(cat "$G/g0-done" 2>/dev/null | tr -d '\r'); echo "${r:-pass}"; }
 
 log "launch (DRYRUN=$DRYRUN)"
+[ "$DRYRUN" = 1 ] || rm -f "$END"
 # preconditions: CPU proofs, the pair check, both trees clean at their commits, the SM187 scripts committed, the
 # release model (control) unchanged
 "$PY" -X utf8 -c "import json, sys; sys.exit(0 if json.load(open(r'$S/check-cpu-sm187.json'))['all_ok'] else 1)" || die "CPU proofs not ALL OK"
@@ -184,8 +190,9 @@ log "launch (DRYRUN=$DRYRUN)"
 [ "$(git -C "$R" rev-parse --short=8 HEAD | tr -d '\r')" = "$RUN_COMMIT" ] || die "run tree HEAD is not $RUN_COMMIT"
 [ -z "$(git -C "$SR" status --porcelain rwkv scripts expertium)" ] || die "scorer tree has source edits"
 [ "$(git -C "$SR" rev-parse --short=8 HEAD | tr -d '\r')" = "$SCORE_COMMIT" ] || die "scorer tree HEAD is not $SCORE_COMMIT"
-[ -z "$(git -C "$S" status --porcelain -- sm187_run.py sm187_prepare.py sm187_report.py sm187_check.py sm187_updates.py launch-sm187-gpu.sh users-decisive-big.json design.md)" ] || die "sm187 files have uncommitted edits"
+[ -z "$(git -C "$S" status --porcelain -- sm187_run.py sm187_prepare.py sm187_report.py sm187_check.py sm187_updates.py sm187_labels.py launch-sm187-gpu.sh users-decisive-big.json design.md)" ] || die "sm187 files have uncommitted edits"
 [ "$(sha256sum "$REL" | cut -c1-64)" = "$REL_SHA" ] || die "the show-time big model (SM91s2) master changed"
+"$PY" -X utf8 -c "import json, sys; sys.exit(0 if json.load(open(r'$S/check-labels-check.json'))['ok'] and json.load(open(r'$S/check-labels-verify.json'))['ok'] else 1)" || die "decisive label DB not checked (sm187_labels.py check / verify)"
 log "commit $(git -C "$S" rev-parse --short HEAD | tr -d '\r'), run tree $RUN_COMMIT, scorer tree $SCORE_COMMIT, GPU minutes so far $(used_minutes), budget $BUDGET_TOTAL"
 SCORE_FLAGS="--inputs e2s-query --split-existing --deleted-cards neighbour --nonfinite-rows --prior-buckets $EDGES"
 
@@ -213,10 +220,15 @@ else
   CT=sm91s2-big-release; CTP=$REL
 fi
 # 4. scoring: 732 set, then the Big decisive users (control first, then the arm)
-score 732 $CT "$CTP" "" 70 || die "scoring $CT on the 732 set"
-score 732 sm187-big-ses "$(arm_end ses)" session 70 || die "scoring sm187-big-ses on the 732 set"
+if [ "$SKIP_732" != 1 ]; then
+  score 732 $CT "$CTP" "" 70 || die "scoring $CT on the 732 set"
+  score 732 sm187-big-ses "$(arm_end ses)" session 70 || die "scoring sm187-big-ses on the 732 set"
+else
+  log "SKIP_732=1: the 732 set is not retried"
+fi
 score decisive $CT "$CTP" "" 70 || die "scoring $CT on the Big decisive users"
 score decisive sm187-big-ses "$(arm_end ses)" session 70 || die "scoring sm187-big-ses on the Big decisive users"
 read_out
 log "GPU minutes used: $(used_minutes)"
 log "SM187 DONE"
+[ "$DRYRUN" = 1 ] || date +%s > "$END"
