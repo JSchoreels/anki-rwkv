@@ -1,13 +1,13 @@
 # Big cool-down with session inputs (SM187): handoff
 
-Status: LAUNCH_STATUS
+Status: RUNNING. Launched Mon 2026-11-30 10:49 hidden via WMI (outer pid 56260), commit `64ecf10c`. Smoke ticket 001904 passed (10:49, 12 s). **G0 PASSED** 10:57 (ticket 001905: `sm187-big-ctlcheck` matched SM91s2's epoch at its 100-user snapshot bit for bit: 504 master tensors, 1,467 optimizer tensors, all 438 updates; `check-ctl-sm187.json`), so the show-time big model (SM91s2) is the control and no control arm runs. Session-arm epoch `sm187-big-ses` started 10:57 as ticket 001906 (about 12-15k reviews/s at the start).
 
 ## Done
 
 - Worktree `C:/Users/jonat/workspace/wt/sm187`, branch `sm187` from `origin/sm185` (`9753daa5`). Design pre-registered in `design.md` before any GPU ticket.
 - Scorer tree `C:/Users/jonat/workspace/wt/sm187-run`, branch `sm187-run` = `3709e917` (pushed): `sm186-run` (`2bf73744`) plus one line in `rwkv/model/srs_model.py` (`card_features_dim = 92 + DIMS`), so the `fork::` scorer path loads the Big model with the six session inputs. Flag unset = the model as before (proof K3a).
 - Training tree `C:/Users/jonat/workspace/wt/sm179-run` reused unedited (`cd220759`, clean). New folders there (git-ignored; never commit them): `artifacts/small-model/sm187-big-ses` (the session arm: the show-time big model (SM91s2)'s epoch from the leak-free big model (SM72) with 6 zero columns at input 24) and `sm187-big-ctlcheck` (SM91s2's epoch unchanged, flag unset, for G0). `sm187_prepare.py pair`: ok.
-- CPU proofs `check-cpu-sm187.json`: CPU_STATUS. Report selftest on SM185's two-head rows relabelled reproduces SM185's four changes exactly.
+- CPU proofs `check-cpu-sm187.json`: ALL OK (K1 5,001 training users + 723 + 765 aligned, finite, no inversions; K2a flag off training tree = `wt/sm91s2` bitwise over 9 updates; K2b flag on step-0 loss equal (relative difference 0), width 98, extra gradients non-zero; K3 scorer: flag unset = `sm186-run` exactly, zero columns = identical predictions, random columns change predictions by up to 0.06). Report selftest on SM185's two-head rows relabelled reproduces SM185's four changes exactly.
 - Evaluation sets: the 732 set (723 fit users) and the **Big decisive users** `users-decisive-big.json` (765 users of the 2,225 pool outside the 732 pool, ids < 5000). SM185's decisive users (ids >= 5000) are all training users of the Big models, so they cannot be used here (design.md "Evaluation sets").
 
 ## Control choice
@@ -25,7 +25,7 @@ The show-time big model (SM91s2) is the control if G0 passes: `sm187-big-ctlchec
 | 4 | score the control (`sm91s2-big-release`, or `sm187-big-ctl`) and `sm187-big-ses` on the 732 set, then on the Big decisive users (with dumps; cap 0.8, retries 0.92) | ~4 x 65 min |
 | 5 | read-out (`sm187_report.py report`), then `SM187 DONE` | 1 min CPU |
 
-ETA_LINES
+ETA (G0 passed, no control arm): the epoch ends about 20:30 Mon 11-30 (SM91s2: 542 min of training), scoring about 20:30 -> 00:50, **`SM187 DONE` about 01:00 Tue 12-01** (00:00-03:00), later if other tickets interleave. GPU so far 8.2 min; total about 14 GPU hours.
 
 ## Paths and patterns
 

@@ -1,0 +1,12 @@
+[2026-11-30 10:49:06] launch (DRYRUN=0)
+{"pair_ok": true, "folders": {"sm187-big-ses": {"ok": true, "problems": [], "users": 5001, "reviews": 370292439}, "sm187-big-ctlcheck": {"ok": true, "problems": [], "users": 5001, "reviews": 370292439}}}
+[2026-11-30 10:49:09] commit 64ecf10c, run tree cd220759, scorer tree 3709e917, GPU minutes so far 0, budget 1800
+[2026-11-30 10:49:09] ticket: trainer smoke of sm187-big-ses (2 users x 512 reviews, scratch copy) (expected 10 min)
+[2026-11-30 10:49:22] exit 0: trainer smoke of sm187-big-ses (2 users x 512 reviews, scratch copy)
+[2026-11-30 10:49:22] smoke sm187-big-ses: {"smoke": "sm187-big-ses", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 12.0}
+[2026-11-30 10:49:22] train: sm187-big-ctlcheck (SM179_INPUTS=unset, expected ~25 min, until users-00100)
+[2026-11-30 10:56:55] snapshot stop of sm187-big-ctlcheck (reached users-00100)
+[2026-11-30 10:57:25] exit 1: train sm187-big-ctlcheck
+{"g0_ok": true, "problems": []}
+[2026-11-30 10:57:27] G0 control reproduction: pass (the show-time big model (SM91s2) is the control)
+[2026-11-30 10:57:27] train: sm187-big-ses (SM179_INPUTS=session, expected ~575 min)
