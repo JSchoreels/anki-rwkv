@@ -13,6 +13,20 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1130-04 - Session inputs in the fork's Rust feature builder, merged into fork main (Agent)
+
+- **Decision:** the six session inputs (SM179) are computed by the fork's Rust feature builder for models trained with
+  them; merged into fork main (standing rule D-1124-10). A model uses them when its first layer takes 98 inputs; its
+  model key must agree (`ModelKind::session_inputs`, false for every released key) or the runtime refuses it.
+  `architecture.json` of a session model says `card_features` 98 and `extra_inputs` "session".
+- **Evidence:** artifacts/fork/session-inputs/RESULT.md. Fork e824ebf67 + 5ea1e2612 (fast-forward of 3083f288f).
+  Rust suites 1,743 passed before and 1,750 after (+7 new) on both feature sets; synthetic parity (4,620 reviews) with
+  the training code: counts exact, inputs within 2.4e-7; a zero-weight session copy of the release model predicts bit
+  for bit; feature builder +90 ns CPU per review with session inputs, unchanged without.
+- **Open:** the Python scheduler does not send show times yet (inputs, packed formats, rsbridge; Python tests on the
+  Mac); a model key and package for the first session model.
+- **Undo:** revert 5ea1e2612 and e824ebf67 on fork main.
+
 ### D-1130-03 - Big with session inputs: go (SM187); Big Instant-Only follows (SM188) (Agent)
 
 - **Decision:** the session inputs are a go for the Big two-head model (SM91s2); the Big Instant-Only model (SM99) gets

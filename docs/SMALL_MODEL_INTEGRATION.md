@@ -189,7 +189,8 @@ For a stripped layer these tensors exist as 1-element dummies (`lerp_k` 1x1x1, `
 | `format`, `spec_version` | "anki-rwkv small-model export", 1 | Bump of `spec_version` = incompatible change. |
 | `architecture` | "w64" | Preset name in the training repo. |
 | `d_model` | 64 | Width of the trunk. |
-| `card_features` | 92 | Input size. |
+| `card_features` | 92 | Input size: 92, or 98 for a model with session inputs (section 6.9). |
+| `extra_inputs` | absent | `"session"` for a model trained with the six session inputs (`SM179_INPUTS=session`, section 6.9); absent otherwise. |
 | `features_fc_dim`, `head_fc_dim` | 128, 128 | Hidden width of the input MLP and of the heads. |
 | `curve_head` | "power_mixture" | The other value, "softmax_mixture", is the fork's 128-curve head (not used). |
 | `num_curves` | 3 | Power curves in the mixture. |
@@ -394,6 +395,25 @@ Nothing in the feature builder, except that input 22 is ignored. The fork's `fea
 | Training and scoring (`rwkv/data_processing.py`, `rwkv/prepare_batch.py`) | yes (source of truth for the formulas in 6.5 and 6.6) |
 | NumPy reference in this package (`reference/`) | no: it reads them from the test vectors; indices 0..23 can be rebuilt from the `raw_*` arrays (section 13) |
 | Anki fork (`features_for`, `rslib/src/rwkv/mod.rs:2659`) | yes, the same 92 for the big model; codes from its own seeded generator and cycle offset 0 (6.6) |
+
+### 6.9 Session inputs (98-input models, SM179)
+
+Models trained with `SM179_INPUTS=session` (`rwkv/extra_inputs.py`; the session cool-downs SM183, SM185, SM187 and later) take six more inputs, inserted at indices 24..29; the entity codes and calendar encodings move from 24..91 to 30..97, and the first Linear `features2card.0.weight` has shape [128, 98]. Their `architecture.json` says `card_features` 98 and `extra_inputs` "session". A model with 92 inputs is unchanged.
+
+Every timestamp is a show time in Unix milliseconds: the revlog id minus the revlog `time` (the answer duration) for a review that happened, and the moment the card is shown for a query. The answer time is the show time plus the duration. For review `k` (counting the user's kept reviews in answer order, as the update rows are fed), only reviews `j < k` are used:
+
+| Index | Column | Raw value | Mean, std |
+|---:|---|---|---|
+| 24 | `sm179_gap` | `ln(1 + s)`, `s` = max(0, show(k) - answer(k-1)) / 1000 seconds; 0 on the first review | 0.5174, 1.6065 |
+| 25 | `sm179_n10` | `ln(1 + n)`, `n` = reviews `j < k` whose running maximum answer time (over reviews 0..j) is at least show(k) - 10 minutes | 3.3827, 1.2234 |
+| 26 | `sm179_n60` | the same with 60 minutes | 4.1561, 1.3916 |
+| 27 | `sm179_sess_min` | `ln(1 + m)`, `m` = max(0, show(k) - show of the session's first review) / 60000 | 2.9301, 1.3054 |
+| 28 | `sm179_sess_pos` | `ln(1 + p)`, `p` = earlier reviews in this session | 4.2047, 1.5089 |
+| 29 | `sm179_sess_again` | Again share of the last min(p, 10) reviews of this session; 0 when p = 0 (no log) | 0.1575, 0.2165 |
+
+A session starts at the user's first review and at every review whose gap is at least 30 minutes (1,800,000 ms). Each column is then `(raw - mean) / std` in float64, sent as float32. The query row and the update row of the same review carry the same six values (the moment the card is shown); only the update row advances the state.
+
+In the fork (branch `rwkv-session-inputs`, `rslib/src/rwkv/session_inputs.rs`): `ReviewInput::show_millis` carries the show time; the engine reads the input width from `features2card.0.weight` (92 or 98) and the model key must agree (`ModelKind::session_inputs`), or the model is refused at load. An input without a show time gets six zeros (the training mean). Parity on synthetic histories against the training code: counts and positions exact, inputs within 2.4e-7 (artifacts/fork/session-inputs/RESULT.md).
 
 ---
 
