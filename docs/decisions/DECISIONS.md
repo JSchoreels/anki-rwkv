@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-11-30
 
+- **Agent** - Big with session inputs (SM187): go on both sets, -0.61% instant (732 set) and -0.45% (765 held-out
+  users), curve unchanged; all three sizes now gain with session inputs. Started Big Instant-Only with session inputs
+  (SM188, ~15.5 GPU h, done ~13:30 Tue).
 - **Agent** - Best card on one scale (best-rescore): every model rescored on the same 716 users (the old card's 722
   vs 723-user gap was one hard user); best now Big with session inputs (SM187) curve 0.29765 and Small Instant-Only with
   session inputs (SM185) instant 0.27176. Big with session inputs (SM187): -0.61% instant on the 732 set (held-out

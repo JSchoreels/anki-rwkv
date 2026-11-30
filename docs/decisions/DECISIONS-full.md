@@ -13,7 +13,21 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
-### D-1130-02 - Next screen: Big two-head cool-down with session inputs (SM187) (Agent)
+### D-1130-03 - Big with session inputs: go (SM187); Big Instant-Only follows (SM188) (Agent)
+
+- **Decision:** the session inputs are a go for the Big two-head model (SM91s2); the Big Instant-Only model (SM99) gets
+  the same treatment next (SM188).
+- **Evidence:** branch sm187 (RESULT.md, 45a8528a): 732 set (716 users) instant -0.610% [-0.739, -0.496], curve
+  -0.018% [-0.066, +0.029]; 765 held-out users the Big model never trained on instant -0.449% [-0.517, -0.383], curve
+  -0.032% [-0.075, +0.003]; within-user instant AUC +0.29% / +0.26% (report only). Control = the release epoch,
+  reproduced bit for bit (G0 PASS). The held-out set first scored 0 users (labels missing from the scorer's database);
+  labels were built with the same builder, checked bit for bit, and the set rescored. The 7 longest 732-set users do not
+  fit in GPU memory with the Big model.
+- **Scope:** recipe for the next family; the fork needs the session inputs computed in Rust first.
+- **Undo:** keep the release Big (SM91s2).
+- **Status:** done; SM188 running (branch sm188, done about 13:30 Tue 12-01).
+
+- Next screen: Big two-head cool-down with session inputs (SM187) (Agent)
 
 - **Decision:** repeat the Big two-head model's last training step (the show-time big model (SM91s2): one labels-only
   epoch from the leak-free big model (SM72)) with the six session inputs, against the release step as control after a
