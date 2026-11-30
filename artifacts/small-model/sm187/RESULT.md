@@ -18,8 +18,8 @@ A set passes when the instant LogLoss change against the control is at most -0.0
 
 | set | users | control LogLoss (curve / instant) | curve change vs control | instant change vs control | passes |
 |---|---|---|---|---|---|
-| 732 set | 716 | see `sm187-result.json` | -0.018% [-0.066, +0.029] | -0.610% [-0.739, -0.496] | yes |
-| 765 held-out users the Big model never trained on (`users-decisive-big.json`) | 765 | see `sm187-result.json` | -0.032% [-0.075, +0.003] | -0.449% [-0.517, -0.383] | yes |
+| 732 set | 716 | 0.2977 / 0.2737 | -0.018% [-0.066, +0.029] | -0.610% [-0.739, -0.496] | yes |
+| 765 held-out users the Big model never trained on (`users-decisive-big.json`) | 765 | 0.3080 / 0.2811 | -0.032% [-0.075, +0.003] | -0.449% [-0.517, -0.383] | yes |
 
 The control for both sets is the show-time big model (SM91s2). The 732 set holds 723 fit users, of which 716 are rule users (see the long users below). The held-out users are the 765 users of the 2,225 pool outside the 732 pool; the decisive users of the six-layer Tiny and Small experiments (ids 5000 and above) are all training users of the Big models and could not be used.
 
