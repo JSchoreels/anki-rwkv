@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-30T22:29:39+01:00",
- "updated": "2026-11-30 22:29",
- "material": "c8c8ca1874a692b5",
+ "generated_at": "2026-11-30T23:01:17+01:00",
+ "updated": "2026-11-30 23:01",
+ "material": "eaea613ff7a5e08c",
  "summary": "running 001932",
  "headline": [
   {
@@ -505,7 +505,7 @@
    "track": "big model",
    "ticket": "001932-sm188",
    "started": "22:29",
-   "elapsed": "0:00",
+   "elapsed": "0:32",
    "progress": null,
    "eta": "~05:59"
   }
@@ -735,6 +735,16 @@
   }
  ],
  "plan": [
+  {
+   "id": "SM189",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 660,
+   "what": "Top-down write-back to card and note states (SM189): after each answer, two small writers write the upper layers&rsquo; context back into the card and note states (idea and code from Logic, Anki RWKV Discord: &minus;0.11% on the Tiny Instant-Only model against a matched control); tested on the six-layer Tiny Instant-Only with session inputs (SM183), and on the release Tiny (SM130) if time allows, against matched controls, also at the shipped T24 card-state format",
+   "when": "Queued 11-30; starts after SM188 (about 16:00 Tue 12-01); done about 04:00 Wed 12-02 (about 11 GPU hours)",
+   "decides": "Whether the write-back adds on top of session inputs and survives the shipped Tiny format (go: instant at least 0.05% better with CI below 0 on both sets, kept at T24); cost +46% Tiny parameters, +0 B per card",
+   "state": "planned"
+  },
   {
    "id": "SM188",
    "track": "big model",
