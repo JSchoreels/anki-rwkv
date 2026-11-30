@@ -1,0 +1,424 @@
+{
+ "label": "w8+s8hx8@e2s-query",
+ "chains": {
+  "big": {
+   "what": "Big two-head (SM91s2)",
+   "sets": {
+    "732": {
+     "set": "732",
+     "control": "sm91s2-big-release",
+     "arm": "sm187-big-ses",
+     "rule_users": 716,
+     "users_per_label": {
+      "control": 718,
+      "arm": 716
+     },
+     "nonfinite_users": [],
+     "integrity": {
+      "what": "control benchmark sizes equal sm148-rows-732.jsonl (sm91s2-big-showtime/w8+s8hx8@e2s-query)",
+      "common_users": 718,
+      "size_mismatch_users": [],
+      "ok": true,
+      "max_abs_logloss_diff_same_label": 0.0
+     },
+     "min_users": 715,
+     "pending": false,
+     "curve": {
+      "value": -0.018476991546056976,
+      "ci": [
+       -0.0662967780311427,
+       0.029162661389572905
+      ]
+     },
+     "instant": {
+      "value": -0.6097353308557651,
+      "ci": [
+       -0.7386006031232689,
+       -0.495756068433717
+      ]
+     },
+     "passes": true,
+     "control_logloss": {
+      "curve": 0.2977087398938486,
+      "instant": 0.2737091667021051
+     },
+     "arm_logloss": {
+      "curve": 0.2976537322751466,
+      "instant": 0.2720402652089315
+     },
+     "buckets_all_predicted": {
+      "curve": {
+       "0": {
+        "reviews": 0,
+        "change_pct": null
+       },
+       "1": {
+        "reviews": 9694214,
+        "change_pct": -0.08160811934978529
+       },
+       "3": {
+        "reviews": 6782379,
+        "change_pct": -0.01470757834849401
+       },
+       "5": {
+        "reviews": 7380005,
+        "change_pct": -0.025885078671028516
+       },
+       "9": {
+        "reviews": 4837359,
+        "change_pct": 0.03145987928168115
+       },
+       "16": {
+        "reviews": 3313114,
+        "change_pct": 0.009417714887582918
+       },
+       "32": {
+        "reviews": 1669263,
+        "change_pct": 0.004100813193086417
+       },
+       "128": {
+        "reviews": 35104,
+        "change_pct": 0.004944303178211484
+       },
+       "300": {
+        "reviews": 2523,
+        "change_pct": 0.21603450391411982
+       },
+       "1000": {
+        "reviews": 5997,
+        "change_pct": 1.3560516586865745
+       }
+      },
+      "instant": {
+       "0": {
+        "reviews": 0,
+        "change_pct": null
+       },
+       "1": {
+        "reviews": 9694214,
+        "change_pct": -0.5421202263364511
+       },
+       "3": {
+        "reviews": 6782379,
+        "change_pct": -0.5481744088939311
+       },
+       "5": {
+        "reviews": 7380005,
+        "change_pct": -0.569665367321126
+       },
+       "9": {
+        "reviews": 4837359,
+        "change_pct": -0.594146943242746
+       },
+       "16": {
+        "reviews": 3313114,
+        "change_pct": -0.6360380734097948
+       },
+       "32": {
+        "reviews": 1669263,
+        "change_pct": -0.7418422928761714
+       },
+       "128": {
+        "reviews": 35104,
+        "change_pct": -0.31674609284407795
+       },
+       "300": {
+        "reviews": 2523,
+        "change_pct": -0.3779099392052898
+       },
+       "1000": {
+        "reviews": 5997,
+        "change_pct": -2.577754424372858
+       }
+      }
+     },
+     "auc_secondary": {
+      "users_with_dumps": 716,
+      "users_rule": 716,
+      "bins": 16384,
+      "heads": {
+       "curve": {
+        "control_overall_exact": 0.8501374525090133,
+        "control_within_user": 0.7990666605746581,
+        "arm_overall_exact": 0.8502506701690797,
+        "arm_within_user": 0.7992005747099516,
+        "within_user_users": 715,
+        "overall_change": {
+         "value": 0.00011321766006644474,
+         "ci": [
+          -4.444420483196154e-05,
+          0.00030752719612792134
+         ],
+         "relative_pct": 0.013317571144796068
+        },
+        "within_user_change": {
+         "value": 0.00013391413529351137,
+         "ci": [
+          -6.692992066172909e-05,
+          0.00036164161172472497
+         ],
+         "relative_pct": 0.01675881899480144
+        }
+       },
+       "instant": {
+        "control_overall_exact": 0.877435735062646,
+        "control_within_user": 0.8447454093604765,
+        "arm_overall_exact": 0.8794068621142952,
+        "arm_within_user": 0.8471504336035597,
+        "within_user_users": 715,
+        "overall_change": {
+         "value": 0.0019711270516491464,
+         "ci": [
+          0.0015592515701428056,
+          0.0024119331501424313
+         ],
+         "relative_pct": 0.2246463157223035
+        },
+        "within_user_change": {
+         "value": 0.002405024243083198,
+         "ci": [
+          0.002022112530274961,
+          0.0028407635509099414
+         ],
+         "relative_pct": 0.2847040322958307
+        }
+       }
+      }
+     }
+    },
+    "decisive": {
+     "set": "decisive",
+     "control": "sm91s2-big-release",
+     "arm": "sm187-big-ses",
+     "rule_users": 765,
+     "users_per_label": {
+      "control": 765,
+      "arm": 765
+     },
+     "nonfinite_users": [],
+     "integrity": {
+      "what": "no earlier Big rows on these users; the rule's arm-control size equality applies",
+      "ok": true
+     },
+     "min_users": 740,
+     "pending": false,
+     "curve": {
+      "value": -0.03196675306094132,
+      "ci": [
+       -0.07488145138089736,
+       0.0028959834053521264
+      ]
+     },
+     "instant": {
+      "value": -0.4489834781256308,
+      "ci": [
+       -0.5168686361234694,
+       -0.3828852013868165
+      ]
+     },
+     "passes": true,
+     "control_logloss": {
+      "curve": 0.3080447448255221,
+      "instant": 0.2810862499919912
+     },
+     "arm_logloss": {
+      "curve": 0.30794627292262644,
+      "instant": 0.2798242191702443
+     },
+     "buckets_all_predicted": {
+      "curve": {
+       "0": {
+        "reviews": 0,
+        "change_pct": null
+       },
+       "1": {
+        "reviews": 10849877,
+        "change_pct": -0.09141651613283619
+       },
+       "3": {
+        "reviews": 7722325,
+        "change_pct": -0.03810563020576474
+       },
+       "5": {
+        "reviews": 8416065,
+        "change_pct": -0.014645882630459628
+       },
+       "9": {
+        "reviews": 5363686,
+        "change_pct": 0.017575951202952744
+       },
+       "16": {
+        "reviews": 3513921,
+        "change_pct": -0.01806266644033272
+       },
+       "32": {
+        "reviews": 1793117,
+        "change_pct": 0.009865953982335363
+       },
+       "128": {
+        "reviews": 85284,
+        "change_pct": -0.012222103173054055
+       },
+       "300": {
+        "reviews": 4221,
+        "change_pct": -0.3569196245954642
+       },
+       "1000": {
+        "reviews": 0,
+        "change_pct": null
+       }
+      },
+      "instant": {
+       "0": {
+        "reviews": 0,
+        "change_pct": null
+       },
+       "1": {
+        "reviews": 10849877,
+        "change_pct": -0.44058864492417804
+       },
+       "3": {
+        "reviews": 7722325,
+        "change_pct": -0.4557664259770555
+       },
+       "5": {
+        "reviews": 8416065,
+        "change_pct": -0.43863131265111654
+       },
+       "9": {
+        "reviews": 5363686,
+        "change_pct": -0.4178820652716131
+       },
+       "16": {
+        "reviews": 3513921,
+        "change_pct": -0.3925166658256263
+       },
+       "32": {
+        "reviews": 1793117,
+        "change_pct": -0.4312664857809012
+       },
+       "128": {
+        "reviews": 85284,
+        "change_pct": -0.3761335275156541
+       },
+       "300": {
+        "reviews": 4221,
+        "change_pct": -0.5732858910270755
+       },
+       "1000": {
+        "reviews": 0,
+        "change_pct": null
+       }
+      }
+     },
+     "auc_secondary": {
+      "users_with_dumps": 765,
+      "users_rule": 765,
+      "bins": 16384,
+      "heads": {
+       "curve": {
+        "control_overall_exact": 0.8511286907159291,
+        "control_within_user": 0.7957259480732498,
+        "arm_overall_exact": 0.8512502351233918,
+        "arm_within_user": 0.7959640232677255,
+        "within_user_users": 759,
+        "overall_change": {
+         "value": 0.00012154440746270367,
+         "ci": [
+          -3.228187415516004e-05,
+          0.0003451913653407246
+         ],
+         "relative_pct": 0.014280379546419269
+        },
+        "within_user_change": {
+         "value": 0.00023807519447571757,
+         "ci": [
+          -7.415501485392439e-05,
+          0.0006099327368745907
+         ],
+         "relative_pct": 0.029919244816910478
+        }
+       },
+       "instant": {
+        "control_overall_exact": 0.8800338570661475,
+        "control_within_user": 0.8464411523179264,
+        "arm_overall_exact": 0.881421350301178,
+        "arm_within_user": 0.8486581445628919,
+        "within_user_users": 759,
+        "overall_change": {
+         "value": 0.0013874932350305125,
+         "ci": [
+          0.0011606186162680387,
+          0.0016534521710127592
+         ],
+         "relative_pct": 0.15766361985845984
+        },
+        "within_user_change": {
+         "value": 0.002216992244965521,
+         "ci": [
+          0.0019410075302799313,
+          0.002519340396437142
+         ],
+         "relative_pct": 0.261919241390193
+        }
+       }
+      }
+     }
+    }
+   },
+   "pending": false,
+   "verdict": "GO",
+   "training": {
+    "sm187-big-ses": {
+     "review_presentations": 370292439,
+     "training_seconds": 24927.110894500045,
+     "reviews_per_second": 14855.008290660026,
+     "peak_allocated_mib": 11068.7275390625,
+     "peak_reserved_mib": 13020.0,
+     "update_offset_end": 25038,
+     "resumed": false
+    },
+    "sm91s2-big-showtime (release)": {
+     "review_presentations": 370292439,
+     "training_seconds": 32520.068415099988,
+     "reviews_per_second": 11386.58241038825,
+     "peak_allocated_mib": 11062.70849609375,
+     "peak_reserved_mib": 13020.0,
+     "update_offset_end": 25038,
+     "resumed": false
+    }
+   }
+  }
+ },
+ "g0": {
+  "big": {
+   "what": "G0: sm187-big-ctlcheck (run tree cd220759, flag unset) vs sm91s2-big-showtime at its 100-user snapshot",
+   "ok": true,
+   "problems": [],
+   "snapshot": {
+    "progress_users": 100,
+    "updates": 438,
+    "update_offset_end": 438,
+    "review_presentations": 6420984
+   },
+   "master_tensors": 504,
+   "optimizer_tensors": 1467,
+   "updates_compared": 438,
+   "compared_folder": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm187-big-ctlcheck\\expertium\\big-showtime",
+   "source_folder": "C:\\Users\\jonat\\workspace\\wt\\sm91s2\\artifacts\\small-model\\sm91s2-big-showtime\\expertium\\big-showtime",
+   "update_fields": [
+    "step",
+    "user_id",
+    "offset",
+    "reviews",
+    "seed",
+    "loss",
+    "gradient_norm",
+    "curve_labels",
+    "instant_labels",
+    "lr"
+   ]
+  }
+ },
+ "status": "decided"
+}

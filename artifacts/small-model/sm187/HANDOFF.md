@@ -1,6 +1,6 @@
 # Big cool-down with session inputs (SM187): handoff
 
-Status: RUNNING. Launched Mon 2026-11-30 10:49 hidden via WMI (outer pid 56260), commit `64ecf10c`. Smoke ticket 001904 passed (10:49, 12 s). **G0 PASSED** 10:57 (ticket 001905: `sm187-big-ctlcheck` matched SM91s2's epoch at its 100-user snapshot bit for bit: 504 master tensors, 1,467 optimizer tensors, all 438 updates; `check-ctl-sm187.json`), so the show-time big model (SM91s2) is the control and no control arm runs. Session-arm epoch `sm187-big-ses` started 10:57 as ticket 001906 (about 12-15k reviews/s at the start).
+Status: DONE 2026-11-30 21:31 (second run; the first DONE at 18:42 had scored 0 held-out users). Verdict GO on both sets; see RESULT.md. G0 passed. 507 GPU minutes logged.
 
 ## Done
 

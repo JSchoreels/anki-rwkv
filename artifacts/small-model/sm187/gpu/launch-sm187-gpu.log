@@ -10,3 +10,55 @@
 {"g0_ok": true, "problems": []}
 [2026-11-30 10:57:27] G0 control reproduction: pass (the show-time big model (SM91s2) is the control)
 [2026-11-30 10:57:27] train: sm187-big-ses (SM179_INPUTS=session, expected ~575 min)
+[2026-11-30 17:53:08] exit 0: train sm187-big-ses
+[2026-11-30 17:53:08] sm187-big-ses complete: 370,292,439 reviews, 415.5 min, 14,855 reviews/s, peak allocated 11,069 MiB, reserved 13,020 MiB, process tree RSS 10,160 MiB, update offset end 25038, trained 3c682de670a7
+[2026-11-30 17:53:09] ticket: scoring sm91s2-big-release (REF, fork::, inputs none, dump) on the 732 set, pass 1, cap 0.8 (expected 70 min)
+[2026-11-30 18:06:00] exit 0: scoring sm91s2-big-release (REF, fork::, inputs none, dump) on the 732 set, pass 1, cap 0.8
+[2026-11-30 18:06:00] sm91s2-big-release (732): 710 users scored (target 723)
+[2026-11-30 18:06:01] ticket: scoring sm91s2-big-release (REF, fork::, inputs none, dump) on the 732 set, pass 2, cap 0.92 (expected 70 min)
+[2026-11-30 18:07:12] exit 0: scoring sm91s2-big-release (REF, fork::, inputs none, dump) on the 732 set, pass 2, cap 0.92
+[2026-11-30 18:07:12] sm91s2-big-release (732): 714 users scored (target 723)
+[2026-11-30 18:07:12] ticket: scoring sm91s2-big-release (REF, fork::, inputs none, dump) on the 732 set, pass 3, cap 0.92 (expected 70 min)
+[2026-11-30 18:08:09] exit 0: scoring sm91s2-big-release (REF, fork::, inputs none, dump) on the 732 set, pass 3, cap 0.92
+[2026-11-30 18:08:09] sm91s2-big-release (732): 718 users scored (target 723)
+[2026-11-30 18:08:10] ticket: scoring sm187-big-ses (REF, fork::, inputs session, dump) on the 732 set, pass 1, cap 0.8 (expected 70 min)
+[2026-11-30 18:21:12] exit 0: scoring sm187-big-ses (REF, fork::, inputs session, dump) on the 732 set, pass 1, cap 0.8
+[2026-11-30 18:21:12] sm187-big-ses (732): 710 users scored (target 723)
+[2026-11-30 18:21:12] ticket: scoring sm187-big-ses (REF, fork::, inputs session, dump) on the 732 set, pass 2, cap 0.92 (expected 70 min)
+[2026-11-30 18:22:31] exit 0: scoring sm187-big-ses (REF, fork::, inputs session, dump) on the 732 set, pass 2, cap 0.92
+[2026-11-30 18:22:31] sm187-big-ses (732): 715 users scored (target 723)
+[2026-11-30 18:22:32] ticket: scoring sm187-big-ses (REF, fork::, inputs session, dump) on the 732 set, pass 3, cap 0.92 (expected 70 min)
+[2026-11-30 18:23:24] exit 0: scoring sm187-big-ses (REF, fork::, inputs session, dump) on the 732 set, pass 3, cap 0.92
+[2026-11-30 18:23:24] sm187-big-ses (732): 716 users scored (target 723)
+[2026-11-30 18:23:24] ticket: scoring sm91s2-big-release (REF, fork::, inputs none, dump) on the decisive set, pass 1, cap 0.8 (expected 70 min)
+[2026-11-30 18:32:01] exit 0: scoring sm91s2-big-release (REF, fork::, inputs none, dump) on the decisive set, pass 1, cap 0.8
+[2026-11-30 18:32:01] sm91s2-big-release (decisive): 0 users scored (target 765)
+[2026-11-30 18:32:01] sm91s2-big-release (decisive): no progress in the last pass, 0 users; moving on
+[2026-11-30 18:32:01] ticket: scoring sm187-big-ses (REF, fork::, inputs session, dump) on the decisive set, pass 1, cap 0.8 (expected 70 min)
+[2026-11-30 18:41:48] exit 0: scoring sm187-big-ses (REF, fork::, inputs session, dump) on the decisive set, pass 1, cap 0.8
+[2026-11-30 18:41:48] sm187-big-ses (decisive): 0 users scored (target 765)
+[2026-11-30 18:41:48] sm187-big-ses (decisive): no progress in the last pass, 0 users; moving on
+[2026-11-30 18:42:29] report exit 0 (0 decided, 2 pending): **Big two-head (SM91s2): GO (732 set only; decisive users not scored)** 
+[2026-11-30 18:42:29] GPU minutes used: 473
+[2026-11-30 18:42:29] SM187 DONE
+[2026-11-30 20:55:37] launch (DRYRUN=0)
+{"pair_ok": true, "folders": {"sm187-big-ses": {"ok": true, "problems": [], "users": 5001, "reviews": 370292439}, "sm187-big-ctlcheck": {"ok": true, "problems": [], "users": 5001, "reviews": 370292439}}}
+[2026-11-30 20:55:40] commit 1e158af7, run tree cd220759, scorer tree 05c20ad5, GPU minutes so far 473, budget 1800
+[2026-11-30 20:55:40] G0 control reproduction: pass (the show-time big model (SM91s2) is the control)
+[2026-11-30 20:55:41] sm187-big-ses complete: 370,292,439 reviews, 415.5 min, 14,855 reviews/s, peak allocated 11,069 MiB, reserved 13,020 MiB, process tree RSS 10,160 MiB, update offset end 25038, trained 3c682de670a7
+[2026-11-30 20:55:41] SKIP_732=1: the 732 set is not retried
+[2026-11-30 20:55:41] ticket: scoring sm91s2-big-release (REF, fork::, inputs none, dump) on the decisive set, pass 1, cap 0.8 (expected 70 min)
+[2026-11-30 21:12:13] exit 0: scoring sm91s2-big-release (REF, fork::, inputs none, dump) on the decisive set, pass 1, cap 0.8
+[2026-11-30 21:12:13] sm91s2-big-release (decisive): 765 users scored (target 765)
+[2026-11-30 21:12:13] ticket: scoring sm187-big-ses (REF, fork::, inputs session, dump) on the decisive set, pass 1, cap 0.8 (expected 70 min)
+[2026-11-30 21:28:27] exit 0: scoring sm187-big-ses (REF, fork::, inputs session, dump) on the decisive set, pass 1, cap 0.8
+[2026-11-30 21:28:28] sm187-big-ses (decisive): 765 users scored (target 765)
+[2026-11-30 21:28:28] ticket: scoring sm91s2-big-release (REF, fork::, inputs none, no dump, no prior buckets) on the 5 732-set users that ran out of memory + 1 check user, cap 0.92 (expected 15 min)
+[2026-11-30 21:29:18] exit 0: scoring sm91s2-big-release (REF, fork::, inputs none, no dump, no prior buckets) on the 5 732-set users that ran out of memory + 1 check user, cap 0.92
+[2026-11-30 21:29:19] sm91s2-big-release (732, long users): check user 481 not rescored
+[2026-11-30 21:29:19] ticket: scoring sm187-big-ses (REF, fork::, inputs session, no dump, no prior buckets) on the 7 732-set users that ran out of memory + 1 check user, cap 0.92 (expected 15 min)
+[2026-11-30 21:30:34] exit 0: scoring sm187-big-ses (REF, fork::, inputs session, no dump, no prior buckets) on the 7 732-set users that ran out of memory + 1 check user, cap 0.92
+[2026-11-30 21:30:34] sm187-big-ses (732, long users): check user 2594 identical (benchmark, benchmark_existing, benchmark_deleted, curve_log_loss, instant_log_loss, curve_labels, instant_labels, inputs, deleted_cards, reviews); added 0 of 7 users []
+[2026-11-30 21:31:51] report exit 0 (0 decided, 2 pending): **Big two-head (SM91s2): GO** 
+[2026-11-30 21:31:51] GPU minutes used: 507
+[2026-11-30 21:31:51] SM187 DONE
