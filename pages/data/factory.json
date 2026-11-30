@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-30T21:30:58+01:00",
- "updated": "2026-11-30 21:30",
- "material": "8647b37fa2564668",
- "summary": "idle, finished 001928",
+ "generated_at": "2026-11-30T21:32:54+01:00",
+ "updated": "2026-11-30 21:32",
+ "material": "83f7024051c9bf37",
+ "summary": "running 001930, finished 001929",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -493,7 +493,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Big Instant-Only cool-down with session inputs (SM188): train sm188-big-ctlcheck",
+   "id": "001930-sm188",
+   "kind": "gpu-train",
+   "decides": "",
+   "why": "",
+   "job": "Big Instant-Only cool-down with session inputs (SM188): train sm188-big-ctlcheck",
+   "linked": false,
+   "track": "small model",
+   "ticket": "001930-sm188",
+   "started": "21:32",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~21:57"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -664,6 +680,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "001929-sm188",
+   "id": "",
+   "what": "Big Instant-Only cool-down with session inputs (SM188): trainer smoke of sm188-big-ses-e1 (2 users x 512 reviews, scratch copy)",
+   "ended": "21:32",
+   "date": "11-30",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
    "ticket": "001928-sm187",
    "id": "SM187",
    "what": "Big cool-down with session inputs (SM187): scoring sm187-big-ses (REF, fork::, inputs session, no dump, no prior buckets) on the 7 732-set users that ran out of memory + 1 check user, cap 0.92",
@@ -707,15 +732,6 @@
    "date": "11-30",
    "exit": 0,
    "ran": "0:09"
-  },
-  {
-   "ticket": "001913-sm187",
-   "id": "SM187",
-   "what": "Big cool-down with session inputs (SM187): scoring sm91s2-big-release (REF, fork::, inputs none, dump) on the decisive set, pass 1, cap 0.8",
-   "ended": "18:32",
-   "date": "11-30",
-   "exit": 0,
-   "ran": "0:08"
   }
  ],
  "plan": [
