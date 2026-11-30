@@ -103,7 +103,10 @@ class SrsRWKV(ModuleType):
     def __init__(self, anki_rwkv_config: AnkiRWKVConfig):
         super().__init__()
 
-        self.card_features_dim = 92
+        # SM187: + the SM179 extra input columns (rwkv/extra_inputs.py; 0 unless SM179_INPUTS is set), so the "fork::"
+        # scorer path loads a Big model trained with them. Unset = 92, today's model bit for bit.
+        from rwkv.extra_inputs import DIMS as _sm179_dims
+        self.card_features_dim = 92 + _sm179_dims
         self.d_model = anki_rwkv_config.d_model
         self.features_fc_dim = 4 * self.d_model
         self.ahead_head_dim = 4 * self.d_model
