@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-11-30
 
+- **You** - SM-2 vs FSRS workload study (WL01, CPU): SM-2 era = reviews before 2022-09 (date label); 3,433 users.
+  At equal memorized FSRS needs 9% to 16% fewer answers (0.909 vs simulated SM-2, 0.841 vs actual; DR ~0.84-0.90);
+  19% of users hit the 0.70 floor. py-fsrs 6.3.4 installed outside the locked venv (user OK). Branch wl01, 675d81fe.
 - **Agent** - Small Instant-Only with session inputs (SM185): go, -0.62% instant (-0.60% on 761 more users) vs a
   matched control arm; all four small models now gain 0.5-0.6% instant. Session inputs join the next family's recipe.
 - **Agent** - Next screen: Big two-head cool-down with session inputs (SM187), so Big keeps its lead on both heads;
