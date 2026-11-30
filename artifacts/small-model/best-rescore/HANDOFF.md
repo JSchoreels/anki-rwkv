@@ -1,6 +1,6 @@
 # Best models on one LogLoss scale (best-rescore): handoff
 
-Status: launcher started 2026-11-30 (hidden via WMI); it waits (no ticket yet) until the Big cool-down with session inputs (SM187) has finished its training and then until `SM187 DONE` / `SM187 STOP` (or the GPU queue is seen empty twice 90 s apart). Then four scoring tickets of about 11-17 minutes each (plus a short second pass for the heaviest user). ETA: SM187 training ends about 20:30 Mon 11-30, `SM187 DONE` about 01:00 Tue 12-01, `BEST DONE` about 02:00 Tue 12-01 (later if other tickets queue first). About 1 GPU hour (the user approved about 2 on 11-30).
+Status: DONE 2026-11-30 19:43 (`BEST DONE`). Table built and checked: 716 common users, 28,053,335 reviews, nothing pending (exit 0). The launcher text "0 complete, 2 pending" is a fixed string in `launch-best-rescore-gpu.sh`, not a result. SM99, fork RWKV and SM72 scored 718 of 723 users (the heaviest users did not fit the GPU memory cap after 3 passes), so the common set is 716. Only the headline-card update by the main session remains.
 
 ## Why the old card and the newer experiments differ (about +0.65% curve, +0.73% instant)
 
