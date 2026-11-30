@@ -11,8 +11,10 @@ interval 1 day, ease floor 130%), same rule as wl01.py's replay arm. FSRS: inter
 at least 1 day, no fuzz. 20,000 Monte Carlo runs per card and scheduler give the averages; the plotted run is a
 typical one (reviews and lapses equal to the medians, closest mean recall to the average).
 
-Also writes the per-user workload-ratio histogram used by the blog (from per_user.jsonl.gz, via aggregate.per_user)
-and the SVG charts (work/blog_svg/*.svg, not committed).
+Also stores the per-user workload-ratio histogram data in blog_cards.json (the blog chart itself, ratio_hist.svg, is
+drawn by blog_hist.py) and writes the SVG charts france.svg, burkina.svg and bins.svg (work/blog_svg/, not committed).
+Card charts: predicted chance of remembering over the year, 70-100%, square-root time axis (stretches the first weeks),
+a labelled FSRS target line and a time axis under every panel; the legend lives in the blog HTML.
 
 usage: python blog_cards.py   (writes blog_cards.json and work/blog_svg/)
 """
@@ -29,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 DAYS = 365
 N_MC = 20000
 DR = 0.90
-YMIN = 0.5  # card charts show recall from 50% to 100%
+YMIN = 0.7  # card charts show recall from 70% to 100% (lower values drawn at the floor, flagged when run)
 
 
 def median_w():
@@ -109,85 +111,99 @@ def card_stats(w, card, sched):
 
 COL = {"sm2": "var(--c-sm2)", "fsrs": "var(--c-fsrs)"}
 NAME = {"sm2": "SM-2", "fsrs": "FSRS (90%)"}
+TICKS = ((7, "1 week"), (365 / 12, "1 month"), (365 / 4, "3 months"), (365 / 2, "6 months"), (DAYS, "1 year"))
+
+
+def tx(d):
+    """Square-root time axis (0..1): stretches the first weeks, where reviews are dense."""
+    return float(np.sqrt(max(d, 0.0) / DAYS))
+
+
+def r_samples(w, hist, n_per_seg=80):
+    """(days, R) samples of the recall curve per segment, evenly spaced on the square-root time axis."""
+    out = []
+    for i, (d0, s, _) in enumerate(hist):
+        d1 = hist[i + 1][0] if i + 1 < len(hist) else DAYS
+        tt = np.linspace(np.sqrt(d0), np.sqrt(d1), n_per_seg) ** 2
+        out.append((tt, curve(w, tt - d0, s)))
+    return out
 
 
 def r_path(w, hist, x, y):
-    pts = []
-    for i, (d0, s, _) in enumerate(hist):
-        d1 = hist[i + 1][0] if i + 1 < len(hist) else DAYS
-        tt = np.unique(np.r_[np.arange(d0, d1, 0.5 if d1 - d0 < 20 else 2.0), d1])
-        rr = curve(w, tt - d0, s)
-        seg = [f"{x(a):.1f},{y(b):.1f}" for a, b in zip(tt, rr)]
-        pts.append(("M" if i == 0 else "L") + " L".join(seg))
-    return " ".join(pts)
+    return " ".join(("M" if i == 0 else "L") + " L".join(f"{x(a):.1f},{y(b):.1f}" for a, b in zip(tt, rr))
+                    for i, (tt, rr) in enumerate(r_samples(w, hist)))
+
+
+def free_spot(pts, cands):
+    """Candidate text box (x0, y0, x1, y1) covering the fewest given points (the first one on ties)."""
+    hits = [sum(1 for px, py in pts if c[0] - 5 <= px <= c[2] + 5 and c[1] - 6 <= py <= c[3] + 3) for c in cands]
+    return cands[hits.index(min(hits))]
 
 
 def card_svg(w, title, stats):
-    W, PH, L, R, T, GAP = 480, 150, 44, 12, 30, 44
-    H = T + 2 * PH + GAP + 34
-    x = lambda d: L + (W - L - R) * d / DAYS  # noqa: E731
-    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{title}: recall over one year, SM-2 vs FSRS" '
-           f'xmlns="http://www.w3.org/2000/svg" class="chart">']
+    """One card, two stacked panels (SM-2, FSRS): recall over a year on a square-root time axis, 70-100%.
+
+    Every panel has its own y axis ("Chance of remembering"), a labelled dashed FSRS target line and its own time axis.
+    Recall below YMIN is drawn at the floor; returns (svg, lowest plotted recall) so main() can flag it."""
+    W, L, R, PH, TOP_T, TOP_P, BOT, GAP = 420, 62, 14, 145, 20, 30, 26, 16
+    PW = W - L - R
+    panel = TOP_P + PH + BOT
+    H = 2 * panel + GAP
+    x = lambda d: L + PW * tx(d)  # noqa: E731
+    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{title}: predicted chance of remembering over one year, '
+           f'SM-2 vs FSRS" xmlns="http://www.w3.org/2000/svg" class="chart card">']
+    low = []
     for k, sched in enumerate(("sm2", "fsrs")):
-        top = T + k * (PH + GAP)
-        y = lambda r, top=top: top + PH * (1 - max(r, YMIN)) / (1 - YMIN)  # noqa: E731
+        top = k * (panel + GAP)
+        pt, pb = top + TOP_P, top + TOP_P + PH
+        y = lambda r, pt=pt: pt + PH * (1 - max(r, YMIN)) / (1 - YMIN)  # noqa: E731
         st = stats[sched]
-        n, la = len(st["typical"]["reviews"]), sum(1 for v in st["typical"]["reviews"] if not v[2])
-        lab = f'{NAME[sched]}: {n} reviews, forgotten {la}×' if la else f'{NAME[sched]}: {n} reviews, never forgotten'
-        out.append(f'<text x="{L}" y="{top - 9}" class="ptitle">{lab}</text>')
-        for g in (0.5, 0.75, 1.0):
-            out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(g):.1f}" y2="{y(g):.1f}" class="grid"/>'
-                       f'<text x="{L - 6}" y="{y(g) + 4:.1f}" class="tick" text-anchor="end">{int(g * 100)}%</text>')
-        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(0.9):.1f}" y2="{y(0.9):.1f}" class="target"/>'
-                   f'<text x="{L - 6}" y="{y(0.9) + 4:.1f}" class="tick" text-anchor="end">90%</text>')
+        rv = st["typical"]["reviews"]
+        n, la = len(rv), sum(1 for v in rv if not v[2])
+        rest = f'{n} reviews, forgotten {la}×' if la else f'{n} reviews, never forgotten'
+        out.append(f'<text x="{L}" y="{top + TOP_T}" class="ptitle"><tspan fill="{COL[sched]}">{NAME[sched]}</tspan>: '
+                   f'{rest}</text>')
+        # y axis: grid, ticks, rotated label
+        for g in (0.7, 0.8, 1.0):
+            out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(g):.1f}" y2="{y(g):.1f}" class="grid"/>')
+        for g in (0.7, 0.8, 0.9, 1.0):
+            out.append(f'<text x="{L - 6}" y="{y(g) + 4.5:.1f}" class="tick" text-anchor="end">{int(round(g * 100))}%</text>')
+        out.append(f'<text transform="translate(14,{(pt + pb) / 2:.1f}) rotate(-90)" class="axl" text-anchor="middle">'
+                   f'Chance of remembering</text>')
+        # time axis, one per panel
+        for d, lab in TICKS:
+            out.append(f'<line x1="{x(d):.1f}" x2="{x(d):.1f}" y1="{pt}" y2="{pb + 4}" class="vgrid"/>'
+                       f'<text x="{x(d):.1f}" y="{pb + 18}" class="ttick" text-anchor="{"end" if d == DAYS else "middle"}">'
+                       f'{lab}</text>')
+        out.append(f'<line x1="{L}" x2="{L}" y1="{pt}" y2="{pb + 4}" class="vgrid"/>')
+        # FSRS target line with a label placed where the curve and dots leave room
+        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(0.9):.1f}" y2="{y(0.9):.1f}" class="target"/>')
+        samples = r_samples(w, st["typical"]["hist"])
+        pts = [(x(a), y(b)) for tt, rr in samples for a, b in zip(tt, rr)] + [(x(d), y(p)) for d, p, _ in rv]
+        pts += [(x(d), yy) for d, p, _ in rv for yy in np.arange(y(1.0), y(p), 2.0)]  # the jumps at reviews
+        low += [float(rr.min()) for _, rr in samples] + [p for _, p, _ in rv]
+        tw, th, y9 = 112, 12, y(0.9)
+        xs = range(W - R, L + tw - 1, -8)
+        cands = [(x1 - tw, y9 + 4, x1, y9 + 4 + th) for x1 in xs] + [(x1 - tw, y9 - 4 - th, x1, y9 - 4) for x1 in xs]
+        bx = free_spot(pts, cands)
         out.append(f'<path d="{r_path(w, st["typical"]["hist"], x, y)}" fill="none" stroke="{COL[sched]}" '
                    f'stroke-width="2" stroke-linejoin="round"/>')
-        for d, p, ok in st["typical"]["reviews"]:
+        for i, (d, p, ok) in enumerate(rv):
             cx, cy = x(d), y(p)
-            tip = f'<title>day {d}: recall {p * 100:.0f}% before the review, {"remembered" if ok else "forgotten"}</title>'
+            tip = (f'<title>day {d}: {p * 100:.0f}% chance of remembering before the review, '
+                   f'{"remembered" if ok else "forgotten"}</title>')
             if ok:
                 out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4" fill="{COL[sched]}" class="mk">{tip}</circle>')
             else:
                 out.append(f'<g class="miss">{tip}<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5.5" class="missring"/>'
                            f'<path d="M{cx - 3:.1f},{cy - 3:.1f}L{cx + 3:.1f},{cy + 3:.1f}M{cx - 3:.1f},{cy + 3:.1f}L{cx + 3:.1f},{cy - 3:.1f}" '
                            f'stroke="{COL[sched]}" stroke-width="2"/></g>')
-    base = T + 2 * PH + GAP
-    for m in range(0, 13, 3):
-        d = m * 365 / 12
-        out.append(f'<text x="{x(d):.1f}" y="{base + 18}" class="tick" text-anchor="{"start" if m == 0 else ("end" if m == 12 else "middle")}">{"start" if m == 0 else ("1 year" if m == 12 else f"{m} mo")}</text>')
-    out.append(f'<text x="{W - R}" y="{base + 34}" class="tick" text-anchor="end">dot = remembered, × = forgotten'
-               f'</text>')
+            if i == 0 and p < 0.8:  # hard card: first review the day after a hard first day
+                out.append(f'<text x="{cx + 8:.1f}" y="{cy + 4:.1f}" class="ann">day {d}: barely learned</text>')
+        # drawn last: its background halo keeps it readable where a curve has to cross it
+        out.append(f'<text x="{bx[2]:.1f}" y="{bx[3] - 1.5:.1f}" class="tlab" text-anchor="end">FSRS target: 90%</text>')
     out.append("</svg>")
-    return "".join(out)
-
-
-def hist_svg(h):
-    W, H, L, R, T, B = 480, 250, 40, 10, 40, 48
-    bins = h["labels"]
-    nb = len(bins)
-    pw = (W - L - R) / nb
-    ymax = 0.5
-    y = lambda v: T + (H - T - B) * (1 - v / ymax)  # noqa: E731
-    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Distribution over users of FSRS workload divided by SM-2 workload at equal memorized" '
-           f'xmlns="http://www.w3.org/2000/svg" class="chart">']
-    for g in (0, 0.1, 0.2, 0.3, 0.4, 0.5):
-        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(g):.1f}" y2="{y(g):.1f}" class="grid"/>'
-                   f'<text x="{L - 6}" y="{y(g) + 4:.1f}" class="tick" text-anchor="end">{int(g * 100)}%</text>')
-    bw = (pw - 8) / 2
-    for j, (key, cls, nm) in enumerate((("vs_replay", "sm2rep", "vs SM-2 in the same simulator"), ("vs_actual", "sm2act", "vs what users actually did"))):
-        for i, v in enumerate(h[key]):
-            x0 = L + i * pw + 4 + j * (bw + 2)
-            out.append(f'<rect x="{x0:.1f}" y="{y(v):.1f}" width="{bw - 1:.1f}" height="{y(0) - y(v):.1f}" rx="2" class="{cls}">'
-                       f'<title>{nm}: {v * 100:.1f}% of users have a ratio in {bins[i]}</title></rect>')
-    for i, lb in enumerate(bins):
-        out.append(f'<text x="{L + (i + 0.5) * pw:.1f}" y="{H - B + 16}" class="tick" text-anchor="middle">{lb}</text>')
-    x1 = L + h["one_index"] * pw
-    out.append(f'<line x1="{x1:.1f}" x2="{x1:.1f}" y1="{T - 6}" y2="{y(0):.1f}" class="target"/>'
-               f'<text x="{x1 - 4:.1f}" y="{T - 10}" class="tick" text-anchor="end">← FSRS cheaper</text>'
-               f'<text x="{x1 + 4:.1f}" y="{T - 10}" class="tick">SM-2 cheaper →</text>')
-    out.append(f'<text x="{(W + L) / 2:.1f}" y="{H - 12}" class="tick" text-anchor="middle">FSRS answers per day ÷ SM-2 answers per day (same memorized)</text>')
-    out.append("</svg>")
-    return "".join(out)
+    return "".join(out), min(low)
 
 
 def bins_svg(A):
@@ -235,9 +251,11 @@ def main():
     (HERE / "blog_cards.json").write_text(json.dumps(res, indent=1))
     svg = HERE / "work" / "blog_svg"
     svg.mkdir(parents=True, exist_ok=True)
-    (svg / "france.svg").write_text(card_svg(w, "Capital of France", res["cards"]["france"]), encoding="utf-8")
-    (svg / "burkina.svg").write_text(card_svg(w, "Capital of Burkina Faso", res["cards"]["burkina"]), encoding="utf-8")
-    (svg / "ratio_hist.svg").write_text(hist_svg(h), encoding="utf-8")
+    for name, title in (("france", "Capital of France"), ("burkina", "Capital of Burkina Faso")):
+        txt, lo = card_svg(w, title, res["cards"][name])
+        (svg / f"{name}.svg").write_text(txt, encoding="utf-8")
+        print(f"{name}.svg: lowest plotted recall {lo:.3f}"
+              + ("  WARNING: below the 70% axis floor, say so in the caption" if lo < YMIN else ""))
     pol = HERE / "blog_numbers_policy.json"
     if pol.exists():
         A = json.loads(pol.read_text())["A_equal_memorized_vs_sm2"]
