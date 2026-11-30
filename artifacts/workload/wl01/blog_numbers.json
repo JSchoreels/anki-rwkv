@@ -1,0 +1,754 @@
+{
+ "users": 3433,
+ "sm2_era": {
+  "Answers per day (all)": {
+   "mean": 94.48782180946587,
+   "ci": [
+    90.91837941145816,
+    98.24690577762378
+   ],
+   "median": 61.149797570850204
+  },
+  "Review-state answers per day": {
+   "mean": 52.544531514496036,
+   "ci": [
+    50.61884016412808,
+    54.50687138904715
+   ],
+   "median": 31.428463855421686
+  },
+  "Minutes per day (60 s cap)": {
+   "mean": 19.468914005408678,
+   "ci": [
+    18.92199254807023,
+    20.050335769763237
+   ],
+   "median": 14.6407285660019
+  },
+  "True retention (review state)": {
+   "mean": 87.65920388851144,
+   "ci": [
+    87.33036705860124,
+    88.01566090970192
+   ],
+   "median": 90.03611293499671
+  },
+  "Memorized (cards, FSRS-6 fit)": {
+   "mean": 1565.0994003966046,
+   "ci": [
+    1483.0963056254125,
+    1654.1194808629084
+   ],
+   "median": 754.7806301509456
+  },
+  "Cards introduced": {
+   "mean": 8476.09612583746,
+   "ci": [
+    8093.052883775124,
+    8866.66690940868
+   ],
+   "median": 4142.0
+  },
+  "Window length (days)": {
+   "mean": 818.5385959801922,
+   "ci": [
+    791.8784736382173,
+    846.7654238275561
+   ],
+   "median": 517.0
+  },
+  "Share of days studied (%)": {
+   "mean": 56.78716025816879,
+   "ci": [
+    56.101366901562166,
+    57.459703213735594
+   ],
+   "median": 51.71303074670571
+  }
+ },
+ "equal_memorized": {
+  "vs_actual": {
+   "ratio_answers": {
+    "mean": 0.840996548853633,
+    "ci": [
+     0.8310194366436827,
+     0.8522108924867271
+    ],
+    "median": 0.8176857539887021,
+    "median_ci": [
+     0.8134586849674638,
+     0.8217062765782599
+    ],
+    "p10": 0.6339690519006408,
+    "p90": 1.0058113125655161
+   },
+   "dr": {
+    "mean": 0.8413279948723895,
+    "median": 0.8544611209586737
+   },
+   "flags": {
+    "in": 2633,
+    "below": 651,
+    "above": 149
+   }
+  },
+  "vs_replay": {
+   "ratio_answers": {
+    "mean": 0.9091457401266287,
+    "ci": [
+     0.9048631642796533,
+     0.9133537651553779
+    ],
+    "median": 0.934347798697978,
+    "median_ci": [
+     0.9315505953432013,
+     0.9373922952335122
+    ],
+    "p10": 0.7597637668369394,
+    "p90": 1.019244253876102
+   },
+   "dr": {
+    "mean": 0.9033782968230699,
+    "median": 0.9163477765192174
+   },
+   "flags": {
+    "in": 3113,
+    "below": 68,
+    "above": 252
+   }
+  }
+ },
+ "histogram": {
+  "labels": [
+   "<0.6",
+   "0.6\u20130.7",
+   "0.7\u20130.8",
+   "0.8\u20130.9",
+   "0.9\u20131.0",
+   "1.0\u20131.1",
+   "\u22651.1"
+  ],
+  "one_index": 5,
+  "vs_replay": [
+   0.027090008738712496,
+   0.036120011651616664,
+   0.0801048645499563,
+   0.2207981357413341,
+   0.4780075735508302,
+   0.13748907660937956,
+   0.020390329158170697
+  ],
+  "vs_replay_share_below_1": 0.8421205942324498,
+  "vs_actual": [
+   0.06874453830468978,
+   0.13253713952810953,
+   0.24526653073113894,
+   0.28517331779784444,
+   0.16428779493154674,
+   0.0468977570637926,
+   0.05680163122633265
+  ],
+  "vs_actual_share_below_1": 0.8960093212933294
+ },
+ "equal_retention_v0": {
+  "actual": {
+   "users": 3095,
+   "workload_ratio_mean": 1.0111023462888467,
+   "memorized_ratio_mean": 1.052077595427884
+  },
+  "sm2_replay": {
+   "users": 3219,
+   "workload_ratio_mean": 1.0217776663622027,
+   "memorized_ratio_mean": 1.0115856534118859
+  }
+ },
+ "A_by_difficulty": {
+  "A_equal_memorized_vs_sm2": {
+   "users_matched": 2915,
+   "dr_mean": 0.8952122759334795,
+   "answers_ratio": {
+    "mean": 0.9218973086095562,
+    "lo": 0.9184621225055232,
+    "hi": 0.9251323940456634,
+    "median": 0.9396099484194341,
+    "n": 2915
+   },
+   "bins": {
+    "easy (D below 4)": {
+     "sm2_reviews_per_card_year": 7.911192426583878,
+     "fsrs_reviews_per_card_year": 5.360511942103307,
+     "sm2_mean_recall": 0.9674791636182977,
+     "fsrs_mean_recall": 0.9572316777017794,
+     "sm2_recall_at_review": 0.9470909132308823,
+     "fsrs_recall_at_review": 0.9181203983072663,
+     "sm2_share_of_card_days": 0.3088879056874611,
+     "fsrs_share_of_card_days": 0.32308967630615304,
+     "sm2_share_of_reviews": 0.2339151159548775,
+     "fsrs_share_of_reviews": 0.19208219684809807
+    },
+    "medium (D 4 to 7)": {
+     "sm2_reviews_per_card_year": 9.346776726089505,
+     "fsrs_reviews_per_card_year": 7.630838685590527,
+     "sm2_mean_recall": 0.9540839497761594,
+     "fsrs_mean_recall": 0.9494769697314698,
+     "sm2_recall_at_review": 0.9173689482895381,
+     "fsrs_recall_at_review": 0.8976095618573047,
+     "sm2_share_of_card_days": 0.24498944239926854,
+     "fsrs_share_of_card_days": 0.24412440162926421,
+     "sm2_share_of_reviews": 0.21919198667955062,
+     "fsrs_share_of_reviews": 0.20660519124854082
+    },
+    "hard (D 7 and above)": {
+     "sm2_reviews_per_card_year": 12.80656248206487,
+     "fsrs_reviews_per_card_year": 12.527644547675244,
+     "sm2_mean_recall": 0.9160492035011699,
+     "fsrs_mean_recall": 0.9246858688517661,
+     "sm2_recall_at_review": 0.8643007946874676,
+     "fsrs_recall_at_review": 0.8542509759456951,
+     "sm2_share_of_card_days": 0.44612265191327033,
+     "fsrs_share_of_card_days": 0.43278592206458266,
+     "sm2_share_of_reviews": 0.5468928973655719,
+     "fsrs_share_of_reviews": 0.601312611903361
+    },
+    "all": {
+     "sm2_reviews_per_card_year": 10.446830894884899,
+     "fsrs_reviews_per_card_year": 9.016588193121624,
+     "sm2_mean_recall": 0.9412534074530465,
+     "fsrs_mean_recall": 0.9412531963662271
+    }
+   }
+  },
+  "A_equal_memorized_vs_actual": {
+   "users_matched": 2522,
+   "dr_mean": 0.8627873118123135,
+   "answers_ratio": {
+    "mean": 0.8023424052764928,
+    "lo": 0.7972649991798312,
+    "hi": 0.8077410571668917,
+    "median": 0.807107425678479,
+    "n": 2522
+   },
+   "bins": {
+    "easy (D below 4)": {
+     "sm2_reviews_per_card_year": 7.2815604760551285,
+     "fsrs_reviews_per_card_year": 3.9822523962006398,
+     "sm2_mean_recall": 0.959116396130159,
+     "fsrs_mean_recall": 0.9447818995918337,
+     "sm2_recall_at_review": 0.9495367604129797,
+     "fsrs_recall_at_review": 0.9022756460170411,
+     "sm2_share_of_card_days": 0.3859174887008111,
+     "fsrs_share_of_card_days": 0.36225920151930546,
+     "sm2_share_of_reviews": 0.29767556380419213,
+     "fsrs_share_of_reviews": 0.22347827840131632
+    },
+    "medium (D 4 to 7)": {
+     "sm2_reviews_per_card_year": 9.043932450567304,
+     "fsrs_reviews_per_card_year": 5.519101803112369,
+     "sm2_mean_recall": 0.9391373423771058,
+     "fsrs_mean_recall": 0.9317541612813314,
+     "sm2_recall_at_review": 0.9168651022588423,
+     "fsrs_recall_at_review": 0.8767228831528405,
+     "sm2_share_of_card_days": 0.22330756515578118,
+     "fsrs_share_of_card_days": 0.24486111603881155,
+     "sm2_share_of_reviews": 0.21393656092861812,
+     "fsrs_share_of_reviews": 0.20935114418797285
+    },
+    "hard (D 7 and above)": {
+     "sm2_reviews_per_card_year": 11.798149572769654,
+     "fsrs_reviews_per_card_year": 9.318950693930281,
+     "sm2_mean_recall": 0.891632902883907,
+     "fsrs_mean_recall": 0.9109017278615824,
+     "sm2_recall_at_review": 0.8511361071111606,
+     "fsrs_recall_at_review": 0.8413880003233948,
+     "sm2_share_of_card_days": 0.39077494614340774,
+     "fsrs_share_of_card_days": 0.3928796824418831,
+     "sm2_share_of_reviews": 0.48838787526718974,
+     "fsrs_share_of_reviews": 0.5671705774107109
+    },
+    "all": {
+     "sm2_reviews_per_card_year": 9.44008133160275,
+     "fsrs_reviews_per_card_year": 6.455247389660792,
+     "sm2_mean_recall": 0.928284063843575,
+     "fsrs_mean_recall": 0.9282810819392051
+    }
+   }
+  }
+ },
+ "B_hidden_dr": {
+  "B_hidden_dr_actual": {
+   "fine": {
+    "D 1-2": {
+     "reviews": 15885538,
+     "mean_recall_at_review": 0.957419092053676
+    },
+    "D 2-3": {
+     "reviews": 1257052,
+     "mean_recall_at_review": 0.9270348383653306
+    },
+    "D 3-4": {
+     "reviews": 1979033,
+     "mean_recall_at_review": 0.9182987583314186
+    },
+    "D 4-5": {
+     "reviews": 3204004,
+     "mean_recall_at_review": 0.9216191040756916
+    },
+    "D 5-6": {
+     "reviews": 3885429,
+     "mean_recall_at_review": 0.9049021519586555
+    },
+    "D 6-7": {
+     "reviews": 4696318,
+     "mean_recall_at_review": 0.8895385292563743
+    },
+    "D 7-8": {
+     "reviews": 4686989,
+     "mean_recall_at_review": 0.8722475040523489
+    },
+    "D 8-9": {
+     "reviews": 5327054,
+     "mean_recall_at_review": 0.8370977605575192
+    },
+    "D 9-10": {
+     "reviews": 18384402,
+     "mean_recall_at_review": 0.8053992100209897
+    }
+   },
+   "coarse": {
+    "easy (D below 4)": 0.9513727947140201,
+    "medium (D 4 to 7)": 0.9033247152394224,
+    "hard (D 7 and above)": 0.8223782069070363
+   },
+   "overall": 0.8800555364893234,
+   "per_user_easy_minus_hard_median": 0.03269231056702426
+  },
+  "B_hidden_dr_sm2": {
+   "fine": {
+    "D 1-2": {
+     "reviews": 16109036,
+     "mean_recall_at_review": 0.9638725521636358
+    },
+    "D 2-3": {
+     "reviews": 1314713,
+     "mean_recall_at_review": 0.9365561409009655
+    },
+    "D 3-4": {
+     "reviews": 2176539,
+     "mean_recall_at_review": 0.9272472432150276
+    },
+    "D 4-5": {
+     "reviews": 3613210,
+     "mean_recall_at_review": 0.9321524967071912
+    },
+    "D 5-6": {
+     "reviews": 4492213,
+     "mean_recall_at_review": 0.9178460288215224
+    },
+    "D 6-7": {
+     "reviews": 5590616,
+     "mean_recall_at_review": 0.9086084117117543
+    },
+    "D 7-8": {
+     "reviews": 5887162,
+     "mean_recall_at_review": 0.8928826679525353
+    },
+    "D 8-9": {
+     "reviews": 6922898,
+     "mean_recall_at_review": 0.8669642204099735
+    },
+    "D 9-10": {
+     "reviews": 21943033,
+     "mean_recall_at_review": 0.8350036694867122
+    }
+   },
+   "coarse": {
+    "easy (D below 4)": 0.9579731666896023,
+    "medium (D 4 to 7)": 0.9178495555940026,
+    "hard (D 7 and above)": 0.851174968957283
+   },
+   "overall": 0.8953554068261113
+  }
+ },
+ "B_imitation": {
+  "B_imit_act_vs_actual": {
+   "answers": {
+    "mean": 0.928176393232539,
+    "lo": 0.9203807654182999,
+    "hi": 0.9361266145511968,
+    "median": 0.902842556244163,
+    "n": 3433
+   },
+   "review_answers": {
+    "mean": 0.8869439891339697,
+    "lo": 0.8725028507175612,
+    "hi": 0.9021898062065287,
+    "median": 0.8287488500459982,
+    "n": 3433
+   },
+   "memorized": {
+    "mean": 1.0519845336417848,
+    "lo": 1.047559092624634,
+    "hi": 1.0571660081476821,
+    "median": 1.0171136970914696,
+    "n": 3433
+   },
+   "retention": {
+    "mean": 0.9932004436905322,
+    "lo": 0.9837063431369001,
+    "hi": 1.0110775383995025,
+    "median": 0.9894217180512055,
+    "n": 3433
+   },
+   "mean_values": {
+    "answers": {
+     "policy": 46.325010563313946,
+     "ref": 49.18425474959361
+    },
+    "review_answers": {
+     "policy": 23.91080451076916,
+     "ref": 27.66658990065623
+    },
+    "memorized": {
+     "policy": 734.1503546826659,
+     "ref": 708.5746290477073
+    },
+    "retention": {
+     "policy": 0.863196366188046,
+     "ref": 0.8765879678393107
+    }
+   },
+   "users_within_5pct_answers": 0.1954558695018934,
+   "users_within_2pct_memorized": 0.5176230702009904
+  },
+  "B_imit_rep_vs_sm2": {
+   "answers": {
+    "mean": 0.9326947682356103,
+    "lo": 0.9291997519290727,
+    "hi": 0.9361575160704679,
+    "median": 0.9397506253757103,
+    "n": 3433
+   },
+   "review_answers": {
+    "mean": 0.8829394951417153,
+    "lo": 0.8778172293403596,
+    "hi": 0.8877605492207346,
+    "median": 0.89160554197229,
+    "n": 3433
+   },
+   "memorized": {
+    "mean": 1.0037397308246445,
+    "lo": 1.0030153873617496,
+    "hi": 1.0044749020282282,
+    "median": 1.000212695865127,
+    "n": 3433
+   },
+   "retention": {
+    "mean": 0.9827986798084567,
+    "lo": 0.981976879762951,
+    "hi": 0.9836097623825909,
+    "median": 0.9896404228504372,
+    "n": 3433
+   },
+   "mean_values": {
+    "answers": {
+     "policy": 50.90343068408927,
+     "ref": 53.904390294044646
+    },
+    "review_answers": {
+     "policy": 28.317140881746205,
+     "ref": 31.723023879791793
+    },
+    "memorized": {
+     "policy": 744.8339038983621,
+     "ref": 740.5715507962523
+    },
+    "retention": {
+     "policy": 0.8894375924060566,
+     "ref": 0.9039258433066538
+    }
+   },
+   "users_within_5pct_answers": 0.3740168948441596,
+   "users_within_2pct_memorized": 0.8199825225750073
+  },
+  "B_imit_act_vs_sm2": {
+   "answers": {
+    "mean": 0.8505396429144094,
+    "lo": 0.8459243280795652,
+    "hi": 0.855444882624963,
+    "median": 0.8611778896085517,
+    "n": 3433
+   },
+   "review_answers": {
+    "mean": 0.7385322640795676,
+    "lo": 0.7314411383693805,
+    "hi": 0.7459404186187876,
+    "median": 0.7448301329394387,
+    "n": 3433
+   },
+   "memorized": {
+    "mean": 0.9876380715475735,
+    "lo": 0.9864256038486493,
+    "hi": 0.9888889865059164,
+    "median": 0.9945987212653442,
+    "n": 3433
+   },
+   "retention": {
+    "mean": 0.9523054200444512,
+    "lo": 0.9502006726914591,
+    "hi": 0.9543905078074976,
+    "median": 0.9719256064394811,
+    "n": 3433
+   },
+   "mean_values": {
+    "answers": {
+     "policy": 46.325010563313946,
+     "ref": 53.904390294044646
+    },
+    "review_answers": {
+     "policy": 23.91080451076916,
+     "ref": 31.723023879791793
+    },
+    "memorized": {
+     "policy": 734.1503546826659,
+     "ref": 740.5715507962523
+    },
+    "retention": {
+     "policy": 0.863196366188046,
+     "ref": 0.9039258433066538
+    }
+   },
+   "users_within_5pct_answers": 0.12612875036411303,
+   "users_within_2pct_memorized": 0.6851150597145353
+  },
+  "B_imit_rep_bins": {
+   "easy (D below 4)": {
+    "policy_reviews_per_card_year": 6.894990816512416,
+    "sm2_reviews_per_card_year": 7.981046620346673,
+    "policy_recall_at_review": 0.9500998991041377,
+    "sm2_recall_at_review": 0.9579731666896039
+   },
+   "medium (D 4 to 7)": {
+    "policy_reviews_per_card_year": 8.313677597603458,
+    "sm2_reviews_per_card_year": 9.397545541507995,
+    "policy_recall_at_review": 0.9066156723614544,
+    "sm2_recall_at_review": 0.9178495555940028
+   },
+   "hard (D 7 and above)": {
+    "policy_reviews_per_card_year": 12.164705268168532,
+    "sm2_reviews_per_card_year": 12.991696101776474,
+    "policy_recall_at_review": 0.8308309916448742,
+    "sm2_recall_at_review": 0.8511749689572853
+   }
+  },
+  "B_imit_dS_rep_vs_sm2": {
+   "users": 3433,
+   "answers": {
+    "mean": 0.9560554316326338,
+    "lo": 0.9530066996895096,
+    "hi": 0.9592123936151047,
+    "median": 0.9652594993961331,
+    "n": 3433
+   },
+   "review_answers": {
+    "mean": 0.920336120985849,
+    "lo": 0.9158407261452057,
+    "hi": 0.9248394936596224,
+    "median": 0.9370140533941781,
+    "n": 3433
+   },
+   "memorized": {
+    "mean": 1.0046469096001482,
+    "lo": 1.004075748436723,
+    "hi": 1.0052450588303543,
+    "median": 1.0016680490294476,
+    "n": 3433
+   },
+   "retention": {
+    "mean": 0.9863528672055166,
+    "lo": 0.9856867306440329,
+    "hi": 0.9870323736907629,
+    "median": 0.9922911862591851,
+    "n": 3433
+   },
+   "users_within_5pct_answers": 0.6189921351587533,
+   "users_within_2pct_memorized": 0.904456743373143,
+   "pooled_table_review_weighted": {
+    "D 1-2": [
+     0.8661,
+     0.948,
+     0.9587,
+     0.965,
+     0.9733,
+     0.9873
+    ],
+    "D 2-3": [
+     0.8542,
+     0.9395,
+     0.9464,
+     0.9459,
+     0.9513,
+     0.9685
+    ],
+    "D 3-4": [
+     0.848,
+     0.9288,
+     0.9412,
+     0.9465,
+     0.9519,
+     0.964
+    ],
+    "D 4-5": [
+     0.858,
+     0.9322,
+     0.9429,
+     0.9478,
+     0.9549,
+     0.9661
+    ],
+    "D 5-6": [
+     0.8376,
+     0.9254,
+     0.9358,
+     0.9387,
+     0.9495,
+     0.9642
+    ],
+    "D 6-7": [
+     0.8174,
+     0.9118,
+     0.9287,
+     0.9391,
+     0.9499,
+     0.9689
+    ],
+    "D 7-8": [
+     0.8077,
+     0.8984,
+     0.918,
+     0.931,
+     0.9455,
+     0.9648
+    ],
+    "D 8-9": [
+     0.7921,
+     0.888,
+     0.9048,
+     0.9168,
+     0.9294,
+     0.9509
+    ],
+    "D 9-10": [
+     0.7681,
+     0.8726,
+     0.8926,
+     0.907,
+     0.9237,
+     0.9463
+    ]
+   },
+   "s_bins_days": [
+    "<3",
+    "3-10",
+    "10-30",
+    "30-100",
+    "100-365",
+    ">=365"
+   ]
+  }
+ },
+ "C_cards": {
+  "france": {
+   "question": "What is the capital of France?",
+   "answer": "Paris",
+   "learn": [
+    4
+   ],
+   "S_after_learning": 13.326704978942871,
+   "D_after_learning": 1.0,
+   "sm2": {
+    "reviews_mean": 6.4453,
+    "reviews_median": 5,
+    "lapses_mean": 0.34445,
+    "lapses_median": 0,
+    "share_forgotten_at_least_once": 0.217,
+    "mean_recall": 0.9716186657150191,
+    "recall_at_review": 0.9503040529491509,
+    "typical_reviews": 5,
+    "typical_lapses": 0
+   },
+   "fsrs": {
+    "reviews_mean": 4.3887,
+    "reviews_median": 3,
+    "lapses_mean": 0.44535,
+    "lapses_median": 0,
+    "share_forgotten_at_least_once": 0.2753,
+    "mean_recall": 0.9517996079037441,
+    "recall_at_review": 0.900536754496909,
+    "typical_reviews": 3,
+    "typical_lapses": 0
+   }
+  },
+  "burkina": {
+   "question": "What is the capital of Burkina Faso?",
+   "answer": "Ouagadougou",
+   "learn": [
+    1,
+    1,
+    3,
+    3
+   ],
+   "S_after_learning": 0.14364388609803036,
+   "D_after_learning": 8.740139407544484,
+   "sm2": {
+    "reviews_mean": 12.2862,
+    "reviews_median": 10,
+    "lapses_mean": 1.7387,
+    "lapses_median": 1,
+    "share_forgotten_at_least_once": 0.7003,
+    "mean_recall": 0.9153455621786017,
+    "recall_at_review": 0.8435830784324835,
+    "typical_reviews": 10,
+    "typical_lapses": 1
+   },
+   "fsrs": {
+    "reviews_mean": 14.6649,
+    "reviews_median": 13,
+    "lapses_mean": 1.708,
+    "lapses_median": 1,
+    "share_forgotten_at_least_once": 0.68765,
+    "mean_recall": 0.9475945098749787,
+    "recall_at_review": 0.8828875814459483,
+    "typical_reviews": 13,
+    "typical_lapses": 1
+   }
+  }
+ },
+ "C_model": {
+  "w_median": [
+   0.1687118113040924,
+   1.2930999994277954,
+   3.0102224349975586,
+   13.326704978942871,
+   6.475601673126221,
+   0.7339407801628113,
+   3.14011812210083,
+   0.006222335621714592,
+   1.8833929300308228,
+   0.19603276252746582,
+   0.8678349256515503,
+   1.3812263011932373,
+   0.0010000000474974513,
+   0.38551977276802063,
+   2.149956226348877,
+   0.17695461213588715,
+   3.0979502201080322,
+   1.0627557039260864,
+   0.23304560780525208,
+   0.15755248069763184,
+   0.16781695187091827
+  ],
+  "dr": 0.9,
+  "days": 365,
+  "runs": 20000
+ }
+}
