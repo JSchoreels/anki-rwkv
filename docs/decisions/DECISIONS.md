@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-11-30
 
+- **Agent** - Fork: the six session inputs are in the Rust feature builder (fork main 5ea1e2612); released models
+  unchanged bit for bit (1,750 tests pass); Rust matches Python within 2.4e-7 on synthetic histories. Left: Python must
+  send show times, and a model key for the first session model.
 - **Agent** - Session inputs (SM179) in the fork's Rust feature builder: merged into fork main (5ea1e2612). The model's
   input width (92 or 98) is the switch, cross-checked with its model key; released models unchanged (1,743 tests pass
   before and after, plus 7 new); parity with the training code within 2.4e-7. Python does not send show times yet.
