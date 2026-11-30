@@ -163,6 +163,15 @@ score() {  # score SET TAG PTH INPUTS MINUTES: REF through fork::, show-time inp
   done
   return 0
 }
+long732() {  # long732 TAG PTH INPUTS: the 732-set users that ran out of memory with --dump / --prior-buckets, rescored
+             # without them (+ the longest scored user as an exact equality check), merged by sm187_long.py
+  local tag=$1 pth=$2 m=$3 uf=$G/users-732-long-$1.json lf=$G/sm187-rows-732-long.jsonl n
+  [ "$DRYRUN" = 1 ] && { log "DRYRUN long732 $tag"; return 0; }
+  n=$("$PY" -X utf8 "$S/sm187_long.py" users --tag "$tag" --rows "$G/sm187-rows-732.jsonl" --users-file "$USERS732" --out "$uf" | tr -d '\r')
+  [ "$n" = 0 ] && return 0
+  q 15 "scoring $tag (REF, fork::, inputs ${m:-none}, no dump, no prior buckets) on the $n 732-set users that ran out of memory + 1 check user, cap 0.92" -- bash -c "cd $SR && env -u RWKV_DELETED_CARDS -u EXPERTIUM_END_TO_START -u SM11_INPUTS $(envof "$m") PYTORCH_JIT=0 HELDOUT_GPU_MEMORY_FRACTION=0.92 $PY -X utf8 $SC --pool 732 --users-file $uf --model $tag=fork::$pth --only $tag/w8+s8hx8 --inputs e2s-query --split-existing --deleted-cards neighbour --nonfinite-rows --time-limit 3600 --out $lf" >> "$G/score.out" 2>&1 || return 1
+  log "$tag (732, long users): $("$PY" -X utf8 "$S/sm187_long.py" merge --tag "$tag" --rows "$G/sm187-rows-732.jsonl" --long "$lf" --out "$uf" 2>&1 | tr -d '\r')"
+}
 read_out() {  # the CPU report (about a minute)
   [ "$DRYRUN" = 1 ] && { log "DRYRUN report"; return 0; }
   ( cd "$S" && OMP_NUM_THREADS=2 "$PY" -X utf8 sm187_report.py report ) > "$G/report.out" 2>&1
@@ -190,7 +199,7 @@ log "launch (DRYRUN=$DRYRUN)"
 [ "$(git -C "$R" rev-parse --short=8 HEAD | tr -d '\r')" = "$RUN_COMMIT" ] || die "run tree HEAD is not $RUN_COMMIT"
 [ -z "$(git -C "$SR" status --porcelain rwkv scripts expertium)" ] || die "scorer tree has source edits"
 [ "$(git -C "$SR" rev-parse --short=8 HEAD | tr -d '\r')" = "$SCORE_COMMIT" ] || die "scorer tree HEAD is not $SCORE_COMMIT"
-[ -z "$(git -C "$S" status --porcelain -- sm187_run.py sm187_prepare.py sm187_report.py sm187_check.py sm187_updates.py sm187_labels.py launch-sm187-gpu.sh users-decisive-big.json design.md)" ] || die "sm187 files have uncommitted edits"
+[ -z "$(git -C "$S" status --porcelain -- sm187_run.py sm187_prepare.py sm187_report.py sm187_check.py sm187_updates.py sm187_labels.py sm187_long.py launch-sm187-gpu.sh users-decisive-big.json design.md)" ] || die "sm187 files have uncommitted edits"
 [ "$(sha256sum "$REL" | cut -c1-64)" = "$REL_SHA" ] || die "the show-time big model (SM91s2) master changed"
 "$PY" -X utf8 -c "import json, sys; sys.exit(0 if json.load(open(r'$S/check-labels-check.json'))['ok'] and json.load(open(r'$S/check-labels-verify.json'))['ok'] else 1)" || die "decisive label DB not checked (sm187_labels.py check / verify)"
 log "commit $(git -C "$S" rev-parse --short HEAD | tr -d '\r'), run tree $RUN_COMMIT, scorer tree $SCORE_COMMIT, GPU minutes so far $(used_minutes), budget $BUDGET_TOTAL"
@@ -228,6 +237,9 @@ else
 fi
 score decisive $CT "$CTP" "" 70 || die "scoring $CT on the Big decisive users"
 score decisive sm187-big-ses "$(arm_end ses)" session 70 || die "scoring sm187-big-ses on the Big decisive users"
+# 4b. the 732-set users that ran out of memory: once more without the dump (memory only; numbers unchanged)
+long732 $CT "$CTP" "" || log "long-user rescoring of $CT failed (see $G/score.out); going on"
+long732 sm187-big-ses "$(arm_end ses)" session || log "long-user rescoring of sm187-big-ses failed (see $G/score.out); going on"
 read_out
 log "GPU minutes used: $(used_minutes)"
 log "SM187 DONE"
