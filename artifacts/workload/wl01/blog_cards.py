@@ -89,13 +89,21 @@ def mean_recall(w, hist):
     return float(curve(w, tt - starts[k], S).mean())
 
 
+def at_review_avg(rv):
+    """Mean chance of remembering at review time, leaving out a day-1 review (the hard card's first review the day
+    after a hard first day, shared by both schedulers). This is the coloured dash-dot line of the card charts."""
+    ps = [p for d, p, _ in rv if d > 1]
+    return float(np.mean(ps)) if ps else float("nan")
+
+
 def card_stats(w, card, sched):
     rng = np.random.default_rng(12345)
     runs = []
     for _ in range(N_MC):
         rv, hist = run(w, card, sched, rng)
         runs.append(dict(n=len(rv), lapses=sum(1 for x in rv if not x[2]), rbar=mean_recall(w, hist),
-                         r_at=float(np.mean([x[1] for x in rv])) if rv else float("nan"), rv=rv, hist=hist))
+                         r_at=float(np.mean([x[1] for x in rv])) if rv else float("nan"),
+                         r_at2=at_review_avg(rv), rv=rv, hist=hist))
     n = np.array([r["n"] for r in runs]); la = np.array([r["lapses"] for r in runs]); rb = np.array([r["rbar"] for r in runs])
     med_n, med_l = int(np.median(n)), int(np.median(la))
     cand = [r for r in runs if r["n"] == med_n and r["lapses"] == med_l] or runs
@@ -103,8 +111,10 @@ def card_stats(w, card, sched):
     return dict(reviews_mean=float(n.mean()), reviews_median=med_n, lapses_mean=float(la.mean()), lapses_median=med_l,
                 share_forgotten_at_least_once=float((la > 0).mean()),
                 mean_recall=float(rb.mean()), recall_at_review=float(np.nanmean([r["r_at"] for r in runs])),
+                recall_at_review_after_day1=float(np.nanmean([r["r_at2"] for r in runs])),
                 typical=dict(reviews=[[int(a), round(b, 4), bool(c)] for a, b, c in typ["rv"]],
-                             hist=[[int(a), b, c] for a, b, c in typ["hist"]], mean_recall=typ["rbar"]))
+                             hist=[[int(a), b, c] for a, b, c in typ["hist"]], mean_recall=typ["rbar"],
+                             recall_at_review_after_day1=typ["r_at2"]))
 
 
 # ----------------------------------------------------------------------------------------- SVG
@@ -136,14 +146,15 @@ def r_path(w, hist, x, y):
 
 def free_spot(pts, cands):
     """Candidate text box (x0, y0, x1, y1) covering the fewest given points (the first one on ties)."""
-    hits = [sum(1 for px, py in pts if c[0] - 5 <= px <= c[2] + 5 and c[1] - 6 <= py <= c[3] + 3) for c in cands]
+    hits = [sum(1 for px, py in pts if c[0] - 5 <= px <= c[2] + 5 and c[1] - 1 <= py <= c[3] + 1) for c in cands]
     return cands[hits.index(min(hits))]
 
 
 def card_svg(w, title, stats):
     """One card, two stacked panels (SM-2, FSRS): recall over a year on a square-root time axis, 70-100%.
 
-    Every panel has its own y axis ("Chance of remembering"), a labelled dashed FSRS target line and its own time axis.
+    Every panel has its own y axis ("Chance of remembering"), a labelled dashed FSRS target line, a labelled dash-dot line
+    at the panel's average chance of remembering at review (day-1 review left out) and its own time axis.
     Recall below YMIN is drawn at the floor; returns (svg, lowest plotted recall) so main() can flag it."""
     W, L, R, PH, TOP_T, TOP_P, BOT, GAP = 420, 62, 14, 145, 20, 30, 26, 16
     PW = W - L - R
@@ -179,13 +190,23 @@ def card_svg(w, title, stats):
         # FSRS target line with a label placed where the curve and dots leave room
         out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(0.9):.1f}" y2="{y(0.9):.1f}" class="target"/>')
         samples = r_samples(w, st["typical"]["hist"])
-        pts = [(x(a), y(b)) for tt, rr in samples for a, b in zip(tt, rr)] + [(x(d), y(p)) for d, p, _ in rv]
+        pts = [(x(a), y(b)) for tt, rr in samples for a, b in zip(tt, rr)] + [(x(d), y(p) + e) for d, p, _ in rv for e in (-4.5, 0, 4.5)]
         pts += [(x(d), yy) for d, p, _ in rv for yy in np.arange(y(1.0), y(p), 2.0)]  # the jumps at reviews
         low += [float(rr.min()) for _, rr in samples] + [p for _, p, _ in rv]
-        tw, th, y9 = 112, 12, y(0.9)
+        tw, th, y9, G = 112, 12, y(0.9), 8  # label box width, height, line y, gap to the line
         xs = range(W - R, L + tw - 1, -8)
-        cands = [(x1 - tw, y9 + 4, x1, y9 + 4 + th) for x1 in xs] + [(x1 - tw, y9 - 4 - th, x1, y9 - 4) for x1 in xs]
+        cands = [(x1 - tw, y9 + G, x1, y9 + G + th) for x1 in xs] + [(x1 - tw, y9 - G - th, x1, y9 - G) for x1 in xs]
         bx = free_spot(pts, cands)
+        # this panel's average chance of remembering at review (day-1 review left out): series-coloured dash-dot line
+        avg = at_review_avg(rv)
+        ya = y(avg)
+        out.append(f'<line x1="{L}" x2="{W - R}" y1="{ya:.1f}" y2="{ya:.1f}" stroke="{COL[sched]}" class="avgline"/>')
+        alab = f'{NAME[sched].split(" ")[0]} average at review: {avg * 100:.0f}%'
+        aw = 6.9 * len(alab)
+        busy = pts + [(px, py) for px in np.arange(bx[0], bx[2], 4.0) for py in (bx[1], (bx[1] + bx[3]) / 2, bx[3])] * 50
+        acands = [(W - R - aw, ya + G, W - R, ya + G + th), (W - R - aw, ya - G - th, W - R, ya - G),
+                  (L + 4, ya + G, L + 4 + aw, ya + G + th), (L + 4, ya - G - th, L + 4 + aw, ya - G)]
+        ab = free_spot(busy, acands)
         out.append(f'<path d="{r_path(w, st["typical"]["hist"], x, y)}" fill="none" stroke="{COL[sched]}" '
                    f'stroke-width="2" stroke-linejoin="round"/>')
         for i, (d, p, ok) in enumerate(rv):
@@ -202,6 +223,9 @@ def card_svg(w, title, stats):
                 out.append(f'<text x="{cx + 8:.1f}" y="{cy + 4:.1f}" class="ann">day {d}: barely learned</text>')
         # drawn last: its background halo keeps it readable where a curve has to cross it
         out.append(f'<text x="{bx[2]:.1f}" y="{bx[3] - 1.5:.1f}" class="tlab" text-anchor="end">FSRS target: 90%</text>')
+        right = ab[2] == W - R
+        out.append(f'<text x="{ab[2] if right else ab[0]:.1f}" y="{ab[3] - 1.5:.1f}" class="alab" style="fill:{COL[sched]}" '
+                   f'text-anchor="{"end" if right else "start"}">{alab}</text>')
     out.append("</svg>")
     return "".join(out), min(low)
 
@@ -265,7 +289,9 @@ def main():
         for sch in ("sm2", "fsrs"):
             st = c[sch]
             print(f"  {sch}: reviews/yr {st['reviews_mean']:.2f} (median {st['reviews_median']}), lapses {st['lapses_mean']:.2f}, "
-                  f"forgotten>=1 {st['share_forgotten_at_least_once']:.2f}, mean R {st['mean_recall']:.3f}, R at review {st['recall_at_review']:.3f}; "
+                  f"forgotten>=1 {st['share_forgotten_at_least_once']:.2f}, mean R {st['mean_recall']:.3f}, R at review {st['recall_at_review']:.3f} "
+                  f"(after day 1 {st['recall_at_review_after_day1']:.3f}); typical: mean R {st['typical']['mean_recall']:.3f}, "
+                  f"R at review after day 1 {st['typical']['recall_at_review_after_day1']:.3f}; "
                   f"typical {[(a, round(b, 2), c2) for a, b, c2 in st['typical']['reviews']]}")
     print({k: v for k, v in h.items()})
 
