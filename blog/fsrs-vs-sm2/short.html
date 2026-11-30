@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FSRS vs SM-2 (short)</title><meta name="description" content="Short version: why FSRS has a lower workload than SM-2."><style>
+:root{color-scheme:light;--bg:#fcfcfb;--text:#1b1b1a;--muted:#52514e;--rule:#e2e1dc;--box:#f3f2ee;
+--link:#1c5cab;--c-sm2:#eb6834;--c-fsrs:#2a78d6;--c-alt:#1baf7a;--grid:#e4e3df;--draft:#8a5a00;--draft-bg:#fff4dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1a19;--text:#f0efec;
+--muted:#c3c2b7;--rule:#3a3a37;--box:#242422;--link:#86b6ef;--c-sm2:#d95926;--c-fsrs:#3987e5;--c-alt:#199e70;
+--grid:#34342f;--draft:#f0c060;--draft-bg:#3a2e12}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1a19;--text:#f0efec;--muted:#c3c2b7;--rule:#3a3a37;--box:#242422;
+--link:#86b6ef;--c-sm2:#d95926;--c-fsrs:#3987e5;--c-alt:#199e70;--grid:#34342f;--draft:#f0c060;--draft-bg:#3a2e12}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.65 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:720px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,.dek,figcaption,table,.box,.draft,summary,.legend{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:1.9rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+h3{font-size:1.08rem;margin:1.6em 0 .4em}
+p{margin:0 0 1em}
+a{color:var(--link)}
+.dek{font-size:1.08rem;line-height:1.5;color:var(--muted);margin-bottom:1.6em}
+.draft{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+color:var(--draft);background:var(--draft-bg);padding:2px 8px;border-radius:4px}
+figure{margin:1.4em 0}
+figcaption{font-size:.85rem;line-height:1.45;color:var(--muted);margin-top:.4em}
+.chart{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.chart text{fill:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.chart .ptitle{font-size:17px;font-weight:600}
+.chart .tick{font-size:14.5px;fill:var(--muted)}
+.chart .lab{font-size:16px}
+.chart .val{font-size:14.5px;fill:var(--muted)}
+.chart .grid{stroke:var(--grid);stroke-width:1}
+.chart .target{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
+.chart .missring{fill:var(--bg)}
+.chart .sm2rep{fill:var(--c-sm2)} .chart .fsrsbar{fill:var(--c-fsrs)}
+.hist .sm2rep{fill:var(--c-fsrs)} .hist .sm2act{fill:var(--c-alt)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.85rem;color:var(--muted);margin:.2em 0 .4em}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--sw)}
+.pair{display:grid;grid-template-columns:1fr;gap:8px}
+.cards .pair{gap:22px}
+.cards .legend{margin-bottom:.8em}
+.legend .ico::before{content:none}
+.legend .ico svg{vertical-align:-2px;margin-right:6px}
+.cardhead,.takeaway{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.cardhead{font-size:1.02rem;margin:0 0 .15em}
+.takeaway{font-size:.92rem;line-height:1.4;color:var(--muted);margin:0 0 .5em}
+.chart.card{max-width:480px}
+.chart .axl{font-size:13px;fill:var(--muted)}
+.chart .ttick{font-size:13px;fill:var(--muted)}
+.chart .avgline{stroke-width:1.6;stroke-dasharray:10 3 2 3}
+.chart .alab{font-size:12.5px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.chart .vgrid{stroke:var(--grid);stroke-width:1}
+.chart .tlab,.chart .ann{font-size:12.5px;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.tw{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;font-size:.9rem;line-height:1.35;min-width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+td{white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600}
+.box{background:var(--box);border-radius:8px;padding:14px 18px;margin:1.6em 0;font-size:.92rem;line-height:1.5}
+.box h2{margin-top:.2em;font-size:1.1rem}
+.box ul{padding-left:1.1em;margin:.4em 0}
+.box li{margin:.35em 0}
+ul{padding-left:1.2em}
+li{margin:.3em 0}
+details{margin:2em 0;border-top:1px solid var(--rule);padding-top:1em}
+summary{cursor:pointer;font-weight:600;font-size:1.15rem}
+details p,details li{font-size:.95rem}
+.small{font-size:.85rem;color:var(--muted)}
+</style></head>
+<body><main>
+<span class="draft">Draft</span>
+<h1>Why FSRS has a lower workload than SM-2</h1>
+<p>I replayed the pre-FSRS review histories of 3,433 Anki users (from a public dataset of 10,000) through SM-2 and FSRS.</p>
+<p><b>Two capitals.</b> SM-2 grows every card's interval by the same 250% ease. "Capital of France?" keeps coming back while you still know it at about 95%; "Capital of Burkina Faso?" fades faster and is met at about 86% recall. FSRS shows Paris less and Ouagadougou more, both near your target.</p>
+<p><b>Results.</b></p>
+<ul>
+<li><b>Same number of cards memorized:</b> FSRS has a 9% to 16% lower workload (against simulated SM-2 and against what users really did); 84% to 90% of users do less work. Most of the others forgot a lot under SM-2 (about 75% retention), which FSRS could only match below Anki's 70% minimum target.</li>
+<li><b>Same retention:</b> about the same work (1% to 2% more), and 1% to 5% more memorized.</li>
+</ul>
+<p>So it is not "just lower retention". <b>Easy cards less, hard cards about the same:</b> at equal memorized, easy cards drop from 7.9 to 5.4 reviews per card per year, hard cards stay near 12.5 but are better remembered.</p>
+<figure><svg viewBox="0 0 480 230" role="img" aria-label="Reviews per card per year by difficulty, SM-2 vs FSRS at equal memorized" xmlns="http://www.w3.org/2000/svg" class="chart"><text x="110" y="38" class="lab" text-anchor="end">Easy cards</text><rect x="118" y="18" width="163.6" height="16" rx="2" class="sm2rep"><title>SM-2: 7.9 reviews per card per year</title></rect><text x="286.6" y="30.5" class="val">SM-2 7.9</text><rect x="118" y="38" width="110.8" height="16" rx="2" class="fsrsbar"><title>FSRS: 5.4 reviews per card per year</title></rect><text x="233.8" y="50.5" class="val">FSRS 5.4</text><text x="110" y="100" class="lab" text-anchor="end">Medium cards</text><rect x="118" y="80" width="193.2" height="16" rx="2" class="sm2rep"><title>SM-2: 9.3 reviews per card per year</title></rect><text x="316.2" y="92.5" class="val">SM-2 9.3</text><rect x="118" y="100" width="157.8" height="16" rx="2" class="fsrsbar"><title>FSRS: 7.6 reviews per card per year</title></rect><text x="280.8" y="112.5" class="val">FSRS 7.6</text><text x="110" y="162" class="lab" text-anchor="end">Hard cards</text><rect x="118" y="142" width="264.8" height="16" rx="2" class="sm2rep"><title>SM-2: 12.8 reviews per card per year</title></rect><text x="387.8" y="154.5" class="val">SM-2 12.8</text><rect x="118" y="162" width="259.0" height="16" rx="2" class="fsrsbar"><title>FSRS: 12.5 reviews per card per year</title></rect><text x="382.0" y="174.5" class="val">FSRS 12.5</text><text x="118" y="224" class="tick">reviews per card per year, same total memorized</text></svg></figure>
+<p>SM-2's hidden targets are about 95% for easy cards and 82% for hard ones. Give FSRS those targets and it reproduces SM-2's memorized total with 4% to 7% fewer answers; SM-2 cannot do the reverse.</p>
+<p><b>RWKV</b> (<a href="https://github.com/JSchoreels/anki-rwkv">RWKV models in my Anki fork</a>) predicts recall more accurately than FSRS-7, but its workload was not measured here.</p>
+<p>Full write-up: [Substack link]</p>
+
+</main></body></html>

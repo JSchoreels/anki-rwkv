@@ -1,0 +1,81 @@
+<span class="draft">Draft</span>
+<h1>Why FSRS has a lower workload than SM-2</h1>
+<p class="dek">I replayed the pre-FSRS review histories of 3,433 Anki users through both schedulers. For the same number of cards remembered, FSRS has a 9% to 16% lower workload, and not by accepting more forgetting: it stops over-reviewing easy cards and spends that time on hard ones.</p>
+
+<h2>Two capitals</h2>
+<p>Two new cards, learned the same day. "What is the capital of France?" You know it at once and press Easy. "What is the capital of Burkina Faso?" You fail it twice before Ouagadougou sticks.</p>
+<p>Anki's old scheduler, SM-2, treats them almost alike: each interval is the previous one times the card's ease (250% by default), and ease only drops when you forget. Paris comes back after 4 days, then 10, 25, 62 and so on, about 6 times in the first year, each time when you would still recall it about 95% of the time. Ouagadougou fades much faster but its intervals grow almost as fast, so you meet it at about 86% recall and forget it almost twice a year.</p>
+<p>FSRS estimates how likely you are to recall each card on each day and brings it back when that falls to your target (90% here): Paris about 4 times in the year, Ouagadougou about 15 times, each close to 90%.</p>
+<figure class="cards">
+<div class="legend"><span class="ico"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4" fill="var(--text)"/></svg>remembered at a review</span><span class="ico"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3.5,3.5L10.5,10.5M3.5,10.5L10.5,3.5" stroke="var(--text)" stroke-width="2"/></svg>forgotten at a review</span><span style="--sw:var(--c-sm2)">SM-2</span><span style="--sw:var(--c-fsrs)">FSRS, target 90%</span></div>
+<div class="pair">
+<div class="cardgroup"><h3 class="cardhead">An easy card: the capital of France</h3>
+<p class="takeaway">SM-2 reviews too early, at about 95% recall: 5 reviews where 3 are enough (6.4 vs 4.4 a year on average).</p>
+{{france}}</div>
+<div class="cardgroup"><h3 class="cardhead">A hard card: the capital of Burkina Faso</h3>
+<p class="takeaway">SM-2 waits until recall is down to about 87% (86% over 20,000 simulated years); FSRS reviews a bit more often to stay near 90% (10 vs 13 reviews here, 12.3 vs 14.7 a year on average).</p>
+{{burkina}}</div>
+</div>
+<figcaption>Each line is the predicted chance of remembering that one card over a year, in one typical simulated year; each jump up is a review. Time is stretched at the start (square-root scale) so the first weeks stay readable. The hard card's first review, for both schedulers, comes the day after a hard first day (Again, Again, Good, Good), when the card is still barely learned: about 72%. Coloured dash-dot lines: average chance of remembering at the moment of review in that year (the shared day-1 review left out). Model: FSRS-6 with the median parameters of the 3,433 users. Averages over 20,000 simulated years: Paris 6.4 reviews with SM-2, 4.4 with FSRS; Ouagadougou 12.3 and 14.7.</figcaption>
+</figure>
+<p>The pair has about the same total workload (18.7 reviews against 19.1), but with FSRS it is a little better remembered over the year (95.0% average recall against 94.3%). That is the whole story in small: FSRS moves workload from cards you know well to cards you don't.</p>
+
+<h2>What I measured</h2>
+<p>The data is a public research dataset with the full review histories of 10,000 Anki users. FSRS did not exist before autumn 2022, so reviews before September 2022 count as SM-2 history; 3,433 users have at least six months and 1,000 reviews of it. On average they answered 94.5 cards a day (median 61), studied 19.5 minutes a day and passed 87.7% of their reviews.</p>
+<p>To compare work you also need a measure of knowledge. I use <b>memorized</b>: the chance that you would recall each card if asked today, added up over all your cards. A thousand cards at 90% count as 900. The average user had 1,565 cards memorized.</p>
+<p>Those chances come from an FSRS-6 model fitted to each user's own history (87.6% predicted pass rate, 87.7% actual). I then replayed the same cards on the same study days with SM-2's default rules and with FSRS, drawing "remembered" or "forgotten" from that model.</p>
+
+<h2>Two fair comparisons</h2>
+<p><b>Same memorized.</b> Pick each user's FSRS desired retention so they end with the same memorized total as under SM-2. FSRS then needs <b>9% fewer answers</b> than SM-2 replayed in the same simulator, and <b>16% fewer</b> than what users actually did; 84% to 90% of users do less work, at a desired retention of about 0.84 to 0.90.</p>
+<figure>
+<div class="legend"><span style="--sw:var(--c-fsrs)">vs SM-2 in the same simulator (average 9% less)</span><span style="--sw:var(--c-alt)">vs what users actually did (average 16% less)</span></div>
+{{ratio_hist}}
+<figcaption>Each bar is the share of the 3,433 users whose workload changes by that much when FSRS replaces SM-2, for the same number of cards memorized. Blue zone: less work with FSRS (84% to 90% of users); orange zone: more work. Triangles mark the averages.</figcaption>
+</figure>
+<p><b>Who is in the orange zone?</b> Against what users actually did, 357 users (10%) would do more work with FSRS. Most of them forgot a lot under SM-2: their real retention was around 75%, against 90% for the median user. To memorize as little as they did, FSRS would have to go below Anki's 70% minimum desired retention, so at 70% it does a bit more work but keeps far more in memory (a median 22% more cards memorized for the 225 of them at that minimum). Without Anki's 70% minimum, most of those 225 users (160) would need less work too: the orange zone would shrink from 357 to 199 users, and the average saving against real behaviour would grow from 16% to 20%. The chart keeps Anki's real setting. Against SM-2 in the simulator, the minimum hardly matters (9% either way).</p>
+<figure>
+{{retention_hist}}
+<figcaption>Each bar is the share of the 3,433 users whose real retention under SM-2 (on review answers) falls in that range. The orange part is the users who would do more work with FSRS for the same number of cards memorized, compared with what they actually did; the number above the bar is that part's share of the bar. Computed with Anki's 70% minimum desired retention: below 80% retention, 36% of users get more work; above 80%, only 5%. Without the minimum, the low-retention bars change a lot: 23% instead of 67% below 70% retention, and 11% instead of 36% below 80%.</figcaption>
+</figure>
+<p><b>Same retention.</b> Maybe FSRS just lets you forget more? So I also set FSRS to SM-2's pass rate at review. Then the work is about the same (1% to 2% more) and memorized is 1% to 5% higher.</p>
+<p>So the saving is not "lower retention". At equal memorized the average recall over time is the same, since it is the same cards adding up to the same total. What changes is <i>where</i> the recall sits.</p>
+
+<h3>Easy cards less, hard cards about the same</h3>
+<p>Grouping cards by FSRS's difficulty estimate, at equal memorized (against SM-2 in the simulator):</p>
+<figure>{{bins}}</figure>
+<div class="tw"><table>
+<tr><th>Cards</th><th>Reviews per card per year<br>SM-2 → FSRS</th><th>Average recall<br>SM-2 → FSRS</th></tr>
+<tr><td>Easy</td><td>7.9 → 5.4</td><td>96.7% → 95.7%</td></tr>
+<tr><td>Medium</td><td>9.3 → 7.6</td><td>95.4% → 94.9%</td></tr>
+<tr><td>Hard</td><td>12.8 → 12.5</td><td>91.6% → 92.5%</td></tr>
+<tr><td>All</td><td>10.4 → 9.0</td><td>94.1% → 94.1%</td></tr>
+</table></div>
+<p>Easy cards lose about a third of their reviews, medium cards a fifth. Hard cards keep about as many, better timed, so their recall goes up and they take 60% of the workload instead of 55%. Against the users' real histories the pattern is the same, with larger gaps.</p>
+
+<h2>SM-2's hidden desired retention</h2>
+<p>SM-2 has no target retention, but you can measure the one it ends up with: run each user's fitted model over their real SM-2 history and average the recall chance at each review. That gives about <b>95% for easy cards, 90% for medium and 82% for hard ones</b>. It is not an artefact of mixing users: within a user, easy cards are reviewed at about 9% higher recall than hard ones (median), for 97% of users.</p>
+<p>Now the reverse: give FSRS those targets, a desired retention that depends on difficulty, and simulate again. It reproduces SM-2's memorized total (within 0.4%) with 7% fewer answers. With targets by difficulty and card maturity, memorized is again equal and answers are 4% fewer; 62% of users land within 5% of their SM-2 workload. So FSRS can imitate SM-2 closely. The reverse is impossible: SM-2 has no estimate of recall, so it cannot aim at any target.</p>
+
+<h2>The real strength: describing memory</h2>
+<p>The lower workload is a consequence. FSRS's main strength is that it estimates, for every card at every moment, how likely you are to remember it. That allows policies SM-2 cannot express: a target per card or per deck, an imitation of SM-2 if you like how it feels, and an honest "how much do I know right now" overview.</p>
+
+<h2>What about RWKV?</h2>
+<p>I use <a href="https://github.com/JSchoreels/anki-rwkv">RWKV models in my Anki fork</a>: neural networks trained on the review histories of thousands of users. <b>This study did not measure workload with RWKV scheduling.</b> RWKV-Curve also schedules toward a desired retention, so I expect savings against SM-2 in the same range, but that is an expectation, not a result (an earlier, smaller simulation gave mixed results; see the details below). Measuring it is future work. What RWKV measurably does better is describing memory:</p>
+<ul>
+<li><b>More accurate predictions:</b> on users it was not trained on, the small RWKV-Instant model has a log loss 13.6% lower than FSRS-7 fitted to each user.</li>
+<li><b>Better at ranking your easy and hard cards:</b> within-user AUC 0.83 against 0.74.</li>
+<li><b>It adapts within a session:</b> what happened earlier in the session lowers the instant log loss by a further 0.5% to 0.6%.</li>
+<li><b>Two views of each card:</b> RWKV-Instant predicts your answer when the card is shown; RWKV-Curve predicts its whole forgetting curve, which drives scheduling and gives a point-in-time "how much should I know right now" view.</li>
+</ul>
+
+<div class="box">
+<h2>Caveats</h2>
+<ul>
+<li><b>SM-2 by date.</b> The dataset has no scheduler column; some pre-September-2022 users may have used add-ons or custom settings.</li>
+<li><b>FSRS-6 is the judge.</b> The same kind of model schedules FSRS and decides what is remembered, which favours FSRS. Fitting scheduler and judge on different halves of the cards changed little (16% became 15%), but no structurally different judge was used.</li>
+<li><b>Extrapolation.</b> FSRS sometimes uses intervals outside anything in the user's SM-2 history.</li>
+<li><b>The 0.70 floor.</b> 19% of users would need a desired retention below Anki's minimum of 0.70; for them the saving shown is a lower bound. Rerunning them with targets down to 0.40 raises the average saving against real behaviour from 16% to 20% and leaves the simulated comparison at 9%. The model's predictions for these users are well calibrated at low recall on their SM-2 answers (74.4% predicted, 74.1% actual), but such low targets use intervals longer than most of their SM-2 intervals, so those numbers rely more on extrapolation.</li>
+<li><b>Simulation is not reality.</b> Replayed SM-2 gives 4% more answers and about 3% higher retention than the real users had, hence two numbers: 9% against the simulated SM-2, 16% against real behaviour.</li>
+</ul>
+</div>
+
