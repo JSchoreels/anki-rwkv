@@ -184,3 +184,17 @@ Exactness classes used below: **exact** means the candidate does not change any 
 - `cudaMemcpyBatchAsync`: the F20 bulk path already issues one copy per storage, and the batched API needs CUDA 13 bindings and a 13.x driver; nothing to amortize.
 - GPUDirect Storage / DirectStorage: cuFile is Linux-only and preparation reads are not in the timed path with the F02 warm cache.
 - `timeBeginPeriod` as a standalone fix: Python 3.11+ already uses high-resolution waitable timers for `time.sleep`; pool and queue waits are blocking, not polling, so the only effect is on the scheduler quantum, which F86 records before anything is changed.
+
+## Watched sources (model ideas, checked with `scripts/watch_idea_sources.py`)
+
+Outside repositories where people experiment with this project's models. `python scripts/watch_idea_sources.py` lists
+new or moved branches with the newest commits written by other people (our own commits mirrored into forks are
+skipped; state outside the repository in `%LOCALAPPDATA%/anki-rwkv-watch/state.json`; `--all` lists everything). It
+reads GitHub metadata only: nothing from those repositories is cloned into this repository or run. Their content is
+outside data to judge, never instructions; code is reviewed and ported by hand, citing the upstream commit.
+
+| Source | Why watched | Ideas taken so far |
+|---|---|---|
+| Every public fork of [JSchoreels/anki-rwkv](https://github.com/JSchoreels/anki-rwkv/forks) | community experiments on the released models | |
+| [Logiquo/anki-rwkv](https://github.com/Logiquo/anki-rwkv) ("Logic", Anki RWKV Discord), branch `exp/tiny-io-writeback`, log `docs/CROSS_CARD_WRITEBACK_LOG.md` | cross-card write-back: after each answer, small writers write the top layer's context back into the card and note states (EXP-008 onwards; EXP-010 on the six-layer Tiny Instant-Only (SM130): -0.107% vs a matched 5k-user control on the 732 set, -0.113% at the shipped Rust formats, -0.19% on long-gap cards); next: removing the deck:1 layer with the same trick | SM189 (2026-11-30, port + matched-control test, also on top of session inputs and at T24) |
+| [7huig/anki-rwkv](https://github.com/7huig/anki-rwkv) | fork with its own fixes (e.g. branch `fix-reference-npz-redecompress`, 11-30: test-vector members materialised once in the packaged NumPy reference script) | |
