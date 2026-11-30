@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-30T09:59:43+01:00",
- "updated": "2026-11-30 09:59",
- "material": "9ca31e19448609b4",
- "summary": "running 001899, finished 001898",
+ "generated_at": "2026-11-30T10:00:27+01:00",
+ "updated": "2026-11-30 10:00",
+ "material": "2d9a46787b6ba953",
+ "summary": "running 001900, finished 001899",
  "headline": [
   {
    "k": "Best, 732-user standard set, leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -413,14 +413,14 @@
  "now": [
   {
    "what": "Small cool-down with session inputs (SM185): the exact release cool-down of Small two-head (SM118) repeated with the six session inputs, as SM183 did for Tiny; the release model is the control after a bit-for-bit check of the recipe; the Small Instant-Only (SM113) counterpart is prepared but needs about 12 more GPU hours",
-   "id": "SM185, ticket 001899",
+   "id": "SM185, ticket 001900",
    "kind": "gpu",
    "decides": "Whether Small with session inputs beats the release Small enough to ship (go: instant at least 0.05% better, CI below 0, curve not worse by more than 0.05%)",
    "why": "",
-   "job": "Small cool-down with session inputs (SM185): scoring sm185-io-ctl (REF, inputs none, dump) on the decisive set, pass 2, cap 0.92",
+   "job": "Small cool-down with session inputs (SM185): scoring sm185-io-ctl (REF, inputs none, dump) on the decisive set, pass 3, cap 0.92",
    "linked": true,
    "track": "small model",
-   "ticket": "001899-sm185",
+   "ticket": "001900-sm185",
    "started": "09:59",
    "elapsed": "0:00",
    "progress": null,
@@ -597,6 +597,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "001899-sm185",
+   "id": "SM185",
+   "what": "Small cool-down with session inputs (SM185): scoring sm185-io-ctl (REF, inputs none, dump) on the decisive set, pass 2, cap 0.92",
+   "ended": "09:59",
+   "date": "11-30",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
    "ticket": "001898-sm185",
    "id": "SM185",
    "what": "Small cool-down with session inputs (SM185): scoring sm185-io-ctl (REF, inputs none, dump) on the decisive set, pass 1, cap 0.8",
@@ -637,15 +646,6 @@
    "id": "SM185",
    "what": "Small cool-down with session inputs (SM185): train sm185-io-ctl-p2",
    "ended": "09:17",
-   "date": "11-30",
-   "exit": 0,
-   "ran": "5:36"
-  },
-  {
-   "ticket": "001893-sm185",
-   "id": "SM185",
-   "what": "Small cool-down with session inputs (SM185): train sm185-io-ctl-p1",
-   "ended": "03:40",
    "date": "11-30",
    "exit": 0,
    "ran": "5:36"
@@ -2804,7 +2804,7 @@
    "state": "running",
    "started_at": "2026-11-28T17:44:16+01:00",
    "started": "09:59",
-   "ticket": "001899-sm185",
+   "ticket": "001900-sm185",
    "ends_at": "2026-11-29T06:54:16+01:00"
   },
   {
