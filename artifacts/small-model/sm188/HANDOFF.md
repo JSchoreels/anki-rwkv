@@ -1,6 +1,12 @@
 # Big Instant-Only cool-down with session inputs (SM188): handoff
 
-Status: LAUNCHED Mon 2026-11-30 20:56 hidden via WMI (outer pid 65040), commit `65b5b17c`. It waited for SM187's launcher to end (21:32), the smoke ticket passed (21:32, 12.6 s), and G0 (retraining SM99's epoch 1 to 100 users with a bit-for-bit check) has run since 21:32. Watch the log line `G0 control reproduction:`.
+Status: RUNNING (third start of epoch 1). Relaunched Tue 2026-12-01 01:09 hidden via WMI (outer pid 29008), commit `39be7f7d`; queue ticket 001933 trains `sm188-big-ses-e1` from the 00:38 stop snapshot: 1,694 of 5,001 users done (32.7% of the reviews, 120,951,061 reviews, update offset 8,218), 3,307 users left, about 13,700 reviews/s. First launch Mon 2026-11-30 20:56 (commit `65b5b17c`): SM187's launcher ended 21:32, smoke passed (21:32, 12.6 s), G0 passed 21:43 (the show-time instant-only big model (SM99) is the control).
+
+## Incidents
+
+- **22:05 Mon 11-30, CUDA crash:** `sm188-big-ses-e1` died at about user 203 of 5,001 (exit 127; native stack through `c10_cuda_check_implementation` / `CUDAEvent::record` during a tensor free, in `gpu/train-sm188-big-ses-e1.out`). Relaunched 22:29 with the resume command; the run tree's resume set the attempt aside as `attempts/attempt-1` and continued from its `users-00200` snapshot (200 users done, 4,801 left).
+- **00:38 Tue 12-01, planned stop for a machine reboot:** `gpu/STOP` snapshot-stopped the training at 1,494 of the 4,801 users left (snapshot `expertium/big-inst/snapshots/users-01494`, moved to `attempts/attempt-2` at the next start).
+- **01:05 Tue 12-01, pair check failed after the reboot:** the launcher's precondition `sm188_prepare.py pair` read the folder's `protocol.json`, which the run tree's resume rewrites (rows left, start = the snapshot as a path relative to the run tree, `lr_resume`, snapshot optimizer); the launcher does not cd to the run tree, so it raised `FileNotFoundError` on attempt-1's `users-00200/master.pth` (the file exists), and the row / `full_run` differences would have failed it next. The first resume passed only because the check ran before the trainer rewrote `protocol.json`. Fix `39be7f7d`: the pair check reads `protocol.prepared.json` (the folder as prepared, kept by the resume) when it exists, as `source()` already does for SM99's resumed epoch 2. Nothing in the run tree changed. Checked before the relaunch: the 1,694 done users (200 + 1,494) are exactly the first 1,694 users of the prepared order, and their reviews (120,951,061) equal the two snapshots' review counts, so the learning-rate schedule continues at the same place (`lr_resume` 120,951,061 of 370,292,439, update offset 8,218). As at the first resume, the run is not bit-exact with an uninterrupted one (the user in flight at a stop is retrained from its start; `resume.json` `exact: false`).
 
 ## Done
 
@@ -25,7 +31,7 @@ The show-time instant-only big model (SM99) is the control if G0 passes (`check-
 | 4 | score the control (`sm99-big-inst-release`, or `sm188-big-ctl` = ctl-e2) and `sm188-big-ses` (= ses-e2) on the 732 set, then on the Big decisive users (dumps; cap 0.8, retries 0.92), then one no-dump pass for users that ran out of memory (merged only if the check user matches exactly) | ~1.2 h |
 | 5 | read-out (`sm188_report.py report`), then `SM188 DONE` | 1 min CPU |
 
-ETA (G0 passing): G0 started 21:32, epoch 1 ends about 05:00 Tue 12-01, epoch 2 about 12:10, **`SM188 DONE` about 13:30 Tue 12-01** (11:00-16:00 depending on the epoch speed and other tickets). If G0 fails: about 03:30 Wed 12-02. GPU estimate: about 15.5 hours (about 29.5 with the control arm).
+ETA (updated 01:10 Tue 12-01, G0 passed): epoch 1 ends about 06:15 Tue 12-01 (249.3M reviews left at about 13,700 reviews/s, about 300 min), epoch 2 about 13:45, **`SM188 DONE` about 15:00 Tue 12-01** (14:00-17:00 depending on the epoch speed and other tickets). GPU estimate: about 16.5 hours in all (163 minutes used before this start). The top-down write-back test (SM189) launcher in `wt/sm189` waits for `SM188 DONE`; do not start it by hand.
 
 ## Paths and patterns
 
