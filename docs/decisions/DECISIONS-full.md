@@ -13,6 +13,19 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1202-02 - Public review-log dataset: new donors only, existing donors stay training-only (You)
+
+- **Decision:** user 12-02: "no let's not do that 30d opt out, let's just do for new donors". Donations received under
+  the current promise ("the files themselves are never shared") are never published in any form: no opt-out window and
+  no request to existing donors. Only donors who upload after a publication opt-in exists, and tick it, can enter the
+  public review-log dataset (Tier A of docs/DATA_EXPORT.md).
+- **Why:** keeps the promise made to every current donor; the dataset grows from new uploads only.
+- **Scope:** the consent ledger records an opt-in only for uploads made under the new wording; every file that arrived
+  before it is training-only for good, even if the same person later opts in (only their new uploads count, unless they
+  re-upload).
+- **Undo:** none needed; a later change would need the user.
+- **Status:** wording and per-upload consent mechanism not live yet (open: how each upload channel records the opt-in).
+
 ### D-1202-01 - Go threshold 0.02% for free changes, after a seed-noise check (You)
 
 - **Decision:** user 12-02 "maybe we can lower to 0.02 the threshold", then "sure" to the proposal: a change that is

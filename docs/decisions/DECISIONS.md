@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-02
 
+- **You** - Public review-log dataset: new donors only, through an opt-in at upload; existing donations stay
+  training-only for good (no opt-out window, no request to existing donors).
 - **You** - Go threshold for FREE changes (no per-card bytes, negligible compute, e.g. obezag's flags and history
   summaries) lowered to 0.02%; costed changes keep 0.05%; CI below 0 on both sets and at T24. Applies after a one-off
   training-seed noise check (queued after SM190).
