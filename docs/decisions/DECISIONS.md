@@ -3,6 +3,12 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-01
+
+- **Agent** - Big Instant-Only with session inputs (SM188): go, -0.79% instant on the 732 set and -0.61% on 765
+  held-out users vs the release Big Instant-Only (SM99); new best instant model (0.27127 on the Best card). All six
+  released models (three sizes, two heads) now gain with session inputs. Top-down write-back (SM189) started 13:44.
+
 ## 2026-11-30
 
 - **Agent** - Fork: the six session inputs are in the Rust feature builder (fork main 5ea1e2612); released models

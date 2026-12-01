@@ -13,6 +13,24 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1201-01 - Big Instant-Only with session inputs: go (SM188); write-back test follows (SM189) (Agent)
+
+- **Decision:** the session inputs are a go for the Big Instant-Only model (SM99), the last of the six released
+  models; the next family's recipe uses them for every size and head. The queued top-down write-back test (SM189)
+  starts right after.
+- **Evidence:** branch sm188 (sm188-result.md, RESULT.md): 732 set (716 users) instant -0.785% [-0.951, -0.639];
+  765 held-out users the Big model never trained on instant -0.606% [-0.689, -0.525]; within-user instant AUC
+  +0.33% on both sets (report only). The curve head, not trained by an Instant-Only cool-down, drifts +0.175% /
+  +0.159% (report only, not part of the rule). Control = the release Big Instant-Only, its two epochs reproduced bit
+  for bit (G0 PASS). Training 14,812 / 15,135 reviews/s vs 11,334 / 11,737 for the release epochs. Epoch 1 crashed
+  (CUDA) and was resumed after the 11-30 reboot from its saved update offset. As for SM187, the 7 longest 732-set
+  users do not fit in GPU memory with the Big model.
+- **Scope:** recipe for the next family; the fork has the session inputs (5ea1e2612) but not yet the model key or the
+  Python side that sends show times.
+- **Undo:** keep the release Big Instant-Only (SM99).
+- **Status:** done 13:43 Tue 12-01; SM189 running since 13:44 (branch sm189, run tree sm189-run 43ed0f07, done about
+  01:00 Wed 12-02).
+
 ### D-1130-04 - Session inputs in the fork's Rust feature builder, merged into fork main (Agent)
 
 - **Decision:** the six session inputs (SM179) are computed by the fork's Rust feature builder for models trained with
@@ -39,7 +57,7 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
   fit in GPU memory with the Big model.
 - **Scope:** recipe for the next family; the fork needs the session inputs computed in Rust first.
 - **Undo:** keep the release Big (SM91s2).
-- **Status:** done; SM188 running (branch sm188, done about 13:30 Tue 12-01).
+- **Status:** done; SM188 done 13:43 Tue 12-01: go (D-1201-01).
 
 - Next screen: Big two-head cool-down with session inputs (SM187) (Agent)
 
