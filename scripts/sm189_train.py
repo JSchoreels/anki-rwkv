@@ -15,6 +15,10 @@ user's first max_reviews reviews from a zero state as one batch; BF16 compute co
 loss = the instant head's 4-class cross-entropy on query rows; Picard K = 3, unrolled gradient over the last two passes
 in phase B (one in phase A); batch seed = seed + user (+ 10,000 in phase B). Writes `master.pth` (trunk, loadable by the
 scorer as expertium:w64-c1-d2p1u1), `writers.pth` (wb), `result.json`, `train.log` lines on stdout.
+
+SM190 (artifacts/small-model/sm190/design.md on branch sm190): `--arch w64-c1-d1p1u1 --drop rwkv_modules.1.blocks.1.`
+trains the five-layer Tiny (deck:1 removed) from a six-layer checkpoint: the base tensors under the --drop prefixes are
+left out (any other missing or extra tensor is an error), every kept tensor is loaded bit for bit. Defaults = SM189.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -85,17 +89,32 @@ def prefetch(pool, items, depth):
         yield result
 
 
-def build(base, arm, device):
+def cut_state_dict(sd, arch, drop):
+    """SM190: the base state dict without the tensors under the `drop` prefixes; every removed tensor must lie under
+    one of them, each prefix must remove something, and nothing the target model needs may be missing."""
+    from expertium import variants
+    want = set(variants.build(arch).state_dict())
+    drop = tuple(p for p in drop if p)
+    removed = sorted(k for k in sd if k.startswith(drop)) if drop else []
+    kept = {k: v for k, v in sd.items() if k not in set(removed)}
+    if set(kept) != want or any(not any(k.startswith(p) for k in removed) for p in drop):
+        raise SystemExit(f"{arch}: base minus {drop} does not match the model: "
+                         f"{sorted(set(kept) ^ want)[:8]} / removed {len(removed)}")
+    return kept, removed
+
+
+def build(base, arm, device, arch=ARCH, drop=()):
     from expertium import variants
     from expertium.model.sm189_writeback import Writers
     sd = torch.load(base, map_location="cpu", weights_only=True)
-    master = variants.build(ARCH)
+    sd, _ = cut_state_dict(sd, arch, drop)
+    master = variants.build(arch)
     if master.card_features_dim != sd["features2card.0.weight"].shape[1]:
         raise SystemExit(f"input width {sd['features2card.0.weight'].shape[1]} != model {master.card_features_dim} "
                          "(set SM179_INPUTS=session for a session model)")
     master.load_state_dict(sd, strict=True)
     master = master.to(device)
-    model = variants.build(ARCH).to(device).selective_cast(torch.bfloat16)
+    model = variants.build(arch).to(device).selective_cast(torch.bfloat16)
     model.copy_downcast_(master, dtype=torch.bfloat16)
     writers = Writers().to(device) if arm == "wb" else None
     return master, model, writers
@@ -138,6 +157,8 @@ def main():
     ap.add_argument("--smoke", type=int, default=0, help="train only this many users per phase (smoke; scratch out)")
     ap.add_argument("--users", default="", help="smoke only: comma-separated users (phase A and B)")
     ap.add_argument("--log-every", type=int, default=100)
+    ap.add_argument("--arch", default=ARCH, help="SM190: the trained architecture (default the six-layer Tiny)")
+    ap.add_argument("--drop", default="", help="SM190: comma-separated base tensor prefixes to leave out (a layer cut)")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -153,7 +174,10 @@ def main():
                                                          "expertium"], cwd=ROOT, text=True).strip()),
                   "base": str(args.base), "base_sha256": sha256(args.base),
                   "sm179_inputs": os.environ.get("SM179_INPUTS", ""), "argv": sys.argv[1:]}
-    master, model, writers = build(args.base, args.arm, device)
+    drop = tuple(p for p in args.drop.split(",") if p)
+    _, removed = cut_state_dict(torch.load(args.base, map_location="cpu", weights_only=True), args.arch, drop)
+    provenance.update(arch=args.arch, dropped_tensors=len(removed), dropped_prefixes=list(drop))
+    master, model, writers = build(args.base, args.arm, device, args.arch, drop)
     tiers = json.loads((ROOT / "artifacts" / "accuracy" / "tiers.json").read_text())
     pool_users = list(tiers["tiers"]["gate"]["train_users"])
     rng = random.Random(args.seed)
