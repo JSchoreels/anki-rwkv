@@ -8,3 +8,9 @@ preview_urls = false
 name = "UPLOAD_LIMIT"
 namespace_id = "1001"
 simple = { limit = 3, period = 60 }
+
+# `wrangler d1 create anki-rwkv-donations-log` prints the database ID to put here.
+[[d1_databases]]
+binding = "UPLOAD_LOG"
+database_name = "anki-rwkv-donations-log"
+database_id = "REPLACE_WITH_D1_ID"
