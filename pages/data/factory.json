@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-01T13:47:28+01:00",
- "updated": "2026-12-01 13:47",
- "material": "e91f3b34c6fe1e35",
- "summary": "running 001945, finished 001944",
+ "generated_at": "2026-12-01T13:48:15+01:00",
+ "updated": "2026-12-01 13:48",
+ "material": "3f4c7bbd2bb95688",
+ "summary": "idle, finished 001945",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,23 +503,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Top-down write-back to card and note states (SM189): after each answer, two small writers write the upper layers&rsquo; context back into the card and note states (idea and code from Logic, Anki RWKV Discord: &minus;0.11% on the Tiny Instant-Only model against a matched control); tested on the six-layer Tiny Instant-Only with session inputs (SM183), and on the release Tiny (SM130) if time allows, against matched controls, also at the shipped T24 card-state format",
-   "id": "SM189, ticket 001945",
-   "kind": "gpu",
-   "decides": "Whether the write-back adds on top of session inputs and survives the shipped Tiny format (go: instant at least 0.05% better with CI below 0 on both sets, kept at T24); cost +46% Tiny parameters, +0 B per card",
-   "why": "",
-   "job": "Top-down write-back (SM189): GPU smoke (NVRTC long-T check, write-back training memory on the longest gate user, scorer hook on 3 users)",
-   "linked": true,
-   "track": "small model",
-   "ticket": "001945-sm189",
-   "started": "13:44",
-   "elapsed": "0:03",
-   "progress": null,
-   "eta": "~14:19"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -690,6 +674,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "001945-sm189",
+   "id": "SM189",
+   "what": "Top-down write-back (SM189): GPU smoke (NVRTC long-T check, write-back training memory on the longest gate user, scorer hook on 3 users)",
+   "ended": "13:47",
+   "date": "12-01",
+   "exit": 1,
+   "ran": "0:03"
+  },
+  {
    "ticket": "001944-sm188",
    "id": "SM188",
    "what": "Big Instant-Only cool-down with session inputs (SM188): scoring sm188-big-ses (REF, fork::, inputs session, no dump, no prior buckets) on the 7 732-set users that ran out of memory + 1 check user, cap 0.92",
@@ -733,15 +726,6 @@
    "date": "12-01",
    "exit": 0,
    "ran": "0:00"
-  },
-  {
-   "ticket": "001939-sm188",
-   "id": "SM188",
-   "what": "Big Instant-Only cool-down with session inputs (SM188): scoring sm188-big-ses (REF, fork::, inputs session, dump) on the 732 set, pass 2, cap 0.92",
-   "ended": "13:10",
-   "date": "12-01",
-   "exit": 0,
-   "ran": "0:01"
   }
  ],
  "plan": [
@@ -753,11 +737,10 @@
    "what": "Top-down write-back to card and note states (SM189): after each answer, two small writers write the upper layers&rsquo; context back into the card and note states (idea and code from Logic, Anki RWKV Discord: &minus;0.11% on the Tiny Instant-Only model against a matched control); tested on the six-layer Tiny Instant-Only with session inputs (SM183), and on the release Tiny (SM130) if time allows, against matched controls, also at the shipped T24 card-state format",
    "when": "Queued 11-30; started 13:44 Tue 12-01 right after SM188; done about 01:00 Wed 12-02 (about 11 GPU hours)",
    "decides": "Whether the write-back adds on top of session inputs and survives the shipped Tiny format (go: instant at least 0.05% better with CI below 0 on both sets, kept at T24); cost +46% Tiny parameters, +0 B per card",
-   "state": "running",
-   "started_at": "2026-12-01T13:44:11+01:00",
-   "started": "13:44",
-   "ticket": "001945-sm189",
-   "ends_at": "2026-12-02T00:44:11+01:00"
+   "state": "partial",
+   "started_at": "2026-12-01T13:44+01:00",
+   "ended": "13:47",
+   "ended_at": "2026-12-01T13:47:40+01:00"
   },
   {
    "id": "SM188",
@@ -4162,7 +4145,7 @@
    "ended_at": "2026-12-01T13:43+01:00",
    "gpu_minutes": 915,
    "detail": {
-    "verdict": "Go for Big Instant-Only (SM99) on both sets. Branch sm188.",
+    "verdict": "Go for Big Instant-Only (SM99) on both sets. Branch sm188 (RESULT.md, f62a13a3).",
     "table": {
      "head": [
       "Set",
@@ -4186,7 +4169,7 @@
      ]
     },
     "notes": [
-     "Epoch 1 crashed (CUDA) and was resumed after the 11-30 reboot; the resume continued from the saved update offset.",
+     "Epoch 1 was interrupted twice (a CUDA crash, then the planned stop for the 11-30 reboot) and resumed from its saved update offset each time (three runs, 433 minutes, about 14,200 reviews/s overall); the faster speed comes mostly from the newer training tree, not the session inputs.",
      "Training speed 14,812 and 15,135 reviews/s against 11,334 and 11,737 for the release epochs (281 + 408 minutes vs 545 + 323).",
      "The 7 longest users of the 732 set do not fit in GPU memory with the Big model, so 716 of 723 users count, as for SM187."
     ]

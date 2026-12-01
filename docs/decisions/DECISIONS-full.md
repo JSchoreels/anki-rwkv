@@ -18,12 +18,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 - **Decision:** the session inputs are a go for the Big Instant-Only model (SM99), the last of the six released
   models; the next family's recipe uses them for every size and head. The queued top-down write-back test (SM189)
   starts right after.
-- **Evidence:** branch sm188 (sm188-result.md, RESULT.md): 732 set (716 users) instant -0.785% [-0.951, -0.639];
+- **Evidence:** branch sm188 (RESULT.md, f62a13a3): 732 set (716 users) instant -0.785% [-0.951, -0.639];
   765 held-out users the Big model never trained on instant -0.606% [-0.689, -0.525]; within-user instant AUC
   +0.33% on both sets (report only). The curve head, not trained by an Instant-Only cool-down, drifts +0.175% /
   +0.159% (report only, not part of the rule). Control = the release Big Instant-Only, its two epochs reproduced bit
-  for bit (G0 PASS). Training 14,812 / 15,135 reviews/s vs 11,334 / 11,737 for the release epochs. Epoch 1 crashed
-  (CUDA) and was resumed after the 11-30 reboot from its saved update offset. As for SM187, the 7 longest 732-set
+  for bit (G0 PASS). Training 14,812 / 15,135 reviews/s vs 11,334 / 11,737 for the release epochs. Epoch 1 was
+  interrupted twice (a CUDA crash, then the planned stop for the 11-30 reboot) and resumed from its saved offset. As for SM187, the 7 longest 732-set
   users do not fit in GPU memory with the Big model.
 - **Scope:** recipe for the next family; the fork has the session inputs (5ea1e2612) but not yet the model key or the
   Python side that sends show times.
