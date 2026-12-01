@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-01T23:24:01+01:00",
- "updated": "2026-12-01 23:24",
- "material": "ad2fd978040d3b1e",
- "summary": "idle",
+ "generated_at": "2026-12-01T23:36:49+01:00",
+ "updated": "2026-12-01 23:36",
+ "material": "eefd0067ca74bf02",
+ "summary": "running 001976",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Five-layer Tiny with write-back (SM190): the six-layer Tiny with session inputs (SM183) without its last layer step (deck:1), with Logic&rsquo;s top-down write-back (SM189); 10.7% fewer Tiny parameters and about 10.5% fewer multiply-adds on every pass, 0 B per card",
+   "id": "SM190, ticket 001976",
+   "kind": "gpu",
+   "decides": "Whether the write-back lets Tiny drop a layer step at no LogLoss cost (rule pre-registered in the design before launch)",
+   "why": "",
+   "job": "Five-layer Tiny with write-back (SM190): GPU smoke (five-layer write-back training memory on the longest gate user, scorer five-layer = six-layer with deck:1 zeroed on 3 users)",
+   "linked": true,
+   "track": "small model",
+   "ticket": "001976-sm190",
+   "started": "23:36",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~23:56"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -794,7 +810,11 @@
    "what": "Five-layer Tiny with write-back (SM190): the six-layer Tiny with session inputs (SM183) without its last layer step (deck:1), with Logic&rsquo;s top-down write-back (SM189); 10.7% fewer Tiny parameters and about 10.5% fewer multiply-adds on every pass, 0 B per card",
    "when": "Design and launch started 23:25 Tue 12-01 (agent); about 8-10 GPU hours",
    "decides": "Whether the write-back lets Tiny drop a layer step at no LogLoss cost (rule pre-registered in the design before launch)",
-   "state": "planned"
+   "state": "running",
+   "started": "23:36",
+   "ticket": "001976-sm190",
+   "started_at": "2026-12-01T23:36:27+01:00",
+   "ends_at": "2026-12-02T08:36:27+01:00"
   },
   {
    "id": "SM189",
