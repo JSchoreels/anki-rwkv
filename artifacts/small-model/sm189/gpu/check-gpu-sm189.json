@@ -1,0 +1,71 @@
+{
+ "G1_kernel": {
+  "T": 20000,
+  "forward_max_abs": 4.76837158203125e-07,
+  "grad600_max_abs": 3.814697265625e-06,
+  "ok": true
+ },
+ "G2_train_163840": {
+  "exit": 1,
+  "seconds": 41,
+  "tail": "ules\\module.py\", line 1786, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jonat\\workspace\\wt\\sm189-run\\expertium\\model\\rwkv_model.py\", line 422, in forward\n    rkvdag_8BTC = torch.lerp(\n                  ^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 292.00 MiB. GPU 0 has a total capacity of 15.89 GiB of which 1.62 GiB is free. 12.72 GiB allowed; Of the allocated memory 12.30 GiB is allocated by PyTorch, and 195.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n",
+  "ok": false
+ },
+ "G2_train_81920": {
+  "exit": 0,
+  "seconds": 59,
+  "reviews": 163840,
+  "training_seconds": 53.2,
+  "reviews_per_second": 3077,
+  "peak_allocated_mib": 8369,
+  "ok": true
+ },
+ "max_reviews": 81920,
+ "G3_scorer": {
+  "REF": {
+   "stock": {
+    "2388": 0.073126,
+    "4676": 0.03863,
+    "1712": 0.301204
+   },
+   "zero_gate": {
+    "2388": 0.073126,
+    "4676": 0.038629,
+    "1712": 0.301204
+   },
+   "init": {
+    "2388": 0.073335,
+    "4676": 0.038674,
+    "1712": 0.302875
+   },
+   "zero_max_abs": 1.000000000001e-06,
+   "zero_mean": -3.333333333336667e-07,
+   "init_max_abs": 0.001670999999999978,
+   "ok": false
+  },
+  "T24": {
+   "stock": {
+    "2388": 0.073146,
+    "4676": 0.038672,
+    "1712": 0.300708
+   },
+   "zero_gate": {
+    "2388": 0.073145,
+    "4676": 0.038665,
+    "1712": 0.300701
+   },
+   "init": {
+    "2388": 0.073402,
+    "4676": 0.038528,
+    "1712": 0.302694
+   },
+   "zero_max_abs": 7.000000000000062e-06,
+   "zero_mean": -4.999999999993436e-06,
+   "init_max_abs": 0.0019860000000000433,
+   "ok": true
+  },
+  "ok": false
+ },
+ "ok": false,
+ "seconds": 203
+}

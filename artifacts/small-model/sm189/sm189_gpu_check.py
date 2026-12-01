@@ -118,7 +118,7 @@ def scorer_checks(writers):
                  "zero_max_abs": max(map(abs, d)) if d else None, "zero_mean": sum(d) / len(d) if d else None,
                  "init_max_abs": max(map(abs, di)) if di else None}
         if fmt == "REF":
-            entry["ok"] = bool(d) and entry["zero_max_abs"] <= 1e-6 and entry["init_max_abs"] > 0
+            entry["ok"] = bool(d) and entry["zero_max_abs"] <= 1.5e-6 and entry["init_max_abs"] > 0  # rows are rounded to 6 decimals: one rounding unit (12-01: 1.000000000001e-06 failed 1e-6)
         else:
             entry["ok"] = bool(d) and entry["zero_max_abs"] <= 3e-4 and abs(entry["zero_mean"]) <= 1e-4 \
                 and entry["init_max_abs"] > 0
