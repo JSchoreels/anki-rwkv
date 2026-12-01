@@ -124,10 +124,21 @@
       <li>The broker stores the answer per collection ID, with its history, so a later change (for example from <code>yes</code> to <code>no</code>) is recorded as a new entry.</li>
     </ul>
 
+    <h3>Consent text version</h3>
+    <ul>
+      <li>Send <code>X-Campaign-Consent-Text: &lt;version id&gt;</code> on <code>upload-link</code> and <code>upload-session</code> (not on <code>upload-chunk</code>), next to <code>X-Campaign-Public-Sharing</code>. It names the version of the consent wording the donor saw when they answered. The first value is <code>dx-consent-v1</code>.</li>
+      <li>The value is 1 to 32 characters from <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>.</code>, <code>_</code> and <code>-</code>. Anything else, including an empty value, is rejected with HTTP 400 and <code>{"error": "Invalid consent text version"}</code>.</li>
+      <li>The header is optional. A request without it, which is what older clients send, has an unknown wording.</li>
+      <li>The broker stores the version with the donor's answer and records a new entry when the answer <b>or</b> the version changes. A <code>yes</code> given for older wording is therefore not treated as a <code>yes</code> for newer wording.</li>
+      <li>Your client must show wording that matches the version it sends, and must send a new version whenever it changes that wording. A client that shows different wording from <code>dx-consent-v1</code> must use its own distinct version id, agreed with the campaign owner (<a href="donations.html#contact">contact details</a>). Don't make up ids.</li>
+      <li>The exact <code>dx-consent-v1</code> wording is this label and help text, in English:
+        <div class="note"><b>Allow my shared data to be published as an open dataset</b><br>Optional. If checked, the campaign may publish your uploaded data (cards, review history and the fields you chose to share) as an open dataset that anyone can download and reuse, including researchers. Uploads never include tags, deck or preset names, add-on data or media. Be careful with the fields you share: private conversations or personal information they contain would be published too. You can withdraw at any time: we then leave your data out of future releases, but copies others have already downloaded are outside our control.</div></li>
+    </ul>
+
     <h3>Files up to 150 MB</h3>
     <div class="tbl"><table>
       <tr><th>Request</th><th>Headers and body</th><th>Reply</th></tr>
-      <tr><td><code>POST /v1/upload-link</code></td><td><code>X-Collection-ID: &lt;donor ID&gt;</code>. Empty body.</td><td><code>{"link": "https://content.dropboxapi.com/apitul/1/…"}</code>. The link can be used once, within 15 minutes.</td></tr>
+      <tr><td><code>POST /v1/upload-link</code></td><td><code>X-Collection-ID: &lt;donor ID&gt;</code>. Optional: <code>X-Campaign-Public-Sharing</code> and <code>X-Campaign-Consent-Text</code>. Empty body.</td><td><code>{"link": "https://content.dropboxapi.com/apitul/1/…"}</code>. The link can be used once, within 15 minutes.</td></tr>
       <tr><td><code>POST &lt;link&gt;</code></td><td><code>Content-Type: application/octet-stream</code>. The whole file as the body.</td><td>Dropbox's JSON, with <code>content-hash</code>.</td></tr>
     </table></div>
     <p>Check that the link starts with <code>https://content.dropboxapi.com/apitul/1/</code>. Request a new link for every attempt, since a failed link may already be used up.</p>
@@ -135,7 +146,7 @@
     <h3>Files over 150 MB</h3>
     <div class="tbl"><table>
       <tr><th>Request</th><th>Headers and body</th><th>Reply</th></tr>
-      <tr><td><code>POST /v1/upload-session</code></td><td><code>X-Collection-ID</code>, and <code>X-Upload-Size: &lt;bytes&gt;</code>. Empty body.</td><td><code>{"session": "&lt;token&gt;", "offset": 0, "chunk_size": 8388608}</code></td></tr>
+      <tr><td><code>POST /v1/upload-session</code></td><td><code>X-Collection-ID</code>, and <code>X-Upload-Size: &lt;bytes&gt;</code>. Optional: <code>X-Campaign-Public-Sharing</code> and <code>X-Campaign-Consent-Text</code>. Empty body.</td><td><code>{"session": "&lt;token&gt;", "offset": 0, "chunk_size": 8388608}</code></td></tr>
       <tr><td><code>POST /v1/upload-chunk</code></td><td><code>Authorization: Bearer &lt;session&gt;</code> and <code>Content-Type: application/octet-stream</code>. The body is the bytes from <code>offset</code>, of length <code>min(chunk_size, size − offset)</code>; <code>Content-Length</code> must match exactly.</td><td>Not the last chunk: a new <code>{"session", "offset", "chunk_size"}</code>. Last chunk: <code>{"content-hash": "…"}</code>.</td></tr>
     </table></div>
     <ul>
@@ -150,7 +161,7 @@
     <h3>Errors</h3>
     <div class="tbl"><table>
       <tr><th>Status</th><th>Meaning</th></tr>
-      <tr><td>400</td><td>Non-empty body on <code>upload-link</code> or <code>upload-session</code>, invalid <code>X-Collection-ID</code> or <code>X-Upload-Size</code>, an <code>X-Campaign-Public-Sharing</code> value other than exactly <code>yes</code> or <code>no</code> (reply <code>{"error": "Invalid public sharing flag"}</code>), or a chunk of the wrong length.</td></tr>
+      <tr><td>400</td><td>Non-empty body on <code>upload-link</code> or <code>upload-session</code>, invalid <code>X-Collection-ID</code> or <code>X-Upload-Size</code>, an <code>X-Campaign-Public-Sharing</code> value other than exactly <code>yes</code> or <code>no</code> (reply <code>{"error": "Invalid public sharing flag"}</code>), an <code>X-Campaign-Consent-Text</code> value that is not 1 to 32 characters from <code>A-Z a-z 0-9 . _ -</code> (reply <code>{"error": "Invalid consent text version"}</code>), or a chunk of the wrong length.</td></tr>
       <tr><td>403</td><td>Invalid or expired session token. Start over.</td></tr>
       <tr><td>429</td><td>Rate limited: about 3 link or session requests per minute per IP address. Chunks are not rate limited.</td></tr>
       <tr><td>502</td><td>Dropbox refused or is unavailable. Retry later.</td></tr>
@@ -207,6 +218,7 @@ group by home_deck_id, mid</pre>
       <tr><td><code>donationCampaignLastReview</code></td><td>revlog ID</td><td>The newest review in the last successful upload. Remove it whenever the selection changes.</td></tr>
       <tr><td><code>donationCampaignFailedUploads</code></td><td>integer</td><td>Automatic uploads that failed in a row.</td></tr>
     </table></div>
+    <p>The consent text version is not a setting. It is fixed in the client build, together with the wording it goes with, and sent as <code>X-Campaign-Consent-Text</code> on every upload.</p>
     <h3>Sharing format</h3>
 <pre>{
   "&lt;note type ID&gt;": {
@@ -234,7 +246,7 @@ group by home_deck_id, mid</pre>
           <li><b>Don't remind me</b>: reminder = <code>null</code>, and automatic uploads are turned off.</li>
         </ul>
       </li>
-      <li>The invitation shows a summary of what will be shared, a way to open the sharing preferences, a "How uploads work" note and the "Upload every month" opt-in, which is unticked unless the user already opted in, and, directly below it, the optional "Allow researchers to receive my shared data" checkbox with its own short explanation. That checkbox is unticked unless the user already allowed it.</li>
+      <li>The invitation shows a summary of what will be shared, a way to open the sharing preferences, a "How uploads work" note and the "Upload every month" opt-in, which is unticked unless the user already opted in, and, directly below it, the optional "Allow my shared data to be published as an open dataset" checkbox with its own short explanation. That checkbox is unticked unless the user already allowed it.</li>
     </ul>
     <h3>An upload</h3>
     <ol>
@@ -264,7 +276,7 @@ group by home_deck_id, mid</pre>
       <li>Automatic uploads use the saved choices without asking again, and can be turned off at any time.</li>
       <li>For abuse handling, the campaign logs each upload request for 90 days: the client and version, the donor ID, the country and network, and a hashed IP address (never the IP itself).</li>
       <li>The data is used to train models published under the MIT license. Unless the donor ticks the optional public sharing checkbox, the files themselves are never shared, and only totals are published.</li>
-      <li>The optional checkbox, worded for example as "Allow researchers to receive my shared data": if ticked, the campaign may publish the donor's uploaded data (cards, review history and the fields they chose to share) as an open dataset that anyone can download and reuse, including researchers. Say plainly that the dataset is open to anyone, not only to researchers. Uploads never include tags, deck or preset names, add-on data or media. The donor can withdraw at any time: the campaign then leaves their data out of future releases, but copies others have already downloaded are outside the campaign's control.</li>
+      <li>The optional checkbox, worded as the <code>dx-consent-v1</code> label "Allow my shared data to be published as an open dataset" (the full wording is in section 4): if ticked, the campaign may publish the donor's uploaded data (cards, review history and the fields they chose to share) as an open dataset that anyone can download and reuse, including researchers. Say plainly that the dataset is open to anyone, not only to researchers. Warn the donor to be careful with the fields they share, because private conversations or personal information in them would be published too. Uploads never include tags, deck or preset names, add-on data or media. The donor can withdraw at any time: the campaign then leaves their data out of future releases, but copies others have already downloaded are outside the campaign's control. Show wording that matches the consent text version your client sends.</li>
       <li>Never start an upload without the user's action or opt-in. Keep <b>Later</b> as the default button and the monthly opt-in and the public sharing opt-in unticked.</li>
     </ul>
     <p>FSRS Helper's wording, with translations, is in <a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/locale/en_US.json">locale/en_US.json</a> (the <code>campaign-*</code> keys).</p>
