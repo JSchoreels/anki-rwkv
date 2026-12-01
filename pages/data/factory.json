@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-01T23:23:28+01:00",
- "updated": "2026-12-01 23:23",
- "material": "23680cbab19c6bcf",
+ "generated_at": "2026-12-01T23:24:01+01:00",
+ "updated": "2026-12-01 23:24",
+ "material": "ad2fd978040d3b1e",
  "summary": "idle",
  "headline": [
   {
@@ -4211,7 +4211,7 @@
    "ended_at": "2026-12-01T23:18+01:00",
    "gpu_minutes": 525,
    "detail": {
-    "verdict": "Go for the decision arm (SM183 base); reproduced on the release Tiny (SM130). Branch sm189.",
+    "verdict": "Go for the decision arm (SM183 base); reproduced on the release Tiny (SM130), next to Logic&rsquo;s own &minus;0.106% / &minus;0.113%. Branch sm189 (RESULT.md, aae4dcf1).",
     "table": {
      "head": [
       "Base / set / format",
@@ -4242,8 +4242,9 @@
     },
     "notes": [
      "The T24 format costs the write-back model +0.117% against +0.086% for the control, so about a third of the gain is lost at T24.",
-     "Gains grow with the gap since the card&rsquo;s last review: &minus;0.03% for gaps of 1-15, &minus;0.09% for 64-511 (SM183, 732 set).",
-     "Training used at most 81,920 reviews per user (163,840 ran out of GPU memory). Three start-up fixes before training (D-1201-02)."
+     "Gains grow with the gap since the card&rsquo;s last review: &minus;0.03% for gaps of 1-15, &minus;0.09% for 64-511, &minus;0.15% for 4096+ (SM183, 732 set). Cards with 128+ answers show no gain (every CI includes 0).",
+     "Training: writers double training time (about 40,600 vs 81,000 reviews/s, 91 vs 46 minutes, 10.0 vs 7.7 GB); at most 81,920 reviews per user (163,840 ran out of GPU memory). Three start-up fixes before training (D-1201-02).",
+     "Four Picard passes instead of three change per-user LogLoss by at most 4.5e-5: three passes are enough."
     ]
    }
   },
