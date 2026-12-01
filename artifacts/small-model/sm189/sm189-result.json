@@ -1,0 +1,349 @@
+{
+ "sets": {
+  "b": {
+   "732_ref": {
+    "arm": "b-wb/w8+s8hx8",
+    "control": "b-ctl/w8+s8hx8",
+    "rule_users": 720,
+    "nonfinite_users": [],
+    "pending": false,
+    "pct": -0.0904,
+    "ci": [
+     -0.1026,
+     -0.0796
+    ],
+    "arm_logloss": 0.275083,
+    "control_logloss": 0.275332,
+    "answers_128_plus": {
+     "pct": 0.0575,
+     "ci": [
+      -0.0501,
+      0.1736
+     ]
+    }
+   },
+   "decisive_ref": {
+    "arm": "b-wb/w8+s8hx8",
+    "control": "b-ctl/w8+s8hx8",
+    "rule_users": 757,
+    "nonfinite_users": [],
+    "pending": false,
+    "pct": -0.0788,
+    "ci": [
+     -0.0904,
+     -0.0685
+    ],
+    "arm_logloss": 0.277195,
+    "control_logloss": 0.277413,
+    "answers_128_plus": {
+     "pct": -0.085,
+     "ci": [
+      -0.1367,
+      0.019
+     ]
+    }
+   },
+   "732_t24": {
+    "arm": "b-wb/w8+lr2.16.4q8x8",
+    "control": "b-ctl/w8+lr2.16.4q8x8",
+    "rule_users": 720,
+    "nonfinite_users": [],
+    "pending": false,
+    "pct": -0.0583,
+    "ci": [
+     -0.0657,
+     -0.0518
+    ],
+    "arm_logloss": 0.275404,
+    "control_logloss": 0.275564,
+    "answers_128_plus": {
+     "pct": 0.0677,
+     "ci": [
+      -0.0748,
+      0.2472
+     ]
+    }
+   },
+   "format_cost_wb": {
+    "arm": "b-wb/w8+lr2.16.4q8x8",
+    "control": "b-wb/w8+s8hx8",
+    "rule_users": 720,
+    "nonfinite_users": [],
+    "pending": false,
+    "pct": 0.1165,
+    "ci": [
+     0.1052,
+     0.1291
+    ],
+    "arm_logloss": 0.275404,
+    "control_logloss": 0.275083,
+    "answers_128_plus": {
+     "pct": 0.0541,
+     "ci": [
+      0.0134,
+      0.1521
+     ]
+    }
+   },
+   "format_cost_ctl": {
+    "arm": "b-ctl/w8+lr2.16.4q8x8",
+    "control": "b-ctl/w8+s8hx8",
+    "rule_users": 723,
+    "nonfinite_users": [],
+    "pending": false,
+    "pct": 0.0865,
+    "ci": [
+     0.079,
+     0.0948
+    ],
+    "arm_logloss": 0.277687,
+    "control_logloss": 0.277447,
+    "answers_128_plus": {
+     "pct": 0.0504,
+     "ci": [
+      0.0174,
+      0.0867
+     ]
+    }
+   }
+  },
+  "a": {
+   "732_ref": {
+    "arm": "a-wb/w8+s8hx8",
+    "control": "a-ctl/w8+s8hx8",
+    "rule_users": 720,
+    "nonfinite_users": [],
+    "pending": false,
+    "pct": -0.0996,
+    "ci": [
+     -0.1133,
+     -0.0875
+    ],
+    "arm_logloss": 0.277058,
+    "control_logloss": 0.277334,
+    "answers_128_plus": {
+     "pct": 0.041,
+     "ci": [
+      -0.0837,
+      0.185
+     ]
+    }
+   },
+   "732_t24": {
+    "arm": "a-wb/w8+lr2.16.4q8x8",
+    "control": "a-ctl/w8+lr2.16.4q8x8",
+    "rule_users": 720,
+    "nonfinite_users": [],
+    "pending": false,
+    "pct": -0.0669,
+    "ci": [
+     -0.075,
+     -0.0597
+    ],
+    "arm_logloss": 0.277398,
+    "control_logloss": 0.277583,
+    "answers_128_plus": {
+     "pct": 0.0358,
+     "ci": [
+      -0.0515,
+      0.1606
+     ]
+    }
+   }
+  }
+ },
+ "training": {
+  "sm189-a-ctl": {
+   "status": "complete",
+   "users": 5500,
+   "steps": 2750,
+   "reviews": 222527100,
+   "training_seconds": 2810.1,
+   "reviews_per_second": 79187,
+   "peak_allocated_mib": 7710,
+   "commit": "37b5561bce242e1eecec0bb0b1b01263a087b2db",
+   "writer_parameters": 0,
+   "trunk_parameters": 185057
+  },
+  "sm189-a-wb": {
+   "status": "complete",
+   "users": 5500,
+   "steps": 2750,
+   "reviews": 222527100,
+   "training_seconds": 5493.9,
+   "reviews_per_second": 40505,
+   "peak_allocated_mib": 9976,
+   "commit": "37b5561bce242e1eecec0bb0b1b01263a087b2db",
+   "writer_parameters": 85136,
+   "trunk_parameters": 185057
+  },
+  "sm189-b-ctl": {
+   "status": "complete",
+   "users": 5500,
+   "steps": 2750,
+   "reviews": 222527100,
+   "training_seconds": 2668.0,
+   "reviews_per_second": 83407,
+   "peak_allocated_mib": 7715,
+   "commit": "37b5561bce242e1eecec0bb0b1b01263a087b2db",
+   "writer_parameters": 0,
+   "trunk_parameters": 185825
+  },
+  "sm189-b-wb": {
+   "status": "complete",
+   "users": 5500,
+   "steps": 2750,
+   "reviews": 222527100,
+   "training_seconds": 5467.9,
+   "reviews_per_second": 40697,
+   "peak_allocated_mib": 9977,
+   "commit": "37b5561bce242e1eecec0bb0b1b01263a087b2db",
+   "writer_parameters": 85136,
+   "trunk_parameters": 185825
+  }
+ },
+ "gpu_minutes": 525,
+ "picard_k4_vs_k3": {
+  "users": 60,
+  "max_abs_logloss": 4.499999999996174e-05
+ },
+ "report_only": {
+  "b_732": {
+   "users": 720,
+   "gap": {
+    "gap 1-15": {
+     "pct": -0.0284,
+     "ci": [
+      -0.0347,
+      -0.0219
+     ]
+    },
+    "gap 16-63": {
+     "pct": -0.0556,
+     "ci": [
+      -0.0649,
+      -0.0472
+     ]
+    },
+    "gap 64-511": {
+     "pct": -0.0852,
+     "ci": [
+      -0.0976,
+      -0.0731
+     ]
+    },
+    "gap 512-4095": {
+     "pct": -0.1078,
+     "ci": [
+      -0.1235,
+      -0.0935
+     ]
+    },
+    "gap 4096+": {
+     "pct": -0.154,
+     "ci": [
+      -0.1868,
+      -0.1248
+     ]
+    }
+   },
+   "within_user_auc": {
+    "arm": 0.84875,
+    "control": 0.84831,
+    "pct": 0.0555
+   }
+  },
+  "b_decisive": {
+   "users": 757,
+   "gap": {
+    "gap 1-15": {
+     "pct": -0.017,
+     "ci": [
+      -0.0246,
+      -0.0096
+     ]
+    },
+    "gap 16-63": {
+     "pct": -0.0463,
+     "ci": [
+      -0.0551,
+      -0.0381
+     ]
+    },
+    "gap 64-511": {
+     "pct": -0.069,
+     "ci": [
+      -0.0793,
+      -0.0589
+     ]
+    },
+    "gap 512-4095": {
+     "pct": -0.097,
+     "ci": [
+      -0.1103,
+      -0.0852
+     ]
+    },
+    "gap 4096+": {
+     "pct": -0.133,
+     "ci": [
+      -0.1652,
+      -0.1076
+     ]
+    }
+   },
+   "within_user_auc": {
+    "arm": 0.84912,
+    "control": 0.84881,
+    "pct": 0.0382
+   }
+  },
+  "a_732": {
+   "users": 720,
+   "gap": {
+    "gap 1-15": {
+     "pct": -0.0242,
+     "ci": [
+      -0.0302,
+      -0.0184
+     ]
+    },
+    "gap 16-63": {
+     "pct": -0.0507,
+     "ci": [
+      -0.0595,
+      -0.0426
+     ]
+    },
+    "gap 64-511": {
+     "pct": -0.0943,
+     "ci": [
+      -0.1074,
+      -0.0823
+     ]
+    },
+    "gap 512-4095": {
+     "pct": -0.1286,
+     "ci": [
+      -0.1463,
+      -0.1126
+     ]
+    },
+    "gap 4096+": {
+     "pct": -0.1727,
+     "ci": [
+      -0.211,
+      -0.1392
+     ]
+    }
+   },
+   "within_user_auc": {
+    "arm": 0.84605,
+    "control": 0.8456,
+    "pct": 0.0556
+   }
+  }
+ },
+ "verdict_b": "GO",
+ "reproduction_a": "reproduced"
+}

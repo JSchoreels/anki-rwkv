@@ -7,16 +7,16 @@
  },
  "G2_train_163840": {
   "exit": 1,
-  "seconds": 41,
-  "tail": "ules\\module.py\", line 1786, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jonat\\workspace\\wt\\sm189-run\\expertium\\model\\rwkv_model.py\", line 422, in forward\n    rkvdag_8BTC = torch.lerp(\n                  ^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 292.00 MiB. GPU 0 has a total capacity of 15.89 GiB of which 1.62 GiB is free. 12.72 GiB allowed; Of the allocated memory 12.30 GiB is allocated by PyTorch, and 195.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n",
+  "seconds": 29,
+  "tail": "ules\\module.py\", line 1786, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jonat\\workspace\\wt\\sm189-run\\expertium\\model\\rwkv_model.py\", line 422, in forward\n    rkvdag_8BTC = torch.lerp(\n                  ^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 292.00 MiB. GPU 0 has a total capacity of 15.89 GiB of which 1.61 GiB is free. 12.72 GiB allowed; Of the allocated memory 12.30 GiB is allocated by PyTorch, and 195.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n",
   "ok": false
  },
  "G2_train_81920": {
   "exit": 0,
-  "seconds": 59,
+  "seconds": 24,
   "reviews": 163840,
-  "training_seconds": 53.2,
-  "reviews_per_second": 3077,
+  "training_seconds": 21.1,
+  "reviews_per_second": 7757,
   "peak_allocated_mib": 8369,
   "ok": true
  },
@@ -41,7 +41,7 @@
    "zero_max_abs": 1.000000000001e-06,
    "zero_mean": -3.333333333336667e-07,
    "init_max_abs": 0.001670999999999978,
-   "ok": false
+   "ok": true
   },
   "T24": {
    "stock": {
@@ -64,8 +64,8 @@
    "init_max_abs": 0.0019860000000000433,
    "ok": true
   },
-  "ok": false
+  "ok": true
  },
- "ok": false,
- "seconds": 203
+ "ok": true,
+ "seconds": 128
 }
