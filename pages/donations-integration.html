@@ -101,7 +101,7 @@
     <ul>
       <li>A random lowercase UUIDv4, kept in the <b>synced collection config</b> under <code>donationCampaignCollectionId</code>.</li>
       <li>Read it before each upload. If it's missing or not a valid UUIDv4, create one and save it. It then syncs, so a user's phone and desktop donate under the same ID.</li>
-      <li>Let the donor see their ID once it exists (the Anki-RWKV build shows it in the invitation and in <i>Preferences &rsaquo; Syncing</i>, with a Copy button), and tell them to quote it when they ask the campaign to withdraw or delete their uploaded data. Contact details are on the <a href="donations.html#contact">campaign page</a>. Don't create an ID just to display it.</li>
+      <li>Let the donor see their ID once it exists (the Anki-RWKV build shows it in the invitation and in <i>Preferences &rsaquo; Syncing</i>, with a Copy button), and tell them to quote it when they ask the campaign to withdraw or delete their uploaded data. Contact details are on the <a href="donate.html#contact">donation page</a>. Don't create an ID just to display it.</li>
       <li>Send it as <code>X-Collection-ID</code> on the broker requests that start an upload, and write it into the donation file's config (see section 5).</li>
     </ul>
   </section>
@@ -130,7 +130,7 @@
       <li>The value is 1 to 32 characters from <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>.</code>, <code>_</code> and <code>-</code>. Anything else, including an empty value, is rejected with HTTP 400 and <code>{"error": "Invalid consent text version"}</code>.</li>
       <li>The header is optional. A request without it, which is what older clients send, has an unknown wording.</li>
       <li>The broker stores the version with the donor's answer and records a new entry when the answer <b>or</b> the version changes. A <code>yes</code> given for older wording is therefore not treated as a <code>yes</code> for newer wording.</li>
-      <li>Your client must show wording that matches the version it sends, and must send a new version whenever it changes that wording. A client that shows different wording from <code>dx-consent-v1</code> must use its own distinct version id, agreed with the campaign owner (<a href="donations.html#contact">contact details</a>). Don't make up ids.</li>
+      <li>Your client must show wording that matches the version it sends, and must send a new version whenever it changes that wording. A client that shows different wording from <code>dx-consent-v1</code> must use its own distinct version id, agreed with the campaign owner (<a href="donate.html#contact">contact details</a>). Don't make up ids.</li>
       <li>The exact <code>dx-consent-v1</code> wording is this label and help text, in English:
         <div class="note"><b>Allow my shared data to be published as an open dataset</b><br>Optional. If checked, the campaign may publish your uploaded data (cards, review history and the fields you chose to share) as an open dataset that anyone can download and reuse, including researchers. Uploads never include tags, deck or preset names, add-on data or media. Be careful with the fields you share: private conversations or personal information they contain would be published too. You can withdraw at any time: we then leave your data out of future releases, but copies others have already downloaded are outside our control.</div></li>
     </ul>

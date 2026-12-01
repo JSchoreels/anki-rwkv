@@ -36,12 +36,8 @@
   .panel ol, .panel ul { margin: 8px 0 0; padding-left: 20px; }
   .panel li { margin-bottom: 6px; }
   .cards .card .v { white-space: nowrap; }
-  #sec-donate .btn { display: inline-block; padding: 10px 18px; font-weight: 700; text-decoration: none; background: var(--accent); color: #fff; border-radius: 8px; }
-  .donate-list { font-size: 15px; }
-  .shots { display: flex; flex-wrap: wrap; gap: 16px; margin: 12px 0 4px; align-items: flex-start; }
-  .shots figure { margin: 0; flex: 0 1 auto; max-width: 100%; }
-  .shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
-  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; max-width: 52ch; }
+  #sec-donate a:not(.btn) { color: var(--accent); }
+  #sec-donate .btn { display: inline-block; padding: 10px 18px; font-weight: 700; text-decoration: none; background: var(--accent); color: #fff; border-radius: 8px; margin: 0 8px 8px 0; }
   .buckets .track.stack { display: flex; }
   .buckets .track.stack i { border-radius: 0; }
   .buckets .track.stack i.s1 { background: var(--c-accepted); }
@@ -94,37 +90,11 @@
   </section>
 
   <section class="panel" id="sec-donate">
-    <div class="panel-head"><h2>Donate your review history</h2></div>
-    <p><a class="btn" href="https://www.dropbox.com/request/hfrfyf6vnsapkxnfpobe" target="_blank" rel="noopener">Upload to the Dropbox file request</a></p>
-    <ul class="donate-list">
-      <li><b>What to upload:</b> your <code>collection.anki2</code> file, or a cleaner export from <i>File &rsaquo; Export</i> (a <code>.colpkg</code> of the whole collection). Exporting a single deck? Tick <i>Include scheduling information</i>, or it has no reviews.</li>
-      <li><b>Media:</b> not needed; untick <i>Include media</i> if you like.</li>
-      <li><b>Nickname:</b> without a Dropbox account you are asked for one. Your Discord name helps; to stay anonymous, reuse the same nickname for later uploads.</li>
-      <li id="contact"><b>Changed your mind?</b> DM <b>@SoundJona</b> on Discord to have something removed.</li>
-    </ul>
-    <p class="muted">By uploading, you agree that your review history may be used to train models we publish under the MIT license. Unless you tick the optional checkbox that lets the campaign publish your data as an open dataset (see below), the files themselves are never shared. Only the totals on this page are published, and duplicates are detected automatically. Uploads from Anki and its add-ons pass through our upload service, which logs each request for 90 days to handle abuse: the app and its version, your random donor ID, your country and network, and a hashed IP address (never the IP itself).</p>
+    <div class="panel-head"><h2>Donate your collection</h2></div>
+    <p>Your review history can be used to train models we publish under the MIT license. How to donate, what Anki shares, the optional open dataset checkbox, withdrawing and the contact are on the donation page.</p>
+    <p><a class="btn" href="donate.html">How to donate</a> <a class="btn" href="https://www.dropbox.com/request/hfrfyf6vnsapkxnfpobe" target="_blank" rel="noopener">Upload to the Dropbox file request</a></p>
+    <p class="muted"><b>Changed your mind?</b> DM <b>@SoundJona</b> on Discord to have something removed. More on the <a href="donate.html#contact">donation page</a>.</p>
     <p class="muted">Building an Anki client? See the <a href="donations-integration.html">client integration spec</a>.</p>
-  </section>
-
-  <section class="panel" id="sec-public">
-    <div class="panel-head"><h2>Optional: allow your data to be published as an open dataset</h2></div>
-    <p>When Anki invites you to upload, a second, optional checkbox sits below <i>Automatically upload every month</i>: <b>Allow my shared data to be published as an open dataset</b>. It is unchecked by default.</p>
-    <ul class="donate-list">
-      <li><b>What it means:</b> if you check it, the campaign may publish your uploaded data (cards, review history and the fields you chose to share) as an open dataset that anyone can download and reuse, including researchers. The dataset is open to anyone, not only to researchers. Uploads never include tags, deck or preset names, add-on data or media. <b>Be careful with the fields you share:</b> private conversations or personal information they contain would be published too, so tick only the fields you are comfortable making public.</li>
-      <li><b>Changing it:</b> you can change it at any time. In the invitation it is a checkbox like the monthly one; if you upload every month, it is also in <i>Preferences &rsaquo; Syncing</i>, so you can change it without waiting for an invitation.</li>
-      <li><b>Withdrawing:</b> you can withdraw at any time, and it applies to future uploads. We then leave your data out of future releases, but copies others have already downloaded are outside our control. Earlier processing of your data stays lawful.</li>
-      <li><b>Your campaign ID:</b> once you have uploaded, the invitation and <i>Preferences &rsaquo; Syncing</i> (for monthly donors) show <i>Your campaign ID</i> with a <i>Copy</i> button. Quote this ID if you ask the campaign to withdraw or delete your uploaded data; contact details are in the <a href="#contact">&ldquo;Changed your mind?&rdquo;</a> line above. The ID appears only after your first upload.</li>
-    </ul>
-    <div class="shots">
-      <figure>
-        <img src="img/campaign-invitation.png" width="540" height="724" alt="The Anki upload invitation. Below the unticked 'Automatically upload every month' checkbox and its explanation is a second, unticked checkbox, 'Allow my shared data to be published as an open dataset', with an explanation that the campaign may publish the data as an open dataset anyone can download. Under it: 'Your campaign ID' with an example ID, a Copy button, and a line saying to quote the ID to ask for withdrawal or deletion.">
-        <figcaption>The invitation in Anki: the new checkbox sits below the monthly one, unchecked by default, followed by your campaign ID (an example ID here).</figcaption>
-      </figure>
-      <figure>
-        <img src="img/preferences-syncing.png" width="706" height="470" alt="Anki Preferences, Syncing tab. Under the synchronization options are two checkboxes: 'Upload to the Anki-RWKV campaign monthly without asking for confirmation' (ticked) and 'Allow my shared data to be published as an open dataset' (unticked), followed by 'Your campaign ID' with an example ID, a Copy button and the line about quoting it for withdrawal or deletion.">
-        <figcaption>Preferences &rsaquo; Syncing, shown to monthly donors, next to the monthly upload option, with the campaign ID.</figcaption>
-      </figure>
-    </div>
   </section>
 
   <section class="panel" id="sec-goals">

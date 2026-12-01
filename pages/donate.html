@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="nav" content="hide">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donate your collection</title>
+<meta name="description" content="How to donate your Anki collection to the Anki-RWKV data campaign: what donating means, how to upload, what Anki shares, the optional open dataset checkbox, withdrawing, your campaign ID and who to contact.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .lede { max-width: 78ch; }
+  .panel p { margin: 6px 0; max-width: 90ch; }
+  .panel ul { margin: 8px 0 0; padding-left: 20px; max-width: 90ch; }
+  .panel li { margin-bottom: 6px; }
+  .panel a { color: var(--accent); }
+  .panel a.btn { color: #fff; }
+  .donate-list { font-size: 15px; }
+  .toc { columns: 2; column-gap: 32px; margin: 0; padding-left: 20px; }
+  .toc li { break-inside: avoid; }
+  #how .btn { display: inline-block; padding: 10px 18px; font-weight: 700; text-decoration: none; background: var(--accent); color: #fff; border-radius: 8px; }
+  .shots { display: flex; flex-wrap: wrap; gap: 16px; margin: 12px 0 4px; align-items: flex-start; }
+  .shots figure { margin: 0; flex: 0 1 auto; max-width: 100%; }
+  .shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; max-width: 52ch; }
+  @media (max-width: 700px) { .toc { columns: 1; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div>
+        <p class="eyebrow"><a href="./">anki-rwkv</a> &middot; <a href="donations.html">data campaign</a> &middot; donate your collection</p>
+        <h1>Donate your collection</h1>
+        <p class="lede">What donating means, how to do it, what Anki shares, the optional open dataset checkbox, how to withdraw and who to contact. The totals and milestones are on the <a href="donations.html">campaign page</a>.</p>
+      </div>
+      <button id="theme" class="btn" type="button" aria-label="Toggle light and dark theme">Theme</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="panel-head"><h2>Contents</h2></div>
+    <ol class="toc">
+      <li><a href="#means">What donating means</a></li>
+      <li><a href="#how">How to donate</a></li>
+      <li><a href="#shared">What Anki shares and how to choose</a></li>
+      <li><a href="#optional-dataset">Optional: allow your data to be published as an open dataset</a></li>
+      <li><a href="#logged">What is logged</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </section>
+
+  <section class="panel" id="means">
+    <div class="panel-head"><h2>What donating means</h2></div>
+    <p>By uploading, you agree that your review history may be used to train models we publish under the MIT license. Unless you tick the optional checkbox that lets the campaign publish your data as an open dataset (see <a href="#optional-dataset">below</a>), the files themselves are never shared. Only the totals on the <a href="donations.html">campaign page</a> are published, and duplicates are detected automatically.</p>
+  </section>
+
+  <section class="panel" id="how">
+    <div class="panel-head"><h2>How to donate</h2></div>
+    <ul class="donate-list">
+      <li><b>From Anki:</b> the Anki-RWKV build of Anki, and add-ons such as FSRS Helper that implement the campaign, invite you to upload your collection. In the Anki-RWKV build you can also use <i>Support &rsaquo; Upload my collection</i> at any time.</li>
+      <li><b>Without the invitation:</b> upload through the Dropbox file request.</li>
+    </ul>
+    <p><a class="btn" href="https://www.dropbox.com/request/hfrfyf6vnsapkxnfpobe" target="_blank" rel="noopener">Upload to the Dropbox file request</a></p>
+    <ul class="donate-list">
+      <li><b>What to upload:</b> your <code>collection.anki2</code> file, or a cleaner export from <i>File &rsaquo; Export</i> (a <code>.colpkg</code> of the whole collection). Exporting a single deck? Tick <i>Include scheduling information</i>, or it has no reviews.</li>
+      <li><b>Media:</b> not needed; untick <i>Include media</i> if you like.</li>
+      <li><b>Nickname:</b> without a Dropbox account you are asked for one. Your Discord name helps; to stay anonymous, reuse the same nickname for later uploads.</li>
+    </ul>
+    <p class="muted">Building an Anki client? See the <a href="donations-integration.html">client integration spec</a>.</p>
+  </section>
+
+  <section class="panel" id="shared">
+    <div class="panel-head"><h2>What Anki shares and how to choose</h2></div>
+    <p>An upload from Anki includes cards and review history that match both your deck and note type selections, along with the fields and layouts you choose. Tags, deck and preset names, and media files are left out.</p>
+    <ul class="donate-list">
+      <li><b>Sharing preferences:</b> open them from the invitation, or from <i>Support &rsaquo; Sharing preferences</i> in the Anki-RWKV build. Choose each home deck and subdeck separately. A card and its review history are included when both its deck and note type are checked.</li>
+      <li><b>Saved choices:</b> future manual and automatic uploads from this profile use your saved choices.</li>
+      <li><b>Every month:</b> the invitation also offers <i>Automatically upload every month</i>. Automatic uploads use your saved sharing preferences without asking for confirmation.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="optional-dataset">
+    <div class="panel-head"><h2>Optional: allow your data to be published as an open dataset</h2></div>
+    <p>When Anki invites you to upload, a second, optional checkbox sits below <i>Automatically upload every month</i>: <b>Allow my shared data to be published as an open dataset</b>. It is unchecked by default.</p>
+    <ul class="donate-list">
+      <li><b>What it means:</b> if you check it, the campaign may publish your uploaded data (cards, review history and the fields you chose to share) as an open dataset that anyone can download and reuse, including researchers. The dataset is open to anyone, not only to researchers. Uploads never include tags, deck or preset names, add-on data or media. <b>Be careful with the fields you share:</b> private conversations or personal information they contain would be published too, so tick only the fields you are comfortable making public.</li>
+      <li><b>Changing it:</b> you can change it at any time. In the invitation it is a checkbox like the monthly one; if you upload every month, it is also in <i>Preferences &rsaquo; Syncing</i>, so you can change it without waiting for an invitation.</li>
+      <li><b>Withdrawing:</b> you can withdraw at any time, and it applies to future uploads. We then leave your data out of future releases, but copies others have already downloaded are outside our control. Earlier processing of your data stays lawful.</li>
+      <li><b>Your campaign ID:</b> once you have uploaded, the invitation and <i>Preferences &rsaquo; Syncing</i> (for monthly donors) show <i>Your campaign ID</i> with a <i>Copy</i> button. Quote this ID if you ask the campaign to withdraw or delete your uploaded data; contact details are in the <a href="#contact">Contact</a> section below. The ID appears only after your first upload.</li>
+    </ul>
+    <div class="shots">
+      <figure>
+        <img src="img/campaign-invitation.png" width="540" height="724" alt="The Anki upload invitation. Below the unticked 'Automatically upload every month' checkbox and its explanation is a second, unticked checkbox, 'Allow my shared data to be published as an open dataset', with an explanation that the campaign may publish the data as an open dataset anyone can download. Under it: 'Your campaign ID' with an example ID, a Copy button, and a line saying to quote the ID to ask for withdrawal or deletion.">
+        <figcaption>The invitation in Anki: the new checkbox sits below the monthly one, unchecked by default, followed by your campaign ID (an example ID here).</figcaption>
+      </figure>
+      <figure>
+        <img src="img/preferences-syncing.png" width="706" height="470" alt="Anki Preferences, Syncing tab. Under the synchronization options are two checkboxes: 'Upload to the Anki-RWKV campaign monthly without asking for confirmation' (ticked) and 'Allow my shared data to be published as an open dataset' (unticked), followed by 'Your campaign ID' with an example ID, a Copy button and the line about quoting it for withdrawal or deletion.">
+        <figcaption>Preferences &rsaquo; Syncing, shown to monthly donors, next to the monthly upload option, with the campaign ID.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="panel" id="logged">
+    <div class="panel-head"><h2>What is logged</h2></div>
+    <p>Uploads from Anki and its add-ons pass through our upload service, which logs each request for 90 days to handle abuse: the app and its version, your random donor ID, your country and network, and a hashed IP address (never the IP itself).</p>
+  </section>
+
+  <section class="panel" id="contact">
+    <div class="panel-head"><h2>Contact</h2></div>
+    <p><b>Changed your mind?</b> DM <b>@SoundJona</b> on Discord to have something removed.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  Source: <a href="https://github.com/JSchoreels/anki-rwkv">github.com/JSchoreels/anki-rwkv</a> &middot; <code>pages/donate.html</code>
+</footer>
+<script src="common.js"></script>
+<script src="nav.js" defer></script>
+</body>
+</html>
