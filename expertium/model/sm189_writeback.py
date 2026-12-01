@@ -419,6 +419,9 @@ def install_scorer(model, path, k=None, source=None, weights=None, zero_gate=Non
     picard = Picard(model, writers, k=k, unroll=1, source=source, zero_gate=zero_gate)
 
     def _streams(self, x, batch_sub_gather, batch_sub_gather_lens, batch_time_shift_selects, batch_skips):
+        # the scorer installs this before model.to(device), and the writers are not a submodule: follow the input
+        if next(writers.parameters()).device != x.device:
+            writers.to(x.device)
         return picard.streams(x, batch_sub_gather, batch_sub_gather_lens, batch_time_shift_selects, batch_skips)
     if not model.interleave_on:
         raise SystemExit("SM189 writers need the interleaved stream path (Tiny w64-c1-d2p1u1)")
