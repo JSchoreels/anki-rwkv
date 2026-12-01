@@ -38,6 +38,10 @@
   .cards .card .v { white-space: nowrap; }
   #sec-donate .btn { display: inline-block; padding: 10px 18px; font-weight: 700; text-decoration: none; background: var(--accent); color: #fff; border-radius: 8px; }
   .donate-list { font-size: 15px; }
+  .shots { display: flex; flex-wrap: wrap; gap: 16px; margin: 12px 0 4px; align-items: flex-start; }
+  .shots figure { margin: 0; flex: 0 1 auto; max-width: 100%; }
+  .shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; max-width: 52ch; }
   .buckets .track.stack { display: flex; }
   .buckets .track.stack i { border-radius: 0; }
   .buckets .track.stack i.s1 { background: var(--c-accepted); }
@@ -98,8 +102,28 @@
       <li><b>Nickname:</b> without a Dropbox account you are asked for one. Your Discord name helps; to stay anonymous, reuse the same nickname for later uploads.</li>
       <li><b>Changed your mind?</b> DM <b>@SoundJona</b> on Discord to have something removed.</li>
     </ul>
-    <p class="muted">By uploading, you agree that your review history may be used to train models we publish under the MIT license; the files themselves are never shared. Only the totals on this page are published, and duplicates are detected automatically. Uploads from Anki and its add-ons pass through our upload service, which logs each request for 90 days to handle abuse: the app and its version, your random donor ID, your country and network, and a hashed IP address (never the IP itself).</p>
+    <p class="muted">By uploading, you agree that your review history may be used to train models we publish under the MIT license. Unless you allow researchers to receive your data (see below), the files themselves are never shared. Only the totals on this page are published, and duplicates are detected automatically. Uploads from Anki and its add-ons pass through our upload service, which logs each request for 90 days to handle abuse: the app and its version, your random donor ID, your country and network, and a hashed IP address (never the IP itself).</p>
     <p class="muted">Building an Anki client? See the <a href="donations-integration.html">client integration spec</a>.</p>
+  </section>
+
+  <section class="panel" id="sec-public">
+    <div class="panel-head"><h2>Optional: let researchers receive your data</h2></div>
+    <p>When Anki invites you to upload, a second, optional checkbox sits below <i>Automatically upload every month</i>: <b>Allow researchers to receive my shared data</b>. It is unchecked by default.</p>
+    <ul class="donate-list">
+      <li><b>What it means:</b> if you check it, the campaign may republish your uploaded data as an open dataset for outside researchers. Uploads never include tags, deck or preset names, add-on data or media.</li>
+      <li><b>Changing it:</b> you can change it at any time. In the invitation it is a checkbox like the monthly one; if you upload every month, it is also in <i>Preferences &rsaquo; Syncing</i>, so you can change it without waiting for an invitation.</li>
+      <li><b>When it applies:</b> to future uploads. Copies that were already published cannot be recalled.</li>
+    </ul>
+    <div class="shots">
+      <figure>
+        <img src="img/campaign-invitation.png" width="540" height="593" alt="The Anki upload invitation. Below the unticked 'Automatically upload every month' checkbox and its explanation is a second, unticked checkbox, 'Allow researchers to receive my shared data', with a short explanation of what it allows.">
+        <figcaption>The invitation in Anki: the new checkbox sits below the monthly one, unchecked by default.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/preferences-syncing.png" width="706" height="420" alt="Anki Preferences, Syncing tab. Under the synchronization options are two checkboxes: 'Upload to the Anki-RWKV campaign monthly without asking for confirmation' (ticked) and 'Allow researchers to receive my shared data' (unticked).">
+        <figcaption>Preferences &rsaquo; Syncing, shown to monthly donors, next to the monthly upload option.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="panel" id="sec-goals">

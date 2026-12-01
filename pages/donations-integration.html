@@ -115,6 +115,14 @@
       <li>Both headers are optional, need no registration and are only logged, so uploads can be traced back to a client and version.</li>
     </ul>
 
+    <h3>Public sharing consent</h3>
+    <ul>
+      <li>Send <code>X-Campaign-Public-Sharing: yes</code> or <code>X-Campaign-Public-Sharing: no</code> on <code>upload-link</code> and <code>upload-session</code>, together with <code>X-Collection-ID</code>. It records whether the donor allows the campaign to republish their uploaded data as an open dataset for outside researchers. Send the donor's saved choice on every upload, manual or automatic.</li>
+      <li>The value must be exactly <code>yes</code> or <code>no</code>. Any other value, including a different case or an empty value, is rejected with HTTP 400 and <code>{"error": "Invalid public sharing flag"}</code>.</li>
+      <li>The header is optional. A request without it, which is what clients that predate the option send, counts as <b>not consented</b>.</li>
+      <li>The broker stores the answer per collection ID, with its history, so a later change (for example from <code>yes</code> to <code>no</code>) is recorded as a new entry.</li>
+    </ul>
+
     <h3>Files up to 150 MB</h3>
     <div class="tbl"><table>
       <tr><th>Request</th><th>Headers and body</th><th>Reply</th></tr>
@@ -141,7 +149,7 @@
     <h3>Errors</h3>
     <div class="tbl"><table>
       <tr><th>Status</th><th>Meaning</th></tr>
-      <tr><td>400</td><td>Non-empty body on <code>upload-link</code> or <code>upload-session</code>, invalid <code>X-Collection-ID</code> or <code>X-Upload-Size</code>, or a chunk of the wrong length.</td></tr>
+      <tr><td>400</td><td>Non-empty body on <code>upload-link</code> or <code>upload-session</code>, invalid <code>X-Collection-ID</code> or <code>X-Upload-Size</code>, an <code>X-Campaign-Public-Sharing</code> value other than exactly <code>yes</code> or <code>no</code> (reply <code>{"error": "Invalid public sharing flag"}</code>), or a chunk of the wrong length.</td></tr>
       <tr><td>403</td><td>Invalid or expired session token. Start over.</td></tr>
       <tr><td>429</td><td>Rate limited: about 3 link or session requests per minute per IP address. Chunks are not rate limited.</td></tr>
       <tr><td>502</td><td>Dropbox refused or is unavailable. Retry later.</td></tr>
@@ -193,6 +201,7 @@ group by home_deck_id, mid</pre>
       <tr><td><code>donationCampaignSharing</code></td><td>object, see below</td><td>Included note types and their selected fields and templates.</td></tr>
       <tr><td><code>donationCampaignReminder</code></td><td>epoch seconds, or <code>null</code></td><td>When to invite or upload next. Missing = due now. <code>null</code> = "Don't remind me".</td></tr>
       <tr><td><code>donationCampaignAutomaticUpload</code></td><td><code>true</code> or missing</td><td>The user opted in to monthly automatic uploads. Off by default.</td></tr>
+      <tr><td><code>donationCampaignPublicSharing</code></td><td><code>true</code> or missing</td><td>The donor allows researchers to receive their uploaded data. Opt-in: missing means no, and it is never pre-ticked for a donor who has not answered. Sent as <code>X-Campaign-Public-Sharing</code> on every upload (<code>yes</code> when <code>true</code>, else <code>no</code>).</td></tr>
       <tr><td><code>donationCampaignLargeUploadConsent</code></td><td><code>true</code> or missing</td><td>Automatic uploads may send files over 150 MB through the Cloudflare relay.</td></tr>
       <tr><td><code>donationCampaignLastReview</code></td><td>revlog ID</td><td>The newest review in the last successful upload. Remove it whenever the selection changes.</td></tr>
       <tr><td><code>donationCampaignFailedUploads</code></td><td>integer</td><td>Automatic uploads that failed in a row.</td></tr>
@@ -224,18 +233,19 @@ group by home_deck_id, mid</pre>
           <li><b>Don't remind me</b>: reminder = <code>null</code>, and automatic uploads are turned off.</li>
         </ul>
       </li>
-      <li>The invitation shows a summary of what will be shared, a way to open the sharing preferences, a "How uploads work" note and the "Upload every month" opt-in, which is unticked unless the user already opted in.</li>
+      <li>The invitation shows a summary of what will be shared, a way to open the sharing preferences, a "How uploads work" note and the "Upload every month" opt-in, which is unticked unless the user already opted in, and, directly below it, the optional "Allow researchers to receive my shared data" checkbox with its own short explanation. That checkbox is unticked unless the user already allowed it.</li>
     </ul>
     <h3>An upload</h3>
     <ol>
       <li>Set the reminder to now + 1 day (unless it is <code>null</code>), so a crash or failure is retried the next day.</li>
-      <li>Save the current deck and sharing choices, build the file, and upload it (section 4).</li>
+      <li>Save the current deck and sharing choices and, when the upload was started from the invitation, the state of the public sharing checkbox (set <code>donationCampaignPublicSharing</code> when ticked, remove it when not). <b>Later</b> and <b>Don't remind me</b> store nothing. Then build the file and upload it (section 4); the saved choice is what the upload sends.</li>
       <li>On success: reminder = now + 1 calendar month (unless it is <code>null</code> and the upload was manual). Save the newest revlog ID in <code>donationCampaignLastReview</code> if the selection didn't change during the upload. Clear the failure count. If the user ticked "Upload every month", set <code>donationCampaignAutomaticUpload</code> and <code>donationCampaignLargeUploadConsent</code>.</li>
       <li>Cancel stops the upload at once. The reminder stays at tomorrow.</li>
     </ol>
     <h3>Monthly automatic uploads</h3>
     <ul>
-      <li>When the reminder is due and the user opted in, upload in the background with the saved choices, without asking.</li>
+      <li>When the reminder is due and the user opted in, upload in the background with the saved choices, without asking. The saved public sharing choice is sent with these uploads as well.</li>
+      <li>Let monthly donors change the public sharing choice in the client's settings (the Anki-RWKV build adds it to <i>Preferences &rsaquo; Syncing</i> next to the monthly option), so they can allow or withdraw it without an invitation. Stopping the monthly uploads does not clear it.</li>
       <li>If no review is newer than <code>donationCampaignLastReview</code>, skip the upload and set the reminder to one month later.</li>
       <li>If the file is over 150 MB and <code>donationCampaignLargeUploadConsent</code> isn't set, ask once before using the relay.</li>
       <li>A failure retries the next day. Tell the user only after 3 failures in a row.</li>
@@ -252,8 +262,9 @@ group by home_deck_id, mid</pre>
       <li>Dropbox delivers the file to the campaign. Files over 150 MB pass through the campaign's Cloudflare service.</li>
       <li>Automatic uploads use the saved choices without asking again, and can be turned off at any time.</li>
       <li>For abuse handling, the campaign logs each upload request for 90 days: the client and version, the donor ID, the country and network, and a hashed IP address (never the IP itself).</li>
-      <li>The data is used to train models published under the MIT license. The files themselves are never shared, and only totals are published.</li>
-      <li>Never start an upload without the user's action or opt-in. Keep <b>Later</b> as the default button and the monthly opt-in unticked.</li>
+      <li>The data is used to train models published under the MIT license. Unless the donor ticks the optional public sharing checkbox, the files themselves are never shared, and only totals are published.</li>
+      <li>The optional checkbox, worded for example as "Allow researchers to receive my shared data": if ticked, the campaign may republish the donor's uploaded data as an open dataset for outside researchers. Uploads never include tags, deck or preset names, add-on data or media. The donor can change it at any time; it applies to future uploads, and copies that were already published cannot be recalled.</li>
+      <li>Never start an upload without the user's action or opt-in. Keep <b>Later</b> as the default button and the monthly opt-in and the public sharing opt-in unticked.</li>
     </ul>
     <p>FSRS Helper's wording, with translations, is in <a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/locale/en_US.json">locale/en_US.json</a> (the <code>campaign-*</code> keys).</p>
   </section>
