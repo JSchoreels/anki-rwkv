@@ -11,8 +11,8 @@ function reply(status, payload) {
   return Response.json(payload, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-// `now` is also the logged created_at and recorded_at, so a file's name gives
-// the exact time to look up the consent it was uploaded under.
+// `now` is also the logged created_at and recorded_at, so a file's name, its
+// upload row and its consent row all carry the same time.
 function destination(collectionId, now) {
   const timestamp = new Date(now).toISOString().replaceAll(":", "-");
   const name = collectionId ? `${collectionId}-${timestamp}` : crypto.randomUUID();
