@@ -19,7 +19,7 @@ set -u
 PY=C:/Users/jonat/workspace/anki-rwkv/.venv/Scripts/python.exe
 QUEUE=C:/Users/jonat/workspace/anki-rwkv/scripts/r01_queue.py
 R=C:/Users/jonat/workspace/wt/sm189-run
-RUN_COMMIT=${RUN_COMMIT_OVERRIDE:-43ed0f07}
+RUN_COMMIT=${RUN_COMMIT_OVERRIDE:-37b5561b}
 S=C:/Users/jonat/workspace/wt/sm189/artifacts/small-model/sm189
 G=$S/gpu
 W=C:/Users/jonat/workspace/wt/sm189/work
