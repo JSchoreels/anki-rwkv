@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-01T22:23:50+01:00",
- "updated": "2026-12-01 22:23",
- "material": "674b21f96a4842fe",
- "summary": "running 001971, finished 001970",
+ "generated_at": "2026-12-01T23:12:16+01:00",
+ "updated": "2026-12-01 23:12",
+ "material": "0b4d9e693a7e5ee2",
+ "summary": "running 001972, finished 001971",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Top-down write-back to card and note states (SM189): after each answer, two small writers write the upper layers&rsquo; context back into the card and note states (idea and code from Logic, Anki RWKV Discord: &minus;0.11% on the Tiny Instant-Only model against a matched control); tested on the six-layer Tiny Instant-Only with session inputs (SM183), and on the release Tiny (SM130) if time allows, against matched controls, also at the shipped T24 card-state format",
-   "id": "SM189, ticket 001971",
+   "id": "SM189, ticket 001972",
    "kind": "gpu",
    "decides": "Whether the write-back adds on top of session inputs and survives the shipped Tiny format (go: instant at least 0.05% better with CI below 0 on both sets, kept at T24); cost +46% Tiny parameters, +0 B per card",
    "why": "",
-   "job": "Top-down write-back (SM189): scoring a-wb at w8+lr2.16.4q8x8 (inputs none, writers K=3) on the 732 set, pass 1, cap 0.8",
+   "job": "Top-down write-back (SM189): scoring a-wb at w8+lr2.16.4q8x8 (inputs none, writers K=3) on the 732 set, pass 2, cap 0.92",
    "linked": true,
    "track": "small model",
-   "ticket": "001971-sm189",
-   "started": "22:23",
+   "ticket": "001972-sm189",
+   "started": "23:11",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~23:33"
+   "eta": "~00:21"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "001971-sm189",
+   "id": "SM189",
+   "what": "Top-down write-back (SM189): scoring a-wb at w8+lr2.16.4q8x8 (inputs none, writers K=3) on the 732 set, pass 1, cap 0.8",
+   "ended": "23:11",
+   "date": "12-01",
+   "exit": 0,
+   "ran": "0:48"
+  },
+  {
    "ticket": "001970-sm189",
    "id": "SM189",
    "what": "Top-down write-back (SM189): scoring a-ctl at w8+lr2.16.4q8x8 (inputs none) on the 732 set, pass 1, cap 0.8",
@@ -733,15 +742,6 @@
    "date": "12-01",
    "exit": 0,
    "ran": "0:10"
-  },
-  {
-   "ticket": "001965-sm189",
-   "id": "SM189",
-   "what": "Top-down write-back (SM189): train sm189-a-wb (wb, inputs none, Logic&#x27;s EXP-010 recipe, 5,000 gate users, max 81920 reviews)",
-   "ended": "21:35",
-   "date": "12-01",
-   "exit": 0,
-   "ran": "1:31"
   }
  ],
  "plan": [
@@ -812,8 +812,8 @@
    "decides": "Whether the write-back adds on top of session inputs and survives the shipped Tiny format (go: instant at least 0.05% better with CI below 0 on both sets, kept at T24); cost +46% Tiny parameters, +0 B per card",
    "state": "running",
    "started_at": "2026-12-01T13:44:11+01:00",
-   "started": "22:23",
-   "ticket": "001971-sm189",
+   "started": "23:11",
+   "ticket": "001972-sm189",
    "ends_at": "2026-12-02T00:44:11+01:00"
   },
   {
