@@ -14,7 +14,8 @@ create table if not exists uploads (
   ip_hash text,                     -- HMAC of CF-Connecting-IP, never the raw IP
   content_hash text,                -- set when a chunked upload commits
   completed_at integer,
-  public_sharing integer            -- X-Campaign-Public-Sharing: 1 yes, 0 no, null absent
+  public_sharing integer,           -- X-Campaign-Public-Sharing: 1 yes, 0 no, null absent
+  text_version text                 -- X-Campaign-Consent-Text, null absent
 );
 
 create index if not exists uploads_client_created on uploads (client, created_at);
@@ -23,14 +24,16 @@ create index if not exists uploads_destination on uploads (destination);
 create index if not exists uploads_ip_hash on uploads (ip_hash);
 
 -- Public sharing answers per collection: append-only and never pruned. A row is
--- added when a request's answer differs from the latest one for its collection.
+-- added when a request's answer or consent text version differs from the latest
+-- row for its collection.
 create table if not exists consents (
   id integer primary key,
   collection_id text not null,
   public_sharing integer not null,  -- 1 yes, 0 no
   recorded_at integer not null,     -- ms since epoch
   client text,                      -- X-Campaign-Client, null when absent or invalid
-  client_version text
+  client_version text,
+  text_version text                 -- X-Campaign-Consent-Text, null absent
 );
 
 create index if not exists consents_collection_recorded on consents (collection_id, recorded_at);

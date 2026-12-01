@@ -6,14 +6,16 @@ const collectionId = "f8098c7e-e2cd-461d-a57f-a9155a404e4d";
 const now = new Date("2026-11-27T17:08:42.123Z");
 // In-memory stand-in for the D1 binding: records every executed statement.
 // `fail` makes statements whose SQL matches it throw; first() answers null.
-// `consents` keeps the rows the conditional consents insert would add: its
-// values are (collection_id, public_sharing, recorded_at, client, client_version),
-// inserted only when public_sharing differs from that collection's latest row.
+// `consents` keeps the rows the conditional consents insert would add: its values
+// are (collection_id, public_sharing, recorded_at, client, client_version, text_version),
+// inserted only when public_sharing or text_version (null included) differs from
+// that collection's latest row.
 function fakeD1({fail} = {}) {
   const executed = [];
   const consents = [];
-  const applyConsent = ([id, value, ...rest]) => {
-    if (consents.findLast(row => row[0] === id)?.[1] !== value) consents.push([id, value, ...rest]);
+  const applyConsent = (values) => {
+    const latest = consents.findLast(row => row[0] === values[0]);
+    if (latest?.[1] !== values[1] || latest?.[5] !== values[5]) consents.push(values);
   };
   const statement = (sql, values = []) => ({
     sql, values,
@@ -287,9 +289,9 @@ test("public sharing answers are logged on uploads, and consents keep each chang
   const at = (seconds) => now.getTime() + seconds * 1000;
   // The first answer, the withdrawal and the renewed consent; no row for repeats or the absent header.
   assert.deepEqual(db.consents, [
-    [collectionId, 1, at(0), "anki-desktop", "25.09.2 rwkv"],
-    [collectionId, 0, at(4), "anki-desktop", "25.09.2 rwkv"],
-    [collectionId, 1, at(6), "anki-desktop", "25.09.2 rwkv"],
+    [collectionId, 1, at(0), "anki-desktop", "25.09.2 rwkv", null],
+    [collectionId, 0, at(4), "anki-desktop", "25.09.2 rwkv", null],
+    [collectionId, 1, at(6), "anki-desktop", "25.09.2 rwkv", null],
   ]);
   // Every answered request with a collection ID submits the conditional insert in its log batch.
   assert.equal(db.executed.filter(s => s.sql.startsWith("insert into consents")).length, 6);
@@ -315,6 +317,56 @@ test("an inexact public sharing answer is refused before Dropbox or the log", as
       }, route);
       assert.equal(response.status, 400);
       assert.deepEqual(await response.json(), {error: "Invalid public sharing flag"});
+    }
+  }
+  assert.equal(calls.length, 0);
+  assert.deepEqual(db.executed, []);
+});
+
+test("the consent text version is logged, and a new wording adds a consents row even for the same answer", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now });
+  const calls = mockDropbox(t);
+  const db = fakeD1();
+  const env = logEnv(db);
+  const send = (sharing, text, route = "upload-link") => requestLink(env, {
+    "X-Collection-ID": collectionId, "X-Upload-Size": "10",
+    ...(sharing === undefined ? {} : {"X-Campaign-Public-Sharing": sharing}),
+    ...(text === undefined ? {} : {"X-Campaign-Consent-Text": text}),
+  }, route);
+  const steps = [
+    ["yes", undefined], ["yes", undefined, "upload-session"], ["yes", "dx-consent-v1"],
+    ["yes", "dx-consent-v1", "upload-session"], [undefined, "dx-consent-v2"], ["yes", "dx-consent-v2"],
+    ["no", "dx-consent-v2", "upload-session"], ["no", undefined], ["no", undefined], ["yes", "A.b_9-" + "z".repeat(26)],
+  ];
+  for (const [sharing, text, route] of steps) {
+    assert.equal((await send(sharing, text, route)).status, 200);
+    t.mock.timers.tick(1000);
+  }
+  assert.equal(calls.length, steps.length);
+  assert.deepEqual(uploadsRows(db).map(s => s.values.slice(12)), steps.map(([sharing, text]) => [
+    sharing === undefined ? null : Number(sharing === "yes"), text ?? null,
+  ]));
+  const at = (seconds) => now.getTime() + seconds * 1000;
+  // A null version is its own value: going from a version back to none adds a row too.
+  assert.deepEqual(db.consents.map(([, sharing, recorded, , , text]) => [sharing, recorded, text]), [
+    [1, at(0), null], [1, at(2), "dx-consent-v1"], [1, at(5), "dx-consent-v2"],
+    [0, at(6), "dx-consent-v2"], [0, at(7), null], [1, at(9), "A.b_9-" + "z".repeat(26)],
+  ]);
+  // A version without a public sharing answer adds no consents statement.
+  assert.equal(db.executed.filter(s => s.sql.startsWith("insert into consents")).length, steps.length - 1);
+});
+
+test("an invalid consent text version is refused before Dropbox or the log", async (t) => {
+  const calls = mockDropbox(t);
+  const db = fakeD1();
+  for (const route of ["upload-link", "upload-session"]) {
+    for (const text of ["", "x".repeat(33), "dx consent", "dx/consent", "dx-consent-v1,", "versión"]) {
+      const response = await requestLink(logEnv(db), {
+        "X-Collection-ID": collectionId, "X-Upload-Size": "10",
+        "X-Campaign-Public-Sharing": "yes", "X-Campaign-Consent-Text": text,
+      }, route);
+      assert.equal(response.status, 400);
+      assert.deepEqual(await response.json(), {error: "Invalid consent text version"});
     }
   }
   assert.equal(calls.length, 0);

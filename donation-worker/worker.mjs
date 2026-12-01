@@ -100,7 +100,9 @@ async function ipHash(env, ip) {
 // Records an allowed link or session request before Dropbox is called, and
 // prunes rows past the retention window. A failure here must stop the upload.
 // A public sharing answer tied to a collection ID also goes to `consents`,
-// which is never pruned, when it differs from that collection's latest answer.
+// which is never pruned, when the answer or the consent text version differs
+// from that collection's latest row (a null version counts as its own value),
+// so a yes given for one wording never stands for another.
 async function logUpload(env, request, fields) {
   const cf = request.cf || {};
   const now = fields.now;
@@ -109,8 +111,8 @@ async function logUpload(env, request, fields) {
   const clientVersion = label(request, "X-Campaign-Client-Version");
   const statements = [
     db.prepare(`insert into uploads (created_at, route, client, client_version, user_agent, collection_id,
-      destination, size, country, asn, as_org, ip_hash, public_sharing)
-      values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+      destination, size, country, asn, as_org, ip_hash, public_sharing, text_version)
+      values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
       now, fields.route, client, clientVersion,
       request.headers.get("User-Agent")?.slice(0, 200) ?? null,
       fields.collectionId, fields.destination, fields.size ?? null,
@@ -118,15 +120,16 @@ async function logUpload(env, request, fields) {
       Number.isSafeInteger(cf.asn) ? cf.asn : null,
       typeof cf.asOrganization === "string" ? cf.asOrganization.slice(0, 100) : null,
       await ipHash(env, request.headers.get("CF-Connecting-IP")),
-      fields.publicSharing,
+      fields.publicSharing, fields.textVersion,
     ),
     db.prepare("delete from uploads where created_at < ?").bind(now - retentionDays * dayMs),
   ];
   if (fields.collectionId !== null && fields.publicSharing !== null) {
-    statements.push(db.prepare(`insert into consents (collection_id, public_sharing, recorded_at, client, client_version)
-      select ?1, ?2, ?3, ?4, ?5 where coalesce((select public_sharing from consents where collection_id = ?1
-      order by recorded_at desc, id desc limit 1), -1) <> ?2`).bind(
-      fields.collectionId, fields.publicSharing, now, client, clientVersion,
+    statements.push(db.prepare(`insert into consents (collection_id, public_sharing, recorded_at, client,
+      client_version, text_version) select ?1, ?2, ?3, ?4, ?5, ?6 where not exists (select 1 from (
+      select public_sharing, text_version from consents where collection_id = ?1
+      order by recorded_at desc, id desc limit 1) where public_sharing is ?2 and text_version is ?6)`).bind(
+      fields.collectionId, fields.publicSharing, now, client, clientVersion, fields.textVersion,
     ));
   }
   await db.batch(statements);
@@ -199,9 +202,14 @@ export default {
         return reply(400, { error: "Invalid public sharing flag" });
       }
       const publicSharing = sharing === null ? null : Number(sharing === "yes");
+      // The version id of the consent wording the donor saw; absent for older clients.
+      const textVersion = request.headers.get("X-Campaign-Consent-Text");
+      if (textVersion !== null && !/^[A-Za-z0-9._-]{1,32}$/.test(textVersion)) {
+        return reply(400, { error: "Invalid consent text version" });
+      }
       const now = Date.now();
       const commit = destination(collectionId, now);
-      const entry = { now, collectionId, destination: commit.path, publicSharing };
+      const entry = { now, collectionId, destination: commit.path, publicSharing, textVersion };
       if (path === "/v1/upload-session") {
         const size = Number(request.headers.get("X-Upload-Size"));
         if (!Number.isSafeInteger(size) || size <= 0 || size > maxSessionBytes) {
