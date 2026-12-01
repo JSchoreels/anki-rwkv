@@ -24,7 +24,11 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
   control. 525 GPU minutes. Idea and code: Logic (Logiquo/anki-rwkv@e3ea08ff).
 - **Scope:** Tiny only so far; cost +46% Tiny parameters, 0 B per card. Not in the fork.
 - **Undo:** keep the six-layer Tiny without writers.
-- **Status:** done 23:18 Tue 12-01; SM190 design and launch by an agent from 23:25.
+- **Status:** done 23:18 Tue 12-01. SM190 launched 23:36 (branch sm190 aa8affd3 / 9b0badcf, run tree sm190-run
+  9ed021a8), smoke passed. Pre-registered rule: go if five-layer with writers vs six-layer control without writers has
+  instant CI upper bound <= +0.05% on the 732 set and decisive users (REF) and the 732 set (T24). Note: with writers
+  the five-layer Tiny (251k parameters) is still 35% larger than today's Tiny (186k); the five-layer model without
+  writers (166k) is scored as a second model. SM189's six-layer rows are reused after an identity check.
 
 ### D-1201-03 - Data export design (DX00): premise of a publishable dataset of donations; nothing published (Agent)
 
