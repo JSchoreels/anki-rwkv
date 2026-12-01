@@ -1,0 +1,317 @@
+"""Review-log export (DX01): build a Tier A data export (review logs only, no text) from the donations dataset.
+
+Design and threat model: docs/DATA_EXPORT.md. CPU only; nothing here uploads, publishes or installs anything.
+
+Pipeline:
+  input     the output of scripts/donations_to_dataset.py (show-time layout, one user per donor) and its
+            --donor-map file (user -> files: sha256, folder label, campaign donor ID); both stay local
+  consent   a user is exported only when EVERY file of it comes from an eligible folder (campaign) and is covered by
+            a ledger entry with the "publish-review-logs" scope that is not withdrawn; the research shares
+            (LMSherlock, Expertium) and the anki-revlogs-10k rows are never eligible, whatever the ledger says.
+            The ledger lives outside the repository (default %LOCALAPPDATA%/anki-rwkv-donations/consent-ledger.json);
+            a missing ledger is an empty ledger. --pretend-all-consented skips the ledger for LOCAL scanner tests
+            only: the manifest then says so and is never publishable.
+  re-key    per export, with a fresh random secret that is not stored: user ids 1..N in random order; per user,
+            card, note, deck and preset ids become a random permutation of 1..n (deck parent 0 stays 0). Raw Anki ids
+            (creation timestamps in ms) and the converter's user ids never reach the export.
+  strip     review_time (absolute show time) is dropped; with --relative-review-time a column review_seconds =
+            seconds since the user's first shown review is written instead. No names, tags, text, media, file
+            names, deck or preset names exist in the input; the schema allowlist keeps it that way.
+  k-anon    the quasi-identifier (size bucket = floor(log2 reviews), span bucket = floor(log2(days + 1))) must be
+            shared by at least --k exported users; users in smaller cells are suppressed, and an export with fewer
+            than --k users is written empty.
+  write     export dir: manifest.json + revlogs|cards|decks/user_id=N/data.parquet (int64, no pandas metadata, no
+            index). A local report with the aggregate exclusion counts is written NEXT TO the export dir
+            (<out>.local-report.json), never inside it.
+
+Then run scripts/dx_scan.py on the export dir; it fails on any violation.
+
+  python scripts/dx_export.py --dataset DIR --donor-map FILE --out DIR [--ledger FILE] [--pretend-all-consented]
+         [--sample-users N] [--k 5] [--relative-review-time] [--version dx-a-YYYYMMDD]
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import secrets
+import sys
+import time
+from pathlib import Path
+
+for _name in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_name, "2")
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+import pyarrow as pa  # noqa: E402
+import pyarrow.parquet as pq  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[1]
+DONATION_ROOTS = ("D:/Dropbox",)  # read-only donation folders: never write there
+DEFAULT_LEDGER = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "anki-rwkv-donations" / "consent-ledger.json"
+LEDGER_SCHEMA = "anki-rwkv-consent-ledger/1"
+SCOPE_TIER_A = "publish-review-logs"
+SCOPE_TIER_B = "publish-card-embeddings"
+ELIGIBLE_SOURCES = ("campaign",)  # Fushi waits for a decision; research shares are never eligible
+NEVER_SOURCES = ("LMSherlock", "Expertium")
+SCHEMA = {
+    "revlogs": ["card_id", "day_offset", "rating", "state", "duration", "elapsed_days", "elapsed_seconds"],
+    "cards": ["card_id", "note_id", "deck_id"],
+    "decks": ["deck_id", "parent_id", "preset_id"],
+}
+RELATIVE_TIME_COLUMN = "review_seconds"
+EXPORT_FORMAT = "anki-rwkv-dx"
+LICENSES = ("undecided", "CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "ODC-BY-1.0")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# consent
+
+def load_ledger(path):
+    """The consent ledger, or an empty one when the file does not exist."""
+    path = Path(path)
+    if not path.exists():
+        return {"schema": LEDGER_SCHEMA, "entries": []}
+    ledger = json.loads(path.read_text(encoding="utf-8"))
+    if ledger.get("schema") != LEDGER_SCHEMA:
+        sys.exit(f"consent ledger: unknown schema {ledger.get('schema')!r} (expected {LEDGER_SCHEMA})")
+    for entry in ledger.get("entries", []):
+        missing = {"entry_id", "scopes", "text_version", "given_utc"} - set(entry)
+        if missing:
+            sys.exit(f"consent ledger entry without {sorted(missing)}")
+    return ledger
+
+
+def file_consent(entry_file, ledger, scope):
+    """(covered, entry_id, text_version) for one file of the donor map. A withdrawn entry that names the file
+    wins over any other entry: withdrawal always excludes."""
+    sha, uuid = entry_file.get("sha256"), entry_file.get("donor_uuid")
+    hits = [e for e in ledger.get("entries", [])
+            if sha in (e.get("file_sha256") or []) or (uuid and uuid in (e.get("donor_uuids") or []))]
+    if any(e.get("withdrawn_utc") for e in hits):
+        return False, None, None
+    for e in hits:
+        if scope in e["scopes"]:
+            return True, e["entry_id"], e["text_version"]
+    return False, None, None
+
+
+def select_users(donor_map, ledger, scope, pretend):
+    """Users to export and the aggregate reasons for the others."""
+    keep, used, versions = [], set(), set()
+    counts = {"users_in_build": 0, "excluded_research_source": 0, "excluded_ineligible_source": 0,
+              "excluded_no_consent": 0, "excluded_withdrawn_or_partial": 0, "eligible": 0}
+    for user, files in donor_map["users"].items():
+        counts["users_in_build"] += 1
+        sources = {f["source"] for f in files}
+        if sources & set(NEVER_SOURCES):
+            counts["excluded_research_source"] += 1
+            continue
+        if not sources <= set(ELIGIBLE_SOURCES):
+            counts["excluded_ineligible_source"] += 1
+            continue
+        if pretend:
+            keep.append(int(user))
+            counts["eligible"] += 1
+            continue
+        res = [file_consent(f, ledger, scope) for f in files]
+        if all(r[0] for r in res):
+            keep.append(int(user))
+            used.update(r[1] for r in res)
+            versions.update(r[2] for r in res)
+            counts["eligible"] += 1
+        elif any(r[0] for r in res):
+            counts["excluded_withdrawn_or_partial"] += 1
+        else:
+            counts["excluded_no_consent"] += 1
+    return sorted(keep), counts, sorted(used), sorted(versions)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# re-keying and k-anonymity
+
+def permutation_map(values, rng, keep_zero=False):
+    """Random bijection of the distinct values onto 1..n (0 stays 0 with keep_zero)."""
+    uniq = np.unique(np.asarray(values, dtype=np.int64))
+    if keep_zero:
+        uniq = uniq[uniq != 0]
+    new = rng.permutation(uniq.size).astype(np.int64) + 1
+    return uniq, new
+
+
+def apply_map(column, mapping, keep_zero=False):
+    uniq, new = mapping
+    col = np.asarray(column, dtype=np.int64)
+    out = np.zeros(col.shape, np.int64)
+    nz = col != 0 if keep_zero else np.ones(col.shape, bool)
+    idx = np.searchsorted(uniq, col[nz])
+    if idx.size and (idx.max(initial=0) >= uniq.size or not np.array_equal(uniq[idx], col[nz])):
+        raise ValueError("value outside the id map")
+    out[nz] = new[idx]
+    return out
+
+
+def rekey_user(revlogs, cards, decks, rng):
+    """Card / note / deck / preset ids -> per-user random permutations of 1..n."""
+    card_map = permutation_map(np.r_[revlogs["card_id"].to_numpy(), cards["card_id"].to_numpy()], rng)
+    note_map = permutation_map(cards["note_id"].to_numpy(), rng)
+    deck_map = permutation_map(np.r_[cards["deck_id"].to_numpy(), decks["deck_id"].to_numpy(),
+                                     decks["parent_id"].to_numpy()], rng, keep_zero=True)
+    preset_map = permutation_map(decks["preset_id"].to_numpy(), rng)
+    revlogs = revlogs.assign(card_id=apply_map(revlogs["card_id"], card_map))
+    cards = pd.DataFrame({"card_id": apply_map(cards["card_id"], card_map),
+                          "note_id": apply_map(cards["note_id"], note_map),
+                          "deck_id": apply_map(cards["deck_id"], deck_map, keep_zero=True)})
+    cards = cards.iloc[rng.permutation(len(cards))]  # row order of the source = creation order: shuffled
+    decks = pd.DataFrame({"deck_id": apply_map(decks["deck_id"], deck_map, keep_zero=True),
+                          "parent_id": apply_map(decks["parent_id"], deck_map, keep_zero=True),
+                          "preset_id": apply_map(decks["preset_id"], preset_map)})
+    decks = decks.iloc[rng.permutation(len(decks))]
+    return revlogs, cards, decks
+
+
+def quasi_identifier(n_reviews, max_day_offset):
+    """Coarse per-user cell for the k-anonymity rule: (floor(log2 reviews), floor(log2(history days + 1)))."""
+    return (int(np.floor(np.log2(max(n_reviews, 1)))), int(np.floor(np.log2(max(max_day_offset, 0) + 1))))
+
+
+def k_anonymous(cells, k):
+    """Indices of the users whose cell holds at least k users; the export is empty below k users in total."""
+    count = {}
+    for c in cells:
+        count[c] = count.get(c, 0) + 1
+    keep = [i for i, c in enumerate(cells) if count[c] >= k]
+    return keep if len(keep) >= k else []
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# writing
+
+def write_table(path, frame):
+    """int64 columns only, no index, no pandas / schema metadata."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    table = pa.Table.from_pandas(frame.reset_index(drop=True).astype("int64"), preserve_index=False)
+    pq.write_table(table.replace_schema_metadata(None), path)
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def check_output_path(out):
+    out = Path(out).resolve()
+    if REPO in out.parents or out == REPO:
+        if (REPO / "data") not in out.parents:
+            sys.exit(f"{out}: exports inside the repository go under data/ (gitignored)")
+    if any(str(out).replace("\\", "/").lower().startswith(r.lower()) for r in DONATION_ROOTS):
+        sys.exit(f"{out}: never write into the donation folders")
+    if out.exists() and any(out.iterdir()):
+        sys.exit(f"{out} exists and is not empty")
+    return out
+
+
+def read_user(dataset, user, relative_time):
+    rev = pd.read_parquet(dataset / "revlogs" / f"user_id={user}")
+    cards = pd.read_parquet(dataset / "cards" / f"user_id={user}")
+    decks = pd.read_parquet(dataset / "decks" / f"user_id={user}")
+    cols = list(SCHEMA["revlogs"])
+    if relative_time:
+        rev = rev.assign(**{RELATIVE_TIME_COLUMN: (rev["review_time"] - rev["review_time"].min()) // 1000})
+        cols.append(RELATIVE_TIME_COLUMN)
+    return rev[cols], cards[SCHEMA["cards"]], decks[SCHEMA["decks"]]
+
+
+def export(dataset, donor_map_path, out, ledger_path, pretend=False, sample_users=0, k=5, relative_time=False,
+           version=None, release_candidate=False, seed=None):
+    dataset, out = Path(dataset), check_output_path(out)
+    donor_map = json.loads(Path(donor_map_path).read_text(encoding="utf-8"))
+    ledger = load_ledger(ledger_path)
+    if release_candidate and pretend:
+        sys.exit("--release-candidate cannot be combined with --pretend-all-consented")
+    t0 = time.time()
+    users, counts, entries_used, text_versions = select_users(donor_map, ledger, SCOPE_TIER_A, pretend)
+    rng = np.random.default_rng(seed if seed is not None else secrets.randbits(128))
+    if sample_users and len(users) > sample_users:
+        users = sorted(rng.choice(users, sample_users, replace=False).tolist())
+        counts["sampled"] = sample_users
+    # k-anonymity on the coarse cell, from the day_offset column only (one user at a time)
+    cells = []
+    for user in users:
+        day = pd.read_parquet(dataset / "revlogs" / f"user_id={user}", columns=["day_offset"])["day_offset"]
+        cells.append(quasi_identifier(len(day), int(day.max()) if len(day) else 0))
+    kept = k_anonymous(cells, k)
+    counts["suppressed_k_anonymity"] = len(users) - len(kept)
+    users = [users[i] for i in kept]
+    order = rng.permutation(len(users))  # export user ids 1..N in random order
+    out.mkdir(parents=True, exist_ok=True)
+    totals = {"users": 0, "reviews": 0, "cards": 0, "notes": 0, "decks": 0}
+    for new_id, pos in enumerate(order, start=1):
+        rev, cards, decks = read_user(dataset, users[pos], relative_time)
+        rev, cards, decks = rekey_user(rev, cards, decks, rng)
+        for table, frame in (("revlogs", rev), ("cards", cards), ("decks", decks)):
+            write_table(out / table / f"user_id={new_id}" / "data.parquet", frame)
+        totals["users"] += 1
+        totals["reviews"] += len(rev)
+        totals["cards"] += len(cards)
+        totals["notes"] += int(cards["note_id"].nunique())
+        totals["decks"] += len(decks)
+    files = {p.relative_to(out).as_posix(): sha256_file(p) for p in sorted(out.rglob("*.parquet"))}
+    schema = dict(SCHEMA)
+    if relative_time:
+        schema = {**schema, "revlogs": [*SCHEMA["revlogs"], RELATIVE_TIME_COLUMN]}
+    manifest = {
+        "format": EXPORT_FORMAT, "format_version": 1, "tier": "A",
+        "version": version or f"dx-a-{time.strftime('%Y%m%d')}",
+        "created_utc": time.strftime("%Y-%m-%d", time.gmtime()),
+        "license": "undecided",
+        "schema": schema,
+        "ids": "re-keyed per export: random permutation of 1..n per user and table; not stable across versions",
+        "time": "relative: day_offset from the user's first day; no absolute dates",
+        "k_anonymity": {"k": k, "quasi_identifier": "floor(log2 reviews), floor(log2(history days + 1))"},
+        "consent": {"scope": SCOPE_TIER_A, "ledger_entries_used": len(entries_used),
+                    "text_versions": text_versions, "pretend_all_consented": bool(pretend)},
+        "dry_run": not release_candidate,
+        "publishable": bool(release_candidate and not pretend and totals["users"] > 0),
+        **totals,
+        "files": files,
+    }
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    report = {"generated": time.strftime("%Y-%m-%dT%H:%M"), "export": str(out), **counts, **totals,
+              "seconds": round(time.time() - t0, 1)}
+    report_path = out.parent / f"{out.name}.local-report.json"
+    report_path.write_text(json.dumps(report, indent=1), encoding="utf-8")
+    return manifest, report
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--dataset", required=True, help="scripts/donations_to_dataset.py output (show-time layout)")
+    ap.add_argument("--donor-map", required=True, help="the converter's --donor-map file of the same build")
+    ap.add_argument("--out", required=True, help="new export dir, outside the repository or under data/")
+    ap.add_argument("--ledger", default=str(DEFAULT_LEDGER), help="consent ledger (missing = empty)")
+    ap.add_argument("--pretend-all-consented", action="store_true",
+                    help="LOCAL scanner tests only: every eligible-source user counts as consented; never publishable")
+    ap.add_argument("--sample-users", type=int, default=0)
+    ap.add_argument("--k", type=int, default=5, help="k-anonymity: minimum users per quasi-identifier cell")
+    ap.add_argument("--relative-review-time", action="store_true")
+    ap.add_argument("--version", default=None)
+    ap.add_argument("--release-candidate", action="store_true",
+                    help="mark the manifest as a release candidate (dry_run false); publication still needs the "
+                         "user's OK (first publication, DX05)")
+    ap.add_argument("--seed", type=int, default=None, help="tests only: fixed re-key secret")
+    args = ap.parse_args()
+    manifest, report = export(args.dataset, args.donor_map, args.out, args.ledger, args.pretend_all_consented,
+                              args.sample_users, args.k, args.relative_review_time, args.version,
+                              args.release_candidate, args.seed)
+    agg = {k: v for k, v in report.items() if k not in ("export", "generated")}
+    print(json.dumps({"manifest_users": manifest["users"], "manifest_reviews": manifest["reviews"],
+                      "publishable": manifest["publishable"], **agg}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

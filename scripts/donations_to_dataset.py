@@ -20,6 +20,9 @@ Outputs (under --out, default data/donations-YYYYMMDD, gitignored):
   sources.parquet   user_id -> source label (campaign / LMSherlock / Expertium / Fushi), files merged, counts (with
                     the review-level dedup per kind), day boundary
   summary.json      aggregate counts and the validation results (no names, no file names)
+--donor-map PATH (data export, docs/DATA_EXPORT.md) also writes, OUTSIDE the repository or under data/, which files
+each user came from: user_id -> [{sha256, source, donor_uuid}] (donor_uuid = the campaign donor ID parsed from client
+upload names anki-<uuid>-<time>.colpkg, else null). scripts/dx_export.py matches it against the local consent ledger.
 --answer-time-out DIR also writes the answer-time layout of data/anki-revlogs-10k-original-20261011 (no review_time
 column; day_offset and intervals from the answer time), which the training run and the held-out scorer read.
 
@@ -33,6 +36,7 @@ import argparse
 import ctypes
 import json
 import os
+import re
 import shutil
 import sqlite3
 import sys
@@ -66,6 +70,8 @@ REV_DT = np.dtype([("id", np.int64), ("cid", np.int64), ("ease", np.int8), ("tim
                    ("factor", np.int64)])
 CARD_DT = np.dtype([("id", np.int64), ("nid", np.int64), ("did", np.int64)])
 DECK_DT = np.dtype([("id", np.int64), ("parent", np.int64), ("preset", np.int64)])
+DONOR_UUID = re.compile(r"(?:^|[/:])anki-([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})-",
+                        re.I)  # client uploads: anki-<donor ID>-<UTC time>.colpkg (pages/donations-integration.html)
 REVLOG_COLUMNS = ["card_id", "day_offset", "rating", "state", "duration", "elapsed_days", "elapsed_seconds",
                   "review_time"]
 
@@ -298,6 +304,17 @@ def peak_memory_gb():
     return inv.peak_memory_gb()
 
 
+def donor_uuid(label):
+    """The campaign donor ID (lowercase UUIDv4) in a client upload's file name, else None."""
+    match = DONOR_UUID.search(label or "")
+    return match[1].lower() if match else None
+
+
+def file_entry(row):
+    """One file of a user in the --donor-map file: its hash, folder label and donor ID (no file name)."""
+    return {"sha256": row["file_sha256"], "source": row["source"], "donor_uuid": donor_uuid(row.get("label"))}
+
+
 def validate_loader(root, users):
     """Build the training features of `users` with the real loader (rwkv.data_processing.get_rwkv_data)."""
     sys.path.insert(0, str(REPO))
@@ -327,6 +344,8 @@ def main():
     ap.add_argument("--scratch", default="", help="scratch folder OUTSIDE the repository (default: a new temp dir)")
     ap.add_argument("--keep-scratch", action="store_true")
     ap.add_argument("--validate", type=int, default=5, help="users loaded with get_rwkv_data afterwards (0 = none)")
+    ap.add_argument("--donor-map", default="", help="also write user_id -> files (sha256, source, donor ID) here, "
+                    "outside the repository or under data/ (for scripts/dx_export.py)")
     args = ap.parse_args()
     if os.name == "nt":  # below normal priority: a GPU job may share the machine
         ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
@@ -334,6 +353,9 @@ def main():
     labels = args.source_labels.split(",")
     out = Path(args.out).resolve()
     answer_out = Path(args.answer_time_out).resolve() if args.answer_time_out else None
+    donor_map = Path(args.donor_map).resolve() if args.donor_map else None
+    if donor_map is not None and REPO in donor_map.parents and (REPO / "data") not in donor_map.parents:
+        sys.exit(f"{donor_map}: the donor map goes outside the repository or under data/ (gitignored)")
     for target in (out, answer_out):
         if target is not None and REPO in target.parents and (REPO / "data") not in [target, *target.parents]:
             sys.exit(f"{target}: outputs inside the repository go under data/ (gitignored)")
@@ -405,7 +427,7 @@ def main():
               f"({time.time() - t0:.0f} s, peak {peak_memory_gb()} GB)", file=sys.stderr, flush=True)
 
         # pass 2 ---------------------------------------------------------------------------------------------
-        meta = []
+        meta, user_files = [], {}
         totals = {"donors": len(donors), "users": 0, "skipped_no_reviews": 0, "skipped_no_learning_start": 0,
                   "reviews_dropped_bad_time": 0, "reviews_second_precision_copies": sum(c for c, _ in within),
                   "reviews_near_duplicates": sum(b for _, b in within),
@@ -448,6 +470,7 @@ def main():
             if answer_out is not None:
                 write_user(answer_out, user, build_revlogs(rev, nda, show_time=False), cards_df, decks_df)
             kept_cards = show["card_id"].unique()
+            user_files[str(user)] = [file_entry(rows[i]) for i in sorted(members)]
             meta.append({"user_id": user, "source": source, "files": len(members),
                          "reviews_unique": inv_unique, "reviews_after_review_dedup": n_dedup,
                          "reviews_second_precision_copies": within[gid][0], "reviews_near_duplicates": within[gid][1],
@@ -500,6 +523,10 @@ def main():
             step = max(1, len(picks) // args.validate)
             summary["loader_check"] = validate_loader(out, picks[::step][:args.validate])
         (out / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+        if donor_map is not None:
+            donor_map.parent.mkdir(parents=True, exist_ok=True)
+            donor_map.write_text(json.dumps({"dataset": str(out), "generated": summary["generated"],
+                                             "users": user_files}, indent=1), encoding="utf-8")
         print(json.dumps(summary, indent=1))
     finally:
         if not args.keep_scratch:
