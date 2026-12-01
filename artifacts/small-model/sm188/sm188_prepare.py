@@ -128,7 +128,7 @@ def p1(args):
 
 
 def pair(args):
-    """Every prepared folder vs its source: decay.json equal except created_utc / sm188 (epoch 2 also source_case /
+    """Every prepared folder (its protocol.prepared.json once resumed) vs its source: decay.json equal except created_utc / sm188 (epoch 2 also source_case /
     source_sha256 = the arm's epoch-1 master); protocol.json equal except full_run.init_master and control_dir; the
     epoch-1 ses start = SM91s2 with the zero columns (every other tensor bit for bit); an epoch-2 start = the arm's
     epoch-1 master (sha256)."""
@@ -141,7 +141,10 @@ def pair(args):
             if not (out / "decay.json").exists():
                 continue
             d = json.loads((out / "decay.json").read_text())
-            p = json.loads((out / "protocol.json").read_text())
+            # a resumed folder: the run tree's resume rewrites protocol.json (rows left, snapshot start relative to the
+            # run tree, lr_resume) and keeps the folder as prepared in protocol.prepared.json; check that one
+            q = out / "protocol.prepared.json"
+            p = json.loads((q if q.exists() else out / "protocol.json").read_text())
             problems = []
             free_d = ("created_utc", "sm188") + (FREE_DECAY_E2 if epoch == 2 else ())
             dk = sorted(k for k in set(d) | set(sd) if k not in free_d and d.get(k) != sd.get(k))
