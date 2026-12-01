@@ -11,8 +11,10 @@ function reply(status, payload) {
   return Response.json(payload, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-function destination(collectionId) {
-  const timestamp = new Date().toISOString().replaceAll(":", "-");
+// `now` is also the logged created_at and recorded_at, so a file's name gives
+// the exact time to look up the consent it was uploaded under.
+function destination(collectionId, now) {
+  const timestamp = new Date(now).toISOString().replaceAll(":", "-");
   const name = collectionId ? `${collectionId}-${timestamp}` : crypto.randomUUID();
   return { path: `/Anki Data/anki-${name}.colpkg`, mode: "add", strict_conflict: true, autorename: true };
 }
@@ -97,24 +99,37 @@ async function ipHash(env, ip) {
 
 // Records an allowed link or session request before Dropbox is called, and
 // prunes rows past the retention window. A failure here must stop the upload.
+// A public sharing answer tied to a collection ID also goes to `consents`,
+// which is never pruned, when it differs from that collection's latest answer.
 async function logUpload(env, request, fields) {
   const cf = request.cf || {};
-  const now = Date.now();
+  const now = fields.now;
   const db = env.UPLOAD_LOG;
-  await db.batch([
+  const client = label(request, "X-Campaign-Client");
+  const clientVersion = label(request, "X-Campaign-Client-Version");
+  const statements = [
     db.prepare(`insert into uploads (created_at, route, client, client_version, user_agent, collection_id,
-      destination, size, country, asn, as_org, ip_hash) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
-      now, fields.route,
-      label(request, "X-Campaign-Client"), label(request, "X-Campaign-Client-Version"),
+      destination, size, country, asn, as_org, ip_hash, public_sharing)
+      values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+      now, fields.route, client, clientVersion,
       request.headers.get("User-Agent")?.slice(0, 200) ?? null,
       fields.collectionId, fields.destination, fields.size ?? null,
       typeof cf.country === "string" ? cf.country : null,
       Number.isSafeInteger(cf.asn) ? cf.asn : null,
       typeof cf.asOrganization === "string" ? cf.asOrganization.slice(0, 100) : null,
       await ipHash(env, request.headers.get("CF-Connecting-IP")),
+      fields.publicSharing,
     ),
     db.prepare("delete from uploads where created_at < ?").bind(now - retentionDays * dayMs),
-  ]);
+  ];
+  if (fields.collectionId !== null && fields.publicSharing !== null) {
+    statements.push(db.prepare(`insert into consents (collection_id, public_sharing, recorded_at, client, client_version)
+      select ?1, ?2, ?3, ?4, ?5 where coalesce((select public_sharing from consents where collection_id = ?1
+      order by recorded_at desc, id desc limit 1), -1) <> ?2`).bind(
+      fields.collectionId, fields.publicSharing, now, client, clientVersion,
+    ));
+  }
+  await db.batch(statements);
 }
 
 async function acceptChunk(env, request) {
@@ -177,8 +192,16 @@ export default {
       if (collectionId !== null && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(collectionId)) {
         return reply(400, { error: "Invalid collection ID" });
       }
-      const commit = destination(collectionId);
-      const entry = { collectionId, destination: commit.path };
+      // Consent must be exact: absent means unknown (not consented), anything
+      // other than yes or no is refused.
+      const sharing = request.headers.get("X-Campaign-Public-Sharing");
+      if (sharing !== null && sharing !== "yes" && sharing !== "no") {
+        return reply(400, { error: "Invalid public sharing flag" });
+      }
+      const publicSharing = sharing === null ? null : Number(sharing === "yes");
+      const now = Date.now();
+      const commit = destination(collectionId, now);
+      const entry = { now, collectionId, destination: commit.path, publicSharing };
       if (path === "/v1/upload-session") {
         const size = Number(request.headers.get("X-Upload-Size"));
         if (!Number.isSafeInteger(size) || size <= 0 || size > maxSessionBytes) {

@@ -6,8 +6,15 @@ const collectionId = "f8098c7e-e2cd-461d-a57f-a9155a404e4d";
 const now = new Date("2026-11-27T17:08:42.123Z");
 // In-memory stand-in for the D1 binding: records every executed statement.
 // `fail` makes statements whose SQL matches it throw; first() answers null.
+// `consents` keeps the rows the conditional consents insert would add: its
+// values are (collection_id, public_sharing, recorded_at, client, client_version),
+// inserted only when public_sharing differs from that collection's latest row.
 function fakeD1({fail} = {}) {
   const executed = [];
+  const consents = [];
+  const applyConsent = ([id, value, ...rest]) => {
+    if (consents.findLast(row => row[0] === id)?.[1] !== value) consents.push([id, value, ...rest]);
+  };
   const statement = (sql, values = []) => ({
     sql, values,
     bind: (...args) => statement(sql, args),
@@ -16,11 +23,12 @@ function fakeD1({fail} = {}) {
     async all() { await db.execute([this]); return {results: []}; },
   });
   const db = {
-    executed,
+    executed, consents,
     prepare: (sql) => statement(sql),
     async execute(statements) {
       if (statements.some(s => fail?.test(s.sql))) throw new Error("D1 failure");
       executed.push(...statements.map(({sql, values}) => ({sql, values})));
+      for (const s of statements) if (s.sql.startsWith("insert into consents")) applyConsent(s.values);
       return statements.map(() => ({success: true}));
     },
     batch: (statements) => db.execute(statements),
@@ -256,6 +264,74 @@ test("a failed log write issues no link or session", async (t) => {
     assert.deepEqual(await response.json(), {error: "Dropbox upload unavailable"});
   }
   assert.equal(calls.length, 0);
+});
+
+const uploadsRows = (db) => db.executed.filter(s => s.sql.startsWith("insert into uploads"));
+
+test("public sharing answers are logged on uploads, and consents keep each change per collection", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now });
+  const calls = mockDropbox(t);
+  const db = fakeD1();
+  const env = logEnv(db);
+  const client = {"X-Campaign-Client": "anki-desktop", "X-Campaign-Client-Version": "25.09.2 rwkv"};
+  const send = (sharing, route = "upload-link") => requestLink(env, {
+    ...client, "X-Collection-ID": collectionId, "X-Upload-Size": "10",
+    ...(sharing === undefined ? {} : {"X-Campaign-Public-Sharing": sharing}),
+  }, route);
+  for (const [sharing, route] of [["yes"], ["yes", "upload-session"], ["yes"], [undefined], ["no"], ["no"], ["yes", "upload-session"]]) {
+    assert.equal((await send(sharing, route)).status, 200);
+    t.mock.timers.tick(1000);
+  }
+  assert.equal(calls.length, 7);
+  assert.deepEqual(uploadsRows(db).map(s => s.values[12]), [1, 1, 1, null, 0, 0, 1]);
+  const at = (seconds) => now.getTime() + seconds * 1000;
+  // The first answer, the withdrawal and the renewed consent; no row for repeats or the absent header.
+  assert.deepEqual(db.consents, [
+    [collectionId, 1, at(0), "anki-desktop", "25.09.2 rwkv"],
+    [collectionId, 0, at(4), "anki-desktop", "25.09.2 rwkv"],
+    [collectionId, 1, at(6), "anki-desktop", "25.09.2 rwkv"],
+  ]);
+  // Every answered request with a collection ID submits the conditional insert in its log batch.
+  assert.equal(db.executed.filter(s => s.sql.startsWith("insert into consents")).length, 6);
+});
+
+test("an answer without a collection ID is logged on uploads only", async (t) => {
+  mockDropbox(t);
+  const db = fakeD1();
+  for (const sharing of ["yes", "no"]) {
+    assert.equal((await requestLink(logEnv(db), {"X-Campaign-Public-Sharing": sharing})).status, 200);
+  }
+  assert.deepEqual(uploadsRows(db).map(s => s.values[12]), [1, 0]);
+  assert.ok(!db.executed.some(s => s.sql.startsWith("insert into consents")));
+});
+
+test("an inexact public sharing answer is refused before Dropbox or the log", async (t) => {
+  const calls = mockDropbox(t);
+  const db = fakeD1();
+  for (const route of ["upload-link", "upload-session"]) {
+    for (const sharing of ["", "Yes", "YES", "No", "true", "1", "0", "yes,no", "oui"]) {
+      const response = await requestLink(logEnv(db), {
+        "X-Collection-ID": collectionId, "X-Upload-Size": "10", "X-Campaign-Public-Sharing": sharing,
+      }, route);
+      assert.equal(response.status, 400);
+      assert.deepEqual(await response.json(), {error: "Invalid public sharing flag"});
+    }
+  }
+  assert.equal(calls.length, 0);
+  assert.deepEqual(db.executed, []);
+});
+
+test("a failed consents write issues no link or session", async (t) => {
+  const calls = mockDropbox(t);
+  const db = fakeD1({fail: /^insert into consents/});
+  for (const route of ["upload-link", "upload-session"]) {
+    const response = await requestLink(logEnv(db), {
+      "X-Collection-ID": collectionId, "X-Upload-Size": "10", "X-Campaign-Public-Sharing": "yes",
+    }, route);
+    assert.equal(response.status, 502);
+  }
+  assert.equal(calls.length, 0);
+  assert.deepEqual(db.executed, []);
 });
 
 test("the final chunk records the content hash, and a failed update keeps the receipt", async (t) => {

@@ -10,23 +10,35 @@ For larger archives Anki starts a Dropbox upload session with an empty POST to `
 
 Link and session requests may carry two optional, free-form headers for tracing: `X-Campaign-Client` names the client build and `X-Campaign-Client-Version` its version. They are not checked against any list and never cause a request to be refused. The Worker logs each value when it is 1–64 printable ASCII characters and logs null otherwise, including when the header is absent. Chunk requests ignore both headers, since the signed cursor already authorizes them.
 
+## Public sharing consent
+
+Link and session requests may carry `X-Campaign-Public-Sharing: yes` or `X-Campaign-Public-Sharing: no`, the donor's answer to whether their uploaded data may be republished to outside researchers. Unlike the client labels, the value must be exact: any other value, including another letter case or an empty value, is refused with HTTP 400 `{"error":"Invalid public sharing flag"}` before the Worker logs anything or calls Dropbox. A missing header comes from a client that predates the question and counts as no consent. Chunk requests ignore the header. The flag does not change the Dropbox path or file name.
+
 ## Upload log
 
-Every accepted link or session request adds one row to the `uploads` table in the D1 database `anki-rwkv-donations-log` before the Worker calls Dropbox. If the row cannot be written, the Worker issues no link or session and answers 502. Each row holds the time, the route, the client name and version, the first 200 characters of the User-Agent, the donor's collection ID, the requested Dropbox path, the declared size for sessions, and the country, network number (ASN) and network name that Cloudflare reports for the request. The raw IP address is never stored: the row keeps only a keyed hash of it (HMAC-SHA256 with the `LOG_HASH_KEY` secret, 32 hex characters), which can match uploads from the same address without revealing it. Each insert also deletes rows older than 90 days. The table definition is in `schema.sql`.
+Every accepted link or session request adds one row to the `uploads` table in the D1 database `anki-rwkv-donations-log` before the Worker calls Dropbox. If the row cannot be written, the Worker issues no link or session and answers 502. Each row holds the time, the route, the client name and version, the first 200 characters of the User-Agent, the donor's collection ID, the requested Dropbox path, the declared size for sessions, and the country, network number (ASN) and network name that Cloudflare reports for the request. The raw IP address is never stored: the row keeps only a keyed hash of it (HMAC-SHA256 with the `LOG_HASH_KEY` secret, 32 hex characters), which can match uploads from the same address without revealing it. The row also records the public sharing answer sent with the request (`public_sharing`: 1 yes, 0 no, null when the header is absent). Each insert also deletes rows older than 90 days. The table definitions are in `schema.sql`.
+
+Because `uploads` is pruned, the durable record of consent is the `consents` table, which is append-only and never pruned. When a request carries both a collection ID and a public sharing answer, the Worker adds a row (collection ID, answer, time, client name and version) if the answer differs from the latest row for that collection ID; the first answer always adds one. A withdrawal (`no` after `yes`) therefore appears as a new row, and repeated identical answers add nothing. A request without a collection ID cannot be linked to a donor, so its answer is kept only on its `uploads` row. The `consents` row is written in the same batch as the `uploads` row: if either fails, the Worker issues no link or session and answers 502.
+
+The file name timestamp, `uploads.created_at` and `consents.recorded_at` come from the same clock reading, so a snapshot's name gives the exact time at which to look up the consent it was uploaded under.
 
 When the final chunk of a session commits, the Worker records the Dropbox content hash and completion time on the row with the same destination. This update is best effort: if it fails, the donor still gets the receipt. Uploads of 150 MB or less go straight from Anki to Dropbox, so their rows never get a content hash. Dropbox may rename a file on a collision, so the logged destination is the requested path, not necessarily the final file name.
 
 Example queries, run with `wrangler d1 execute anki-rwkv-donations-log --remote --command "..."`:
 
 - uploads per client in the last 7 days: `select client, count(*) from uploads where created_at > (unixepoch() - 7 * 86400) * 1000 group by client`;
-- everything logged for one file: `select * from uploads where destination = '/Anki Data/anki-<collection-id>-<timestamp>.colpkg'`.
+- everything logged for one file: `select * from uploads where destination = '/Anki Data/anki-<collection-id>-<timestamp>.colpkg'`;
+- latest consent per collection: `select collection_id, public_sharing, recorded_at from consents c where id = (select id from consents where collection_id = c.collection_id order by recorded_at desc, id desc limit 1)`;
+- collection IDs whose latest consent is yes: `select collection_id from consents c where id = (select id from consents where collection_id = c.collection_id order by recorded_at desc, id desc limit 1) and public_sharing = 1`;
+- consent in effect when one file was uploaded, with `<ms>` the file name's UTC timestamp in milliseconds (turn the `-` in its time back into `:` and parse it, for example `Date.parse("2026-11-27T17:08:42.123Z")`): `select public_sharing from consents where collection_id = '<collection-id>' and recorded_at <= <ms> order by recorded_at desc, id desc limit 1` (no row means no consent);
+- files requested in the last 90 days while consent was yes: `select destination from uploads u where (select public_sharing from consents where collection_id = u.collection_id and recorded_at <= u.created_at order by recorded_at desc, id desc limit 1) = 1`. A logged request does not prove the upload finished, so check each file exists in Dropbox; older files need the per-file query above.
 
 ## Setup and deployment
 
 Run `node --test worker.test.mjs` to check the routes. Deploy this directory with Wrangler 4.36 or later. The configuration binds the per-location rate limiter used for link and session requests and the D1 upload log.
 
 1. Create the log database with `wrangler d1 create anki-rwkv-donations-log` and put the printed ID in `database_id` in `wrangler.toml`.
-2. Create the table with `wrangler d1 execute anki-rwkv-donations-log --remote --file=schema.sql`.
+2. Create the tables with `wrangler d1 execute anki-rwkv-donations-log --remote --file=schema.sql`. A database created from an earlier `schema.sql` (without `public_sharing` and `consents`) instead needs `wrangler d1 execute anki-rwkv-donations-log --remote --file=migrations/0001_public_sharing.sql`, run once before deploying a Worker that writes them: until then every link and session request fails with 502. Running it twice, or on a database created from the current `schema.sql`, fails on the duplicate `public_sharing` column; it never removes data.
 3. Set the IP hash key with `wrangler secret put LOG_HASH_KEY`, using a long random value. Changing it later makes old and new hashes incomparable.
 4. Deploy with `wrangler deploy`.
 
