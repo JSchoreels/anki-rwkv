@@ -93,7 +93,7 @@ train() {  # train NAME ARM BASE INPUTS MINUTES: one ticket (no snapshots: a fai
   [ "$(status_of "$name")" = complete ] && { log "$name already complete"; return 0; }
   maxrev=$(cat "$G/max-reviews" 2>/dev/null | tr -d '\r'); maxrev=${maxrev:-163840}
   q "$minutes" "train $name ($arm, inputs ${m:-none}, Logic's EXP-010 recipe, 5,000 gate users, max $maxrev reviews)" -- \
-    bash -c "cd $R && env $(envof "$m") -u RWKV_DELETED_CARDS -u EXPERTIUM_END_TO_START PYTORCH_JIT=0 $PY -X utf8 $TRAIN --arm $arm --base $base --out $TR/$name --max-reviews $maxrev --workers 6 --memory-fraction 0.8 --log-every 100" >> "$G/train-$name.out" 2>&1 || return 1
+    bash -c "cd $R && env -u RWKV_DELETED_CARDS -u EXPERTIUM_END_TO_START $(envof "$m") PYTORCH_JIT=0 $PY -X utf8 $TRAIN --arm $arm --base $base --out $TR/$name --max-reviews $maxrev --workers 6 --memory-fraction 0.8 --log-every 100" >> "$G/train-$name.out" 2>&1 || return 1
   [ "$DRYRUN" = 1 ] && return 0
   [ "$(status_of "$name")" = complete ] || { log "STOP: $name did not complete (see $G/train-$name.out)"; return 1; }
   log "$name complete: $(tail -1 "$G/train-$name.out" | tr -d '\r' | cut -c1-240)"
