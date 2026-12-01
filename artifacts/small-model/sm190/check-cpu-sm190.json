@@ -1,0 +1,292 @@
+{
+ "C0_tree": {
+  "run_tree_head": "9ed021a8205b1959ce3620b8ace167ab3fd0a235",
+  "run_tree_dirty": false,
+  "changed_since_sm189_run": [
+   "scripts/sm189_train.py"
+  ],
+  "ok": true
+ },
+ "cut_io": {
+  "removed_tensors": 30,
+  "removed_values": 19725,
+  "removed_all_under_prefix": true,
+  "kept_bitwise": true,
+  "parameters_six": 185057,
+  "parameters_five": 165332,
+  "layer_steps_six": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "layer_steps_five": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ]
+  ],
+  "deck1_channel_mixer_stripped": true,
+  "deck1_W_o_bias": false,
+  "default_args_return_base": true,
+  "ok": true
+ },
+ "cut_ses": {
+  "removed_tensors": 30,
+  "removed_values": 19725,
+  "removed_all_under_prefix": true,
+  "kept_bitwise": true,
+  "parameters_six": 185825,
+  "parameters_five": 166100,
+  "layer_steps_six": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "layer_steps_five": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ]
+  ],
+  "deck1_channel_mixer_stripped": true,
+  "deck1_W_o_bias": false,
+  "default_args_return_base": true,
+  "ok": true
+ },
+ "model_io": {
+  "user": 2388,
+  "reviews": 1200,
+  "C2_stock_five_equals_six_zeroed_bitwise": true,
+  "C2_ctl_path_five_equals_six_zeroed_bitwise": true,
+  "C2_writeback_five_equals_six_zeroed_bitwise": true,
+  "C2_writeback_five_vs_six_zeroed_max_abs": 0.0,
+  "zero_shot_cut_vs_six_max_abs_logit": 1.734178900718689,
+  "C2_gradients": {
+   "ctl": {
+    "params": 137,
+    "missing": [],
+    "max_abs": 0.0
+   },
+   "wb": {
+    "params": 137,
+    "missing": [],
+    "max_abs": 0.0
+   }
+  },
+  "C3_source_step": [
+   4,
+   0
+  ],
+  "C3_last_step": [
+   4,
+   0
+  ],
+  "C3_zero_gate_equals_stock_bitwise": true,
+  "C3_writes_change_logits_max_abs": 0.8685195446014404,
+  "answer_rows": 1200,
+  "C3_future_perturbation_max_abs": 0.0,
+  "C3_answer_to_own_query_max_abs": 0.0,
+  "ok": true
+ },
+ "model_ses": {
+  "user": 2388,
+  "reviews": 1200,
+  "C2_stock_five_equals_six_zeroed_bitwise": true,
+  "C2_ctl_path_five_equals_six_zeroed_bitwise": true,
+  "C2_writeback_five_equals_six_zeroed_bitwise": true,
+  "C2_writeback_five_vs_six_zeroed_max_abs": 0.0,
+  "zero_shot_cut_vs_six_max_abs_logit": 2.1541521549224854,
+  "C2_gradients": {
+   "ctl": {
+    "params": 137,
+    "missing": [],
+    "max_abs": 0.0
+   },
+   "wb": {
+    "params": 137,
+    "missing": [],
+    "max_abs": 0.0
+   }
+  },
+  "C3_source_step": [
+   4,
+   0
+  ],
+  "C3_last_step": [
+   4,
+   0
+  ],
+  "C3_zero_gate_equals_stock_bitwise": true,
+  "C3_writes_change_logits_max_abs": 0.8315343856811523,
+  "answer_rows": 1200,
+  "C3_future_perturbation_max_abs": 0.0,
+  "C3_answer_to_own_query_max_abs": 0.0,
+  "ok": true
+ },
+ "scorer": {
+  "runs": {
+   "ref_six_z": {
+    "exit": 0,
+    "seconds": 5,
+    "users": {
+     "2388": [
+      0.07359,
+      0.0822376877296972,
+      185825
+     ],
+     "4676": [
+      0.039896,
+      0.06438057854446078,
+      185825
+     ]
+    }
+   },
+   "ref_five": {
+    "exit": 0,
+    "seconds": 5,
+    "users": {
+     "2388": [
+      0.07359,
+      0.0822376877296972,
+      166100
+     ],
+     "4676": [
+      0.039896,
+      0.06438057854446078,
+      166100
+     ]
+    }
+   },
+   "ref_wb_six_z": {
+    "exit": 0,
+    "seconds": 8,
+    "users": {
+     "2388": [
+      0.073584,
+      0.08225985519758618,
+      185825
+     ],
+     "4676": [
+      0.040299,
+      0.06451445049261693,
+      185825
+     ]
+    }
+   },
+   "ref_wb_five": {
+    "exit": 0,
+    "seconds": 8,
+    "users": {
+     "2388": [
+      0.073584,
+      0.08225985519758618,
+      166100
+     ],
+     "4676": [
+      0.040299,
+      0.06451445049261693,
+      166100
+     ]
+    }
+   }
+  },
+  "ref": 0.0,
+  "ref_writers": 0.0,
+  "writers_live": 0.0004030000000000006,
+  "five_parameters_in_rows": [
+   166100
+  ],
+  "ok": true
+ },
+ "trainer": {
+  "exit": 0,
+  "seconds": 14,
+  "status": "smoke",
+  "users": 2,
+  "steps": 2,
+  "trunk_parameters": 166100,
+  "writer_parameters": 85136,
+  "arch": "w64-c1-d1p1u1",
+  "dropped_tensors": 30,
+  "dropped_prefixes": [
+   "rwkv_modules.1.blocks.1."
+  ],
+  "ok": true
+ },
+ "all_ok": true,
+ "seconds": 104
+}
