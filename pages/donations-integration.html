@@ -101,6 +101,7 @@
     <ul>
       <li>A random lowercase UUIDv4, kept in the <b>synced collection config</b> under <code>donationCampaignCollectionId</code>.</li>
       <li>Read it before each upload. If it's missing or not a valid UUIDv4, create one and save it. It then syncs, so a user's phone and desktop donate under the same ID.</li>
+      <li>Let the donor see their ID once it exists (the Anki-RWKV build shows it in the invitation and in <i>Preferences &rsaquo; Syncing</i>, with a Copy button), and tell them to quote it when they ask the campaign to withdraw or delete their uploaded data. Contact details are on the <a href="donations.html#contact">campaign page</a>. Don't create an ID just to display it.</li>
       <li>Send it as <code>X-Collection-ID</code> on the broker requests that start an upload, and write it into the donation file's config (see section 5).</li>
     </ul>
   </section>
@@ -117,7 +118,7 @@
 
     <h3>Public sharing consent</h3>
     <ul>
-      <li>Send <code>X-Campaign-Public-Sharing: yes</code> or <code>X-Campaign-Public-Sharing: no</code> on <code>upload-link</code> and <code>upload-session</code>, together with <code>X-Collection-ID</code>. It records whether the donor allows the campaign to republish their uploaded data as an open dataset for outside researchers. Send the donor's saved choice on every upload, manual or automatic.</li>
+      <li>Send <code>X-Campaign-Public-Sharing: yes</code> or <code>X-Campaign-Public-Sharing: no</code> on <code>upload-link</code> and <code>upload-session</code>, together with <code>X-Collection-ID</code>. It records whether the donor allows the campaign to publish their uploaded data as an open dataset that anyone can download and reuse, not only researchers. Send the donor's saved choice on every upload, manual or automatic.</li>
       <li>The value must be exactly <code>yes</code> or <code>no</code>. Any other value, including a different case or an empty value, is rejected with HTTP 400 and <code>{"error": "Invalid public sharing flag"}</code>.</li>
       <li>The header is optional. A request without it, which is what clients that predate the option send, counts as <b>not consented</b>.</li>
       <li>The broker stores the answer per collection ID, with its history, so a later change (for example from <code>yes</code> to <code>no</code>) is recorded as a new entry.</li>
@@ -201,7 +202,7 @@ group by home_deck_id, mid</pre>
       <tr><td><code>donationCampaignSharing</code></td><td>object, see below</td><td>Included note types and their selected fields and templates.</td></tr>
       <tr><td><code>donationCampaignReminder</code></td><td>epoch seconds, or <code>null</code></td><td>When to invite or upload next. Missing = due now. <code>null</code> = "Don't remind me".</td></tr>
       <tr><td><code>donationCampaignAutomaticUpload</code></td><td><code>true</code> or missing</td><td>The user opted in to monthly automatic uploads. Off by default.</td></tr>
-      <tr><td><code>donationCampaignPublicSharing</code></td><td><code>true</code> or missing</td><td>The donor allows researchers to receive their uploaded data. Opt-in: missing means no, and it is never pre-ticked for a donor who has not answered. Sent as <code>X-Campaign-Public-Sharing</code> on every upload (<code>yes</code> when <code>true</code>, else <code>no</code>).</td></tr>
+      <tr><td><code>donationCampaignPublicSharing</code></td><td><code>true</code> or missing</td><td>The donor allows the campaign to publish their uploaded data as an open dataset. Opt-in: missing means no, and it is never pre-ticked for a donor who has not answered. Sent as <code>X-Campaign-Public-Sharing</code> on every upload (<code>yes</code> when <code>true</code>, else <code>no</code>).</td></tr>
       <tr><td><code>donationCampaignLargeUploadConsent</code></td><td><code>true</code> or missing</td><td>Automatic uploads may send files over 150 MB through the Cloudflare relay.</td></tr>
       <tr><td><code>donationCampaignLastReview</code></td><td>revlog ID</td><td>The newest review in the last successful upload. Remove it whenever the selection changes.</td></tr>
       <tr><td><code>donationCampaignFailedUploads</code></td><td>integer</td><td>Automatic uploads that failed in a row.</td></tr>
@@ -263,7 +264,7 @@ group by home_deck_id, mid</pre>
       <li>Automatic uploads use the saved choices without asking again, and can be turned off at any time.</li>
       <li>For abuse handling, the campaign logs each upload request for 90 days: the client and version, the donor ID, the country and network, and a hashed IP address (never the IP itself).</li>
       <li>The data is used to train models published under the MIT license. Unless the donor ticks the optional public sharing checkbox, the files themselves are never shared, and only totals are published.</li>
-      <li>The optional checkbox, worded for example as "Allow researchers to receive my shared data": if ticked, the campaign may republish the donor's uploaded data as an open dataset for outside researchers. Uploads never include tags, deck or preset names, add-on data or media. The donor can change it at any time; it applies to future uploads, and copies that were already published cannot be recalled.</li>
+      <li>The optional checkbox, worded for example as "Allow researchers to receive my shared data": if ticked, the campaign may publish the donor's uploaded data (cards, review history and the fields they chose to share) as an open dataset that anyone can download and reuse, including researchers. Say plainly that the dataset is open to anyone, not only to researchers. Uploads never include tags, deck or preset names, add-on data or media. The donor can withdraw at any time: the campaign then leaves their data out of future releases, but copies others have already downloaded are outside the campaign's control.</li>
       <li>Never start an upload without the user's action or opt-in. Keep <b>Later</b> as the default button and the monthly opt-in and the public sharing opt-in unticked.</li>
     </ul>
     <p>FSRS Helper's wording, with translations, is in <a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/locale/en_US.json">locale/en_US.json</a> (the <code>campaign-*</code> keys).</p>
