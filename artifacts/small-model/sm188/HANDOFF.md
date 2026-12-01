@@ -1,6 +1,6 @@
 # Big Instant-Only cool-down with session inputs (SM188): handoff
 
-Status: RUNNING (third start of epoch 1). Relaunched Tue 2026-12-01 01:09 hidden via WMI (outer pid 29008), commit `39be7f7d`; queue ticket 001933 trains `sm188-big-ses-e1` from the 00:38 stop snapshot: 1,694 of 5,001 users done (32.7% of the reviews, 120,951,061 reviews, update offset 8,218), 3,307 users left, about 13,700 reviews/s. First launch Mon 2026-11-30 20:56 (commit `65b5b17c`): SM187's launcher ended 21:32, smoke passed (21:32, 12.6 s), G0 passed 21:43 (the show-time instant-only big model (SM99) is the control).
+Status: DONE 2026-12-01 13:43 (`SM188 DONE`), verdict GO, read out in `RESULT.md`; the text below is the run history. Earlier status: RUNNING (third start of epoch 1). Relaunched Tue 2026-12-01 01:09 hidden via WMI (outer pid 29008), commit `39be7f7d`; queue ticket 001933 trains `sm188-big-ses-e1` from the 00:38 stop snapshot: 1,694 of 5,001 users done (32.7% of the reviews, 120,951,061 reviews, update offset 8,218), 3,307 users left, about 13,700 reviews/s. First launch Mon 2026-11-30 20:56 (commit `65b5b17c`): SM187's launcher ended 21:32, smoke passed (21:32, 12.6 s), G0 passed 21:43 (the show-time instant-only big model (SM99) is the control).
 
 ## Incidents
 

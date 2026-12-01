@@ -1,0 +1,47 @@
+[2026-11-30 20:56:20] launch (DRYRUN=0)
+[2026-11-30 20:56:23] commit 65b5b17c, run tree cd220759, scorer tree 05c20ad5, GPU minutes so far 0, budget 1800
+[2026-11-30 20:56:23] waiting for SM187's launcher to end (C:/Users/jonat/workspace/wt/sm187/artifacts/small-model/sm187/gpu/launcher-end)
+[2026-11-30 21:32:23] SM187's launcher ended; starting
+[2026-11-30 21:32:38] smoke sm188-big-ses-e1: {"smoke": "sm188-big-ses-e1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 12.6}
+[2026-11-30 21:32:38] train: sm188-big-ctlcheck (SM179_INPUTS=unset, expected ~25 min, until users-00100)
+[2026-11-30 21:43:12] snapshot stop of sm188-big-ctlcheck (reached users-00100)
+[2026-11-30 21:43:43] exit 1: train sm188-big-ctlcheck
+[2026-11-30 21:43:46] G0 control reproduction: pass (the show-time instant-only big model (SM99) is the control)
+[2026-11-30 21:43:46] train: sm188-big-ses-e1 (SM179_INPUTS=session, expected ~450 min)
+[2026-11-30 22:05:31] exit 127: train sm188-big-ses-e1
+[2026-11-30 22:05:31] STOP: sm188-big-ses-e1 ended without completing and without a stop request (see C:/Users/jonat/workspace/wt/sm188/artifacts/small-model/sm188/gpu/train-sm188-big-ses-e1.out)
+[2026-11-30 22:05:31] STOP: train sm188-big-ses-e1
+[2026-11-30 22:05:31] SM188 STOP
+[2026-11-30 22:29:05] launch (DRYRUN=0)
+[2026-11-30 22:29:12] commit 08025761, run tree cd220759, scorer tree 05c20ad5, GPU minutes so far 33, budget 1800
+[2026-11-30 22:29:12] G0 control reproduction: pass (the show-time instant-only big model (SM99) is the control)
+[2026-11-30 22:29:12] train: sm188-big-ses-e1 (SM179_INPUTS=session, expected ~450 min)
+[2026-12-01 00:38:50] snapshot stop of sm188-big-ses-e1 (STOP file)
+[2026-12-01 00:39:21] exit 1: train sm188-big-ses-e1
+[2026-12-01 00:39:21] STOP: train sm188-big-ses-e1
+[2026-12-01 00:39:21] SM188 STOP
+[2026-12-01 01:05:39] launch (DRYRUN=0)
+[2026-12-01 01:05:44] STOP: pair check failed
+[2026-12-01 01:05:44] SM188 STOP
+[2026-12-01 01:09:56] launch (DRYRUN=0)
+[2026-12-01 01:09:59] commit 39be7f7d, run tree cd220759, scorer tree 05c20ad5, GPU minutes so far 163, budget 1800
+[2026-12-01 01:09:59] G0 control reproduction: pass (the show-time instant-only big model (SM99) is the control)
+[2026-12-01 01:09:59] train: sm188-big-ses-e1 (SM179_INPUTS=session, expected ~450 min)
+[2026-12-01 05:51:15] exit 0: train sm188-big-ses-e1
+[2026-12-01 05:51:15] sm188-big-ses-e1 complete: 249,341,378 reviews, 280.6 min, 14,812 reviews/s, peak allocated 11,067 MiB, reserved 13,020 MiB, process tree RSS 9,318 MiB, update offset end 25038, trained d701d3b809c3
+[2026-12-01 05:51:21] train: sm188-big-ses-e2 (SM179_INPUTS=session, expected ~450 min)
+[2026-12-01 12:39:41] exit 0: train sm188-big-ses-e2
+[2026-12-01 12:39:42] sm188-big-ses-e2 complete: 370,292,439 reviews, 407.8 min, 15,135 reviews/s, peak allocated 11,069 MiB, reserved 13,020 MiB, process tree RSS 8,017 MiB, update offset end 25038, trained 45bd91d3fa9c
+[2026-12-01 12:52:51] sm99-big-inst-release (732): 710 users scored (target 723)
+[2026-12-01 12:54:07] sm99-big-inst-release (732): 714 users scored (target 723)
+[2026-12-01 12:55:22] sm99-big-inst-release (732): 718 users scored (target 723)
+[2026-12-01 13:08:45] sm188-big-ses (732): 710 users scored (target 723)
+[2026-12-01 13:10:03] sm188-big-ses (732): 715 users scored (target 723)
+[2026-12-01 13:10:56] sm188-big-ses (732): 716 users scored (target 723)
+[2026-12-01 13:25:47] sm99-big-inst-release (decisive): 765 users scored (target 765)
+[2026-12-01 13:40:45] sm188-big-ses (decisive): 765 users scored (target 765)
+[2026-12-01 13:41:24] sm99-big-inst-release (732, long users): check user 481 not rescored
+[2026-12-01 13:42:16] sm188-big-ses (732, long users): check user 2594 identical (benchmark, benchmark_existing, benchmark_deleted, curve_log_loss, instant_log_loss, curve_labels, instant_labels, inputs, deleted_cards, reviews); added 0 of 7 users []
+[2026-12-01 13:43:30] report exit 0 (0 decided, 2 pending): **Big Instant-Only (SM99): GO** 
+[2026-12-01 13:43:30] GPU minutes used: 915
+[2026-12-01 13:43:30] SM188 DONE

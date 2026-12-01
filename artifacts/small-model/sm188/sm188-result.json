@@ -1,0 +1,442 @@
+{
+ "label": "w8+s8hx8@e2s-query",
+ "chains": {
+  "big": {
+   "what": "Big Instant-Only (SM99)",
+   "sets": {
+    "732": {
+     "set": "732",
+     "control": "sm99-big-inst-release",
+     "arm": "sm188-big-ses",
+     "rule_users": 716,
+     "users_per_label": {
+      "control": 718,
+      "arm": 716
+     },
+     "nonfinite_users": [],
+     "integrity": {
+      "what": "control benchmark sizes equal sm139-rows-732.jsonl (sm99-big-inst-e2/w8+s8hx8@e2s-query)",
+      "common_users": 718,
+      "size_mismatch_users": [],
+      "ok": true,
+      "max_abs_logloss_diff_same_label": 1.000000000001e-06
+     },
+     "min_users": 715,
+     "pending": false,
+     "curve": {
+      "value": 0.17456538945148647,
+      "ci": [
+       0.10371863706717499,
+       0.25597839524725047
+      ]
+     },
+     "instant": {
+      "value": -0.7845854375201466,
+      "ci": [
+       -0.9512614113557407,
+       -0.6388860233920503
+      ]
+     },
+     "passes": true,
+     "control_logloss": {
+      "curve": 0.30361063216904516,
+      "instant": 0.2734131504662458
+     },
+     "arm_logloss": {
+      "curve": 0.3041406312515072,
+      "instant": 0.2712679907034226
+     },
+     "buckets_all_predicted": {
+      "curve": {
+       "0": {
+        "reviews": 0,
+        "change_pct": null
+       },
+       "1": {
+        "reviews": 9694214,
+        "change_pct": 0.05361439976308002
+       },
+       "3": {
+        "reviews": 6782379,
+        "change_pct": 0.18895241936895957
+       },
+       "5": {
+        "reviews": 7380005,
+        "change_pct": 0.16354727856580098
+       },
+       "9": {
+        "reviews": 4837359,
+        "change_pct": 0.24790966938261771
+       },
+       "16": {
+        "reviews": 3313114,
+        "change_pct": 0.24207378733864804
+       },
+       "32": {
+        "reviews": 1669263,
+        "change_pct": 0.22789636846001216
+       },
+       "128": {
+        "reviews": 35104,
+        "change_pct": 0.2450970981377809
+       },
+       "300": {
+        "reviews": 2523,
+        "change_pct": 0.7090520462417427
+       },
+       "1000": {
+        "reviews": 5997,
+        "change_pct": 14.671868742409554
+       }
+      },
+      "instant": {
+       "0": {
+        "reviews": 0,
+        "change_pct": null
+       },
+       "1": {
+        "reviews": 9694214,
+        "change_pct": -0.6849715899321929
+       },
+       "3": {
+        "reviews": 6782379,
+        "change_pct": -0.6923929208127011
+       },
+       "5": {
+        "reviews": 7380005,
+        "change_pct": -0.7254422268415772
+       },
+       "9": {
+        "reviews": 4837359,
+        "change_pct": -0.7702317256045532
+       },
+       "16": {
+        "reviews": 3313114,
+        "change_pct": -0.8181495085271107
+       },
+       "32": {
+        "reviews": 1669263,
+        "change_pct": -0.9923448148719483
+       },
+       "128": {
+        "reviews": 35104,
+        "change_pct": -0.46969256185237507
+       },
+       "300": {
+        "reviews": 2523,
+        "change_pct": -0.42547699983986886
+       },
+       "1000": {
+        "reviews": 5997,
+        "change_pct": -16.01314417993961
+       }
+      }
+     },
+     "auc_secondary": {
+      "users_with_dumps": 716,
+      "users_rule": 716,
+      "bins": 16384,
+      "heads": {
+       "curve": {
+        "control_overall_exact": 0.8463703399299155,
+        "control_within_user": 0.7959002420226717,
+        "arm_overall_exact": 0.8459308336932616,
+        "arm_within_user": 0.7954736607968085,
+        "within_user_users": 715,
+        "overall_change": {
+         "value": -0.0004395062366538971,
+         "ci": [
+          -0.0007597208023071289,
+          -7.638335227966309e-05
+         ],
+         "relative_pct": -0.05192835995295993
+        },
+        "within_user_change": {
+         "value": -0.000426581225863254,
+         "ci": [
+          -0.000641984827813552,
+          -0.00021483001293203535
+         ],
+         "relative_pct": -0.053597323300110584
+        }
+       },
+       "instant": {
+        "control_overall_exact": 0.8777374507441049,
+        "control_within_user": 0.8454373942423238,
+        "arm_overall_exact": 0.8801896122896772,
+        "arm_within_user": 0.848170242163276,
+        "within_user_users": 715,
+        "overall_change": {
+         "value": 0.0024521615455722623,
+         "ci": [
+          0.001957146916538477,
+          0.0029884502291679382
+         ],
+         "relative_pct": 0.27937301108588153
+        },
+        "within_user_change": {
+         "value": 0.002732847920952186,
+         "ci": [
+          0.002127240369978395,
+          0.0033329810966451646
+         ],
+         "relative_pct": 0.3232466341758338
+        }
+       }
+      }
+     }
+    },
+    "decisive": {
+     "set": "decisive",
+     "control": "sm99-big-inst-release",
+     "arm": "sm188-big-ses",
+     "rule_users": 765,
+     "users_per_label": {
+      "control": 765,
+      "arm": 765
+     },
+     "nonfinite_users": [],
+     "integrity": {
+      "what": "no earlier Big rows on these users; the rule's arm-control size equality applies",
+      "ok": true
+     },
+     "min_users": 740,
+     "pending": false,
+     "curve": {
+      "value": 0.1594422987039268,
+      "ci": [
+       0.07390696363216431,
+       0.2389819939111015
+      ]
+     },
+     "instant": {
+      "value": -0.6060043771121348,
+      "ci": [
+       -0.6892801839608883,
+       -0.5245736222863806
+      ]
+     },
+     "passes": true,
+     "control_logloss": {
+      "curve": 0.3135854118872861,
+      "instant": 0.2807508366261576
+     },
+     "arm_logloss": {
+      "curve": 0.31408539967639937,
+      "instant": 0.27904947426742416
+     },
+     "buckets_all_predicted": {
+      "curve": {
+       "0": {
+        "reviews": 0,
+        "change_pct": null
+       },
+       "1": {
+        "reviews": 10849877,
+        "change_pct": 0.06151074683780067
+       },
+       "3": {
+        "reviews": 7722325,
+        "change_pct": 0.1438907361923647
+       },
+       "5": {
+        "reviews": 8416065,
+        "change_pct": 0.12610891124726908
+       },
+       "9": {
+        "reviews": 5363686,
+        "change_pct": 0.21708846080792377
+       },
+       "16": {
+        "reviews": 3513921,
+        "change_pct": 0.2784988988890458
+       },
+       "32": {
+        "reviews": 1793117,
+        "change_pct": 0.19766873162625487
+       },
+       "128": {
+        "reviews": 85284,
+        "change_pct": 0.08154803455895365
+       },
+       "300": {
+        "reviews": 4221,
+        "change_pct": -0.48528903996958306
+       },
+       "1000": {
+        "reviews": 0,
+        "change_pct": null
+       }
+      },
+      "instant": {
+       "0": {
+        "reviews": 0,
+        "change_pct": null
+       },
+       "1": {
+        "reviews": 10849877,
+        "change_pct": -0.5707313585926799
+       },
+       "3": {
+        "reviews": 7722325,
+        "change_pct": -0.5895241465015522
+       },
+       "5": {
+        "reviews": 8416065,
+        "change_pct": -0.5761806774684852
+       },
+       "9": {
+        "reviews": 5363686,
+        "change_pct": -0.567263062368617
+       },
+       "16": {
+        "reviews": 3513921,
+        "change_pct": -0.5630748615086278
+       },
+       "32": {
+        "reviews": 1793117,
+        "change_pct": -0.6480899978813848
+       },
+       "128": {
+        "reviews": 85284,
+        "change_pct": -0.46363006952516717
+       },
+       "300": {
+        "reviews": 4221,
+        "change_pct": -0.8890027381461163
+       },
+       "1000": {
+        "reviews": 0,
+        "change_pct": null
+       }
+      }
+     },
+     "auc_secondary": {
+      "users_with_dumps": 765,
+      "users_rule": 765,
+      "bins": 16384,
+      "heads": {
+       "curve": {
+        "control_overall_exact": 0.847731804171877,
+        "control_within_user": 0.7936943740128761,
+        "arm_overall_exact": 0.8473061494483007,
+        "arm_within_user": 0.7935100078693403,
+        "within_user_users": 759,
+        "overall_change": {
+         "value": -0.000425654723576252,
+         "ci": [
+          -0.000770139682572335,
+          -6.11916184425354e-05
+         ],
+         "relative_pct": -0.05021101266715609
+        },
+        "within_user_change": {
+         "value": -0.00018436614353578573,
+         "ci": [
+          -0.0005548742708072957,
+          0.00023840634752597578
+         ],
+         "relative_pct": -0.02322885855970484
+        }
+       },
+       "instant": {
+        "control_overall_exact": 0.8803711396694626,
+        "control_within_user": 0.8468821617386981,
+        "arm_overall_exact": 0.8821969604619511,
+        "arm_within_user": 0.8496809643900475,
+        "within_user_users": 759,
+        "overall_change": {
+         "value": 0.0018258207924884973,
+         "ci": [
+          0.001544593251310289,
+          0.0021384700667113066
+         ],
+         "relative_pct": 0.20739216794112605
+        },
+        "within_user_change": {
+         "value": 0.0027988026513493525,
+         "ci": [
+          0.002415035820992187,
+          0.0032379926443279134
+         ],
+         "relative_pct": 0.330483127145251
+        }
+       }
+      }
+     }
+    }
+   },
+   "pending": false,
+   "verdict": "GO",
+   "training": {
+    "sm188-big-ses-e1": {
+     "review_presentations": 249341378,
+     "training_seconds": 16833.1778753,
+     "reviews_per_second": 14812.495884444294,
+     "peak_allocated_mib": 11066.64013671875,
+     "peak_reserved_mib": 13020.0,
+     "update_offset_end": 25038,
+     "resumed": true
+    },
+    "sm188-big-ses-e2": {
+     "review_presentations": 370292439,
+     "training_seconds": 24466.698120999998,
+     "reviews_per_second": 15134.548894530828,
+     "peak_allocated_mib": 11069.4599609375,
+     "peak_reserved_mib": 13020.0,
+     "update_offset_end": 25038,
+     "resumed": false
+    },
+    "sm99-big-inst-e1 (release epoch 1)": {
+     "review_presentations": 370292439,
+     "training_seconds": 32671.6926647,
+     "reviews_per_second": 11333.73905050475,
+     "peak_allocated_mib": 11060.435546875,
+     "peak_reserved_mib": 13020.0,
+     "update_offset_end": 25038,
+     "resumed": false
+    },
+    "sm99-big-inst-e2 (release epoch 2)": {
+     "review_presentations": 227371580,
+     "training_seconds": 19372.491744,
+     "reviews_per_second": 11736.826785352534,
+     "peak_allocated_mib": 10961.072265625,
+     "peak_reserved_mib": 13020.0,
+     "update_offset_end": 25038,
+     "resumed": true
+    }
+   }
+  }
+ },
+ "g0": {
+  "big": {
+   "what": "G0: sm188-big-ctlcheck (run tree cd220759, flag unset) vs sm99-big-inst-e1 at its 100-user snapshot",
+   "ok": true,
+   "problems": [],
+   "snapshot": {
+    "progress_users": 100,
+    "updates": 551,
+    "update_offset_end": 551,
+    "review_presentations": 8216480
+   },
+   "master_tensors": 504,
+   "optimizer_tensors": 1467,
+   "updates_compared": 551,
+   "compared_folder": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm188-big-ctlcheck\\expertium\\big-inst",
+   "source_folder": "C:\\Users\\jonat\\workspace\\wt\\sm99\\artifacts\\small-model\\sm99-big-inst-e1\\expertium\\big-inst",
+   "update_fields": [
+    "step",
+    "user_id",
+    "offset",
+    "reviews",
+    "seed",
+    "loss",
+    "gradient_norm",
+    "curve_labels",
+    "instant_labels",
+    "lr"
+   ]
+  }
+ },
+ "status": "decided"
+}
