@@ -1,0 +1,214 @@
+# Data export (DX track)
+
+This track designs and builds a pipeline that turns donated Anki collections into a dataset that could later be published, for example on Hugging Face, with every privacy and legal check built in. Its tasks are called "plain name (DXnn)", for example the review-log export (DX01). The design premise is the data export design (DX00, 2026-12-01).
+
+**Status on 2026-12-01: nothing is published, uploaded or installed, and nothing may be.** Today no donor has agreed to publication, so every real-data run is a local dry run whose outputs stay on this machine, outside the repository. The first publication (DX05) waits for the user.
+
+## 1. Rules that hold before anything else
+
+- **Consent first.** Donors agreed that their review history trains models we publish under the MIT licence, and that "the files themselves are never shared. Only the totals on this page are published" (`pages/donations.html`, donate section). An export may therefore only hold donors who gave an explicit, separate publication consent, recorded in the local consent ledger (section 7). Today that set is empty.
+- **Research shares are never re-published.** The shares of LMSherlock and Expertium and the anki-revlogs-10k rows came under research terms. The exporter refuses them whatever the ledger says. Fushi feed donors are excluded until the user decides on them (they are anonymous donor-id files from an app feed whose terms do not mention publication).
+- **Real data never enters the repository.** Builds, donor maps, exports and reports live under `%LOCALAPPDATA%/anki-rwkv-dx/` (or the git-ignored `data/`). The donation folders under `D:/Dropbox/` are only read. The live Anki profile (`%APPDATA%/Anki2`) is never read. Tests use synthetic collections only. Published pages and docs show aggregates only.
+- **No installs without the user's direct OK.** The content stages run behind interfaces with no-install baselines; section 11 lists what would be installed.
+- **Drop rather than redact when unsure.** A note or a donor that a check cannot clear is left out, never patched.
+
+## 2. Tiers
+
+| Tier | Content | Status |
+|---|---|---|
+| **A: review logs** | The anki-revlogs-10k layout: `revlogs` (card id, day offset, rating, state, duration, elapsed days and seconds), `cards` (card, note and deck ids), `decks` (deck, parent and preset ids). Ids re-keyed, no absolute dates, no text of any kind. | **First release path.** The review-log export (DX01) is built here as a working local skeleton. |
+| **B: card content** | Per note, a reduced and quantized embedding of its text, only for notes that passed every content filter, only for donors who gave the separate content consent. | Later. Skeleton only: the content filters (DX03) and the content embeddings (DX04). |
+| Media | Images, audio, video. | **Never.** Media references are stripped before any text stage. |
+
+The user leans towards publishing review logs only (Tier A) as the first release; Tier B is a later, separate decision with its own consent.
+
+## 3. Threat model
+
+**Who might attack, and what they know.** A curious reader of the published dataset, a member of the Anki community who knows a donor (Discord posts, screenshots of Anki statistics, a shared deck the donor made), or a researcher who links the dataset to other datasets (anki-revlogs-10k, other donations, earlier versions of this export).
+
+**Re-identification from review logs (Tier A).**
+
+- **Absolute timestamps** reveal the donor's timezone, daily rhythm, holidays and the dates of exams; they also link a user to anything else dated, for example a Discord message "did 900 reviews today". Mitigation: `review_time` is dropped; days are counted from the user's first day (`day_offset`), intervals are relative. The optional `review_seconds` column (seconds since the user's first review) keeps session structure but no date; it is off by default and an open decision.
+- **Raw Anki ids** are creation timestamps in milliseconds (cards, notes, decks, presets), so they leak dates and link a card to the shared deck it came from (shared decks keep their note ids and GUIDs across people). Mitigation: every id is re-keyed per export (section 5).
+- **The shape of a history** (review counts per day, streaks, total reviews, collection age) is a fingerprint. Anyone who holds the donor's own statistics, for example a screenshot of their heatmap, can find them in Tier A. This cannot be removed without destroying the dataset. Mitigation: the consent text says so plainly; the k-anonymity rule suppresses users whose coarse size and age cell is rare (the very largest or oldest collections are the easiest to name from a Discord remark); exports are only built from donors who accepted this risk.
+- **Rare decks and structures.** Deck names, preset names, tags and note text are not in Tier A at all; only the deck tree shape and the number of presets remain, as in anki-revlogs-10k.
+- **Inherited history.** A shared deck exported with its author's scheduling carries the author's reviews into other collections. The converter's review-level dedup (rule 9 of `docs/DONATIONS_DATASET.md`) keeps such blocks with the author; a consenting recipient therefore does not re-publish a research-share author's history, except for short fragments below the block rule.
+- **Linking versions.** Ids and user numbers are re-drawn per version, so a withdrawn donor cannot be found by id; the drop in totals between versions still says that someone left. Accepted risk, stated in the consent text.
+- **Linking with anki-revlogs-10k.** A donor who is also in the 10k dataset could be matched by history shape; that only links two pseudonymous rows, both published with their consent.
+
+**Card content (Tier B).**
+
+- **Embeddings are not anonymous.** A full-size embedding from a public model must be treated as roughly equal to the text, for privacy and for copyright: inversion research (vec2text and successors) recovers short texts largely or exactly from such vectors, and Anki cards are short, which is the easy case. A retrieval attack needs no training at all: whoever holds the public model embeds a pool of candidate texts (shared decks, word lists, Wikipedia) and looks up the nearest one.
+- **Mitigations, in order of strength.** (1) Filter first: PII, very private content, explicit content and shared or commercial content are dropped before anything is embedded. (2) Never export the raw model vector: export a reduced representation (16 to 64 dimensions, fitted on public text only) quantized to int8 or lower. (3) Never export raw text, tokens or hashes of text. (4) Run the inversion test gate (section 9) on the exact export transform before any publication. (5) A separate content consent, so a donor can share review logs without content.
+- **Copyright.** Commercial decks (medical board-prep decks, textbook decks) and shared community decks are not the donor's to give. Their embeddings are close to their text, so they are dropped (shared-deck check, section 9).
+
+## 4. Pipeline overview
+
+```
+donation folders (read-only)
+  -> scripts/donations_to_dataset.py --donor-map      one user per donor, dedup, 10k layout     [existing converter]
+  -> scripts/dx_export.py                             consent -> re-key -> strip -> k-anon -> write   [Tier A, DX01]
+  -> scripts/dx_scan.py                               gates G1-G9; any violation = exit 1               [Tier A, DX01]
+  -> (later) scripts/dx_content.py                    clean -> filters -> embed -> reduce + quantize    [Tier B, DX03/DX04]
+  -> (later, with the user's OK) publication          versioned, immutable                              [DX05]
+```
+
+The exporter reuses the converter's output instead of re-implementing it: the converter gained one option, `--donor-map FILE`, which writes (outside the repository) which files each user came from, as file SHA-256 hashes, folder labels and the campaign donor ID parsed from client upload names (`anki-<donor ID>-<UTC time>.colpkg`). No file names are written.
+
+## 5. Tier A: review-log export (DX01)
+
+**Commands** (all outputs local, outside the repository):
+
+```
+OMP_NUM_THREADS=3 .venv/Scripts/python -X utf8 scripts/donations_to_dataset.py --validate 0 \
+    --out %LOCALAPPDATA%/anki-rwkv-dx/build-YYYYMMDD --donor-map %LOCALAPPDATA%/anki-rwkv-dx/build-YYYYMMDD-donor-map.json
+.venv/Scripts/python -X utf8 scripts/dx_export.py --dataset <build> --donor-map <map> --out %LOCALAPPDATA%/anki-rwkv-dx/export-YYYYMMDD
+.venv/Scripts/python -X utf8 scripts/dx_scan.py %LOCALAPPDATA%/anki-rwkv-dx/export-YYYYMMDD --source-dataset <build>
+.venv/Scripts/python -X utf8 scripts/check_dx_export.py        # synthetic self-test
+```
+
+**Steps of `dx_export.py`:**
+
+1. **Consent filter.** A user is exported only when every file it was merged from comes from an eligible folder (campaign) and is covered, by file hash or campaign donor ID, by a ledger entry with the `publish-review-logs` scope that is not withdrawn. A withdrawn entry that names a file always wins. A user with only part of its files covered is left out. `--pretend-all-consented` skips the ledger for local scanner tests only; the manifest then records it and can never be publishable.
+2. **Re-keying.** With a fresh random secret per export, never stored: export user ids are 1..N in random order; within each user, card, note, deck and preset ids become a random permutation of 1..n (deck parent 0 still means "no parent"); the `cards` and `decks` rows are shuffled (their source order is creation order). The converter's user ids (1,000,001+) and raw Anki ids never reach the export, and ids are not stable across versions.
+3. **Strip.** `review_time` is dropped. Only the allowlisted int64 columns are written, without the pandas index or any file metadata.
+4. **k-anonymity.** Each user's coarse cell, (floor(log4 reviews), floor(log4(history days + 1))), must be shared by at least k exported users (default k = 5); users in smaller cells are suppressed, and an export with fewer than k users is written empty.
+5. **Write.** `manifest.json` plus `revlogs|cards|decks/user_id=N/data.parquet`. The aggregate exclusion counts go to `<export>.local-report.json` next to the export directory, never inside it. The manifest says `dry_run: true` and `publishable: false` unless `--release-candidate` is given with real consents, and even then publication needs the user's OK (DX05).
+
+**Output schema (Tier A).**
+
+| Table | Columns (all int64) |
+|---|---|
+| `revlogs` | `card_id`, `day_offset`, `rating`, `state`, `duration`, `elapsed_days`, `elapsed_seconds` (optional `review_seconds`) |
+| `cards` | `card_id`, `note_id`, `deck_id` |
+| `decks` | `deck_id`, `parent_id`, `preset_id` |
+
+Row order inside `revlogs` is the converter's (sorted by show time), so the training loader (`rwkv.data_processing.get_rwkv_data`) reads an export unchanged; reviews of deleted cards keep a card id that has no `cards` row, as in the 10k dataset.
+
+## 6. Output scanners (`scripts/dx_scan.py`)
+
+Every gate fails the export (exit 1); the scanner prints aggregate lines only, never a value from the data.
+
+| Gate | What it checks |
+|---|---|
+| G1 layout | Only `manifest.json` and `<table>/user_id=N/data.parquet` with N = 1..users, every user in every table. |
+| G2 schema | Exact column lists (an allowlist), all int64, no index column, no file or schema metadata. |
+| G3 values | Rating 1-4, state 0-6, duration 0..2^32-1, day offset >= 0, elapsed values >= -1; no value that looks like an absolute millisecond timestamp (>= 1e11) in any column. |
+| G4 dense ids | Per user, card, note, deck and preset ids are exactly 1..n; raw Anki ids (creation timestamps) cannot pass. |
+| G5 source ids | With `--source-dataset`: no exported id above 1e6 equals an id of the source build, and no exported user id is a source user id. |
+| G6 strings | Manifest keys and string values match an allowlist (fixed strings; version, date, hash and consent-version patterns); no other text anywhere. |
+| G7 consistency | Manifest counts and per-file SHA-256 match the files. |
+| G8 k-anonymity | Every user's coarse cell holds at least k users; a non-empty export has at least k users; the manifest's k is not lower than the scanner's. |
+| G9 publication | With `--for-publication`: a release candidate (not a dry run), no pretend consent, licence decided, not empty. A pretend-consent export marked publishable always fails. |
+
+Later gates for Tier B (DX03/DX04): any note whose text still matches a filter, any vector outside the declared dimension and type, any string field at all, and the inversion test result attached to the manifest.
+
+## 7. Consent ledger
+
+- **Where:** `%LOCALAPPDATA%/anki-rwkv-donations/consent-ledger.json`, outside the repository, never committed, never published. A missing file is an empty ledger. It does not exist today.
+- **Schema** (`anki-rwkv-consent-ledger/1`): `entries`, each with `entry_id`, `scopes` (`publish-review-logs` for Tier A, `publish-card-embeddings` for Tier B: separate opt-ins), `text_version` (the consent wording accepted, e.g. `dx-consent-v1`), `given_utc`, `withdrawn_utc` (null or a date), and what it covers: `donor_uuids` (campaign donor IDs, which the client already writes into every upload) and/or `file_sha256` (for Dropbox web uploads without a donor ID). An optional local `evidence` field says where the consent itself is kept (form row, Discord message); no name is needed.
+- **Matching:** per file of a donor; all files must be covered; a withdrawn entry that names a file excludes the whole donor.
+- **Collection channel:** open decision. Options: a checkbox in the upload clients that writes the consent into the upload (the donor ID ties it to every later upload), a short form, or a Discord DM; in all cases the ledger records the text version.
+
+## 8. Consent wording, withdrawal and versioning (PROPOSALS, open decision for the user)
+
+Nothing below is on the live page; `pages/donations.html` stays unchanged until the user decides.
+
+**(a) Campaign page, for future uploads (proposal, wording `dx-consent-v1`).** Shown next to the existing text, with a separate opt-in box that is unticked by default:
+
+> **Optional: also publish my review history as open data.** If you tick this box, a copy of your review log (which card you reviewed, when relative to your first day, the button you pressed and how long you took) may be published in an open research dataset. It contains no card text, no deck or tag names, no media and no dates: ids are replaced by random numbers and days are counted from your first review. It is still a fingerprint of your study habits: someone who has your own Anki statistics could recognise you in it. You can withdraw at any time by DMing @SoundJona with your donor ID; you are then removed from the next version of the dataset. Versions already published stay as they are and cannot be recalled. Without this box ticked, your files are used for training only, as described above, and never shared.
+
+**(b) Message to existing donors (proposal).** Sent only through the channel they used (Discord, or the upload client's next release); no reply = no:
+
+> Thank you for donating your Anki history to the anki-rwkv campaign. So far we have only used it to train models, as promised, and we never share the files. We would like to publish an open dataset of review logs so that other researchers can build better schedulers. Would you allow your review log to be included? It would contain no card text, no deck names, no media and no dates (ids become random numbers, days count from your first review), but it is still a fingerprint of your study habits that someone with your own Anki statistics could recognise. If you agree, reply "yes, review logs" with your donor ID or nickname. You can withdraw later: you are removed from the next version, while versions already published stay as they are. If you do not reply, nothing changes: your data stays training-only.
+
+**(c) Card content (Tier B), a separate later opt-in (proposal).** "Also publish compressed numeric summaries of my card text (no text itself) after automatic removal of personal, explicit and shared-deck content." Its wording must say that such summaries can sometimes be turned back into text, and it waits for the inversion test gate.
+
+**Withdrawal and versioning (proposal).** Each publication is a numbered, immutable version (`dx-a-YYYYMMDD`), with its manifest, file hashes and the consent text versions it relied on. A withdrawal sets `withdrawn_utc` in the ledger; the donor is left out of every version built afterwards; published versions are not edited or deleted (they may already be mirrored), and the dataset card says so. A donor asking to be removed is never told their export user id (it is not known to anyone: the re-key secret is not kept).
+
+## 9. Tier B: content filters (DX03) and content embeddings (DX04), skeleton
+
+`scripts/dx_content.py` holds the stage interfaces and the no-install baselines; `scripts/check_dx_content.py` tests them on synthetic notes. Nothing runs on real notes yet.
+
+**Stages.** clean -> filters -> embed -> reduce + quantize -> inversion test gate.
+
+- **Clean:** HTML tags, media references (`[sound:...]`, `<img ...>`) and cloze syntax are removed; media never leaves.
+- **Filters** (each returns reasons; any reason drops the note):
+  - **PII:** emails, phone numbers (international, trunk-0, bracketed area code or US 3-3-4 shapes only), URLs whose host is not on a short reference allowlist (Wikipedia, NCBI, WHO, Jisho, ...), street addresses, ID numbers (SSN, IBAN, payment cards with a Luhn check, national numbers, labelled ID numbers), self-identifying names ("my name is", "Name:" lines, @handles) and a named patient or relative with a condition. Real name detection needs an NER model (install proposal).
+  - **Very private content:** first-person sexual life, personal finances (salary, debts, account numbers), credentials (passwords, PINs, API keys, private keys, tokens).
+  - **Personal health, not medical topics (design requirement from the user, 12-01).** Medical, nursing and pharmacy students are a large share of Anki users, and their cards are full of diseases, drugs, doses, symptoms, sexual-health and anatomy terms: that is study material, not private information. The filter therefore never keys on medical vocabulary alone. It looks for the personal framing: first-person statements tied to a health term ("I was diagnosed with ...", "I take sertraline 50 mg", "my therapist", "I relapsed"), a dose tied to "I / my", a named person (or "my mother Anna") with a condition, and journal-like notes (a date or "today" with first-person feelings, sessions, meds). Study-style questions with "I" ("What should I give a patient with ...?", "If I have a patient with ...") and Roman numerals ("Type I diabetes", "Phase I", "Class I antiarrhythmics") are not first-person framing. Eponyms (Crohn, Hashimoto, Graves, Parkinson) are not named persons.
+  - **NSFW:** explicit and pornographic slang only. Clinical anatomy, reproductive and sexual-health words (penis, vulva, intercourse, ejaculation, STI names) and pathology are not NSFW.
+  - **Copyright and shared decks** (a separate concern from privacy): a note whose GUID appears in two or more donors' collections (counted over all donors, consenting or not) came from a shared source and is dropped; so are notes whose note type, tags or deck name carry a known shared-deck marker (board-prep and commercial medical decks such as the widely shared med-school decks, language course decks, geography decks, ...). Shared medical decks are therefore removed by this check, not by the health filter. Openly licensed shared decks could be allowed later through an explicit licence allowlist.
+- **Embed:** an `Embedder` interface. The only no-install implementation, `HashingEmbedder` (hashed character 3-grams), is a test stand-in: it is close to the text itself and is never publishable.
+- **Reduce + quantize (`ExportTransform`):** a projection fitted on public text only (PCA via numpy SVD; a learned projection is an option), then per-dimension int8 or int4 quantization. The default export form is this reduced representation, never the raw model vector.
+- **Inversion test gate (DX04 go gate):** before any publication, an inverter trained or run on public text against the exact export transform tries to reconstruct synthetic private notes; it reports exact-match %, token F1 and PII recovery % (the planted secrets found in the reconstruction). Publication only if recovery stays under a threshold that the user fixes. The skeleton has the metrics and a no-install retrieval attack (nearest public candidate); the learned inverter needs installs (section 11).
+
+**Reduced representation options** (sizes per note; inversion resistance and usefulness are expectations to be measured by the inversion test and by RWKV experiments, not results):
+
+| Form | Size per note | Inversion resistance | Usefulness for RWKV |
+|---|---|---|---|
+| Raw model vector, float32, 768 dims | 3,072 bytes | None: equal to the text (vec2text-style inversion, retrieval) | Highest; never exported |
+| Raw vector, int8, 768 dims | 768 bytes | Still close to none: quantization noise is small | High; never exported |
+| PCA to 64 dims, int8 | 64 bytes | Low to moderate: topic and key words likely recoverable for short cards | Good for "what is this card about", similarity between cards |
+| PCA to 32 dims, int8 (proposed default to test) | 32 bytes | Moderate: near-duplicates still findable by retrieval | Probably enough for card difficulty and sibling structure |
+| PCA to 16 dims, int4 | 8 bytes | Higher, but retrieval of shared texts stays possible | Coarse topic only |
+| Cluster id only (e.g. 1 of 4,096 clusters fitted on public text) | 2 bytes | Highest of these: k-anonymous by construction if clusters are large | Topic only, no card-level detail |
+
+The Discord suggestion to move the embedding into the export's pre-processing fits this design: RWKV will need an embedding model anyway to read text, so the same model and the same reduced transform can serve both training and the export.
+
+**Go criteria of the content filters task (DX03).** (1) Medical study content false-positive rate at most 1% on a labelled sample of at least 500 real medical notes from consenting donors (pharmacology, pathology, anatomy, sexual health, psychiatry), and 0% on the synthetic medical set; (2) personal-health, PII and credential recall at least 95% on a labelled synthetic plus real sample; (3) every dropped-note reason reported as aggregate counts only; (4) the user approves the labelled sample protocol. Today's synthetic results are in section 12; the synthetic sets were written together with the rules, so they show that the rules work as intended, not their real-world rates.
+
+**Go criteria of the content embeddings task (DX04).** (1) The user approves the model and runtime installs; (2) the inversion test gate passes under the user's threshold on the exact transform; (3) the separate content consent exists and is recorded; (4) RWKV shows a benefit from the reduced representation (otherwise Tier B is not worth its risk).
+
+## 10. Incremental ingest (later option)
+
+New donations arrive continuously. A later version could keep the builds content-addressed: per-donor build outputs keyed by the hashes of their files, so a new version rebuilds only changed donors (DVC, Apache-2.0, or a Hugging Face storage bucket, which is S3-compatible). The re-key step still runs fresh over the whole export for each version, so ids never become stable. None of this is needed for a first version; it is not installed.
+
+## 11. Install proposal (nothing installed; each item needs the user's direct OK)
+
+Already present in the venv: torch, scikit-learn, pyarrow, numpy, pandas. Sizes are approximate; licences are as published by their authors and are to be re-checked on the model card before approval.
+
+| Item | For | Size (approx.) | Licence |
+|---|---|---|---|
+| `onnxruntime` (CPU) | Running an int8 embedding model without the transformers stack | about 15 MB wheel | MIT |
+| `transformers` + `tokenizers` (alternative to onnxruntime) | Running the embedding model with torch | about 10 MB + 3 MB wheels | Apache-2.0 |
+| granite-embedding-97m-multilingual-r2, int8 | Content embeddings (DX04), first candidate | about 100 MB | Apache-2.0 |
+| EmbeddingGemma, text-only | Content embeddings, second candidate | about 200 MB (int8) | Gemma Terms of Use (use restrictions that pass on to users; not OSI) |
+| `vec2text` | Inversion test gate: train an inverter for the chosen model and transform | small package; training uses the GPU for hours (queue) and a public corpus | MIT |
+| A public text corpus for the inverter and the PCA fit (e.g. Wikipedia sentences, Tatoeba) | Inversion test, projection fit | a few hundred MB | CC BY-SA / CC BY (attribution) |
+| `spacy` + a multilingual NER pipeline, or GLiNER with a PII model | Name and address detection beyond regex (DX03) | about 30 MB + 12 MB, or about 600 MB | MIT; GLiNER Apache-2.0 (model licence to verify) |
+| `presidio-analyzer` (optional) | PII recognisers on top of the NER | small | MIT |
+| A small multilingual NSFW / toxicity classifier | NSFW beyond the slang list | 100 MB to 1 GB | to verify per model |
+| `huggingface_hub`, `dvc` | Publication (DX05) and incremental ingest, much later | small | Apache-2.0 |
+
+## 12. Local runs
+
+Filled from the runs of 2026-12-01 (aggregate numbers only; outputs kept under `%LOCALAPPDATA%/anki-rwkv-dx/`, never in the repository):
+
+- **Synthetic self-tests.** `scripts/check_dx_export.py`: 8 tests pass (about 4 s): the converter runs on 9 synthetic collections (8 campaign donors with donor IDs in their file names, 1 research share); an empty ledger gives an empty export that passes the scanner; consent by donor ID and by file hash selects exactly the right users, a content-only consent does not count, a withdrawal wins, the research share is refused even with a ledger entry; the review rows equal the converter's apart from the id permutation; k-anonymity suppression; the scanner catches all 8 kinds of tampering (raw ids, extra column, string column, extra file, timestamps, a manifest string, file metadata, a missing user). `scripts/check_dx_content.py`: 9 tests pass; medical-curriculum set 50 cards (pharmacology 12, pathology 10, anatomy 7, sexual health 8, psychiatry 8, clinical vignettes 5): 0 dropped, false-positive rate 0%; personal health notes 20 of 20 caught; 12 PII kinds, 7 very private notes and 6 explicit notes caught; 9 PII look-alikes and 6 NSFW look-alikes (clinical words, cockroach, cocktail) pass.
+- **Full build: did not fit.** The converter on all four folders (2,657 collections today, against 359 on 11-29: the campaign folder now holds 2,415 files, mostly repeated client uploads) finished reading every file at 2.5 GB, then went above the 6 GB limit while grouping donors and was stopped by a watchdog at 6.1 GB; its scratch folder (19 GB of extracted arrays) was deleted. Rebuilding the whole donation set needs a lower-memory grouping step first (a converter follow-up, not part of this track).
+- **Sample build used instead.** Every 12th campaign file (207 files, copied to a local temp folder and deleted afterwards) plus the Expertium and Fushi folders: 318 collections, 0 read errors, 307 users, 33.1 million reviews, 291 s, peak 2.6 GB; the converter's count check passes; 192 users carry a campaign donor ID.
+- **Dry run with the empty ledger (today's state).** 0 users exported: 65 users refused as research shares (64 Expertium users plus 1 campaign user with an Expertium file merged into it), 41 Fushi users not eligible, 201 campaign users without consent. The empty export passes the scanner (exit 0).
+- **Pretend run (`--pretend-all-consented`, local only).** All 201 eligible campaign users: 20 suppressed by the k-anonymity rule (k = 5), 181 exported with 20.3 million reviews, 6.1 million cards, 5.1 million notes and 45,040 decks in 11 s; the scanner passes on the real shapes (exit 0, with the source-id check against the build) and refuses publication mode (not a release candidate, pretend consent, licence undecided). The training loader (`get_rwkv_data`) builds the features of two exported users (4,651 and 60,923 reviews) with the same single non-finite column as the 10k dataset (`label_review_th` on each card's last row).
+- **k-anonymity cells.** On the 201 sample users at k = 5, factor-2 cells (log2) suppressed 71 users (30% of the reviews), factor-4 cells (log4, now the default) 20 users (3% of the reviews), a reviews-only factor-2 cell 10 users (14% of the reviews, the largest collections). The default is a proposal; the user decides k and the cell.
+- All real-data outputs (builds, donor maps, exports, reports, the copied sample) were deleted after the runs; nothing entered the repository.
+
+## 13. DX task list
+
+| Task | What | Go criterion | State |
+|---|---|---|---|
+| Data export design (DX00) | This document, the premise and the open decisions | The user reads it and decides the open points | Done 12-01 |
+| Review-log export (DX01) | Tier A exporter + scanner + self-test; dry run on real data with an empty ledger | Self-test passes; empty-ledger dry run is empty and passes; pretend run passes the scanner on real shapes; the training loader reads an export | All four met on 12-01 (on a sample build); next: the user's review, and a full build once the converter's grouping fits in memory |
+| Consent ledger and page wording (DX02) | Ledger format (done), consent wording, the opt-in channel, asking existing donors | The user approves the wording and the channel; the live page changes only then | Waits for the user |
+| Content filters (DX03) | Tier B filters on real notes of consenting donors, NER install if approved | Medical study content false-positive rate at most 1% (labelled sample of 500+), 0% on the synthetic medical set; recall 95%+ on private content | Skeleton 12-01; later |
+| Content embeddings (DX04) | Embedding model, reduced transform, inversion test gate | Install OK; inversion test under the user's threshold; separate content consent; RWKV benefit | Waits for the install OK |
+| First publication (DX05) | Version 1 of the review-log dataset, dataset card, licence | The user's explicit OK on the consent set, the licence, the host and the date; `dx_scan.py --for-publication` passes | Waits for the user |
+
+## 14. Open decisions for the user
+
+1. **Consent wording and opt-in**: the campaign page text (8a), whether and how to ask existing donors (8b), and the opt-in channel (client checkbox, form, Discord).
+2. **Withdrawal policy**: published versions immutable, a withdrawal removes the donor from the next version (8, proposal).
+3. **Which tier first**: review logs only (Tier A) as the first release, as the user leans; Tier B later with its own consent.
+4. **Installs**: any item of section 11.
+5. **Where and when to publish**: host (Hugging Face dataset, other), licence (CC BY 4.0, CC0, ODC-BY, ...), date, minimum number of consenting donors (k = 5 or more), and the `review_seconds` column.
+6. **Fushi feed donors**: eligible with an explicit consent, or excluded like the research shares.
