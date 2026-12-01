@@ -13,6 +13,19 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1202-01 - Go threshold 0.02% for free changes, after a seed-noise check (You)
+
+- **Decision:** user 12-02 "maybe we can lower to 0.02 the threshold", then "sure" to the proposal: a change that is
+  free in the runtime (0 extra bytes per card, negligible compute in the Rust runtime) passes with a gain of at least
+  0.02% (95% CI below 0 on the 732 set AND the decisive users, holding at the shipped T24 format); anything costing
+  size, compute or per-card state keeps the 0.05% bar (min-effect rule of 11-07).
+- **Why:** obezag's v2o inputs (docs/OBEZAG_V2O_TRACKING.md) are each worth 0.02% to 0.04%; Tiny CIs are about
+  +-0.01% (SM189), so such effects are measurable on users; but the user bootstrap does not cover training-seed noise.
+- **Condition:** a one-off seed-noise check first: SM189's Tiny control retrained with another seed and scored against
+  the original; if the seed-to-seed difference is not well below 0.02%, the free-change bar is set just above it.
+- **Undo:** back to 0.05% for everything.
+- **Status:** seed-noise check queued after SM190 (Wed 12-02).
+
 ### D-1201-04 - Top-down write-back: go (SM189); five-layer Tiny with write-back follows (SM190) (Agent)
 
 - **Decision:** the write-back is a go on the Tiny with session inputs (SM183) and reproduces on the release Tiny

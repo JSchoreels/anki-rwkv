@@ -3,6 +3,12 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-02
+
+- **You** - Go threshold for FREE changes (no per-card bytes, negligible compute, e.g. obezag's flags and history
+  summaries) lowered to 0.02%; costed changes keep 0.05%; CI below 0 on both sets and at T24. Applies after a one-off
+  training-seed noise check (queued after SM190).
+
 ## 2026-12-01
 
 - **Agent** - Top-down write-back (SM189): go, -0.090% instant (732 set) and -0.079% (757 decisive users) on the
