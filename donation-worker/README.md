@@ -6,13 +6,9 @@ Current clients send a campaign-specific UUIDv4 in the `X-Collection-ID` header 
 
 For larger archives Anki starts a Dropbox upload session with an empty POST to `/v1/upload-session` and the byte count in `X-Upload-Size`. It sends sequential 8 MiB chunks to `/v1/upload-chunk` with the signed session cursor as a bearer token. The Worker streams each chunk to Dropbox. The cursor binds the destination, offset, size and expiration. A client may resend a chunk with the same cursor after a network error. If Dropbox already holds that chunk, it answers with the offset just past it, and the Worker returns the next cursor as if the first attempt had succeeded. Only the final chunk commits the file, and the Worker returns the Dropbox content hash after checking the committed size. Incomplete Dropbox sessions expire after seven days.
 
-## Client keys
+## Client labels
 
-Link and session requests may carry two optional headers. `X-Campaign-Client` names the client build with a key from the `CLIENT_KEYS` registry. `X-Campaign-Client-Version` is a free-form version string that is only logged; the Worker keeps it when it is 1–64 printable ASCII characters and logs nothing otherwise. Chunk requests ignore both headers, since the signed cursor already authorizes them.
-
-Client keys are not secrets: they ship in open-source clients and only label where an upload came from. A request without `X-Campaign-Client` is accepted and logged as `legacy`, so older clients keep working. A key that is not in the registry, including an empty value, is refused with 403 `Unknown client key`. A revoked key is refused with 403 `This client can no longer upload`. A key with a `daily_limit` of N is refused with 429 once the log holds N uploads for that client name in the last 24 hours.
-
-`CLIENT_KEYS` is a JSON object stored as a Worker secret, for example `{"<key>": {"client": "anki-desktop"}, "<other key>": {"client": "old-build", "revoked": true}, "<third key>": {"client": "mobile", "daily_limit": 500}}`. Each entry needs a non-empty `client` name; `revoked` and `daily_limit` are optional. A missing secret is an empty registry, in which only clients without a key can upload. Invalid JSON or a malformed entry disables all uploads with 503 until it is fixed. To revoke a client or change its limit, edit the JSON and run `wrangler secret put CLIENT_KEYS` again, which deploys the new value at once.
+Link and session requests may carry two optional, free-form headers for tracing: `X-Campaign-Client` names the client build and `X-Campaign-Client-Version` its version. They are not checked against any list and never cause a request to be refused. The Worker logs each value when it is 1–64 printable ASCII characters and logs null otherwise, including when the header is absent. Chunk requests ignore both headers, since the signed cursor already authorizes them.
 
 ## Upload log
 
@@ -32,8 +28,7 @@ Run `node --test worker.test.mjs` to check the routes. Deploy this directory wit
 1. Create the log database with `wrangler d1 create anki-rwkv-donations-log` and put the printed ID in `database_id` in `wrangler.toml`.
 2. Create the table with `wrangler d1 execute anki-rwkv-donations-log --remote --file=schema.sql`.
 3. Set the IP hash key with `wrangler secret put LOG_HASH_KEY`, using a long random value. Changing it later makes old and new hashes incomparable.
-4. Set the client registry with `wrangler secret put CLIENT_KEYS`.
-5. Deploy with `wrangler deploy`.
+4. Deploy with `wrangler deploy`.
 
 The Worker answers 503 to every route while `UPLOAD_LOG` or `LOG_HASH_KEY` is missing.
 

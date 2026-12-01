@@ -2,7 +2,7 @@ create table if not exists uploads (
   id integer primary key,
   created_at integer not null,      -- ms since epoch
   route text not null,              -- 'link' or 'session'
-  client text not null,             -- registry name, or 'legacy'
+  client text,                      -- X-Campaign-Client, null when absent or invalid
   client_version text,
   user_agent text,                  -- first 200 characters
   collection_id text,

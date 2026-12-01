@@ -5,14 +5,14 @@ import worker from "./worker.mjs";
 const collectionId = "f8098c7e-e2cd-461d-a57f-a9155a404e4d";
 const now = new Date("2026-11-27T17:08:42.123Z");
 // In-memory stand-in for the D1 binding: records every executed statement.
-// `fail` makes statements whose SQL matches it throw; `count` answers first().
-function fakeD1({fail, count = 0} = {}) {
+// `fail` makes statements whose SQL matches it throw; first() answers null.
+function fakeD1({fail} = {}) {
   const executed = [];
   const statement = (sql, values = []) => ({
     sql, values,
     bind: (...args) => statement(sql, args),
     async run() { return db.execute([this]); },
-    async first() { await db.execute([this]); return {n: count}; },
+    async first() { await db.execute([this]); return null; },
     async all() { await db.execute([this]); return {results: []}; },
   });
   const db = {
@@ -170,11 +170,6 @@ const ip = "203.0.113.7";
 const logEnv = (db, extra = {}) => ({
   DROPBOX_APP_KEY: "test", DROPBOX_REFRESH_TOKEN: "test", LOG_HASH_KEY: "test", UPLOAD_LOG: db,
   UPLOAD_LIMIT: { limit: async () => ({success: true}) },
-  CLIENT_KEYS: JSON.stringify({
-    "anki-desktop-key": {client: "anki-desktop"},
-    "old-key": {client: "old-build", revoked: true},
-    "capped-key": {client: "capped", daily_limit: 2},
-  }),
   ...extra,
 });
 const mockDropbox = (t) => {
@@ -192,7 +187,7 @@ const requestLink = (env, headers = {}, route = "upload-link") => worker.fetch(n
 }), env);
 const inserts = (db) => db.executed.filter(s => s.sql.startsWith("insert"));
 
-test("legacy clients are logged before the link is issued, without the raw IP", async (t) => {
+test("requests without labels are logged before the link is issued, without the raw IP", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now });
   const calls = mockDropbox(t);
   const db = fakeD1();
@@ -203,7 +198,7 @@ test("legacy clients are logged before the link is issued, without the raw IP", 
   assert.equal(rows.length, 1);
   const [createdAt, route, client, version, agent, id, path, size, country, asn, asOrg, ipHash] = rows[0].values;
   assert.deepEqual([createdAt, route, client, version, id, path, size, country, asn, asOrg],
-    [now.getTime(), "link", "legacy", null, collectionId, snapshot.path, null, null, null, null]);
+    [now.getTime(), "link", null, null, collectionId, snapshot.path, null, null, null, null]);
   assert.equal(JSON.parse(calls[0].options.body).commit_info.path, path);
   assert.equal(agent.length, 200);
   assert.match(ipHash, /^[0-9a-f]{32}$/);
@@ -219,73 +214,37 @@ test("legacy clients are logged before the link is issued, without the raw IP", 
   assert.equal(inserts(db)[2].values[11], null);
 });
 
-test("known client keys are logged with their registry name and version", async (t) => {
-  mockDropbox(t);
+test("client labels are logged as given, or as null when invalid, and never refuse a request", async (t) => {
+  const calls = mockDropbox(t);
   const db = fakeD1();
   const env = logEnv(db);
-  assert.equal((await requestLink(env, {"X-Campaign-Client": "anki-desktop-key", "X-Campaign-Client-Version": "25.09.2 rwkv"})).status, 200);
-  assert.equal((await requestLink(env, {"X-Campaign-Client": "anki-desktop-key", "X-Campaign-Client-Version": "v".repeat(65)})).status, 200);
-  assert.equal((await requestLink(env, {"X-Campaign-Client": "anki-desktop-key", "X-Campaign-Client-Version": "veré"})).status, 200);
-  assert.deepEqual(inserts(db).map(s => s.values.slice(2, 4)), [
-    ["anki-desktop", "25.09.2 rwkv"], ["anki-desktop", null], ["anki-desktop", null],
-  ]);
+  const labels = [
+    [{"X-Campaign-Client": "anki-desktop", "X-Campaign-Client-Version": "25.09.2 rwkv"}, ["anki-desktop", "25.09.2 rwkv"]],
+    [{"X-Campaign-Client": "c".repeat(65), "X-Campaign-Client-Version": "v".repeat(65)}, [null, null]],
+    [{"X-Campaign-Client": "cl\u00e9ent", "X-Campaign-Client-Version": "ver\u00e9"}, [null, null]],
+    [{"X-Campaign-Client": "", "X-Campaign-Client-Version": "1"}, [null, "1"]],
+    [{"X-Campaign-Client": "c".repeat(64)}, ["c".repeat(64), null]],
+  ];
+  for (const [headers] of labels) assert.equal((await requestLink(env, headers)).status, 200);
+  assert.deepEqual(inserts(db).map(s => s.values.slice(2, 4)), labels.map(([, logged]) => logged));
+  assert.equal(calls.length, labels.length);
 });
 
 test("a session logs its route and size before Dropbox starts it", async (t) => {
   const calls = mockDropbox(t);
   const db = fakeD1();
-  const response = await requestLink(logEnv(db), {"X-Campaign-Client": "anki-desktop-key", "X-Upload-Size": "200000000"}, "upload-session");
+  const response = await requestLink(logEnv(db), {"X-Campaign-Client": "anki-desktop", "X-Upload-Size": "200000000"}, "upload-session");
   assert.equal(response.status, 200);
   assert.equal(calls.length, 1);
   assert.deepEqual(inserts(db)[0].values.slice(1, 3), ["session", "anki-desktop"]);
   assert.equal(inserts(db)[0].values[7], 200000000);
 });
 
-test("unknown, empty and revoked client keys are refused before Dropbox", async (t) => {
+test("missing log configuration disables uploads", async (t) => {
   const calls = mockDropbox(t);
-  const db = fakeD1();
-  const env = logEnv(db);
-  for (const key of ["unknown", "", "__proto__", "toString"]) {
-    const response = await requestLink(env, {"X-Campaign-Client": key});
-    assert.equal(response.status, 403);
-    assert.deepEqual(await response.json(), {error: "Unknown client key"});
-  }
-  for (const route of ["upload-link", "upload-session"]) {
-    const response = await requestLink(env, {"X-Campaign-Client": "old-key", "X-Upload-Size": "10"}, route);
-    assert.equal(response.status, 403);
-    assert.deepEqual(await response.json(), {error: "This client can no longer upload"});
-  }
-  assert.equal(calls.length, 0);
-  assert.equal(db.executed.length, 0);
-});
-
-test("a client's daily limit counts its log rows from the last 24 hours", async (t) => {
-  t.mock.timers.enable({ apis: ["Date"], now });
-  const calls = mockDropbox(t);
-  const full = fakeD1({count: 2});
-  const response = await requestLink(logEnv(full), {"X-Campaign-Client": "capped-key"});
-  assert.equal(response.status, 429);
-  assert.deepEqual(await response.json(), {error: "Try again later"});
-  assert.equal(calls.length, 0);
-  assert.deepEqual(full.executed.map(s => s.values), [["capped", now.getTime() - 86400000]]);
-  const open = fakeD1({count: 1});
-  assert.equal((await requestLink(logEnv(open), {"X-Campaign-Client": "capped-key"})).status, 200);
-  assert.equal(inserts(open)[0].values[2], "capped");
-});
-
-test("an invalid client registry or missing log configuration disables uploads", async (t) => {
-  const calls = mockDropbox(t);
-  for (const keys of ["{not json", "[]", "null", JSON.stringify({k: {revoked: true}}), JSON.stringify({k: {client: "c", daily_limit: "5"}})]) {
-    const response = await requestLink(logEnv(fakeD1(), {CLIENT_KEYS: keys}));
-    assert.equal(response.status, 503);
-    assert.deepEqual(await response.json(), {error: "Campaign uploads are unavailable"});
-  }
   assert.equal((await requestLink(logEnv(undefined))).status, 503);
   assert.equal((await requestLink(logEnv(fakeD1(), {LOG_HASH_KEY: ""}))).status, 503);
-  // No registry at all is an empty one: legacy clients still upload.
-  assert.equal((await requestLink(logEnv(fakeD1(), {CLIENT_KEYS: undefined}))).status, 200);
-  assert.equal((await requestLink(logEnv(fakeD1(), {CLIENT_KEYS: undefined}), {"X-Campaign-Client": "anki-desktop-key"})).status, 403);
-  assert.equal(calls.length, 1);
+  assert.equal(calls.length, 0);
 });
 
 test("a failed log write issues no link or session", async (t) => {

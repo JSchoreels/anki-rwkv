@@ -109,11 +109,10 @@
     <div class="panel-head"><h2>4. Upload API</h2></div>
     <p>All broker requests are <code>POST</code> requests to <code>https://anki-rwkv-donations.jonathan-schoreels.workers.dev</code>. Replies are JSON. Treat any status other than 200 as a failure. Don't follow redirects, and don't send cookies or stored credentials (such as <code>.netrc</code> logins). FSRS Helper uses a 10 s connect timeout and a 60 s read timeout.</p>
 
-    <h3>Client key</h3>
+    <h3>Client name</h3>
     <ul>
-      <li>Send <code>X-Campaign-Client: &lt;key&gt;</code> and <code>X-Campaign-Client-Version: &lt;version&gt;</code> on <code>upload-link</code> and <code>upload-session</code>. Ask the campaign for a key for your client (see section 10).</li>
-      <li>The key is not a secret: it names your client in the campaign's upload log, so problems can be traced to a client and version, and a misbehaving client can be switched off without affecting the others.</li>
-      <li>Requests without a key are still accepted, for older clients. An unknown or revoked key gets 403.</li>
+      <li>Send <code>X-Campaign-Client: &lt;name&gt;</code> (for example <code>ankidroid</code>) and <code>X-Campaign-Client-Version: &lt;version&gt;</code> on <code>upload-link</code> and <code>upload-session</code>. Each value is up to 64 printable ASCII characters.</li>
+      <li>Both headers are optional, need no registration and are only logged, so uploads can be traced back to a client and version.</li>
     </ul>
 
     <h3>Files up to 150 MB</h3>
@@ -143,8 +142,8 @@
     <div class="tbl"><table>
       <tr><th>Status</th><th>Meaning</th></tr>
       <tr><td>400</td><td>Non-empty body on <code>upload-link</code> or <code>upload-session</code>, invalid <code>X-Collection-ID</code> or <code>X-Upload-Size</code>, or a chunk of the wrong length.</td></tr>
-      <tr><td>403</td><td>Unknown or revoked client key, or an invalid or expired session token (start over).</td></tr>
-      <tr><td>429</td><td>Rate limited: about 3 link or session requests per minute per IP address, or your client's daily limit. Chunks are not rate limited.</td></tr>
+      <tr><td>403</td><td>Invalid or expired session token. Start over.</td></tr>
+      <tr><td>429</td><td>Rate limited: about 3 link or session requests per minute per IP address. Chunks are not rate limited.</td></tr>
       <tr><td>502</td><td>Dropbox refused or is unavailable. Retry later.</td></tr>
       <tr><td>503</td><td>Uploads are switched off on the broker.</td></tr>
       <tr><td>404 / 405</td><td>Unknown path, or a method other than <code>POST</code>.</td></tr>
@@ -279,7 +278,7 @@ group by home_deck_id, mid</pre>
     <ul>
       <li>Every upload to the real broker lands in the campaign's dataset. Test the protocol against a local fake broker first; FSRS Helper's <a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/tests/test_campaign_upload.py">tests/test_campaign_upload.py</a> has one.</li>
       <li>Check the privacy rules by exporting a collection with marker text in tags, deck names, unselected fields and card custom data, then reopening the <code>.colpkg</code> and checking that no marker is left.</li>
-      <li>Before your first real uploads, contact <b>@SoundJona</b> on Discord for a client key, so your donations (and test donations) can be told apart.</li>
+      <li>Before your first real uploads, contact <b>@SoundJona</b> on Discord, so test donations can be told apart.</li>
     </ul>
   </section>
 </main>

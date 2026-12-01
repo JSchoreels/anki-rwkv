@@ -6,7 +6,6 @@ const retentionDays = 90;
 const dayMs = 86400000;
 const encoder = new TextEncoder();
 let cachedToken;
-let cachedClients;
 
 function reply(status, payload) {
   return Response.json(payload, { status, headers: { "Cache-Control": "no-store" } });
@@ -82,43 +81,10 @@ async function readCursor(env, request) {
   }
 }
 
-// Client keys are public labels shipped in open-source clients, not secrets.
-// The registry only names them and lets the campaign owner revoke or cap one.
-function clientRegistry(env) {
-  const raw = env.CLIENT_KEYS || "{}";
-  if (cachedClients?.raw === raw) return cachedClients.registry;
-  let registry;
-  try {
-    registry = JSON.parse(raw);
-  } catch {
-    return null;
-  }
-  if (!registry || typeof registry !== "object" || Array.isArray(registry)) return null;
-  for (const entry of Object.values(registry)) {
-    if (!entry || typeof entry !== "object" || typeof entry.client !== "string" || !entry.client
-      || (entry.daily_limit !== undefined && !(Number.isSafeInteger(entry.daily_limit) && entry.daily_limit >= 0))) {
-      return null;
-    }
-  }
-  cachedClients = { raw, registry };
-  return registry;
-}
-
-// Returns the client name to log, or an error reply.
-async function identifyClient(env, request) {
-  const registry = clientRegistry(env);
-  if (!registry) return reply(503, { error: "Campaign uploads are unavailable" });
-  const key = request.headers.get("X-Campaign-Client");
-  if (key === null) return "legacy";
-  if (!key || !Object.hasOwn(registry, key)) return reply(403, { error: "Unknown client key" });
-  const entry = registry[key];
-  if (entry.revoked === true) return reply(403, { error: "This client can no longer upload" });
-  if (entry.daily_limit !== undefined) {
-    const row = await env.UPLOAD_LOG.prepare("select count(*) as n from uploads where client = ? and created_at > ?")
-      .bind(entry.client, Date.now() - dayMs).first();
-    if ((row?.n ?? 0) >= entry.daily_limit) return reply(429, { error: "Try again later" });
-  }
-  return entry.client;
+// Optional free-form labels for tracing: kept only when short printable ASCII.
+function label(request, name) {
+  const value = request.headers.get(name);
+  return value !== null && /^[\x20-\x7e]{1,64}$/.test(value) ? value : null;
 }
 
 async function ipHash(env, ip) {
@@ -132,15 +98,14 @@ async function ipHash(env, ip) {
 // Records an allowed link or session request before Dropbox is called, and
 // prunes rows past the retention window. A failure here must stop the upload.
 async function logUpload(env, request, fields) {
-  const version = request.headers.get("X-Campaign-Client-Version");
   const cf = request.cf || {};
   const now = Date.now();
   const db = env.UPLOAD_LOG;
   await db.batch([
     db.prepare(`insert into uploads (created_at, route, client, client_version, user_agent, collection_id,
       destination, size, country, asn, as_org, ip_hash) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
-      now, fields.route, fields.client,
-      version !== null && /^[\x20-\x7e]{1,64}$/.test(version) ? version : null,
+      now, fields.route,
+      label(request, "X-Campaign-Client"), label(request, "X-Campaign-Client-Version"),
       request.headers.get("User-Agent")?.slice(0, 200) ?? null,
       fields.collectionId, fields.destination, fields.size ?? null,
       typeof cf.country === "string" ? cf.country : null,
@@ -212,10 +177,8 @@ export default {
       if (collectionId !== null && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(collectionId)) {
         return reply(400, { error: "Invalid collection ID" });
       }
-      const client = await identifyClient(env, request);
-      if (client instanceof Response) return client;
       const commit = destination(collectionId);
-      const entry = { client, collectionId, destination: commit.path };
+      const entry = { collectionId, destination: commit.path };
       if (path === "/v1/upload-session") {
         const size = Number(request.headers.get("X-Upload-Size"));
         if (!Number.isSafeInteger(size) || size <= 0 || size > maxSessionBytes) {
