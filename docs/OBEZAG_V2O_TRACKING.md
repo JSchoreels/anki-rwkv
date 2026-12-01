@@ -10,20 +10,22 @@ his ID unchanged in the first column.
 
 | obezag ID | Change | His result | Ours today | Our experiment | Our result |
 |---|---|---|---|---|---|
-| v1-xa | Drop curve heads (instant-only model) | -0.22% LogLoss, RMSE(bins) +5.6% worse | | | |
-| v2-xa | Leak-free end-to-start clock (start = end - duration; gaps hidden unless > 5 min; time since review at card, note, deck, preset, user) | -0.13% | | | |
-| v2-xab | Delay from card creation to first review | -0.025% (about -1% on first reviews of cards created < 1 h ago) | | | |
-| v2-xabc | Rebuilt "duration hit the timeout limit" flag (after the answer) | no gain above noise | | | |
-| v2-xabd | Rebuilt sibling-index flag (creation order, sibling count, trust flag) | -0.019% overall, -0.078% on multi-card notes | | | |
-| v2-xabdf | Batch and premade-deck flags (note creation times about 1 ms apart; card vs deck creation vs first review) | -0.025% overall, -0.8% on early reviews | | | |
-| v2-xabdfg | Deleted cards kept in training but without loss | +0.95% (worse), dropped | | | |
-| v2-xabdfh | Reconstruction of presets, decks and notes for deleted cards | -0.52% on deleted cards, none on surviving | | | |
-| v2-xabdfhi | "Was this card reset?" flag (pre-reset history not used) | -0.022%, -0.2% on reset cards | | | |
-| v2-xabdfhij | "Untracked filtered reviews since the last tracked review" flag | below noise overall, -0.2% on flagged reviews | | | |
-| v2-xabdfhijk | Remove the review-type input (learn, relearn, review, filtered) | +0.017% (worse), kept for flexibility | | | |
-| v2-xabdfhijklmn | Card history summaries: last successful interval, longest successful interval, distinct study days | -0.041%, helped interday reviews most | | | |
-| (training) | 8.9k training users instead of 4.9k, evaluated on 1k | -0.334% | | | |
-| (training) | 15 base epochs instead of 10 | -0.034% | | | |
+| v1-xa | Drop curve heads (instant-only model) | -0.22% LogLoss, RMSE(bins) +5.6% worse | yes: Instant-Only models ship in every size (Big Instant-Only with session inputs (SM188), Small Instant-Only with session inputs (SM185)) | | |
+| v2-xa | Leak-free end-to-start clock (start = end - duration; gaps hidden unless > 5 min; time since review at card, note, deck, preset, user) | -0.13% | partial: end-to-start intervals for the card stream and show-time inputs; session inputs (SM179) add the gap since the previous review; no per-note, per-deck or per-user clock, no 5-minute hiding | | |
+| v2-xab | Delay from card creation to first review | -0.025% (about -1% on first reviews of cards created < 1 h ago) | no: the real-timestamp inputs (SM37) were dropped on 10-28 without a run; needs the "-id" data (card id = creation time) | | |
+| v2-xabc | Rebuilt "duration hit the timeout limit" flag (after the answer) | no gain above noise | no; the show-time error sensitivity test (SM100) found timeout recomputation moves results by about 0.002% | | |
+| v2-xabd | Rebuilt sibling-index flag (creation order, sibling count, trust flag) | -0.019% overall, -0.078% on multi-card notes | no: siblings only analysed in "What makes cards stick" (SM79); creation order needs the "-id" data | | |
+| v2-xabdf | Batch and premade-deck flags (note creation times about 1 ms apart; card vs deck creation vs first review) | -0.025% overall, -0.8% on early reviews | no: same as v2-xab (real-timestamp inputs (SM37) dropped); deck creation time from deck ids in the "-id" data | | |
+| v2-xabdfg | Deleted cards kept in training but without loss | +0.95% (worse), dropped | no (agrees): deleted-card inputs leaked future information; leak-free retrain (SM72) | | |
+| v2-xabdfh | Reconstruction of presets, decks and notes for deleted cards | -0.52% on deleted cards, none on surviving | partial: deleted-card leak check (SM71) and leak-free retrain (SM72); no reconstruction; Anki never scores deleted cards | | |
+| v2-xabdfhi | "Was this card reset?" flag (pre-reset history not used) | -0.022%, -0.2% on reset cards | no; first check whether a reset is visible in the 10k data | | |
+| v2-xabdfhij | "Untracked filtered reviews since the last tracked review" flag | below noise overall, -0.2% on flagged reviews | no; the data has no "untracked" marker | | |
+| v2-xabdfhijk | Remove the review-type input (learn, relearn, review, filtered) | +0.017% (worse), kept for flexibility | partial: robustness to other apps (SM29) and label-free reference (SM38, parked); the state column is still an input | | |
+| v2-xabdfhijklmn | Card history summaries: last successful interval, longest successful interval, distinct study days | -0.041%, helped interday reviews most | no: long-history summary inputs (SM27) idea never run | | |
+| (training) | 8.9k training users instead of 4.9k, evaluated on 1k | -0.334% | planned: 100k-user retrain idea (SM61) and the donation campaign; we already train on about 8k users | | |
+| (training) | 15 base epochs instead of 10 | -0.034% | yes: Small trains 20-25 epochs plus a cool-down (SM72, SM63) | | |
 | v2o (final) | All of the above, end-to-start, on his final 1k evaluation users | -1.44% on surviving cards, better for 96.3% of users | | | |
 
 There is no experiment "e" in his list (he skipped the letter).
+
+"Ours today" filled 12-02 from a read-only comparison of our code and factory results. Screens planned (in this order): per-note, per-deck and per-user time since last review at show time (v2-xa extension); card history summaries (v2-xabdfhijklmn); creation timestamps with sibling index and batch flag (v2-xab + v2-xabd + v2-xabdf, needs the "-id" data). Free changes are judged at the 0.02% bar after the seed-noise check (decision D-1202-01).
