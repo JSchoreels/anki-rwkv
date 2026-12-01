@@ -8,6 +8,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 - **Agent** - Big Instant-Only with session inputs (SM188): go, -0.79% instant on the 732 set and -0.61% on 765
   held-out users vs the release Big Instant-Only (SM99); new best instant model (0.27127 on the Best card). All six
   released models (three sizes, two heads) now gain with session inputs. Top-down write-back (SM189) started 13:44.
+- **Agent** - Top-down write-back (SM189): the GPU smoke caught a scorer bug (writers left on the CPU), fixed in the
+  run tree (37b5561b); the zero-gate check's limit set to one rounding unit (1.5e-6, rows have 6 decimals; it failed at
+  1.000000000001e-06). Resumed 14:36.
 
 ## 2026-11-30
 

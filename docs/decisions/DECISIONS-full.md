@@ -13,6 +13,20 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1201-02 - Top-down write-back (SM189): scorer device fix and zero-gate tolerance (Agent)
+
+- **Decision:** (1) fix the scorer hook so the writers follow the model to the GPU (they were installed before
+  `model.to(device)` and are not a submodule); (2) the GPU smoke's zero-gate check on the REF format accepts one rounding
+  unit of the 6-decimal LogLoss rows (1.5e-6 instead of 1e-6).
+- **Evidence:** smoke 13:47: G3 failed, `RuntimeError: Expected all tensors to be on the same device` in
+  work/sm189-gpu-check/g3-REF-zero.log. After the fix (sm189-run 37b5561b, CPU proofs rerun ALL OK) smoke 14:34: G1 and
+  G2 pass (training fits at 81,920 reviews per user, 3,505 reviews/s on the longest gate user), T24 passes, REF
+  zero-gate max difference 1.000000000001e-06 (mean -3.3e-7) on rows rounded to 6 decimals: one rounding unit, failing
+  `<= 1e-6` only on float noise. Writers with real init change LogLoss by up to 0.0017, so the hook is live.
+- **Scope:** SM189 only (branch sm189 edd51709, run tree 37b5561b).
+- **Undo:** set the limit back in sm189_gpu_check.py; the fix has no effect without SM189_WRITERS.
+- **Status:** resumed 14:36 Tue 12-01.
+
 ### D-1201-01 - Big Instant-Only with session inputs: go (SM188); write-back test follows (SM189) (Agent)
 
 - **Decision:** the session inputs are a go for the Big Instant-Only model (SM99), the last of the six released
