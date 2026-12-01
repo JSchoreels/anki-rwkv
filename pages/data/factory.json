@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-01T23:17:16+01:00",
- "updated": "2026-12-01 23:17",
- "material": "e8d99519fc009518",
- "summary": "idle, finished 001975",
+ "generated_at": "2026-12-01T23:23:28+01:00",
+ "updated": "2026-12-01 23:23",
+ "material": "23680cbab19c6bcf",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -787,17 +787,26 @@
    "state": "hold"
   },
   {
+   "id": "SM190",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 540,
+   "what": "Five-layer Tiny with write-back (SM190): the six-layer Tiny with session inputs (SM183) without its last layer step (deck:1), with Logic&rsquo;s top-down write-back (SM189); 10.7% fewer Tiny parameters and about 10.5% fewer multiply-adds on every pass, 0 B per card",
+   "when": "Design and launch started 23:25 Tue 12-01 (agent); about 8-10 GPU hours",
+   "decides": "Whether the write-back lets Tiny drop a layer step at no LogLoss cost (rule pre-registered in the design before launch)",
+   "state": "planned"
+  },
+  {
    "id": "SM189",
    "track": "small model",
    "kind": "gpu",
    "minutes": 660,
    "what": "Top-down write-back to card and note states (SM189): after each answer, two small writers write the upper layers&rsquo; context back into the card and note states (idea and code from Logic, Anki RWKV Discord: &minus;0.11% on the Tiny Instant-Only model against a matched control); tested on the six-layer Tiny Instant-Only with session inputs (SM183), and on the release Tiny (SM130) if time allows, against matched controls, also at the shipped T24 card-state format",
-   "when": "Queued 11-30; started 13:44 Tue 12-01 right after SM188; the GPU smoke check caught a scorer bug (writers left on the CPU) and the launcher a shell bug, both fixed; training since 14:40; done about 02:00 Wed 12-02 (about 11 GPU hours)",
+   "when": "Queued 11-30; started 13:44 Tue 12-01; three start-up fixes (D-1201-02); training from 14:40; done 23:18: go, reproduced on the release Tiny",
    "decides": "Whether the write-back adds on top of session inputs and survives the shipped Tiny format (go: instant at least 0.05% better with CI below 0 on both sets, kept at T24); cost +46% Tiny parameters, +0 B per card",
-   "state": "partial",
+   "state": "done",
    "started_at": "2026-12-01T14:40+01:00",
-   "ended": "23:16",
-   "ended_at": "2026-12-01T23:16:48+01:00"
+   "ended_at": "2026-12-01T23:18+01:00"
   },
   {
    "id": "SM188",
@@ -4188,6 +4197,56 @@
   }
  ],
  "results": [
+  {
+   "date": "12-01",
+   "kind": "gpu",
+   "id": "SM189",
+   "track": "small model",
+   "name": "Top-down write-back to card and note states (SM189): after each answer, two small writers write the upper layers&rsquo; context back into the card and note states (idea and code from Logic, Anki RWKV Discord); tested on the six-layer Tiny Instant-Only with session inputs (SM183) and on the release Tiny Instant-Only (SM130), each against a matched control trained the same way",
+   "eval": "GPU, about 8.75 hours; 732 set (720 users) and 757 decisive users, instant head, REF and the shipped T24 card-state format, paired user bootstrap 95%.",
+   "fork": "Nothing changed in the fork yet",
+   "takeaway": "<strong>Write-back adds on top of session inputs:</strong> &minus;0.090% instant LogLoss on the 732 set and &minus;0.079% on 757 decisive users (SM183 base), &minus;0.058% at the shipped T24 format; reproduced on the release Tiny (SM130): &minus;0.100% (&minus;0.067% at T24). Costs 46% more Tiny parameters, 0 B per card. Next: the five-layer Tiny with write-back (SM190), to turn the gain into a smaller model.",
+   "inputs": "show-time",
+   "started_at": "2026-12-01T14:40+01:00",
+   "ended_at": "2026-12-01T23:18+01:00",
+   "gpu_minutes": 525,
+   "detail": {
+    "verdict": "Go for the decision arm (SM183 base); reproduced on the release Tiny (SM130). Branch sm189.",
+    "table": {
+     "head": [
+      "Base / set / format",
+      "Instant change vs matched control [95% CI]"
+     ],
+     "rows": [
+      [
+       "SM183, 732 set (720 users), REF",
+       "<strong>&minus;0.090%</strong> [&minus;0.103, &minus;0.080]"
+      ],
+      [
+       "SM183, 757 decisive users, REF",
+       "<strong>&minus;0.079%</strong> [&minus;0.090, &minus;0.069]"
+      ],
+      [
+       "SM183, 732 set, T24",
+       "<strong>&minus;0.058%</strong> [&minus;0.066, &minus;0.052]"
+      ],
+      [
+       "SM130, 732 set, REF",
+       "<strong>&minus;0.100%</strong> [&minus;0.113, &minus;0.087]"
+      ],
+      [
+       "SM130, 732 set, T24",
+       "<strong>&minus;0.067%</strong> [&minus;0.075, &minus;0.060]"
+      ]
+     ]
+    },
+    "notes": [
+     "The T24 format costs the write-back model +0.117% against +0.086% for the control, so about a third of the gain is lost at T24.",
+     "Gains grow with the gap since the card&rsquo;s last review: &minus;0.03% for gaps of 1-15, &minus;0.09% for 64-511 (SM183, 732 set).",
+     "Training used at most 81,920 reviews per user (163,840 ran out of GPU memory). Three start-up fixes before training (D-1201-02)."
+    ]
+   }
+  },
   {
    "date": "12-01",
    "kind": "cpu",

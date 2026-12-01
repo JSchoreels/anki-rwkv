@@ -13,6 +13,19 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1201-04 - Top-down write-back: go (SM189); five-layer Tiny with write-back follows (SM190) (Agent)
+
+- **Decision:** the write-back is a go on the Tiny with session inputs (SM183) and reproduces on the release Tiny
+  (SM130); the next screen tries to turn the gain into a smaller Tiny by dropping the last layer step (deck:1): the
+  five-layer Tiny with write-back (SM190), pre-sketched in SM189's design.
+- **Evidence:** branch sm189 (sm189-result.md): SM183 base vs matched control, instant: 732 set (720 users) -0.090%
+  [-0.103, -0.080]; 757 decisive users -0.079% [-0.090, -0.069]; T24 732 set -0.058% [-0.066, -0.052]. SM130 base:
+  -0.100% [-0.113, -0.087] REF, -0.067% [-0.075, -0.060] T24. T24 costs the write-back model +0.117% vs +0.086% for the
+  control. 525 GPU minutes. Idea and code: Logic (Logiquo/anki-rwkv@e3ea08ff).
+- **Scope:** Tiny only so far; cost +46% Tiny parameters, 0 B per card. Not in the fork.
+- **Undo:** keep the six-layer Tiny without writers.
+- **Status:** done 23:18 Tue 12-01; SM190 design and launch by an agent from 23:25.
+
 ### D-1201-03 - Data export design (DX00): premise of a publishable dataset of donations; nothing published (Agent)
 
 - **Decision:** start a data export track (DX tasks, factory track "data export") with the premise in

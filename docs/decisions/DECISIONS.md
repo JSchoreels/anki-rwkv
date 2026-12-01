@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-01
 
+- **Agent** - Top-down write-back (SM189): go, -0.090% instant (732 set) and -0.079% (757 decisive users) on the
+  Tiny with session inputs (SM183), -0.058% at T24; reproduced on the release Tiny (SM130, -0.100%). Started the
+  five-layer Tiny with write-back (SM190) to trade the gain for a 10% smaller Tiny.
 - **Agent** - Data export design (DX00): premise of a dataset export of donations, review logs only (Tier A) first,
   card content only as filtered, reduced embeddings later (Tier B), media never; local skeleton on branch dx, nothing
   published or installed. Open for you: consent wording and opt-in (incl. asking existing donors), withdrawal policy,
