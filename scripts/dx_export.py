@@ -17,7 +17,7 @@ Pipeline:
   strip     review_time (absolute show time) is dropped; with --relative-review-time a column review_seconds =
             seconds since the user's first shown review is written instead. No names, tags, text, media, file
             names, deck or preset names exist in the input; the schema allowlist keeps it that way.
-  k-anon    the quasi-identifier (size bucket = floor(log2 reviews), span bucket = floor(log2(days + 1))) must be
+  k-anon    the quasi-identifier (size bucket = floor(log4 reviews), span bucket = floor(log4(days + 1))) must be
             shared by at least --k exported users; users in smaller cells are suppressed, and an export with fewer
             than --k users is written empty.
   write     export dir: manifest.json + revlogs|cards|decks/user_id=N/data.parquet (int64, no pandas metadata, no
@@ -172,8 +172,12 @@ def rekey_user(revlogs, cards, decks, rng):
 
 
 def quasi_identifier(n_reviews, max_day_offset):
-    """Coarse per-user cell for the k-anonymity rule: (floor(log2 reviews), floor(log2(history days + 1)))."""
-    return (int(np.floor(np.log2(max(n_reviews, 1)))), int(np.floor(np.log2(max(max_day_offset, 0) + 1))))
+    """Coarse per-user cell for the k-anonymity rule: (floor(log4 reviews), floor(log4(history days + 1)))."""
+    # factor-4 buckets, in integers (floor(log4 x) = (bit_length - 1) // 2): on the 12-01 sample, log2 buckets at
+    # k = 5 suppressed 35% of the users (30% of the reviews), log4 buckets 10% of the users (3% of the reviews)
+    def log4(x):
+        return (max(int(x), 1).bit_length() - 1) // 2
+    return log4(n_reviews), log4(max(int(max_day_offset), 0) + 1)
 
 
 def k_anonymous(cells, k):
@@ -272,7 +276,7 @@ def export(dataset, donor_map_path, out, ledger_path, pretend=False, sample_user
         "schema": schema,
         "ids": "re-keyed per export: random permutation of 1..n per user and table; not stable across versions",
         "time": "relative: day_offset from the user's first day; no absolute dates",
-        "k_anonymity": {"k": k, "quasi_identifier": "floor(log2 reviews), floor(log2(history days + 1))"},
+        "k_anonymity": {"k": k, "quasi_identifier": "floor(log4 reviews), floor(log4(history days + 1))"},
         "consent": {"scope": SCOPE_TIER_A, "ledger_entries_used": len(entries_used),
                     "text_versions": text_versions, "pretend_all_consented": bool(pretend)},
         "dry_run": not release_candidate,

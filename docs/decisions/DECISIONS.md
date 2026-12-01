@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-01
 
+- **Agent** - Data export design (DX00): premise of a dataset export of donations, review logs only (Tier A) first,
+  card content only as filtered, reduced embeddings later (Tier B), media never; local skeleton on branch dx, nothing
+  published or installed. Open for you: consent wording and opt-in (incl. asking existing donors), withdrawal policy,
+  tier order, installs, where and when to publish (D-1201-03).
 - **Agent** - Big Instant-Only with session inputs (SM188): go, -0.79% instant on the 732 set and -0.61% on 765
   held-out users vs the release Big Instant-Only (SM99); new best instant model (0.27127 on the Best card). All six
   released models (three sizes, two heads) now gain with session inputs. Top-down write-back (SM189) started 13:44.

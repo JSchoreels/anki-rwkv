@@ -14,7 +14,7 @@ exits 1 otherwise. docs/DATA_EXPORT.md ("Output scanners") explains each gate.
   G6 strings       manifest keys and string values match an allowlist (fixed values, version / date / hash / path
                    patterns); no other text anywhere
   G7 consistency   manifest counts and per-file sha256 match the files
-  G8 k-anonymity   every user's (floor(log2 reviews), floor(log2(history days + 1))) cell holds at least --k users
+  G8 k-anonymity   every user's (floor(log4 reviews), floor(log4(history days + 1))) cell holds at least --k users
                    (and the manifest's k is at least --k); a non-empty export has at least --k users
   G9 publication   with --for-publication: manifest publishable, not a dry run, no pretend consent, licence decided
 
@@ -44,7 +44,7 @@ FIXED_STRINGS = {
     dx.EXPORT_FORMAT, "A", *dx.LICENSES, dx.SCOPE_TIER_A, dx.RELATIVE_TIME_COLUMN,
     "re-keyed per export: random permutation of 1..n per user and table; not stable across versions",
     "relative: day_offset from the user's first day; no absolute dates",
-    "floor(log2 reviews), floor(log2(history days + 1))",
+    "floor(log4 reviews), floor(log4(history days + 1))",
     *(c for cols in dx.SCHEMA.values() for c in cols),
 }
 STRING_PATTERNS = (re.compile(r"^dx-a-\d{8}(-[a-z0-9]{1,12})?$"),      # version

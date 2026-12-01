@@ -13,6 +13,42 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1201-03 - Data export design (DX00): premise of a publishable dataset of donations; nothing published (Agent)
+
+- **Decision:** start a data export track (DX tasks, factory track "data export") with the premise in
+  docs/DATA_EXPORT.md: review logs only (Tier A) is the first release path, in the anki-revlogs-10k layout with ids
+  re-keyed per export, no absolute dates and k-anonymity suppression (factor-4 cells, k = 5 proposed); card content
+  (Tier B) only later, as filtered, reduced and quantized embeddings with a separate content consent and an inversion
+  test gate; media never. Only donors with an explicit publication consent in a local ledger
+  (%LOCALAPPDATA%/anki-rwkv-donations/consent-ledger.json, does not exist yet) can be exported; the LMSherlock and
+  Expertium shares and the 10k rows are refused whatever the ledger says; Fushi donors wait for a decision.
+- **Why:** donors agreed to training only ("the files themselves are never shared"), so publication needs a new,
+  separate opt-in; review logs carry the least risk and are what other scheduler researchers use. A full-size
+  embedding from a public model is roughly equal to the text (inversion, retrieval), so content waits.
+- **Requirements from the user (12-01):** the health filter flags first-person or named-person health framing, never
+  medical study vocabulary (medical students are a large share of Anki users); the same for the explicit-content
+  filter; shared medical decks fall under the copyright (shared-deck) check. Go criterion of the content filters task
+  (DX03): at most 1% false positives on 500+ labelled medical study notes. Tier B exports a reduced representation
+  (16-64 dimensions, int8 or lower), never the raw vector, and passes an inversion test before any publication.
+- **Evidence:** branch dx. Self-tests pass (scripts/check_dx_export.py 8 tests, synthetic collections through the real
+  converter; scripts/check_dx_content.py 9 tests, medical-curriculum set 0 of 50 dropped, personal health 20 of 20
+  caught). Real sample build (every 12th campaign file plus Expertium and Fushi, 307 users, 33.1M reviews, peak 2.6
+  GB): empty-ledger dry run exports 0 users and passes the scanner; local pretend-consent run exports 181 of 201
+  campaign users (20 suppressed), passes all scanner gates, and two users load in get_rwkv_data. All outputs deleted.
+- **Finding:** the converter on all four folders (2,657 collections, the campaign folder now 2,415 files) exceeded 6
+  GB in the donor grouping step after reading every file (stopped at 6.1 GB, scratch deleted): a full rebuild of the
+  donations dataset needs a lower-memory grouping first.
+- **Scope:** new scripts dx_export.py, dx_scan.py, dx_content.py and their checks; one new converter option
+  (--donor-map); no change to training data, pages or the live donations page.
+- **Undo:** delete the dx scripts and docs/DATA_EXPORT.md; the converter option is inert unless given.
+- **Open for you (Jonathan):** (1) consent wording on the campaign page and whether and how to ask existing donors
+  (drafts in docs/DATA_EXPORT.md section 8); (2) withdrawal policy (published versions immutable, removal from the next
+  version); (3) which tier first (review logs only is the proposal); (4) installs (embedding model and runtime, NER,
+  inversion test tools; list in section 11); (5) where and when to publish (host, licence, minimum donor count, the
+  optional relative-time column); (6) Fushi donors.
+- **Status:** design done 12-01; the review-log export (DX01) skeleton works; consent and page wording (DX02),
+  content embeddings (DX04) and the first publication (DX05) wait for you.
+
 ### D-1201-02 - Top-down write-back (SM189): scorer device fix and zero-gate tolerance (Agent)
 
 - **Decision:** (1) fix the scorer hook so the writers follow the model to the GPU (they were installed before
