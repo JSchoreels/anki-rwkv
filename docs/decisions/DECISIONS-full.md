@@ -25,7 +25,10 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
   `<= 1e-6` only on float noise. Writers with real init change LogLoss by up to 0.0017, so the hook is live.
 - **Scope:** SM189 only (branch sm189 edd51709, run tree 37b5561b).
 - **Undo:** set the limit back in sm189_gpu_check.py; the fix has no effect without SM189_WRITERS.
-- **Status:** resumed 14:36 Tue 12-01.
+- **Also:** the first training ticket then exited 127 at once: the launcher ran `env SM179_INPUTS=session -u ...`, and
+  GNU env treats everything after the first assignment as the command. The `-u` options now come first (both input
+  modes checked; the scoring tickets already had that order). Launcher sm189 120fcd6b.
+- **Status:** smoke passed 14:38; training since 14:40 Tue 12-01 (control arm about 120,000 reviews/s).
 
 ### D-1201-01 - Big Instant-Only with session inputs: go (SM188); write-back test follows (SM189) (Agent)
 
