@@ -1,6 +1,6 @@
 # Seed-noise check for the free-change bar (SM191): handoff
 
-Status: LAUNCHED Wed 2026-12-02 08:21 hidden via WMI (outer pid 10560), commit `3a48aa26`, run tree `sm189-run` = `37b5561b` (SM189's, unchanged). GPU smoke PASSED 08:22 (76 s, queue ticket 002002): G1 seed-100000 control training on user 6810 at 81,920 reviews peaked at 6,224 MiB; G2 the new seed changes the master (max weight difference 8.7e-4 after 2 users), and GPU training is NOT bitwise repeatable with the same seed (2.8e-4, about a third of the new-seed difference at that horizon: GPU non-determinism is part of the measured noise); G3 SM189's b-ctl rescored on 3 users equals SM189's rows exactly (0.0). Training `sm191-b-ctl-s1` started 08:22 (ticket 002003). Note: the dry run at 08:20 left one `DRYRUN ticket` line at the top of `gpu/train-*.out` and `gpu/score.out` (cosmetic). Design and rule pre-registered in `design.md` before any score (decision D-1202-01 asked for this check).
+Status: DONE Wed 2026-12-02 11:14 (`SM191 DONE`, report exit 0 = decided). Verdict: the 0.02% free-change bar stands; seed noise N 0.0075%, largest absolute CI bound 0.0120%, 171 GPU minutes. Read-out in `RESULT.md`, tables in `sm191-result.{json,md}`. Remaining for the main session: decision D-1202-01 gets the measured bar, pages. (Earlier status: launched 08:21 via WMI, commit `3a48aa26`.)
 
 ## Done
 
