@@ -56,6 +56,26 @@
   #hist-svg { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   #hist-svg #hist-hit { cursor: crosshair; }
   #hist-read { font-variant-numeric: tabular-nums; min-height: 1.4em; }
+  /* donor-size histogram: one series in the page's accent; dark mode one step deeper (OKLCH L inside the dark band) */
+  #sec-sizes { --c-hist: var(--accent); --c-hist-on: #3a85d6; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #sec-sizes { --c-hist: #3f93ee; --c-hist-on: #5aa7ff; } }
+  :root[data-theme="dark"] #sec-sizes { --c-hist: #3f93ee; --c-hist-on: #5aa7ff; }
+  .sz-sub { margin: 0 0 6px; }
+  .sz-wrap { position: relative; max-width: 760px; }
+  #sizes svg { display: block; overflow: visible; }
+  #sizes .bar { fill: var(--c-hist); }
+  #sizes .bar.on { fill: var(--c-hist-on); }
+  #sizes .hit { fill: transparent; cursor: default; outline: none; }
+  #sizes .hit:focus-visible { stroke: var(--ink); stroke-width: 1.5; }
+  .sz-tip { position: absolute; z-index: 2; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; line-height: 1.4; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sz-tip b { font-size: 14px; }
+  .sz-tip .r { color: var(--muted); }
+  .sz-table { margin-top: 8px; font-size: 14px; }
+  .sz-table summary { cursor: pointer; color: var(--muted); }
+  .sz-table table { border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .sz-table th, .sz-table td { padding: 3px 14px 3px 0; text-align: right; border-bottom: 1px solid var(--line); }
+  .sz-table th:first-child, .sz-table td:first-child { text-align: left; }
+  .sz-table th { font-weight: 600; color: var(--muted); }
   @media (max-width: 700px) {
     .facts { grid-template-columns: minmax(0, 1fr); } .cards .card .v { white-space: normal; }
     /* bars: label and number on one line, the bar full width below */
@@ -118,9 +138,12 @@
     <p>Many collections were shared by <a href="https://www.reddit.com/user/LMSherlock/" target="_blank" rel="noopener">LMSherlock</a>, author of FSRS, and from <a href="https://github.com/Expertium" target="_blank" rel="noopener">Expertium</a>&rsquo;s button-usage survey, and opt-in donations from users of <a href="https://fushi.moe" target="_blank" rel="noopener">Fushi</a>. Thank you!</p>
   </section>
 
-  <section class="panel" id="sec-sizes">
+  <section class="panel" id="sec-sizes" hidden>
     <div class="panel-head"><h2>Donors by size (reviews)</h2></div>
-    <div class="buckets" id="buckets"></div>
+    <p class="muted sz-sub">Donors per half-decade of reviews (log scale: 1&ndash;3, 3&ndash;10, 10&ndash;32, &hellip;). Hover or tab to a column for its numbers.</p>
+    <div class="sz-wrap" id="sizes"></div>
+    <p class="muted" id="sizes-cap"></p>
+    <details class="sz-table"><summary>Table view</summary><table id="sizes-table"><thead><tr><th scope="col">Reviews per donor</th><th scope="col">Donors</th><th scope="col">Share</th></tr></thead><tbody></tbody></table></details>
   </section>
 
   <section class="cards facts" id="facts" aria-label="Received"></section>
@@ -140,7 +163,6 @@
   const pct = (x) => (x >= 10 ? x.toFixed(1) : x >= 1 ? x.toFixed(2) : x.toFixed(3).replace(/0$/, '')) + '%';
   const mill = (n) => (n >= 1e9 ? (n / 1e9).toFixed(2) + ' billion' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 1 : 2) + ' million' : n >= 1e3 ? Math.round(n / 1e3).toLocaleString('en-US') + 'k' : fmt(n));
   const day = (s) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-  const BUCKET = { '1-9,999': 'fewer than 10,000', '10k-49,999': '10,000 to 49,999', '50k-199,999': '50,000 to 199,999', '200k-999,999': '200,000 to 999,999', '1M+': '1 million or more' };
 
   function render(d) {
     const a = d.donations, ds = d.dataset, g = d.goals;
@@ -183,16 +205,8 @@
     }));
     fillEta();
 
-    const b = a.donors_by_reviews, max = Math.max(1, ...Object.values(b));
-    const box = $('buckets');
-    box.replaceChildren();
-    Object.entries(b).forEach(([k, n]) => {
-      const lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = `${BUCKET[k] || k} reviews`;
-      const tr = document.createElement('span'); tr.className = 'track';
-      const bar = document.createElement('i'); bar.style.width = `${(100 * n) / max}%`; tr.append(bar);
-      const num = document.createElement('span'); num.className = 'n'; num.textContent = fmt(n);
-      box.append(lab, num, tr);
-    });
+    SIZES = a.donors_by_reviews_hist ? a : null;
+    renderSizes();
 
     // by source: one stacked bar each for users and reviews (campaign, then LMSherlock)
     const SRC = ['campaign', 'LMSherlock', 'Expertium', 'Fushi'], SRC_NAME = { campaign: 'Donation campaign', LMSherlock: 'LMSherlock', Expertium: 'Expertium', Fushi: 'Fushi' };
@@ -227,6 +241,128 @@
     const gen = (d.inventory_run || d.generated) ? new Date(d.inventory_run || d.generated) : null;
     $('updated').textContent = gen ? `Updated ${gen.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}.` : '';
   }
+
+  // donor-size histogram: half-decade bins on a log x axis, each bin 5+ donors (merged bins drawn at their average per
+  // half-decade, the open top bin one half-decade wide), a median marker, per-column tooltip on hover and keyboard focus
+  let SIZES = null;
+  const compact = (v) => (v >= 1e6 ? +(v / 1e6).toPrecision(2) + 'M' : v >= 1e3 ? +(v / 1e3).toPrecision(2) + 'k' : String(v));
+  const binText = (b) => (b.hi == null ? `${fmt(b.lo)} or more` : b.hi - 1 === b.lo ? fmt(b.lo) : `${fmt(b.lo)} to ${fmt(b.hi - 1)}`);
+  function renderSizes() {
+    const sec = $('sec-sizes');
+    if (!SIZES) { sec.hidden = true; return; }
+    sec.hidden = false;
+    const a = SIZES, H = a.donors_by_reviews_hist, bins = H.bins, per = H.bins_per_decade || 2;
+    const total = bins.reduce((t, b) => t + b.donors, 0) || 1;
+    const share = (n) => `${((100 * n) / total).toFixed(1)}%`;
+    const box = $('sizes');
+    const W = Math.max(280, Math.min(760, box.clientWidth || 760)), narrow = W < 520;
+    const HL = narrow ? 40 : 48, HR = 10, HT = 30, HB = 28, HH = narrow ? 230 : 270;
+    const step = 1 / per, L = (v) => Math.log10(v);
+    const draw = bins.map((b) => {
+      const l0 = L(b.lo), l1 = b.hi == null ? l0 + step : L(b.hi);
+      const w = Math.max(1, Math.round((l1 - l0) / step));  // half-decades spanned (merged bins span 2 or more)
+      return { b, l0, l1, w, dens: b.donors / w };
+    });
+    const lmax = draw[draw.length - 1].l1;
+    const x = (l) => HL + (l / lmax) * (W - HL - HR);
+    const top = Math.max(...draw.map((d) => d.dens));
+    const mag = 10 ** Math.floor(Math.log10(top / 4)), nice = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => top / s <= 4.5);
+    const ymax = Math.ceil(top / nice) * nice;
+    const y = (v) => HH - HB - (v / ymax) * (HH - HT - HB);
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag, attrs, text) => {
+      const e = document.createElementNS(NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+      if (text != null) e.textContent = text;
+      return e;
+    };
+    const svg = el('svg', { viewBox: `0 0 ${W} ${HH}`, width: W, height: HH, role: 'group',
+      'aria-label': `Histogram of donors by reviews per donor, ${bins.length} bins on a log scale; the table view below lists every bin` });
+    for (let v = 0; v <= ymax + 1e-9; v += nice) {  // recessive hairline grid and y ticks
+      svg.append(el('line', { x1: HL, x2: W - HR, y1: y(v), y2: y(v), stroke: v ? 'var(--grid)' : 'var(--line)', 'stroke-width': 1 }));
+      svg.append(el('text', { x: HL - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--muted)' }, fmt(v)));
+    }
+    for (let d = 0; d <= Math.floor(lmax + 1e-9); d++) {  // decade ticks: 1, 10, 100, 1k, ...
+      svg.append(el('line', { x1: x(d), x2: x(d), y1: HH - HB, y2: HH - HB + 4, stroke: 'var(--line)' }));
+      svg.append(el('text', { x: x(d), y: HH - HB + 18, 'text-anchor': d === 0 ? 'start' : 'middle', 'font-size': 12, fill: 'var(--muted)' }, compact(10 ** d)));
+    }
+    const bars = [], hits = [];
+    const tip = document.createElement('div'); tip.className = 'sz-tip'; tip.hidden = true;
+    tip.setAttribute('role', 'status');
+    const show = (i, ev) => {
+      const d = draw[i];
+      bars.forEach((r, k) => r.classList.toggle('on', k === i));
+      const v = document.createElement('b'); v.textContent = `${fmt(d.b.donors)} donors`;
+      const s2 = document.createElement('div'); s2.textContent = `${share(d.b.donors)} of donors`;
+      const r = document.createElement('div'); r.className = 'r'; r.textContent = `${binText(d.b)} reviews`;
+      tip.replaceChildren(v, s2, r);
+      if (d.w > 1) {
+        const m = document.createElement('div'); m.className = 'r'; m.textContent = 'merged bin (drawn per half-decade)'; tip.append(m);
+      }
+      tip.hidden = false;
+      const bw = box.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+      const sc = bw.width / W;
+      let px = ev && ev.clientX != null ? ev.clientX - bw.left + 12 : ((x(d.l0) + x(d.l1)) / 2) * sc - tw / 2;
+      let py = ev && ev.clientY != null ? ev.clientY - bw.top - th - 10 : y(d.dens) * sc - th - 10;
+      px = Math.max(0, Math.min(bw.width - tw, px)); py = Math.max(-th, py);
+      tip.style.left = `${px}px`; tip.style.top = `${py}px`;
+    };
+    const hide = () => { tip.hidden = true; bars.forEach((r) => r.classList.remove('on')); };
+    draw.forEach((d, i) => {
+      const x0 = x(d.l0) + 1, x1 = x(d.l1) - 1, yb = HH - HB, yt = y(d.dens);
+      const r = Math.max(0, Math.min(4, (x1 - x0) / 2, yb - yt));
+      const path = `M${x0},${yb}V${yt + r}Q${x0},${yt} ${x0 + r},${yt}H${x1 - r}Q${x1},${yt} ${x1},${yt + r}V${yb}Z`;
+      const bar = el('path', { d: path, class: 'bar' });
+      bars.push(bar); svg.append(bar);
+    });
+    // median marker: thin vertical rule with a short direct label (aggregate, rounded to 2 significant figures)
+    const med = H.median_reviews;
+    let mx = null;
+    if (med) {
+      mx = x(L(med));
+      svg.append(el('line', { x1: mx, x2: mx, y1: HT - 10, y2: HH - HB, stroke: 'var(--ink)', 'stroke-width': 1.5 }));
+      const lab = `median ${compact(med)} reviews`, right = mx + 6 + lab.length * 6.6 < W - HR;
+      svg.append(el('text', { x: right ? mx + 6 : mx - 6, y: HT - 2, 'text-anchor': right ? 'start' : 'end', 'font-size': 12, 'font-weight': 600, fill: 'var(--ink)' }, lab));
+    }
+    // one selective value label: the tallest column, unless the median rule runs through it
+    const pk = draw.reduce((b, d, i) => (d.dens > draw[b].dens ? i : b), 0), pcx = (x(draw[pk].l0) + x(draw[pk].l1)) / 2;
+    const ptxt = fmt(draw[pk].b.donors);
+    if (mx == null || Math.abs(mx - pcx) > ptxt.length * 3.6 + 6) {
+      svg.append(el('text', { x: pcx, y: y(draw[pk].dens) - 6, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--muted)' }, ptxt));
+    }
+    draw.forEach((d, i) => {  // hit targets: the whole column of the bin, above the marks
+      const hit = el('rect', { x: x(d.l0), y: HT, width: Math.max(1, x(d.l1) - x(d.l0)), height: HH - HB - HT, class: 'hit',
+        tabindex: 0, role: 'img', 'aria-label': `${binText(d.b)} reviews: ${fmt(d.b.donors)} donors, ${share(d.b.donors)}` });
+      hit.addEventListener('pointerenter', (ev) => show(i, ev));
+      hit.addEventListener('pointermove', (ev) => show(i, ev));
+      hit.addEventListener('pointerleave', hide);
+      hit.addEventListener('focus', () => show(i, null));
+      hit.addEventListener('blur', hide);
+      hit.addEventListener('keydown', (ev) => {
+        const k = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : -1;
+        if (k >= 0 && k < hits.length) { ev.preventDefault(); hits[k].focus(); }
+        if (ev.key === 'Escape') hide();
+      });
+      hits.push(hit); svg.append(hit);
+    });
+    box.replaceChildren(svg, tip);
+
+    const ten = a.donors_10k_plus_reviews, merged = draw.filter((d) => d.w > 1).map((d) => d.b);
+    const tail = bins[bins.length - 1];
+    $('sizes-cap').textContent = [
+      med ? `Median donor: about ${fmt(med)} reviews.` : '',
+      ten != null ? `${share(ten)} of donors have 10,000 or more reviews (${fmt(ten)} of ${fmt(total)}).` : '',
+      `For privacy every bin holds at least 5 donors: sparse bins are merged into a neighbour${merged.length ? ` (here ${merged.map((b) => `${binText(b)} reviews`).join(', ')}, drawn at ${merged.length > 1 ? 'their' : 'its'} average height per half-decade)` : ''}, and the last bin is open-ended (${binText(tail)} reviews).`,
+    ].filter(Boolean).join(' ');
+    $('sizes-table').tBodies[0].replaceChildren(...bins.map((b) => {
+      const tr = document.createElement('tr');
+      [`${binText(b)}`, fmt(b.donors), share(b.donors)].forEach((t, k) => {
+        const c = document.createElement(k ? 'td' : 'th'); if (!k) c.scope = 'row'; c.textContent = t; tr.append(c);
+      });
+      return tr;
+    }));
+  }
+  window.addEventListener('resize', () => { if (SIZES) renderSizes(); });
 
   const short = (n) => (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(Math.round(n)));
   // progress chart with zoom: preset ranges, drag across the plot to zoom into a window, double-click (or All) to reset;

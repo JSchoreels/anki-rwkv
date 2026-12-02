@@ -13,8 +13,8 @@ time (campaign: the local creation time; Fushi: the upload time of the feed stat
 Expertium shares: the first day). A review counts from the earliest-arriving file holding it, a donor from its first
 file with reviews.
 
-Privacy: the json keeps only whitelisted aggregate fields (counts, date range, donor sizes as buckets) plus the goals
-block, and no file name of the folders. History points sit on a 15-minute grid and each adds at least 5 donors
+Privacy: the json keeps only whitelisted aggregate fields (counts, date range, donor sizes as histogram bins of 5+
+donors with a rounded median) plus the goals block, and no file name of the folders. History points sit on a 15-minute grid and each adds at least 5 donors
 (bins merged forward until 5 new donors arrived), so no single donor's reviews can be read from a step; the totals of
 donations.json are those of the last point (the files that arrived before it) and only change when a new point is
 added. Points already published are kept as they are (a late file counts in the next point); --rebuild-history
@@ -136,11 +136,12 @@ DATASET = {
 }
 EVAL_SET = {"users": 732, "reviews": 30_500_000}  # our standard 732-user evaluation set, about 30.5M reviews
 
-# aggregate fields of donor_inventory.py that may be published (no names, no ids, donor sizes as buckets only)
+# aggregate fields of donor_inventory.py that may be published (no names, no ids, donor sizes as histogram bins of
+# 5+ donors only; donors_by_reviews_hist is built by donor_size_hist from the aggregate's donors_by_reviews_log)
 AGG_KEYS = (
     "files", "collections", "errors", "exact_duplicates", "mostly_contained", "donors_estimated",
     "reviews_raw_sum", "reviews_unique", "donors_with_reviews", "collections_without_review_history",
-    "donors_10k_plus_reviews", "first_review", "last_review", "donors_by_reviews",
+    "donors_10k_plus_reviews", "first_review", "last_review", "donors_by_reviews_hist",
     "reviews_by_source", "donors_by_source",
     "reviews_after_review_dedup",  # reviews_unique minus review-level duplicates (scripts/review_dedup.py, DQ06)
 )
@@ -150,7 +151,76 @@ SOURCES = ("campaign", "LMSherlock", "Expertium", "Fushi")  # public label per D
 GENERIC = {"anki", "collection", "collections", "export", "backup", "colpkg", "apkg", "anki2", "anki21", "revlog",
            "review", "reviews", "history", "deck", "decks", "data", "dataset",
            "current"}  # "current": common in file names, and part of a fixed milestone name
-BUCKETS = ("1-9,999", "10k-49,999", "50k-199,999", "200k-999,999", "1M+")
+# donor-size histogram (user 12-02): half-decade bins on a log axis (edges round(10 ** (k / 2)): 1, 3, 10, 32, ...,
+# 10,000, 31,623, 100,000, ...); every published bin holds 5+ donors (sparse tail bins merged into their neighbour,
+# the first bin always starts at 1 review and the last one is open-ended, so no exact minimum or maximum shows); the
+# median is rounded to 2 significant figures
+HIST_KEYS = {"bins_per_decade", "bins", "median_reviews"}
+HIST_BIN_KEYS = {"lo", "hi", "donors"}
+MIN_DONORS_PER_BIN = 5
+
+
+def round_sig(x, sig=2):
+    return int(round(x, sig - 1 - int(math.floor(math.log10(abs(x)))))) if x else 0
+
+
+def donor_size_hist(counts, median, per_decade=2):
+    """Published histogram from the aggregate's per-bin counts: [{lo, hi, donors}] with hi exclusive (None = open)."""
+    edge = lambda k: round(10 ** (k / per_decade))  # noqa: E731  (donations_incremental.log_edge, without numpy)
+    bins = [{"lo": edge(k), "hi": edge(k + 1), "donors": int(n)} for k, n in enumerate(counts)]
+
+    def merge(i, j):  # bins i < j adjacent: j absorbs i
+        lo, hi = min(i, j), max(i, j)
+        bins[lo:hi + 1] = [{"lo": bins[lo]["lo"], "hi": bins[hi]["hi"], "donors": bins[lo]["donors"] + bins[hi]["donors"]}]
+
+    while len(bins) > 1 and bins[0]["donors"] < MIN_DONORS_PER_BIN:  # low tail
+        merge(0, 1)
+    while len(bins) > 1 and bins[-1]["donors"] < MIN_DONORS_PER_BIN:  # high tail
+        merge(len(bins) - 2, len(bins) - 1)
+    while True:  # a sparse bin inside: merge it into its smaller neighbour
+        sparse = [i for i, b in enumerate(bins) if b["donors"] < MIN_DONORS_PER_BIN]
+        if not sparse or len(bins) == 1:
+            break
+        i = sparse[0]
+        merge(i, i - 1 if bins[i - 1]["donors"] <= bins[i + 1]["donors"] else i + 1)
+    if bins:
+        bins[0]["lo"], bins[-1]["hi"] = 1, None
+    return {"bins_per_decade": per_decade, "bins": bins,
+            "median_reviews": round_sig(median) if median else None}
+
+
+def hist_problems(h, donors):
+    """Privacy rules of the donor-size histogram: fixed keys, 5+ donors per bin, contiguous bins on the half-decade
+    grid from 1 review to an open end, bins summing to donors_with_reviews, a median of 2 significant figures."""
+    if not isinstance(h, dict) or set(h) != HIST_KEYS:
+        return ["donor histogram: unexpected keys"]
+    probs = []
+    per, bins = h["bins_per_decade"], h["bins"]
+    if per != 2 or not isinstance(bins, list) or not bins:
+        return ["donor histogram: unexpected bin grid"]
+    grid = {round(10 ** (k / per)) for k in range(0, 40)}
+    for i, b in enumerate(bins):
+        if not isinstance(b, dict) or set(b) != HIST_BIN_KEYS:
+            probs.append(f"donor histogram bin {i}: unexpected keys")
+            continue
+        if not isinstance(b["donors"], int) or b["donors"] < MIN_DONORS_PER_BIN:
+            probs.append(f"donor histogram bin {i}: fewer than {MIN_DONORS_PER_BIN} donors")
+        if b["lo"] not in grid or (b["hi"] is not None and (b["hi"] not in grid or b["hi"] <= b["lo"])):
+            probs.append(f"donor histogram bin {i}: edges off the grid")
+        if i and isinstance(bins[i - 1], dict) and bins[i - 1].get("hi") != b["lo"]:
+            probs.append(f"donor histogram bin {i}: not contiguous")
+    if probs:
+        return probs
+    if bins[0]["lo"] != 1 or bins[-1]["hi"] is not None:
+        probs.append("donor histogram: the first bin must start at 1 and the last one must be open")
+    if any(b["hi"] is None for b in bins[:-1]):
+        probs.append("donor histogram: an open bin before the last one")
+    if sum(b["donors"] for b in bins) != donors:
+        probs.append("donor histogram: bins do not sum to donors_with_reviews")
+    m = h["median_reviews"]
+    if m is not None and (not isinstance(m, int) or m <= 0 or round_sig(m) != m):
+        probs.append("donor histogram: median not rounded to 2 significant figures")
+    return probs
 
 
 def _folders(folders):
@@ -224,7 +294,8 @@ def goals_block(agg):
 
 def build(agg, fp, inventory_run):
     pub = {k: agg[k] for k in AGG_KEYS if k in agg}
-    pub["donors_by_reviews"] = {b: int(agg.get("donors_by_reviews", {}).get(b, 0)) for b in BUCKETS}
+    if "donors_by_reviews_log" in agg:
+        pub["donors_by_reviews_hist"] = donor_size_hist(agg["donors_by_reviews_log"], agg.get("reviews_per_donor_median"))
     return {
         "generated": datetime.now().isoformat(timespec="minutes"),
         "inventory_run": inventory_run,
@@ -244,8 +315,8 @@ def privacy_problems(doc, folder):
     for key in ("reviews_by_source", "donors_by_source"):
         if set(doc.get("donations", {}).get(key, {})) - set(SOURCES):
             probs.append(f"unexpected {key} labels")
-    if set(doc.get("donations", {}).get("donors_by_reviews", {})) - set(BUCKETS):
-        probs.append("unexpected donor buckets")
+    if "donors_by_reviews_hist" in doc.get("donations", {}):
+        probs += hist_problems(doc["donations"]["donors_by_reviews_hist"], doc["donations"].get("donors_with_reviews"))
     # string values only (keys are fixed field names); generic words that any file name may contain are skipped
     strings = []
 

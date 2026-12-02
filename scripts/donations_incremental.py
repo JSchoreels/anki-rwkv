@@ -945,13 +945,48 @@ def aggregate(cols, groups, n_dup, n_contained, merged, copies, dedup_total, ded
         "last_review": max((r["last_review"] for r in ok if r.get("last_review")), default=None),
         "reviews_by_source": src_reviews,
         "donors_by_source": src_donors,
-        "donors_by_reviews": {
-            label: sum(1 for c in group_reviews.values() if lo <= c < hi)
-            for label, lo, hi in (("1-9,999", 1, 10_000), ("10k-49,999", 10_000, 50_000),
-                                  ("50k-199,999", 50_000, 200_000), ("200k-999,999", 200_000, 1_000_000),
-                                  ("1M+", 1_000_000, 10**12))
-        },
+        # donor sizes for the page's histogram: donors per half-decade bin (publish_donations_page merges sparse
+        # bins and rounds the median before anything is published)
+        "donors_by_reviews_log": log_bin_counts(group_reviews.values()),
+        "reviews_per_donor_median": median_positive(group_reviews.values()),
     }
+
+
+LOG_BINS_PER_DECADE = 2  # half-decade bins: edges 1, 3, 10, 32, 100, 316, 1,000, 3,162, 10,000, 31,623, ...
+
+
+def log_edge(k, per_decade=LOG_BINS_PER_DECADE):
+    """Lower edge of log bin k in reviews: round(10 ** (k / per_decade)), so bins are exact on integers."""
+    return round(10 ** (k / per_decade))
+
+
+def log_bin_index(c, per_decade=LOG_BINS_PER_DECADE):
+    """The bin k with log_edge(k) <= c < log_edge(k + 1), for c >= 1."""
+    k = max(0, int(math.floor(math.log10(c) * per_decade)))
+    while k > 0 and c < log_edge(k, per_decade):
+        k -= 1
+    while c >= log_edge(k + 1, per_decade):
+        k += 1
+    return k
+
+
+def log_bin_counts(sizes, per_decade=LOG_BINS_PER_DECADE):
+    """Donors (sizes > 0) per log bin: a list indexed by k, up to the last non-empty bin."""
+    counts = []
+    for c in sizes:
+        if c > 0:
+            k = log_bin_index(c, per_decade)
+            counts += [0] * (k + 1 - len(counts))
+            counts[k] += 1
+    return counts
+
+
+def median_positive(sizes):
+    s = sorted(c for c in sizes if c > 0)
+    if not s:
+        return None
+    m = len(s) // 2
+    return float(s[m]) if len(s) % 2 else (s[m - 1] + s[m]) / 2
 
 
 def donor_arrivals(cols, groups):
