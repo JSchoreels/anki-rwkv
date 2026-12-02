@@ -13,6 +13,22 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1202-11 - Donation folders hold the revlog-only copies; originals move to a Collection Archive (You)
+
+- **Decision:** user 12-02: "maybe we can keep in the main folder incoming only the revlogs and move the colpkg in
+  another folder 'collection archive'". Choices: the main folders hold the revlog-only copies under the original
+  names (the add-on's .revlog uploads stay); the archive is D:/Dropbox/Collection Archive; applies to Anki Data,
+  Jarrett User Collections and Expertium Survey Collections; the Fushi folder stays as it is (the sync writes there).
+  New arrivals are conformed, their original moved to the archive and the copy placed under the same name.
+- **Scope of the rule change:** those three folders are no longer read-only for this one purpose (move a verified
+  original into the archive, place its verified copy); nothing is deleted; originals' bytes never change.
+- **Opt-out and duplicates (user question):** copies keep file names and times, the random donor collection id and
+  the Fushi donor id; a private manifest maps original, archive path, input and output SHA-256; review ids are
+  exact answer times, so a re-sent collection matches its copy; review dedup uses review ids, card ids and times,
+  all kept (dedup counts identical on copies).
+- **Status:** being built (branch donations-archive), then applied with before/after hash and totals checks.
+- **Undo:** move the originals back from the archive (manifest).
+
 ### D-1202-10 - obezag's free inputs (SM193): no go for both; creation-time inputs (SM194) next (Agent)
 
 - **Decision:** the wider clock (obezag's v2-xa: time since the note's, deck's and preset's last answer) gives

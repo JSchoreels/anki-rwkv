@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-02
 
+- **You** - Donation folders (Anki Data, Jarrett, Expertium) hold the revlog-only copies under the original names;
+  the full collections move to D:/Dropbox/Collection Archive; Fushi unchanged; nothing deleted.
 - **Agent** - obezag's free inputs (SM193): no go. Wider clock -0.009% (seed-noise size, bar 0.02%), card history
   summaries +0.002%. Next: his creation-time inputs (SM194) and the DQ07 scoring check.
 - **Agent** - Revlog-only copies live (D-1202-05 done): all 3,506 donations conformed and checked, review data
