@@ -1,0 +1,198 @@
+{
+ "seeds": {
+  "orig": 2025,
+  "s1": 100000,
+  "s2": 200000
+ },
+ "seed_controls": [
+  "random.Random(seed): phase A users (first 500 of the shuffled 5,000-user gate pool) and phase B order",
+  "prepare(seed = seed + user [+ 10,000 in phase B]) in the loader: random ID encodings and day-offset baselines",
+  "torch.manual_seed(seed) in the trainer process: dropout masks (no new parameters in the control arm)"
+ ],
+ "not_seeded": "GPU kernel non-determinism (atomics), if any: measured by the GPU smoke (same seed twice)",
+ "C0": {
+  "run_tree_head": "37b5561bce242e1eecec0bb0b1b01263a087b2db",
+  "run_tree_dirty": false,
+  "bctl_status": "complete",
+  "bctl_commit": "37b5561bce242e1eecec0bb0b1b01263a087b2db",
+  "bctl_dirty": false,
+  "bctl_args_match": true,
+  "bctl_base_sha_ok": true,
+  "bctl_inputs": "session",
+  "bctl_master_sha_ok": true,
+  "bctl_reviews": 222527100,
+  "bctl_users": 5500,
+  "base_sha_ok": true,
+  "ok": true
+ },
+ "C1": {
+  "frame_seconds": 207,
+  "pool_users": 5000,
+  "seeds": {
+   "orig": {
+    "seed": 2025,
+    "phase_a": 500,
+    "phase_b": 5000,
+    "phase_a_sha": "203d5f17e87c7ffd",
+    "phase_b_sha": "4fef4413a054d827",
+    "phase_a_first5": [
+     1862,
+     5944,
+     9348,
+     7236,
+     5886
+    ],
+    "phase_b_first5": [
+     5100,
+     5234,
+     1220,
+     9523,
+     8707
+    ],
+    "max_reviews_ok": true,
+    "batch_seed_ok": true,
+    "predicted_users": 5500,
+    "predicted_reviews": 222527100,
+    "phase_a_overlap_with_orig": 500,
+    "phase_b_same_set_as_orig": true,
+    "phase_b_same_order_as_orig": true
+   },
+   "s1": {
+    "seed": 100000,
+    "phase_a": 500,
+    "phase_b": 5000,
+    "phase_a_sha": "db2c01ce31c71f8b",
+    "phase_b_sha": "283dc9198b1c268c",
+    "phase_a_first5": [
+     3897,
+     7721,
+     7212,
+     8256,
+     8344
+    ],
+    "phase_b_first5": [
+     5968,
+     8215,
+     3861,
+     5037,
+     9682
+    ],
+    "max_reviews_ok": true,
+    "batch_seed_ok": true,
+    "predicted_users": 5500,
+    "predicted_reviews": 222380854,
+    "phase_a_overlap_with_orig": 46,
+    "phase_b_same_set_as_orig": true,
+    "phase_b_same_order_as_orig": false
+   },
+   "s2": {
+    "seed": 200000,
+    "phase_a": 500,
+    "phase_b": 5000,
+    "phase_a_sha": "dca9074cc028bfe1",
+    "phase_b_sha": "258e6bef01d50ae6",
+    "phase_a_first5": [
+     5424,
+     3713,
+     9191,
+     9836,
+     7425
+    ],
+    "phase_b_first5": [
+     4528,
+     6762,
+     984,
+     9358,
+     5006
+    ],
+    "max_reviews_ok": true,
+    "batch_seed_ok": true,
+    "predicted_users": 5500,
+    "predicted_reviews": 222497576,
+    "phase_a_overlap_with_orig": 47,
+    "phase_b_same_set_as_orig": true,
+    "phase_b_same_order_as_orig": false
+   }
+  },
+  "orig_reproduces_bctl": true,
+  "ok": true
+ },
+ "C2": {
+  "users": [
+   1862,
+   5944
+  ],
+  "cap": 3000,
+  "random_columns": 68,
+  "per_user": {
+   "1862": {
+    "rows": 5171,
+    "width": 98,
+    "raw_columns": 30,
+    "orig_twice_bitwise": true,
+    "s1": {
+     "structure_labels_identical": true,
+     "changed_columns": 54,
+     "changed_only_random_columns": true,
+     "raw_columns_identical": true
+    },
+    "s2": {
+     "structure_labels_identical": true,
+     "changed_columns": 56,
+     "changed_only_random_columns": true,
+     "raw_columns_identical": true
+    }
+   },
+   "5944": {
+    "rows": 5251,
+    "width": 98,
+    "raw_columns": 30,
+    "orig_twice_bitwise": true,
+    "s1": {
+     "structure_labels_identical": true,
+     "changed_columns": 57,
+     "changed_only_random_columns": true,
+     "raw_columns_identical": true
+    },
+    "s2": {
+     "structure_labels_identical": true,
+     "changed_columns": 61,
+     "changed_only_random_columns": true,
+     "raw_columns_identical": true
+    }
+   }
+  },
+  "ok": true
+ },
+ "C3": {
+  "user": 1862,
+  "cap": 600,
+  "init_identical_across_seeds": true,
+  "writers": null,
+  "dropout_modules": 17,
+  "train_same_seed_identical": true,
+  "train_other_seed_max_abs": 1.9104857444763184,
+  "eval_across_seeds_identical": true,
+  "ok": true
+ },
+ "C4": {
+  "orig": {
+   "exit": 0,
+   "status": "smoke",
+   "seed": 2025,
+   "steps": 2,
+   "master_sha256": "e4d4e1b6593aa0574809e58dc3378fce0b229ee0b0ec6c59f18e0927b5b509e0"
+  },
+  "s1": {
+   "exit": 0,
+   "status": "smoke",
+   "seed": 100000,
+   "steps": 2,
+   "master_sha256": "02c751e46907155f16db462a4af98b2036566a4472fe4fc785519df3259135d0"
+  },
+  "user": 1862,
+  "ok": true
+ },
+ "all_ok": true,
+ "seconds": 230
+}
