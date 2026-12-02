@@ -145,7 +145,31 @@ Kept only in files that arrive with them (the Fushi app exports), because they d
 - **Conformer file names:** the conformed copy keeps the input's file name and its creation and modification times (`x.apkg` stays `x.apkg` with a collection package inside; a bare `.anki2` / `.anki21` SQLite file stays a bare SQLite file; a `.zip` of packages stays a `.zip` of conformed packages; a `.revlog` research export is copied unchanged, it holds only ids and numbers). The inventory dates uploads by file creation time and identifies Fushi donors by file stem, so this keeps every downstream rule unchanged.
 - The export never contains media files, a non-empty media map, or any other zip member.
 
-## Differences found on 2026-12-02 (checklist for the two PRs)
+## Where the three exporters stand (2026-12-02, afternoon)
+
+The Mac-side PRs landed while this rule set was written: fork origin/main `7843521f7` ("Never include card text in campaign uploads") and add-on main `854cd4aeaf` (#665, "Upload review history only"). They took two different routes:
+
+| | Add-on (#665) | Fork (`7843521f7`) | Conformer (`revlog-only-v1`) |
+|---|---|---|---|
+| File | Anki's research dataset (`anki.stats_pb2.Dataset`, a `.revlog` file), filtered to the selected cards | `.colpkg` collection | collection package, same schema as the input |
+| Note fields, sort field, checksum, tags, GUID | not in the format | blanked / empty checksum / cleared / note id | same as fork |
+| Templates, CSS, LaTeX | not in the format | cleared | cleared |
+| Note type, field, template names | not in the format | **kept** | renamed (`Notetype <id>`, `Field <n>`, `Card <n>`) |
+| Deck and preset names | not in the format | `Deck <id>` / `Preset <id>`; missing levels named after the deck itself | same, missing levels shared (see below) |
+| Card scheduling state (type, queue, due, ivl, factor, reps, lapses, left, odue, FSRS memory state) | **not in the format** | kept | kept |
+| Preset options | **not in the format** (preset id only) | kept, `other` whitelist | kept, same whitelist, plus `new_card_gather_field` emptied |
+| Filtered decks | not in the format (home deck only) | kept, searches emptied | same |
+| Note type structure | note type id and template number only from Anki 26.11 | kept | kept |
+| Day boundaries | `next_day_at` only | `crt` + `creationOffset` (no `rollover`) | `crt` + whitelisted scheduling config incl. `rollover` |
+| Deleted-card revlog rows | dropped | dropped | kept when the whole collection is shared |
+| Rules marker | none | none | `donationCampaignRules` |
+
+So the add-on's research dataset is revlog-only by construction (it is a strict subset of `revlog-only-v1`: no text, no names), and `scripts/check_revlog_only.py` accepts `.revlog` files as they are. The fork's collection export is close to `revlog-only-v1`; it fails the checker today on the kept note type / field / template names, the missing config whitelist and rules marker. Open decisions for the user, so all three apply the same rules:
+
+1. **One format or two:** either the fork also uploads the research dataset (simplest, smallest, but loses card scheduling state, preset options, filtered decks and day settings other than `next_day_at`), or the add-on goes back to a collection export that follows `revlog-only-v1`, or both formats stay accepted (research dataset = minimal profile, collection = full profile).
+2. **Names:** the fork keeps note type, field and template names on purpose; this rule set renames them (they are free text that can name or contain third-party material). If the user keeps them, `revlog-only-v2` drops the rename rules and the checker accepts any names there.
+
+## Differences found on 2026-12-02 morning (checklist for a collection export)
 
 Sources: add-on main `eada89b8df` (`campaign/export.py`, `campaign/sharing.py`), fork origin/main `2203e04bc` (`rslib/src/import_export/campaign.rs`).
 
