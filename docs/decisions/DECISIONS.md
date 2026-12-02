@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-02
 
+- **Agent** - obezag's creation-time inputs (SM194): no go (-0.0075% and -0.005%, bar 0.02%); DQ07 needs no fix.
+  obezag's inputs give at most about 0.01% on our base. Next: write-back on Small (SM195) overnight.
 - **You** - Donation folders (Anki Data, Jarrett, Expertium) hold the revlog-only copies under the original names;
   the full collections move to D:/Dropbox/Collection Archive; Fushi unchanged; nothing deleted.
 - **Agent** - obezag's free inputs (SM193): no go. Wider clock -0.009% (seed-noise size, bar 0.02%), card history

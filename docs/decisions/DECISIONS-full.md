@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1202-12 - obezag's creation-time inputs (SM194): no go; DQ07 needs no fix; write-back on Small (SM195) next (Agent)
+
+- **Decision:** creation delay + batch flag (obezag's v2-xab, v2-xabdf batch part) -0.0075% on the 732 set,
+  -0.0068% decisive, -0.0076% at T24, -0.0055% on existing cards; siblings (v2-xabd) about -0.005%. CIs below 0 but
+  about a third of the 0.02% free bar: no go. The premade-deck part is not testable leak-free on this dataset.
+  Together with SM193, obezag's input ideas each give at most about 0.01% on our base (which already has show-time
+  intervals and session inputs); the remaining items of his list are not worth GPU time now.
+- **DQ07:** separate ID codes at scoring change nothing (-0.0015%); the scorer matches training; no fix.
+- **Next:** top-down write-back on Small (SM195), two-head (curve and instant) and, if it fits, Instant-Only, at the
+  0.05% costed bar, overnight.
+- **Undo:** none (screens). Branch sm194.
+
 ### D-1202-11 - Donation folders hold the revlog-only copies; originals move to a Collection Archive (You)
 
 - **Decision:** user 12-02: "maybe we can keep in the main folder incoming only the revlogs and move the colpkg in

@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T20:14:17+01:00",
- "updated": "2026-12-02 20:14",
- "material": "e9cedff134727bc6",
- "summary": "idle, finished 002053",
+ "generated_at": "2026-12-02T20:17:15+01:00",
+ "updated": "2026-12-02 20:17",
+ "material": "75f73189d2252daa",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -792,12 +792,11 @@
    "kind": "gpu",
    "minutes": 210,
    "what": "obezag&rsquo;s creation-time inputs (SM194): card and note creation times (from the dataset&rsquo;s -id export, joined exactly for all 10,000 users) on the six-layer Tiny Instant-Only with session inputs (SM183), against the write-back test&rsquo;s control (SM189): (C) delay from card creation to its first show and a batch flag for notes created within 10 ms of another (his v2-xab and the batch part of v2-xabdf); (S) siblings: how many of the note&rsquo;s cards exist, this card&rsquo;s creation rank, one-creation-event flag (his v2-xabd). Deck creation left out: the dataset&rsquo;s deck is the final one, created after the review in 16% of cases (a leak). Plus a scoring-only check of DQ07 (deleted cards&rsquo; note IDs)",
-   "when": "Launched 16:47 Wed 12-02 after CPU proofs and a GPU smoke; DQ07 check about 17:12, done about 20:30 (20:00-21:30; about 3.5 GPU hours, cap 5)",
+   "when": "Launched 16:47 Wed 12-02; done 20:15 (206 GPU minutes): no go for both arms (gains about a third of the bar); DQ07: no scorer fix needed",
    "decides": "Go per arm (both free: ids are creation times the fork already has) if instant LogLoss improves by at least 0.02% with CI below 0 on the 732 set and decisive users at REF, the 732 set at T24 and existing cards only; DQ07: a scorer fix if int64 IDs improve the score by at least 0.02%",
-   "state": "partial",
+   "state": "done",
    "started_at": "2026-12-02T16:47+01:00",
-   "ended": "20:13",
-   "ended_at": "2026-12-02T20:13:48+01:00"
+   "ended_at": "2026-12-02T20:15+01:00"
   },
   {
    "id": "SM193",
@@ -4248,6 +4247,52 @@
   }
  ],
  "results": [
+  {
+   "date": "12-02",
+   "kind": "gpu",
+   "id": "SM194",
+   "track": "small model",
+   "name": "obezag&rsquo;s creation-time inputs (SM194): card and note creation times (from the dataset&rsquo;s -id export, joined exactly for all 10,000 users) on the six-layer Tiny Instant-Only with session inputs (SM183), against the write-back test&rsquo;s control (SM189): (C) delay from card creation to its first show plus a batch flag (his v2-xab and the batch part of v2-xabdf); (S) siblings created so far, creation rank, one-event flag (his v2-xabd); plus a scoring-only check of DQ07 (deleted cards&rsquo; note IDs)",
+   "eval": "GPU, about 3.4 hours; 732 set (723 users) and 761 decisive users at REF, 732 set at T24, existing cards only (708 users); instant head, paired user bootstrap 95%; free bar 0.02%.",
+   "fork": "Nothing changed in the fork",
+   "takeaway": "<strong>No go for both: real but small.</strong> Creation inputs &minus;0.0075% (732 set), &minus;0.0068% (decisive), &minus;0.0076% (T24), &minus;0.0055% on existing cards; siblings about &minus;0.005%. Every CI is below 0, but the gains are about a third of the 0.02% bar and close to the seed noise (0.0075%). DQ07: scoring with separate ID codes changes nothing (&minus;0.0015%), so the scorer needs no fix; the fork cannot have the collision.",
+   "inputs": "show-time",
+   "started_at": "2026-12-02T16:47+01:00",
+   "ended_at": "2026-12-02T20:15+01:00",
+   "gpu_minutes": 206,
+   "detail": {
+    "verdict": "No go for creation inputs (v2-xab, v2-xabdf batch part) and siblings (v2-xabd) at the 0.02% bar. The report marked both pending (a user-count technicality being checked); the point values are far from the bar either way. Branch sm194.",
+    "table": {
+     "head": [
+      "Arm",
+      "732 set, REF [95% CI]",
+      "761 decisive users, REF [95% CI]",
+      "732 set, T24 [95% CI]",
+      "Existing cards, 732 set [95% CI]"
+     ],
+     "rows": [
+      [
+       "Creation delay + batch flag",
+       "&minus;0.0075% [&minus;0.0105, &minus;0.0048]",
+       "&minus;0.0068% [&minus;0.0095, &minus;0.0041]",
+       "&minus;0.0076% [&minus;0.0105, &minus;0.0049]",
+       "&minus;0.0055% [&minus;0.0088, &minus;0.0024]"
+      ],
+      [
+       "Siblings",
+       "&minus;0.0051% [&minus;0.0089, &minus;0.0013]",
+       "&minus;0.0047% [&minus;0.0083, &minus;0.0011]",
+       "&minus;0.0053% [&minus;0.0092, &minus;0.0014]",
+       "&minus;0.0072% [&minus;0.0120, &minus;0.0024]"
+      ]
+     ]
+    },
+    "notes": [
+     "The premade-deck part of v2-xabdf was left out: the dataset keeps only each card&rsquo;s final deck, created after the review in 16% of cases, so it would leak later moves.",
+     "DQ07: deleted cards fall into note groups of up to 64 that then share one ID code; the model was trained the same way. Separate ID codes: &minus;0.0015% [&minus;0.0034, +0.0006]; one note per deleted card: +0.031% (worse, since the model never saw it)."
+    ]
+   }
+  },
   {
    "date": "12-02",
    "kind": "gpu",
