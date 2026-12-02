@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T08:12:48+01:00",
- "updated": "2026-12-02 08:12",
- "material": "273b5e7f8979c616",
- "summary": "idle",
+ "generated_at": "2026-12-02T08:21:07+01:00",
+ "updated": "2026-12-02 08:21",
+ "material": "76b1f93c2d85baec",
+ "summary": "running 002002",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Seed-noise check (SM191): the control of the top-down write-back test (SM189: six-layer Tiny Instant-Only with session inputs (SM183), no writers) trained again with two new training seeds, everything else identical; the three copies are compared pairwise on the 732 set and the decisive users at REF and on the 732 set at T24",
+   "id": "SM191, ticket 002002",
+   "kind": "gpu",
+   "decides": "Whether the 0.02% go bar for free changes (D-1202-01) stands: it stands if the largest difference between seeds is at most 0.010%; otherwise the bar becomes the next 0.01% at or above twice that difference, at most 0.05%",
+   "why": "",
+   "job": "Seed-noise check (SM191): GPU smoke (seed-100000 control training on the longest gate user, seed on the GPU, scorer reproduction on 3 users)",
+   "linked": true,
+   "track": "small model",
+   "ticket": "002002-sm191",
+   "started": "08:20",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~08:35"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -794,7 +810,11 @@
    "what": "Seed-noise check (SM191): the control of the top-down write-back test (SM189: six-layer Tiny Instant-Only with session inputs (SM183), no writers) trained again with two new training seeds, everything else identical; the three copies are compared pairwise on the 732 set and the decisive users at REF and on the 732 set at T24",
    "when": "Queued 12-02 after the five-layer Tiny with write-back (SM190); design and launch in progress (about 3.5 GPU hours)",
    "decides": "Whether the 0.02% go bar for free changes (D-1202-01) stands: it stands if the largest difference between seeds is at most 0.010%; otherwise the bar becomes the next 0.01% at or above twice that difference, at most 0.05%",
-   "state": "planned"
+   "state": "running",
+   "started": "08:20",
+   "ticket": "002002-sm191",
+   "started_at": "2026-12-02T08:20:44+01:00",
+   "ends_at": "2026-12-02T11:50:44+01:00"
   },
   {
    "id": "SM190",
