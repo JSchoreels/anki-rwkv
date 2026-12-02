@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T10:43:29+01:00",
- "updated": "2026-12-02 10:43",
- "material": "9d734a708f6117d9",
- "summary": "running 002010, finished 002009",
+ "generated_at": "2026-12-02T10:58:57+01:00",
+ "updated": "2026-12-02 10:58",
+ "material": "1fa69c14803fe8e5",
+ "summary": "running 002012, finished 002011",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Seed-noise check (SM191): the control of the top-down write-back test (SM189: six-layer Tiny Instant-Only with session inputs (SM183), no writers) trained again with two new training seeds, everything else identical; the three copies are compared pairwise on the 732 set and the decisive users at REF and on the 732 set at T24",
-   "id": "SM191, ticket 002010",
+   "id": "SM191, ticket 002012",
    "kind": "gpu",
    "decides": "Whether the 0.02% go bar for free changes (D-1202-01) stands: it stands if the largest difference between seeds is at most 0.010%; otherwise the bar becomes the next 0.01% at or above twice that difference, at most 0.05%",
    "why": "",
-   "job": "Seed-noise check (SM191): scoring b-ctl-s2 at w8+s8hx8 (inputs session) on the decisive set, pass 1, cap 0.8",
+   "job": "Seed-noise check (SM191): scoring b-ctl-s2 at w8+lr2.16.4q8x8 (inputs session) on the 732 set, pass 1, cap 0.8",
    "linked": true,
    "track": "small model",
-   "ticket": "002010-sm191",
-   "started": "10:43",
+   "ticket": "002012-sm191",
+   "started": "10:58",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~11:05"
+   "eta": "~11:15"
   }
  ],
  "charts": [
@@ -690,6 +690,24 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002011-sm191",
+   "id": "SM191",
+   "what": "Seed-noise check (SM191): scoring b-ctl-s2 at w8+s8hx8 (inputs session) on the decisive set, pass 2, cap 0.92",
+   "ended": "10:58",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
+   "ticket": "002010-sm191",
+   "id": "SM191",
+   "what": "Seed-noise check (SM191): scoring b-ctl-s2 at w8+s8hx8 (inputs session) on the decisive set, pass 1, cap 0.8",
+   "ended": "10:57",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:14"
+  },
+  {
    "ticket": "002009-sm191",
    "id": "SM191",
    "what": "Seed-noise check (SM191): scoring b-ctl-s2 at w8+s8hx8 (inputs session) on the 732 set, pass 1, cap 0.8",
@@ -724,24 +742,6 @@
    "date": "12-02",
    "exit": 0,
    "ran": "0:00"
-  },
-  {
-   "ticket": "002005-sm191",
-   "id": "SM191",
-   "what": "Seed-noise check (SM191): scoring b-ctl-s1 at w8+s8hx8 (inputs session) on the decisive set, pass 1, cap 0.8",
-   "ended": "09:32",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:14"
-  },
-  {
-   "ticket": "002004-sm191",
-   "id": "SM191",
-   "what": "Seed-noise check (SM191): scoring b-ctl-s1 at w8+s8hx8 (inputs session) on the 732 set, pass 1, cap 0.8",
-   "ended": "09:18",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:10"
   }
  ],
  "plan": [
@@ -822,8 +822,8 @@
    "decides": "Whether the 0.02% go bar for free changes (D-1202-01) stands: it stands if the largest difference between seeds is at most 0.010%; otherwise the bar becomes the next 0.01% at or above twice that difference, at most 0.05%",
    "state": "running",
    "started_at": "2026-12-02T08:20:44+01:00",
-   "started": "10:43",
-   "ticket": "002010-sm191",
+   "started": "10:58",
+   "ticket": "002012-sm191",
    "ends_at": "2026-12-02T11:50:44+01:00"
   },
   {
