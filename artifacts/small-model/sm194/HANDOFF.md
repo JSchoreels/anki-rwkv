@@ -1,6 +1,6 @@
 # obezag's creation-time inputs (SM194) and the DQ07 scoring check: handoff
 
-Status: RUNNING since 16:47 Wed 2026-12-02 (launcher PID 432 via WMI). The GPU smoke passed at 16:49 (2 minutes): both arm trainings on user 6810 at 81,920 reviews ran at 6,506 (create) and 6,666 (sib) reviews/s, peaking at 6,227 MiB, and their new weights moved; SM189's b-ctl rescored from the new run tree with the flags off equals SM189's rows exactly (largest difference 0.0); both wider-input scorers and both DQ07 scorers give finite LogLoss (user 5: SM189 0.403198, codes 0.403293, notes 0.403493). DQ07 scoring `b-ctl-ids64` started 16:49.
+Status: DONE and read out 2026-12-02 (launcher finished 20:15, 206 GPU minutes). Both arms NO GO at 0.02% (best read-out -0.0075% and -0.0072%); DQ07: int64 codes need no fix. The report said PENDING only because the existing-cards read-out has 708 users (15 users have only deleted cards) against the 720 minimum copied from the all-reviews read-out; see RESULT.md.
 
 ## Done
 
