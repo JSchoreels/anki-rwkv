@@ -90,6 +90,13 @@ def build(base, arm, device):
     from expertium.model.sm189_writeback import Writers
     sd = torch.load(base, map_location="cpu", weights_only=True)
     master = variants.build(ARCH)
+    from rwkv import extra_inputs as xi
+    w = sd["features2card.0.weight"]
+    if xi.SM193_COLUMNS and w.shape[1] == master.card_features_dim - len(xi.SM193_COLUMNS):
+        # SM193: zero input columns for the new inputs after the session columns, so step 0 equals the base model
+        at = 24 + len(xi.MODES[xi.MODE])
+        sd["features2card.0.weight"] = torch.cat([w[:, :at], w.new_zeros(w.shape[0], len(xi.SM193_COLUMNS)),
+                                                  w[:, at:]], 1)
     if master.card_features_dim != sd["features2card.0.weight"].shape[1]:
         raise SystemExit(f"input width {sd['features2card.0.weight'].shape[1]} != model {master.card_features_dim} "
                          "(set SM179_INPUTS=session for a session model)")
@@ -152,7 +159,8 @@ def main():
                   "dirty": bool(subprocess.check_output(["git", "status", "--porcelain", "rwkv", "scripts",
                                                          "expertium"], cwd=ROOT, text=True).strip()),
                   "base": str(args.base), "base_sha256": sha256(args.base),
-                  "sm179_inputs": os.environ.get("SM179_INPUTS", ""), "argv": sys.argv[1:]}
+                  "sm179_inputs": os.environ.get("SM179_INPUTS", ""),
+                  "sm193_inputs": os.environ.get("SM193_INPUTS", ""), "argv": sys.argv[1:]}
     master, model, writers = build(args.base, args.arm, device)
     tiers = json.loads((ROOT / "artifacts" / "accuracy" / "tiers.json").read_text())
     pool_users = list(tiers["tiers"]["gate"]["train_users"])

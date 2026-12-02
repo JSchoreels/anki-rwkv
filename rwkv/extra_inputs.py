@@ -62,6 +62,60 @@ def mode():
 
 MODE = mode()
 COLUMNS = list(MODES.get(MODE, []))
+
+# ---------------------------------------------------------------------------------------------------------------- SM193
+# obezag's free inputs (SM193), gated by SM193_INPUTS (unset or empty = nothing changes, bit for bit). Needs
+# SM179_INPUTS=session (the show times come from the same export). The columns go after the session columns (input
+# indices 30 .. 30 + n - 1); the codes and the calendar move by n. Every value describes the moment review k is shown
+# and only reads the reviews j < k of the user (revlog = answer order): show(j) = review_time, answer(j) = show(j) +
+# duration(j) (end-to-start). Query row and update row of a review get the same values.
+#   clock : the wider clock (obezag's v2-xa extension): time since the last answer of the same NOTE, DECK and PRESET
+#           (the user-level clock is sm179_gap already; the card-level one is the interval input):
+#             sm193_{note,deck,preset}_gap  ln(1 + max(s, 300)), s = max(0, show(k) - answer(last j < k of the entity))
+#                                           / 1000; gaps under 5 minutes are clamped to 5 minutes (hidden), z-scored;
+#                                           0 when the entity has no earlier review
+#             sm193_{note,deck,preset}_new  1 when the entity has no earlier review, else 0
+#           note / deck / preset are the ids the model uses (after the deleted-card transform, so this is computed in
+#           finish_frame, which scripts/sm31_inputs.apply_frame calls after the deleted-card transform).
+#   hist  : card history summaries (obezag's v2-xabdfhijklmn), from the card's earlier reviews j < k; the interval of
+#           review j is end-to-start, show(j) - answer(card's review before j), so the card's first review has none:
+#             sm193_last_ok   ln(1 + seconds) of the interval of the card's most recent successful (rating > 1)
+#                             review, z-scored; 0 when there is none
+#             sm193_max_ok    the same for the longest interval of any successful review
+#             sm193_days      ln(1 + distinct day_offset values of the card's earlier reviews), z-scored
+#             sm193_ok_none   1 when the card has no successful review with an interval yet, else 0
+SM193_ENV = "SM193_INPUTS"
+SM193_HIDE_SECONDS = 300
+SM193_CLOCK = ["sm193_note_gap", "sm193_deck_gap", "sm193_preset_gap", "sm193_note_new", "sm193_deck_new",
+               "sm193_preset_new"]
+SM193_HIST = ["sm193_last_ok", "sm193_max_ok", "sm193_days", "sm193_ok_none"]
+SM193_MODES = {"clock": SM193_CLOCK, "hist": SM193_HIST}
+SM193_ENTITIES = (("note", "note_id"), ("deck", "deck_id"), ("preset", "preset_id"))
+# (mean, std) of the transformed value over the rows where it exists, 200 gate training users (sm193_check.py stats);
+# the 0/1 flags are not scaled.
+SM193_SCALE = {
+    "sm193_note_gap": (9.5544, 3.7196),
+    "sm193_deck_gap": (5.9906, 1.2265),
+    "sm193_preset_gap": (5.8, 0.6686),
+    "sm193_last_ok": (10.6525, 3.6274),
+    "sm193_max_ok": (11.4931, 3.4624),
+    "sm193_days": (1.1859, 0.8771),
+}
+SM193_SHOW = "_sm193_show_ms"   # show times carried from add_columns to finish_frame (dropped there)
+
+
+def sm193_mode():
+    value = os.environ.get(SM193_ENV, "") or ""
+    if value and value not in SM193_MODES:
+        raise ValueError(f"{SM193_ENV}={value!r}: expected one of {sorted(SM193_MODES)} or unset")
+    if value and MODE != "session":
+        raise ValueError(f"{SM193_ENV}={value!r} needs SM179_INPUTS=session")
+    return value
+
+
+SM193_MODE = sm193_mode()
+SM193_COLUMNS = list(SM193_MODES.get(SM193_MODE, []))
+COLUMNS = COLUMNS + SM193_COLUMNS
 DIMS = len(COLUMNS)
 
 
@@ -139,7 +193,85 @@ def add_columns(df, data_path, user_id):
             if mean is None:
                 raise RuntimeError("SM179: session scale constants are not set")
             df[name] = (values[name] - mean) / std
+        if SM193_COLUMNS:   # SM193: the show times travel to finish_frame (after the deleted-card transform)
+            df[SM193_SHOW] = show
     else:
         for name, value in state_values(df["state"].to_numpy()).items():
             df[name] = value
     return df
+
+
+# ---------------------------------------------------------------------------------------------------------------- SM193
+def _previous_in_group(values, keys):
+    """values[j] of the latest earlier row j < k with keys[j] == keys[k] (NaN when none), revlog order."""
+    import pandas as pd
+    return pd.Series(np.asarray(values, dtype=np.float64)).groupby(np.asarray(keys)).shift(1).to_numpy()
+
+
+def clock_raw(show_ms, duration_ms, ids):
+    """Seconds from the last answer of the same entity (ids) to this show, before hiding; NaN when there is none."""
+    show = np.asarray(show_ms, dtype=np.int64)
+    answer = show + np.asarray(duration_ms, dtype=np.int64)
+    prev = _previous_in_group(answer, ids)
+    return np.maximum(show - prev, 0.0) / 1000.0
+
+
+def clock_values(show_ms, duration_ms, entity_ids):
+    """entity_ids: {"note": ids, "deck": ids, "preset": ids} -> the six clock columns, untransformed flags / log gaps."""
+    out = {}
+    for name, _ in SM193_ENTITIES:
+        gap = clock_raw(show_ms, duration_ms, entity_ids[name])
+        none = np.isnan(gap)
+        out[f"sm193_{name}_gap"] = np.where(none, np.nan, np.log1p(np.maximum(np.nan_to_num(gap), SM193_HIDE_SECONDS)))
+        out[f"sm193_{name}_new"] = none.astype(np.int64)
+    return out
+
+
+def hist_values(show_ms, duration_ms, card_ids, rating, day_offset):
+    """The card history summaries of review k from the card's reviews j < k (untransformed: log values, NaN = none)."""
+    import pandas as pd
+    card = np.asarray(card_ids)
+    interval = clock_raw(show_ms, duration_ms, card)          # interval of review j (NaN on the card's first review)
+    ok = (np.asarray(rating) > 1) & ~np.isnan(interval)
+    ok_interval = pd.Series(np.where(ok, interval, np.nan))
+    last = ok_interval.groupby(card).shift(1).groupby(card).ffill().to_numpy()
+    running_max = pd.Series(np.where(ok, interval, -np.inf)).groupby(card).cummax()
+    mx = running_max.groupby(card).shift(1).to_numpy()
+    mx = np.where(np.isfinite(mx), mx, np.nan)
+    day = pd.Series(np.asarray(day_offset, dtype=np.int64))
+    new_day = (day != day.groupby(card).shift(1)).astype(np.int64)   # first review of a card counts its day
+    days = new_day.groupby(card).cumsum().groupby(card).shift(1).fillna(0).to_numpy()
+    return {"sm193_last_ok": np.log1p(last), "sm193_max_ok": np.log1p(mx), "sm193_days": np.log1p(days),
+            "sm193_ok_none": np.isnan(last).astype(np.int64)}
+
+
+def sm193_values(frame):
+    """The mode's untransformed values on a frame that still carries SM193_SHOW."""
+    show = frame[SM193_SHOW].to_numpy().astype(np.int64)
+    duration = frame["duration"].to_numpy().astype(np.int64)
+    if SM193_MODE == "clock":
+        return clock_values(show, duration, {name: frame[col].to_numpy() for name, col in SM193_ENTITIES})
+    return hist_values(show, duration, frame["card_id"].to_numpy(), frame["rating"].to_numpy(),
+                       frame["day_offset"].to_numpy())
+
+
+def finish_frame(frame):
+    """SM193 columns on the finished frame (after the deleted-card transform); drops SM193_SHOW. No-op when unset."""
+    if not SM193_COLUMNS:
+        return frame
+    if SM193_SHOW not in frame.columns:
+        raise RuntimeError("SM193: the frame has no show times (SM179_INPUTS=session add_columns did not run)")
+    th = frame["review_th"].to_numpy()
+    if not (th == np.arange(1, len(frame) + 1)).all():
+        raise ValueError("SM193: frame rows are not in revlog order")
+    frame = frame.copy()
+    values = sm193_values(frame)
+    for name in SM193_COLUMNS:
+        v = values[name]
+        if name in SM193_SCALE:
+            if SM193_SCALE[name] is None:
+                raise RuntimeError("SM193: scale constants are not set")
+            mean, std = SM193_SCALE[name]
+            v = np.where(np.isnan(v), 0.0, (v - mean) / std)
+        frame[name] = v.astype(np.float64)
+    return frame.drop(columns=[SM193_SHOW])

@@ -62,6 +62,8 @@ def load_frame(data, user, variant):
 def apply_frame(frame, variant):
     """Variant columns on the finished frame (after the deleted-card transform); `normal` / `e2s-all` return it as is."""
     from rwkv import data_processing as dp
+    from rwkv import extra_inputs
+    frame = extra_inputs.finish_frame(frame)   # SM193 opt-in (SM193_INPUTS); unset = the frame as it is
     if variant in ("normal", "e2s-all"):
         return frame
     frame = frame.copy()
