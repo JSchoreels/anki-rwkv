@@ -57,8 +57,10 @@ sys.path.insert(0, str(REPO / "scripts"))
 import donor_inventory as inv  # noqa: E402
 import review_dedup as rd  # noqa: E402
 
-FOLDERS = ("D:/Dropbox/Anki Data", "D:/Dropbox/Jarrett User Collections", "D:/Dropbox/Expertium Survey Collections",
-           "D:/Dropbox/Fushi Collections")  # the four folders of scripts/publish_donations_page.py
+# the revlog-only copies of the four donation folders (publish_donations_page.DEFAULT_FOLDERS; conformed by
+# scripts/conform_revlog_only.py: same names and review data as the originals, no card text)
+FOLDERS = ("D:/anki-rwkv-revlog-only/Anki Data", "D:/anki-rwkv-revlog-only/Jarrett User Collections",
+           "D:/anki-rwkv-revlog-only/Expertium Survey Collections", "D:/anki-rwkv-revlog-only/Fushi Collections")
 SOURCES = ("campaign", "LMSherlock", "Expertium", "Fushi")
 USER_BASE = 1_000_000          # donor users are 1,000,001+; the 10k dataset uses 1..10,000
 DEFAULT_ROLLOVER = 4           # Anki's own correction when a v2 collection has no rollover set

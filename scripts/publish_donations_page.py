@@ -2,7 +2,8 @@
 
 usage: publish_donations_page.py [--folder DIR ...] [--force] [--rebuild-history] [--check]
 
-Each run reads only the donation files that are new or changed (scripts/donations_incremental.py: per-file results
+The folders are the revlog-only copies (CONFORMED_ROOT, written by scripts/conform_revlog_only.py from
+ORIGINAL_FOLDERS). Each run reads only the donation files that are new or changed (scripts/donations_incremental.py: per-file results
 cached under %LOCALAPPDATA%/anki-rwkv-donations/inventory-cache, outside the repository; extracted collections go to a
 temp folder and are deleted at once), then the cross-file steps run from that cache with the full inventory's rules
 (scripts/donor_inventory.py: donor grouping, shared-deck copies, review-level dedup).
@@ -106,9 +107,15 @@ def read_state():
         return {}
 
 
-# donation folders: the campaign's Dropbox file request first, then collections shared with us by partners
-DEFAULT_FOLDERS = ("D:/Dropbox/Anki Data", "D:/Dropbox/Jarrett User Collections",
-                   "D:/Dropbox/Expertium Survey Collections", "D:/Dropbox/Fushi Collections")
+# donation folders as received (read-only): the campaign's Dropbox file request first, then collections shared with us
+# by partners. Nothing reads them except scripts/conform_revlog_only.py (and the Fushi feed sync, which downloads
+# there); the originals may be deleted once conformed (user 12-02).
+ORIGINAL_FOLDERS = ("D:/Dropbox/Anki Data", "D:/Dropbox/Jarrett User Collections",
+                    "D:/Dropbox/Expertium Survey Collections", "D:/Dropbox/Fushi Collections")
+# revlog-only copies (docs/REVLOG_ONLY_EXPORT.md): same folder and file names, same file times, no card text. The
+# inventory, the page and the training data builders read these.
+CONFORMED_ROOT = Path("D:/anki-rwkv-revlog-only")
+DEFAULT_FOLDERS = tuple((CONFORMED_ROOT / Path(f).name).as_posix() for f in ORIGINAL_FOLDERS)
 DEFAULT_FOLDER = DEFAULT_FOLDERS  # old name, kept for importers
 
 # anki-revlogs-10k, from the parquet footers of data/anki-revlogs-10k/revlogs (row counts per user)
@@ -128,12 +135,12 @@ AGG_KEYS = (
     "files", "collections", "errors", "exact_duplicates", "mostly_contained", "donors_estimated",
     "reviews_raw_sum", "reviews_unique", "donors_with_reviews", "collections_without_review_history",
     "donors_10k_plus_reviews", "first_review", "last_review", "donors_by_reviews",
-    "reviews_by_category", "donors_by_category", "reviews_by_source", "donors_by_source",
+    "reviews_by_source", "donors_by_source",
     "reviews_after_review_dedup",  # reviews_unique minus review-level duplicates (scripts/review_dedup.py, DQ06)
 )
 SOURCES = ("campaign", "LMSherlock", "Expertium", "Fushi")  # public label per DEFAULT_FOLDERS entry (credited)
-# "Unknown": .revlog research exports (no deck names or note text)
-CATEGORIES = ("Japanese", "Chinese", "Korean", "Medicine", "Other languages", "Other", "Unknown", "Deleted cards")
+# content categories (Medicine, Japanese, ...) were dropped on 12-02: they came from card text and deck names, which
+# the revlog-only copies no longer hold
 GENERIC = {"anki", "collection", "collections", "export", "backup", "colpkg", "apkg", "anki2", "anki21", "revlog",
            "review", "reviews", "history", "deck", "decks", "data", "dataset",
            "current"}  # "current": common in file names, and part of a fixed milestone name
@@ -230,9 +237,6 @@ def privacy_problems(doc, folder):
         probs.append("unexpected aggregate keys")
     for key in ("reviews_by_source", "donors_by_source"):
         if set(doc.get("donations", {}).get(key, {})) - set(SOURCES):
-            probs.append(f"unexpected {key} labels")
-    for key in ("reviews_by_category", "donors_by_category"):
-        if set(doc.get("donations", {}).get(key, {})) - set(CATEGORIES):
             probs.append(f"unexpected {key} labels")
     if set(doc.get("donations", {}).get("donors_by_reviews", {})) - set(BUCKETS):
         probs.append("unexpected donor buckets")

@@ -1,8 +1,10 @@
 """Watch the donation folders and refresh the data campaign page when it changes (replaces the 4-hour schedule).
 
-Every --interval seconds (default 60) it stats the files of every donation folder (publish_donations_page.
-DEFAULT_FOLDERS: names, sizes, mtimes; no file is opened). When that fingerprint changed since the last refresh, and
-in any case every --period seconds (300; 120 while files wait to settle), it runs scripts/update_donations_site.py:
+Every --interval seconds (default 60) it stats the files of every original donation folder (publish_donations_page.
+ORIGINAL_FOLDERS: names, sizes, mtimes; no file is opened). When that fingerprint changed since the last refresh, and
+in any case every --period seconds (300; 120 while files wait to settle), it first conforms new or changed files to
+revlog-only copies (scripts/conform_revlog_only.py --prune: removes the copies of withdrawn files too; the inventory
+reads only the copies, publish_donations_page.DEFAULT_FOLDERS), then runs scripts/update_donations_site.py:
 the refresh reads only the new or changed files that have not changed for 2 minutes (a file still being written waits
 for the next cycle; scripts/donations_incremental.py), adds history points when 5+ new donors arrived, commits only
 the aggregate json files and pushes.
@@ -26,7 +28,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
-from publish_donations_page import DEFAULT_FOLDERS, fingerprint, read_state  # noqa: E402
+from publish_donations_page import ORIGINAL_FOLDERS, fingerprint, read_state  # noqa: E402
 
 PY = REPO / ".venv" / "Scripts" / "python.exe"
 HOME = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "anki-rwkv-donations"
@@ -48,11 +50,12 @@ def pid_alive(pid):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--folder", action="append", help="donation folder (repeatable; default: DEFAULT_FOLDERS)")
+    ap.add_argument("--folder", action="append", help="original donation folder (repeatable; default: "
+                                                      "ORIGINAL_FOLDERS)")
     ap.add_argument("--interval", type=int, default=60)
     ap.add_argument("--period", type=int, default=300, help="refresh at least this often (seconds)")
     args = ap.parse_args()
-    folders = [Path(f) for f in (args.folder or DEFAULT_FOLDERS)]
+    folders = [Path(f) for f in (args.folder or ORIGINAL_FOLDERS)]
     HOME.mkdir(parents=True, exist_ok=True)
     if PID.exists():
         try:
@@ -93,6 +96,13 @@ def main():
                     pass
             if (fp != last_ok_fp or now >= next_refresh) and now >= backoff_until:
                 t0 = time.time()
+                # revlog-only copies first (new arrivals, changed Fushi exports, withdrawn donors), then the refresh
+                c = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "conform_revlog_only.py"), "--prune",
+                                    "--workers", "2", "--quiet", *[str(f) for f in folders]], cwd=REPO,
+                                   capture_output=True, text=True, encoding="utf-8")
+                cline = (c.stdout.strip().splitlines() or [f"(no output) {c.stderr.strip()[-200:]}"])[-1]
+                if not cline.startswith("UNCHANGED"):
+                    log(f"conform: {cline}")
                 r = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "update_donations_site.py")],
                                    cwd=REPO, capture_output=True, text=True, encoding="utf-8")
                 line = (r.stdout.strip().splitlines() or ["(no output)"])[-1]

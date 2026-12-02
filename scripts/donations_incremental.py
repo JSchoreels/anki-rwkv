@@ -945,8 +945,6 @@ def aggregate(cols, groups, n_dup, n_contained, merged, copies, dedup_total, ded
         "last_review": max((r["last_review"] for r in ok if r.get("last_review")), default=None),
         "reviews_by_source": src_reviews,
         "donors_by_source": src_donors,
-        "reviews_by_category": cat_reviews,
-        "donors_by_category": cat_donors,
         "donors_by_reviews": {
             label: sum(1 for c in group_reviews.values() if lo <= c < hi)
             for label, lo, hi in (("1-9,999", 1, 10_000), ("10k-49,999", 10_000, 50_000),

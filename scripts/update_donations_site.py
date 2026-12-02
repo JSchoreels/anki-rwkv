@@ -8,7 +8,8 @@ merge origin/main and push. A stats commit left unpushed by an earlier failure i
 recomputes every history point from the first day.
 
 Exit codes: 0 = nothing to do or pushed; 1 = failure (message printed; nothing half-committed is pushed).
-The donation folder is read-only here; extracted collections go to a temp folder that the publisher deletes.
+The donation folders it reads are the revlog-only copies (publish_donations_page.DEFAULT_FOLDERS, written by
+scripts/conform_revlog_only.py), read-only here; extracted collections go to a temp folder that the publisher deletes.
 """
 
 import os

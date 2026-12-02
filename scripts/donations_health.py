@@ -6,6 +6,8 @@ Run by the donations watcher every 10 minutes (and by the hourly session check).
   FAIL  ... a problem remains after the actions (the reason is printed; the next run tries again)
 
 Checks, in order:
+0. the original folders vs the revlog-only copies the inventory reads (scripts/conform_revlog_only.py): settled files
+   not conformed yet, or copies of withdrawn files -> run the conformer (--prune);
 1. the live donations.json (GitHub Pages) vs main: if main is newer but the newest deploy failed, dispatch a fresh
    deploy of main (scripts/ensure_pages_deployed.py; never a re-run of an old run);
 2. the folders vs the last refresh (refresh-state.json, written by every refresh): if the folders changed more than
@@ -26,7 +28,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
-from publish_donations_page import DEFAULT_FOLDERS, OUT, fingerprint, folder_files, read_state  # noqa: E402
+from publish_donations_page import (CONFORMED_ROOT, DEFAULT_FOLDERS, ORIGINAL_FOLDERS, OUT, fingerprint,  # noqa: E402
+                                    folder_files, read_state)
 
 PY = REPO / ".venv" / "Scripts" / "python.exe"
 LIVE = "https://jschoreels.github.io/anki-rwkv/data/donations.json"
@@ -40,8 +43,8 @@ def live_doc():
         return json.loads(r.read())
 
 
-def run(script):
-    r = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / script)], cwd=REPO, capture_output=True,
+def run(script, *args):
+    r = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / script), *args], cwd=REPO, capture_output=True,
                        text=True, encoding="utf-8")
     return r.returncode, (r.stdout.strip().splitlines() or ["(no output)"])[-1]
 
@@ -53,6 +56,15 @@ def main():
     except Exception as exc:  # noqa: BLE001
         print(f"FAIL live page unreadable: {exc}")
         return 1
+    # 0. revlog-only copies behind the originals (the watcher normally conforms right before each refresh)
+    import conform_revlog_only as conform
+    behind = conform.pending(ORIGINAL_FOLDERS, CONFORMED_ROOT)
+    if behind:
+        code, line = run("conform_revlog_only.py", "--prune", "--workers", "2", "--quiet")
+        if code or not line.startswith(("CONFORMED", "UNCHANGED")):
+            problems.append("conform: " + line[:200])
+        elif line.startswith("CONFORMED"):
+            actions.append(f"{behind} files behind the originals conformed: " + line[:120])
     folders = [Path(f) for f in DEFAULT_FOLDERS]
     fp_now = fingerprint(folders)
     newest_change = max((e.stat().st_mtime for e in folder_files(folders)), default=0)
