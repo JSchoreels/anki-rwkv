@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T20:41:28+01:00",
- "updated": "2026-12-02 20:41",
- "material": "1e000e825d162eff",
- "summary": "running 002057",
+ "generated_at": "2026-12-02T20:45:44+01:00",
+ "updated": "2026-12-02 20:45",
+ "material": "f64e0ec469da2c83",
+ "summary": "running 002058, finished 002057",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,19 +505,19 @@
  },
  "now": [
   {
-   "what": "Top-down write-back on Small (SM195): GPU smoke (NVRTC long-T, write-back training memory and speed, scorer hook on both heads, SM185 rows reproduced)",
-   "id": "002057-sm195",
+   "what": "Top-down write-back on Small (SM195): train sm195-th-ctl (ctl, loss both, session inputs, SM189&#x27;s recipe, 5,000 gate users, max 40960 reviews)",
+   "id": "002058-sm195",
    "kind": "gpu-train",
    "decides": "",
    "why": "",
-   "job": "Top-down write-back on Small (SM195): GPU smoke (NVRTC long-T, write-back training memory and speed, scorer hook on both heads, SM185 rows reproduced)",
+   "job": "Top-down write-back on Small (SM195): train sm195-th-ctl (ctl, loss both, session inputs, SM189&#x27;s recipe, 5,000 gate users, max 40960 reviews)",
    "linked": false,
    "track": "small model",
-   "ticket": "002057-sm195",
-   "started": "20:41",
+   "ticket": "002058-sm195",
+   "started": "20:45",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~20:56"
+   "eta": "~22:10"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002057-sm195",
+   "id": "",
+   "what": "Top-down write-back on Small (SM195): GPU smoke (NVRTC long-T, write-back training memory and speed, scorer hook on both heads, SM185 rows reproduced)",
+   "ended": "20:45",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:04"
+  },
+  {
    "ticket": "002056-sm195",
    "id": "",
    "what": "Top-down write-back on Small (SM195): GPU smoke (NVRTC long-T, write-back training memory and speed, scorer hook on both heads, SM185 rows reproduced)",
@@ -733,15 +742,6 @@
    "date": "12-02",
    "exit": 0,
    "ran": "0:13"
-  },
-  {
-   "ticket": "002051-sm194",
-   "id": "SM194",
-   "what": "Creation-time inputs screen (SM194): scoring b-sib at w8+s8hx8 (inputs session + SM194 &#x27;sib&#x27;, SM194_IDS64 &#x27;&#x27;) on the decisive set, pass 3, cap 0.92",
-   "ended": "19:59",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:00"
   }
  ],
  "plan": [
