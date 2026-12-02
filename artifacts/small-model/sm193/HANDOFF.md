@@ -1,6 +1,6 @@
 # obezag's free inputs: wider clock and card history summaries (SM193): handoff
 
-Status: RUNNING. Launched Wed 2026-12-02 13:13 via WMI (launcher PID 24488), commit `b1ae41fb`. The GPU smoke passed at 13:14:
+Status: DONE 2026-12-02 16:12, read-out written in `RESULT.md`. Both arms NO GO (wider clock inputs at 0.02%, card history summaries at 0.05%). GPU minutes: 178.
 
 - The arm trainings on user 6810 at 81,920 reviews ran at 6,823 and 7,510 reviews/s, peaking at 6,229 MiB, and the new weights moved.
 - SM189's b-ctl, scored from the new run tree with the flags off, equals SM189's rows exactly (largest difference 0.0).
