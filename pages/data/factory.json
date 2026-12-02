@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T15:57:32+01:00",
- "updated": "2026-12-02 15:57",
- "material": "802fd5bcb79bf57e",
- "summary": "running 002033, finished 002032",
+ "generated_at": "2026-12-02T16:11:10+01:00",
+ "updated": "2026-12-02 16:11",
+ "material": "0aaa5ccb07af68b5",
+ "summary": "running 002034, finished 002033",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "obezag&rsquo;s free inputs (SM193): two inputs from obezag&rsquo;s RWKV4Anki v2o (Anki RWKV Discord) on the six-layer Tiny Instant-Only with session inputs (SM183), against the write-back test&rsquo;s control (SM189) trained the same way: (X) a wider clock, the time since the last answer of the same note, deck and preset at show time, gaps under 5 minutes clamped (his v2-xa); (H) card history summaries, the card&rsquo;s last and longest successful interval and its number of study days (his v2-xabdfhijklmn)",
-   "id": "SM193, ticket 002033",
+   "id": "SM193, ticket 002034",
    "kind": "gpu",
    "decides": "Go per arm if instant LogLoss improves by at least its bar with CI below 0 on the 732 set and the decisive users at REF and on the 732 set at T24: 0.02% for the clock (no per-card bytes; one timestamp per deck and preset, the note clock read from the review log), 0.05% for the history summaries (about 10 new bytes per card in the fork)",
    "why": "",
-   "job": "Free inputs screen (SM193): scoring b-hist at w8+lr2.16.4q8x8 (inputs session + SM193 hist) on the 732 set, pass 1, cap 0.8",
+   "job": "Free inputs screen (SM193): scoring b-hist at w8+lr2.16.4q8x8 (inputs session + SM193 hist) on the 732 set, pass 2, cap 0.92",
    "linked": true,
    "track": "small model",
-   "ticket": "002033-sm193",
-   "started": "15:57",
+   "ticket": "002034-sm193",
+   "started": "16:10",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~16:14"
+   "eta": "~16:27"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002033-sm193",
+   "id": "SM193",
+   "what": "Free inputs screen (SM193): scoring b-hist at w8+lr2.16.4q8x8 (inputs session + SM193 hist) on the 732 set, pass 1, cap 0.8",
+   "ended": "16:10",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:13"
+  },
+  {
    "ticket": "002032-sm193",
    "id": "SM193",
    "what": "Free inputs screen (SM193): scoring b-hist at w8+s8hx8 (inputs session + SM193 hist) on the decisive set, pass 3, cap 0.92",
@@ -733,15 +742,6 @@
    "date": "12-02",
    "exit": 0,
    "ran": "0:10"
-  },
-  {
-   "ticket": "002027-sm193",
-   "id": "SM193",
-   "what": "Free inputs screen (SM193): train sm193-b-hist (SM189 control recipe, six-layer, session base, seed 2025, max 81920 reviews, SM193_INPUTS=hist)",
-   "ended": "15:29",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:46"
   }
  ],
  "plan": [
@@ -812,8 +812,8 @@
    "decides": "Go per arm if instant LogLoss improves by at least its bar with CI below 0 on the 732 set and the decisive users at REF and on the 732 set at T24: 0.02% for the clock (no per-card bytes; one timestamp per deck and preset, the note clock read from the review log), 0.05% for the history summaries (about 10 new bytes per card in the fork)",
    "state": "running",
    "started_at": "2026-12-02T13:13:16+01:00",
-   "started": "15:57",
-   "ticket": "002033-sm193",
+   "started": "16:10",
+   "ticket": "002034-sm193",
    "ends_at": "2026-12-02T16:33:16+01:00"
   },
   {
