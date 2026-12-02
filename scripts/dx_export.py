@@ -4,19 +4,24 @@ Design and threat model: docs/DATA_EXPORT.md. CPU only; nothing here uploads, pu
 
 Pipeline:
   input     the output of scripts/donations_to_dataset.py (show-time layout, one user per donor) and its
-            --donor-map file (user -> files: sha256, folder label, campaign donor ID, upload time); both stay local
-  stage     (release builds) dx_export.py --stage-to DIR first copies only the releasable campaign files into a new
-            folder; the converter then runs on that folder, so a donor's non-releasable files never merge into the user
+            --donor-map file (user -> files: sha256, folder label, campaign donor ID, canonical Worker name); both
+            stay local
+  stage     (release builds) dx_export.py --stage-to DIR first copies only the releasable files into a new folder; the
+            converter then runs on that folder, so a donor's non-releasable files never merge into the user. With
+            --conform-state the folders hold revlog-only conformed copies (scripts/conform_revlog_only.py): each copy
+            inherits consent only from its own source (the input of its valid state record) and is staged under the
+            source's name
   consent   a user is exported only when EVERY file of it comes from an eligible folder (campaign) and is releasable
-            (releasable_uploads, D-1202-02): its own upload request said yes with a text version in
-            RELEASABLE_TEXT_VERSIONS, no `no` for the same collection was recorded at or after that yes, and the local
-            ledger does not withdraw its donor ID or file hash. Consents come from the Worker's D1 consents table
-            (--consents, wrangler --json output; missing = none). Files without a parsable upload name (Dropbox
-            renames) are never releasable. The research shares (LMSherlock, Expertium) and the anki-revlogs-10k rows
-            are never eligible. The withdrawal ledger lives outside the repository (default
-            %LOCALAPPDATA%/anki-rwkv-donations/consent-ledger.json); a missing ledger is an empty ledger.
-            --pretend-all-consented skips consent for LOCAL scanner tests only: the manifest then says so and is never
-            publishable.
+            (releasable_uploads, D-1202-02): consent binds one exact file, its canonical Worker name
+            anki-<donor ID>-<UTC time>.<ext>, extension included. Every consents row for that file must be a yes with a
+            text version in RELEASABLE_TEXT_VERSIONS, and the local ledger must not withdraw its donor ID or file
+            hash. A `no` covers only its own file; earlier uploads are withdrawn only by DM, through the ledger.
+            Consents come from the Worker's D1 consents table (--consents, wrangler --json output; missing = none).
+            Files without a canonical name (Dropbox renames) are never releasable. The research shares (LMSherlock,
+            Expertium) and the anki-revlogs-10k rows are never eligible. The withdrawal ledger lives outside the
+            repository (default %LOCALAPPDATA%/anki-rwkv-donations/consent-ledger.json); a missing ledger is an empty
+            ledger. --pretend-all-consented skips consent for LOCAL scanner tests only: the manifest then says so and
+            is never publishable.
   re-key    per export, with a fresh random secret that is not stored: user ids 1..N in random order; per user,
             card, note, deck and preset ids become a random permutation of 1..n (deck parent 0 stays 0). Raw Anki ids
             (creation timestamps in ms) and the converter's user ids never reach the export.
@@ -32,7 +37,8 @@ Pipeline:
 
 Then run scripts/dx_scan.py on the export dir; it fails on any violation.
 
-  python scripts/dx_export.py --stage-to DIR --folder SRC [--folder SRC2] [--consents FILE] [--ledger FILE]
+  python scripts/dx_export.py --stage-to DIR --folder SRC [--folder SRC2] [--conform-state DIR] [--consents FILE]
+         [--ledger FILE]
   python scripts/dx_export.py --dataset DIR --donor-map FILE --out DIR [--consents FILE] [--ledger FILE]
          [--pretend-all-consented] [--sample-users N] [--k 5] [--relative-review-time] [--version dx-a-YYYYMMDD]
 """
@@ -59,6 +65,7 @@ import pyarrow.parquet as pq  # noqa: E402
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 from donations_to_dataset import campaign_upload  # noqa: E402  (one parser for file names and Worker paths)
+from revlog_only_rules import RULES_VERSION  # noqa: E402  (the conformer's current rules, for --conform-state)
 DONATION_ROOTS = ("D:/Dropbox",)  # read-only donation folders: never write there
 LOCAL_DIR = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "anki-rwkv-donations"
 DEFAULT_LEDGER = LOCAL_DIR / "consent-ledger.json"
@@ -66,11 +73,13 @@ DEFAULT_CONSENTS = LOCAL_DIR / "consents.json"  # wrangler d1 execute --json out
 LEDGER_SCHEMA = "anki-rwkv-consent-ledger/2"
 LEDGER_KEYS = {"entry_id", "withdrawn_utc", "donor_uuids", "file_sha256", "evidence"}
 CONSENT_COLUMNS = ("collection_id", "public_sharing", "recorded_at", "text_version", "destination")
-# The consent texts whose yes allows publishing the review logs (Tier A): dx-consent-v1 (the fork's checkbox) and
-# dx-consent-v2 (FSRS Helper's MIT notice) and dx-consent-v3 (the opt-in checkbox both clients show since
-# 2026-12-02). A version without published wording never counts. Card content (Tier B) needs its own
-# opt-in later; no text covers it today.
-RELEASABLE_TEXT_VERSIONS = ("dx-consent-v1", "dx-consent-v2", "dx-consent-v3")
+# The consent texts whose yes allows publishing the review logs (Tier A): dx-consent-v1 (the fork's checkbox),
+# dx-consent-v2 (FSRS Helper's MIT notice) and dx-consent-v4 (the per-upload opt-in both clients show: the choice
+# applies to that upload only, withdrawal is by DM). dx-consent-v3 is NOT releasable: its wording promised that
+# unticking the box withdraws earlier uploads, which the per-file rule no longer honours (an unticked box covers only
+# its own upload), so a v3 yes is not counted (fail closed; v3 never shipped in a release). A version without
+# published wording never counts. Card content (Tier B) needs its own opt-in later; no text covers it today.
+RELEASABLE_TEXT_VERSIONS = ("dx-consent-v1", "dx-consent-v2", "dx-consent-v4")
 SCOPE_TIER_A = "publish-review-logs"
 ELIGIBLE_SOURCES = ("campaign",)  # Fushi waits for a decision; research shares are never eligible
 NEVER_SOURCES = ("LMSherlock", "Expertium")
@@ -151,34 +160,36 @@ def load_consents(path):
 
 
 def releasable_uploads(consent_rows, ledger):
-    """The releasable campaign uploads: {(donor ID, upload time): the yes row that covers it}. An upload is
-    releasable only when its own request said yes with a text version in RELEASABLE_TEXT_VERSIONS, no `no` for the
-    same collection was recorded at or after that yes, and the ledger does not withdraw its donor ID. Uploads without
-    a row (no header), with `no`, or with another or no text version are never releasable. A row without a
-    destination covers no file, but its `no` still withdraws by time. File hash withdrawals are applied per file by
-    the callers, which know the hashes."""
+    """The releasable campaign files: {canonical Worker name: the yes row that covers it}. Consent binds one exact
+    file, extension included: a file is releasable only when a consents row whose destination basename is its
+    canonical name says yes with a text version in RELEASABLE_TEXT_VERSIONS, EVERY row with that destination is such
+    a yes (several rows for one destination only come from a same-millisecond collision), the row's collection ID is
+    the name's donor ID, and the ledger does not withdraw that donor ID. A `no` (or a missing header) covers only the
+    file of its own request and never withdraws other files: withdrawing earlier uploads is a DM, recorded in the
+    ledger. Rows without a parsable destination cover nothing. File hash withdrawals are applied per file by the
+    callers, which know the hashes."""
     withdrawn_uuids, _ = ledger_withdrawn(ledger)
-    last_no = {}
+    by_name = {}
     for row in consent_rows:
-        if row["public_sharing"] == 0:
-            cid = row["collection_id"].lower()
-            last_no[cid] = max(last_no.get(cid, row["recorded_at"]), row["recorded_at"])
+        name = campaign_upload(row["destination"]) if row["destination"] else None
+        if name:
+            by_name.setdefault(name, []).append(row)
     releasable = {}
-    for row in consent_rows:
-        cid = row["collection_id"].lower()
-        key = campaign_upload(row["destination"]) if row["destination"] else None
-        if (row["public_sharing"] == 1 and row["text_version"] in RELEASABLE_TEXT_VERSIONS and key
-                and key[0] == cid and cid not in withdrawn_uuids and last_no.get(cid, -1) < row["recorded_at"]):
-            releasable[key] = row
+    for name, rows in by_name.items():
+        donor = name[len("anki-"):len("anki-") + 36]
+        if donor not in withdrawn_uuids and all(
+                row["public_sharing"] == 1 and row["text_version"] in RELEASABLE_TEXT_VERSIONS
+                and row["collection_id"].lower() == donor for row in rows):
+            releasable[name] = rows[0]
     return releasable
 
 
 def file_consent(entry_file, releasable, withdrawn_hashes):
-    """The yes row that makes one file of the donor map releasable, else None."""
-    key = (entry_file.get("donor_uuid"), entry_file.get("upload_time"))
-    if None in key or (entry_file.get("sha256") or "").lower() in withdrawn_hashes:
+    """The yes row that makes one file of the donor map releasable (by its canonical Worker name), else None."""
+    name = entry_file.get("upload_name")
+    if not name or (entry_file.get("sha256") or "").lower() in withdrawn_hashes:
         return None
-    return releasable.get(key)
+    return releasable.get(name)
 
 
 def select_users(donor_map, releasable, ledger, pretend):
@@ -212,9 +223,34 @@ def select_users(donor_map, releasable, ledger, pretend):
     return keep, counts
 
 
-def stage(folders, out, consents_path, ledger_path):
-    """Copy (never move) every donation file whose name is a releasable campaign upload, and that the ledger does
-    not withdraw, into the new folder `out` for the converter. Prints and returns aggregate counts only."""
+def conform_index(state_dir):
+    """{normalized conformed output path: state record} from scripts/conform_revlog_only.py's state files. Only
+    records with status "ok" and the current RULES_VERSION count; an output claimed by two records maps to None."""
+    index = {}
+    for path in sorted(Path(state_dir).rglob("*.json")):
+        try:
+            rec = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not (isinstance(rec, dict) and rec.get("status") == "ok" and rec.get("rules") == RULES_VERSION
+                and isinstance(rec.get("input"), str) and isinstance(rec.get("output"), str)):
+            continue
+        key = norm_path(rec["output"])
+        index[key] = None if key in index else rec
+    return index
+
+
+def norm_path(path):
+    return os.path.normcase(str(Path(path).resolve()))
+
+
+def stage(folders, out, consents_path, ledger_path, conform_state=None):
+    """Copy (never move) every releasable donation file, that the ledger does not withdraw, into the new folder `out`
+    for the converter. Without conform_state the folders hold original uploads, keyed by their own exact name. With
+    conform_state (scripts/conform_revlog_only.py's state dir) the folders hold conformed copies: each inherits
+    consent only from its own source, the `input` of the valid state record whose `output` is that file, and is
+    staged under the source's name; its source hash and its own hash are both checked against the ledger. Prints and
+    returns aggregate counts only."""
     out = check_output_path(out)
     sources = [Path(f).resolve() for f in folders]
     if any(out == f or f in out.parents for f in sources):
@@ -222,20 +258,31 @@ def stage(folders, out, consents_path, ledger_path):
     ledger = load_ledger(ledger_path)
     releasable = releasable_uploads(load_consents(consents_path), ledger)
     _, withdrawn_hashes = ledger_withdrawn(ledger)
-    counts = {"files_seen": 0, "staged": 0, "not_releasable": 0, "withdrawn_by_file_hash": 0}
+    index = conform_index(conform_state) if conform_state else None
+    counts = {"files_seen": 0, "staged": 0, "not_releasable": 0, "withdrawn_by_file_hash": 0, "no_conform_record": 0}
     out.mkdir(parents=True, exist_ok=True)
     for folder in sources:
         for path in sorted(p for p in folder.iterdir() if p.is_file()):
             counts["files_seen"] += 1
-            if campaign_upload(path.name) not in releasable:
+            hashes = []
+            if index is None:
+                source_name = path.name
+            else:
+                rec = index.get(norm_path(path))
+                if rec is None:
+                    counts["no_conform_record"] += 1
+                    continue
+                source_name = rec["input"].replace("\\", "/").rsplit("/", 1)[-1]
+                hashes.append(str(rec.get("sha256") or "").lower())
+            if campaign_upload(source_name) not in releasable:
                 counts["not_releasable"] += 1
                 continue
-            if withdrawn_hashes and sha256_file(path) in withdrawn_hashes:
+            if withdrawn_hashes and (set(hashes) | {sha256_file(path)}) & withdrawn_hashes:
                 counts["withdrawn_by_file_hash"] += 1
                 continue
-            if (out / path.name).exists():
-                sys.exit("two source folders hold a file with the same name")
-            shutil.copy2(path, out / path.name)
+            if (out / source_name).exists():
+                sys.exit("two staged files would get the same name")
+            shutil.copy2(path, out / source_name)
             counts["staged"] += 1
     print(json.dumps(counts, indent=1))
     return counts
@@ -420,6 +467,8 @@ def main():
     ap.add_argument("--stage-to", help="instead of exporting: copy the releasable donation files of --folder into "
                                        "this new dir, for the converter")
     ap.add_argument("--folder", action="append", default=[], help="with --stage-to: a donation folder (read only)")
+    ap.add_argument("--conform-state", help="with --stage-to: scripts/conform_revlog_only.py's state dir; the --folder "
+                                            "arguments are then conformed folders")
     ap.add_argument("--consents", default=str(DEFAULT_CONSENTS),
                     help="the Worker's consents table as wrangler d1 execute --json output (missing = no consents)")
     ap.add_argument("--ledger", default=str(DEFAULT_LEDGER), help="withdrawal ledger (missing = empty)")
@@ -437,7 +486,7 @@ def main():
     if args.stage_to:
         if not args.folder:
             ap.error("--stage-to needs at least one --folder")
-        stage(args.folder, args.stage_to, args.consents, args.ledger)
+        stage(args.folder, args.stage_to, args.consents, args.ledger, args.conform_state)
         return
     if not (args.dataset and args.donor_map and args.out):
         ap.error("--dataset, --donor-map and --out are required (or use --stage-to)")

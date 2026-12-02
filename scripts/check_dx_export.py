@@ -6,13 +6,19 @@ anki-<donor ID>-<UTC time>.<ext>, plus one donor in a research-share folder), ru
 withdrawal ledger, runs scripts/dx_export.py and checks:
 
   - no consents -> empty export that passes the scanner (the dry run of today);
-  - per-upload consent (yes with dx-consent-v1 or v2) -> exactly those users; an unknown or missing text version, a
-    later `no`, a ledger withdrawal (donor ID or file hash) exclude; the research share never; a v1 ledger is refused;
-  - the per-upload rule itself (yes, no, yes -> only the last upload; a no at the same time withdraws; Dropbox
-    renames never parse);
+  - per-file consent (yes with dx-consent-v1, v2 or v4) -> exactly those users; an unknown or missing text version
+    and a ledger withdrawal (donor ID or file hash) exclude, a later `no` for another file does not; the research
+    share never; a v1 ledger is refused;
+  - the per-file rule itself: consent binds the exact file name, extension included (a yes for the .revlog never
+    covers the .colpkg of the same ID and time); yes, no, yes releases the two yes files; any non-yes row for the same
+    destination wins; v3 is not releasable, v4 is; Dropbox renames never parse; a user with a covered and an
+    uncovered file is partial;
+  - staging with dummy files: exact names, a later `no` for another file, ledger withdrawals by donor ID and file
+    hash; conformed copies (--conform-state) staged under their source's name only from a valid state record (current
+    rules, status ok), never by their own name, and withdrawn by the source's or the copy's hash;
   - the cross-client case (fsrs4anki-helper#666): a Helper upload without the header never becomes releasable through
-    a later yes; --stage-to copies only the releasable files, the export of the staged build holds only them, and a
-    later `no` or a ledger withdrawal leaves nothing;
+    a later yes; --stage-to copies only the releasable files, the export of the staged build holds only them, a later
+    `no` for another file leaves them, and a ledger withdrawal leaves nothing;
   - migration 0003 on the old schema: the backfill gives each consents row its file and adds the deduplicated
     answers, the result matches schema.sql, and dx_export's rule applies to it;
   - re-keyed ids, no review_time, the review rows equal to the converter's apart from the id permutation;
@@ -60,10 +66,16 @@ def time_ms(time):
     return int(pd.Timestamp(f"{day}T{clock[:8].replace('-', ':')}{clock[8:-1]}", tz="UTC").value // 1_000_000)
 
 
-def consent_row(u, time, sharing=1, text="dx-consent-v1", destination=True):
-    """One consents row as wrangler --json prints it; destination=True names the upload at `time`."""
+def consent_row(u, time, sharing=1, text="dx-consent-v1", destination=True, ext="anki21"):
+    """One consents row as wrangler --json prints it; destination=True names the upload at `time` with `ext`."""
     return {"collection_id": u, "public_sharing": sharing, "recorded_at": time_ms(time), "text_version": text,
-            "destination": f"/Anki Data/{upload_name(u, time, 'colpkg')}" if destination else None}
+            "destination": f"/Anki Data/{upload_name(u, time, ext)}" if destination else None}
+
+
+def state_record(source, output, sha, status="ok", rules=None):
+    """A scripts/conform_revlog_only.py state record linking a conformed copy to its source."""
+    return {"status": status, "rules": rules or dx.RULES_VERSION, "conformer": "test", "input": str(source),
+            "output": str(output), "sha256": sha, "kind": "colpkg"}
 
 
 def write_consents(path, rows):
@@ -182,11 +194,11 @@ class TierA(unittest.TestCase):
         self.assertEqual(len(self.donor_map["users"]), 9)
         found = {f["donor_uuid"] for fs in self.donor_map["users"].values() for f in fs}
         self.assertEqual(found, set(self.uuids) | {None})
-        times = {(f["donor_uuid"], f["upload_time"]) for fs in self.donor_map["users"].values() for f in fs}
-        self.assertEqual(times, set(zip(self.uuids, self.times)) | {(None, None)})
-        text = self.map.read_text(encoding="utf-8")
-        self.assertNotIn("anki-", text)  # hashes and donor IDs only, no file names
-        self.assertNotIn("share-1", text)
+        names = {f["upload_name"] for fs in self.donor_map["users"].values() for f in fs}
+        self.assertEqual(names, {upload_name(u, t) for u, t in zip(self.uuids, self.times)} | {None})
+        # canonical Worker names only (donor ID, time, format); no other file name
+        self.assertTrue(all(n is None or dx.campaign_upload(n) == n for n in names))
+        self.assertNotIn("share-1", self.map.read_text(encoding="utf-8"))
 
     def test_no_consents_is_empty_and_passes(self):
         out = self.out()
@@ -205,22 +217,22 @@ class TierA(unittest.TestCase):
                 consent_row(u[4], t[4], text="dx-consent-v2"),
                 consent_row(u[5], t[5], text="dx-consent-v9"),             # unknown wording: excluded
                 consent_row(u[6], t[6], text=None),                        # no wording: excluded
-                consent_row(u[7], t[7], text="dx-consent-v3"),
-                consent_row(u[2], "2026-12-02T00-00-00.000Z", sharing=0)]  # donor 2 said no later: excluded
+                consent_row(u[7], t[7], text="dx-consent-v4"),
+                consent_row(u[2], "2026-12-02T00-00-00.000Z", sharing=0)]  # a later no covers only its own file
         # a yes naming the research share's donor can never cover it (no donor ID, research source)
         rows.append(consent_row(str(uuid.UUID(int=99, version=4)), t[0]))
         ledger = self.ledger([self.withdrawal(1), self.withdrawal(3, by="sha")])  # donors 1 and 3 withdrew
         out = self.out()
         manifest, report = dx.export(self.build, self.map, out, ledger, k=1, seed=2,
                                      consents_path=self.consents(rows))
-        self.assertEqual(report["eligible"], 3)  # donors 0 (v1), 4 (v2) and 7 (v3)
-        self.assertEqual(report["excluded_no_consent"], 5)
+        self.assertEqual(report["eligible"], 4)  # donors 0, 2 (v1), 4 (v2) and 7 (v4)
+        self.assertEqual(report["excluded_no_consent"], 4)  # 1, 3 (ledger), 5 (v9), 6 (no version)
         self.assertEqual(report["excluded_research_source"], 1)
-        self.assertEqual(manifest["users"], 3)
-        self.assertEqual(manifest["consent"]["ledger_entries_used"], 3)
-        self.assertEqual(manifest["consent"]["text_versions"], ["dx-consent-v1", "dx-consent-v2", "dx-consent-v3"])
+        self.assertEqual(manifest["users"], 4)
+        self.assertEqual(manifest["consent"]["ledger_entries_used"], 4)
+        self.assertEqual(manifest["consent"]["text_versions"], ["dx-consent-v1", "dx-consent-v2", "dx-consent-v4"])
         self.assertEqual(dx_scan.scan(out, k=1, source_dataset=self.build), [])
-        self.assertTrue(dx_scan.scan(out, k=5))  # the default k fails on 3 users
+        self.assertTrue(dx_scan.scan(out, k=5))  # the default k fails on 4 users
         # bare rows are read as well; a v1 ledger (positive consent entries) is refused
         bare = self.tmp / "bare-consents.json"
         bare.write_text(json.dumps(rows), encoding="utf-8")
@@ -231,22 +243,114 @@ class TierA(unittest.TestCase):
     def test_releasable_rule(self):
         x = self.uuids[0]
         a, b, c = "2026-12-01T10-00-00.000Z", "2026-12-01T11-00-00.000Z", "2026-12-01T12-00-00.000Z"
-        key = lambda time: (x, time)  # noqa: E731
+        name = lambda time, ext="anki21": upload_name(x, time, ext)  # noqa: E731
         empty = {"entries": []}
+        rule = lambda rows, ledger=empty: set(dx.releasable_uploads(rows, ledger))  # noqa: E731
+        # a no covers only its own file: yes(A), no(B), yes(C) -> A and C
         rows = [consent_row(x, a), consent_row(x, b, sharing=0), consent_row(x, c)]
-        self.assertEqual(set(dx.releasable_uploads(rows, empty)), {key(c)})  # yes(A), no(B), yes(C) -> only C
-        same_time = [consent_row(x, a), {**consent_row(x, b, sharing=0), "recorded_at": time_ms(a)}]
-        self.assertEqual(dx.releasable_uploads(same_time, empty), {})  # a no at the same time withdraws
-        no_destination = [consent_row(x, a, destination=False), consent_row(x, b, sharing=0, destination=False)]
-        self.assertEqual(dx.releasable_uploads(no_destination, empty), {})
-        self.assertEqual(dx.releasable_uploads(no_destination[:1] + [consent_row(x, c)], empty).keys(), {key(c)})
-        other = {**consent_row(x, a), "destination": f"/Anki Data/{upload_name(self.uuids[1], a, 'colpkg')}"}
-        self.assertEqual(dx.releasable_uploads([other], empty), {})  # a path of another collection covers nothing
-        renamed = {**consent_row(x, a), "destination": f"/Anki Data/anki-{x}-{a} (1).colpkg"}
-        self.assertEqual(dx.releasable_uploads([renamed], empty), {})
-        self.assertEqual(dx.releasable_uploads([consent_row(x.upper(), a)], empty).keys(), {key(a)})
+        self.assertEqual(rule(rows), {name(a), name(c)})
+        # consent binds the exact file: a yes for the .revlog never covers the .colpkg of the same ID and time
+        self.assertEqual(rule([consent_row(x, a, ext="revlog")]), {name(a, "revlog")})
+        # several rows for one destination (a same-millisecond collision): any row that is not a releasable yes wins
+        self.assertEqual(rule([consent_row(x, a), consent_row(x, a, sharing=0)]), set())
+        self.assertEqual(rule([consent_row(x, a), consent_row(x, a, text="dx-consent-v9")]), set())
+        self.assertEqual(rule([consent_row(x, a), consent_row(x, a, text="dx-consent-v2")]), {name(a)})
+        # v3 promised "untick to withdraw", which the per-file rule does not honour: not releasable; v4 is
+        self.assertEqual(rule([consent_row(x, a, text="dx-consent-v3")]), set())
+        self.assertEqual(rule([consent_row(x, a, text="dx-consent-v4")]), {name(a)})
+        self.assertEqual(rule([consent_row(x, a, destination=False)]), set())
+        other = {**consent_row(x, a), "destination": f"/Anki Data/{upload_name(self.uuids[1], a)}"}
+        self.assertEqual(rule([other]), set())  # a path of another collection covers nothing
+        renamed = {**consent_row(x, a), "destination": f"/Anki Data/anki-{x}-{a} (1).anki21"}
+        self.assertEqual(rule([renamed]), set())
+        self.assertEqual(rule([consent_row(x.upper(), a)]), {name(a)})
+        self.assertEqual(rule([consent_row(x, a)], {"entries": [{"donor_uuids": [x.upper()]}]}), set())
+        self.assertEqual(dx.campaign_upload(f"/Anki Data/anki-{x.upper()}-{a}.Colpkg"), f"anki-{x}-{a}.Colpkg")
         self.assertIsNone(dx.campaign_upload(f"anki-{x}-{a} (1).colpkg"))
         self.assertIsNone(dx.campaign_upload(f"share.zip::anki-{x}-{a}.colpkg"))
+
+    def test_select_users_exact_file(self):
+        x, a = self.uuids[0], "2026-12-01T10-00-00.000Z"
+        releasable = dx.releasable_uploads([consent_row(x, a, ext="revlog")], {"entries": []})
+        entry = lambda ext: {"sha256": ext * 8, "source": "campaign", "donor_uuid": x,  # noqa: E731
+                             "upload_name": upload_name(x, a, ext)}
+        donor_map = {"users": {"1": [entry("revlog"), entry("colpkg")], "2": [entry("revlog")]}}
+        keep, counts = dx.select_users(donor_map, releasable, {"entries": []}, pretend=False)
+        self.assertEqual(sorted(keep), [2])
+        self.assertEqual(counts["excluded_withdrawn_or_partial"], 1)
+
+    def test_stage_exact_files_and_conformed_copies(self):
+        """Staging with dummy file contents (staging never parses files): original uploads, then conformed copies
+        that inherit consent only from the source named by their state record."""
+        tmp = Path(tempfile.mkdtemp(prefix="dx-stage-"))
+        try:
+            self.stage_cases(tmp)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def stage_cases(self, tmp):
+        x = self.uuids[0]
+        ta, tb, tc, td = ("2026-12-01T10-00-00.000Z", "2026-12-01T11-00-00.000Z", "2026-12-01T12-00-00.000Z",
+                          "2026-12-01T13-00-00.000Z")
+        src = tmp / "Anki Data"
+        src.mkdir()
+        files = {"a_revlog": upload_name(x, ta, "revlog"), "a_colpkg": upload_name(x, ta, "colpkg"),
+                 "b": upload_name(x, tb), "c": upload_name(x, tc), "d": upload_name(x, td)}
+        for key, fname in files.items():
+            (src / fname).write_bytes(key.encode())
+        consents = write_consents(tmp / "consents.json", [
+            consent_row(x, ta, ext="revlog"),                    # A.revlog yes; A.colpkg has no row
+            consent_row(x, tb, sharing=0),                       # B: an unticked box later, for B only
+            consent_row(x, tc, text="dx-consent-v4"),
+            consent_row(x, td, text="dx-consent-v3")])           # v3: never releasable
+        ledger = self.ledger
+        no_ledger = tmp / "no-ledger.json"
+        runs = []
+
+        def stage(folders, led=no_ledger, state=None):
+            """(counts, staged names) of one staging run into a new folder."""
+            out = tmp / f"stage-{len(runs)}"
+            runs.append(out)
+            counts = dx.stage(folders, out, consents, led, state)
+            return counts, sorted(p.name for p in out.iterdir())
+
+        counts, names = stage([src])
+        self.assertEqual(names, sorted([files["a_revlog"], files["c"]]))  # B's later no leaves A releasable
+        self.assertEqual(counts, {"files_seen": 5, "staged": 2, "not_releasable": 3, "withdrawn_by_file_hash": 0,
+                                  "no_conform_record": 0})
+        counts, names = stage([src], ledger([{"entry_id": "w1", "withdrawn_utc": "2026-12-02", "donor_uuids": [x]}]))
+        self.assertEqual(names, [])
+        sha_a = dx.sha256_file(src / files["a_revlog"])
+        counts, names = stage([src], ledger([{"entry_id": "w2", "withdrawn_utc": "2026-12-02",
+                                              "file_sha256": [sha_a]}]))
+        self.assertEqual((names, counts["withdrawn_by_file_hash"]), ([files["c"]], 1))
+
+        # conformed copies: the conformer names its outputs; consent comes only from each record's input
+        conf, state = tmp / "conformed" / "Anki Data", tmp / "state"
+        conf.mkdir(parents=True)
+        copies = {"X": ("x-conformed.colpkg", files["a_revlog"], "ok", None),      # from consented A: staged as A
+                  "Y": (files["a_revlog"], files["b"], "ok", None),               # named like A, from B: not staged
+                  "Z": ("z-conformed.colpkg", None, None, None),                  # no record
+                  "R": ("r-conformed.colpkg", files["c"], "ok", "revlog-only-v0"),  # stale rules
+                  "F": ("f-conformed.colpkg", files["c"], "failed", None),        # failed status
+                  "U": ("u-conformed.colpkg", files["c"], "ok", None),            # v4 source: staged as C
+                  "V": ("v-conformed.colpkg", files["d"], "ok", None)}            # v3 source: not staged
+        for key, (out_name, source, status, rules) in copies.items():
+            (conf / out_name).write_bytes(b"conformed " + key.encode())
+            if source:
+                record = state_record(src / source, conf / out_name, dx.sha256_file(src / source), status, rules)
+                (state / "Anki Data").mkdir(parents=True, exist_ok=True)
+                (state / "Anki Data" / f"{key}-{source}.json").write_text(json.dumps(record), encoding="utf-8")
+        counts, names = stage([conf], state=state)
+        self.assertEqual(names, sorted([files["a_revlog"], files["c"]]))
+        self.assertEqual((runs[-1] / files["a_revlog"]).read_bytes(), b"conformed X")
+        self.assertEqual(counts, {"files_seen": 7, "staged": 2, "not_releasable": 2, "withdrawn_by_file_hash": 0,
+                                  "no_conform_record": 3})
+        # a file hash withdrawal matches the source's hash and the conformed copy's own hash
+        for sha in (sha_a, dx.sha256_file(conf / "x-conformed.colpkg")):
+            counts, names = stage([conf], ledger([{"entry_id": "w3", "withdrawn_utc": "2026-12-02",
+                                                   "file_sha256": [sha]}]), state)
+            self.assertEqual((names, counts["withdrawn_by_file_hash"]), ([files["c"]], 1))
 
     def test_rekey_keeps_the_rows(self):
         out = self.out()
@@ -380,7 +484,8 @@ class TierA(unittest.TestCase):
 
         staged = dx.stage([src], tmp / "stage-b", consents, no_ledger)
         self.assertEqual(sorted(p.name for p in (tmp / "stage-b").iterdir()), [file_b.name])
-        self.assertEqual(staged, {"files_seen": 2, "staged": 1, "not_releasable": 1, "withdrawn_by_file_hash": 0})
+        self.assertEqual(staged, {"files_seen": 2, "staged": 1, "not_releasable": 1, "withdrawn_by_file_hash": 0,
+                                  "no_conform_record": 0})
         self.assertTrue(file_a.exists() and file_b.exists())  # copied, never moved
         convert(tmp / "stage-b", tmp / "build-b", tmp / "map-b.json")
         manifest, _ = dx.export(tmp / "build-b", tmp / "map-b.json", tmp / "export-b", no_ledger, k=1, seed=8,
@@ -397,17 +502,21 @@ class TierA(unittest.TestCase):
         dx.stage([src], tmp / "stage-bc", write_consents(tmp / "consents-bc.json", yes_bc), no_ledger)
         self.assertEqual(sorted(p.name for p in (tmp / "stage-bc").iterdir()), sorted([file_b.name, file_c.name]))
 
-        # a no recorded after B and C withdraws both; so does a ledger withdrawal of the donor ID
-        withdrawn = write_consents(tmp / "consents-no.json", yes_bc + [consent_row(x, "2026-12-04T10-00-00.000Z", 0)])
+        # a later no for another file D (an unticked box) covers only D: B and C stay staged, the export keeps B
+        later_no = write_consents(tmp / "consents-no.json", yes_bc + [consent_row(x, "2026-12-04T10-00-00.000Z", 0)])
+        dx.stage([src], tmp / "stage-no", later_no, no_ledger)
+        self.assertEqual(sorted(p.name for p in (tmp / "stage-no").iterdir()), sorted([file_b.name, file_c.name]))
+        manifest, _ = dx.export(tmp / "build-b", tmp / "map-b.json", tmp / "export-no", no_ledger, k=1, seed=9,
+                                consents_path=later_no)
+        self.assertEqual(manifest["users"], 1)
+        # withdrawing earlier uploads is a DM, recorded in the ledger: nothing is staged or exported
         ledger = tmp / "ledger.json"
         ledger.write_text(json.dumps({"schema": dx.LEDGER_SCHEMA, "entries": [
             {"entry_id": "w0001", "withdrawn_utc": "2026-12-05", "donor_uuids": [x]}]}), encoding="utf-8")
-        for name, consents_path, ledger_path in (("no", withdrawn, no_ledger), ("ledger", consents, ledger)):
-            with self.subTest(name):
-                self.assertEqual(dx.stage([src], tmp / f"stage-{name}", consents_path, ledger_path)["staged"], 0)
-                manifest, _ = dx.export(tmp / "build-b", tmp / "map-b.json", tmp / f"export-{name}", ledger_path,
-                                        k=1, seed=9, consents_path=consents_path)
-                self.assertEqual(manifest["users"], 0)
+        self.assertEqual(dx.stage([src], tmp / "stage-ledger", later_no, ledger)["staged"], 0)
+        manifest, _ = dx.export(tmp / "build-b", tmp / "map-b.json", tmp / "export-ledger", ledger, k=1, seed=9,
+                                consents_path=later_no)
+        self.assertEqual(manifest["users"], 0)
 
     def test_migration_0003_backfill(self):
         """0003 on the schema before it: each consents row gets its file, the answers the old deduplication skipped
@@ -459,8 +568,9 @@ class TierA(unittest.TestCase):
         self.assertEqual(con.execute("pragma table_info(consents)").fetchall(),
                          new.execute("pragma table_info(consents)").fetchall())
         rows = [dict(zip(dx.CONSENT_COLUMNS, r)) for r in got]
-        # yes(t0), yes(t1), no(t2), yes(t5) for x: only the t5 upload; z's row has no file
-        self.assertEqual(set(dx.releasable_uploads(rows, {"entries": []})), {(x, t[5])})
+        # yes(t0), yes(t1), no(t2), yes(t5) for x: each file by its own answer; z's row has no file
+        self.assertEqual(set(dx.releasable_uploads(rows, {"entries": []})),
+                         {upload_name(x, t[i], "colpkg") for i in (0, 1, 5)})
         con.close()
         new.close()
 
