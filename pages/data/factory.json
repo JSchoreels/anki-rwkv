@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T20:46:15+01:00",
- "updated": "2026-12-02 20:46",
- "material": "555107dcfc720583",
- "summary": "running 002058",
+ "generated_at": "2026-12-02T21:53:45+01:00",
+ "updated": "2026-12-02 21:53",
+ "material": "eba5c398b33c8a08",
+ "summary": "running 002059, finished 002058",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Top-down write-back on Small (SM195): the writers of the write-back test (SM189, suggested by Logic, Anki RWKV Discord) on Small two-head with session inputs (SM185), against a matched control trained the same way without writers (continued training from the SM185 checkpoint, 5,000 users, at most 40,960 reviews per user); judges both heads, since the small two-head models lose on the curve head against the original big model; +85k parameters (+26%), 0 B per card",
-   "id": "SM195, ticket 002058",
+   "id": "SM195, ticket 002059",
    "kind": "gpu",
    "decides": "Go if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and holds at Small&rsquo;s shipped format, and the curve is at least not worse (CI upper bound at most +0.05%); reports whether write-back helps the curve (at least 0.05% better)",
    "why": "",
-   "job": "Top-down write-back on Small (SM195): train sm195-th-ctl (ctl, loss both, session inputs, SM189&#x27;s recipe, 5,000 gate users, max 40960 reviews)",
+   "job": "Top-down write-back on Small (SM195): train sm195-th-wb (wb, loss both, session inputs, SM189&#x27;s recipe, 5,000 gate users, max 40960 reviews)",
    "linked": true,
    "track": "small model",
-   "ticket": "002058-sm195",
-   "started": "20:45",
-   "elapsed": "0:01",
+   "ticket": "002059-sm195",
+   "started": "21:53",
+   "elapsed": "0:00",
    "progress": null,
-   "eta": "~22:10"
+   "eta": "~00:48"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002058-sm195",
+   "id": "SM195",
+   "what": "Top-down write-back on Small (SM195): train sm195-th-ctl (ctl, loss both, session inputs, SM189&#x27;s recipe, 5,000 gate users, max 40960 reviews)",
+   "ended": "21:53",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "1:08"
+  },
+  {
    "ticket": "002057-sm195",
    "id": "SM195",
    "what": "Top-down write-back on Small (SM195): GPU smoke (NVRTC long-T, write-back training memory and speed, scorer hook on both heads, SM185 rows reproduced)",
@@ -733,15 +742,6 @@
    "date": "12-02",
    "exit": 0,
    "ran": "0:00"
-  },
-  {
-   "ticket": "002052-sm194",
-   "id": "SM194",
-   "what": "Creation-time inputs screen (SM194): scoring b-sib at w8+lr2.16.4q8x8 (inputs session + SM194 &#x27;sib&#x27;, SM194_IDS64 &#x27;&#x27;) on the 732 set, pass 1, cap 0.8",
-   "ended": "20:13",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:13"
   }
  ],
  "plan": [
@@ -812,8 +812,8 @@
    "decides": "Go if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and holds at Small&rsquo;s shipped format, and the curve is at least not worse (CI upper bound at most +0.05%); reports whether write-back helps the curve (at least 0.05% better)",
    "state": "running",
    "started_at": "2026-12-02T20:26:04+01:00",
-   "started": "20:45",
-   "ticket": "002058-sm195",
+   "started": "21:53",
+   "ticket": "002059-sm195",
    "ends_at": "2026-12-03T05:26:04+01:00"
   },
   {
