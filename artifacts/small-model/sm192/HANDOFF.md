@@ -1,6 +1,6 @@
 # ID-leak audit (SM192): handoff
 
-Status: LAUNCHED Wed 2026-12-02 10:08:51 hidden via WMI (outer pid 28904), launcher commit `59bc682c` on branch `sm192`, waiting for SM191 since 10:08:51; the launcher first WAITS for the seed-noise check (SM191) to log `SM191 DONE` or `SM191 STOP` (polled every 5 minutes; SM191 expected about 11:40, range 11:15-13:00), then runs its GPU tickets. Scoring only, existing checkpoint, no training. Design, CPU audit answers and the pre-registered rule in `design.md` (written before any GPU score). CPU proofs `check-cpu-sm192.json` ALL OK (10:02).
+Status: DONE Wed 2026-12-02 12:49; verdict NO MEMORISATION (D I vs T +0.002% [0.0, 0.0041]); read-out written in RESULT.md. Original launch notes below.
 
 ## Done
 

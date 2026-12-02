@@ -1,0 +1,289 @@
+{
+ "model": "six-layer Tiny Instant-Only with session inputs (SM183), retrained by the write-back screen's control recipe (SM189 b-ctl)",
+ "conditions": {
+  "T": "the training codes (the ID codes and day baselines the base lineage fed for this user in all 27 epochs)",
+  "I": "the ID codes redrawn (another user seed), training day baselines",
+  "A": "the ID codes and day baselines both redrawn",
+  "N": "the scorer's normal codes (what every published number uses)"
+ },
+ "rule": "no memorisation if the 95% CI upper bound of D <= +0.05%",
+ "comparisons": {
+  "732:I-vs-T": {
+   "arm": "I",
+   "control": "T",
+   "users": 723,
+   "nonfinite_users": [],
+   "pending": false,
+   "pct": -0.001,
+   "ci": [
+    -0.0025,
+    0.0003
+   ],
+   "arm_logloss": 0.277445,
+   "control_logloss": 0.277448
+  },
+  "732:A-vs-T": {
+   "arm": "A",
+   "control": "T",
+   "users": 723,
+   "nonfinite_users": [],
+   "pending": false,
+   "pct": -0.0008,
+   "ci": [
+    -0.0026,
+    0.001
+   ],
+   "arm_logloss": 0.277446,
+   "control_logloss": 0.277448
+  },
+  "732:N-vs-T": {
+   "arm": "N",
+   "control": "T",
+   "users": 723,
+   "nonfinite_users": [],
+   "pending": false,
+   "pct": -0.0003,
+   "ci": [
+    -0.0025,
+    0.0017
+   ],
+   "arm_logloss": 0.277447,
+   "control_logloss": 0.277448
+  },
+  "train:I-vs-T": {
+   "arm": "I",
+   "control": "T",
+   "users": 765,
+   "nonfinite_users": [],
+   "pending": false,
+   "pct": 0.001,
+   "ci": [
+    -0.0005,
+    0.0026
+   ],
+   "arm_logloss": 0.280694,
+   "control_logloss": 0.280691
+  },
+  "train:A-vs-T": {
+   "arm": "A",
+   "control": "T",
+   "users": 765,
+   "nonfinite_users": [],
+   "pending": false,
+   "pct": 0.0016,
+   "ci": [
+    -0.0002,
+    0.0035
+   ],
+   "arm_logloss": 0.280695,
+   "control_logloss": 0.280691
+  },
+  "train:N-vs-T": {
+   "arm": "N",
+   "control": "T",
+   "users": 765,
+   "nonfinite_users": [],
+   "pending": false,
+   "pct": 0.0036,
+   "ci": [
+    0.002,
+    0.0052
+   ],
+   "arm_logloss": 0.280701,
+   "control_logloss": 0.280691
+  }
+ },
+ "D_I": {
+  "pct": 0.0021,
+  "ci": [
+   0.0,
+   0.0041
+  ]
+ },
+ "D_A": {
+  "pct": 0.0023,
+  "ci": [
+   -0.0001,
+   0.005
+  ]
+ },
+ "D_N": {
+  "pct": 0.004,
+  "ci": [
+   0.0014,
+   0.0065
+  ]
+ },
+ "verdict": "NO MEMORISATION",
+ "verdict_all_codes_report_only": "NO MEMORISATION",
+ "generalisation_gap": {
+  "T": {
+   "train_logloss": 0.280691,
+   "heldout_logloss": 0.277448,
+   "pct": 1.1687,
+   "ci": [
+    -6.1138,
+    9.7218
+   ],
+   "users": [
+    765,
+    723
+   ]
+  },
+  "N": {
+   "train_logloss": 0.280701,
+   "heldout_logloss": 0.277447,
+   "pct": 1.1727,
+   "ci": [
+    -6.1105,
+    9.7237
+   ],
+   "users": [
+    765,
+    723
+   ]
+  }
+ },
+ "buckets_I_vs_T": [
+  {
+   "prior_answers": "0-0",
+   "train_answers": 0,
+   "732_answers": 0
+  },
+  {
+   "prior_answers": "1-2",
+   "train_answers": 8429134,
+   "train_pct": -0.0002,
+   "train_ci": [
+    -0.0024,
+    0.0019
+   ],
+   "732_answers": 7946630,
+   "732_pct": -0.0003,
+   "732_ci": [
+    -0.0025,
+    0.002
+   ],
+   "D_pct": 0.0001,
+   "D_ci": [
+    -0.0032,
+    0.0032
+   ]
+  },
+  {
+   "prior_answers": "3-4",
+   "train_answers": 6220959,
+   "train_pct": 0.0014,
+   "train_ci": [
+    -0.001,
+    0.0038
+   ],
+   "732_answers": 5783901,
+   "732_pct": 0.0004,
+   "732_ci": [
+    -0.0019,
+    0.0028
+   ],
+   "D_pct": 0.001,
+   "D_ci": [
+    -0.0026,
+    0.0045
+   ]
+  },
+  {
+   "prior_answers": "5-8",
+   "train_answers": 7121024,
+   "train_pct": 0.0015,
+   "train_ci": [
+    -0.0008,
+    0.0039
+   ],
+   "732_answers": 6682751,
+   "732_pct": -0.0015,
+   "732_ci": [
+    -0.0041,
+    0.0011
+   ],
+   "D_pct": 0.003,
+   "D_ci": [
+    -0.0004,
+    0.0065
+   ]
+  },
+  {
+   "prior_answers": "9-15",
+   "train_answers": 4698271,
+   "train_pct": 0.0025,
+   "train_ci": [
+    0.0002,
+    0.005
+   ],
+   "732_answers": 4674303,
+   "732_pct": -0.0008,
+   "732_ci": [
+    -0.0038,
+    0.002
+   ],
+   "D_pct": 0.0033,
+   "D_ci": [
+    -0.0003,
+    0.0071
+   ]
+  },
+  {
+   "prior_answers": "16-31",
+   "train_answers": 3199889,
+   "train_pct": -0.0006,
+   "train_ci": [
+    -0.0039,
+    0.0026
+   ],
+   "732_answers": 3395875,
+   "732_pct": -0.0029,
+   "732_ci": [
+    -0.0058,
+    -0.0001
+   ],
+   "D_pct": 0.0023,
+   "D_ci": [
+    -0.0018,
+    0.0068
+   ]
+  },
+  {
+   "prior_answers": "32-127",
+   "train_answers": 1702728,
+   "train_pct": 0.0016,
+   "train_ci": [
+    -0.0041,
+    0.0076
+   ],
+   "732_answers": 1995850,
+   "732_pct": -0.0024,
+   "732_ci": [
+    -0.0081,
+    0.0025
+   ],
+   "D_pct": 0.004,
+   "D_ci": [
+    -0.0038,
+    0.0121
+   ]
+  },
+  {
+   "prior_answers": "128-299",
+   "train_answers": 0,
+   "732_answers": 0
+  },
+  {
+   "prior_answers": "300-999",
+   "train_answers": 0,
+   "732_answers": 0
+  },
+  {
+   "prior_answers": "1000+",
+   "train_answers": 0,
+   "732_answers": 0
+  }
+ ]
+}
