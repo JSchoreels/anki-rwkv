@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="nav" content="hide">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Donate your collection</title>
-<meta name="description" content="How to donate your Anki collection to the Anki-RWKV data campaign: what donating means, how to upload, what Anki shares, the optional open dataset checkbox, withdrawing, your campaign ID and who to contact.">
+<title>Donate your review history</title>
+<meta name="description" content="How to donate your Anki review history to the Anki-RWKV data campaign: what donating means, how to upload, what is shared, the optional public dataset checkbox, withdrawing, your campaign ID and who to contact.">
 <link rel="stylesheet" href="style.css">
 <style>
   .lede { max-width: 78ch; }
@@ -30,9 +30,9 @@
   <div class="wrap">
     <div class="top-row">
       <div>
-        <p class="eyebrow"><a href="./">anki-rwkv</a> &middot; <a href="donations.html">data campaign</a> &middot; donate your collection</p>
-        <h1>Donate your collection</h1>
-        <p class="lede">What donating means, how to do it, what Anki shares, the optional open dataset checkbox, how to withdraw and who to contact. The totals and milestones are on the <a href="donations.html">campaign page</a>.</p>
+        <p class="eyebrow"><a href="./">anki-rwkv</a> &middot; <a href="donations.html">data campaign</a> &middot; donate your review history</p>
+        <h1>Donate your review history</h1>
+        <p class="lede">What donating means, how to do it, what is shared, the optional public dataset checkbox, how to withdraw and who to contact. The totals and milestones are on the <a href="donations.html">campaign page</a>.</p>
       </div>
       <button id="theme" class="btn" type="button" aria-label="Toggle light and dark theme">Theme</button>
     </div>
@@ -45,8 +45,8 @@
     <ol class="toc">
       <li><a href="#means">What donating means</a></li>
       <li><a href="#how">How to donate</a></li>
-      <li><a href="#shared">What Anki shares and how to choose</a></li>
-      <li><a href="#optional-dataset">Optional: allow your data to be published as an open dataset</a></li>
+      <li><a href="#shared">What is shared and how to choose</a></li>
+      <li><a href="#optional-dataset">Optional: publish your review history in a public dataset</a></li>
       <li><a href="#logged">What is logged</a></li>
       <li><a href="#contact">Contact</a></li>
     </ol>
@@ -54,63 +54,66 @@
 
   <section class="panel" id="means">
     <div class="panel-head"><h2>What donating means</h2></div>
-    <p>By uploading, you agree that your review history may be used to train models we publish under the MIT license. Unless you tick the optional checkbox that lets the campaign publish your data as an open dataset (see <a href="#optional-dataset">below</a>), the files themselves are never shared. Only the totals on the <a href="donations.html">campaign page</a> are published, and duplicates are detected automatically.</p>
+    <p>The campaign collects <b>review history only</b>: your grades, intervals and answer times, and the structure scheduling needs (which cards belong to which note, deck and preset). It never keeps card text. Most decks are written by someone else, such as shared or commercial decks, so donors usually can't give us the right to use their text (<a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/issues/667" target="_blank" rel="noopener">fsrs4anki-helper#667</a>).</p>
+    <p>By uploading, you agree that your review history may be used to train models we publish under the MIT License. Your files are not shared unless you tick the separate publication checkbox for that upload (see <a href="#optional-dataset">below</a>). Only the totals on the <a href="donations.html">campaign page</a> are published, and duplicates are detected automatically.</p>
   </section>
 
   <section class="panel" id="how">
     <div class="panel-head"><h2>How to donate</h2></div>
     <ul class="donate-list">
-      <li><b>From Anki:</b> the Anki-RWKV build of Anki, and add-ons such as FSRS Helper that implement the campaign, invite you to upload your collection. In the Anki-RWKV build you can also use <i>Support &rsaquo; Upload my collection</i> at any time.</li>
+      <li><b>From Anki:</b> the <a href="https://github.com/open-spaced-repetition/fsrs4anki-helper" target="_blank" rel="noopener">FSRS Helper</a> add-on (Anki 24.11 or later) and the Anki-RWKV build of Anki invite you to upload your review history. FSRS Helper also has <i>Tools &rsaquo; FSRS Helper &rsaquo; Anki-RWKV data campaign</i>; the Anki-RWKV build has <i>Support &rsaquo; Upload my collection</i>.</li>
       <li><b>Without the invitation:</b> upload through the Dropbox file request.</li>
     </ul>
     <p><a class="btn" href="https://www.dropbox.com/request/hfrfyf6vnsapkxnfpobe" target="_blank" rel="noopener">Upload to the Dropbox file request</a></p>
     <ul class="donate-list">
-      <li><b>What to upload:</b> your <code>collection.anki2</code> file, or a cleaner export from <i>File &rsaquo; Export</i> (a <code>.colpkg</code> of the whole collection). Exporting a single deck? Tick <i>Include scheduling information</i>, or it has no reviews.</li>
-      <li><b>Media:</b> not needed; untick <i>Include media</i> if you like.</li>
+      <li><b>What to upload:</b> your <code>collection.anki2</code> file, or an export from <i>File &rsaquo; Export</i> (a <code>.colpkg</code> of the whole collection). Exporting a single deck? Tick <i>Include scheduling information</i>, or it has no reviews. The card text in it is not used: the campaign converts each file to review history only, under the same rules as uploads from Anki.</li>
+      <li><b>Media:</b> not needed; untick <i>Include media</i>.</li>
       <li><b>Nickname:</b> without a Dropbox account you are asked for one. Your Discord name helps; to stay anonymous, reuse the same nickname for later uploads.</li>
+      <li><b>Public dataset:</b> files sent through the Dropbox request have no publication checkbox, so they are used for training only and never published.</li>
     </ul>
     <p class="muted">Building an Anki client? See the <a href="donations-integration.html">client integration spec</a>.</p>
   </section>
 
   <section class="panel" id="shared">
-    <div class="panel-head"><h2>What Anki shares and how to choose</h2></div>
-    <p>An upload from Anki includes cards and review history that match both your deck and note type selections, along with the fields and layouts you choose. Tags, deck and preset names, and media files are left out.</p>
+    <div class="panel-head"><h2>What is shared and how to choose</h2></div>
+    <p>An upload from Anki holds the review history of the cards that match both your deck and note type selections, with card, note, deck and preset IDs. It never includes note text, card templates, tags, media, or the names of decks or presets.</p>
     <ul class="donate-list">
-      <li><b>Sharing preferences:</b> open them from the invitation, or from <i>Support &rsaquo; Sharing preferences</i> in the Anki-RWKV build. Choose each home deck and subdeck separately. A card and its review history are included when both its deck and note type are checked.</li>
+      <li><b>FSRS Helper</b> uploads Anki's research export (a <code>.revlog</code> file) and no names at all.</li>
+      <li><b>The Anki-RWKV build</b> uploads a copy of the collection with every field and card template emptied; it still holds the names of note types, fields and card templates. The campaign removes them on arrival.</li>
+      <li><b>Sharing preferences:</b> open them from the invitation, from the campaign menu in FSRS Helper, or from <i>Support &rsaquo; Sharing preferences</i> in the Anki-RWKV build. Choose which decks (each home deck and subdeck separately) and which note types to include. There are no field or template choices any more.</li>
       <li><b>Saved choices:</b> future manual and automatic uploads from this profile use your saved choices.</li>
-      <li><b>Every month:</b> the invitation also offers <i>Automatically upload every month</i>. Automatic uploads use your saved sharing preferences without asking for confirmation.</li>
+      <li><b>Every month:</b> the invitation also offers <i>Automatically upload every month</i>. Automatic uploads use your saved sharing preferences without asking for confirmation. In FSRS Helper they pause when the consent wording changes, until you have seen the invitation again.</li>
     </ul>
   </section>
 
   <section class="panel" id="optional-dataset">
-    <div class="panel-head"><h2>Optional: allow your data to be published as an open dataset</h2></div>
-    <p>When Anki invites you to upload, a second, optional checkbox sits below <i>Automatically upload every month</i>: <b>Allow my shared data to be published as an open dataset</b>. It is unchecked by default.</p>
+    <div class="panel-head"><h2>Optional: publish your review history in a public dataset</h2></div>
+    <p>Below <i>Automatically upload every month</i>, the invitation has a second checkbox: <b>Also publish my review history in a public dataset</b>. It is unticked by default. Without it, your uploads are used only to train models and are never shared.</p>
     <ul class="donate-list">
-      <li><b>What it means:</b> if you check it, the campaign may publish your uploaded data (cards, review history and the fields you chose to share) as an open dataset that anyone can download and reuse, including researchers. The dataset is open to anyone, not only to researchers. Uploads never include tags, deck or preset names, add-on data or media. <b>Be careful with the fields you share:</b> private conversations or personal information they contain would be published too, so tick only the fields you are comfortable making public.</li>
-      <li><b>Changing it:</b> you can change it at any time. In the invitation it is a checkbox like the monthly one; if you upload every month, it is also in <i>Preferences &rsaquo; Syncing</i>, so you can change it without waiting for an invitation.</li>
-      <li><b>Withdrawing:</b> you can withdraw at any time, and it applies to future uploads. We then leave your data out of future releases, but copies others have already downloaded are outside our control. Earlier processing of your data stays lawful.</li>
-      <li><b>Your campaign ID:</b> once you have uploaded, the invitation and <i>Preferences &rsaquo; Syncing</i> (for monthly donors) show <i>Your campaign ID</i> with a <i>Copy</i> button. Quote this ID if you ask the campaign to withdraw or delete your uploaded data; contact details are in the <a href="#contact">Contact</a> section below. The ID appears only after your first upload.</li>
+      <li><b>What it means:</b> if you tick it, the campaign may publish the review history and scheduling structure of that upload in a public dataset that anyone can download and reuse, under the MIT License. The published copy has no card or field text, tags, names of decks, presets, note types, fields or templates, and no media.</li>
+      <li><b>Can it identify you?</b> Possibly. A history of review times can still identify you to someone who has your own Anki statistics, such as a screenshot of your review heatmap.</li>
+      <li><b>Published releases are permanent:</b> copies already downloaded can't be recalled.</li>
+      <li><b>One answer per upload:</b> each upload carries its own answer. Leaving the box unticked keeps that upload out of the public dataset and does not change your earlier uploads, so a second device or a new wording never withdraws anything by accident. Monthly donors of the Anki-RWKV build can also change it in <i>Preferences &rsaquo; Syncing</i>. A tick given under earlier wording no longer counts: tick the box again to allow publication.</li>
+      <li><b>Withdrawing:</b> to withdraw uploads you already allowed, DM <b>@SoundJona</b> on Discord with your campaign ID. They are then left out of future releases. Earlier processing of your data stays lawful.</li>
+      <li><b>Age:</b> you must be 13 or older, or have a parent's permission.</li>
+      <li><b>Your campaign ID:</b> once you have uploaded, the invitation (and, for monthly donors of the Anki-RWKV build, <i>Preferences &rsaquo; Syncing</i>) shows <i>Your campaign ID</i> with a <i>Copy</i> button. Quote it when you ask the campaign to withdraw or delete your uploaded data; contact details are in the <a href="#contact">Contact</a> section below.</li>
     </ul>
     <div class="shots">
       <figure>
-        <img src="img/campaign-invitation.png" width="540" height="724" alt="The Anki upload invitation. Below the unticked 'Automatically upload every month' checkbox and its explanation is a second, unticked checkbox, 'Allow my shared data to be published as an open dataset', with an explanation that the campaign may publish the data as an open dataset anyone can download. Under it: 'Your campaign ID' with an example ID, a Copy button, and a line saying to quote the ID to ask for withdrawal or deletion.">
-        <figcaption>The invitation in Anki: the new checkbox sits below the monthly one, unchecked by default, followed by your campaign ID (an example ID here).</figcaption>
-      </figure>
-      <figure>
-        <img src="img/preferences-syncing.png" width="706" height="470" alt="Anki Preferences, Syncing tab. Under the synchronization options are two checkboxes: 'Upload to the Anki-RWKV campaign monthly without asking for confirmation' (ticked) and 'Allow my shared data to be published as an open dataset' (unticked), followed by 'Your campaign ID' with an example ID, a Copy button and the line about quoting it for withdrawal or deletion.">
-        <figcaption>Preferences &rsaquo; Syncing, shown to monthly donors, next to the monthly upload option, with the campaign ID.</figcaption>
+        <img src="img/campaign-invitation-v4.png" width="714" height="769" alt="The FSRS Helper upload invitation. A 'What you'll share' box says the upload holds review history with card, note, deck and preset IDs and never note text, card templates, names, tags or media. Below it are two unticked checkboxes: 'Automatically upload every month' and 'Also publish my review history in a public dataset', with the full consent text. Under them: 'Your campaign ID', a Copy button, and the buttons Don't remind me, Later and Upload my review history.">
+        <figcaption>The invitation in FSRS Helper: the publication checkbox, unticked by default, with its full consent text and your campaign ID. The Anki-RWKV build shows the same checkbox and text.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="panel" id="logged">
     <div class="panel-head"><h2>What is logged</h2></div>
-    <p>Uploads from Anki and its add-ons pass through our upload service, which logs each request for 90 days to handle abuse: the app and its version, your random donor ID, your country and network, and a hashed IP address (never the IP itself).</p>
+    <p>Uploads from Anki and its add-ons pass through our upload service, which logs each request for 90 days to handle abuse: the app and its version, your random donor ID, your country and network, and a hashed IP address (never the IP itself). As the record of your consent, it also keeps your answer to the publication checkbox for each upload and which version of its wording you saw; this record is not deleted after 90 days.</p>
   </section>
 
   <section class="panel" id="contact">
     <div class="panel-head"><h2>Contact</h2></div>
-    <p><b>Changed your mind?</b> DM <b>@SoundJona</b> on Discord to have something removed.</p>
+    <p>The campaign is run by <b>@SoundJona</b>. <b>Changed your mind?</b> DM <b>@SoundJona</b> on Discord, with your campaign ID if you have one, to have something withdrawn or removed.</p>
   </section>
 </main>
 
