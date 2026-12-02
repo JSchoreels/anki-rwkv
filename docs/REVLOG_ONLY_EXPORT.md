@@ -90,7 +90,7 @@ All columns kept as stored: `id`, `cid`, `usn`, `ease`, `ivl`, `lastIvl`, `facto
 | `name` | `Preset <id>` (preset 1 too) |
 | config (proto `DeckConfig.Config`) | every field known to Anki and the fork's `deck_config.proto` is kept, except: `param_search` (45) emptied, `new_card_gather_field` (89, a field name) emptied, `ignore_revlogs_before_date` (46) kept only if it is a `YYYY-MM-DD` date, else emptied. Field 39 (`weight_search` in Anki 23.12 to 24.06) and any other unknown field number are dropped. |
 | `other` (255) / schema 11 unknown keys | only these keys survive: `fsrs7IncludeSameDayOptimize`, `fsrs7IncludeSameDayEvaluate`, `fsrs7EnableSchedulingPenalties` (booleans) and `jschoreels.deckoptions` reduced to `intraday_learning_mix`, `intraday_learning_before_reviews` (number or boolean). |
-| schema 11 keys | kept only if Anki or the fork knows them (`RESERVED_DECKCONF_KEYS` and the `new`, `rev`, `lapse` sub-keys of `rslib/src/deckconfig/schema11.rs`); `weightSearch`, `paramSearch`, `rwkvReviewJapaneseKanjiField`, `rwkvReviewJapaneseReadingField` are emptied; `ignoreRevlogsBeforeDate` as above. |
+| schema 11 keys | strings under kept keys become `""` (Anki's JSON reader needs the key's type), strings inside lists are dropped; kept only if Anki or the fork knows them (`RESERVED_DECKCONF_KEYS` and the `new`, `rev`, `lapse` sub-keys of `rslib/src/deckconfig/schema11.rs`); `weightSearch`, `paramSearch`, `rwkvReviewJapaneseKanjiField`, `rwkvReviewJapaneseReadingField` are emptied; `ignoreRevlogsBeforeDate` as above. |
 
 ### `notetypes`, `fields`, `templates` (schema 18) and `col.models` (schema 11)
 
@@ -100,7 +100,7 @@ Names are renamed, not kept. They are short, but they are user or deck-author te
 |---|---|
 | note type `id`, `mtime_secs`/`mod`, `usn` | kept |
 | note type `name` | `Notetype <id>` |
-| note type config (proto `Notetype.Config`) | kept: `kind`/`type`, `sort_field_idx`/`sortf`, `target_deck_id_unused`/`did`, `latex_svg`/`latexsvg`, `reqs`/`req`, `original_stock_kind`/`originalStockKind`, `original_id`/`originalId`. Emptied: `css`, `latex_pre`/`latexPre`, `latex_post`/`latexPost`. Dropped: `other` (255) and any unknown key (schema 11: `tags`, `vers`, add-on keys). |
+| note type config (proto `Notetype.Config`) | kept: `kind`/`type`, `sort_field_idx`/`sortf`, `target_deck_id_unused`/`did`, `latex_svg`/`latexsvg`, `reqs`/`req`, `original_stock_kind`/`originalStockKind`, `original_id`/`originalId`. Emptied: `css`, `latex_pre`/`latexPre`, `latex_post`/`latexPost`. Dropped: `other` (255) and any unknown key (schema 11: `tags`, `vers`, add-on keys). Schema 11 `req` keeps only `[card ord, "any"\|"all"\|"none", [field ords]]` entries. |
 | field `ntid`, `ord` | kept |
 | field `name` | `Field <ord + 1>` |
 | field config (proto `Notetype.Field.Config`) | kept: `sticky`, `rtl`, `font_name`/`font`, `font_size`/`size`, `plain_text`/`plainText`, `collapsed`, `exclude_from_search`/`excludeFromSearch`, `id`, `tag`, `prevent_deletion`/`preventDeletion`. Emptied: `description`. Dropped: `other` and unknown keys (schema 11: `media`). |
@@ -122,11 +122,12 @@ Names are renamed, not kept. They are short, but they are user or deck-author te
 | `newSpread` | integer | new/review mix |
 | `dayLearnFirst` | boolean | interday learning order |
 | `lastUnburied` | integer | last day buried cards were restored |
+| `applyAllParentLimits`, `newCardsIgnoreReviewLimit` | boolean | daily limits that shaped which cards were shown |
 | `fsrs`, `fsrsShortTermWithStepsEnabled`, `fsrsLearningQueuesDisabled`, `fsrsLegacyEvaluate`, `loadBalancerEnabled` | boolean | which scheduler and options produced the intervals |
 | `donationCampaignCollectionId` | string, a lowercase UUID4 | random donor collection id (lets repeated donations be merged) |
 | `donationCampaignRules` | string, `revlog-only-v1` | this rule set |
 
-Everything else, including the defaults Anki writes into a fresh collection (`sortType`, `activeDecks`, `curModel`, ...), is removed. A missing `rollover` means Anki's default (4); exporters must copy the donor's value, because the fresh snapshot otherwise reports 4 for everyone.
+Everything else is removed, including the defaults Anki writes into a fresh collection (`sortType`, `activeDecks`, `curModel`, ...) and keys that hold user text (`cardStateCustomizer` is user JavaScript, `defaultSearchText`, `_deck_<id>_customStudyIncludeTags`, `_nt_<id>_lastDeck`, ...). A missing `rollover` means Anki's default (4); exporters must copy the donor's value, because the fresh snapshot otherwise reports 4 for everyone.
 
 ### Partner extension tables
 
