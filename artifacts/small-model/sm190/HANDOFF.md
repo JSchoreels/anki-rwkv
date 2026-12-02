@@ -1,6 +1,6 @@
 # Five-layer Tiny with write-back (SM190): handoff
 
-Status: LAUNCHED Tue 2026-12-01 23:36 hidden via WMI (outer pid 4332), commit `aa8affd3`, run tree `sm190-run` = `9ed021a8`. GPU smoke PASSED 23:38 (95 s, queue ticket 001976): G2 five-layer write-back training at 81,920 reviews peaked at 7,664 MiB (SM189 six-layer: 7,757), G3 five-layer = six-layer with deck:1 zeroed on 3 users with difference 0.0 at REF, REF + writers and T24 + writers, writers live (3.6e-3). Training `sm190-b5-wb` started 23:38 (ticket 001977), 65,915 reviews/s in phase A at 100 users (SM189's six-layer writer arm: 58,843). Design pre-registered in `design.md` (write-back idea and code: Logic, Anki RWKV Discord; the deck:1 cut was also their suggestion).
+Status: DONE Wed 2026-12-02 08:07 (509 GPU minutes), read out: verdict NO GO. Five-layer Tiny with write-back (SM190) vs the six-layer control: +0.243% [+0.215, +0.274] (732 REF), +0.242% [+0.210, +0.276] (decisive REF), +0.298% [+0.268, +0.330] (732 T24). "Five-layer without writers enough": False. Arm A: worse. See `RESULT.md`.
 
 ## Done
 

@@ -1,0 +1,35 @@
+[2026-12-01 23:36:26] launch (DRYRUN=0)
+[2026-12-01 23:36:27] commit aa8affd3, run tree 9ed021a8, SM189 reuse verified, GPU minutes so far 0, budget 660
+[2026-12-01 23:38:03] smoke: [2026-12-01 23:38:02] exit 0: GPU smoke (five-layer write-back training memory on the longest gate user, scorer five-layer = six-layer with deck:1 zeroed on 3 users)
+[2026-12-02 01:08:29] sm190-b5-wb complete: [2026-12-02 01:08:29] exit 0: train sm190-b5-wb (five-layer w64-c1-d1p1u1, wb, inputs session, SM189's recipe, 5,000 gate users, max 81920 reviews)
+[2026-12-02 01:29:29] b5-wb w8+s8hx8 (732): 715 users scored (target 723)
+[2026-12-02 01:30:59] b5-wb w8+s8hx8 (732): 720 users scored (target 723)
+[2026-12-02 01:31:35] b5-wb w8+s8hx8 (732): 720 users scored (target 723)
+[2026-12-02 01:56:17] b5-wb w8+s8hx8 (decisive): 748 users scored (target 765)
+[2026-12-02 01:58:45] b5-wb w8+s8hx8 (decisive): 757 users scored (target 765)
+[2026-12-02 01:59:43] b5-wb w8+s8hx8 (decisive): 757 users scored (target 765)
+[2026-12-02 02:55:51] b5-wb w8+lr2.16.4q8x8 (732): 717 users scored (target 723)
+[2026-12-02 02:57:24] b5-wb w8+lr2.16.4q8x8 (732): 720 users scored (target 723)
+[2026-12-02 02:58:08] b5-wb w8+lr2.16.4q8x8 (732): 720 users scored (target 723)
+[2026-12-02 02:58:08] five-layer write-back scored; GPU minutes so far 202
+[2026-12-02 03:40:10] sm190-b5-ctl complete: [2026-12-02 03:40:09] exit 0: train sm190-b5-ctl (five-layer w64-c1-d1p1u1, ctl, inputs session, SM189's recipe, 5,000 gate users, max 81920 reviews)
+[2026-12-02 03:50:27] b5-ctl w8+s8hx8 (732): 723 users scored (target 723)
+[2026-12-02 04:04:53] b5-ctl w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-02 04:05:25] b5-ctl w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-02 04:05:25] b5-ctl w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[2026-12-02 04:23:36] b5-ctl w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[2026-12-02 04:23:37] arm B scored; GPU minutes so far 287
+[2026-12-02 04:23:42] arm B read-out (no dumps): **SM190 verdict (five-layer Tiny with write-back vs the six-layer control, session base): NO GO** **Five-layer without writers enough (same rule): False** **Release base (a5-wb vs a-ctl, 732 set): None** 
+[2026-12-02 05:52:09] sm190-a5-wb complete: [2026-12-02 05:52:09] exit 0: train sm190-a5-wb (five-layer w64-c1-d1p1u1, wb, inputs none, SM189's recipe, 5,000 gate users, max 81920 reviews)
+[2026-12-02 06:11:00] a5-wb w8+s8hx8 (732): 714 users scored (target 723)
+[2026-12-02 06:12:20] a5-wb w8+s8hx8 (732): 720 users scored (target 723)
+[2026-12-02 06:12:52] a5-wb w8+s8hx8 (732): 720 users scored (target 723)
+[2026-12-02 07:00:46] a5-wb w8+lr2.16.4q8x8 (732): 714 users scored (target 723)
+[2026-12-02 07:03:08] a5-wb w8+lr2.16.4q8x8 (732): 720 users scored (target 723)
+[2026-12-02 07:03:55] a5-wb w8+lr2.16.4q8x8 (732): 720 users scored (target 723)
+[2026-12-02 07:43:33] sm190-a5-ctl complete: [2026-12-02 07:43:33] exit 0: train sm190-a5-ctl (five-layer w64-c1-d1p1u1, ctl, inputs none, SM189's recipe, 5,000 gate users, max 81920 reviews)
+[2026-12-02 07:53:34] a5-ctl w8+s8hx8 (732): 723 users scored (target 723)
+[2026-12-02 08:06:23] a5-ctl w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[2026-12-02 08:07:55] report exit 0 (0 decided, 2 pending): **SM190 verdict (five-layer Tiny with write-back vs the six-layer control, session base): NO GO** **Five-layer without writers enough (same rule): False** **Release base (a5-wb vs a-ctl, 732 set): worse** 
+[2026-12-02 08:07:55] GPU minutes used: 509
+[2026-12-02 08:07:55] SM190 DONE
