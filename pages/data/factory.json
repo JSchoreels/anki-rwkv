@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T12:24:31+01:00",
- "updated": "2026-12-02 12:24",
- "material": "a58554436321e6b0",
- "summary": "running 002019, finished 002018",
+ "generated_at": "2026-12-02T12:37:29+01:00",
+ "updated": "2026-12-02 12:37",
+ "material": "2b3ee0acdb27aea9",
+ "summary": "running 002020, finished 002019",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "ID-leak audit (SM192), asked by the user: does the model memorise training users&rsquo; cards through their ID codes instead of learning from each card&rsquo;s own history? The random card, note, deck and preset codes were the same in all 27 training passes, so it is possible in principle; every published number is on held-out users, so none can benefit. Scoring only: the six-layer Tiny Instant-Only with session inputs (SM183, SM189 control) on 765 training users and the 732 set, with the training codes and with every ID code redrawn",
-   "id": "SM192, ticket 002019",
+   "id": "SM192, ticket 002020",
    "kind": "gpu",
    "decides": "No memorisation if training users lose at most 0.05% more than held-out users when the codes are redrawn (95% CI upper bound); if memorisation is found, the next step is training with codes redrawn every epoch (a free change, about 5 GPU hours)",
    "why": "",
-   "job": "ID-leak audit (SM192): scoring b-ctl with codes A (all) on the train set, pass 1, cap 0.8",
+   "job": "ID-leak audit (SM192): scoring b-ctl with codes A (all) on the 732 set, pass 1, cap 0.8",
    "linked": true,
    "track": "small model",
-   "ticket": "002019-sm192",
-   "started": "12:24",
+   "ticket": "002020-sm192",
+   "started": "12:37",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~12:38"
+   "eta": "~12:50"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002019-sm192",
+   "id": "SM192",
+   "what": "ID-leak audit (SM192): scoring b-ctl with codes A (all) on the train set, pass 1, cap 0.8",
+   "ended": "12:37",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:12"
+  },
+  {
    "ticket": "002018-sm192",
    "id": "SM192",
    "what": "ID-leak audit (SM192): scoring b-ctl with codes N () on the train set, pass 1, cap 0.8",
@@ -733,15 +742,6 @@
    "date": "12-02",
    "exit": 0,
    "ran": "0:13"
-  },
-  {
-   "ticket": "002013-sm192",
-   "id": "SM192",
-   "what": "ID-leak audit (SM192): GPU smoke (wrapper torch codes reproduce SM189&#x27;s b-ctl rows on 3 users; train / redraw codes on 1 user)",
-   "ended": "11:19",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:00"
   }
  ],
  "plan": [
@@ -812,8 +812,8 @@
    "decides": "No memorisation if training users lose at most 0.05% more than held-out users when the codes are redrawn (95% CI upper bound); if memorisation is found, the next step is training with codes redrawn every epoch (a free change, about 5 GPU hours)",
    "state": "running",
    "started_at": "2026-12-02T11:18:52+01:00",
-   "started": "12:24",
-   "ticket": "002019-sm192",
+   "started": "12:37",
+   "ticket": "002020-sm192",
    "ends_at": "2026-12-02T12:43:52+01:00"
   },
   {
