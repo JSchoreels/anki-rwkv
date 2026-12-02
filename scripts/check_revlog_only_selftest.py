@@ -420,8 +420,16 @@ def test_files_and_state(tmp):
         agg2 = F.run([folder], out, workers=1, settle=120, quiet=True, state_dir=st)
         check(agg2["up_to_date"] == 3 and agg2["conformed"] == 0, "second run skips up-to-date outputs")
         (folder / "c.revlog").unlink()
+        (folder / "_fushi_batches.json").unlink()  # a folder without a feed state (campaign uploads)
         agg3 = F.run([folder], out, workers=1, settle=120, do_prune=True, quiet=True, state_dir=st)
-        check(agg3.get("pruned") == 1 and not (out / "Donations" / "c.revlog").exists(), "prune removes withdrawn")
+        check(agg3.get("pruned") == 0 and (out / "Donations" / "c.revlog").exists(),
+              "a deleted original keeps its copy (originals are cleaned up later)")
+        check(F.pending([folder], out, state_dir=st) == 0, "a kept copy without original is not pending")
+        (folder / "_fushi_batches.json").write_text('{"donors": {"a": "1-1", "b": "1-1"}}')
+        agg3 = F.run([folder], out, workers=1, settle=120, do_prune=True, quiet=True, state_dir=st)
+        check(agg3.get("pruned") == 1 and not (out / "Donations" / "c.revlog").exists(),
+              "prune removes a donor the feed state no longer lists")
+        (folder / "_fushi_batches.json").write_text('{"donors": {}}')
         (folder / "d.anki2").write_bytes(b"not a database")
         os.utime(folder / "d.anki2", (old, old))
         agg4 = F.run([folder], out, workers=1, settle=120, quiet=True, state_dir=st)

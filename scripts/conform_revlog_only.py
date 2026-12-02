@@ -25,7 +25,8 @@ Idempotent and resumable: a state file per input (in %LOCALAPPDATA%/anki-rwkv-do
 the repository: it names files) records the input's size, mtime, sha256 and the rules version; an input whose size
 and mtime (or else sha256) match is skipped. Parallel-safe: one lock file per output, outputs are written to a
 temporary name and renamed. Files modified less than --settle seconds ago are left for the next run. --prune deletes
-conformed copies (and state) whose input no longer exists (withdrawn donors), only inside --out.
+the copies (and state) of withdrawn Fushi donors, only inside --out; a copy whose original was deleted is kept (the
+originals will be removed once conformed), unless --prune-missing.
 
 Memory: rows are copied by SQL (ATTACH, INSERT ... SELECT) and zstd works in 1 MB blocks, so a process stays far
 under 1 GB on the largest collections. Stdout carries aggregate counts only, never file or donor names.
@@ -582,24 +583,42 @@ def donation_entries(folder):
     return [e for e in sorted(Path(folder).iterdir()) if e.is_file() and e.suffix.lower() in DONATION_SUFFIXES]
 
 
-def prune(folders, out_dir, state_dir=None):
-    """Delete conformed copies (and their state) whose input file no longer exists. Only touches out_dir/STATE."""
+def _withdrawn(folder, all_missing):
+    """Copies to delete among those whose original is gone. The originals are kept only for a while (user 12-02: they
+    will be deleted once conformed), so a missing original alone never deletes its copy. A copy goes when its donor
+    withdrew: in a folder synced from the Fushi feed, a donor that the feed state no longer lists (fetch_fushi_batch.py
+    removes withdrawn donors from it); elsewhere only with --prune-missing (a withdrawal handled by hand)."""
+    if all_missing:
+        return lambda name: True
+    try:
+        donors = json.loads((folder / FUSHI_STATE).read_text(encoding="utf-8")).get("donors")
+    except (OSError, ValueError):
+        return lambda name: False
+    if not isinstance(donors, dict):
+        return lambda name: False
+    return lambda name: Path(name).stem not in donors
+
+
+def prune(folders, out_dir, state_dir=None, all_missing=False):
+    """Delete the conformed copies (and their state) of withdrawn donations (see _withdrawn). Only touches out_dir
+    and the state folder, never the original folders."""
     removed = 0
     for folder in folders:
         folder = Path(folder)
         sub = Path(out_dir) / folder.name
         if not folder.is_dir() or not sub.is_dir():
             continue
-        wanted = {output_name(e.name) for e in donation_entries(folder)}
+        gone = _withdrawn(folder, all_missing)
+        names = {e.name for e in donation_entries(folder)}
+        wanted = {output_name(n) for n in names}
         for f in sub.iterdir():
-            if f.is_file() and f.suffix.lower() in DONATION_SUFFIXES and f.name not in wanted:
+            if f.is_file() and f.suffix.lower() in DONATION_SUFFIXES and f.name not in wanted and gone(f.name):
                 f.unlink()
                 removed += 1
         sdir = Path(state_dir or STATE) / folder.name
         if sdir.is_dir():
-            names = {e.name for e in donation_entries(folder)}
             for s in sdir.glob("*.json"):
-                if s.name[:-5] not in names:
+                if s.name[:-5] not in names and gone(s.name[:-5]):
                     s.unlink()
     return removed
 
@@ -623,13 +642,15 @@ def pending(folders, out_dir, settle=120, state_dir=None):
             if not same or (st.get("status") == "ok" and not (Path(out_dir) / folder.name / output_name(e.name)).exists()):
                 n += 1
         sub = Path(out_dir) / folder.name
+        gone = _withdrawn(folder, False)
         if sub.is_dir():
             n += sum(1 for f in sub.iterdir() if f.is_file() and f.suffix.lower() in DONATION_SUFFIXES
-                     and f.name not in names)
+                     and f.name not in names and gone(f.name))
     return n
 
 
-def run(folders, out_dir, workers=4, settle=120, do_prune=False, quiet=False, state_dir=None, retry_failed=False):
+def run(folders, out_dir, workers=4, settle=120, do_prune=False, quiet=False, state_dir=None, retry_failed=False,
+        prune_missing=False):
     """Conform every donation file of the folders. Returns aggregate counts (no names)."""
     t0 = time.time()
     HOME.mkdir(parents=True, exist_ok=True)
@@ -664,7 +685,7 @@ def run(folders, out_dir, workers=4, settle=120, do_prune=False, quiet=False, st
                 print(f"[conform] {done}/{len(futs)} files, {agg['conformed']} conformed, {agg['failed']} failed, "
                       f"{time.time() - t0:.0f} s", flush=True)
     if do_prune:
-        agg["pruned"] = prune(folders, out_dir, state_dir)
+        agg["pruned"] = prune(folders, out_dir, state_dir, prune_missing)
     agg["seconds"] = round(time.time() - t0, 1)
     return agg
 
@@ -675,7 +696,10 @@ def main():
     ap.add_argument("--out", default=str(DEFAULT_OUT), help="output root (outside Dropbox and the repository)")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--settle", type=int, default=120, help="skip files modified less than this many seconds ago")
-    ap.add_argument("--prune", action="store_true", help="delete conformed copies whose input no longer exists")
+    ap.add_argument("--prune", action="store_true", help="delete the copies of withdrawn Fushi donors (no longer in the "
+                    "feed state); a copy whose original was merely deleted is kept")
+    ap.add_argument("--prune-missing", action="store_true", help="with --prune: delete EVERY copy whose original is gone "
+                    "(a withdrawal handled by hand; never while originals are being cleaned up)")
     ap.add_argument("--retry-failed", action="store_true", help="retry inputs that failed before (same size/mtime)")
     ap.add_argument("--quiet", action="store_true", help="one summary line (for the donations watcher)")
     ap.add_argument("--one", help="conform a single file (tests); needs --out-file")
@@ -698,7 +722,8 @@ def main():
     for f in folders:
         if Path(f).resolve() in (out, *out.parents) or out in (Path(f).resolve(), *Path(f).resolve().parents):
             sys.exit("--out must not be inside a donation folder (or contain one)")
-    agg = run(folders, out, args.workers, args.settle, args.prune, quiet=args.quiet, retry_failed=args.retry_failed)
+    agg = run(folders, out, args.workers, args.settle, args.prune, quiet=args.quiet, retry_failed=args.retry_failed,
+              prune_missing=args.prune_missing)
     if not args.quiet:
         print(json.dumps(agg, indent=1))
     elif agg["conformed"] or agg["failed"] or agg.get("pruned"):
