@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1202-10 - obezag's free inputs (SM193): no go for both; creation-time inputs (SM194) next (Agent)
+
+- **Decision:** the wider clock (obezag's v2-xa: time since the note's, deck's and preset's last answer) gives
+  -0.0086% [-0.0114, -0.0060] on the 732 set, -0.0101% on decisive users, -0.0075% at T24: CI below 0 but at the size
+  of the seed noise (0.0075%) and under the 0.02% free bar. The card history summaries (v2-xabdfhijklmn) are slightly
+  worse (+0.002%). Both no go. Our base already has show-time intervals and session inputs, which obezag's v1 lacked.
+- **Next:** obezag's creation-time inputs (SM194: v2-xab, v2-xabd, v2-xabdf from the -id data) and a scoring-only
+  check of DQ07 (int64 IDs at scoring).
+- **Undo:** none (a screen). Branch sm193.
+
 ### D-1202-09 - Revlog-only copies live: inventory, campaign page and training read only them (Agent)
 
 - **Done (implements D-1202-05):** every received donation has a revlog-only copy in D:/anki-rwkv-revlog-only

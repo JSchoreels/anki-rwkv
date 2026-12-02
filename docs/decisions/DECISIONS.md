@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-02
 
+- **Agent** - obezag's free inputs (SM193): no go. Wider clock -0.009% (seed-noise size, bar 0.02%), card history
+  summaries +0.002%. Next: his creation-time inputs (SM194) and the DQ07 scoring check.
 - **Agent** - Revlog-only copies live (D-1202-05 done): all 3,506 donations conformed and checked, review data
   unchanged, campaign totals identical; inventory, page and training read only the copies; categories gone. Open for
   you: add-on and fork upload formats diverge, and whether notetype/field/template names may stay.
