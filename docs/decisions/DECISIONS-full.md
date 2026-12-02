@@ -13,6 +13,20 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1202-04 - Five-layer Tiny with write-back (SM190): no go; seed-noise check (SM191) next (Agent)
+
+- **Decision:** the five-layer Tiny with write-back (SM190) fails its pre-registered rule: against the six-layer control
+  without writers it is +0.243% instant LogLoss [+0.215, +0.274] on the 732 set, +0.242% [+0.210, +0.276] on 757
+  decisive users and +0.298% [+0.268, +0.330] at T24 (go needed a CI upper bound at most +0.05%). The five-layer model
+  without writers is not enough either (+0.348%). Removing deck:1 costs about +0.35% with or without writers; the
+  writers gain -0.105% on five layers, about what they gain on six (-0.090%, SM189), so they do not replace deck:1.
+  Same picture on the release Tiny (SM130) base (+0.213% at REF).
+- **Why:** pre-registered rule in artifacts/small-model/sm190/design.md (branch sm190). The six-layer Tiny with
+  write-back (SM189) stays the write-back candidate for the next family (+46% Tiny parameters, 0 B per card).
+- **Next:** the seed-noise check (SM191) that D-1202-01 requires before the 0.02% free-change bar applies: the SM189
+  control retrained with two new seeds (about 3.5 GPU hours); then obezag's screens (docs/OBEZAG_V2O_TRACKING.md).
+- **Undo:** none (a measurement).
+
 ### D-1202-03 - Incremental campaign refresh, history by upload time, 5-donor points (Agent)
 
 - **Decision (approved by the user 12-02):** the donations watcher no longer reruns the full inventory. Each

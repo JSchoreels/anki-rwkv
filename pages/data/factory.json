@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T08:06:49+01:00",
- "updated": "2026-12-02 08:06",
- "material": "e9904c986e04ad97",
- "summary": "idle, finished 002001",
+ "generated_at": "2026-12-02T08:12:18+01:00",
+ "updated": "2026-12-02 08:12",
+ "material": "3aa23fd1620283de",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -754,8 +754,8 @@
    "id": "DX02",
    "track": "data export",
    "kind": "cpu",
-   "what": "Consent ledger and page wording (DX02): the local consent ledger (format ready), the proposed opt-in wording for the campaign page and the message asking existing donors, withdrawal policy (published versions immutable, removal from the next version)",
-   "when": "Waits for the user: wording, channel and withdrawal policy are proposals in docs/DATA_EXPORT.md; the live page is unchanged",
+   "what": "Consent ledger and page wording (DX02): the local consent ledger (format ready), the proposed opt-in wording for new uploads (existing donations stay training-only for good, D-1202-02), withdrawal policy (published versions immutable, removal from the next version)",
+   "when": "Waits for the user: opt-in wording and how each upload channel records it (add-on, Fushi, a separate Dropbox link) are proposals in docs/DATA_EXPORT.md; the live page is unchanged",
    "decides": "Which donors may ever be published",
    "state": "hold"
   },
@@ -787,19 +787,26 @@
    "state": "hold"
   },
   {
+   "id": "SM191",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 210,
+   "what": "Seed-noise check (SM191): the control of the top-down write-back test (SM189: six-layer Tiny Instant-Only with session inputs (SM183), no writers) trained again with two new training seeds, everything else identical; the three copies are compared pairwise on the 732 set and the decisive users at REF and on the 732 set at T24",
+   "when": "Queued 12-02 after the five-layer Tiny with write-back (SM190); design and launch in progress (about 3.5 GPU hours)",
+   "decides": "Whether the 0.02% go bar for free changes (D-1202-01) stands: it stands if the largest difference between seeds is at most 0.010%; otherwise the bar becomes the next 0.01% at or above twice that difference, at most 0.05%",
+   "state": "planned"
+  },
+  {
    "id": "SM190",
    "track": "small model",
    "kind": "gpu",
    "minutes": 540,
    "what": "Five-layer Tiny with write-back (SM190): the six-layer Tiny with session inputs (SM183) without its last layer step (deck:1), with Logic&rsquo;s top-down write-back (SM189); 251k parameters, 7% smaller and about 8.5% less compute than the six-layer write-back model, still 35% larger than today&rsquo;s Tiny (186k); the five-layer model without writers (166k, 11% smaller than today&rsquo;s Tiny) is scored too",
-   "when": "Launched 23:36 Tue 12-01, smoke passed 23:38; session-base read-out about 04:30, done about 08:30 Wed 12-02 (about 8.5 GPU hours, cap 11)",
+   "when": "Launched 23:36 Tue 12-01, smoke passed 23:38; done 08:07 Wed 12-02 (509 GPU minutes): no go, dropping deck:1 costs more than the writers win back",
    "decides": "Whether dropping deck:1 is free once the write-back is in: go if the five-layer model with writers is no worse than the six-layer control without writers (instant CI upper bound at most +0.05%) on the 732 set and decisive users at REF and on the 732 set at T24; also reports whether the five-layer model without writers is enough",
    "state": "done",
-   "started_at": "2026-12-01T23:36:27+01:00",
-   "ended": "08:06",
-   "exit": 0,
-   "started": "23:36",
-   "ended_at": "2026-12-02T08:06:22+01:00"
+   "started_at": "2026-12-01T23:36+01:00",
+   "ended_at": "2026-12-02T08:07+01:00"
   },
   {
    "id": "SM189",
@@ -4202,6 +4209,68 @@
   }
  ],
  "results": [
+  {
+   "date": "12-02",
+   "kind": "gpu",
+   "id": "SM190",
+   "track": "small model",
+   "name": "Five-layer Tiny with write-back (SM190): the six-layer Tiny Instant-Only with session inputs (SM183) without its last layer step (deck:1), with the top-down write-back (SM189, suggested by Logic, Anki RWKV Discord), against the six-layer control without writers; the five-layer model without writers and the same cut on the release Tiny (SM130) scored too",
+   "eval": "GPU, about 8.5 hours; 732 set (720 users) and 757 decisive users at REF, 732 set at the shipped T24 card-state format; instant head, paired user bootstrap 95%; gap bins, 128+ answers and within-user AUC report-only.",
+   "fork": "Nothing changed in the fork",
+   "takeaway": "<strong>No go: deck:1 is not free.</strong> The five-layer Tiny with writers is +0.243% worse in instant LogLoss than the six-layer control without writers on the 732 set (+0.242% on 757 decisive users, +0.298% at T24). Removing deck:1 costs about +0.35% with or without writers, and the writers win back only about 0.10%. The six-layer Tiny with write-back (SM189) stays the candidate.",
+   "inputs": "show-time",
+   "started_at": "2026-12-01T23:36+01:00",
+   "ended_at": "2026-12-02T08:07+01:00",
+   "gpu_minutes": 509,
+   "detail": {
+    "verdict": "No go (go needed an instant CI upper bound at most +0.05% against the six-layer control on all three read-outs); the five-layer model without writers is not enough either. Branch sm190.",
+    "table": {
+     "head": [
+      "Comparison (SM183 base unless noted)",
+      "732 set, REF [95% CI]",
+      "757 decisive users, REF [95% CI]",
+      "732 set, T24 [95% CI]"
+     ],
+     "rows": [
+      [
+       "Five layers + writers vs six-layer control",
+       "<strong>+0.243%</strong> [+0.215, +0.274]",
+       "<strong>+0.242%</strong> [+0.210, +0.276]",
+       "<strong>+0.298%</strong> [+0.268, +0.330]"
+      ],
+      [
+       "Five layers + writers vs six layers + writers (SM189)",
+       "+0.334% [+0.304, +0.366]",
+       "+0.321% [+0.288, +0.354]",
+       "+0.356% [+0.326, +0.389]"
+      ],
+      [
+       "Five layers vs six layers, both without writers",
+       "+0.348% [+0.317, +0.384]",
+       "+0.347% [+0.311, +0.387]",
+       "+0.356% [+0.324, +0.392]"
+      ],
+      [
+       "Writers on five layers (with vs without)",
+       "&minus;0.105% [&minus;0.121, &minus;0.093]",
+       "&minus;0.096% [&minus;0.108, &minus;0.085]",
+       "&minus;0.059% [&minus;0.068, &minus;0.050]"
+      ],
+      [
+       "Release Tiny (SM130) base: five layers + writers vs six-layer control",
+       "+0.213% [+0.185, +0.245]",
+       "",
+       "+0.268% [+0.238, +0.301]"
+      ]
+     ]
+    },
+    "notes": [
+     "The writers gain about as much on five layers (&minus;0.105%) as on six (&minus;0.090%, SM189): they add to the deck:1 step rather than replace it.",
+     "The loss of the cut grows with the gap since the card&rsquo;s last review: about +0.19% to +0.21% for gaps up to 4,095, +0.38% for 4,096 and more (732 set).",
+     "Parameters: five layers 166,100 (165,332 on the release base) plus 85,136 for the writers. Training speed: about 88,400 to 93,700 reviews/s without writers, 41,000 to 42,100 with them; peak memory 6.5 and 8.8 GB."
+    ]
+   }
+  },
   {
    "date": "12-01",
    "kind": "gpu",

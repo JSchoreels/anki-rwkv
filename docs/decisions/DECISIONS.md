@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-02
 
+- **Agent** - Five-layer Tiny with write-back (SM190): no go, +0.243% instant vs the six-layer control (732 set),
+  +0.242% (decisive), +0.298% at T24. Removing deck:1 costs about +0.35%; the writers win back only about 0.10%.
+  The six-layer Tiny with write-back (SM189) stays the candidate. Started the seed-noise check (SM191).
 - **Agent** - Campaign page refreshes incrementally (per-file cache; only new files are read, cross-file steps from
   the cache, equal to a full run) and plots its history by upload time in 15-minute points of 5+ new donors each;
   the headline totals follow the last point (user approved 12-02).
