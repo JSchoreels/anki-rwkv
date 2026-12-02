@@ -28,6 +28,12 @@ temporary name and renamed. Files modified less than --settle seconds ago are le
 the copies (and state) of withdrawn Fushi donors, only inside --out; a copy whose original was deleted is kept (the
 originals will be removed once conformed), unless --prune-missing.
 
+Collection Archive (user 12-02, scripts/archive_donations.py): in the three non-Fushi folders each original moves to
+--archive-root/<folder name>/<file name> and its verified copy takes its place; the state record gets an "archive"
+block. Such a placed copy (same size and mtime as placed, or else the placed SHA-256 plus the donationCampaignRules
+marker) is never conformed as a new donation: the conformer reads the archived original instead, so the record keeps
+the original's hash. A name whose original sits in the archive is never pruned, not even with --prune-missing.
+
 Memory: rows are copied by SQL (ATTACH, INSERT ... SELECT) and zstd works in 1 MB blocks, so a process stays far
 under 1 GB on the largest collections. Stdout carries aggregate counts only, never file or donor names.
 """
@@ -475,6 +481,106 @@ def output_matches_state(out_file, state):
         return False
 
 
+ARCHIVE_KEY = "archive"  # state block written by scripts/archive_donations.py when the original moved to the archive
+
+
+def _marker_sqlite(db):
+    con = sqlite3.connect(R.sqlite_uri(db), uri=True)
+    try:
+        if R.is_v18(con):
+            row = con.execute("select val from config where key = ?", (R.RULES_KEY,)).fetchone()
+            return json.loads(bytes(row[0]).decode("utf-8")) if row else None
+        row = con.execute("select conf from col").fetchone()
+        conf = json.loads(row[0]) if row and row[0] else {}
+        return conf.get(R.RULES_KEY) if isinstance(conf, dict) else None
+    except (sqlite3.DatabaseError, ValueError, TypeError, UnicodeDecodeError):
+        return None
+    finally:
+        con.close()
+
+
+def rules_markers(path, scratch, name=None):
+    """The donationCampaignRules value of every collection in a donation file (a .zip: of each inner package); None
+    for a collection without it. A .revlog research export holds no collection: []. The file kind comes from `name`
+    (default: the path's own name; a staging file passes the donation's name)."""
+    path, scratch = Path(path), Path(scratch)
+    low = (name or path.name).lower()
+    if low.endswith(".revlog"):
+        return []
+    if low.endswith((".anki2", ".anki21")):
+        return [_marker_sqlite(path)]
+
+    def from_package(pkg, tag):
+        with zipfile.ZipFile(pkg) as zf:
+            db, _inner = extract_collection(zf, scratch, tag)
+        if db is None:
+            return None
+        try:
+            return _marker_sqlite(db)
+        finally:
+            Path(db).unlink(missing_ok=True)
+
+    if low.endswith((".apkg", ".colpkg")):
+        return [from_package(path, f"m{os.getpid()}")]
+    if low.endswith(".zip"):
+        out = []
+        with zipfile.ZipFile(path) as outer:
+            for k, info in enumerate(outer.infolist()):
+                if not info.filename.lower().endswith((".apkg", ".colpkg")):
+                    continue
+                nested = scratch / f"mn{os.getpid()}-{k}.pkg"
+                try:
+                    with outer.open(info) as src, open(nested, "wb") as dst:
+                        shutil.copyfileobj(src, dst, 1 << 20)
+                    out.append(from_package(nested, f"m{os.getpid()}-{k}"))
+                finally:
+                    nested.unlink(missing_ok=True)
+        return out
+    return [None]
+
+
+def has_rules_marker(path, name=None):
+    """Every collection of the file carries donationCampaignRules = the current rules version (and there is one)."""
+    HOME.mkdir(parents=True, exist_ok=True)
+    scratch = Path(tempfile.mkdtemp(prefix="revlog-only-marker-", dir=str(HOME)))
+    try:
+        found = rules_markers(path, scratch, name)
+        return bool(found) and all(v == R.RULES_VERSION for v in found)
+    except (OSError, zipfile.BadZipFile, RuntimeError, ValueError):
+        return False
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
+
+
+def archived_source(entry, state, deep=True):
+    """What the donation file `entry` is, for a state record that scripts/archive_donations.py marked as archived
+    (the original moved to the Collection Archive, its revlog-only copy placed under the same name). Returns
+    (kind, archive path):
+      ("none", None)      the record has no archive block: entry is an original in place (the usual case)
+      ("copy", path)      entry is the placed copy: same size and mtime as placed, or else (deep) its SHA-256 is the
+                          placed one AND it carries the donationCampaignRules marker; path = the archived original
+      ("original", None)  entry is the original itself again (size and mtime, or SHA-256, of the record's input)
+      ("unknown", None)   not deep and the stat check is not enough (the conformer then looks deeper)
+      ("conflict", None)  an unknown file under an archived name, or the archived original is gone: never conformed
+                          (that would replace the record that maps the original's hash to its copy)."""
+    a = state.get(ARCHIVE_KEY) if isinstance(state, dict) else None
+    if not isinstance(a, dict) or not isinstance(a.get("path"), str):
+        return "none", None
+    s = Path(entry).stat()
+    if not (s.st_size == a.get("placed_size") and s.st_mtime_ns == a.get("placed_mtime_ns")):
+        if s.st_size == state.get("size") and s.st_mtime_ns == state.get("mtime_ns"):
+            return "original", None
+        if not deep:
+            return "unknown", None
+        sha = sha256_file(entry)
+        if sha == state.get("sha256"):
+            return "original", None
+        if sha != a.get("placed_sha256") or not has_rules_marker(entry):
+            return "conflict", None
+    arch = Path(a["path"])
+    return ("copy", arch) if arch.is_file() else ("conflict", None)
+
+
 def _failed_before(entry, state_file):
     """The same input (size and mtime) already failed with the current rules: not retried (use --retry-failed)."""
     st, s = _read_state(state_file), entry.stat()
@@ -530,28 +636,60 @@ def process_entry(entry, out_dir, settle, state_dir=None, retry_failed=False):
     folder_name = entry.parent.name
     out_file = out_dir / folder_name / output_name(entry.name)
     state_file = _state_path(state_dir or STATE, folder_name, entry.name)
-    s = entry.stat()
-    if time.time() - s.st_mtime < settle:
+    if time.time() - entry.stat().st_mtime < settle:
         return {"status": "settling"}
-    if not retry_failed and _failed_before(entry, state_file):
-        return {"status": "failed_before", "in_bytes": s.st_size}
-    ok, _ = _up_to_date(entry, out_file, state_file)
-    if ok:
-        return {"status": "up_to_date", "in_bytes": s.st_size, "out_bytes": out_file.stat().st_size}
+    # a revlog-only copy that scripts/archive_donations.py placed under the original's name is never conformed as a
+    # new donation: its source is the archived original (same bytes, hash and times as when it arrived)
+
+    def decide():
+        prior = _read_state(state_file)
+        akind, archived = archived_source(entry, prior)
+        if akind == "conflict":
+            return {"status": "failed", "error": "ArchivedNameReused", "in_bytes": 0}  # record left as it is
+        block = prior.get(ARCHIVE_KEY) if akind in ("copy", "original") else None
+        if akind == "copy":
+            e = entry.stat()
+            if (e.st_size, e.st_mtime_ns) != (block.get("placed_size"), block.get("placed_mtime_ns")):
+                block = dict(block, placed_size=e.st_size, placed_mtime_ns=e.st_mtime_ns)
+                _write_json(state_file, dict(prior, **{ARCHIVE_KEY: block}))  # verified by hash + marker
+        src = archived if akind == "copy" else entry
+        st = src.stat()
+        if not retry_failed and _failed_before(src, state_file):
+            return {"status": "failed_before", "in_bytes": st.st_size}
+        ok, _ = _up_to_date(src, out_file, state_file)
+        if ok:
+            return {"status": "up_to_date", "in_bytes": st.st_size, "out_bytes": out_file.stat().st_size}
+        return src, st, block, prior
+
+    d = decide()
+    if isinstance(d, dict):
+        return d
     lock = out_file.with_name(out_file.name + ".lock")
     if not _lock(lock):
         return {"status": "locked"}
+    try:
+        d = decide()  # again under the lock: an archive move may have finished in between
+    except BaseException:
+        lock.unlink(missing_ok=True)
+        raise
+    if isinstance(d, dict):
+        lock.unlink(missing_ok=True)
+        return d
+    source, s, archive_block, prior = d
     t0 = time.time()
     scratch = Path(tempfile.mkdtemp(prefix="revlog-only-", dir=str(HOME)))
     try:
         out_file.parent.mkdir(parents=True, exist_ok=True)
-        kind, sha, stats = conform_file(entry, out_file, scratch)
-        copy_file_times(entry, out_file)
+        kind, sha, stats = conform_file(source, out_file, scratch)
+        copy_file_times(source, out_file)
         out_sha = sha256_file(out_file)  # the final file at its final path, after the rename
+        # "input" stays the arrival path (its file name is the consent key of scripts/dx_export.py)
         state = {"status": "ok", "rules": R.RULES_VERSION, "conformer": CONFORMER_VERSION, "input": str(entry),
                  "output": str(out_file), "size": s.st_size, "mtime_ns": s.st_mtime_ns, "sha256": sha, "kind": kind,
                  "out_bytes": out_file.stat().st_size, "output_sha256": out_sha, "seconds": round(time.time() - t0, 1), "collections": stats,
                  "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        if archive_block:
+            state[ARCHIVE_KEY] = archive_block
         _write_json(state_file, state)
         return {"status": "conformed", "kind": kind, "in_bytes": s.st_size, "out_bytes": state["out_bytes"],
                 "collections": len(stats), "v11": sum(1 for x in stats if not x["v18"]),
@@ -561,9 +699,12 @@ def process_entry(entry, out_dir, settle, state_dir=None, retry_failed=False):
                 "seconds": state["seconds"], "peak_gb": _peak_gb()}
     except Exception as e:  # noqa: BLE001 (recorded per file, aggregate on stdout)
         out_file.unlink(missing_ok=True)
-        _write_json(state_file, {"status": "failed", "rules": R.RULES_VERSION, "conformer": CONFORMER_VERSION,
-                                 "input": str(entry), "error": f"{type(e).__name__}: {e}"[:500],
-                                 "size": s.st_size, "mtime_ns": s.st_mtime_ns})
+        failed = {"status": "failed", "rules": R.RULES_VERSION, "conformer": CONFORMER_VERSION,
+                  "input": str(entry), "error": f"{type(e).__name__}: {e}"[:500],
+                  "size": s.st_size, "mtime_ns": s.st_mtime_ns}
+        if archive_block:  # keep the link to the archived original (and its hash) for the next try
+            failed.update({ARCHIVE_KEY: archive_block, "sha256": prior.get("sha256")})
+        _write_json(state_file, failed)
         return {"status": "failed", "error": type(e).__name__, "in_bytes": s.st_size}
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
@@ -599,9 +740,21 @@ def _withdrawn(folder, all_missing):
     return lambda name: Path(name).stem not in donors
 
 
-def prune(folders, out_dir, state_dir=None, all_missing=False):
+def present_names(folder, archive_root=None):
+    """Names of the donation files of a folder, plus those whose original sits in the Collection Archive
+    (archive_root/<folder name>/): a moved original is not a withdrawal (scripts/archive_donations.py)."""
+    folder = Path(folder)
+    names = {e.name for e in donation_entries(folder)} if folder.is_dir() else set()
+    if archive_root is not None and (Path(archive_root) / folder.name).is_dir():
+        names |= {e.name for e in donation_entries(Path(archive_root) / folder.name)}
+    return names
+
+
+def prune(folders, out_dir, state_dir=None, all_missing=False, archive_root=None):
     """Delete the conformed copies (and their state) of withdrawn donations (see _withdrawn). Only touches out_dir
-    and the state folder, never the original folders."""
+    and the state folder, never the original folders. A name present in the folder or in its archive subfolder is
+    never withdrawn, even with all_missing (a withdrawal by hand deletes both the main-folder file and the archived
+    original first)."""
     removed = 0
     for folder in folders:
         folder = Path(folder)
@@ -609,7 +762,7 @@ def prune(folders, out_dir, state_dir=None, all_missing=False):
         if not folder.is_dir() or not sub.is_dir():
             continue
         gone = _withdrawn(folder, all_missing)
-        names = {e.name for e in donation_entries(folder)}
+        names = present_names(folder, archive_root)
         wanted = {output_name(n) for n in names}
         for f in sub.iterdir():
             if f.is_file() and f.suffix.lower() in DONATION_SUFFIXES and f.name not in wanted and gone(f.name):
@@ -623,21 +776,27 @@ def prune(folders, out_dir, state_dir=None, all_missing=False):
     return removed
 
 
-def pending(folders, out_dir, settle=120, state_dir=None):
-    """Settled inputs whose conformed copy is missing or stale, plus copies whose input is gone (stat only)."""
+def pending(folders, out_dir, settle=120, state_dir=None, archive_root=None):
+    """Settled inputs whose conformed copy is missing or stale, plus copies whose input is gone (stat only). A copy
+    placed by scripts/archive_donations.py is judged by its archived original."""
     n, now = 0, time.time()
     for folder in folders:
         folder = Path(folder)
         if not folder.is_dir():
             continue
-        names = set()
+        names = {output_name(x) for x in present_names(folder, archive_root)}
         for e in donation_entries(folder):
-            names.add(output_name(e.name))
             s = e.stat()
             if now - s.st_mtime < settle:
                 continue
             state_file = _state_path(state_dir or STATE, folder.name, e.name)
             st = _read_state(state_file)
+            kind, archived = archived_source(e, st, deep=False)
+            if kind in ("unknown", "conflict"):
+                n += 1
+                continue
+            if kind == "copy":
+                s = archived.stat()
             same = st.get("size") == s.st_size and st.get("mtime_ns") == s.st_mtime_ns and                 st.get("rules") == R.RULES_VERSION and st.get("conformer") == CONFORMER_VERSION
             if not same or (st.get("status") == "ok" and not (Path(out_dir) / folder.name / output_name(e.name)).exists()):
                 n += 1
@@ -650,7 +809,7 @@ def pending(folders, out_dir, settle=120, state_dir=None):
 
 
 def run(folders, out_dir, workers=4, settle=120, do_prune=False, quiet=False, state_dir=None, retry_failed=False,
-        prune_missing=False):
+        prune_missing=False, archive_root=None):
     """Conform every donation file of the folders. Returns aggregate counts (no names)."""
     t0 = time.time()
     HOME.mkdir(parents=True, exist_ok=True)
@@ -685,7 +844,7 @@ def run(folders, out_dir, workers=4, settle=120, do_prune=False, quiet=False, st
                 print(f"[conform] {done}/{len(futs)} files, {agg['conformed']} conformed, {agg['failed']} failed, "
                       f"{time.time() - t0:.0f} s", flush=True)
     if do_prune:
-        agg["pruned"] = prune(folders, out_dir, state_dir, prune_missing)
+        agg["pruned"] = prune(folders, out_dir, state_dir, prune_missing, archive_root)
     agg["seconds"] = round(time.time() - t0, 1)
     return agg
 
@@ -701,6 +860,8 @@ def main():
     ap.add_argument("--prune-missing", action="store_true", help="with --prune: delete EVERY copy whose original is gone "
                     "(a withdrawal handled by hand; never while originals are being cleaned up)")
     ap.add_argument("--retry-failed", action="store_true", help="retry inputs that failed before (same size/mtime)")
+    ap.add_argument("--archive-root", default=None, help="Collection Archive root (default: publish_donations_page."
+                    "ARCHIVE_ROOT): names whose original sits there are never pruned")
     ap.add_argument("--quiet", action="store_true", help="one summary line (for the donations watcher)")
     ap.add_argument("--one", help="conform a single file (tests); needs --out-file")
     ap.add_argument("--out-file")
@@ -722,8 +883,11 @@ def main():
     for f in folders:
         if Path(f).resolve() in (out, *out.parents) or out in (Path(f).resolve(), *Path(f).resolve().parents):
             sys.exit("--out must not be inside a donation folder (or contain one)")
+    if args.archive_root is None:
+        from publish_donations_page import ARCHIVE_ROOT
+        args.archive_root = ARCHIVE_ROOT
     agg = run(folders, out, args.workers, args.settle, args.prune, quiet=args.quiet, retry_failed=args.retry_failed,
-              prune_missing=args.prune_missing)
+              prune_missing=args.prune_missing, archive_root=args.archive_root)
     if not args.quiet:
         print(json.dumps(agg, indent=1))
     elif agg["conformed"] or agg["failed"] or agg.get("pruned"):

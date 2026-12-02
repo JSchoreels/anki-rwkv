@@ -7,7 +7,8 @@ Run by the donations watcher every 10 minutes (and by the hourly session check).
 
 Checks, in order:
 0. the original folders vs the revlog-only copies the inventory reads (scripts/conform_revlog_only.py): settled files
-   not conformed yet, or copies of withdrawn files -> run the conformer (--prune);
+   not conformed yet, or copies of withdrawn files -> run the conformer (--prune); then conformed originals of the
+   three non-Fushi folders not yet moved into the Collection Archive -> scripts/archive_donations.py --apply;
 1. the live donations.json (GitHub Pages) vs main: if main is newer but the newest deploy failed, dispatch a fresh
    deploy of main (scripts/ensure_pages_deployed.py; never a re-run of an old run);
 2. the folders vs the last refresh (refresh-state.json, written by every refresh): if the folders changed more than
@@ -28,8 +29,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
-from publish_donations_page import (CONFORMED_ROOT, DEFAULT_FOLDERS, ORIGINAL_FOLDERS, OUT, fingerprint,  # noqa: E402
-                                    folder_files, read_state)
+from publish_donations_page import (ARCHIVE_ROOT, ARCHIVED_FOLDERS, CONFORMED_ROOT, DEFAULT_FOLDERS,  # noqa: E402
+                                    ORIGINAL_FOLDERS, OUT, fingerprint, folder_files, read_state)
 
 PY = REPO / ".venv" / "Scripts" / "python.exe"
 LIVE = "https://jschoreels.github.io/anki-rwkv/data/donations.json"
@@ -58,13 +59,22 @@ def main():
         return 1
     # 0. revlog-only copies behind the originals (the watcher normally conforms right before each refresh)
     import conform_revlog_only as conform
-    behind = conform.pending(ORIGINAL_FOLDERS, CONFORMED_ROOT)
+    behind = conform.pending(ORIGINAL_FOLDERS, CONFORMED_ROOT, archive_root=ARCHIVE_ROOT)
     if behind:
         code, line = run("conform_revlog_only.py", "--prune", "--workers", "2", "--quiet")
         if code or not line.startswith(("CONFORMED", "UNCHANGED")):
             problems.append("conform: " + line[:200])
         elif line.startswith("CONFORMED"):
             actions.append(f"{behind} files behind the originals conformed: " + line[:120])
+    # 0b. conformed originals not yet moved into the Collection Archive (scripts/archive_donations.py, user 12-02)
+    import archive_donations
+    unmoved = archive_donations.pending_moves(ARCHIVED_FOLDERS)
+    if unmoved:
+        code, line = run("archive_donations.py", "--apply", "--quiet", "--workers", "2")
+        if code or not line.startswith(("ARCHIVED", "UNCHANGED", "BUSY")):
+            problems.append("archive: " + line[:200])
+        elif line.startswith("ARCHIVED"):
+            actions.append(f"{unmoved} originals archived: " + line[:120])
     folders = [Path(f) for f in DEFAULT_FOLDERS]
     fp_now = fingerprint(folders)
     newest_change = max((e.stat().st_mtime for e in folder_files(folders)), default=0)

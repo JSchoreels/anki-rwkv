@@ -2,7 +2,8 @@
 
 Usage: python scripts/verify_revlog_only.py [--out D:/anki-rwkv-revlog-only] [--workers 4] [FOLDER ...]
 
-For every donation file with an "ok" conformer state (scripts/conform_revlog_only.py), reads the original and the
+For every donation file with an "ok" conformer state (scripts/conform_revlog_only.py), reads the original (from the
+Collection Archive when scripts/archive_donations.py moved it there) and the
 conformed copy with scripts/donor_inventory.py's own readers (entry_sources + read_collection) and compares, per
 collection: the inventory row (revlog rows, reviews, cards reviewed, cards, notes, dates, review days) except the
 text-derived content categories, the answered review ids, their row keys and their review-dedup event rows. Also runs
@@ -108,8 +109,11 @@ def main():
                 st = json.loads(state.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 st = {}
-            if st.get("status") == "ok" and out_file.exists():
-                jobs.append((str(e), str(out_file), st))
+            # an original moved into the Collection Archive (scripts/archive_donations.py) is compared from there
+            archived = st.get(F.ARCHIVE_KEY) if isinstance(st.get(F.ARCHIVE_KEY), dict) else None
+            source = Path(archived["path"]) if archived else e
+            if st.get("status") == "ok" and out_file.exists() and source.is_file():
+                jobs.append((str(source), str(out_file), st))
     agg = {"files": len(jobs), "equal": 0, "checker_ok": 0, "both_ok": 0, "collections": 0, "reviews": 0,
            "problems": {}}
     local = []

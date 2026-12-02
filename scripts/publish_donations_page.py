@@ -107,13 +107,19 @@ def read_state():
         return {}
 
 
-# donation folders as received (read-only): the campaign's Dropbox file request first, then collections shared with us
-# by partners. Nothing reads them except scripts/conform_revlog_only.py (and the Fushi feed sync, which downloads
-# there); the originals may be deleted once conformed (user 12-02).
+# donation folders as received: the campaign's Dropbox file request first, then collections shared with us by
+# partners. Nothing reads them except scripts/conform_revlog_only.py, scripts/archive_donations.py (and the Fushi feed
+# sync, which downloads there).
 ORIGINAL_FOLDERS = ("D:/Dropbox/Anki Data", "D:/Dropbox/Jarrett User Collections",
                     "D:/Dropbox/Expertium Survey Collections", "D:/Dropbox/Fushi Collections")
+# user 12-02: in these three folders each original collection moves to ARCHIVE_ROOT/<folder name>/<file name> and its
+# verified revlog-only copy takes its place under the same name (scripts/archive_donations.py). The Fushi folder is
+# left alone (the Fushi sync writes there); .revlog uploads are revlog-only already and stay where they are.
+ARCHIVED_FOLDERS = ORIGINAL_FOLDERS[:3]
+ARCHIVE_ROOT = Path("D:/Dropbox/Collection Archive")
 # revlog-only copies (docs/REVLOG_ONLY_EXPORT.md): same folder and file names, same file times, no card text. The
-# inventory, the page and the training data builders read these.
+# inventory, the page and the training data builders read these (still the pipeline's source after the 12-02 archive
+# move: the main Dropbox folders hold the same bytes, but the state records and the DX staging point here).
 CONFORMED_ROOT = Path("D:/anki-rwkv-revlog-only")
 DEFAULT_FOLDERS = tuple((CONFORMED_ROOT / Path(f).name).as_posix() for f in ORIGINAL_FOLDERS)
 DEFAULT_FOLDER = DEFAULT_FOLDERS  # old name, kept for importers

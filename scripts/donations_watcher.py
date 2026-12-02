@@ -4,7 +4,10 @@ Every --interval seconds (default 60) it stats the files of every original donat
 ORIGINAL_FOLDERS: names, sizes, mtimes; no file is opened). When that fingerprint changed since the last refresh, and
 in any case every --period seconds (300; 120 while files wait to settle), it first conforms new or changed files to
 revlog-only copies (scripts/conform_revlog_only.py --prune: removes the copies of withdrawn files too; the inventory
-reads only the copies, publish_donations_page.DEFAULT_FOLDERS), then runs scripts/update_donations_site.py:
+reads only the copies, publish_donations_page.DEFAULT_FOLDERS), then moves each newly conformed original of the three
+non-Fushi folders into the Collection Archive and puts its verified copy under its name (scripts/archive_donations.py
+--apply; the conformer recognises those copies and never treats them as new donations), then runs
+scripts/update_donations_site.py:
 the refresh reads only the new or changed files that have not changed for 2 minutes (a file still being written waits
 for the next cycle; scripts/donations_incremental.py), adds history points when 5+ new donors arrived, commits only
 the aggregate json files and pushes.
@@ -103,6 +106,14 @@ def main():
                 cline = (c.stdout.strip().splitlines() or [f"(no output) {c.stderr.strip()[-200:]}"])[-1]
                 if not cline.startswith("UNCHANGED"):
                     log(f"conform: {cline}")
+                # then, in the three non-Fushi folders, move each newly conformed original into the Collection
+                # Archive and put its verified copy under its name (user 12-02; files still settling wait)
+                a = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "archive_donations.py"), "--apply",
+                                    "--quiet", "--workers", "2"], cwd=REPO, capture_output=True, text=True,
+                                   encoding="utf-8")
+                aline = (a.stdout.strip().splitlines() or [f"(no output) {a.stderr.strip()[-200:]}"])[-1]
+                if a.returncode or not aline.startswith("UNCHANGED"):
+                    log(f"archive: {aline}")
                 r = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "update_donations_site.py")],
                                    cwd=REPO, capture_output=True, text=True, encoding="utf-8")
                 line = (r.stdout.strip().splitlines() or ["(no output)"])[-1]
