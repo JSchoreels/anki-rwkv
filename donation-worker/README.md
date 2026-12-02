@@ -2,13 +2,17 @@
 
 GitHub Pages serves the public campaign and its totals. This Worker issues a 15-minute Dropbox upload link for a new collection snapshot under `/Anki Data`. For archives up to 150 MB, Anki posts the archive directly to Dropbox. The Worker accepts an empty POST at `/v1/upload-link` and returns JSON with a `link` field on success. Anki checks Dropbox’s receipt before scheduling the next donation.
 
-Current clients send a campaign-specific UUIDv4 in the `X-Collection-ID` header when requesting a link or starting a session. Anki generates the ID on the first donation and stores it in synced collection settings. Once it syncs, donations from other devices share the same ID. Two devices donating before the first ID syncs can initially have different IDs. Files are named `anki-<collection-id>-<UTC-timestamp>.colpkg`, using the upload service’s clock. Dropbox adds a numbered suffix on a collision so both snapshots are kept. Older clients can omit the header and continue to receive a fresh random filename.
+Current clients send a campaign-specific UUIDv4 in the `X-Collection-ID` header when requesting a link or starting a session. Anki generates the ID on the first donation and stores it in synced collection settings. Once it syncs, donations from other devices share the same ID. Two devices donating before the first ID syncs can initially have different IDs. Files are named `anki-<collection-id>-<UTC-timestamp>.<format>`, using the upload service’s clock, where `<format>` is `colpkg` or `revlog` (see File format below). Dropbox adds a numbered suffix on a collision so both snapshots are kept. Older clients can omit the header and continue to receive a fresh random filename (`anki-<random-uuid>.<format>`).
 
 For larger archives Anki starts a Dropbox upload session with an empty POST to `/v1/upload-session` and the byte count in `X-Upload-Size`. It sends sequential 8 MiB chunks to `/v1/upload-chunk` with the signed session cursor as a bearer token. The Worker streams each chunk to Dropbox. The cursor binds the destination, offset, size and expiration. A client may resend a chunk with the same cursor after a network error. If Dropbox already holds that chunk, it answers with the offset just past it, and the Worker returns the next cursor as if the first attempt had succeeded. Only the final chunk commits the file, and the Worker returns the Dropbox content hash after checking the committed size. Incomplete Dropbox sessions expire after seven days.
 
 ## Client labels
 
 Link and session requests may carry two optional, free-form headers for tracing: `X-Campaign-Client` names the client build and `X-Campaign-Client-Version` its version. They are not checked against any list and never cause a request to be refused. The Worker logs each value when it is 1–64 printable ASCII characters and logs null otherwise, including when the header is absent. Chunk requests ignore both headers, since the signed cursor already authorizes them.
+
+## File format
+
+Link and session requests may carry `X-Campaign-Format: colpkg` (a collection package, the default) or `X-Campaign-Format: revlog` (Anki's research dataset export, protobuf `anki.stats.Dataset`, no text). The value becomes the file extension, for both the named and the random-name case. A missing header means `colpkg`, which is what the Anki-RWKV build and older clients send. Like the public sharing flag, the value must be exact: any other value, including another letter case or an empty value, is refused with HTTP 400 `{"error":"Invalid file format"}` before the Worker logs anything or calls Dropbox. Chunk requests ignore the header, since the signed cursor already fixes the destination path. The logged `destination` records the extension, so the log needs no extra column.
 
 ## Public sharing consent
 
@@ -29,11 +33,11 @@ When the final chunk of a session commits, the Worker records the Dropbox conten
 Example queries, run with `wrangler d1 execute anki-rwkv-donations-log --remote --command "..."`:
 
 - uploads per client in the last 7 days: `select client, count(*) from uploads where created_at > (unixepoch() - 7 * 86400) * 1000 group by client`;
-- everything logged for one file: `select * from uploads where destination = '/Anki Data/anki-<collection-id>-<timestamp>.colpkg'`;
+- everything logged for one file: `select * from uploads where destination = '/Anki Data/anki-<collection-id>-<timestamp>.colpkg'` (or `.revlog`);
 - latest consent per collection: `select collection_id, public_sharing, text_version, recorded_at from consents c where id = (select id from consents where collection_id = c.collection_id order by recorded_at desc, id desc limit 1)`;
 - collection IDs whose latest consent is yes (the releasable set), with the wording it was given for: `select collection_id, text_version from consents c where id = (select id from consents where collection_id = c.collection_id order by recorded_at desc, id desc limit 1) and public_sharing = 1`;
 - collection IDs whose latest consent is no, whose files must be left out of future releases: `select collection_id from consents c where id = (select id from consents where collection_id = c.collection_id order by recorded_at desc, id desc limit 1) and public_sharing = 0`;
-- logged files of releasable donors (latest consent yes), for the last 90 days that `uploads` keeps: `select destination from uploads u where (select public_sharing from consents where collection_id = u.collection_id order by recorded_at desc, id desc limit 1) = 1`. A logged request does not prove the upload finished, so check each file exists in Dropbox. For older files, take the collection IDs from the query above and select the Dropbox files named `anki-<collection-id>-<timestamp>.colpkg`.
+- logged files of releasable donors (latest consent yes), for the last 90 days that `uploads` keeps: `select destination from uploads u where (select public_sharing from consents where collection_id = u.collection_id order by recorded_at desc, id desc limit 1) = 1`. A logged request does not prove the upload finished, so check each file exists in Dropbox. For older files, take the collection IDs from the query above and select the Dropbox files named `anki-<collection-id>-<timestamp>.colpkg` or `.revlog`.
 
 ## Setup and deployment
 

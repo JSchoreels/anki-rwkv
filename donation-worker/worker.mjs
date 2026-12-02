@@ -13,10 +13,12 @@ function reply(status, payload) {
 
 // `now` is also the logged created_at and recorded_at, so a file's name, its
 // upload row and its consent row all carry the same time.
-function destination(collectionId, now) {
+// `format` is the file extension: "colpkg" (a collection package) or "revlog"
+// (Anki's research dataset export).
+function destination(collectionId, now, format) {
   const timestamp = new Date(now).toISOString().replaceAll(":", "-");
   const name = collectionId ? `${collectionId}-${timestamp}` : crypto.randomUUID();
-  return { path: `/Anki Data/anki-${name}.colpkg`, mode: "add", strict_conflict: true, autorename: true };
+  return { path: `/Anki Data/anki-${name}.${format}`, mode: "add", strict_conflict: true, autorename: true };
 }
 
 async function accessToken(env) {
@@ -207,8 +209,13 @@ export default {
       if (textVersion !== null && !/^[A-Za-z0-9._-]{1,32}$/.test(textVersion)) {
         return reply(400, { error: "Invalid consent text version" });
       }
+      // The uploaded file's format, used as its extension; absent means colpkg.
+      const format = request.headers.get("X-Campaign-Format") ?? "colpkg";
+      if (format !== "colpkg" && format !== "revlog") {
+        return reply(400, { error: "Invalid file format" });
+      }
       const now = Date.now();
-      const commit = destination(collectionId, now);
+      const commit = destination(collectionId, now, format);
       const entry = { now, collectionId, destination: commit.path, publicSharing, textVersion };
       if (path === "/v1/upload-session") {
         const size = Number(request.headers.get("X-Upload-Size"));

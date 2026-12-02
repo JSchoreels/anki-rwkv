@@ -22,7 +22,8 @@ Outputs (under --out, default data/donations-YYYYMMDD, gitignored):
   summary.json      aggregate counts and the validation results (no names, no file names)
 --donor-map PATH (data export, docs/DATA_EXPORT.md) also writes, OUTSIDE the repository or under data/, which files
 each user came from: user_id -> [{sha256, source, donor_uuid}] (donor_uuid = the campaign donor ID parsed from client
-upload names anki-<uuid>-<time>.colpkg, else null). scripts/dx_export.py matches it against the local consent ledger.
+upload names anki-<uuid>-<time>.colpkg or .revlog, else null). scripts/dx_export.py matches it against the local
+consent ledger.
 --answer-time-out DIR also writes the answer-time layout of data/anki-revlogs-10k-original-20261011 (no review_time
 column; day_offset and intervals from the answer time), which the training run and the held-out scorer read.
 
@@ -71,7 +72,7 @@ REV_DT = np.dtype([("id", np.int64), ("cid", np.int64), ("ease", np.int8), ("tim
 CARD_DT = np.dtype([("id", np.int64), ("nid", np.int64), ("did", np.int64)])
 DECK_DT = np.dtype([("id", np.int64), ("parent", np.int64), ("preset", np.int64)])
 DONOR_UUID = re.compile(r"(?:^|[/:])anki-([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})-",
-                        re.I)  # client uploads: anki-<donor ID>-<UTC time>.colpkg (pages/donations-integration.html)
+                        re.I)  # client uploads: anki-<donor ID>-<UTC time>.colpkg or .revlog (donations-integration)
 REVLOG_COLUMNS = ["card_id", "day_offset", "rating", "state", "duration", "elapsed_days", "elapsed_seconds",
                   "review_time"]
 

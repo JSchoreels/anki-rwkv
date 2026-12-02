@@ -53,7 +53,7 @@ donation folders (read-only)
   -> (later, with the user's OK) publication          versioned, immutable                              [DX05]
 ```
 
-The exporter reuses the converter's output instead of re-implementing it: the converter gained one option, `--donor-map FILE`, which writes (outside the repository) which files each user came from, as file SHA-256 hashes, folder labels and the campaign donor ID parsed from client upload names (`anki-<donor ID>-<UTC time>.colpkg`). No file names are written.
+The exporter reuses the converter's output instead of re-implementing it: the converter gained one option, `--donor-map FILE`, which writes (outside the repository) which files each user came from, as file SHA-256 hashes, folder labels and the campaign donor ID parsed from client upload names (`anki-<donor ID>-<UTC time>.colpkg`, or `.revlog` for a research export). No file names are written.
 
 ## 5. Tier A: review-log export (DX01)
 

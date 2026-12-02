@@ -373,6 +373,69 @@ test("an invalid consent text version is refused before Dropbox or the log", asy
   assert.deepEqual(db.executed, []);
 });
 
+test("the file format names the extension for links and sessions, and defaults to colpkg", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now });
+  const calls = mockDropbox(t);
+  const db = fakeD1();
+  const send = (route, headers) => requestLink(logEnv(db), {"X-Upload-Size": "10", ...headers}, route);
+  const revlog = snapshot.path.replace(/\.colpkg$/, ".revlog");
+  const steps = [
+    ["upload-link", {"X-Collection-ID": collectionId, "X-Campaign-Format": "revlog"}, revlog],
+    ["upload-session", {"X-Collection-ID": collectionId, "X-Campaign-Format": "revlog"}, revlog],
+    ["upload-link", {"X-Collection-ID": collectionId, "X-Campaign-Format": "colpkg"}, snapshot.path],
+    ["upload-session", {"X-Collection-ID": collectionId}, snapshot.path],
+    ["upload-link", {"X-Collection-ID": collectionId}, snapshot.path],
+  ];
+  for (const [route, headers] of steps) assert.equal((await send(route, headers)).status, 200);
+  assert.deepEqual(uploadsRows(db).map(s => s.values[6]), steps.map(([, , path]) => path));
+  assert.equal(JSON.parse(calls[0].options.body).commit_info.path, revlog);
+  // Without a collection ID the random name takes the format's extension too.
+  for (const route of ["upload-link", "upload-session"]) {
+    assert.equal((await send(route, {"X-Campaign-Format": "revlog"})).status, 200);
+  }
+  for (const path of uploadsRows(db).slice(-2).map(s => s.values[6])) {
+    assert.match(path, /^\/Anki Data\/anki-[0-9a-f-]{36}\.revlog$/);
+  }
+});
+
+test("a revlog session commits under the revlog name", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now });
+  const commits = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    if (url.endsWith("/oauth2/token")) return Response.json({access_token: "token", expires_in: 14400});
+    if (url.endsWith("/start")) return Response.json({session_id: "synthetic"});
+    commits.push(JSON.parse(options.headers["Dropbox-API-Arg"]).commit);
+    return Response.json({size: 3, content_hash: "ef".repeat(32)});
+  });
+  const env = logEnv(fakeD1());
+  const start = await (await requestLink(env, {
+    "X-Upload-Size": "3", "X-Collection-ID": collectionId, "X-Campaign-Format": "revlog",
+  }, "upload-session")).json();
+  // The chunk request carries no format header: the signed cursor holds the path.
+  const receipt = await worker.fetch(new Request("https://worker.test/v1/upload-chunk", {
+    method: "POST", headers: {Authorization: "Bearer " + start.session, "Content-Length": "3"}, body: new Uint8Array(3),
+  }), env);
+  assert.equal(receipt.status, 200);
+  assert.deepEqual(commits, [{...snapshot, path: snapshot.path.replace(/\.colpkg$/, ".revlog")}]);
+});
+
+test("an invalid file format is refused before Dropbox or the log", async (t) => {
+  const calls = mockDropbox(t);
+  const db = fakeD1();
+  for (const route of ["upload-link", "upload-session"]) {
+    for (const format of ["", "Revlog", "REVLOG", "Colpkg", "zip", "apkg", ".revlog", "revlog,colpkg", "../x"]) {
+      const response = await requestLink(logEnv(db), {
+        "X-Collection-ID": collectionId, "X-Upload-Size": "10",
+        "X-Campaign-Public-Sharing": "yes", "X-Campaign-Format": format,
+      }, route);
+      assert.equal(response.status, 400);
+      assert.deepEqual(await response.json(), {error: "Invalid file format"});
+    }
+  }
+  assert.equal(calls.length, 0);
+  assert.deepEqual(db.executed, []);
+});
+
 test("a failed consents write issues no link or session", async (t) => {
   const calls = mockDropbox(t);
   const db = fakeD1({fail: /^insert into consents/});
