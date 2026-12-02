@@ -24,6 +24,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_revlog_only as C  # noqa: E402
 import conform_revlog_only as F  # noqa: E402
+import donations_to_dataset as ds  # noqa: E402
 import donor_inventory as di  # noqa: E402
 
 IGNORED = ("reviews_by_category",)  # from deck names / note text: dropped by the rules
@@ -34,10 +35,11 @@ def _read_all(entry, scratch, tag):
     for label, path, kind, _sha in di.entry_sources(entry, scratch, tag):
         try:
             row, ids, _cats, keys, ev = di.read_collection(path, keys=True, events=True)
+            dataset = ds.extract_arrays(path)  # what the training data builder reads
         finally:
             if Path(path).parent == Path(scratch):
                 Path(path).unlink(missing_ok=True)
-        out.append(({k: v for k, v in row.items() if k not in IGNORED}, ids, keys, ev))
+        out.append(({k: v for k, v in row.items() if k not in IGNORED}, ids, keys, ev, dataset))
     return out
 
 
@@ -49,7 +51,7 @@ def verify_entry(entry, out_file):
         bad = []
         if len(a) != len(b):
             bad.append("collection count differs")
-        for (ra, ia, ka, ea), (rb, ib, kb, eb) in zip(a, b):
+        for (ra, ia, ka, ea, da), (rb, ib, kb, eb, db) in zip(a, b):
             for k in sorted(set(ra) | set(rb)):
                 if ra.get(k) != rb.get(k):
                     bad.append(f"inventory field {k} differs")
@@ -57,6 +59,21 @@ def verify_entry(entry, out_file):
                 bad.append("review ids or keys differ")
             if ea.tobytes() != eb.tobytes():
                 bad.append("review events differ")
+            # training builder: same revlog and card arrays and day config; the copy's decks are the original's
+            # decks that hold cards (and their ancestors): every deck a card uses is there with the same parent/preset
+            if da[0].tobytes() != db[0].tobytes() or da[1].tobytes() != db[1].tobytes():
+                bad.append("dataset revlog or card arrays differ")
+            if da[3] != db[3]:
+                bad.append("dataset day config differs")
+            deck_a = {int(r["id"]): r.tobytes() for r in da[2]}
+            deck_b = {int(r["id"]): r.tobytes() for r in db[2]}
+            used = {int(x) for x in da[1]["did"]} if da[1].size else set()
+            if any(deck_a.get(k) != v for k, v in deck_b.items()) or any(
+                    k in deck_a and deck_a[k] != deck_b.get(k) for k in used):
+                bad.append("dataset decks differ")
+        si, so = Path(entry).stat(), Path(out_file).stat()
+        if si.st_mtime_ns != so.st_mtime_ns or abs(getattr(si, "st_birthtime", 0) - getattr(so, "st_birthtime", 0)) > 1e-3:
+            bad.append("file times differ (upload time)")
         violations = C.check_package(out_file)
         reviews = sum(r["reviews"] for r, *_ in a)
         return {"ok": not bad and not violations, "equal": not bad, "checker_ok": not violations,
@@ -77,8 +94,8 @@ def main():
     if args.folders:
         folders = args.folders
     else:
-        from publish_donations_page import DEFAULT_FOLDERS
-        folders = [str(f) for f in DEFAULT_FOLDERS]
+        from publish_donations_page import ORIGINAL_FOLDERS
+        folders = [str(f) for f in ORIGINAL_FOLDERS]
     t0 = time.time()
     jobs = []
     for folder in folders:

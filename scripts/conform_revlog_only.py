@@ -4,15 +4,17 @@ Usage:
   python scripts/conform_revlog_only.py --out D:/anki-rwkv-revlog-only [--workers 4] [--prune] [FOLDER ...]
   python scripts/conform_revlog_only.py --one INPUT --out-file OUT.colpkg     (single file, for tests)
 
-Each donation file of each folder (default: the four donation folders of scripts/publish_donations_page.py) gets one
-conformed copy at OUT/<folder name>/<file name>, built from scratch in a new SQLite database (the input is opened
-read-only and never modified):
-  .apkg / .colpkg / .anki2 / .anki21  -> <name>.colpkg (an existing .colpkg keeps its name): a collection package
-       with the same schema as the input. Schema 18: meta v3 + zstd collection.anki21b + empty media map (what Anki
-       writes with legacy=False). Schema 11: legacy package, collection.anki21 + "{}" media map.
-  .zip of packages -> <name>.zip holding one conformed package per inner package (members keep their names, with
-       ".colpkg" appended unless they already end with it), so one-archive donor grouping still works.
+Each donation file of each folder (default: the original donation folders, publish_donations_page.ORIGINAL_FOLDERS)
+gets one conformed copy with the SAME file name at OUT/<folder name>/<file name>, built from scratch in a new SQLite
+database (the input is opened read-only and never modified), with the input's creation and modification times:
+  .apkg / .colpkg -> a collection package with the input's schema. Schema 18: meta v3 + zstd collection.anki21b +
+       empty media map (what Anki writes with legacy=False). Schema 11: legacy package, collection.anki21 + "{}".
+  .anki2 / .anki21 (bare SQLite) -> the bare conformed SQLite database.
+  .zip of packages -> a .zip holding one conformed package per inner package (same member names).
   .revlog (Anki's research export: ids and numbers only, already revlog-only) -> copied unchanged.
+The Fushi feed state (_fushi_batches.json) is copied next to the copies. Same names and times mean the inventory
+(scripts/donations_incremental.py) reads the conformed folders exactly as it read the originals: labels, Fushi donor
+ids, one-archive grouping and upload times are unchanged.
 
 The donor shared the whole collection, so every card, every revlog row (including rows of deleted cards) and every
 note with a card is kept; text is removed column by column as the rules say. After writing, every output is checked
@@ -50,8 +52,8 @@ from donor_inventory import DONATION_SUFFIXES, ZSTD_DLL, _Buf, extract_collectio
 
 HOME = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "anki-rwkv-donations"
 STATE = HOME / "revlog-only-state"
-DEFAULT_OUT = Path("D:/anki-rwkv-revlog-only")
-CONFORMER_VERSION = 1  # bump when the output for the same input and rules changes
+DEFAULT_OUT = Path("D:/anki-rwkv-revlog-only")  # = publish_donations_page.CONFORMED_ROOT
+CONFORMER_VERSION = 3  # bump when the output for the same input and rules changes
 CARD_SCHED = "id, nid, did, ord, mod, usn, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags"
 REVLOG_COLS = "id, cid, usn, ease, ivl, lastIvl, factor, time, type"
 
@@ -314,8 +316,9 @@ def _copy_fushi(con, src_tables):
     return copied
 
 
-def conform_collection(src_sqlite, out_pkg, scratch, seed):
-    """src SQLite -> checked package at out_pkg (via a temp file). Returns stats; raises on any failure."""
+def conform_collection(src_sqlite, out_pkg, scratch, seed, plain=False):
+    """src SQLite -> checked package at out_pkg (via a temp file; plain=True writes the bare SQLite database instead,
+    for .anki2 / .anki21 inputs). Returns stats; raises on any failure."""
     import check_revlog_only as C
     db = Path(scratch) / f"conf-{os.getpid()}-{uuid.uuid4().hex[:8]}.sqlite"
     tmp = Path(str(out_pkg) + f".tmp{os.getpid()}")
@@ -326,12 +329,15 @@ def conform_collection(src_sqlite, out_pkg, scratch, seed):
         bad = C.check_sqlite(db)
         if bad:
             raise RuntimeError(f"conformed database breaks the rules: {bad[:3]}")
-        write_package(db, tmp, v18)
+        stats["db_bytes"] = db.stat().st_size
+        if plain:
+            os.replace(db, tmp)
+        else:
+            write_package(db, tmp, v18)
         bad = C.check_package(tmp)
         if bad:
-            raise RuntimeError(f"conformed package breaks the rules: {bad[:3]}")
+            raise RuntimeError(f"conformed output breaks the rules: {bad[:3]}")
         os.replace(tmp, out_pkg)
-        stats["db_bytes"] = db.stat().st_size
         return stats
     finally:
         db.unlink(missing_ok=True)
@@ -341,10 +347,53 @@ def conform_collection(src_sqlite, out_pkg, scratch, seed):
 # ---------------------------------------------------------------- donation files
 
 def output_name(name):
-    low = name.lower()
-    if low.endswith((".colpkg", ".zip", ".revlog")):
-        return name
-    return name + ".colpkg"
+    """The conformed copy keeps the input's file name, so labels, Fushi donor ids (file stems), one-archive grouping
+    and the inventory's per-file history keep working unchanged on the conformed folder."""
+    return name
+
+
+FUSHI_STATE = "_fushi_batches.json"  # Fushi feed state (donor id -> version); the inventory reads arrival times there
+
+
+def copy_file_times(src, dst):
+    """Give dst the creation and modification times of src (the inventory dates an upload by its creation time)."""
+    st = os.stat(src)
+    os.utime(dst, ns=(st.st_atime_ns, st.st_mtime_ns))
+    if os.name != "nt":
+        return
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.CreateFileW.restype = ctypes.c_void_p
+    k32.CreateFileW.argtypes = [ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p, ctypes.c_uint32,
+                                ctypes.c_uint32, ctypes.c_void_p]
+    k32.SetFileTime.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p]
+    k32.CloseHandle.argtypes = [ctypes.c_void_p]
+    h = k32.CreateFileW(str(dst), 0x100, 0x7, None, 3, 0x02000000, None)  # FILE_WRITE_ATTRIBUTES, OPEN_EXISTING
+    if h in (None, ctypes.c_void_p(-1).value):
+        raise OSError(ctypes.get_last_error(), "CreateFileW failed")
+    try:
+        birth_ns = getattr(st, "st_birthtime_ns", None) or int(getattr(st, "st_birthtime", st.st_ctime) * 1e9)
+        ft = lambda ns: ctypes.c_uint64(ns // 100 + 116444736000000000)  # noqa: E731 (FILETIME ticks)
+        created, modified = ft(birth_ns), ft(st.st_mtime_ns)
+        if not k32.SetFileTime(h, ctypes.byref(created), None, ctypes.byref(modified)):
+            raise OSError(ctypes.get_last_error(), "SetFileTime failed")
+    finally:
+        k32.CloseHandle(h)
+
+
+def sync_state_files(folders, out_dir):
+    """Copy each folder's Fushi feed state next to the conformed copies (atomic; only when it changed)."""
+    for folder in folders:
+        src = Path(folder) / FUSHI_STATE
+        if not src.is_file():
+            continue
+        dst = Path(out_dir) / Path(folder).name / FUSHI_STATE
+        data = src.read_bytes()
+        if dst.is_file() and dst.read_bytes() == data:
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        tmp = Path(str(dst) + f".tmp{os.getpid()}")
+        tmp.write_bytes(data)
+        os.replace(tmp, dst)
 
 
 def conform_file(entry, out_file, scratch):
@@ -358,7 +407,7 @@ def conform_file(entry, out_file, scratch):
         os.replace(tmp, out_file)
         return "revlog", sha, []
     if low.endswith((".anki2", ".anki21")):
-        return "sqlite", sha, [conform_collection(entry, out_file, scratch, sha)]
+        return "sqlite", sha, [conform_collection(entry, out_file, scratch, sha, plain=True)]
     if low.endswith((".apkg", ".colpkg")):
         with zipfile.ZipFile(entry) as zf:
             path, _inner = extract_collection(zf, Path(scratch), f"x{os.getpid()}")
@@ -405,13 +454,25 @@ def _state_path(state_dir, folder_name, name):
     return Path(state_dir) / folder_name / (name + ".json")
 
 
+def _read_state(state_file):
+    try:
+        return json.loads(Path(state_file).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _failed_before(entry, state_file):
+    """The same input (size and mtime) already failed with the current rules: not retried (use --retry-failed)."""
+    st, s = _read_state(state_file), entry.stat()
+    return (st.get("status") == "failed" and st.get("rules") == R.RULES_VERSION
+            and st.get("conformer") == CONFORMER_VERSION and st.get("size") == s.st_size
+            and st.get("mtime_ns") == s.st_mtime_ns)
+
+
 def _up_to_date(entry, out_file, state_file):
     if not out_file.exists() or not state_file.exists():
         return False, None
-    try:
-        st = json.loads(state_file.read_text(encoding="utf-8"))
-    except ValueError:
-        return False, None
+    st = _read_state(state_file)
     if st.get("rules") != R.RULES_VERSION or st.get("conformer") != CONFORMER_VERSION or st.get("status") != "ok":
         return False, None
     s = entry.stat()
@@ -446,7 +507,7 @@ def _lock(path, stale_s=6 * 3600):
     return True
 
 
-def process_entry(entry, out_dir, settle, state_dir=None):
+def process_entry(entry, out_dir, settle, state_dir=None, retry_failed=False):
     """Worker: conform one donation file if needed. Returns an aggregate-only result dict."""
     entry, out_dir = Path(entry), Path(out_dir)
     folder_name = entry.parent.name
@@ -455,6 +516,8 @@ def process_entry(entry, out_dir, settle, state_dir=None):
     s = entry.stat()
     if time.time() - s.st_mtime < settle:
         return {"status": "settling"}
+    if not retry_failed and _failed_before(entry, state_file):
+        return {"status": "failed_before", "in_bytes": s.st_size}
     ok, _ = _up_to_date(entry, out_file, state_file)
     if ok:
         return {"status": "up_to_date", "in_bytes": s.st_size, "out_bytes": out_file.stat().st_size}
@@ -466,6 +529,7 @@ def process_entry(entry, out_dir, settle, state_dir=None):
     try:
         out_file.parent.mkdir(parents=True, exist_ok=True)
         kind, sha, stats = conform_file(entry, out_file, scratch)
+        copy_file_times(entry, out_file)
         state = {"status": "ok", "rules": R.RULES_VERSION, "conformer": CONFORMER_VERSION, "input": str(entry),
                  "output": str(out_file), "size": s.st_size, "mtime_ns": s.st_mtime_ns, "sha256": sha, "kind": kind,
                  "out_bytes": out_file.stat().st_size, "seconds": round(time.time() - t0, 1), "collections": stats,
@@ -523,17 +587,44 @@ def prune(folders, out_dir, state_dir=None):
     return removed
 
 
-def run(folders, out_dir, workers=4, settle=120, do_prune=False, quiet=False, state_dir=None):
+def pending(folders, out_dir, settle=120, state_dir=None):
+    """Settled inputs whose conformed copy is missing or stale, plus copies whose input is gone (stat only)."""
+    n, now = 0, time.time()
+    for folder in folders:
+        folder = Path(folder)
+        if not folder.is_dir():
+            continue
+        names = set()
+        for e in donation_entries(folder):
+            names.add(output_name(e.name))
+            s = e.stat()
+            if now - s.st_mtime < settle:
+                continue
+            state_file = _state_path(state_dir or STATE, folder.name, e.name)
+            st = _read_state(state_file)
+            same = st.get("size") == s.st_size and st.get("mtime_ns") == s.st_mtime_ns and                 st.get("rules") == R.RULES_VERSION and st.get("conformer") == CONFORMER_VERSION
+            if not same or (st.get("status") == "ok" and not (Path(out_dir) / folder.name / output_name(e.name)).exists()):
+                n += 1
+        sub = Path(out_dir) / folder.name
+        if sub.is_dir():
+            n += sum(1 for f in sub.iterdir() if f.is_file() and f.suffix.lower() in DONATION_SUFFIXES
+                     and f.name not in names)
+    return n
+
+
+def run(folders, out_dir, workers=4, settle=120, do_prune=False, quiet=False, state_dir=None, retry_failed=False):
     """Conform every donation file of the folders. Returns aggregate counts (no names)."""
     t0 = time.time()
     HOME.mkdir(parents=True, exist_ok=True)
     entries = [e for f in folders if Path(f).is_dir() for e in donation_entries(f)]
-    agg = {"files": len(entries), "conformed": 0, "up_to_date": 0, "failed": 0, "settling": 0, "locked": 0,
+    sync_state_files([f for f in folders if Path(f).is_dir()], out_dir)
+    agg = {"files": len(entries), "conformed": 0, "up_to_date": 0, "failed": 0, "failed_before": 0, "settling": 0,
+           "locked": 0,
            "collections": 0, "v11_collections": 0, "revlog_rows": 0, "cards": 0, "deleted_card_rows": 0,
            "in_bytes": 0, "out_bytes": 0, "max_worker_peak_gb": 0.0, "errors": {}}
     done = 0
     with ProcessPoolExecutor(max_workers=max(1, workers)) as pool:
-        futs = [pool.submit(process_entry, str(e), str(out_dir), settle, str(state_dir or STATE)) for e in entries]
+        futs = [pool.submit(process_entry, str(e), str(out_dir), settle, str(state_dir or STATE), retry_failed) for e in entries]
         for fut in as_completed(futs):
             try:
                 r = fut.result()
@@ -568,6 +659,8 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--settle", type=int, default=120, help="skip files modified less than this many seconds ago")
     ap.add_argument("--prune", action="store_true", help="delete conformed copies whose input no longer exists")
+    ap.add_argument("--retry-failed", action="store_true", help="retry inputs that failed before (same size/mtime)")
+    ap.add_argument("--quiet", action="store_true", help="one summary line (for the donations watcher)")
     ap.add_argument("--one", help="conform a single file (tests); needs --out-file")
     ap.add_argument("--out-file")
     args = ap.parse_args()
@@ -582,13 +675,22 @@ def main():
     if args.folders:
         folders = args.folders
     else:
-        from publish_donations_page import DEFAULT_FOLDERS
-        folders = [str(f) for f in DEFAULT_FOLDERS]
+        from publish_donations_page import ORIGINAL_FOLDERS
+        folders = [str(f) for f in ORIGINAL_FOLDERS]
     out = Path(args.out).resolve()
     for f in folders:
         if Path(f).resolve() in (out, *out.parents) or out in (Path(f).resolve(), *Path(f).resolve().parents):
             sys.exit("--out must not be inside a donation folder (or contain one)")
-    print(json.dumps(run(folders, out, args.workers, args.settle, args.prune), indent=1))
+    agg = run(folders, out, args.workers, args.settle, args.prune, quiet=args.quiet, retry_failed=args.retry_failed)
+    if not args.quiet:
+        print(json.dumps(agg, indent=1))
+    elif agg["conformed"] or agg["failed"] or agg.get("pruned"):
+        print(f"CONFORMED {agg['conformed']} files ({agg['collections']} collections, {agg['revlog_rows']:,} revlog "
+              f"rows), {agg['failed']} failed, {agg.get('pruned', 0)} pruned; {agg['seconds']:.0f} s")
+    else:
+        print(f"UNCHANGED {agg['up_to_date']} conformed copies up to date ({agg['settling']} settling, "
+              f"{agg['failed_before']} failed before)")
+    sys.exit(1 if agg["failed"] else 0)
 
 
 if __name__ == "__main__":

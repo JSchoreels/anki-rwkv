@@ -319,15 +319,24 @@ def config_violations(items):
 
 
 def deck_display_names(decks, sep):
-    """{deck id: anonymized name} for {deck id: real name} (levels joined with sep)."""
+    """{deck id: anonymized name} for {deck id: real name} (levels joined with sep). A level without a deck of its own
+    is named after the smallest id of the decks below it, so every deck under the same missing level gets the same
+    prefix and the tree (parent = name minus its last level) survives."""
     by_name = {name: did for did, name in decks.items()}
+    missing = {}
+    for did, name in decks.items():
+        comps = name.split(sep)
+        for level in range(len(comps) - 1):
+            prefix = sep.join(comps[:level + 1])
+            if prefix not in by_name:
+                missing[prefix] = min(did, missing.get(prefix, did))
     out = {}
     for did, name in decks.items():
         parts, prefix = [], None
         for level, comp in enumerate(name.split(sep)):
             prefix = comp if prefix is None else prefix + sep + comp
             pid = by_name.get(prefix)
-            parts.append(f"Deck {pid}" if pid is not None else f"Deck {did}-{level}")
+            parts.append(f"Deck {pid}" if pid is not None else f"Deck {missing.get(prefix, did)}-{level}")
         parts[-1] = f"Deck {did}"  # the deck's own level (also when a duplicate name maps elsewhere)
         out[did] = sep.join(parts)
     return out
