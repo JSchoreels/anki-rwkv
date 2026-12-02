@@ -1,17 +1,26 @@
 """Self-test of the Tier A export (DX01) on synthetic collections only (no real data, no network, CPU).
 
-Builds small synthetic Anki collections in a temp folder (two campaign folders' worth of donors with campaign donor
-IDs in their file names, plus one donor in a research-share folder), runs the real converter
-(scripts/donations_to_dataset.py --donor-map), writes a consent ledger, runs scripts/dx_export.py and checks:
+Builds small synthetic Anki collections in a temp folder (campaign donors named as the donation Worker names uploads,
+anki-<donor ID>-<UTC time>.<ext>, plus one donor in a research-share folder), runs the real converter
+(scripts/donations_to_dataset.py --donor-map), writes the Worker's consents rows (wrangler --json shape) and a
+withdrawal ledger, runs scripts/dx_export.py and checks:
 
-  - empty ledger -> empty export that passes the scanner (the dry run of today);
-  - consent for some donors -> exactly those users (by donor ID or file hash), research share never, withdrawal wins;
+  - no consents -> empty export that passes the scanner (the dry run of today);
+  - per-upload consent (yes with dx-consent-v1 or v2) -> exactly those users; an unknown or missing text version, a
+    later `no`, a ledger withdrawal (donor ID or file hash) exclude; the research share never; a v1 ledger is refused;
+  - the per-upload rule itself (yes, no, yes -> only the last upload; a no at the same time withdraws; Dropbox
+    renames never parse);
+  - the cross-client case (fsrs4anki-helper#666): a Helper upload without the header never becomes releasable through
+    a later yes; --stage-to copies only the releasable files, the export of the staged build holds only them, and a
+    later `no` or a ledger withdrawal leaves nothing;
+  - migration 0003 on the old schema: the backfill gives each consents row its file and adds the deduplicated
+    answers, the result matches schema.sql, and dx_export's rule applies to it;
   - re-keyed ids, no review_time, the review rows equal to the converter's apart from the id permutation;
   - k-anonymity suppression; the scanner passes on the real export;
   - every tampering the scanner must catch (raw ids, extra column, string column, extra file, absolute timestamps,
     a manifest string outside the allowlist, a hash mismatch, too few users, pretend consent for publication).
 
-  python scripts/check_dx_export.py        (unittest; about a minute)
+  python scripts/check_dx_export.py        (unittest; a few seconds)
 """
 
 import json
@@ -30,6 +39,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 HERE = Path(__file__).resolve().parent
+WORKER = HERE.parent / "donation-worker"
 sys.path.insert(0, str(HERE))
 import dx_export as dx  # noqa: E402
 import dx_scan  # noqa: E402
@@ -37,6 +47,40 @@ import dx_scan  # noqa: E402
 DAY = 86_400_000
 T0 = 1_640_995_200_000  # 2022-01-01 UTC
 NORMAL_DECK = bytes([0x0A, 0x02, 0x08, 0x01])  # Deck.kind = Normal {config_id = 1}
+
+
+def upload_name(u, time, ext="anki21"):
+    """The donation Worker's name for an upload of donor ID u at the UTC time string `time`."""
+    return f"anki-{u}-{time}.{ext}"
+
+
+def time_ms(time):
+    """ms since epoch of a Worker time string (2026-12-01T00-00-01.000Z)."""
+    day, clock = time.split("T")
+    return int(pd.Timestamp(f"{day}T{clock[:8].replace('-', ':')}{clock[8:-1]}", tz="UTC").value // 1_000_000)
+
+
+def consent_row(u, time, sharing=1, text="dx-consent-v1", destination=True):
+    """One consents row as wrangler --json prints it; destination=True names the upload at `time`."""
+    return {"collection_id": u, "public_sharing": sharing, "recorded_at": time_ms(time), "text_version": text,
+            "destination": f"/Anki Data/{upload_name(u, time, 'colpkg')}" if destination else None}
+
+
+def write_consents(path, rows):
+    """The consents rows in the shape of `wrangler d1 execute --json`."""
+    path.write_text(json.dumps([{"results": rows, "success": True, "meta": {"rows_read": len(rows)}}]),
+                    encoding="utf-8")
+    return path
+
+
+def convert(folder, out, donor_map):
+    """Run the real converter on one campaign folder and return its donor map."""
+    cmd = [sys.executable, "-X", "utf8", str(HERE / "donations_to_dataset.py"), "--folder", str(folder),
+           "--source-labels", "campaign", "--out", str(out), "--donor-map", str(donor_map), "--validate", "0"]
+    done = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+    if done.returncode:
+        raise RuntimeError(done.stderr[-2000:])
+    return json.loads(donor_map.read_text(encoding="utf-8"))
 
 
 def write_collection(path, rng, hour, n_cards, days, card_base, sessions_skip=0):
@@ -92,8 +136,9 @@ class TierA(unittest.TestCase):
         camp.mkdir()
         research.mkdir()
         cls.uuids = [str(uuid.UUID(int=int(rng.integers(1, 2**62)) << 64 | 7, version=4)) for _ in range(8)]
+        cls.times = [f"2026-12-01T00-00-{i:02d}.000Z" for i in range(8)]
         for i, u in enumerate(cls.uuids):  # 8 campaign donors, distinct study hours and id ranges
-            write_collection(camp / f"anki-{u}-20261201T0000{i:02d}Z.anki21", rng, hour=i * 2 + 1, n_cards=25,
+            write_collection(camp / upload_name(u, cls.times[i]), rng, hour=i * 2 + 1, n_cards=25,
                              days=120, card_base=1_600_000_000_000 + i * 10_000_000)
         write_collection(research / "share-1.anki21", rng, hour=20, n_cards=25, days=120,
                          card_base=1_700_000_000_000)
@@ -116,14 +161,16 @@ class TierA(unittest.TestCase):
         TierA.n += 1
         return self.tmp / f"export-{TierA.n}"
 
-    def ledger(self, entries):
+    def ledger(self, entries, schema=dx.LEDGER_SCHEMA):
         path = self.tmp / f"ledger-{TierA.n}.json"
-        path.write_text(json.dumps({"schema": dx.LEDGER_SCHEMA, "entries": entries}), encoding="utf-8")
+        path.write_text(json.dumps({"schema": schema, "entries": entries}), encoding="utf-8")
         return path
 
-    def entry(self, i, scopes=(dx.SCOPE_TIER_A,), withdrawn=None, by="uuid"):
-        e = {"entry_id": f"c{i:04d}", "scopes": list(scopes), "text_version": "dx-consent-v1",
-             "given_utc": "2026-12-01", "withdrawn_utc": withdrawn}
+    def consents(self, rows):
+        return write_consents(self.tmp / f"consents-{TierA.n}.json", rows)
+
+    def withdrawal(self, i, by="uuid"):
+        e = {"entry_id": f"w{i:04d}", "withdrawn_utc": "2026-12-02", "evidence": "synthetic"}
         if by == "uuid":
             e["donor_uuids"] = [self.uuids[i]]
         else:
@@ -135,13 +182,16 @@ class TierA(unittest.TestCase):
         self.assertEqual(len(self.donor_map["users"]), 9)
         found = {f["donor_uuid"] for fs in self.donor_map["users"].values() for f in fs}
         self.assertEqual(found, set(self.uuids) | {None})
+        times = {(f["donor_uuid"], f["upload_time"]) for fs in self.donor_map["users"].values() for f in fs}
+        self.assertEqual(times, set(zip(self.uuids, self.times)) | {(None, None)})
         text = self.map.read_text(encoding="utf-8")
         self.assertNotIn("anki-", text)  # hashes and donor IDs only, no file names
         self.assertNotIn("share-1", text)
 
-    def test_empty_ledger_is_empty_and_passes(self):
+    def test_no_consents_is_empty_and_passes(self):
         out = self.out()
-        manifest, report = dx.export(self.build, self.map, out, self.tmp / "no-ledger.json", seed=1)
+        manifest, report = dx.export(self.build, self.map, out, self.tmp / "no-ledger.json", seed=1,
+                                     consents_path=self.tmp / "no-consents.json")
         self.assertEqual(manifest["users"], 0)
         self.assertEqual(report["excluded_no_consent"], 8)
         self.assertEqual(report["excluded_research_source"], 1)
@@ -149,20 +199,54 @@ class TierA(unittest.TestCase):
         self.assertFalse((out / f"{out.name}.local-report.json").exists())  # the report sits next to the export
 
     def test_consent_withdrawal_and_research_share(self):
-        entries = [self.entry(i) for i in range(5)] + [self.entry(5, by="sha")]
-        entries.append(self.entry(6, scopes=(dx.SCOPE_TIER_B,)))  # content only: not Tier A
-        entries.append(self.entry(1, withdrawn="2026-12-02"))     # donor 1 withdrew: excluded
-        research_user = next(u for u, fs in self.donor_map["users"].items() if fs[0]["source"] == "LMSherlock")
-        entries.append({"entry_id": "c0099", "scopes": [dx.SCOPE_TIER_A], "text_version": "dx-consent-v1",
-                        "given_utc": "2026-12-01",
-                        "file_sha256": [f["sha256"] for f in self.donor_map["users"][research_user]]})
+        u, t = self.uuids, self.times
+        rows = [consent_row(u[0], "2026-11-30T00-00-00.000Z", sharing=0),  # an earlier no: the later yes counts
+                consent_row(u[0], t[0]), consent_row(u[1], t[1]), consent_row(u[2], t[2]), consent_row(u[3], t[3]),
+                consent_row(u[4], t[4], text="dx-consent-v2"),
+                consent_row(u[5], t[5], text="dx-consent-v9"),             # unknown wording: excluded
+                consent_row(u[6], t[6], text=None),                        # no wording: excluded
+                consent_row(u[7], t[7]),
+                consent_row(u[2], "2026-12-02T00-00-00.000Z", sharing=0)]  # donor 2 said no later: excluded
+        # a yes naming the research share's donor can never cover it (no donor ID, research source)
+        rows.append(consent_row(str(uuid.UUID(int=99, version=4)), t[0]))
+        ledger = self.ledger([self.withdrawal(1), self.withdrawal(3, by="sha")])  # donors 1 and 3 withdrew
         out = self.out()
-        manifest, report = dx.export(self.build, self.map, out, self.ledger(entries), k=1, seed=2)
-        self.assertEqual(report["eligible"], 5)  # donors 0, 2, 3, 4 (uuid) and 5 (file hash)
+        manifest, report = dx.export(self.build, self.map, out, ledger, k=1, seed=2,
+                                     consents_path=self.consents(rows))
+        self.assertEqual(report["eligible"], 3)  # donors 0, 7 (v1) and 4 (v2)
+        self.assertEqual(report["excluded_no_consent"], 5)
         self.assertEqual(report["excluded_research_source"], 1)
-        self.assertEqual(manifest["users"], 5)
+        self.assertEqual(manifest["users"], 3)
+        self.assertEqual(manifest["consent"]["ledger_entries_used"], 3)
+        self.assertEqual(manifest["consent"]["text_versions"], ["dx-consent-v1", "dx-consent-v2"])
         self.assertEqual(dx_scan.scan(out, k=1, source_dataset=self.build), [])
-        self.assertTrue(dx_scan.scan(out, k=5))  # the default k fails on 5 users in different cells
+        self.assertTrue(dx_scan.scan(out, k=5))  # the default k fails on 3 users
+        # bare rows are read as well; a v1 ledger (positive consent entries) is refused
+        bare = self.tmp / "bare-consents.json"
+        bare.write_text(json.dumps(rows), encoding="utf-8")
+        self.assertEqual(dx.load_consents(bare), rows)
+        with self.assertRaises(SystemExit):
+            dx.load_ledger(self.ledger([], schema="anki-rwkv-consent-ledger/1"))
+
+    def test_releasable_rule(self):
+        x = self.uuids[0]
+        a, b, c = "2026-12-01T10-00-00.000Z", "2026-12-01T11-00-00.000Z", "2026-12-01T12-00-00.000Z"
+        key = lambda time: (x, time)  # noqa: E731
+        empty = {"entries": []}
+        rows = [consent_row(x, a), consent_row(x, b, sharing=0), consent_row(x, c)]
+        self.assertEqual(set(dx.releasable_uploads(rows, empty)), {key(c)})  # yes(A), no(B), yes(C) -> only C
+        same_time = [consent_row(x, a), {**consent_row(x, b, sharing=0), "recorded_at": time_ms(a)}]
+        self.assertEqual(dx.releasable_uploads(same_time, empty), {})  # a no at the same time withdraws
+        no_destination = [consent_row(x, a, destination=False), consent_row(x, b, sharing=0, destination=False)]
+        self.assertEqual(dx.releasable_uploads(no_destination, empty), {})
+        self.assertEqual(dx.releasable_uploads(no_destination[:1] + [consent_row(x, c)], empty).keys(), {key(c)})
+        other = {**consent_row(x, a), "destination": f"/Anki Data/{upload_name(self.uuids[1], a, 'colpkg')}"}
+        self.assertEqual(dx.releasable_uploads([other], empty), {})  # a path of another collection covers nothing
+        renamed = {**consent_row(x, a), "destination": f"/Anki Data/anki-{x}-{a} (1).colpkg"}
+        self.assertEqual(dx.releasable_uploads([renamed], empty), {})
+        self.assertEqual(dx.releasable_uploads([consent_row(x.upper(), a)], empty).keys(), {key(a)})
+        self.assertIsNone(dx.campaign_upload(f"anki-{x}-{a} (1).colpkg"))
+        self.assertIsNone(dx.campaign_upload(f"share.zip::anki-{x}-{a}.colpkg"))
 
     def test_rekey_keeps_the_rows(self):
         out = self.out()
@@ -258,6 +342,127 @@ class TierA(unittest.TestCase):
                 self.assertTrue(problems, name)
                 for g in gates:
                     self.assertTrue(any(p.startswith(g) for p in problems), (name, g, problems))
+
+    def test_cross_client_per_upload(self):
+        """fsrs4anki-helper#666: a Helper upload without the header, then a fork upload with yes, same collection."""
+        tmp = Path(tempfile.mkdtemp(prefix="dx-cross-client-"))
+        try:
+            self.cross_client(tmp)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def cross_client(self, tmp):
+        x = str(uuid.UUID(int=0x5EED << 64 | 9, version=4))
+        ta, tb, tc = "2026-11-30T10-00-00.000Z", "2026-12-02T10-00-00.000Z", "2026-12-03T10-00-00.000Z"
+        src = tmp / "campaign"
+        src.mkdir()
+        file_b = src / upload_name(x, tb)
+        write_collection(file_b, np.random.default_rng(5), hour=9, n_cards=30, days=120,
+                         card_base=1_650_000_000_000)
+        with sqlite3.connect(file_b) as con:
+            reviews_b = con.execute("select count(*) from revlog").fetchone()[0]
+        file_a = src / upload_name(x, ta)  # the older Helper snapshot: B's history up to a cutoff
+        shutil.copy(file_b, file_a)
+        with sqlite3.connect(file_a) as con:
+            con.execute("delete from revlog where id >= ?", (T0 + 60 * DAY,))
+        con.close()
+        full_map = convert(src, tmp / "build-full", tmp / "map-full.json")
+        self.assertEqual(len(full_map["users"]), 1)  # the converter merges A and B into one user
+        self.assertEqual(len(next(iter(full_map["users"].values()))), 2)
+
+        yes_b = [consent_row(x, tb)]  # Helper 26.11.30 sent no header for A: no row
+        consents = write_consents(tmp / "consents-b.json", yes_b)
+        no_ledger = tmp / "no-ledger.json"
+        manifest, report = dx.export(tmp / "build-full", tmp / "map-full.json", tmp / "export-full", no_ledger,
+                                     k=1, seed=7, consents_path=consents)
+        self.assertEqual(manifest["users"], 0)
+        self.assertEqual(report["excluded_withdrawn_or_partial"], 1)  # A is not releasable: the user is partial
+
+        staged = dx.stage([src], tmp / "stage-b", consents, no_ledger)
+        self.assertEqual(sorted(p.name for p in (tmp / "stage-b").iterdir()), [file_b.name])
+        self.assertEqual(staged, {"files_seen": 2, "staged": 1, "not_releasable": 1, "withdrawn_by_file_hash": 0})
+        self.assertTrue(file_a.exists() and file_b.exists())  # copied, never moved
+        convert(tmp / "stage-b", tmp / "build-b", tmp / "map-b.json")
+        manifest, _ = dx.export(tmp / "build-b", tmp / "map-b.json", tmp / "export-b", no_ledger, k=1, seed=8,
+                                consents_path=consents)
+        self.assertEqual(manifest["users"], 1)
+        self.assertEqual(manifest["reviews"], reviews_b)
+        self.assertEqual(manifest["consent"]["ledger_entries_used"], 1)
+        self.assertEqual(dx_scan.scan(tmp / "export-b", k=1, source_dataset=tmp / "build-b"), [])
+
+        # a later Helper yes (v2) covers its own file C only, never A
+        file_c = src / upload_name(x, tc)
+        shutil.copy(file_b, file_c)
+        yes_bc = yes_b + [consent_row(x, tc, text="dx-consent-v2")]
+        dx.stage([src], tmp / "stage-bc", write_consents(tmp / "consents-bc.json", yes_bc), no_ledger)
+        self.assertEqual(sorted(p.name for p in (tmp / "stage-bc").iterdir()), sorted([file_b.name, file_c.name]))
+
+        # a no recorded after B and C withdraws both; so does a ledger withdrawal of the donor ID
+        withdrawn = write_consents(tmp / "consents-no.json", yes_bc + [consent_row(x, "2026-12-04T10-00-00.000Z", 0)])
+        ledger = tmp / "ledger.json"
+        ledger.write_text(json.dumps({"schema": dx.LEDGER_SCHEMA, "entries": [
+            {"entry_id": "w0001", "withdrawn_utc": "2026-12-05", "donor_uuids": [x]}]}), encoding="utf-8")
+        for name, consents_path, ledger_path in (("no", withdrawn, no_ledger), ("ledger", consents, ledger)):
+            with self.subTest(name):
+                self.assertEqual(dx.stage([src], tmp / f"stage-{name}", consents_path, ledger_path)["staged"], 0)
+                manifest, _ = dx.export(tmp / "build-b", tmp / "map-b.json", tmp / f"export-{name}", ledger_path,
+                                        k=1, seed=9, consents_path=consents_path)
+                self.assertEqual(manifest["users"], 0)
+
+    def test_migration_0003_backfill(self):
+        """0003 on the schema before it: each consents row gets its file, the answers the old deduplication skipped
+        are added from uploads, the columns match schema.sql, and dx_export's rule applies to the result."""
+        schema = (WORKER / "schema.sql").read_text(encoding="utf-8")
+        destination_column = ("  text_version text,                -- X-Campaign-Consent-Text, null absent\n"
+                              "  destination text                  -- requested Dropbox path; null for rows recorded "
+                              "before 0003\n);")
+        destination_index = "create index if not exists consents_destination on consents (destination);\n"
+        self.assertEqual(schema.count(destination_column), 1)
+        self.assertEqual(schema.count(destination_index), 1)
+        # the schema before 0003: schema.sql without the column and its index (git HEAD moves once this commits)
+        old_schema = schema.replace(destination_column, "  text_version text\n);").replace(destination_index, "")
+        migration = (WORKER / "migrations" / "0003_consent_destination.sql").read_text(encoding="utf-8")
+        x, y, z = (str(uuid.UUID(int=n << 64 | 3, version=4)) for n in (1, 2, 3))
+        t = ["2026-12-01T00-00-01.000Z", "2026-12-01T00-00-02.000Z", "2026-12-01T00-00-03.000Z",
+             "2026-12-01T00-00-04.000Z", "2026-12-01T00-00-05.000Z", "2026-12-01T00-00-06.000Z"]
+        path = lambda u, i: f"/Anki Data/{upload_name(u, t[i], 'colpkg')}"  # noqa: E731
+        uploads = [  # (created_at, collection_id, destination, public_sharing, text_version)
+            (time_ms(t[0]), x, path(x, 0), 1, "dx-consent-v1"),   # logged in consents
+            (time_ms(t[1]), x, path(x, 1), 1, "dx-consent-v1"),   # same answer: skipped by the old dedup
+            (time_ms(t[2]), x, path(x, 2), 0, "dx-consent-v1"),   # logged
+            (time_ms(t[3]), y, path(y, 3), None, None),           # no header: never a consents row
+            (time_ms(t[4]), None, f"/Anki Data/anki-{uuid.UUID(int=7, version=4)}.colpkg", 1, None),  # no ID
+            (time_ms(t[5]), x, path(x, 5), 1, "dx-consent-v2"),   # logged
+        ]
+        old_consents = [(x, 1, time_ms(t[0]), "dx-consent-v1"), (x, 0, time_ms(t[2]), "dx-consent-v1"),
+                        (x, 1, time_ms(t[5]), "dx-consent-v2"),
+                        (z, 1, time_ms("2026-08-01T00-00-00.000Z"), "dx-consent-v1")]  # its upload was pruned
+        con = sqlite3.connect(":memory:")
+        con.executescript(old_schema)
+        con.executemany("insert into uploads (created_at, route, client, collection_id, destination, public_sharing, "
+                        "text_version) values (?, 'link', 'anki-desktop', ?, ?, ?, ?)", uploads)
+        con.executemany("insert into consents (collection_id, public_sharing, recorded_at, client, text_version) "
+                        "values (?, ?, ?, 'anki-desktop', ?)", old_consents)
+        con.executescript(migration)
+        got = con.execute("select collection_id, public_sharing, recorded_at, text_version, destination from consents "
+                          "order by recorded_at").fetchall()
+        self.assertEqual(got, [
+            (z, 1, time_ms("2026-08-01T00-00-00.000Z"), "dx-consent-v1", None),
+            (x, 1, time_ms(t[0]), "dx-consent-v1", path(x, 0)),
+            (x, 1, time_ms(t[1]), "dx-consent-v1", path(x, 1)),
+            (x, 0, time_ms(t[2]), "dx-consent-v1", path(x, 2)),
+            (x, 1, time_ms(t[5]), "dx-consent-v2", path(x, 5)),
+        ])
+        self.assertIn("consents_destination", {r[1] for r in con.execute("pragma index_list(consents)")})
+        new = sqlite3.connect(":memory:")
+        new.executescript(schema)
+        self.assertEqual(con.execute("pragma table_info(consents)").fetchall(),
+                         new.execute("pragma table_info(consents)").fetchall())
+        rows = [dict(zip(dx.CONSENT_COLUMNS, r)) for r in got]
+        # yes(t0), yes(t1), no(t2), yes(t5) for x: only the t5 upload; z's row has no file
+        self.assertEqual(set(dx.releasable_uploads(rows, {"entries": []})), {(x, t[5])})
+        con.close()
+        new.close()
 
     def test_output_path_guards(self):
         with self.assertRaises(SystemExit):

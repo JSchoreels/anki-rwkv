@@ -121,7 +121,7 @@
       <li>Send <code>X-Campaign-Public-Sharing: yes</code> or <code>X-Campaign-Public-Sharing: no</code> on <code>upload-link</code> and <code>upload-session</code>, together with <code>X-Collection-ID</code>. It records whether the donor allows the campaign to publish their uploaded data as an open dataset that anyone can download and reuse, not only researchers. Send the donor's saved choice on every upload, manual or automatic.</li>
       <li>The value must be exactly <code>yes</code> or <code>no</code>. Any other value, including a different case or an empty value, is rejected with HTTP 400 and <code>{"error": "Invalid public sharing flag"}</code>.</li>
       <li>The header is optional. A request without it, which is what clients that predate the option send, counts as <b>not consented</b>.</li>
-      <li>The broker stores the answer per collection ID, with its history, so a later change (for example from <code>yes</code> to <code>no</code>) is recorded as a new entry.</li>
+      <li>The broker records the answer per upload, together with the file it names. Each file's own answer decides whether that file can be published: a later <code>yes</code> never covers files uploaded without the header or with <code>no</code>. A later <code>no</code> withdraws every file uploaded before it.</li>
     </ul>
 
     <h3>Consent text version</h3>

@@ -102,9 +102,9 @@ async function ipHash(env, ip) {
 // Records an allowed link or session request before Dropbox is called, and
 // prunes rows past the retention window. A failure here must stop the upload.
 // A public sharing answer tied to a collection ID also goes to `consents`,
-// which is never pruned, when the answer or the consent text version differs
-// from that collection's latest row (a null version counts as its own value),
-// so a yes given for one wording never stands for another.
+// which is append-only and never pruned: one row per answered request, with
+// the requested Dropbox path, so each file keeps its own answer and consent
+// text version after its upload row is pruned.
 async function logUpload(env, request, fields) {
   const cf = request.cf || {};
   const now = fields.now;
@@ -128,10 +128,9 @@ async function logUpload(env, request, fields) {
   ];
   if (fields.collectionId !== null && fields.publicSharing !== null) {
     statements.push(db.prepare(`insert into consents (collection_id, public_sharing, recorded_at, client,
-      client_version, text_version) select ?1, ?2, ?3, ?4, ?5, ?6 where not exists (select 1 from (
-      select public_sharing, text_version from consents where collection_id = ?1
-      order by recorded_at desc, id desc limit 1) where public_sharing is ?2 and text_version is ?6)`).bind(
+      client_version, text_version, destination) values (?, ?, ?, ?, ?, ?, ?)`).bind(
       fields.collectionId, fields.publicSharing, now, client, clientVersion, fields.textVersion,
+      fields.destination,
     ));
   }
   await db.batch(statements);

@@ -6,17 +6,12 @@ const collectionId = "f8098c7e-e2cd-461d-a57f-a9155a404e4d";
 const now = new Date("2026-11-27T17:08:42.123Z");
 // In-memory stand-in for the D1 binding: records every executed statement.
 // `fail` makes statements whose SQL matches it throw; first() answers null.
-// `consents` keeps the rows the conditional consents insert would add: its values
-// are (collection_id, public_sharing, recorded_at, client, client_version, text_version),
-// inserted only when public_sharing or text_version (null included) differs from
-// that collection's latest row.
+// `consents` keeps every row the consents insert adds (the table is append-only):
+// (collection_id, public_sharing, recorded_at, client, client_version, text_version, destination).
 function fakeD1({fail} = {}) {
   const executed = [];
   const consents = [];
-  const applyConsent = (values) => {
-    const latest = consents.findLast(row => row[0] === values[0]);
-    if (latest?.[1] !== values[1] || latest?.[5] !== values[5]) consents.push(values);
-  };
+  const applyConsent = (values) => consents.push(values);
   const statement = (sql, values = []) => ({
     sql, values,
     bind: (...args) => statement(sql, args),
@@ -270,7 +265,7 @@ test("a failed log write issues no link or session", async (t) => {
 
 const uploadsRows = (db) => db.executed.filter(s => s.sql.startsWith("insert into uploads"));
 
-test("public sharing answers are logged on uploads, and consents keep each change per collection", async (t) => {
+test("public sharing answers are logged on uploads, and consents keep one row per answered request", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now });
   const calls = mockDropbox(t);
   const db = fakeD1();
@@ -287,13 +282,13 @@ test("public sharing answers are logged on uploads, and consents keep each chang
   assert.equal(calls.length, 7);
   assert.deepEqual(uploadsRows(db).map(s => s.values[12]), [1, 1, 1, null, 0, 0, 1]);
   const at = (seconds) => now.getTime() + seconds * 1000;
-  // The first answer, the withdrawal and the renewed consent; no row for repeats or the absent header.
-  assert.deepEqual(db.consents, [
-    [collectionId, 1, at(0), "anki-desktop", "25.09.2 rwkv", null],
-    [collectionId, 0, at(4), "anki-desktop", "25.09.2 rwkv", null],
-    [collectionId, 1, at(6), "anki-desktop", "25.09.2 rwkv", null],
-  ]);
-  // Every answered request with a collection ID submits the conditional insert in its log batch.
+  const path = (seconds) => snapshot.path.replace("42.123Z", `${42 + seconds}.123Z`);
+  // Every answered request adds a row with its own file; the absent header adds none.
+  const row = (sharing, seconds) => [collectionId, sharing, at(seconds), "anki-desktop", "25.09.2 rwkv", null, path(seconds)];
+  assert.deepEqual(db.consents, [row(1, 0), row(1, 1), row(1, 2), row(0, 4), row(0, 5), row(1, 6)]);
+  // Each consents row names the same file as the upload row of its request.
+  const uploadPaths = uploadsRows(db).map(s => s.values[6]);
+  for (const consent of db.consents) assert.ok(uploadPaths.includes(consent[6]));
   assert.equal(db.executed.filter(s => s.sql.startsWith("insert into consents")).length, 6);
 });
 
@@ -323,7 +318,7 @@ test("an inexact public sharing answer is refused before Dropbox or the log", as
   assert.deepEqual(db.executed, []);
 });
 
-test("the consent text version is logged, and a new wording adds a consents row even for the same answer", async (t) => {
+test("the consent text version is logged on uploads and on each request's consents row", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now });
   const calls = mockDropbox(t);
   const db = fakeD1();
@@ -347,11 +342,12 @@ test("the consent text version is logged, and a new wording adds a consents row 
     sharing === undefined ? null : Number(sharing === "yes"), text ?? null,
   ]));
   const at = (seconds) => now.getTime() + seconds * 1000;
-  // A null version is its own value: going from a version back to none adds a row too.
-  assert.deepEqual(db.consents.map(([, sharing, recorded, , , text]) => [sharing, recorded, text]), [
-    [1, at(0), null], [1, at(2), "dx-consent-v1"], [1, at(5), "dx-consent-v2"],
-    [0, at(6), "dx-consent-v2"], [0, at(7), null], [1, at(9), "A.b_9-" + "z".repeat(26)],
-  ]);
+  const path = (seconds) => snapshot.path.replace("42.123Z", `${42 + seconds}.123Z`);
+  // One row per answered request, with its own version (null when absent) and file.
+  assert.deepEqual(db.consents.map(([, sharing, recorded, , , text, destination]) => [sharing, recorded, text, destination]),
+    steps.flatMap(([sharing, text], i) => sharing === undefined ? [] : [[
+      Number(sharing === "yes"), at(i), text ?? null, path(i),
+    ]]));
   // A version without a public sharing answer adds no consents statement.
   assert.equal(db.executed.filter(s => s.sql.startsWith("insert into consents")).length, steps.length - 1);
 });
@@ -472,4 +468,35 @@ test("the final chunk records the content hash, and a failed update keeps the re
   assert.equal(errors.mock.callCount(), 1);
   const logged = JSON.stringify(errors.mock.calls[0].arguments);
   assert.ok(!logged.includes("Anki Data") && !logged.includes("token"));
+});
+
+test("cross-client: a Helper upload without the header leaves no consent, a later fork yes covers only its own file, a no withdraws", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now });
+  const calls = mockDropbox(t);
+  const db = fakeD1();
+  const env = logEnv(db);
+  const helper = {"X-Campaign-Client": "fsrs4anki-helper", "X-Campaign-Client-Version": "26.11.30"};
+  const fork = {"X-Campaign-Client": "anki-desktop", "X-Campaign-Client-Version": "25.09.2 rwkv"};
+  const steps = [
+    [helper, {}, "upload-link"],
+    [fork, {"X-Campaign-Public-Sharing": "yes", "X-Campaign-Consent-Text": "dx-consent-v1"}, "upload-session"],
+    [helper, {"X-Campaign-Public-Sharing": "yes", "X-Campaign-Consent-Text": "dx-consent-v2"}, "upload-link"],
+    [fork, {"X-Campaign-Public-Sharing": "no", "X-Campaign-Consent-Text": "dx-consent-v1"}, "upload-link"],
+  ];
+  for (const [client, answer, route] of steps) {
+    const response = await requestLink(env, {...client, ...answer, "X-Collection-ID": collectionId, "X-Upload-Size": "10"}, route);
+    assert.equal(response.status, 200);
+    t.mock.timers.tick(1000);
+  }
+  assert.equal(calls.length, steps.length);
+  const at = (seconds) => now.getTime() + seconds * 1000;
+  const path = (seconds) => snapshot.path.replace("42.123Z", `${42 + seconds}.123Z`);
+  assert.deepEqual(uploadsRows(db).map(s => s.values[6]), [path(0), path(1), path(2), path(3)]);
+  assert.deepEqual(db.consents, [
+    [collectionId, 1, at(1), "anki-desktop", "25.09.2 rwkv", "dx-consent-v1", path(1)],
+    [collectionId, 1, at(2), "fsrs4anki-helper", "26.11.30", "dx-consent-v2", path(2)],
+    [collectionId, 0, at(3), "anki-desktop", "25.09.2 rwkv", "dx-consent-v1", path(3)],
+  ]);
+  // The Helper file uploaded without the header is covered by no consents row.
+  assert.ok(!db.consents.some(row => row.includes(path(0))));
 });

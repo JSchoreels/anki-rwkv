@@ -23,9 +23,10 @@ create index if not exists uploads_created on uploads (created_at);
 create index if not exists uploads_destination on uploads (destination);
 create index if not exists uploads_ip_hash on uploads (ip_hash);
 
--- Public sharing answers per collection: append-only and never pruned. A row is
--- added when a request's answer or consent text version differs from the latest
--- row for its collection.
+-- Public sharing answers: append-only and never pruned. One row per link or
+-- session request that carried a collection ID and a public sharing answer, with
+-- the requested Dropbox path, so each file keeps its own answer after its
+-- uploads row is pruned.
 create table if not exists consents (
   id integer primary key,
   collection_id text not null,
@@ -33,7 +34,9 @@ create table if not exists consents (
   recorded_at integer not null,     -- ms since epoch
   client text,                      -- X-Campaign-Client, null when absent or invalid
   client_version text,
-  text_version text                 -- X-Campaign-Consent-Text, null absent
+  text_version text,                -- X-Campaign-Consent-Text, null absent
+  destination text                  -- requested Dropbox path; null for rows recorded before 0003
 );
 
+create index if not exists consents_destination on consents (destination);
 create index if not exists consents_collection_recorded on consents (collection_id, recorded_at);
