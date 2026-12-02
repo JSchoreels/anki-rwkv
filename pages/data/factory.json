@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T20:45:44+01:00",
- "updated": "2026-12-02 20:45",
- "material": "f64e0ec469da2c83",
- "summary": "running 002058, finished 002057",
+ "generated_at": "2026-12-02T20:46:15+01:00",
+ "updated": "2026-12-02 20:46",
+ "material": "555107dcfc720583",
+ "summary": "running 002058",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,17 +505,17 @@
  },
  "now": [
   {
-   "what": "Top-down write-back on Small (SM195): train sm195-th-ctl (ctl, loss both, session inputs, SM189&#x27;s recipe, 5,000 gate users, max 40960 reviews)",
-   "id": "002058-sm195",
-   "kind": "gpu-train",
-   "decides": "",
+   "what": "Top-down write-back on Small (SM195): the writers of the write-back test (SM189, suggested by Logic, Anki RWKV Discord) on Small two-head with session inputs (SM185), against a matched control trained the same way without writers (continued training from the SM185 checkpoint, 5,000 users, at most 40,960 reviews per user); judges both heads, since the small two-head models lose on the curve head against the original big model; +85k parameters (+26%), 0 B per card",
+   "id": "SM195, ticket 002058",
+   "kind": "gpu",
+   "decides": "Go if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and holds at Small&rsquo;s shipped format, and the curve is at least not worse (CI upper bound at most +0.05%); reports whether write-back helps the curve (at least 0.05% better)",
    "why": "",
    "job": "Top-down write-back on Small (SM195): train sm195-th-ctl (ctl, loss both, session inputs, SM189&#x27;s recipe, 5,000 gate users, max 40960 reviews)",
-   "linked": false,
+   "linked": true,
    "track": "small model",
    "ticket": "002058-sm195",
    "started": "20:45",
-   "elapsed": "0:00",
+   "elapsed": "0:01",
    "progress": null,
    "eta": "~22:10"
   }
@@ -691,7 +691,7 @@
  "recent": [
   {
    "ticket": "002057-sm195",
-   "id": "",
+   "id": "SM195",
    "what": "Top-down write-back on Small (SM195): GPU smoke (NVRTC long-T, write-back training memory and speed, scorer hook on both heads, SM185 rows reproduced)",
    "ended": "20:45",
    "date": "12-02",
@@ -700,7 +700,7 @@
   },
   {
    "ticket": "002056-sm195",
-   "id": "",
+   "id": "SM195",
    "what": "Top-down write-back on Small (SM195): GPU smoke (NVRTC long-T, write-back training memory and speed, scorer hook on both heads, SM185 rows reproduced)",
    "ended": "20:39",
    "date": "12-02",
@@ -709,7 +709,7 @@
   },
   {
    "ticket": "002055-sm195",
-   "id": "",
+   "id": "SM195",
    "what": "Top-down write-back on Small (SM195): design probe, speed on 20+20 gate users",
    "ended": "20:30",
    "date": "12-02",
@@ -718,7 +718,7 @@
   },
   {
    "ticket": "002054-sm195",
-   "id": "",
+   "id": "SM195",
    "what": "Top-down write-back on Small (SM195): design probe, training memory and speed on the longest gate user",
    "ended": "20:27",
    "date": "12-02",
@@ -801,6 +801,20 @@
    "when": "Waits for the user: consent set, licence, host and date",
    "decides": "Nothing is published before the user says so",
    "state": "hold"
+  },
+  {
+   "id": "SM195",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 540,
+   "what": "Top-down write-back on Small (SM195): the writers of the write-back test (SM189, suggested by Logic, Anki RWKV Discord) on Small two-head with session inputs (SM185), against a matched control trained the same way without writers (continued training from the SM185 checkpoint, 5,000 users, at most 40,960 reviews per user); judges both heads, since the small two-head models lose on the curve head against the original big model; +85k parameters (+26%), 0 B per card",
+   "when": "Launched 20:41 Wed 12-02, smoke passed 20:45; done about 04:00-05:30 Thu 12-03 (about 8 GPU hours, cap 10). The Small Instant-Only arm does not fit tonight (another 6.5-7 hours)",
+   "decides": "Go if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and holds at Small&rsquo;s shipped format, and the curve is at least not worse (CI upper bound at most +0.05%); reports whether write-back helps the curve (at least 0.05% better)",
+   "state": "running",
+   "started_at": "2026-12-02T20:26:04+01:00",
+   "started": "20:45",
+   "ticket": "002058-sm195",
+   "ends_at": "2026-12-03T05:26:04+01:00"
   },
   {
    "id": "SM194",
