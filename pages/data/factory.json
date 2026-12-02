@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T13:13:41+01:00",
- "updated": "2026-12-02 13:13",
- "material": "b9c8d04530ba4871",
- "summary": "running 002021",
+ "generated_at": "2026-12-02T13:15:16+01:00",
+ "updated": "2026-12-02 13:15",
+ "material": "87c35e783ebc1323",
+ "summary": "running 002022, finished 002021",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,19 +505,19 @@
  },
  "now": [
   {
-   "what": "Free inputs screen (SM193): GPU smoke (arm trainings on the longest gate user, control reproduction on 3 users, arm scorer on 1 user)",
-   "id": "002021-sm193",
+   "what": "Free inputs screen (SM193): train sm193-b-clock (SM189 control recipe, six-layer, session base, seed 2025, max 81920 reviews, SM193_INPUTS=clock)",
+   "id": "002022-sm193",
    "kind": "gpu-train",
    "decides": "",
    "why": "",
-   "job": "Free inputs screen (SM193): GPU smoke (arm trainings on the longest gate user, control reproduction on 3 users, arm scorer on 1 user)",
+   "job": "Free inputs screen (SM193): train sm193-b-clock (SM189 control recipe, six-layer, session base, seed 2025, max 81920 reviews, SM193_INPUTS=clock)",
    "linked": false,
    "track": "small model",
-   "ticket": "002021-sm193",
-   "started": "13:13",
+   "ticket": "002022-sm193",
+   "started": "13:14",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~13:28"
+   "eta": "~14:09"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002021-sm193",
+   "id": "",
+   "what": "Free inputs screen (SM193): GPU smoke (arm trainings on the longest gate user, control reproduction on 3 users, arm scorer on 1 user)",
+   "ended": "13:14",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:01"
+  },
+  {
    "ticket": "002020-sm192",
    "id": "SM192",
    "what": "ID-leak audit (SM192): scoring b-ctl with codes A (all) on the 732 set, pass 1, cap 0.8",
@@ -733,15 +742,6 @@
    "date": "12-02",
    "exit": 0,
    "ran": "0:12"
-  },
-  {
-   "ticket": "002015-sm192",
-   "id": "SM192",
-   "what": "ID-leak audit (SM192): scoring b-ctl with codes I (redraw) on the train set, pass 1, cap 0.8",
-   "ended": "11:46",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:13"
   }
  ],
  "plan": [
