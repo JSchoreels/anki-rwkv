@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1202-06 - FSRS Helper consent version dx-consent-v2 counts as releasable, per upload (You)
+
+- **Decision:** asked whether uploads under the new FSRS Helper MIT License notice (PR #665, header
+  `X-Campaign-Consent-Text: dx-consent-v2`, `X-Campaign-Public-Sharing: yes`) may be released, the user answered
+  12-02: "I think I said OK for the new consent that is being created right now". Releasable consent versions:
+  `dx-consent-v1` (fork) and `dx-consent-v2` (Helper). Consent is counted per upload, not per collection id: a file is
+  releasable only if its own upload carried `yes` with a releasable version; a later `no` withdraws everything; files
+  without the header are never released (D-1202-02).
+- **Who implements:** the Mac session handling Helper PR #665 (donation-worker release rule, dx_export filter and
+  its cross-client test); a schema or D1 migration and any deploy still need the user's explicit OK.
+- **Undo:** remove dx-consent-v2 from the releasable list before any release.
+
 ### D-1202-05 - Donations kept revlog-only: conform every received collection, drop content categories (You)
 
 - **Decision:** user 12-02, after fsrs4anki-helper issue #667 (donors do not own the copyright of most card text, e.g.

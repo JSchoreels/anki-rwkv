@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-02
 
+- **You** - The new FSRS Helper consent (MIT License notice, dx-consent-v2) counts as releasable next to the fork's
+  dx-consent-v1; consent counted per upload, files without the header never released.
 - **You** - Donations kept revlog-only (copyright, helper issue #667): every received collection is conformed to the
   add-on's revlog-only export (no card text, tags, templates, deck names, media); inventory, campaign page and training
   switch to the conformed copies; content categories dropped; originals kept a while, then removed by you; add-on and
