@@ -10,7 +10,7 @@ Pipeline:
             converter then runs on that folder, so a donor's non-releasable files never merge into the user. With
             --conform-state the folders hold revlog-only conformed copies (scripts/conform_revlog_only.py): each copy
             inherits consent only from its own source (the input of its valid state record) and is staged under the
-            source's name
+            source's name, only when the staged bytes match the record's output_sha256
   consent   a user is exported only when EVERY file of it comes from an eligible folder (campaign) and is releasable
             (releasable_uploads, D-1202-02): consent binds one exact file, its canonical Worker name
             anki-<donor ID>-<UTC time>.<ext>, extension included. Every consents row for that file must be a yes with a
@@ -225,7 +225,8 @@ def select_users(donor_map, releasable, ledger, pretend):
 
 def conform_index(state_dir):
     """{normalized conformed output path: state record} from scripts/conform_revlog_only.py's state files. Only
-    records with status "ok" and the current RULES_VERSION count; an output claimed by two records maps to None."""
+    records with status "ok", the current RULES_VERSION and a 64-hex output_sha256 (the conformed file's hash, which
+    staging verifies) count; an output claimed by two records maps to None."""
     index = {}
     for path in sorted(Path(state_dir).rglob("*.json")):
         try:
@@ -233,7 +234,8 @@ def conform_index(state_dir):
         except (OSError, ValueError):
             continue
         if not (isinstance(rec, dict) and rec.get("status") == "ok" and rec.get("rules") == RULES_VERSION
-                and isinstance(rec.get("input"), str) and isinstance(rec.get("output"), str)):
+                and isinstance(rec.get("input"), str) and isinstance(rec.get("output"), str)
+                and isinstance(rec.get("output_sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", rec["output_sha256"])):
             continue
         key = norm_path(rec["output"])
         index[key] = None if key in index else rec
@@ -249,8 +251,9 @@ def stage(folders, out, consents_path, ledger_path, conform_state=None):
     for the converter. Without conform_state the folders hold original uploads, keyed by their own exact name. With
     conform_state (scripts/conform_revlog_only.py's state dir) the folders hold conformed copies: each inherits
     consent only from its own source, the `input` of the valid state record whose `output` is that file, and is
-    staged under the source's name; its source hash and its own hash are both checked against the ledger. Prints and
-    returns aggregate counts only."""
+    staged under the source's name. A conformed copy is staged only when the hash of the STAGED bytes equals the
+    record's output_sha256 (a file replaced after its record was written never inherits consent); the source hash and
+    that verified hash are both checked against the ledger. Prints and returns aggregate counts only."""
     out = check_output_path(out)
     sources = [Path(f).resolve() for f in folders]
     if any(out == f or f in out.parents for f in sources):
@@ -259,12 +262,13 @@ def stage(folders, out, consents_path, ledger_path, conform_state=None):
     releasable = releasable_uploads(load_consents(consents_path), ledger)
     _, withdrawn_hashes = ledger_withdrawn(ledger)
     index = conform_index(conform_state) if conform_state else None
-    counts = {"files_seen": 0, "staged": 0, "not_releasable": 0, "withdrawn_by_file_hash": 0, "no_conform_record": 0}
+    counts = {"files_seen": 0, "staged": 0, "not_releasable": 0, "withdrawn_by_file_hash": 0, "no_conform_record": 0,
+              "conformed_hash_mismatch": 0}
     out.mkdir(parents=True, exist_ok=True)
     for folder in sources:
         for path in sorted(p for p in folder.iterdir() if p.is_file()):
             counts["files_seen"] += 1
-            hashes = []
+            rec = None
             if index is None:
                 source_name = path.name
             else:
@@ -273,16 +277,27 @@ def stage(folders, out, consents_path, ledger_path, conform_state=None):
                     counts["no_conform_record"] += 1
                     continue
                 source_name = rec["input"].replace("\\", "/").rsplit("/", 1)[-1]
-                hashes.append(str(rec.get("sha256") or "").lower())
             if campaign_upload(source_name) not in releasable:
                 counts["not_releasable"] += 1
                 continue
-            if withdrawn_hashes and (set(hashes) | {sha256_file(path)}) & withdrawn_hashes:
+            staged = out / source_name
+            if staged.exists():
+                sys.exit("two staged files would get the same name")
+            # copy first, then hash the staged copy: the bytes checked are the bytes the converter reads
+            shutil.copy2(path, staged)
+            if rec is None and not withdrawn_hashes:
+                counts["staged"] += 1
+                continue
+            digest = sha256_file(staged)
+            if rec is not None and digest != rec["output_sha256"]:
+                staged.unlink()
+                counts["conformed_hash_mismatch"] += 1
+                continue
+            source_hash = {str(rec.get("sha256") or "").lower()} if rec is not None else set()
+            if ({digest} | source_hash) & withdrawn_hashes:
+                staged.unlink()
                 counts["withdrawn_by_file_hash"] += 1
                 continue
-            if (out / source_name).exists():
-                sys.exit("two staged files would get the same name")
-            shutil.copy2(path, out / source_name)
             counts["staged"] += 1
     print(json.dumps(counts, indent=1))
     return counts

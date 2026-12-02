@@ -4,6 +4,7 @@ const chunkBytes = 8 * 1024 * 1024;
 const maxSessionBytes = 2 ** 41 - 2 ** 22;
 const retentionDays = 90;
 const dayMs = 86400000;
+const logAttempts = 5;
 const encoder = new TextEncoder();
 let cachedToken;
 
@@ -136,6 +137,27 @@ async function logUpload(env, request, fields) {
   await db.batch(statements);
 }
 
+// Logs the request under a destination no other request was given: the unique
+// index on uploads.destination refuses a second request in the same
+// millisecond for the same collection and format, so the whole batch is
+// retried 1 ms later (up to logAttempts in total). Any other failure is not
+// retried. Returns the commit info of the logged destination.
+async function logUniqueUpload(env, request, fields, format) {
+  let now = Date.now();
+  for (let attempt = 1; ; attempt++) {
+    const commit = destination(fields.collectionId, now, format);
+    try {
+      await logUpload(env, request, { ...fields, now, destination: commit.path });
+      return commit;
+    } catch (error) {
+      if (attempt >= logAttempts || !/UNIQUE constraint failed: uploads\.destination/.test(String(error?.message))) {
+        throw error;
+      }
+      now = Math.max(Date.now(), now + 1);
+    }
+  }
+}
+
 async function acceptChunk(env, request) {
   const state = await readCursor(env, request);
   if (!state) return reply(403, { error: "Invalid or expired upload session" });
@@ -213,21 +235,19 @@ export default {
       if (format !== "colpkg" && format !== "revlog") {
         return reply(400, { error: "Invalid file format" });
       }
-      const now = Date.now();
-      const commit = destination(collectionId, now, format);
-      const entry = { now, collectionId, destination: commit.path, publicSharing, textVersion };
+      const entry = { collectionId, publicSharing, textVersion };
       if (path === "/v1/upload-session") {
         const size = Number(request.headers.get("X-Upload-Size"));
         if (!Number.isSafeInteger(size) || size <= 0 || size > maxSessionBytes) {
           return reply(400, { error: "Invalid collection size" });
         }
-        await logUpload(env, request, { ...entry, route: "session", size });
+        const commit = await logUniqueUpload(env, request, { ...entry, route: "session", size }, format);
         const response = await sessionCall(env, "start", {}, new Uint8Array());
         const { session_id } = await response.json();
         if (typeof session_id !== "string" || !session_id) throw new Error("Invalid Dropbox session");
         return await nextChunk(env, { id: session_id, offset: 0, size, commit, expires: Date.now() + 7 * 86400000 });
       }
-      await logUpload(env, request, { ...entry, route: "link" });
+      const commit = await logUniqueUpload(env, request, { ...entry, route: "link" }, format);
       const response = await dropbox(env, api + "/2/files/get_temporary_upload_link",
         { "Content-Type": "application/json" }, JSON.stringify({ commit_info: commit, duration: 900 }));
       const { link } = await response.json();

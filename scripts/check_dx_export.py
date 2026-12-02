@@ -15,12 +15,15 @@ withdrawal ledger, runs scripts/dx_export.py and checks:
     uncovered file is partial;
   - staging with dummy files: exact names, a later `no` for another file, ledger withdrawals by donor ID and file
     hash; conformed copies (--conform-state) staged under their source's name only from a valid state record (current
-    rules, status ok), never by their own name, and withdrawn by the source's or the copy's hash;
+    rules, status ok, output_sha256), never by their own name, never when their bytes differ from the record's
+    output_sha256 (replaced after the record was written), and withdrawn by the source's or the copy's hash;
   - the cross-client case (fsrs4anki-helper#666): a Helper upload without the header never becomes releasable through
     a later yes; --stage-to copies only the releasable files, the export of the staged build holds only them, a later
     `no` for another file leaves them, and a ledger withdrawal leaves nothing;
   - migration 0003 on the old schema: the backfill gives each consents row its file and adds the deduplicated
     answers, the result matches schema.sql, and dx_export's rule applies to it;
+  - migration 0004: the unique uploads destination index fails and changes nothing when two requests already share a
+    destination, otherwise refuses later duplicates and matches schema.sql;
   - re-keyed ids, no review_time, the review rows equal to the converter's apart from the id permutation;
   - k-anonymity suppression; the scanner passes on the real export;
   - every tampering the scanner must catch (raw ids, extra column, string column, extra file, absolute timestamps,
@@ -72,10 +75,23 @@ def consent_row(u, time, sharing=1, text="dx-consent-v1", destination=True, ext=
             "destination": f"/Anki Data/{upload_name(u, time, ext)}" if destination else None}
 
 
-def state_record(source, output, sha, status="ok", rules=None):
-    """A scripts/conform_revlog_only.py state record linking a conformed copy to its source."""
-    return {"status": status, "rules": rules or dx.RULES_VERSION, "conformer": "test", "input": str(source),
-            "output": str(output), "sha256": sha, "kind": "colpkg"}
+def state_record(source, output, sha, status="ok", rules=None, output_hash=True):
+    """A scripts/conform_revlog_only.py state record linking a conformed copy to its source, with the output_sha256
+    of the conformed file as it is now (output_hash=False leaves it out)."""
+    record = {"status": status, "rules": rules or dx.RULES_VERSION, "conformer": "test", "input": str(source),
+              "output": str(output), "sha256": sha, "kind": "colpkg"}
+    if output_hash:
+        record["output_sha256"] = dx.sha256_file(output)
+    return record
+
+
+def schema_before_0004(schema):
+    """The Worker schema before migration 0004: schema.sql with the old, non-unique uploads destination index."""
+    unique = ("create unique index if not exists uploads_destination_unique on uploads (destination);  "
+              "-- one request, one file")
+    if schema.count(unique) != 1:
+        raise AssertionError("schema.sql must hold the unique uploads destination index exactly once")
+    return schema.replace(unique, "create index if not exists uploads_destination on uploads (destination);")
 
 
 def write_consents(path, rows):
@@ -317,7 +333,7 @@ class TierA(unittest.TestCase):
         counts, names = stage([src])
         self.assertEqual(names, sorted([files["a_revlog"], files["c"]]))  # B's later no leaves A releasable
         self.assertEqual(counts, {"files_seen": 5, "staged": 2, "not_releasable": 3, "withdrawn_by_file_hash": 0,
-                                  "no_conform_record": 0})
+                                  "no_conform_record": 0, "conformed_hash_mismatch": 0})
         counts, names = stage([src], ledger([{"entry_id": "w1", "withdrawn_utc": "2026-12-02", "donor_uuids": [x]}]))
         self.assertEqual(names, [])
         sha_a = dx.sha256_file(src / files["a_revlog"])
@@ -345,12 +361,29 @@ class TierA(unittest.TestCase):
         self.assertEqual(names, sorted([files["a_revlog"], files["c"]]))
         self.assertEqual((runs[-1] / files["a_revlog"]).read_bytes(), b"conformed X")
         self.assertEqual(counts, {"files_seen": 7, "staged": 2, "not_releasable": 2, "withdrawn_by_file_hash": 0,
-                                  "no_conform_record": 3})
+                                  "no_conform_record": 3, "conformed_hash_mismatch": 0})
         # a file hash withdrawal matches the source's hash and the conformed copy's own hash
         for sha in (sha_a, dx.sha256_file(conf / "x-conformed.colpkg")):
             counts, names = stage([conf], ledger([{"entry_id": "w3", "withdrawn_utc": "2026-12-02",
                                                    "file_sha256": [sha]}]), state)
             self.assertEqual((names, counts["withdrawn_by_file_hash"]), ([files["c"]], 1))
+
+        # the conformed bytes must match the record's output_sha256: a copy replaced after its record was written,
+        # or a record without output_sha256, never inherits consent; the valid copy still does
+        conf2, state2 = tmp / "conformed-2" / "Anki Data", tmp / "state-2"
+        conf2.mkdir(parents=True)
+        (state2 / "Anki Data").mkdir(parents=True)
+        for key, source, output_hash in (("X2", files["a_revlog"], True), ("M", files["c"], True),
+                                         ("N", files["c"], False)):
+            out_file = conf2 / f"{key.lower()}-conformed.colpkg"
+            out_file.write_bytes(b"conformed " + key.encode())
+            record = state_record(src / source, out_file, dx.sha256_file(src / source), output_hash=output_hash)
+            (state2 / "Anki Data" / f"{key}.json").write_text(json.dumps(record), encoding="utf-8")
+        (conf2 / "m-conformed.colpkg").write_bytes(b"replaced after the record was written")
+        counts, names = stage([conf2], state=state2)
+        self.assertEqual(names, [files["a_revlog"]])
+        self.assertEqual(counts, {"files_seen": 3, "staged": 1, "not_releasable": 0, "withdrawn_by_file_hash": 0,
+                                  "no_conform_record": 1, "conformed_hash_mismatch": 1})
 
     def test_rekey_keeps_the_rows(self):
         out = self.out()
@@ -485,7 +518,7 @@ class TierA(unittest.TestCase):
         staged = dx.stage([src], tmp / "stage-b", consents, no_ledger)
         self.assertEqual(sorted(p.name for p in (tmp / "stage-b").iterdir()), [file_b.name])
         self.assertEqual(staged, {"files_seen": 2, "staged": 1, "not_releasable": 1, "withdrawn_by_file_hash": 0,
-                                  "no_conform_record": 0})
+                                  "no_conform_record": 0, "conformed_hash_mismatch": 0})
         self.assertTrue(file_a.exists() and file_b.exists())  # copied, never moved
         convert(tmp / "stage-b", tmp / "build-b", tmp / "map-b.json")
         manifest, _ = dx.export(tmp / "build-b", tmp / "map-b.json", tmp / "export-b", no_ledger, k=1, seed=8,
@@ -528,8 +561,10 @@ class TierA(unittest.TestCase):
         destination_index = "create index if not exists consents_destination on consents (destination);\n"
         self.assertEqual(schema.count(destination_column), 1)
         self.assertEqual(schema.count(destination_index), 1)
-        # the schema before 0003: schema.sql without the column and its index (git HEAD moves once this commits)
-        old_schema = schema.replace(destination_column, "  text_version text\n);").replace(destination_index, "")
+        # the schema before 0003: schema.sql without the column and its index (git HEAD moves once this commits),
+        # and with the uploads index from before 0004
+        old_schema = schema_before_0004(schema).replace(destination_column, "  text_version text\n);")
+        old_schema = old_schema.replace(destination_index, "")
         migration = (WORKER / "migrations" / "0003_consent_destination.sql").read_text(encoding="utf-8")
         x, y, z = (str(uuid.UUID(int=n << 64 | 3, version=4)) for n in (1, 2, 3))
         t = ["2026-12-01T00-00-01.000Z", "2026-12-01T00-00-02.000Z", "2026-12-01T00-00-03.000Z",
@@ -572,6 +607,42 @@ class TierA(unittest.TestCase):
         self.assertEqual(set(dx.releasable_uploads(rows, {"entries": []})),
                          {upload_name(x, t[i], "colpkg") for i in (0, 1, 5)})
         con.close()
+        new.close()
+
+    def test_migration_0004_unique_destination(self):
+        """0004 makes uploads.destination unique: it fails and changes nothing when two requests already share a
+        destination; otherwise later duplicates are refused and the indexes match schema.sql."""
+        schema = (WORKER / "schema.sql").read_text(encoding="utf-8")
+        old_schema = schema_before_0004(schema)
+        migration = (WORKER / "migrations" / "0004_unique_upload_destination.sql").read_text(encoding="utf-8")
+        insert = ("insert into uploads (created_at, route, collection_id, destination) values (?, 'link', ?, ?)")
+        u = str(uuid.UUID(int=5 << 64 | 3, version=4))
+        dest = f"/Anki Data/{upload_name(u, '2026-12-01T00-00-01.000Z', 'colpkg')}"
+        indexes = lambda c: sorted((r[1], r[2]) for r in c.execute("pragma index_list(uploads)"))  # noqa: E731
+
+        shared = sqlite3.connect(":memory:")
+        shared.executescript(old_schema)
+        shared.executemany(insert, [(1, u, dest), (1, u, dest)])
+        shared.commit()
+        before = indexes(shared)
+        with self.assertRaises(sqlite3.IntegrityError):
+            shared.executescript(migration)
+        self.assertEqual(indexes(shared), before)
+        self.assertIn(("uploads_destination", 0), before)
+        self.assertNotIn("uploads_destination_unique", [name for name, _ in before])
+        shared.close()
+
+        clean = sqlite3.connect(":memory:")
+        clean.executescript(old_schema)
+        clean.execute(insert, (1, u, dest))
+        clean.commit()
+        clean.executescript(migration)
+        with self.assertRaises(sqlite3.IntegrityError):
+            clean.execute(insert, (2, u, dest))
+        new = sqlite3.connect(":memory:")
+        new.executescript(schema)
+        self.assertEqual(indexes(clean), indexes(new))
+        clean.close()
         new.close()
 
     def test_output_path_guards(self):

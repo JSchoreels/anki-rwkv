@@ -20,7 +20,7 @@ create table if not exists uploads (
 
 create index if not exists uploads_client_created on uploads (client, created_at);
 create index if not exists uploads_created on uploads (created_at);
-create index if not exists uploads_destination on uploads (destination);
+create unique index if not exists uploads_destination_unique on uploads (destination);  -- one request, one file
 create index if not exists uploads_ip_hash on uploads (ip_hash);
 
 -- Public sharing answers: append-only and never pruned. One row per link or

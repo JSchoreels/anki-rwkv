@@ -4,14 +4,18 @@ import worker from "./worker.mjs";
 
 const collectionId = "f8098c7e-e2cd-461d-a57f-a9155a404e4d";
 const now = new Date("2026-11-27T17:08:42.123Z");
+const uniqueError = "D1_ERROR: UNIQUE constraint failed: uploads.destination: SQLITE_CONSTRAINT";
 // In-memory stand-in for the D1 binding: records every executed statement.
-// `fail` makes statements whose SQL matches it throw; first() answers null.
+// A batch is atomic: if any statement throws, none is recorded. `fail` makes
+// statements whose SQL matches it throw `error`; first() answers null. The
+// unique index on uploads.destination is enforced (insert values[6]).
 // `consents` keeps every row the consents insert adds (the table is append-only):
 // (collection_id, public_sharing, recorded_at, client, client_version, text_version, destination).
-function fakeD1({fail} = {}) {
+// `attempts` counts executed batches and single statements, failed ones included.
+function fakeD1({fail, error = "D1 failure"} = {}) {
   const executed = [];
   const consents = [];
-  const applyConsent = (values) => consents.push(values);
+  const destinations = new Set();
   const statement = (sql, values = []) => ({
     sql, values,
     bind: (...args) => statement(sql, args),
@@ -20,12 +24,16 @@ function fakeD1({fail} = {}) {
     async all() { await db.execute([this]); return {results: []}; },
   });
   const db = {
-    executed, consents,
+    executed, consents, attempts: 0,
     prepare: (sql) => statement(sql),
     async execute(statements) {
-      if (statements.some(s => fail?.test(s.sql))) throw new Error("D1 failure");
+      db.attempts += 1;
+      if (statements.some(s => fail?.test(s.sql))) throw new Error(error);
+      const added = statements.filter(s => s.sql.startsWith("insert into uploads")).map(s => s.values[6]);
+      if (added.some((path, i) => destinations.has(path) || added.indexOf(path) !== i)) throw new Error(uniqueError);
+      for (const path of added) destinations.add(path);
       executed.push(...statements.map(({sql, values}) => ({sql, values})));
-      for (const s of statements) if (s.sql.startsWith("insert into consents")) applyConsent(s.values);
+      for (const s of statements) if (s.sql.startsWith("insert into consents")) consents.push(s.values);
       return statements.map(() => ({success: true}));
     },
     batch: (statements) => db.execute(statements),
@@ -67,7 +75,7 @@ test("only issues links for new collection files in the campaign folder", async 
   assert.equal(args.duration, 900);
 });
 
-test("repeat donations use the synced ID, UTC time and Dropbox conflict renaming", async (t) => {
+test("repeat donations use the synced ID and UTC time, one ms later when the millisecond is taken", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now });
   const env = { DROPBOX_APP_KEY: "test", DROPBOX_REFRESH_TOKEN: "test", UPLOAD_LOG: fakeD1(), LOG_HASH_KEY: "test", UPLOAD_LIMIT: { limit: async () => ({success: true}) } };
   const commits = [];
@@ -86,7 +94,9 @@ test("repeat donations use the synced ID, UTC time and Dropbox conflict renaming
   assert.equal((await worker.fetch(request(collectionId), env)).status, 200);
   t.mock.timers.tick(1000);
   assert.equal((await worker.fetch(request(collectionId), env)).status, 200);
-  assert.deepEqual(commits, [snapshot, snapshot, {...snapshot, path: snapshot.path.replace("42.123Z", "43.123Z")}]);
+  // The second request in the same millisecond is logged and named 1 ms later: every request gets its own file.
+  assert.deepEqual(commits, [snapshot, {...snapshot, path: snapshot.path.replace("42.123Z", "42.124Z")},
+    {...snapshot, path: snapshot.path.replace("42.123Z", "43.123Z")}]);
 });
 
 test("signed cursors stream sequential chunks into one campaign file", async (t) => {
@@ -375,12 +385,14 @@ test("the file format names the extension for links and sessions, and defaults t
   const db = fakeD1();
   const send = (route, headers) => requestLink(logEnv(db), {"X-Upload-Size": "10", ...headers}, route);
   const revlog = snapshot.path.replace(/\.colpkg$/, ".revlog");
+  // Date is frozen: a repeat of the same name moves 1 ms later per earlier holder.
+  const ms = (path, n) => path.replace("42.123Z", `42.${123 + n}Z`);
   const steps = [
     ["upload-link", {"X-Collection-ID": collectionId, "X-Campaign-Format": "revlog"}, revlog],
-    ["upload-session", {"X-Collection-ID": collectionId, "X-Campaign-Format": "revlog"}, revlog],
+    ["upload-session", {"X-Collection-ID": collectionId, "X-Campaign-Format": "revlog"}, ms(revlog, 1)],
     ["upload-link", {"X-Collection-ID": collectionId, "X-Campaign-Format": "colpkg"}, snapshot.path],
-    ["upload-session", {"X-Collection-ID": collectionId}, snapshot.path],
-    ["upload-link", {"X-Collection-ID": collectionId}, snapshot.path],
+    ["upload-session", {"X-Collection-ID": collectionId}, ms(snapshot.path, 1)],
+    ["upload-link", {"X-Collection-ID": collectionId}, ms(snapshot.path, 2)],
   ];
   for (const [route, headers] of steps) assert.equal((await send(route, headers)).status, 200);
   assert.deepEqual(uploadsRows(db).map(s => s.values[6]), steps.map(([, , path]) => path));
@@ -499,4 +511,66 @@ test("cross-client: a Helper upload without the header leaves no consent, a late
   ]);
   // The Helper file uploaded without the header is covered by no consents row.
   assert.ok(!db.consents.some(row => row.includes(path(0))));
+});
+
+test("a same-millisecond request without the header cannot share a destination with a consented one", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now });
+  const commits = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    if (url.endsWith("/oauth2/token")) return Response.json({access_token: "token", expires_in: 14400});
+    if (url.endsWith("/start")) return Response.json({session_id: "synthetic"});
+    if (url.endsWith("/finish")) {
+      commits.push(JSON.parse(options.headers["Dropbox-API-Arg"]).commit.path);
+      return Response.json({size: 3, content_hash: "ef".repeat(32)});
+    }
+    commits.push(JSON.parse(options.body).commit_info.path);
+    return Response.json({link});
+  });
+  const db = fakeD1();
+  const env = logEnv(db);
+  const helper = await requestLink(env, {
+    "X-Campaign-Client": "fsrs4anki-helper", "X-Collection-ID": collectionId,
+  });
+  assert.equal(helper.status, 200);
+  const fork = await (await requestLink(env, {
+    "X-Campaign-Client": "anki-desktop", "X-Collection-ID": collectionId, "X-Upload-Size": "3",
+    "X-Campaign-Public-Sharing": "yes", "X-Campaign-Consent-Text": "dx-consent-v4",
+  }, "upload-session")).json();
+  const receipt = await worker.fetch(new Request("https://worker.test/v1/upload-chunk", {
+    method: "POST", headers: {Authorization: "Bearer " + fork.session, "Content-Length": "3"}, body: new Uint8Array(3),
+  }), env);
+  assert.equal(receipt.status, 200);
+  const later = snapshot.path.replace("42.123Z", "42.124Z");
+  assert.deepEqual(uploadsRows(db).map(s => s.values[6]), [snapshot.path, later]);
+  assert.deepEqual(uploadsRows(db).map(s => s.values[0]), [now.getTime(), now.getTime() + 1]);
+  assert.deepEqual(db.consents, [
+    [collectionId, 1, now.getTime() + 1, "anki-desktop", null, "dx-consent-v4", later],
+  ]);
+  assert.deepEqual(commits, [snapshot.path, later]);
+});
+
+test("a destination that stays taken answers 502 after 5 attempts, without Dropbox", async (t) => {
+  const calls = mockDropbox(t);
+  const db = fakeD1({fail: /^insert into uploads/, error: uniqueError});
+  for (const route of ["upload-link", "upload-session"]) {
+    const before = db.attempts;
+    const response = await requestLink(logEnv(db), {"X-Collection-ID": collectionId, "X-Upload-Size": "10"}, route);
+    assert.equal(response.status, 502);
+    assert.deepEqual(await response.json(), {error: "Dropbox upload unavailable"});
+    assert.equal(db.attempts - before, 5);
+  }
+  assert.equal(calls.length, 0);
+  assert.deepEqual(db.executed, []);
+});
+
+test("any other log failure is not retried", async (t) => {
+  const calls = mockDropbox(t);
+  const db = fakeD1({fail: /^insert into uploads/, error: "D1_ERROR: database is locked"});
+  for (const route of ["upload-link", "upload-session"]) {
+    const before = db.attempts;
+    const response = await requestLink(logEnv(db), {"X-Collection-ID": collectionId, "X-Upload-Size": "10"}, route);
+    assert.equal(response.status, 502);
+    assert.equal(db.attempts - before, 1);
+  }
+  assert.equal(calls.length, 0);
 });
