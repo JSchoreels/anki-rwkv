@@ -13,6 +13,22 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1202-05 - Donations kept revlog-only: conform every received collection, drop content categories (You)
+
+- **Decision:** user 12-02, after fsrs4anki-helper issue #667 (donors do not own the copyright of most card text, e.g.
+  commercial or shared decks): "top priority" to conform received collections to the add-on's revlog-only export.
+  Answers the same day: "yeah we can switch folder for the new files" (inventory, campaign page and training read
+  the conformed copies; new arrivals are conformed on arrival); "For the originals we'll keep them for a bit just to
+  be sure we don't lose anything straight away but we'll remove them soon" (originals untouched; the user removes
+  them); "we'll have to drop those too" (the content categories on the campaign page, computed from card text and
+  deck names, are dropped); "The addon/fork are made from another agent on my macos" (the add-on and fork PRs are
+  done on the Mac; this repo publishes the shared rule set docs/REVLOG_ONLY_EXPORT.md and a conformance checker).
+- **Rule set:** revlog-only-v1: review logs, card scheduling, note/notetype ids, deck hierarchy and presets kept;
+  all field text, tags, template text, CSS, deck and preset names and media removed.
+- **Status:** conformer, checker and rule set being built (branch revlog-only), then the batch over all donations,
+  review-equality check, and the pipeline switch.
+- **Undo:** the originals stay until the user deletes them; switching back is a path change.
+
 ### D-1202-04 - Five-layer Tiny with write-back (SM190): no go; seed-noise check (SM191) next (Agent)
 
 - **Decision:** the five-layer Tiny with write-back (SM190) fails its pre-registered rule: against the six-layer control

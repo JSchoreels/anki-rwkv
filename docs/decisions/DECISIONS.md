@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-02
 
+- **You** - Donations kept revlog-only (copyright, helper issue #667): every received collection is conformed to the
+  add-on's revlog-only export (no card text, tags, templates, deck names, media); inventory, campaign page and training
+  switch to the conformed copies; content categories dropped; originals kept a while, then removed by you; add-on and
+  fork PRs done on the Mac against the shared rule set docs/REVLOG_ONLY_EXPORT.md.
 - **Agent** - Five-layer Tiny with write-back (SM190): no go, +0.243% instant vs the six-layer control (732 set),
   +0.242% (decisive), +0.298% at T24. Removing deck:1 costs about +0.35%; the writers win back only about 0.10%.
   The six-layer Tiny with write-back (SM189) stays the candidate. Started the seed-noise check (SM191).
