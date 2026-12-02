@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T12:49:28+01:00",
- "updated": "2026-12-02 12:49",
- "material": "1f5a33a3ea82cdc5",
- "summary": "idle, finished 002020",
+ "generated_at": "2026-12-02T12:51:08+01:00",
+ "updated": "2026-12-02 12:51",
+ "material": "57c01c61408f877a",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -792,14 +792,11 @@
    "kind": "gpu",
    "minutes": 85,
    "what": "ID-leak audit (SM192), asked by the user: does the model memorise training users&rsquo; cards through their ID codes instead of learning from each card&rsquo;s own history? The random card, note, deck and preset codes were the same in all 27 training passes, so it is possible in principle; every published number is on held-out users, so none can benefit. Scoring only: the six-layer Tiny Instant-Only with session inputs (SM183, SM189 control) on 765 training users and the 732 set, with the training codes and with every ID code redrawn",
-   "when": "Designed 12-02, CPU checks passed; started after the seed-noise check (SM191) ended at 11:14; done about 12:45 (cap 2.5 GPU hours)",
+   "when": "Designed 12-02, CPU checks passed; ran 11:18-12:49 after the seed-noise check (SM191), 90 GPU minutes: no memorisation",
    "decides": "No memorisation if training users lose at most 0.05% more than held-out users when the codes are redrawn (95% CI upper bound); if memorisation is found, the next step is training with codes redrawn every epoch (a free change, about 5 GPU hours)",
    "state": "done",
-   "started_at": "2026-12-02T11:18:52+01:00",
-   "ended": "12:49",
-   "exit": 0,
-   "started": "11:18",
-   "ended_at": "2026-12-02T12:49:00+01:00"
+   "started_at": "2026-12-02T11:18+01:00",
+   "ended_at": "2026-12-02T12:49+01:00"
   },
   {
    "id": "SM191",
@@ -4226,6 +4223,56 @@
   }
  ],
  "results": [
+  {
+   "date": "12-02",
+   "kind": "gpu",
+   "id": "SM192",
+   "track": "small model",
+   "name": "ID-leak audit (SM192), asked by the user: does the model memorise training users&rsquo; cards through their random ID codes (the same in all 27 training passes) instead of learning from each card&rsquo;s own history? The six-layer Tiny Instant-Only with session inputs (SM183, SM189 control) scored with its exact training codes and with every ID code redrawn, on 765 of its training users and on the 732 held-out set",
+   "eval": "GPU, scoring only, 90 minutes; 765 training users and the 732 set (723 users), instant head, paired user bootstrap 95%; pre-registered rule: no memorisation if training users lose at most 0.05% more than held-out users when the codes are redrawn (CI upper bound).",
+   "fork": "Nothing changed in the fork",
+   "takeaway": "<strong>No memorisation of card identity.</strong> Redrawing every card, note, deck and preset code changes training users&rsquo; instant LogLoss by +0.001% and held-out users&rsquo; by &minus;0.001%; the difference, +0.002% [0.000, +0.004], is far under the 0.05% bound and under the seed noise (0.0075%, SM191). Redrawing the per-user day baselines too gives the same. The model learns from each card&rsquo;s history, not from which card it is. Every published number was already on users the model never trained on.",
+   "inputs": "show-time",
+   "started_at": "2026-12-02T11:18+01:00",
+   "ended_at": "2026-12-02T12:49+01:00",
+   "gpu_minutes": 90,
+   "detail": {
+    "verdict": "No memorisation (pre-registered rule met with a wide margin). Branch sm192.",
+    "table": {
+     "head": [
+      "Users",
+      "ID codes redrawn [95% CI]",
+      "ID codes and day baselines redrawn [95% CI]",
+      "Scorer&rsquo;s normal codes [95% CI]"
+     ],
+     "rows": [
+      [
+       "765 training users",
+       "+0.001% [&minus;0.001, +0.003]",
+       "+0.002% [&minus;0.000, +0.004]",
+       "+0.004% [+0.002, +0.005]"
+      ],
+      [
+       "732 held-out set (723 users)",
+       "&minus;0.001% [&minus;0.003, +0.000]",
+       "&minus;0.001% [&minus;0.003, +0.001]",
+       "&minus;0.000% [&minus;0.003, +0.002]"
+      ],
+      [
+       "Difference (training minus held-out)",
+       "<strong>+0.002%</strong> [0.000, +0.004]",
+       "+0.002% [&minus;0.000, +0.005]",
+       "+0.004% [+0.001, +0.007]"
+      ]
+     ]
+    },
+    "notes": [
+     "Changes are against the exact training codes. How IDs enter the model: as routing keys (each card, note, deck and preset keeps its own state, the intended path) and as 40 random code inputs; the dataset IDs are per-user counters with no meaning across users.",
+     "By the card&rsquo;s number of earlier answers the difference stays between 0.000% and +0.004%.",
+     "Side finding (DQ07 in docs/DATA_QUALITY.md): the scorer stores IDs as int32, so a user&rsquo;s deleted cards share one note state when scored, unlike in training; to be measured."
+    ]
+   }
+  },
   {
    "date": "12-02",
    "kind": "gpu",

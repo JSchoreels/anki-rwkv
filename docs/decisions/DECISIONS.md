@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-02
 
+- **Agent** - ID-leak audit (SM192): the model does not memorise card identity: redrawing every ID code moves
+  training users' instant LogLoss by +0.001% (held-out -0.001%; difference +0.002%, bound +0.05%). Next: obezag's free
+  inputs (SM193).
 - **Agent** - Seed-noise check (SM191): retraining with another seed moves instant LogLoss by at most 0.0075%
   (largest CI bound 0.012%), so the 0.02% bar for free changes (D-1202-01) now applies.
 - **You** - The new FSRS Helper consent (MIT License notice, dx-consent-v2) counts as releasable next to the fork's

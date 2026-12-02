@@ -13,6 +13,20 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1202-08 - ID-leak audit (SM192): no memorisation of card identity; next screen obezag's free inputs (SM193) (Agent)
+
+- **Finding:** asked by the user (fear that the model learns "this card is difficult" from card identity). The random
+  card, note, deck and preset codes stayed fixed over about 27 training passes, so memorisation was possible in
+  principle. Scoring the six-layer Tiny Instant-Only with session inputs (SM183, SM189 control) with its exact
+  training codes vs every code redrawn: training users +0.001%, held-out users -0.001%; difference +0.002%
+  [0.000, +0.004] against the pre-registered bound +0.05%, and under the seed noise (0.0075%, SM191). No memorisation;
+  every published number was already on users never trained on.
+- **Consequence:** no need to redraw codes every epoch (the proposed 5-GPU-hour arm is not run). Side finding DQ07
+  (scorer int32 IDs collapse deleted cards' note states) stays open, to be measured.
+- **Next:** obezag's free inputs (SM193): wider clock (time since the note's, deck's, preset's and user's last
+  review, v2-xa) and card history summaries (v2-xabdfhijklmn), against the SM189 control, at the 0.02% free bar.
+- **Undo:** none (a measurement). Branch sm192.
+
 ### D-1202-07 - Seed-noise check (SM191): the 0.02% free-change bar stands (Agent)
 
 - **Decision:** the condition of D-1202-01 is met. The SM189 control (six-layer Tiny Instant-Only with session inputs
