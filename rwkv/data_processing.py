@@ -65,6 +65,12 @@ STATISTICS = {
 }
 
 ID_PLACEHOLDER = 314159265358979323
+# SM194 DQ07 check, opt-in (unset or empty = unchanged, bit for bit): "codes" = int64 entity ids in RWKVSample.ids
+# (int32 makes every deleted card's placeholder note id overflow to one value, so they share one id code); "notes" =
+# also the placeholder note ids computed exactly in int64 (one note stream per deleted card).
+IDS64 = __import__("os").environ.get("SM194_IDS64", "") or ""
+if IDS64 not in ("", "codes", "notes"):
+    raise ValueError(f"SM194_IDS64={IDS64!r}: expected codes, notes or unset")
 
 
 def scale_elapsed_days(x):
@@ -233,7 +239,13 @@ def get_rwkv_data(data_path, user_id, equalize_review_ths=[]):
     card_id_nan_mask = df["note_id"].isna()
     df["note_id_is_nan"] = card_id_nan_mask.astype(int)
     card_id_nan_card_ids = df[card_id_nan_mask]["card_id"]
-    df.loc[card_id_nan_mask, "note_id"] = ID_PLACEHOLDER + card_id_nan_card_ids
+    if IDS64 == "notes":
+        # SM194 DQ07 check (opt-in): the placeholder note computed exactly in int64, one note per deleted card (the
+        # float64 column otherwise rounds ID_PLACEHOLDER + card id to steps of 64, grouping deleted cards in notes)
+        df["note_id"] = np.where(card_id_nan_mask.to_numpy(), ID_PLACEHOLDER + df["card_id"].to_numpy(dtype=np.int64),
+                                 df["note_id"].fillna(0).to_numpy(dtype=np.float64).astype(np.int64))
+    else:
+        df.loc[card_id_nan_mask, "note_id"] = ID_PLACEHOLDER + card_id_nan_card_ids
     assert not df["note_id"].isna().any()
 
     # find cards with a nan deck_id and fill them all to a new unique value to pretend as though these cards are all in the same deck
@@ -498,7 +510,7 @@ def create_sample(
     for submodule in RWKV_SUBMODULES:
         ids[submodule] = torch.tensor(
             section_df[submodule].to_numpy(),
-            dtype=torch.int32,
+            dtype=torch.int64 if IDS64 else torch.int32,   # SM194 DQ07 check (opt-in); unset = int32 as before
             device=device,
             requires_grad=False,
         )
