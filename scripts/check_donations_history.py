@@ -4,7 +4,9 @@
 
 Cases: points sit on the 15-minute grid and each adds 5+ donors (bins merged forward), the last point holds every
 file before the cutoff, published points stay frozen (a late file counts in the next point), and the privacy check
-of publish_donations_page refuses a history whose step is one donor, an off-grid time or extra fields.
+of publish_donations_page refuses a history whose step is one donor, an off-grid time or extra fields. The donor-size
+histogram: exact half-decade bins, sparse tail and inner bins merged until each holds 5+ donors, an open last bin, a
+rounded median, and the privacy check refusing small bins, unknown keys, bins that miss donors and the old buckets.
 """
 
 import sys
@@ -66,6 +68,61 @@ class History(unittest.TestCase):
         self.assertEqual(pub.history_problems(ok, doc), [])
         doc["donations"]["reviews_unique"] = 10
         self.assertTrue(any("last point" in p for p in pub.history_problems(ok, doc)))
+
+
+class DonorSizeHistogram(unittest.TestCase):
+    def test_log_bins_exact_on_integer_edges(self):
+        self.assertEqual([inc.log_edge(k) for k in range(9)], [1, 3, 10, 32, 100, 316, 1000, 3162, 10000])
+        for c, k in ((1, 0), (2, 0), (3, 1), (9, 1), (10, 2), (31, 2), (32, 3), (3161, 6), (3162, 7), (9999, 7),
+                     (10_000, 8), (999_999, 11), (1_000_000, 12)):
+            self.assertEqual(inc.log_bin_index(c), k, c)
+        self.assertEqual(inc.log_bin_counts([0, 1, 5, 5, 12, 0]), [1, 2, 1])
+        self.assertEqual(inc.median_positive([0, 4, 1, 10, 7]), 5.5)
+
+    def test_sparse_bins_merged_and_open_ends(self):
+        counts = [1, 0, 0, 2, 4, 30, 3, 40, 80, 9, 2, 1]  # sparse low tail, one sparse inner bin, sparse high tail
+        h = pub.donor_size_hist(counts, 31_234.5)
+        bins = h["bins"]
+        self.assertTrue(all(b["donors"] >= 5 for b in bins))
+        self.assertEqual(sum(b["donors"] for b in bins), sum(counts))
+        self.assertEqual((bins[0]["lo"], bins[-1]["hi"]), (1, None))
+        self.assertEqual(bins[0], {"lo": 1, "hi": 316, "donors": 7})  # 1 + 2 + 4 below 316 reviews
+        self.assertEqual(bins[1], {"lo": 316, "hi": 3162, "donors": 33})  # the sparse 3 joined its smaller neighbour
+        self.assertEqual(bins[-1], {"lo": 31623, "hi": None, "donors": 12})  # 9 + 2 + 1 from 31,623 up
+        self.assertEqual(h["median_reviews"], 31_000)
+        self.assertEqual(pub.hist_problems(h, sum(counts)), [])
+
+    def test_privacy_check_refuses_unsafe_histograms(self):
+        h = pub.donor_size_hist([10, 20, 30], 40)
+        self.assertEqual(pub.hist_problems(h, 60), [])
+        small = {**h, "bins": [dict(h["bins"][0], donors=4), *h["bins"][1:]]}
+        self.assertTrue(any("fewer than 5" in p for p in pub.hist_problems(small, 54)))
+        self.assertTrue(any("sum" in p for p in pub.hist_problems(h, 61)))
+        self.assertTrue(any("keys" in p for p in pub.hist_problems({**h, "max_reviews": 9}, 60)))
+        extra_bin = {**h, "bins": [dict(h["bins"][0], max=9), *h["bins"][1:]]}
+        self.assertTrue(any("keys" in p for p in pub.hist_problems(extra_bin, 60)))
+        closed = {**h, "bins": [*h["bins"][:-1], dict(h["bins"][-1], hi=1000)]}
+        self.assertTrue(any("open" in p for p in pub.hist_problems(closed, 60)))
+        exact_min = {**h, "bins": [dict(h["bins"][0], lo=3), *h["bins"][1:]]}
+        self.assertTrue(pub.hist_problems(exact_min, 60))
+        self.assertTrue(any("median" in p for p in pub.hist_problems({**h, "median_reviews": 41_234}, 60)))
+        # through the document check: the old 5-bucket field and unknown fields are refused
+        doc = {"donations": {"donors_with_reviews": 60, "donors_by_reviews_hist": h}}
+        self.assertEqual(pub.privacy_problems(doc, None), [])
+        self.assertTrue(pub.privacy_problems({"donations": {"donors_with_reviews": 60, "donors_by_reviews_hist": small}},
+                                             None))
+        self.assertTrue(pub.privacy_problems({"donations": {**doc["donations"], "donors_by_reviews": {"1M+": 1}}},
+                                             None))
+
+    def test_build_publishes_the_histogram_only(self):
+        agg = {"reviews_unique": 100_000, "donors_with_reviews": 12, "donors_by_reviews_log": [0, 0, 0, 0, 2, 5, 5],
+               "reviews_per_donor_median": 512.5}
+        d = pub.build(agg, "fp", "2026-11-26T00:15Z")["donations"]
+        self.assertNotIn("donors_by_reviews_log", d)
+        self.assertNotIn("reviews_per_donor_median", d)
+        self.assertEqual(d["donors_by_reviews_hist"]["bins"],
+                         [{"lo": 1, "hi": 1000, "donors": 7}, {"lo": 1000, "hi": None, "donors": 5}])
+        self.assertEqual(d["donors_by_reviews_hist"]["median_reviews"], 510)
 
 
 if __name__ == "__main__":
