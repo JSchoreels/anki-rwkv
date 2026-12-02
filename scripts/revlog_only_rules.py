@@ -381,11 +381,15 @@ DCONF_SUB = {"new": {"order", "delays", "bury", "perDay", "initialFactor", "ints
              "lapse": {"leechFails", "mult", "leechAction", "leechOnlyIfYoung", "delays", "minInt"}}
 
 
+NUMERIC_STRING = re.compile(r"-?\d{1,19}")
+
+
 def _no_strings(value):
-    """Value with its text removed: strings become "" (Anki's serde needs the key's type), strings inside lists are
-    dropped; numbers, booleans and null are kept."""
+    """Value with its text removed: an integer written as a string (old Anki versions wrote some ids, preset ids and
+    times that way, and Anki still reads them) becomes that integer, any other string becomes "" (Anki's serde needs
+    the key's type), strings inside lists are dropped; numbers, booleans and null are kept."""
     if isinstance(value, str):
-        return ""
+        return int(value) if NUMERIC_STRING.fullmatch(value) else ""
     if isinstance(value, list):
         return [_no_strings(v) for v in value if not isinstance(v, str)]
     if isinstance(value, dict):
@@ -419,7 +423,7 @@ def _clean_req(req):
 
 def clean_notetype_json(nt):
     out = {k: _no_strings(v) for k, v in nt.items() if k in NT_KEYS and k not in ("name", "flds", "tmpls", "req")}
-    out.update(name=f"Notetype {nt.get('id')}", css="", latexPre="", latexPost="")
+    out.update(name=f"Notetype {out.get('id')}", css="", latexPre="", latexPost="")
     if "req" in nt:
         out["req"] = _clean_req(nt["req"])
     flds = []
@@ -521,7 +525,7 @@ def clean_dconf_json(conf):
         else:
             v = _no_strings(v)
         out[k] = v
-    out["name"] = f"Preset {conf.get('id')}"
+    out["name"] = f"Preset {out.get('id')}"
     return out
 
 

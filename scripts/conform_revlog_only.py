@@ -331,7 +331,7 @@ def conform_collection(src_sqlite, out_pkg, scratch, seed, plain=False):
             raise RuntimeError(f"conformed database breaks the rules: {bad[:3]}")
         stats["db_bytes"] = db.stat().st_size
         if plain:
-            os.replace(db, tmp)
+            shutil.copyfile(db, tmp)  # the scratch folder can be on another drive than the output
         else:
             write_package(db, tmp, v18)
         bad = C.check_package(tmp)

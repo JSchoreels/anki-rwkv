@@ -136,7 +136,7 @@ def build_v11(path, fushi=False):
     for sql in R.INDEXES_COMMON:
         con.execute(sql)
     _common_rows(con)
-    models = {"1000": {"id": 1000, "name": "private-notetype-8672", "type": 0, "mod": 5, "usn": -1, "sortf": 1,
+    models = {"1000": {"id": "1000", "name": "private-notetype-8672", "type": 0, "mod": 5, "usn": -1, "sortf": 1,
                        "did": 11, "css": "private-css-8672", "latexPre": "private-latexpre-8672",
                        "latexPost": "private-latexpost-8672", "latexsvg": False, "req": [[0, "any", [0]]],
                        "tags": ["private-lasttag-8672"], "vers": [], "private-addon-8672": "x",
@@ -160,7 +160,7 @@ def build_v11(path, fushi=False):
                     "delays": None, "previewDelay": 10, **today},
              "14": deck(14, "private-unused-8672", conf=21)}
     dconf = {"1": {"id": 1, "name": "Default", "mod": 5, "usn": -1, "new": {"perDay": 20}},
-             "20": {"id": 20, "name": "private-preset-8672", "mod": 5, "usn": -1, "maxTaken": 60,
+             "20": {"id": "20", "name": "private-preset-8672", "mod": "5", "usn": -1, "maxTaken": 60,
                     "weightSearch": "private-weightsearch-8672", "ignoreRevlogsBeforeDate": "private-date-8672",
                     "rwkvReviewJapaneseKanjiField": "private-kanjifield-8672", "desiredRetention": 0.83,
                     "new": {"perDay": 7, "delays": [1.0, 10.0], "private-newkey-8672": 1},
