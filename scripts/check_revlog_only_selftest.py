@@ -227,6 +227,10 @@ def test_codec():
         pass
     check(R.clean_card_data('{"s":1,"s":"private"}') == "{}", "duplicate card data key keeps last value only")
     check(R.clean_card_data('{"pos":true,"lrt":1.5}') == "{}", "card data integer keys typed")
+    names = R.deck_display_names({5: "a::b::c", 7: "a::b::d", 9: "a::b", 3: "x::y::z", 4: "x::y::w"}, "::")
+    check(names == {5: "Deck 5-0::Deck 9::Deck 5", 7: "Deck 5-0::Deck 9::Deck 7", 9: "Deck 5-0::Deck 9",
+                    3: "Deck 3-0::Deck 3-1::Deck 3", 4: "Deck 3-0::Deck 3-1::Deck 4"},
+          f"missing levels share one placeholder per level {names}")
 
 
 def _conform_and_check(tmp, name, build, v18, **kw):
@@ -374,6 +378,7 @@ def test_files_and_state(tmp):
         zf.write(tmp / "inner.colpkg", "x/inner.colpkg")
         zf.write(tmp / "inner.colpkg", "inner2.apkg")
     (folder / "c.revlog").write_bytes(b"\x0a\x00")
+    (folder / "_fushi_batches.json").write_text('{"donors": {}}')
     old = 1_600_000_000
     for f in folder.iterdir():
         os.utime(f, (old, old))
@@ -383,10 +388,17 @@ def test_files_and_state(tmp):
         agg = F.run([folder], out, workers=1, settle=120, quiet=True, state_dir=st)
         check(agg["conformed"] == 3 and agg["failed"] == 0 and agg["collections"] == 3,
               f"three files conformed {agg}")
-        names = sorted(p.name for p in (out / "Donations").iterdir())
-        check(names == ["a.anki21.colpkg", "b.zip", "c.revlog"], f"output names {names}")
+        names = sorted(p.name for p in (out / "Donations").iterdir() if not p.name.startswith("_"))
+        check(names == ["a.anki21", "b.zip", "c.revlog"], f"output names {names}")
+        for n in names:
+            si, so = (folder / n).stat(), (out / "Donations" / n).stat()
+            check(si.st_mtime_ns == so.st_mtime_ns and abs(si.st_birthtime - so.st_birthtime) < 1e-3,
+                  f"file times copied ({n})")
+        check(C.check_package(out / "Donations" / "a.anki21") == [] and zipfile.is_zipfile(out / "Donations" / "b.zip")
+              and not zipfile.is_zipfile(out / "Donations" / "a.anki21"), "bare SQLite input gives bare SQLite")
         with zipfile.ZipFile(out / "Donations" / "b.zip") as zf:
-            check(sorted(zf.namelist()) == ["inner2.apkg.colpkg", "x/inner.colpkg"], "zip members conformed")
+            check(sorted(zf.namelist()) == ["inner2.apkg", "x/inner.colpkg"], "zip members conformed")
+        check((out / "Donations" / "_fushi_batches.json").read_text() == '{"donors": {}}', "Fushi state copied")
         dir_agg = C.check_dir(out)
         check(dir_agg["failed"] == 0 and dir_agg["passed"] == 2, f"checker passes the output folder {dir_agg}")
         agg2 = F.run([folder], out, workers=1, settle=120, quiet=True, state_dir=st)
@@ -397,7 +409,7 @@ def test_files_and_state(tmp):
         (folder / "d.anki2").write_bytes(b"not a database")
         os.utime(folder / "d.anki2", (old, old))
         agg4 = F.run([folder], out, workers=1, settle=120, quiet=True, state_dir=st)
-        check(agg4["failed"] == 1 and not (out / "Donations" / "d.anki2.colpkg").exists(), "corrupt input fails cleanly")
+        check(agg4["failed"] == 1 and not (out / "Donations" / "d.anki2").exists(), "corrupt input fails cleanly")
         (folder / "e.anki2").write_bytes(b"new")
         agg5 = F.run([folder], out, workers=1, settle=120, quiet=True, state_dir=st)
         check(agg5["settling"] == 1, "fresh file waits to settle")

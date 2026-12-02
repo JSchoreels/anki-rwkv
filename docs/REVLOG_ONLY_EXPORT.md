@@ -77,7 +77,7 @@ All columns kept as stored: `id`, `cid`, `usn`, `ease`, `ivl`, `lastIvl`, `facto
 | Item | Rule |
 |---|---|
 | `id`, `mtime_secs`/`mod`, `usn` | kept |
-| `name` | every level becomes `Deck <id>` of the deck at that level; a level whose deck does not exist becomes `Deck <own id>-<level>` (0-based). Levels are joined with `\x1f` (schema 18) or `::` (schema 11). Deck 1 becomes `Deck 1` even when Anki's fresh collection named it `Default`. |
+| `name` | every level becomes `Deck <id>` of the deck at that level; a level whose deck does not exist becomes `Deck <m>-<level>` (0-based level), where `m` is the smallest id of the exported decks below that level, so all decks under the same missing level share the same prefix and each deck's parent is still its name minus the last level. Levels are joined with `\x1f` (schema 18) or `::` (schema 11). Deck 1 becomes `Deck 1` even when Anki's fresh collection named it `Default`. |
 | common (proto `Deck.Common`; schema 11 keys) | kept: `study_collapsed`/`collapsed`, `browser_collapsed`/`browserCollapsed`, `last_day_studied`, `new_studied`, `review_studied`, `learning_studied`, `milliseconds_studied` (schema 11: `newToday`, `revToday`, `lrnToday`, `timeToday`), `dyn`. `other` (255) keeps only `{"jschoreels.rwkv.respect_subdeck_minimums": true}` when that flag is true; anything else in `other` (schema 11: any unknown key) is dropped. |
 | normal deck (proto `Deck.Normal`) | kept: `config_id`/`conf`, `extend_new`, `extend_review`, `markdown_description`/`md`, `review_limit`, `new_limit`, `review_limit_today`, `new_limit_today`, `desired_retention`. `description`/`desc` is emptied. |
 | filtered deck (proto `Deck.Filtered`) | kept: `reschedule`/`resched`, each search term's `limit` and `order` (term count kept), `delays`, `preview_delay`, `preview_again_secs`, `preview_hard_secs`, `preview_good_secs` (schema 11 also `separate`). Every term's `search` is emptied. |
@@ -141,7 +141,8 @@ Kept only in files that arrive with them (the Fushi app exports), because they d
 ## Package
 
 - **Schema 18 collections:** a `.colpkg` as Anki writes it with `legacy=False`: `meta` = `PackageMetadata{version: 3}` (bytes `08 03`), `collection.anki21b` = zstd-compressed SQLite, `media` = zstd-compressed empty `MediaEntries`, no numbered media files. Anki's own stub `collection.anki2` (one note with Anki's "please update" message) may be present; it holds no donor data.
-- **Schema 11 collections (conformer only):** a legacy `.colpkg`: `collection.anki21` (deflated SQLite, schema 11) and `media` = `{}`. Anki upgrades it to schema 18 when it opens it, with the same content.
+- **Schema 11 collections (conformer only):** a legacy package: `collection.anki21` (deflated SQLite, schema 11) and `media` = `{}`. Anki upgrades it to schema 18 when it opens it, with the same content.
+- **Conformer file names:** the conformed copy keeps the input's file name and its creation and modification times (`x.apkg` stays `x.apkg` with a collection package inside; a bare `.anki2` / `.anki21` SQLite file stays a bare SQLite file; a `.zip` of packages stays a `.zip` of conformed packages; a `.revlog` research export is copied unchanged, it holds only ids and numbers). The inventory dates uploads by file creation time and identifies Fushi donors by file stem, so this keeps every downstream rule unchanged.
 - The export never contains media files, a non-empty media map, or any other zip member.
 
 ## Differences found on 2026-12-02 (checklist for the two PRs)
@@ -164,6 +165,7 @@ Sources: add-on main `eada89b8df` (`campaign/export.py`, `campaign/sharing.py`),
 - [ ] Empty `new_card_gather_field` and check `ignore_revlogs_before_date` is a date (both keep them).
 - [ ] Use one preset `other` whitelist (add-on: adopt the fork's; fork: unchanged) and one deck `other` whitelist (add-on: keep the respect-subdeck flag).
 - [ ] Card data: keep the ten listed keys as stored. Add-on: add `s_int`, `s_fast`, `review_step_secs`, `rwkv_reset_after`. Fork: copy the stored values instead of re-serializing (no rounding, no computed `rwkv_reset_after`), or document the rounding as an accepted difference.
+- [ ] Missing deck levels: both name them `Deck <own id>-<level>` after the deck being renamed, so two decks under the same missing level get different prefixes and the parent link (name minus last level) breaks; use the smallest id of the exported decks below that level instead. Seen in received collections whose deeper decks have no deck for their top levels.
 - [ ] Rename deck 1 and preset 1 of the fresh snapshot (`Default` today, possibly translated) to `Deck 1` / `Preset 1`.
 - [ ] Config: delete every key except the whitelist; copy `rollover`, `localOffset`, `schedVer`, `sched2021`, `collapseTime`, `newSpread`, `dayLearnFirst`, `lastUnburied` and the FSRS switches from the donor (both copy only `crt` and `creationOffset` today, so the next-day hour is lost); write `donationCampaignRules`.
 - [ ] Deleted-card revlog rows: export them when all decks are shared (both drop them today: they join `revlog` to `cards`).
@@ -173,3 +175,10 @@ Sources: add-on main `eada89b8df` (`campaign/export.py`, `campaign/sharing.py`),
 ## Checker
 
 `scripts/check_revlog_only.py PACKAGE...` fails a package that breaks any rule above: a non-empty field, sort field, tag, GUID other than the note id, a checksum other than the empty one, template text, CSS or LaTeX, a deck, preset, note type, field or template name not of the required form, a non-empty description or search, an `other` blob outside the whitelists, an unknown protobuf field or JSON key, card data keys outside the list, a config key outside the list, rows in `tags` or `graves`, an unknown table, media files or a non-empty media map, or a missing / unknown `donationCampaignRules`. It reads `.colpkg`, `.apkg`, `.anki2`, `.anki21`, `.anki21b` and both schemas.
+
+## Our pipeline (anki-rwkv)
+
+- `scripts/conform_revlog_only.py` writes the copies of the four donation folders to `D:/anki-rwkv-revlog-only/<folder name>/` (`publish_donations_page.CONFORMED_ROOT`; per-file state with names in `%LOCALAPPDATA%/anki-rwkv-donations/revlog-only-state`). The originals (`publish_donations_page.ORIGINAL_FOLDERS`) are never modified.
+- Since 2026-12-02 the inventory, the donations page and `scripts/donations_to_dataset.py` read only the copies (`publish_donations_page.DEFAULT_FOLDERS`). The donations watcher fingerprints the originals, runs the conformer with `--prune` (copies of withdrawn files go too) before each refresh, and `scripts/donations_health.py` conforms files that fell behind.
+- `scripts/verify_revlog_only.py` compares, for every copy, the inventory's review data (counts, dates, review ids, row keys, dedup rows), the training builder's arrays (revlog rows, cards, decks used by cards, day config) and the file times with the original.
+- Lost by design: the page's content categories (Medicine, Japanese, ...), which came from deck names, note type names and card text, were removed from the inventory output, `donations.json` and the page.
