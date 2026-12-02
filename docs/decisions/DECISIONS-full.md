@@ -13,6 +13,24 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1202-09 - Revlog-only copies live: inventory, campaign page and training read only them (Agent)
+
+- **Done (implements D-1202-05):** every received donation has a revlog-only copy in D:/anki-rwkv-revlog-only
+  (3,506 files, 46.6 GB in, 17.1 GB out); 3,491 packages pass scripts/check_revlog_only.py (15 .revlog research files
+  are text-free by construction); review data equal to the original in 3,505 of 3,506 files (one collection loses
+  371 notes without cards, by rule); the campaign history rebuilt from originals and from copies is identical
+  (242 points, 3,125 donors, 366,453,469 reviews at 12:00Z). Switch merged at 342d7ca7; the watcher conforms new
+  arrivals before each refresh; content categories removed from the page. Originals untouched; nothing but the
+  conformer and the Fushi sync reads them.
+- **Rule choices taken by the agent (revlog-only-v1, docs/REVLOG_ONLY_EXPORT.md):** notetype, field and template names
+  are renamed (Notetype <id>, Field <n>, Card <n>) because they often name the copied product; card data limited to
+  10 numeric keys; a config whitelist keeps day boundaries; missing deck levels named after the smallest deck id
+  below (fixes a deck-tree bug in both exporters).
+- **Open for the user:** the Mac-side add-on (#665, now uploads the .revlog research dataset) and fork (blanked
+  collection, keeps notetype/field/template names) diverge: one upload format or two, and whether those names may stay
+  (that would be revlog-only-v2).
+- **Undo:** paths back to ORIGINAL_FOLDERS in scripts/publish_donations_page.py while the originals exist.
+
 ### D-1202-08 - ID-leak audit (SM192): no memorisation of card identity; next screen obezag's free inputs (SM193) (Agent)
 
 - **Finding:** asked by the user (fear that the model learns "this card is difficult" from card identity). The random
