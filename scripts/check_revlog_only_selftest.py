@@ -399,6 +399,22 @@ def test_files_and_state(tmp):
         with zipfile.ZipFile(out / "Donations" / "b.zip") as zf:
             check(sorted(zf.namelist()) == ["inner2.apkg", "x/inner.colpkg"], "zip members conformed")
         check((out / "Donations" / "_fushi_batches.json").read_text() == '{"donors": {}}', "Fushi state copied")
+        # the state record proves the copy's bytes; a copy replaced at the same path afterwards is refused
+        rec = json.loads((st / "Donations" / "a.anki21.json").read_text(encoding="utf-8"))
+        copy = out / "Donations" / "a.anki21"
+        check(rec.get("output_sha256") == F.sha256_file(copy) and F.output_matches_state(copy, rec),
+              "state output_sha256 matches the conformed file")
+        check(not F.output_matches_state(copy, {k: v for k, v in rec.items() if k != "output_sha256"}),
+              "a record without output_sha256 fails closed")
+        saved = copy.read_bytes()
+        t = copy.stat()
+        replaced = bytearray(saved)
+        replaced[-1] ^= 1
+        copy.write_bytes(bytes(replaced))
+        os.utime(copy, ns=(t.st_atime_ns, t.st_mtime_ns))
+        check(not F.output_matches_state(copy, rec), "a replaced output is detected")
+        copy.write_bytes(saved)
+        os.utime(copy, ns=(t.st_atime_ns, t.st_mtime_ns))
         dir_agg = C.check_dir(out)
         check(dir_agg["failed"] == 0 and dir_agg["passed"] == 2, f"checker passes the output folder {dir_agg}")
         agg2 = F.run([folder], out, workers=1, settle=120, quiet=True, state_dir=st)

@@ -53,7 +53,7 @@ from donor_inventory import DONATION_SUFFIXES, ZSTD_DLL, _Buf, extract_collectio
 HOME = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "anki-rwkv-donations"
 STATE = HOME / "revlog-only-state"
 DEFAULT_OUT = Path("D:/anki-rwkv-revlog-only")  # = publish_donations_page.CONFORMED_ROOT
-CONFORMER_VERSION = 3  # bump when the output for the same input and rules changes
+CONFORMER_VERSION = 4  # bump when the output for the same input and rules changes
 CARD_SCHED = "id, nid, did, ord, mod, usn, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags"
 REVLOG_COLS = "id, cid, usn, ease, ivl, lastIvl, factor, time, type"
 
@@ -461,6 +461,19 @@ def _read_state(state_file):
         return {}
 
 
+def output_matches_state(out_file, state):
+    """Whether the conformed copy at out_file is the exact file the conformer wrote and checked: its state record is
+    "ok" for the current rules and its output_sha256 equals the file's SHA-256. Fails closed: a record without the
+    hash (written before conformer version 4) or a copy replaced after the record was written is refused."""
+    want = state.get("output_sha256") if isinstance(state, dict) else None
+    if state.get("status") != "ok" or state.get("rules") != R.RULES_VERSION or not isinstance(want, str):
+        return False
+    try:
+        return sha256_file(out_file) == want.lower()
+    except OSError:
+        return False
+
+
 def _failed_before(entry, state_file):
     """The same input (size and mtime) already failed with the current rules: not retried (use --retry-failed)."""
     st, s = _read_state(state_file), entry.stat()
@@ -474,6 +487,9 @@ def _up_to_date(entry, out_file, state_file):
         return False, None
     st = _read_state(state_file)
     if st.get("rules") != R.RULES_VERSION or st.get("conformer") != CONFORMER_VERSION or st.get("status") != "ok":
+        return False, None
+    # a record without the copy's hash, or a copy whose size changed since, is not trusted: conform again
+    if not st.get("output_sha256") or out_file.stat().st_size != st.get("out_bytes"):
         return False, None
     s = entry.stat()
     if st.get("size") == s.st_size and st.get("mtime_ns") == s.st_mtime_ns:
@@ -530,9 +546,10 @@ def process_entry(entry, out_dir, settle, state_dir=None, retry_failed=False):
         out_file.parent.mkdir(parents=True, exist_ok=True)
         kind, sha, stats = conform_file(entry, out_file, scratch)
         copy_file_times(entry, out_file)
+        out_sha = sha256_file(out_file)  # the final file at its final path, after the rename
         state = {"status": "ok", "rules": R.RULES_VERSION, "conformer": CONFORMER_VERSION, "input": str(entry),
                  "output": str(out_file), "size": s.st_size, "mtime_ns": s.st_mtime_ns, "sha256": sha, "kind": kind,
-                 "out_bytes": out_file.stat().st_size, "seconds": round(time.time() - t0, 1), "collections": stats,
+                 "out_bytes": out_file.stat().st_size, "output_sha256": out_sha, "seconds": round(time.time() - t0, 1), "collections": stats,
                  "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
         _write_json(state_file, state)
         return {"status": "conformed", "kind": kind, "in_bytes": s.st_size, "out_bytes": state["out_bytes"],
