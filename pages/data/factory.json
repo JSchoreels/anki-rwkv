@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T12:37:29+01:00",
- "updated": "2026-12-02 12:37",
- "material": "2b3ee0acdb27aea9",
- "summary": "running 002020, finished 002019",
+ "generated_at": "2026-12-02T13:17:04+01:00",
+ "updated": "2026-12-02 13:17",
+ "material": "bb7639a7b5faedc5",
+ "summary": "running 002022",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,19 +505,19 @@
  },
  "now": [
   {
-   "what": "ID-leak audit (SM192), asked by the user: does the model memorise training users&rsquo; cards through their ID codes instead of learning from each card&rsquo;s own history? The random card, note, deck and preset codes were the same in all 27 training passes, so it is possible in principle; every published number is on held-out users, so none can benefit. Scoring only: the six-layer Tiny Instant-Only with session inputs (SM183, SM189 control) on 765 training users and the 732 set, with the training codes and with every ID code redrawn",
-   "id": "SM192, ticket 002020",
+   "what": "obezag&rsquo;s free inputs (SM193): two inputs from obezag&rsquo;s RWKV4Anki v2o (Anki RWKV Discord) on the six-layer Tiny Instant-Only with session inputs (SM183), against the write-back test&rsquo;s control (SM189) trained the same way: (X) a wider clock, the time since the last answer of the same note, deck and preset at show time, gaps under 5 minutes clamped (his v2-xa); (H) card history summaries, the card&rsquo;s last and longest successful interval and its number of study days (his v2-xabdfhijklmn)",
+   "id": "SM193, ticket 002022",
    "kind": "gpu",
-   "decides": "No memorisation if training users lose at most 0.05% more than held-out users when the codes are redrawn (95% CI upper bound); if memorisation is found, the next step is training with codes redrawn every epoch (a free change, about 5 GPU hours)",
+   "decides": "Go per arm if instant LogLoss improves by at least its bar with CI below 0 on the 732 set and the decisive users at REF and on the 732 set at T24: 0.02% for the clock (no per-card bytes; one timestamp per deck and preset, the note clock read from the review log), 0.05% for the history summaries (about 10 new bytes per card in the fork)",
    "why": "",
-   "job": "ID-leak audit (SM192): scoring b-ctl with codes A (all) on the 732 set, pass 1, cap 0.8",
+   "job": "Free inputs screen (SM193): train sm193-b-clock (SM189 control recipe, six-layer, session base, seed 2025, max 81920 reviews, SM193_INPUTS=clock)",
    "linked": true,
    "track": "small model",
-   "ticket": "002020-sm192",
-   "started": "12:37",
-   "elapsed": "0:00",
+   "ticket": "002022-sm193",
+   "started": "13:14",
+   "elapsed": "0:02",
    "progress": null,
-   "eta": "~12:50"
+   "eta": "~14:09"
   }
  ],
  "charts": [
@@ -690,6 +690,24 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002021-sm193",
+   "id": "SM193",
+   "what": "Free inputs screen (SM193): GPU smoke (arm trainings on the longest gate user, control reproduction on 3 users, arm scorer on 1 user)",
+   "ended": "13:14",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:01"
+  },
+  {
+   "ticket": "002020-sm192",
+   "id": "SM192",
+   "what": "ID-leak audit (SM192): scoring b-ctl with codes A (all) on the 732 set, pass 1, cap 0.8",
+   "ended": "12:49",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:11"
+  },
+  {
    "ticket": "002019-sm192",
    "id": "SM192",
    "what": "ID-leak audit (SM192): scoring b-ctl with codes A (all) on the train set, pass 1, cap 0.8",
@@ -724,24 +742,6 @@
    "date": "12-02",
    "exit": 0,
    "ran": "0:12"
-  },
-  {
-   "ticket": "002015-sm192",
-   "id": "SM192",
-   "what": "ID-leak audit (SM192): scoring b-ctl with codes I (redraw) on the train set, pass 1, cap 0.8",
-   "ended": "11:46",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:13"
-  },
-  {
-   "ticket": "002014-sm192",
-   "id": "SM192",
-   "what": "ID-leak audit (SM192): scoring b-ctl with codes T (train) on the train set, pass 1, cap 0.8",
-   "ended": "11:32",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:13"
   }
  ],
  "plan": [
@@ -803,18 +803,30 @@
    "state": "hold"
   },
   {
+   "id": "SM193",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 200,
+   "what": "obezag&rsquo;s free inputs (SM193): two inputs from obezag&rsquo;s RWKV4Anki v2o (Anki RWKV Discord) on the six-layer Tiny Instant-Only with session inputs (SM183), against the write-back test&rsquo;s control (SM189) trained the same way: (X) a wider clock, the time since the last answer of the same note, deck and preset at show time, gaps under 5 minutes clamped (his v2-xa); (H) card history summaries, the card&rsquo;s last and longest successful interval and its number of study days (his v2-xabdfhijklmn)",
+   "when": "Launched 13:14 Wed 12-02 after CPU proofs (leak-free, batches identical with the inputs off) and a GPU smoke; done about 16:35 (16:15-17:30; about 3.3 GPU hours, cap 5)",
+   "decides": "Go per arm if instant LogLoss improves by at least its bar with CI below 0 on the 732 set and the decisive users at REF and on the 732 set at T24: 0.02% for the clock (no per-card bytes; one timestamp per deck and preset, the note clock read from the review log), 0.05% for the history summaries (about 10 new bytes per card in the fork)",
+   "state": "running",
+   "started_at": "2026-12-02T13:13:16+01:00",
+   "started": "13:14",
+   "ticket": "002022-sm193",
+   "ends_at": "2026-12-02T16:33:16+01:00"
+  },
+  {
    "id": "SM192",
    "track": "small model",
    "kind": "gpu",
    "minutes": 85,
    "what": "ID-leak audit (SM192), asked by the user: does the model memorise training users&rsquo; cards through their ID codes instead of learning from each card&rsquo;s own history? The random card, note, deck and preset codes were the same in all 27 training passes, so it is possible in principle; every published number is on held-out users, so none can benefit. Scoring only: the six-layer Tiny Instant-Only with session inputs (SM183, SM189 control) on 765 training users and the 732 set, with the training codes and with every ID code redrawn",
-   "when": "Designed 12-02, CPU checks passed; started after the seed-noise check (SM191) ended at 11:14; done about 12:45 (cap 2.5 GPU hours)",
+   "when": "Designed 12-02, CPU checks passed; ran 11:18-12:49 after the seed-noise check (SM191), 90 GPU minutes: no memorisation",
    "decides": "No memorisation if training users lose at most 0.05% more than held-out users when the codes are redrawn (95% CI upper bound); if memorisation is found, the next step is training with codes redrawn every epoch (a free change, about 5 GPU hours)",
-   "state": "running",
-   "started_at": "2026-12-02T11:18:52+01:00",
-   "started": "12:37",
-   "ticket": "002020-sm192",
-   "ends_at": "2026-12-02T12:43:52+01:00"
+   "state": "done",
+   "started_at": "2026-12-02T11:18+01:00",
+   "ended_at": "2026-12-02T12:49+01:00"
   },
   {
    "id": "SM191",
@@ -4241,6 +4253,56 @@
   }
  ],
  "results": [
+  {
+   "date": "12-02",
+   "kind": "gpu",
+   "id": "SM192",
+   "track": "small model",
+   "name": "ID-leak audit (SM192), asked by the user: does the model memorise training users&rsquo; cards through their random ID codes (the same in all 27 training passes) instead of learning from each card&rsquo;s own history? The six-layer Tiny Instant-Only with session inputs (SM183, SM189 control) scored with its exact training codes and with every ID code redrawn, on 765 of its training users and on the 732 held-out set",
+   "eval": "GPU, scoring only, 90 minutes; 765 training users and the 732 set (723 users), instant head, paired user bootstrap 95%; pre-registered rule: no memorisation if training users lose at most 0.05% more than held-out users when the codes are redrawn (CI upper bound).",
+   "fork": "Nothing changed in the fork",
+   "takeaway": "<strong>No memorisation of card identity.</strong> Redrawing every card, note, deck and preset code changes training users&rsquo; instant LogLoss by +0.001% and held-out users&rsquo; by &minus;0.001%; the difference, +0.002% [0.000, +0.004], is far under the 0.05% bound and under the seed noise (0.0075%, SM191). Redrawing the per-user day baselines too gives the same. The model learns from each card&rsquo;s history, not from which card it is. Every published number was already on users the model never trained on.",
+   "inputs": "show-time",
+   "started_at": "2026-12-02T11:18+01:00",
+   "ended_at": "2026-12-02T12:49+01:00",
+   "gpu_minutes": 90,
+   "detail": {
+    "verdict": "No memorisation (pre-registered rule met with a wide margin). Branch sm192 (RESULT.md, 9664ac85).",
+    "table": {
+     "head": [
+      "Users",
+      "ID codes redrawn [95% CI]",
+      "ID codes and day baselines redrawn [95% CI]",
+      "Scorer&rsquo;s normal codes [95% CI]"
+     ],
+     "rows": [
+      [
+       "765 training users",
+       "+0.001% [&minus;0.001, +0.003]",
+       "+0.002% [&minus;0.000, +0.004]",
+       "+0.004% [+0.002, +0.005]"
+      ],
+      [
+       "732 held-out set (723 users)",
+       "&minus;0.001% [&minus;0.003, +0.000]",
+       "&minus;0.001% [&minus;0.003, +0.001]",
+       "&minus;0.000% [&minus;0.003, +0.002]"
+      ],
+      [
+       "Difference (training minus held-out)",
+       "<strong>+0.002%</strong> [0.000, +0.004]",
+       "+0.002% [&minus;0.000, +0.005]",
+       "+0.004% [+0.001, +0.007]"
+      ]
+     ]
+    },
+    "notes": [
+     "Changes are against the exact training codes. How IDs enter the model: as routing keys (each card, note, deck and preset keeps its own state, the intended path) and as 40 random code inputs; the dataset IDs are per-user counters with no meaning across users.",
+     "By the card&rsquo;s number of earlier answers the difference stays between 0.000% and +0.004%.",
+     "Side finding (DQ07 in docs/DATA_QUALITY.md): the scorer stores IDs as int32, so a user&rsquo;s deleted cards share one note state when scored, unlike in training; to be measured."
+    ]
+   }
+  },
   {
    "date": "12-02",
    "kind": "gpu",
