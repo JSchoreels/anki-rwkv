@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T09:47:05+01:00",
- "updated": "2026-12-02 09:47",
- "material": "35201f6cc5c82aed",
- "summary": "running 002008, finished 002007",
+ "generated_at": "2026-12-02T10:10:20+01:00",
+ "updated": "2026-12-02 10:10",
+ "material": "15c3bef3d0997896",
+ "summary": "running 002008",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -515,7 +515,7 @@
    "track": "small model",
    "ticket": "002008-sm191",
    "started": "09:46",
-   "elapsed": "0:00",
+   "elapsed": "0:23",
    "progress": null,
    "eta": "~10:41"
   }
@@ -801,6 +801,16 @@
    "when": "Waits for the user: consent set, licence, host and date",
    "decides": "Nothing is published before the user says so",
    "state": "hold"
+  },
+  {
+   "id": "SM192",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 85,
+   "what": "ID-leak audit (SM192), asked by the user: does the model memorise training users&rsquo; cards through their ID codes instead of learning from each card&rsquo;s own history? The random card, note, deck and preset codes were the same in all 27 training passes, so it is possible in principle; every published number is on held-out users, so none can benefit. Scoring only: the six-layer Tiny Instant-Only with session inputs (SM183, SM189 control) on 765 training users and the 732 set, with the training codes and with every ID code redrawn",
+   "when": "Designed 12-02, CPU checks passed; waits for the seed-noise check (SM191), done about 13:15 (12:45-14:45)",
+   "decides": "No memorisation if training users lose at most 0.05% more than held-out users when the codes are redrawn (95% CI upper bound); if memorisation is found, the next step is training with codes redrawn every epoch (a free change, about 5 GPU hours)",
+   "state": "planned"
   },
   {
    "id": "SM191",
