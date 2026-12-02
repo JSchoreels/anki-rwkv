@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T03:50:57+01:00",
- "updated": "2026-12-02 03:50",
- "material": "eb2ed622c8ce983d",
- "summary": "running 001989, finished 001988",
+ "generated_at": "2026-12-02T04:05:14+01:00",
+ "updated": "2026-12-02 04:05",
+ "material": "346598547e065f64",
+ "summary": "running 001990, finished 001989",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Five-layer Tiny with write-back (SM190): the six-layer Tiny with session inputs (SM183) without its last layer step (deck:1), with Logic&rsquo;s top-down write-back (SM189); 251k parameters, 7% smaller and about 8.5% less compute than the six-layer write-back model, still 35% larger than today&rsquo;s Tiny (186k); the five-layer model without writers (166k, 11% smaller than today&rsquo;s Tiny) is scored too",
-   "id": "SM190, ticket 001989",
+   "id": "SM190, ticket 001990",
    "kind": "gpu",
    "decides": "Whether dropping deck:1 is free once the write-back is in: go if the five-layer model with writers is no worse than the six-layer control without writers (instant CI upper bound at most +0.05%) on the 732 set and decisive users at REF and on the 732 set at T24; also reports whether the five-layer model without writers is enough",
    "why": "",
-   "job": "Five-layer Tiny with write-back (SM190): scoring b5-ctl at w8+s8hx8 (five-layer, inputs session) on the decisive set, pass 1, cap 0.8",
+   "job": "Five-layer Tiny with write-back (SM190): scoring b5-ctl at w8+s8hx8 (five-layer, inputs session) on the decisive set, pass 2, cap 0.92",
    "linked": true,
    "track": "small model",
-   "ticket": "001989-sm190",
-   "started": "03:50",
+   "ticket": "001990-sm190",
+   "started": "04:04",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~04:10"
+   "eta": "~04:24"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "001989-sm190",
+   "id": "SM190",
+   "what": "Five-layer Tiny with write-back (SM190): scoring b5-ctl at w8+s8hx8 (five-layer, inputs session) on the decisive set, pass 1, cap 0.8",
+   "ended": "04:04",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:14"
+  },
+  {
    "ticket": "001988-sm190",
    "id": "SM190",
    "what": "Five-layer Tiny with write-back (SM190): scoring b5-ctl at w8+s8hx8 (five-layer, inputs session) on the 732 set, pass 1, cap 0.8",
@@ -733,15 +742,6 @@
    "date": "12-02",
    "exit": 0,
    "ran": "0:56"
-  },
-  {
-   "ticket": "001983-sm190",
-   "id": "SM190",
-   "what": "Five-layer Tiny with write-back (SM190): scoring b5-wb at w8+s8hx8 (five-layer, inputs session, writers K=3) on the decisive set, pass 3, cap 0.92",
-   "ended": "01:59",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:00"
   }
  ],
  "plan": [
@@ -812,8 +812,8 @@
    "decides": "Whether dropping deck:1 is free once the write-back is in: go if the five-layer model with writers is no worse than the six-layer control without writers (instant CI upper bound at most +0.05%) on the 732 set and decisive users at REF and on the 732 set at T24; also reports whether the five-layer model without writers is enough",
    "state": "running",
    "started_at": "2026-12-01T23:36:27+01:00",
-   "started": "03:50",
-   "ticket": "001989-sm190",
+   "started": "04:04",
+   "ticket": "001990-sm190",
    "ends_at": "2026-12-02T08:36:27+01:00"
   },
   {
