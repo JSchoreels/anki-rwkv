@@ -18,7 +18,7 @@ Link and session requests may carry `X-Campaign-Format: colpkg` (a collection pa
 
 Link and session requests may carry `X-Campaign-Public-Sharing: yes` or `X-Campaign-Public-Sharing: no`, the donor's answer to whether their uploaded data may be published by the campaign as an open dataset. Unlike the client labels, the value must be exact: any other value, including another letter case or an empty value, is refused with HTTP 400 `{"error":"Invalid public sharing flag"}` before the Worker logs anything or calls Dropbox. A missing header comes from a client that predates the question and counts as no consent. Chunk requests ignore the header. The flag does not change the Dropbox path or file name.
 
-Link and session requests may also carry `X-Campaign-Consent-Text`, the version id of the consent wording the donor saw: `dx-consent-v1` (the Anki-RWKV build's checkbox) and `dx-consent-v2` (the FSRS Helper add-on's MIT notice) so far; the Anki-RWKV build's next checkbox wording will be `dx-consent-v3`, releasable once approved. The value must be 1–32 characters among letters, digits, `.`, `_` and `-`; any other value, including an empty one, is refused with HTTP 400 `{"error":"Invalid consent text version"}` before the Worker logs anything or calls Dropbox. A missing header comes from an older client and is logged as null. Chunk requests ignore it.
+Link and session requests may also carry `X-Campaign-Consent-Text`, the version id of the consent wording the donor saw: `dx-consent-v1` (the Anki-RWKV build's first checkbox), `dx-consent-v2` (the FSRS Helper add-on's MIT notice) and `dx-consent-v3` (the opt-in checkbox both clients show since 2026-12-02) so far. The value must be 1–32 characters among letters, digits, `.`, `_` and `-`; any other value, including an empty one, is refused with HTTP 400 `{"error":"Invalid consent text version"}` before the Worker logs anything or calls Dropbox. A missing header comes from an older client and is logged as null. Chunk requests ignore it.
 
 ## Upload log
 
@@ -28,7 +28,7 @@ Because `uploads` is pruned, the durable record of consent is the `consents` tab
 
 Release policy (decision D-1202-02): consent is per upload. A file is releasable only when all of these hold:
 
-- its own link or session request said `yes` with a text version in `dx-consent-v1` or `dx-consent-v2` (the list `RELEASABLE_TEXT_VERSIONS` in `scripts/dx_export.py`);
+- its own link or session request said `yes` with a text version in `dx-consent-v1`, `dx-consent-v2` or `dx-consent-v3` (the list `RELEASABLE_TEXT_VERSIONS` in `scripts/dx_export.py`);
 - no `no` for the same collection ID was recorded at or after that `yes`. A `no` withdraws every file uploaded before it, for good; a `yes` after the `no` makes only the later uploads releasable. Example: yes (file A), no (file B), yes (file C) releases only C;
 - the local withdrawal ledger of `scripts/dx_export.py` does not withdraw it.
 
@@ -42,7 +42,7 @@ Example queries, run with `wrangler d1 execute anki-rwkv-donations-log --remote 
 - everything logged for one file: `select * from uploads where destination = '/Anki Data/anki-<collection-id>-<timestamp>.colpkg'` (or `.revlog`);
 - latest consent per collection (what the donor answered last, not what is releasable): `select collection_id, public_sharing, text_version, recorded_at from consents c where id = (select id from consents where collection_id = c.collection_id order by recorded_at desc, id desc limit 1)`;
 - the answer recorded for each file: `select destination, public_sharing, text_version, recorded_at, client, client_version from consents where collection_id = '<collection-id>' order by recorded_at`;
-- releasable files, the same rule as `scripts/dx_export.py` apart from its local ledger and its file name check: `select c.destination, c.text_version from consents c where c.public_sharing = 1 and c.text_version in ('dx-consent-v1', 'dx-consent-v2') and c.destination is not null and not exists (select 1 from consents n where n.collection_id = c.collection_id and n.public_sharing = 0 and n.recorded_at >= c.recorded_at) order by c.recorded_at`. A logged request does not prove the upload finished, so check each file exists in Dropbox.
+- releasable files, the same rule as `scripts/dx_export.py` apart from its local ledger and its file name check: `select c.destination, c.text_version from consents c where c.public_sharing = 1 and c.text_version in ('dx-consent-v1', 'dx-consent-v2', 'dx-consent-v3') and c.destination is not null and not exists (select 1 from consents n where n.collection_id = c.collection_id and n.public_sharing = 0 and n.recorded_at >= c.recorded_at) order by c.recorded_at`. A logged request does not prove the upload finished, so check each file exists in Dropbox.
 
 To export the consents for `scripts/dx_export.py --consents`, write the JSON to a file outside the repository (the default path is `%LOCALAPPDATA%/anki-rwkv-donations/consents.json`, or `~/anki-rwkv-donations/consents.json` without `LOCALAPPDATA`): `cd ~/workspace/anki-rwkv/donation-worker && nvm use 22.22.3 && npx wrangler@4 d1 execute anki-rwkv-donations-log --remote --json --command "select collection_id, public_sharing, recorded_at, text_version, destination from consents" > ~/anki-rwkv-donations/consents.json`.
 

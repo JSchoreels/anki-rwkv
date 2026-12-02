@@ -67,9 +67,10 @@ LEDGER_SCHEMA = "anki-rwkv-consent-ledger/2"
 LEDGER_KEYS = {"entry_id", "withdrawn_utc", "donor_uuids", "file_sha256", "evidence"}
 CONSENT_COLUMNS = ("collection_id", "public_sharing", "recorded_at", "text_version", "destination")
 # The consent texts whose yes allows publishing the review logs (Tier A): dx-consent-v1 (the fork's checkbox) and
-# dx-consent-v2 (FSRS Helper). A version without published wording never counts. Card content (Tier B) needs its own
+# dx-consent-v2 (FSRS Helper's MIT notice) and dx-consent-v3 (the opt-in checkbox both clients show since
+# 2026-12-02). A version without published wording never counts. Card content (Tier B) needs its own
 # opt-in later; no text covers it today.
-RELEASABLE_TEXT_VERSIONS = ("dx-consent-v1", "dx-consent-v2")
+RELEASABLE_TEXT_VERSIONS = ("dx-consent-v1", "dx-consent-v2", "dx-consent-v3")
 SCOPE_TIER_A = "publish-review-logs"
 ELIGIBLE_SOURCES = ("campaign",)  # Fushi waits for a decision; research shares are never eligible
 NEVER_SOURCES = ("LMSherlock", "Expertium")

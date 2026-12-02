@@ -205,7 +205,7 @@ class TierA(unittest.TestCase):
                 consent_row(u[4], t[4], text="dx-consent-v2"),
                 consent_row(u[5], t[5], text="dx-consent-v9"),             # unknown wording: excluded
                 consent_row(u[6], t[6], text=None),                        # no wording: excluded
-                consent_row(u[7], t[7]),
+                consent_row(u[7], t[7], text="dx-consent-v3"),
                 consent_row(u[2], "2026-12-02T00-00-00.000Z", sharing=0)]  # donor 2 said no later: excluded
         # a yes naming the research share's donor can never cover it (no donor ID, research source)
         rows.append(consent_row(str(uuid.UUID(int=99, version=4)), t[0]))
@@ -213,12 +213,12 @@ class TierA(unittest.TestCase):
         out = self.out()
         manifest, report = dx.export(self.build, self.map, out, ledger, k=1, seed=2,
                                      consents_path=self.consents(rows))
-        self.assertEqual(report["eligible"], 3)  # donors 0, 7 (v1) and 4 (v2)
+        self.assertEqual(report["eligible"], 3)  # donors 0 (v1), 4 (v2) and 7 (v3)
         self.assertEqual(report["excluded_no_consent"], 5)
         self.assertEqual(report["excluded_research_source"], 1)
         self.assertEqual(manifest["users"], 3)
         self.assertEqual(manifest["consent"]["ledger_entries_used"], 3)
-        self.assertEqual(manifest["consent"]["text_versions"], ["dx-consent-v1", "dx-consent-v2"])
+        self.assertEqual(manifest["consent"]["text_versions"], ["dx-consent-v1", "dx-consent-v2", "dx-consent-v3"])
         self.assertEqual(dx_scan.scan(out, k=1, source_dataset=self.build), [])
         self.assertTrue(dx_scan.scan(out, k=5))  # the default k fails on 3 users
         # bare rows are read as well; a v1 ledger (positive consent entries) is refused
