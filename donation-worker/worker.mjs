@@ -4,6 +4,7 @@ const chunkBytes = 8 * 1024 * 1024;
 const maxSessionBytes = 2 ** 41 - 2 ** 22;
 const retentionDays = 90;
 const dayMs = 86400000;
+const logAttempts = 5;
 const encoder = new TextEncoder();
 let cachedToken;
 
@@ -13,10 +14,12 @@ function reply(status, payload) {
 
 // `now` is also the logged created_at and recorded_at, so a file's name, its
 // upload row and its consent row all carry the same time.
-function destination(collectionId, now) {
+// `format` is the file extension: "colpkg" (a collection package) or "revlog"
+// (Anki's research dataset export).
+function destination(collectionId, now, format) {
   const timestamp = new Date(now).toISOString().replaceAll(":", "-");
   const name = collectionId ? `${collectionId}-${timestamp}` : crypto.randomUUID();
-  return { path: `/Anki Data/anki-${name}.colpkg`, mode: "add", strict_conflict: true, autorename: true };
+  return { path: `/Anki Data/anki-${name}.${format}`, mode: "add", strict_conflict: true, autorename: true };
 }
 
 async function accessToken(env) {
@@ -100,9 +103,9 @@ async function ipHash(env, ip) {
 // Records an allowed link or session request before Dropbox is called, and
 // prunes rows past the retention window. A failure here must stop the upload.
 // A public sharing answer tied to a collection ID also goes to `consents`,
-// which is never pruned, when the answer or the consent text version differs
-// from that collection's latest row (a null version counts as its own value),
-// so a yes given for one wording never stands for another.
+// which is append-only and never pruned: one row per answered request, with
+// the requested Dropbox path, so each file keeps its own answer and consent
+// text version after its upload row is pruned.
 async function logUpload(env, request, fields) {
   const cf = request.cf || {};
   const now = fields.now;
@@ -126,13 +129,33 @@ async function logUpload(env, request, fields) {
   ];
   if (fields.collectionId !== null && fields.publicSharing !== null) {
     statements.push(db.prepare(`insert into consents (collection_id, public_sharing, recorded_at, client,
-      client_version, text_version) select ?1, ?2, ?3, ?4, ?5, ?6 where not exists (select 1 from (
-      select public_sharing, text_version from consents where collection_id = ?1
-      order by recorded_at desc, id desc limit 1) where public_sharing is ?2 and text_version is ?6)`).bind(
+      client_version, text_version, destination) values (?, ?, ?, ?, ?, ?, ?)`).bind(
       fields.collectionId, fields.publicSharing, now, client, clientVersion, fields.textVersion,
+      fields.destination,
     ));
   }
   await db.batch(statements);
+}
+
+// Logs the request under a destination no other request was given: the unique
+// index on uploads.destination refuses a second request in the same
+// millisecond for the same collection and format, so the whole batch is
+// retried 1 ms later (up to logAttempts in total). Any other failure is not
+// retried. Returns the commit info of the logged destination.
+async function logUniqueUpload(env, request, fields, format) {
+  let now = Date.now();
+  for (let attempt = 1; ; attempt++) {
+    const commit = destination(fields.collectionId, now, format);
+    try {
+      await logUpload(env, request, { ...fields, now, destination: commit.path });
+      return commit;
+    } catch (error) {
+      if (attempt >= logAttempts || !/UNIQUE constraint failed: uploads\.destination/.test(String(error?.message))) {
+        throw error;
+      }
+      now = Math.max(Date.now(), now + 1);
+    }
+  }
 }
 
 async function acceptChunk(env, request) {
@@ -207,21 +230,24 @@ export default {
       if (textVersion !== null && !/^[A-Za-z0-9._-]{1,32}$/.test(textVersion)) {
         return reply(400, { error: "Invalid consent text version" });
       }
-      const now = Date.now();
-      const commit = destination(collectionId, now);
-      const entry = { now, collectionId, destination: commit.path, publicSharing, textVersion };
+      // The uploaded file's format, used as its extension; absent means colpkg.
+      const format = request.headers.get("X-Campaign-Format") ?? "colpkg";
+      if (format !== "colpkg" && format !== "revlog") {
+        return reply(400, { error: "Invalid file format" });
+      }
+      const entry = { collectionId, publicSharing, textVersion };
       if (path === "/v1/upload-session") {
         const size = Number(request.headers.get("X-Upload-Size"));
         if (!Number.isSafeInteger(size) || size <= 0 || size > maxSessionBytes) {
           return reply(400, { error: "Invalid collection size" });
         }
-        await logUpload(env, request, { ...entry, route: "session", size });
+        const commit = await logUniqueUpload(env, request, { ...entry, route: "session", size }, format);
         const response = await sessionCall(env, "start", {}, new Uint8Array());
         const { session_id } = await response.json();
         if (typeof session_id !== "string" || !session_id) throw new Error("Invalid Dropbox session");
         return await nextChunk(env, { id: session_id, offset: 0, size, commit, expires: Date.now() + 7 * 86400000 });
       }
-      await logUpload(env, request, { ...entry, route: "link" });
+      const commit = await logUniqueUpload(env, request, { ...entry, route: "link" }, format);
       const response = await dropbox(env, api + "/2/files/get_temporary_upload_link",
         { "Content-Type": "application/json" }, JSON.stringify({ commit_info: commit, duration: 900 }));
       const { link } = await response.json();

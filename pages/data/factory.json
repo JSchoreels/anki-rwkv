@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02T11:12:15+01:00",
- "updated": "2026-12-02 11:12",
- "material": "ee8404b6c54c0ffc",
- "summary": "idle, finished 002012",
+ "generated_at": "2026-12-02T12:37:29+01:00",
+ "updated": "2026-12-02 12:37",
+ "material": "2b3ee0acdb27aea9",
+ "summary": "running 002020, finished 002019",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "ID-leak audit (SM192), asked by the user: does the model memorise training users&rsquo; cards through their ID codes instead of learning from each card&rsquo;s own history? The random card, note, deck and preset codes were the same in all 27 training passes, so it is possible in principle; every published number is on held-out users, so none can benefit. Scoring only: the six-layer Tiny Instant-Only with session inputs (SM183, SM189 control) on 765 training users and the 732 set, with the training codes and with every ID code redrawn",
+   "id": "SM192, ticket 002020",
+   "kind": "gpu",
+   "decides": "No memorisation if training users lose at most 0.05% more than held-out users when the codes are redrawn (95% CI upper bound); if memorisation is found, the next step is training with codes redrawn every epoch (a free change, about 5 GPU hours)",
+   "why": "",
+   "job": "ID-leak audit (SM192): scoring b-ctl with codes A (all) on the 732 set, pass 1, cap 0.8",
+   "linked": true,
+   "track": "small model",
+   "ticket": "002020-sm192",
+   "started": "12:37",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~12:50"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -674,55 +690,55 @@
  "waiting": [],
  "recent": [
   {
-   "ticket": "002012-sm191",
-   "id": "SM191",
-   "what": "Seed-noise check (SM191): scoring b-ctl-s2 at w8+lr2.16.4q8x8 (inputs session) on the 732 set, pass 1, cap 0.8",
-   "ended": "11:11",
+   "ticket": "002019-sm192",
+   "id": "SM192",
+   "what": "ID-leak audit (SM192): scoring b-ctl with codes A (all) on the train set, pass 1, cap 0.8",
+   "ended": "12:37",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:12"
+  },
+  {
+   "ticket": "002018-sm192",
+   "id": "SM192",
+   "what": "ID-leak audit (SM192): scoring b-ctl with codes N () on the train set, pass 1, cap 0.8",
+   "ended": "12:24",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:12"
+  },
+  {
+   "ticket": "002017-sm192",
+   "id": "SM192",
+   "what": "ID-leak audit (SM192): scoring b-ctl with codes I (redraw) on the 732 set, pass 1, cap 0.8",
+   "ended": "12:11",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:12"
+  },
+  {
+   "ticket": "002016-sm192",
+   "id": "SM192",
+   "what": "ID-leak audit (SM192): scoring b-ctl with codes T (train) on the 732 set, pass 1, cap 0.8",
+   "ended": "11:58",
+   "date": "12-02",
+   "exit": 0,
+   "ran": "0:12"
+  },
+  {
+   "ticket": "002015-sm192",
+   "id": "SM192",
+   "what": "ID-leak audit (SM192): scoring b-ctl with codes I (redraw) on the train set, pass 1, cap 0.8",
+   "ended": "11:46",
    "date": "12-02",
    "exit": 0,
    "ran": "0:13"
   },
   {
-   "ticket": "002011-sm191",
-   "id": "SM191",
-   "what": "Seed-noise check (SM191): scoring b-ctl-s2 at w8+s8hx8 (inputs session) on the decisive set, pass 2, cap 0.92",
-   "ended": "10:58",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:00"
-  },
-  {
-   "ticket": "002010-sm191",
-   "id": "SM191",
-   "what": "Seed-noise check (SM191): scoring b-ctl-s2 at w8+s8hx8 (inputs session) on the decisive set, pass 1, cap 0.8",
-   "ended": "10:57",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:14"
-  },
-  {
-   "ticket": "002009-sm191",
-   "id": "SM191",
-   "what": "Seed-noise check (SM191): scoring b-ctl-s2 at w8+s8hx8 (inputs session) on the 732 set, pass 1, cap 0.8",
-   "ended": "10:43",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:10"
-  },
-  {
-   "ticket": "002008-sm191",
-   "id": "SM191",
-   "what": "Seed-noise check (SM191): train sm191-b-ctl-s2 (SM189 control: six-layer, no writers, session base, SM189&#x27;s recipe, seed 200000, max 81920 reviews)",
-   "ended": "10:32",
-   "date": "12-02",
-   "exit": 0,
-   "ran": "0:45"
-  },
-  {
-   "ticket": "002007-sm191",
-   "id": "SM191",
-   "what": "Seed-noise check (SM191): scoring b-ctl-s1 at w8+lr2.16.4q8x8 (inputs session) on the 732 set, pass 1, cap 0.8",
-   "ended": "09:46",
+   "ticket": "002014-sm192",
+   "id": "SM192",
+   "what": "ID-leak audit (SM192): scoring b-ctl with codes T (train) on the train set, pass 1, cap 0.8",
+   "ended": "11:32",
    "date": "12-02",
    "exit": 0,
    "ran": "0:13"
@@ -792,9 +808,13 @@
    "kind": "gpu",
    "minutes": 85,
    "what": "ID-leak audit (SM192), asked by the user: does the model memorise training users&rsquo; cards through their ID codes instead of learning from each card&rsquo;s own history? The random card, note, deck and preset codes were the same in all 27 training passes, so it is possible in principle; every published number is on held-out users, so none can benefit. Scoring only: the six-layer Tiny Instant-Only with session inputs (SM183, SM189 control) on 765 training users and the 732 set, with the training codes and with every ID code redrawn",
-   "when": "Designed 12-02, CPU checks passed; waits for the seed-noise check (SM191), done about 13:15 (12:45-14:45)",
+   "when": "Designed 12-02, CPU checks passed; started after the seed-noise check (SM191) ended at 11:14; done about 12:45 (cap 2.5 GPU hours)",
    "decides": "No memorisation if training users lose at most 0.05% more than held-out users when the codes are redrawn (95% CI upper bound); if memorisation is found, the next step is training with codes redrawn every epoch (a free change, about 5 GPU hours)",
-   "state": "planned"
+   "state": "running",
+   "started_at": "2026-12-02T11:18:52+01:00",
+   "started": "12:37",
+   "ticket": "002020-sm192",
+   "ends_at": "2026-12-02T12:43:52+01:00"
   },
   {
    "id": "SM191",
@@ -802,14 +822,11 @@
    "kind": "gpu",
    "minutes": 210,
    "what": "Seed-noise check (SM191): the control of the top-down write-back test (SM189: six-layer Tiny Instant-Only with session inputs (SM183), no writers) trained again with two new training seeds, everything else identical; the three copies are compared pairwise on the 732 set and the decisive users at REF and on the 732 set at T24",
-   "when": "Launched 08:20 Wed 12-02, smoke passed; done about 11:40 (11:15-13:00; about 3 GPU hours, cap 5). The seed sets the phase-A users and the order, the random ID codes and dropout; GPU reruns with the same seed are not bit-identical either, so that noise is included",
+   "when": "Launched 08:20 Wed 12-02; done 11:14 (171 GPU minutes): the 0.02% bar stands, seed noise at most 0.0075%",
    "decides": "Whether the 0.02% go bar for free changes (D-1202-01) stands: it stands if the largest difference between seeds is at most 0.010%; otherwise the bar becomes the next 0.01% at or above twice that difference, at most 0.05%",
    "state": "done",
-   "started_at": "2026-12-02T08:20:44+01:00",
-   "ended": "11:11",
-   "exit": 0,
-   "started": "08:20",
-   "ended_at": "2026-12-02T11:11:51+01:00"
+   "started_at": "2026-12-02T08:22+01:00",
+   "ended_at": "2026-12-02T11:14+01:00"
   },
   {
    "id": "SM190",
@@ -4224,6 +4241,55 @@
   }
  ],
  "results": [
+  {
+   "date": "12-02",
+   "kind": "gpu",
+   "id": "SM191",
+   "track": "small model",
+   "name": "Seed-noise check (SM191): the control of the top-down write-back test (SM189: six-layer Tiny Instant-Only with session inputs (SM183), no writers) trained again with two new seeds (100000 and 200000); the seed sets the phase-A users and the order, the random ID codes and dropout, and GPU reruns are not bit-identical either",
+   "eval": "GPU, about 3 hours; three copies compared pairwise on the 732 set (723 users) and 761 decisive users at REF and on the 732 set at T24, instant head, paired user bootstrap 95%.",
+   "fork": "Nothing changed in the fork",
+   "takeaway": "<strong>Retraining with another seed moves instant LogLoss by at most 0.0075%</strong> (largest CI bound 0.012%), under the pre-registered 0.010%: the 0.02% go bar for free changes (D-1202-01) stands. Some single-pair CIs exclude 0, so the user bootstrap alone understates seed noise by about 0.005%; the 0.02% bar is well above it.",
+   "inputs": "show-time",
+   "started_at": "2026-12-02T08:22+01:00",
+   "ended_at": "2026-12-02T11:14+01:00",
+   "gpu_minutes": 171,
+   "detail": {
+    "verdict": "The 0.02% bar stands (rule: largest absolute difference over the 9 comparisons at most 0.010%). Branch sm191 (RESULT.md, 74ce434a).",
+    "table": {
+     "head": [
+      "Pair",
+      "732 set, REF [95% CI]",
+      "761 decisive users, REF [95% CI]",
+      "732 set, T24 [95% CI]"
+     ],
+     "rows": [
+      [
+       "Seed 100000 vs seed 2025",
+       "+0.0056% [+0.0019, +0.0091]",
+       "+0.0035% [+0.0005, +0.0066]",
+       "+0.0075% [+0.0035, +0.0114]"
+      ],
+      [
+       "Seed 200000 vs seed 2025",
+       "+0.0034% [&minus;0.0000, +0.0072]",
+       "+0.0025% [+0.0000, +0.0050]",
+       "+0.0002% [&minus;0.0033, +0.0042]"
+      ],
+      [
+       "Seed 200000 vs seed 100000",
+       "&minus;0.0022% [&minus;0.0064, +0.0022]",
+       "&minus;0.0010% [&minus;0.0043, +0.0024]",
+       "&minus;0.0073% [&minus;0.0120, &minus;0.0023]"
+      ]
+     ]
+    },
+    "notes": [
+     "The cost of the T24 format is the same for the three copies: +0.087%, +0.089% and +0.083% against REF.",
+     "On cards with 128+ answers the differences reach about 0.04% (report only)."
+    ]
+   }
+  },
   {
    "date": "12-02",
    "kind": "gpu",

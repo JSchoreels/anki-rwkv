@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-02
 
+- **Agent** - Seed-noise check (SM191): retraining with another seed moves instant LogLoss by at most 0.0075%
+  (largest CI bound 0.012%), so the 0.02% bar for free changes (D-1202-01) now applies.
 - **You** - The new FSRS Helper consent (MIT License notice, dx-consent-v2) counts as releasable next to the fork's
   dx-consent-v1; consent counted per upload, files without the header never released.
 - **You** - Donations kept revlog-only (copyright, helper issue #667): every received collection is conformed to the

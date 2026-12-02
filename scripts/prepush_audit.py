@@ -37,7 +37,7 @@ WARN_BYTES = 40 * 1024 * 1024
 BLOCKED_PATHS = [
     (re.compile(r"(^|/)docs/GPU_OPTIMIZATIONS_LOG\.md$"), "local optimisation log (never committed)"),
     (re.compile(r"(^|/)\.claude/"), "Claude Code local settings"),
-    (re.compile(r"\.(anki2|anki21|anki21b|apkg|colpkg)$", re.I), "Anki collection or package"),
+    (re.compile(r"\.(anki2|anki21|anki21b|apkg|colpkg|revlog)$", re.I), "Anki collection, package or revlog"),
     (re.compile(r"(^|/)collection\.media(/|$)", re.I), "Anki media folder"),
     (re.compile(r"\.(parquet|sqlite|sqlite3|db)$", re.I), "raw review data / database"),
     (re.compile(r"(^|/)\.env(\.|$)"), "environment file"),

@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1202-07 - Seed-noise check (SM191): the 0.02% free-change bar stands (Agent)
+
+- **Decision:** the condition of D-1202-01 is met. The SM189 control (six-layer Tiny Instant-Only with session inputs
+  (SM183), no writers) retrained with seeds 100000 and 200000 differs from the seed-2025 copy and from each other by
+  at most 0.0075% instant LogLoss over 9 comparisons (732 set and decisive users at REF, 732 set at T24); largest CI
+  bound 0.012%. Pre-registered rule: bar stays 0.02% if the largest difference is at most 0.010%.
+- **Note:** some single-pair user-bootstrap CIs exclude 0 (e.g. +0.0056% [+0.0019, +0.0091]), so a CI below 0 alone
+  does not prove an effect at the 0.005% scale; the 0.02% point-value bar covers it.
+- **Applies:** from now on to free changes (0 extra bytes per card, negligible compute), e.g. obezag's flags and
+  history summaries (docs/OBEZAG_V2O_TRACKING.md); costed changes keep 0.05%.
+- **Undo:** none (a measurement). Branch sm191.
+
 ### D-1202-06 - FSRS Helper consent version dx-consent-v2 counts as releasable, per upload (You)
 
 - **Decision:** asked whether uploads under the new FSRS Helper MIT License notice (PR #665, header

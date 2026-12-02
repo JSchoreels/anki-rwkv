@@ -83,7 +83,7 @@
       <li><b>Campaign page:</b> <code>https://jschoreels.github.io/anki-rwkv/donations.html</code>, with totals in <code>data/donations.json</code>.</li>
       <li><b>Broker:</b> <code>https://anki-rwkv-donations.jonathan-schoreels.workers.dev/v1/</code>. Clients never see Dropbox credentials.</li>
       <li><b>Files up to 150 MB</b> go straight from the client to Dropbox through a single-use link. <b>Larger files</b> go through the broker in 8 MiB chunks.</li>
-      <li>Dropbox names each file <code>anki-&lt;donor ID&gt;-&lt;UTC time&gt;.colpkg</code>, so donations from one collection are grouped and never overwrite each other.</li>
+      <li>Dropbox names each file <code>anki-&lt;donor ID&gt;-&lt;UTC time&gt;.colpkg</code> (or <code>.revlog</code>, see <a href="#file-format">File format</a>), so donations from one collection are grouped and never overwrite each other.</li>
     </ul>
   </section>
 
@@ -121,7 +121,7 @@
       <li>Send <code>X-Campaign-Public-Sharing: yes</code> or <code>X-Campaign-Public-Sharing: no</code> on <code>upload-link</code> and <code>upload-session</code>, together with <code>X-Collection-ID</code>. It records whether the donor allows the campaign to publish their uploaded data as an open dataset that anyone can download and reuse, not only researchers. Send the donor's saved choice on every upload, manual or automatic.</li>
       <li>The value must be exactly <code>yes</code> or <code>no</code>. Any other value, including a different case or an empty value, is rejected with HTTP 400 and <code>{"error": "Invalid public sharing flag"}</code>.</li>
       <li>The header is optional. A request without it, which is what clients that predate the option send, counts as <b>not consented</b>.</li>
-      <li>The broker stores the answer per collection ID, with its history, so a later change (for example from <code>yes</code> to <code>no</code>) is recorded as a new entry.</li>
+      <li>The broker records the answer per upload, together with the file it names. Each file's own answer decides for that file only: a later <code>yes</code> never covers files uploaded without the header or with <code>no</code>, and a <code>no</code> does not withdraw earlier files. A donor who wants earlier uploads withdrawn asks by DM.</li>
     </ul>
 
     <h3>Consent text version</h3>
@@ -135,10 +135,17 @@
         <div class="note"><b>Allow my shared data to be published as an open dataset</b><br>Optional. If checked, the campaign may publish your uploaded data (cards, review history and the fields you chose to share) as an open dataset that anyone can download and reuse, including researchers. Uploads never include tags, deck or preset names, add-on data or media. Be careful with the fields you share: private conversations or personal information they contain would be published too. You can withdraw at any time: we then leave your data out of future releases, but copies others have already downloaded are outside our control.</div></li>
     </ul>
 
+    <h3 id="file-format">File format</h3>
+    <ul>
+      <li>Instead of the <code>.colpkg</code> described in section 5, a client may upload Anki's research dataset export (<code>.revlog</code>, protobuf <code>anki.stats.Dataset</code>: review logs, cards, decks, no text). Send <code>X-Campaign-Format: revlog</code> on <code>upload-link</code> and <code>upload-session</code> (not on <code>upload-chunk</code>) so the file is named <code>anki-&lt;donor ID&gt;-&lt;UTC time&gt;.revlog</code>.</li>
+      <li>The value must be exactly <code>colpkg</code> or <code>revlog</code>. Any other value, including a different case or an empty value, is rejected with HTTP 400 and <code>{"error": "Invalid file format"}</code>.</li>
+      <li>The header is optional. A request without it is a <code>.colpkg</code> upload.</li>
+    </ul>
+
     <h3>Files up to 150 MB</h3>
     <div class="tbl"><table>
       <tr><th>Request</th><th>Headers and body</th><th>Reply</th></tr>
-      <tr><td><code>POST /v1/upload-link</code></td><td><code>X-Collection-ID: &lt;donor ID&gt;</code>. Optional: <code>X-Campaign-Public-Sharing</code> and <code>X-Campaign-Consent-Text</code>. Empty body.</td><td><code>{"link": "https://content.dropboxapi.com/apitul/1/…"}</code>. The link can be used once, within 15 minutes.</td></tr>
+      <tr><td><code>POST /v1/upload-link</code></td><td><code>X-Collection-ID: &lt;donor ID&gt;</code>. Optional: <code>X-Campaign-Public-Sharing</code>, <code>X-Campaign-Consent-Text</code> and <code>X-Campaign-Format</code>. Empty body.</td><td><code>{"link": "https://content.dropboxapi.com/apitul/1/…"}</code>. The link can be used once, within 15 minutes.</td></tr>
       <tr><td><code>POST &lt;link&gt;</code></td><td><code>Content-Type: application/octet-stream</code>. The whole file as the body.</td><td>Dropbox's JSON, with <code>content-hash</code>.</td></tr>
     </table></div>
     <p>Check that the link starts with <code>https://content.dropboxapi.com/apitul/1/</code>. Request a new link for every attempt, since a failed link may already be used up.</p>
@@ -146,7 +153,7 @@
     <h3>Files over 150 MB</h3>
     <div class="tbl"><table>
       <tr><th>Request</th><th>Headers and body</th><th>Reply</th></tr>
-      <tr><td><code>POST /v1/upload-session</code></td><td><code>X-Collection-ID</code>, and <code>X-Upload-Size: &lt;bytes&gt;</code>. Optional: <code>X-Campaign-Public-Sharing</code> and <code>X-Campaign-Consent-Text</code>. Empty body.</td><td><code>{"session": "&lt;token&gt;", "offset": 0, "chunk_size": 8388608}</code></td></tr>
+      <tr><td><code>POST /v1/upload-session</code></td><td><code>X-Collection-ID</code>, and <code>X-Upload-Size: &lt;bytes&gt;</code>. Optional: <code>X-Campaign-Public-Sharing</code>, <code>X-Campaign-Consent-Text</code> and <code>X-Campaign-Format</code>. Empty body.</td><td><code>{"session": "&lt;token&gt;", "offset": 0, "chunk_size": 8388608}</code></td></tr>
       <tr><td><code>POST /v1/upload-chunk</code></td><td><code>Authorization: Bearer &lt;session&gt;</code> and <code>Content-Type: application/octet-stream</code>. The body is the bytes from <code>offset</code>, of length <code>min(chunk_size, size − offset)</code>; <code>Content-Length</code> must match exactly.</td><td>Not the last chunk: a new <code>{"session", "offset", "chunk_size"}</code>. Last chunk: <code>{"content-hash": "…"}</code>.</td></tr>
     </table></div>
     <ul>
@@ -161,7 +168,7 @@
     <h3>Errors</h3>
     <div class="tbl"><table>
       <tr><th>Status</th><th>Meaning</th></tr>
-      <tr><td>400</td><td>Non-empty body on <code>upload-link</code> or <code>upload-session</code>, invalid <code>X-Collection-ID</code> or <code>X-Upload-Size</code>, an <code>X-Campaign-Public-Sharing</code> value other than exactly <code>yes</code> or <code>no</code> (reply <code>{"error": "Invalid public sharing flag"}</code>), an <code>X-Campaign-Consent-Text</code> value that is not 1 to 32 characters from <code>A-Z a-z 0-9 . _ -</code> (reply <code>{"error": "Invalid consent text version"}</code>), or a chunk of the wrong length.</td></tr>
+      <tr><td>400</td><td>Non-empty body on <code>upload-link</code> or <code>upload-session</code>, invalid <code>X-Collection-ID</code> or <code>X-Upload-Size</code>, an <code>X-Campaign-Public-Sharing</code> value other than exactly <code>yes</code> or <code>no</code> (reply <code>{"error": "Invalid public sharing flag"}</code>), an <code>X-Campaign-Consent-Text</code> value that is not 1 to 32 characters from <code>A-Z a-z 0-9 . _ -</code> (reply <code>{"error": "Invalid consent text version"}</code>), an <code>X-Campaign-Format</code> value other than exactly <code>colpkg</code> or <code>revlog</code> (reply <code>{"error": "Invalid file format"}</code>), or a chunk of the wrong length.</td></tr>
       <tr><td>403</td><td>Invalid or expired session token. Start over.</td></tr>
       <tr><td>429</td><td>Rate limited: about 3 link or session requests per minute per IP address. Chunks are not rate limited.</td></tr>
       <tr><td>502</td><td>Dropbox refused or is unavailable. Retry later.</td></tr>

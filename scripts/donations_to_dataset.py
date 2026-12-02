@@ -21,8 +21,11 @@ Outputs (under --out, default data/donations-YYYYMMDD, gitignored):
                     the review-level dedup per kind), day boundary
   summary.json      aggregate counts and the validation results (no names, no file names)
 --donor-map PATH (data export, docs/DATA_EXPORT.md) also writes, OUTSIDE the repository or under data/, which files
-each user came from: user_id -> [{sha256, source, donor_uuid}] (donor_uuid = the campaign donor ID parsed from client
-upload names anki-<uuid>-<time>.colpkg, else null). scripts/dx_export.py matches it against the local consent ledger.
+each user came from: user_id -> [{sha256, source, donor_uuid, upload_name}] (donor_uuid = the campaign donor ID parsed
+from client upload names anki-<uuid>-<time>.colpkg or .revlog, else null; upload_name = the canonical Worker name
+anki-<uuid>-<time>.<ext> when the whole file name is exactly such a name, else null). The donor map holds no other file
+name: a canonical Worker name carries only the donor ID, the upload time and the format. scripts/dx_export.py matches
+upload_name, extension included, against the Worker's per-file consents and the local withdrawal ledger.
 --answer-time-out DIR also writes the answer-time layout of data/anki-revlogs-10k-original-20261011 (no review_time
 column; day_offset and intervals from the answer time), which the training run and the held-out scorer read.
 
@@ -73,7 +76,7 @@ REV_DT = np.dtype([("id", np.int64), ("cid", np.int64), ("ease", np.int8), ("tim
 CARD_DT = np.dtype([("id", np.int64), ("nid", np.int64), ("did", np.int64)])
 DECK_DT = np.dtype([("id", np.int64), ("parent", np.int64), ("preset", np.int64)])
 DONOR_UUID = re.compile(r"(?:^|[/:])anki-([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})-",
-                        re.I)  # client uploads: anki-<donor ID>-<UTC time>.colpkg (pages/donations-integration.html)
+                        re.I)  # client uploads: anki-<donor ID>-<UTC time>.colpkg or .revlog (donations-integration)
 REVLOG_COLUMNS = ["card_id", "day_offset", "rating", "state", "duration", "elapsed_days", "elapsed_seconds",
                   "review_time"]
 
@@ -312,9 +315,25 @@ def donor_uuid(label):
     return match[1].lower() if match else None
 
 
+# The exact name the donation Worker gives a campaign upload: anki-<donor ID>-<UTC time>.<format>. Anything else
+# (a Dropbox autorename such as "... (1).colpkg", a file inside a zip, a hand-named file) has no canonical name, so
+# scripts/dx_export.py never finds a per-file consent for it (fail closed).
+CAMPAIGN_UPLOAD = re.compile(r"anki-((?i:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}))"
+                             r"(-[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}-[0-9]{2}\.[0-9]{3}Z\.[A-Za-z0-9]+)")
+
+
+def campaign_upload(name):
+    """The canonical Worker name of a campaign upload (anki-<donor ID lowercased>-<UTC time>.<ext>, the rest as is),
+    from its file name or its Dropbox path (the basename must match whole), else None."""
+    match = CAMPAIGN_UPLOAD.fullmatch((name or "").replace("\\", "/").rsplit("/", 1)[-1])
+    return f"anki-{match[1].lower()}{match[2]}" if match else None
+
+
 def file_entry(row):
-    """One file of a user in the --donor-map file: its hash, folder label and donor ID (no file name)."""
-    return {"sha256": row["file_sha256"], "source": row["source"], "donor_uuid": donor_uuid(row.get("label"))}
+    """One file of a user in the --donor-map file: its hash, folder label, donor ID and canonical Worker name (no
+    other file name)."""
+    return {"sha256": row["file_sha256"], "source": row["source"], "donor_uuid": donor_uuid(row.get("label")),
+            "upload_name": campaign_upload(row.get("label"))}
 
 
 def validate_loader(root, users):
