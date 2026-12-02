@@ -1,19 +1,26 @@
-"""Publish the data-campaign page data (pages/data/donations.json) from the donated-collections folders.
+"""Publish the data-campaign page data (pages/data/donations.json and donations-history.json) from the donation folders.
 
-usage: publish_donations_page.py [--folder DIR ...] [--force] [--check]
+usage: publish_donations_page.py [--folder DIR ...] [--force] [--rebuild-history] [--check]
 
-The folders (DEFAULT_FOLDERS: the campaign, LMSherlock's shared collections, Expertium's survey collections, Fushi's opt-in batches) are fingerprinted from the list of
-(folder name, file name, size, mtime) of their files, hashed with SHA-256; only the
-hash is stored (as `source_fingerprint` in the json), never the list. When the hash is unchanged the inventory is not
-rerun and only the goals block is recomputed. When it changed, scripts/donor_inventory.py runs with its scratch, its
-per-collection report and its aggregate under %TEMP%/anki-rwkv-donations (outside the repository); everything there is
-deleted afterwards, so the per-collection report (which has donor names) never survives the run.
+Each run reads only the donation files that are new or changed (scripts/donations_incremental.py: per-file results
+cached under %LOCALAPPDATA%/anki-rwkv-donations/inventory-cache, outside the repository; extracted collections go to a
+temp folder and are deleted at once), then the cross-file steps run from that cache with the full inventory's rules
+(scripts/donor_inventory.py: donor grouping, shared-deck copies, review-level dedup).
+
+History by upload time (donations-history.json, points {t, donors, reviews, collections}): every file has an arrival
+time (campaign: the local creation time; Fushi: the upload time of the feed state; the one-off LMSherlock and
+Expertium shares: the first day). A review counts from the earliest-arriving file holding it, a donor from its first
+file with reviews.
 
 Privacy: the json keeps only whitelisted aggregate fields (counts, date range, donor sizes as buckets) plus the goals
-block. Before writing, the output is checked to contain no file name of the folder.
+block, and no file name of the folders. History points sit on a 15-minute grid and each adds at least 5 donors
+(bins merged forward until 5 new donors arrived), so no single donor's reviews can be read from a step; the totals of
+donations.json are those of the last point (the files that arrived before it) and only change when a new point is
+added. Points already published are kept as they are (a late file counts in the next point); --rebuild-history
+recomputes all of them from the first day.
 
---check  writes nothing; exits 1 when the json is missing, the folder changed since the json was written, or the json
-         fails the privacy check, else 0.
+--force    recompute donations.json at the last point even when no new point is due (after a rules change).
+--check    writes nothing; exits 1 when the json is missing or the json or the history fail the privacy check.
 """
 
 import argparse
@@ -22,35 +29,87 @@ import json
 import math
 import os
 import re
-import shutil
-import subprocess
 import sys
-import tempfile
+import time
 from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "pages" / "data" / "donations.json"
 HISTORY = REPO / "pages" / "data" / "donations-history.json"  # aggregate totals over time (no names)
+HOME = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "anki-rwkv-donations"
+STATE = HOME / "refresh-state.json"  # last refresh: time, folders fingerprint, files waiting (counts only)
+POINT_KEYS = {"t", "donors", "reviews", "collections"}
+POINT_TIME = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:(00|15|30|45)Z$")  # the 15-minute grid, UTC
+MIN_DONORS_PER_POINT = 5
 
 
-def append_history(doc):
-    """Add one aggregate point (time, donors, unique reviews, collections) when the totals changed."""
-    d = doc["donations"]
-    point = {"t": doc.get("inventory_run") or doc.get("generated"), "donors": d["donors_with_reviews"],
-             "reviews": d["reviews_unique"], "collections": d["collections"]}
-    hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else []
-    if hist and all(hist[-1].get(k) == point[k] for k in ("donors", "reviews", "collections")):
-        return
-    hist.append(point)
-    HISTORY.write_text(json.dumps(hist, indent=1) + "\n", encoding="utf-8")
+def load_history(path=HISTORY):
+    try:
+        h = json.loads(Path(path).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return []
+    return h if isinstance(h, list) else []
+
+
+def history_is_current(hist):
+    """Points in today's format (grid times, 5+ donors per step); an older history is rebuilt from the first day."""
+    return bool(hist) and not history_problems(hist)
+
+
+def history_problems(hist, doc=None):
+    """Privacy rules of the history: the fixed point schema, times on the 15-minute grid only (never the arrival time
+    of one file), increasing times, and every point after the first adding at least 5 donors (so no step is one
+    donor's reviews). With doc: the last point equals the published totals."""
+    probs = []
+    if not isinstance(hist, list):
+        return ["the history is not a list"]
+    prev = None
+    for k, p in enumerate(hist):
+        if not isinstance(p, dict) or set(p) != POINT_KEYS:
+            probs.append(f"history point {k}: unexpected keys")
+            continue
+        if not isinstance(p["t"], str) or not POINT_TIME.match(p["t"]):
+            probs.append(f"history point {k}: time not on the 15-minute grid")
+        if not all(isinstance(p[x], int) and p[x] >= 0 for x in ("donors", "reviews", "collections")):
+            probs.append(f"history point {k}: counts must be non-negative integers")
+            continue
+        if prev is None:
+            if p["donors"] < MIN_DONORS_PER_POINT:
+                probs.append(f"history point {k}: fewer than {MIN_DONORS_PER_POINT} donors")
+        else:
+            if str(p["t"]) <= str(prev["t"]):
+                probs.append(f"history point {k}: time not after the previous point")
+            if p["donors"] - prev["donors"] < MIN_DONORS_PER_POINT:
+                probs.append(f"history point {k}: adds fewer than {MIN_DONORS_PER_POINT} donors")
+        prev = p
+    if doc and hist and isinstance(hist[-1], dict):
+        d, last = doc.get("donations", {}), hist[-1]
+        if (last.get("donors"), last.get("reviews"), last.get("collections"), last.get("t")) != (
+                d.get("donors_with_reviews"), d.get("reviews_unique"), d.get("collections"), doc.get("inventory_run")):
+            probs.append("the history's last point differs from the published totals")
+    return probs
+
+
+def write_state(**kw):
+    HOME.mkdir(parents=True, exist_ok=True)
+    tmp = STATE.with_suffix(f".tmp{os.getpid()}")
+    tmp.write_text(json.dumps(dict(kw, time=datetime.now().isoformat(timespec="seconds"), unix=time.time())),
+                   encoding="utf-8")
+    os.replace(tmp, STATE)
+
+
+def read_state():
+    try:
+        return json.loads(STATE.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
 
 
 # donation folders: the campaign's Dropbox file request first, then collections shared with us by partners
 DEFAULT_FOLDERS = ("D:/Dropbox/Anki Data", "D:/Dropbox/Jarrett User Collections",
                    "D:/Dropbox/Expertium Survey Collections", "D:/Dropbox/Fushi Collections")
 DEFAULT_FOLDER = DEFAULT_FOLDERS  # old name, kept for importers
-SCRATCH = Path(os.environ.get("TEMP") or tempfile.gettempdir()) / "anki-rwkv-donations"
 
 # anki-revlogs-10k, from the parquet footers of data/anki-revlogs-10k/revlogs (row counts per user)
 DATASET = {
@@ -92,30 +151,12 @@ def folder_files(folders):
     """Donation files only: state files (the Fushi sync's _fushi_batches.json), partial downloads (.part, dotfiles)
     and anything else that is not a collection never change the fingerprint."""
     return [e for f in _folders(folders) for e in sorted((e for e in f.iterdir() if e.is_file()
-            and not e.name.startswith((".", "_")) and e.suffix.lower() in DONATION_SUFFIXES), key=lambda e: e.name)]
+            and not e.name.startswith(".") and e.suffix.lower() in DONATION_SUFFIXES), key=lambda e: e.name)]
 
 
 def fingerprint(folders):
     items = [(e.parent.name, e.name, (st := e.stat()).st_size, st.st_mtime_ns) for e in folder_files(folders)]
     return hashlib.sha256(json.dumps(items, ensure_ascii=False).encode("utf-8")).hexdigest()
-
-
-def run_inventory(folder):
-    if SCRATCH.resolve().is_relative_to(REPO):
-        sys.exit(f"scratch {SCRATCH} is inside the repository")
-    shutil.rmtree(SCRATCH, ignore_errors=True)
-    SCRATCH.mkdir(parents=True)
-    agg_path = SCRATCH / "aggregate.json"
-    try:
-        cmd = [sys.executable, str(REPO / "scripts" / "donor_inventory.py"), *map(str, _folders(folder)),
-               "--source-labels", ",".join(SOURCES), "--scratch", str(SCRATCH / "extract"), "--report", str(SCRATCH / "report-local.json"),
-               "--aggregate", str(agg_path)]
-        proc = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-        if proc.returncode:
-            sys.exit(f"donor_inventory.py failed ({proc.returncode}):\n{proc.stderr[-2000:]}")
-        return json.loads(agg_path.read_text(encoding="utf-8"))
-    finally:
-        shutil.rmtree(SCRATCH, ignore_errors=True)  # extracted collections and the per-collection report
 
 
 def milestone_reviews(agg):
@@ -214,7 +255,9 @@ def privacy_problems(doc, folder):
         for e in folder_files(folder):
             for token in {e.name, e.stem, *re.split(r"[\s_\-.()\[\]]+", e.stem)}:
                 token = token.strip().lower()
-                if len(token) >= 5 and not token.isdigit() and token not in GENERIC and token in text:
+                # date-time fragments of backup names ("01T23") are not names; they match the run's own time
+                if (len(token) >= 5 and not re.fullmatch(r"[0-9t]+", token) and token not in GENERIC
+                        and token in text):
                     probs.append(f"a file-name token appears in the output (length {len(token)})")
     return probs
 
@@ -222,45 +265,77 @@ def privacy_problems(doc, folder):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--folder", action="append", help="donation folder (repeatable; default: DEFAULT_FOLDERS)")
-    ap.add_argument("--force", action="store_true", help="rerun the inventory even if the folder is unchanged")
-    ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if the json is stale or unsafe")
+    ap.add_argument("--force", action="store_true", help="recompute donations.json at the last point")
+    ap.add_argument("--rebuild-history", action="store_true", help="recompute every history point from the first day")
+    ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if the json or history are unsafe")
+    ap.add_argument("--settle", type=int, default=None, help="seconds a file must be unchanged before it is read")
+    ap.add_argument("--cache", help="inventory cache directory (default: %%LOCALAPPDATA%%/anki-rwkv-donations/...)")
+    ap.add_argument("--workers", type=int, default=4, help="processes reading new files when there are many")
+    ap.add_argument("--out-dir", help="write donations.json / donations-history.json here (tests); default pages/data")
     args = ap.parse_args()
+    out, history = OUT, HISTORY
+    if args.out_dir:
+        out, history = Path(args.out_dir) / OUT.name, Path(args.out_dir) / HISTORY.name
     folder = [Path(f) for f in (args.folder or DEFAULT_FOLDERS)]
     missing = [str(f) for f in folder if not f.is_dir()]
     if missing:
         sys.exit(f"folder not found: {missing}")
-    fp = fingerprint(folder)
-    old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
+    old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
+    hist = load_history(history)
 
     if args.check:
         probs = [] if old else ["pages/data/donations.json is missing"]
-        if old and old.get("source_fingerprint") != fp:
-            probs.append("the donation folder changed since the json was written")
         if old:
-            probs += privacy_problems(old, folder)
+            probs += privacy_problems(old, folder) + history_problems(hist, old)
         print("\n".join(probs) if probs else "donations.json is up to date")
         return 1 if probs else 0
 
-    if old and old.get("source_fingerprint") == fp and not args.force:
-        agg, run = old["donations"], old.get("inventory_run")
-        print("folder unchanged: inventory not rerun")
+    import donations_incremental as inc  # heavy (numpy); the watcher and health check import this module too
+    t0 = time.time()
+    fp_scan = fingerprint(folder)
+    cache = inc.Cache(args.cache or inc.DEFAULT_CACHE)
+    cols, pending, t_first, _ = inc.refresh(folder, cache, labels=SOURCES, workers=args.workers,
+                                            settle=inc.SETTLE_S if args.settle is None else args.settle)
+    frozen = [] if args.rebuild_history or not history_is_current(hist) else hist
+    times, horizon, pairs = inc.plan(cache, cols, pending, t_first, frozen)
+    state = {"folders_fp": fp_scan, "processed_collections": len(cols), "files_waiting": len(pending),
+             "horizon": inc.iso(horizon), "last_point": frozen[-1]["t"] if frozen else None}
+    if times:
+        cutoff = times[-1]
+    elif frozen and (args.force or not old):
+        cutoff = inc.parse_iso(frozen[-1]["t"])
     else:
-        agg = run_inventory(folder)
-        run = agg.get("generated")
-    doc = build(agg, fp, run)
-    probs = privacy_problems(doc, folder)
+        write_state(**state, result="waiting", seconds=round(time.time() - t0, 1))
+        print(f"no new point yet: fewer than {MIN_DONORS_PER_POINT} new donors since {state['last_point']} "
+              f"({len(pending)} files waiting to settle); {time.time() - t0:.0f} s")
+        return 0
+    subset = [c for c in cols if c["arrival"] < cutoff]
+    res = inc.compute(cache, subset, history=True, pairs=pairs)
+    points = inc.history_points(res, t_first, frozen, cutoff)
+    if times and (not points or points[-1]["t"] != inc.iso(cutoff)):
+        write_state(**state, result="regrouped", seconds=round(time.time() - t0, 1))
+        print(f"no new point yet: the files before {inc.iso(cutoff)} group into fewer than {MIN_DONORS_PER_POINT} "
+              f"new donors; {time.time() - t0:.0f} s")
+        return 0
+    new_hist = frozen + points
+    doc = build(res["agg"], inc.subset_fingerprint(subset), inc.iso(cutoff))
+    probs = privacy_problems(doc, folder) + history_problems(new_hist, doc)
     if probs:
+        write_state(**state, result="refused", seconds=round(time.time() - t0, 1))
         sys.exit("refusing to write: " + "; ".join(probs))
+    state["last_point"] = new_hist[-1]["t"]
+    write_state(**state, result="written", seconds=round(time.time() - t0, 1))
     strip = lambda d: {k: v for k, v in (d or {}).items() if k != "generated"}  # noqa: E731
-    if old and strip(old) == strip(doc):
+    if old and strip(old) == strip(doc) and new_hist == hist:
         print("donations.json unchanged")
         return 0
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    append_history(doc)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    history.write_text(json.dumps(new_hist, indent=1) + "\n", encoding="utf-8")
     d, g = doc["donations"], doc["goals"]
-    print(f"wrote {OUT.relative_to(REPO).as_posix()}: {d['donors_with_reviews']} donors with reviews, "
-          f"{d['reviews_unique']:,} unique reviews ({g['pct_of_dataset_reviews']}% of the 10k dataset)")
+    print(f"wrote {out.name}: {d['donors_with_reviews']} donors with reviews, {d['reviews_unique']:,} unique reviews "
+          f"({g['pct_of_dataset_reviews']}% of the 10k dataset) at {doc['inventory_run']}, "
+          f"{len(points)} new history points; {time.time() - t0:.0f} s")
     return 0
 
 

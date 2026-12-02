@@ -8,9 +8,11 @@ Run by the donations watcher every 10 minutes (and by the hourly session check).
 Checks, in order:
 1. the live donations.json (GitHub Pages) vs main: if main is newer but the newest deploy failed, dispatch a fresh
    deploy of main (scripts/ensure_pages_deployed.py; never a re-run of an old run);
-2. the folders' fingerprint vs the one published: if the folders changed more than STALE_MIN minutes ago and the live
-   page still shows the old state, run scripts/update_donations_site.py (inventory + privacy check + commit + push);
-3. a local donations.json that was written but never committed (a failed push) is pushed by the same update script.
+2. the folders vs the last refresh (refresh-state.json, written by every refresh): if the folders changed more than
+   STALE_MIN minutes ago and no refresh ran since, run scripts/update_donations_site.py (incremental refresh +
+   privacy check + commit + push). The published fingerprint only covers the files before the last history point
+   (points need 5+ new donors), so it is not compared with the folders;
+3. stats written but not committed, or committed but not pushed (a failed push), are pushed by the same script.
 Never edits code, never deletes donations, never force-pushes.
 """
 
@@ -24,10 +26,11 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
-from publish_donations_page import DEFAULT_FOLDERS, OUT, fingerprint, folder_files  # noqa: E402
+from publish_donations_page import DEFAULT_FOLDERS, OUT, fingerprint, folder_files, read_state  # noqa: E402
 
 PY = REPO / ".venv" / "Scripts" / "python.exe"
 LIVE = "https://jschoreels.github.io/anki-rwkv/data/donations.json"
+DATA, HIST = "pages/data/donations.json", "pages/data/donations-history.json"
 STALE_MIN = 20  # minutes the folders may differ from the live page before we act (uploads settle, inventory runs)
 
 
@@ -65,8 +68,14 @@ def main():
         elif line.startswith("FAIL"):
             problems.append("deploy check: " + line)
 
-    # 2. stale data: folders changed and settled, but neither local nor live reflects it
-    if fp_now != live_fp and age_min >= STALE_MIN and fp_now != local_fp:
+    # 2. stale data: the folders changed and settled, but no refresh has looked at them since (watcher stuck)
+    state = read_state()
+    state_age_min = (time.time() - state.get("unix", 0)) / 60
+    unsaved = subprocess.run(["git", "status", "--porcelain", "--", DATA, HIST], cwd=REPO, capture_output=True,
+                             text=True).stdout.strip()
+    unpushed = subprocess.run(["git", "log", "--oneline", "origin/main..HEAD", "--", DATA, HIST], cwd=REPO,
+                              capture_output=True, text=True).stdout.strip()
+    if fp_now != state.get("folders_fp") and age_min >= STALE_MIN and state_age_min >= STALE_MIN:
         code, line = run("update_donations_site.py")
         if line.startswith("BUSY"):
             pass  # a refresh is already running
@@ -74,11 +83,11 @@ def main():
             actions.append("stats refreshed: " + line[:120])
         else:
             problems.append("refresh: " + line[:200])
-    # 3. written locally but never pushed (e.g. a failed check or push) -> the update script commits and pushes it
-    elif local_fp and local_fp != live_fp and local_fp == fp_now:
+    # 3. written locally but never committed or pushed (e.g. a failed check or push) -> the update script pushes it
+    elif unsaved or unpushed:
         code, line = run("update_donations_site.py")
         if line.startswith("PUSHED"):
-            actions.append("pushed stats that were written but not committed")
+            actions.append("pushed stats that were written but not pushed")
         elif not line.startswith(("UNCHANGED", "BUSY")):
             problems.append("push: " + line[:200])
 

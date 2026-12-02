@@ -1,9 +1,11 @@
-"""Refresh the data campaign page from the donation folder and push it (meant to run every 4 hours).
+"""Refresh the data campaign page from the donation folders and push it (run by scripts/donations_watcher.py).
 
-Steps: fast-forward main, rerun the inventory only if the donation folder changed (publish_donations_page.py),
-then commit ONLY pages/data/donations.json if it changed, merge origin/main and push. Prints one summary line.
+Steps: fast-forward main, refresh incrementally (publish_donations_page.py: reads only new files, adds history points
+when 5+ new donors arrived), then commit ONLY pages/data/donations.json and donations-history.json if they changed,
+merge origin/main and push. A stats commit left unpushed by an earlier failure is pushed too. Prints one line.
 
---force reruns the inventory although the folder is unchanged (after a change to the inventory's rules).
+--force recomputes donations.json at the last point (after a change to the inventory's rules); --rebuild-history
+recomputes every history point from the first day.
 
 Exit codes: 0 = nothing to do or pushed; 1 = failure (message printed; nothing half-committed is pushed).
 The donation folder is read-only here; extracted collections go to a temp folder that the publisher deletes.
@@ -61,7 +63,7 @@ def _main():
             return 1
         git("fetch", "-q")
         git("merge", "-q", "--ff-only", "origin/main", check=False)
-        force = ["--force"] if "--force" in sys.argv[1:] else []
+        force = [a for a in sys.argv[1:] if a in ("--force", "--rebuild-history")]
         pub = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "publish_donations_page.py"), *force], cwd=REPO,
                              capture_output=True, text=True, encoding="utf-8")
         if pub.returncode:
@@ -77,7 +79,12 @@ def _main():
             print("FAIL: privacy/consistency check: " + " | ".join(problems)[-300:])
             return 1
         if not git("status", "--porcelain", "--", DATA, HIST):
-            print("UNCHANGED: " + pub.stdout.strip().splitlines()[-1])
+            if git("log", "--oneline", "origin/main..HEAD", "--", DATA, HIST):  # committed earlier, push failed
+                git("merge", "-q", "origin/main")
+                git("push", "-q", "origin", "main")
+                print(f"PUSHED {git('rev-parse', '--short', 'HEAD')}: stats committed earlier")
+                return 0
+            print("UNCHANGED: " + (pub.stdout.strip().splitlines() or ["(no output)"])[-1])
             return 0
         git(*IDENT, "commit", "-q", "-m",
             "Pages: data campaign stats refreshed\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",

@@ -156,10 +156,64 @@ def _longest_ordered_run(group, pos, other):
     return out
 
 
-def cross_donor(donor_events, min_block=MIN_BLOCK, owner_window_ms=OWNER_WINDOW_MS, progress=None):
+def run_pairs(h, donor, row):
+    """Holder pairs of the runs of equal hashes. h: hashes sorted stably (equal hashes in donor, then row order), with
+    the donor and row of each. Returns (pairs of runs of two holders, pairs of bigger runs), each (pa, pb, pra, prb) in
+    run order; orient_pairs joins them. Running this on hash ranges one after the other and joining the parts in
+    range order gives the same pairs in the same order as one run over all hashes."""
+    empty = (np.zeros(0, np.int32), np.zeros(0, np.int32), np.zeros(0, np.int64), np.zeros(0, np.int64))
+    if h.size < 2:
+        return empty, empty
+    eq = h[1:] == h[:-1]
+    # candidate pairs: adjacent entries of one hash run held by two donors (runs are short: one entry per holder)
+    run = _clusters(eq)
+    size = np.bincount(run)
+    idx = np.flatnonzero(size[run] > 1)
+    donor, row, run = donor[idx], row[idx], run[idx]
+    del eq, size, idx
+    # every pair of holders of a run (runs of k > 2 holders are rare: a deck shared by several donors)
+    starts = np.flatnonzero(np.r_[True, run[1:] != run[:-1]]) if run.size else np.zeros(0, np.int64)
+    ends = np.r_[starts[1:], run.size]
+    two = (ends - starts) == 2
+    s2 = starts[two]
+    pairs2 = (donor[s2], donor[s2 + 1], row[s2], row[s2 + 1])
+    # bigger runs: every (i, j), i < j, in run order, then i, then j (vectorized; a deck shared by many donors makes
+    # tens of millions of such pairs)
+    ms, me = starts[~two], ends[~two]
+    if not ms.size:
+        return pairs2, empty
+    lens = me - ms
+    first = np.repeat(ms, lens)
+    idx = first + (np.arange(int(lens.sum())) - np.repeat(np.cumsum(lens) - lens, lens))  # every entry of the runs
+    cnt = np.repeat(me, lens) - idx - 1  # partners after it in its run
+    a = np.repeat(idx, cnt)
+    b = a + 1 + (np.arange(a.size) - np.repeat(np.cumsum(cnt) - cnt, cnt))
+    return pairs2, (donor[a], donor[b], row[a], row[b])
+
+
+def orient_pairs(*parts):
+    """Join run_pairs outputs: all runs of two holders first, then the bigger runs (each in the order given), drop
+    pairs inside one donor and put the lower donor first. parts: run_pairs results (pairs2, pairs_multi), in order."""
+    two = [p[0] for p in parts]
+    multi = [p[1] for p in parts]
+    pa, pb, pra, prb = (np.concatenate([x[k] for x in two] + [x[k] for x in multi]) for k in range(4))
+    same = pa == pb
+    pa, pb, pra, prb = pa[~same], pb[~same], pra[~same], prb[~same]
+    swap = pa > pb
+    pa, pb = np.where(swap, pb, pa), np.where(swap, pa, pb)
+    pra, prb = np.where(swap, prb, pra), np.where(swap, pra, prb)
+    return pa, pb, pra, prb
+
+
+def cross_donor(donor_events, min_block=MIN_BLOCK, owner_window_ms=OWNER_WINDOW_MS, progress=None,
+                candidates=None, strict_cache=None, donor_keys=None):
     """(a) across donors. donor_events: list of per-donor EVENT_DT arrays (after within_donor; None or empty for a
     donor without reviews). Returns (drops, stats): drops[d] = boolean mask over donor_events[d] of the copies that
-    donor d gives up (each shared event stays with one holder), stats = aggregate counts (no ids)."""
+    donor d gives up (each shared event stays with one holder), stats = aggregate counts (no ids). candidates: the
+    oriented holder pairs (orient_pairs) when the caller built them itself (scripts/donations_incremental.py does, by
+    hash range, to bound memory); donor_events may then be any sequence that loads a donor's array on access.
+    strict_cache: dict (donor_keys[a], donor_keys[b]) -> strict block length of that pair, read and filled (the
+    block depends only on the two donors' events, so a caller keying donors by content can reuse it)."""
     sizes = [0 if e is None else int(e.size) for e in donor_events]
     drops = [np.zeros(s, bool) for s in sizes]
     stats = {"candidate_pairs": 0, "related_pairs": 0, "events_shared": 0, "copies_dropped": 0,
@@ -169,37 +223,14 @@ def cross_donor(donor_events, min_block=MIN_BLOCK, owner_window_ms=OWNER_WINDOW_
     live = [d for d, s in enumerate(sizes) if s]
     if len(live) < 2:
         return drops, stats
-    h = np.concatenate([_hash(_identity(donor_events[d])) for d in live])
-    donor = np.concatenate([np.full(sizes[d], d, np.int32) for d in live])
-    row = np.concatenate([np.arange(sizes[d], dtype=np.int64) for d in live])
-    o = np.argsort(h, kind="stable")
-    h, donor, row = h[o], donor[o], row[o]
-    del o
-    eq = h[1:] == h[:-1]
-    # candidate pairs: adjacent entries of one hash run held by two donors (runs are short: one entry per holder)
-    run = _clusters(eq)
-    size = np.bincount(run)
-    inrun = size[run] > 1
-    idx = np.flatnonzero(inrun)
-    h, donor, row, run = h[idx], donor[idx], row[idx], run[idx]
-    del eq, size, inrun, idx
-    # every pair of holders of a run (runs of k > 2 holders are rare: a deck shared by several donors)
-    starts = np.flatnonzero(np.r_[True, run[1:] != run[:-1]])
-    ends = np.r_[starts[1:], run.size]
-    pa, pb, pra, prb = [], [], [], []
-    two = (ends - starts) == 2
-    s2 = starts[two]
-    pa.append(donor[s2]); pb.append(donor[s2 + 1]); pra.append(row[s2]); prb.append(row[s2 + 1])
-    for st, en in zip(starts[~two], ends[~two]):
-        for i in range(st, en):
-            for j in range(i + 1, en):
-                pa.append(donor[i:i + 1]); pb.append(donor[j:j + 1]); pra.append(row[i:i + 1]); prb.append(row[j:j + 1])
-    pa, pb, pra, prb = (np.concatenate(x) for x in (pa, pb, pra, prb))
-    same = pa == pb
-    pa, pb, pra, prb = pa[~same], pb[~same], pra[~same], prb[~same]
-    swap = pa > pb
-    pa, pb = np.where(swap, pb, pa), np.where(swap, pa, pb)
-    pra, prb = np.where(swap, prb, pra), np.where(swap, pra, prb)
+    if candidates is None:
+        h = np.concatenate([_hash(_identity(donor_events[d])) for d in live])
+        donor = np.concatenate([np.full(sizes[d], d, np.int32) for d in live])
+        row = np.concatenate([np.arange(sizes[d], dtype=np.int64) for d in live])
+        o = np.argsort(h, kind="stable")
+        candidates = orient_pairs(run_pairs(h[o], donor[o], row[o]))
+        del h, donor, row, o
+    pa, pb, pra, prb = candidates
     # verify on the original fields (hash collisions only add candidates)
     ia, ida = _gather(donor_events, pa, pra)
     ib, idb = _gather(donor_events, pb, prb)
@@ -220,9 +251,15 @@ def cross_donor(donor_events, min_block=MIN_BLOCK, owner_window_ms=OWNER_WINDOW_
     canon = {}  # canonical histories of the current pair (pairs come sorted by their first donor)
     for k in np.flatnonzero(cnt >= min_block):
         a, b = divmod(int(ukey[k]), len(donor_events))
+        ck = (donor_keys[a], donor_keys[b]) if strict_cache is not None else None
+        if ck is not None and ck in strict_cache:
+            strict[k] = strict_cache[ck]
+            continue
         canon = {d: canon[d] if d in canon else rr._canonical_array(_identity(donor_events[d])) for d in (a, b)}
         rel = rr.compare_histories(canon[a], canon[b], min_segment=min_block)
         strict[k] = rel["longest_segment"]
+        if ck is not None:
+            strict_cache[ck] = int(rel["longest_segment"])
         if progress:
             progress(f"candidate pair: shared {rel['shared_reviews']}, ordered block {int(ordered[k])}, "
                      f"strict block {rel['longest_segment']}")

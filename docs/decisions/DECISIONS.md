@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-02
 
+- **Agent** - Campaign page refreshes incrementally (per-file cache; only new files are read, cross-file steps from
+  the cache, equal to a full run) and plots its history by upload time in 15-minute points of 5+ new donors each;
+  the headline totals follow the last point (user approved 12-02).
 - **You** - Go threshold for FREE changes (no per-card bytes, negligible compute, e.g. obezag's flags and history
   summaries) lowered to 0.02%; costed changes keep 0.05%; CI below 0 on both sets and at T24. Applies after a one-off
   training-seed noise check (queued after SM190).
