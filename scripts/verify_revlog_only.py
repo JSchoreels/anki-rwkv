@@ -43,7 +43,7 @@ def _read_all(entry, scratch, tag):
     return out
 
 
-def verify_entry(entry, out_file):
+def verify_entry(entry, out_file, state=None):
     scratch = Path(tempfile.mkdtemp(prefix="verify-revlog-only-", dir=str(F.HOME)))
     try:
         a = _read_all(Path(entry), scratch, "a")
@@ -74,6 +74,8 @@ def verify_entry(entry, out_file):
         si, so = Path(entry).stat(), Path(out_file).stat()
         if si.st_mtime_ns != so.st_mtime_ns or abs(getattr(si, "st_birthtime", 0) - getattr(so, "st_birthtime", 0)) > 1e-3:
             bad.append("file times differ (upload time)")
+        if state is not None and not F.output_matches_state(out_file, state):
+            bad.append("output_sha256 of the state record does not match the copy")
         violations = C.check_package(out_file)
         reviews = sum(r["reviews"] for r, *_ in a)
         return {"ok": not bad and not violations, "equal": not bad, "checker_ok": not violations,
@@ -107,12 +109,12 @@ def main():
             except (OSError, ValueError):
                 st = {}
             if st.get("status") == "ok" and out_file.exists():
-                jobs.append((str(e), str(out_file)))
+                jobs.append((str(e), str(out_file), st))
     agg = {"files": len(jobs), "equal": 0, "checker_ok": 0, "both_ok": 0, "collections": 0, "reviews": 0,
            "problems": {}}
     local = []
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        futs = {pool.submit(verify_entry, e, o): e for e, o in jobs}
+        futs = {pool.submit(verify_entry, e, o, st): e for e, o, st in jobs}
         for n, fut in enumerate(as_completed(futs), 1):
             r = fut.result()
             agg["equal"] += r["equal"]
