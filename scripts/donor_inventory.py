@@ -16,15 +16,17 @@ Several folders may be given (the campaign first, then partner folders); --sourc
 aggregate's reviews_by_source / donors_by_source.
 
 Memory: review ids are kept as sorted unique int64 numpy arrays with a parallel uint8 array of category codes
-(about 9 bytes per review), so a few hundred collections stay well under a few GB.
+(about 9 bytes per review). main() reads one file at a time into a per-file cache and runs the cross-file steps by
+ranges (scripts/donations_incremental.py), so the full run stays under a few GB; the page refresh uses the same code
+with a persistent cache and reads only new files.
 
 Donors (group_donors): files sharing >= 10% of the smaller file's answered review ids (subset, older/newer backup,
 .revlog of the same collection), studied in the same sessions (window rule, see WINDOW_SHARE) or sent in one archive
 are one donor. reviews_unique = the union of each donor's review ids, minus reviews copied into several donors' files
 (cross_donor_copies: shared decks exported with their history). Tests: scripts/check_donor_grouping.py.
 reviews_after_review_dedup additionally removes review-level duplicates (scripts/review_dedup.py, DQ06): near-duplicate
-rows, whole-second copies of ms reviews and inherited history across donors; each file's review rows wait in
-<scratch>/review-events until then (deleted at the end). Tests: scripts/check_review_dedup.py.
+rows, whole-second copies of ms reviews and inherited history across donors; each file's review rows wait in the
+per-file cache until then (deleted at the end). Tests: scripts/check_review_dedup.py.
 
 Privacy: never commit the --report output or any extracted collection; only the aggregate may be published.
 """
@@ -33,9 +35,7 @@ import argparse
 import ctypes
 import hashlib
 import json
-import os
 import re
-import shutil
 import sqlite3
 import sys
 import time
@@ -162,40 +162,49 @@ def research_export_next_day_at(cur):
     return int(row[0] or 0) if row else 0
 
 
+DONATION_SUFFIXES = (".apkg", ".colpkg", ".anki2", ".anki21", ".zip", ".revlog")
+
+
+def donation_entries(folder):
+    """The donation files of one folder in inventory order (by suffix: state files and partial downloads skipped)."""
+    return [e for e in sorted(Path(folder).iterdir()) if e.is_file() and e.suffix.lower() in DONATION_SUFFIXES]
+
+
+def entry_sources(entry, scratch, tag):
+    """Yield (label, path_of_sqlite, container_kind, file_sha256) for the collections of one donation file; extracted
+    files go to scratch under names starting with tag (the caller deletes them after reading)."""
+    entry = Path(entry)
+    sha = sha256_file(entry)
+    low = entry.name.lower()
+    if low.endswith((".anki2", ".anki21")):
+        yield entry.name, entry, "sqlite", sha
+    elif low.endswith(".revlog"):
+        yield entry.name, revlog_to_sqlite(entry, scratch / f"{tag}r.sqlite"), "revlog", sha
+    elif low.endswith((".apkg", ".colpkg")):
+        with zipfile.ZipFile(entry) as zf:
+            path, inner = extract_collection(zf, scratch, f"{tag}c")
+        if path:
+            yield entry.name, path, inner, sha
+    elif low.endswith(".zip"):
+        with zipfile.ZipFile(entry) as outer:
+            for k, info in enumerate(outer.infolist()):
+                if info.filename.lower().endswith((".apkg", ".colpkg")):
+                    nested = scratch / f"{tag}n{k:04d}.pkg"
+                    with outer.open(info) as src, open(nested, "wb") as dst:
+                        while block := src.read(1 << 20):
+                            dst.write(block)
+                    nested_sha = sha256_file(nested)
+                    with zipfile.ZipFile(nested) as zf:
+                        path, inner = extract_collection(zf, scratch, f"{tag}c{k:04d}")
+                    nested.unlink()
+                    if path:
+                        yield f"{entry.name}::{info.filename}", path, inner, nested_sha
+
+
 def iter_sources(folder, scratch, prefix=""):
-    """Yield (label, path_of_sqlite, container_kind, file_sha256)."""
-    n = 0
-    for entry in sorted(Path(folder).iterdir()):
-        if not entry.is_file():
-            continue
-        sha = sha256_file(entry)
-        low = entry.name.lower()
-        if low.endswith((".anki2", ".anki21")):
-            yield entry.name, entry, "sqlite", sha
-        elif low.endswith(".revlog"):
-            n += 1
-            yield entry.name, revlog_to_sqlite(entry, scratch / f"{prefix}r{n:04d}.sqlite"), "revlog", sha
-        elif low.endswith((".apkg", ".colpkg")):
-            n += 1
-            with zipfile.ZipFile(entry) as zf:
-                path, inner = extract_collection(zf, scratch, f"{prefix}c{n:04d}")
-            if path:
-                yield entry.name, path, inner, sha
-        elif low.endswith(".zip"):
-            with zipfile.ZipFile(entry) as outer:
-                for info in outer.infolist():
-                    if info.filename.lower().endswith((".apkg", ".colpkg")):
-                        n += 1
-                        nested = scratch / f"{prefix}n{n:04d}.pkg"
-                        with outer.open(info) as src, open(nested, "wb") as dst:
-                            while block := src.read(1 << 20):
-                                dst.write(block)
-                        nested_sha = sha256_file(nested)
-                        with zipfile.ZipFile(nested) as zf:
-                            path, inner = extract_collection(zf, scratch, f"{prefix}c{n:04d}")
-                        nested.unlink()
-                        if path:
-                            yield f"{entry.name}::{info.filename}", path, inner, nested_sha
+    """Yield (label, path_of_sqlite, container_kind, file_sha256) for every collection of a donation folder."""
+    for n, entry in enumerate(donation_entries(folder)):
+        yield from entry_sources(entry, scratch, f"{prefix}f{n:05d}")
 
 
 # "Unknown": research exports (.revlog) have no deck names or note text, so their subject cannot be told
@@ -549,118 +558,31 @@ def group_donors(rows, idsets):
 
 
 def main():
+    """Full run: every file is read again (into a fresh per-file cache in the scratch directory, deleted afterwards),
+    then the cross-file steps of scripts/donations_incremental.py, which apply the functions above by review-id and
+    hash ranges so memory stays bounded (the in-memory version needed about 12 GB for 2,900 collections)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", nargs="+", help="donation folders; the first is the campaign, later ones are partners")
     ap.add_argument("--scratch", required=True, help="directory OUTSIDE the repository for extracted collections")
     ap.add_argument("--report", required=True, help="local per-collection JSON (has donor labels: never commit)")
     ap.add_argument("--aggregate", required=True, help="aggregate-only JSON (publishable)")
-    ap.add_argument("--keep", action="store_true", help="keep extracted collections")
+    ap.add_argument("--keep", action="store_true", help="keep the per-file cache")
     ap.add_argument("--source-labels", help="comma-separated public label per folder, e.g. campaign,LMSherlock")
+    ap.add_argument("--workers", type=int, default=4, help="processes reading the files")
+    ap.add_argument("--snapshot", help="JSON list of 'folder name/file name' to restrict to (equality checks)")
     args = ap.parse_args()
-    scratch = Path(args.scratch)
-    scratch.mkdir(parents=True, exist_ok=True)
-
+    import donations_incremental as inc
     t0 = time.time()
-    events_dir = scratch / "review-events"  # per-file review rows (no names), deleted at the end
-    events_dir.mkdir(parents=True, exist_ok=True)
-    rows, idsets, catsets, keysets = [], [], [], []
-    labels = (args.source_labels.split(",") if args.source_labels else ["campaign", "partner"])
-    # lazy: one collection is extracted, read and deleted at a time
-    sources = ((si, x) for si, f in enumerate(args.folder) for x in iter_sources(f, scratch, prefix=f"s{si}"))
-    for si, (label, path, kind, sha) in sources:
-        try:
-            row, ids, cats, keys, ev = read_collection(path, keys=True, events=True)
-        except Exception as exc:  # noqa: BLE001 - one bad file must not stop the inventory
-            row, ids, cats = {"error": str(exc)[:200]}, np.zeros(0, np.int64), np.zeros(0, np.uint8)
-            keys, ev = np.zeros(0, np.uint32), np.zeros(0, review_dedup.EVENT_DT)
-        np.save(events_dir / f"{len(rows)}.npy", ev)  # review-level dedup input, read back donor by donor
-        del ev
-        row.update(label=label, kind=kind, file_sha256=sha, source=labels[min(si, len(labels) - 1)])
-        rows.append(row)
-        idsets.append(ids)
-        catsets.append(cats)
-        keysets.append(keys)
-        if not args.keep and Path(path).parent == scratch:
-            Path(path).unlink()
-        print(f"[inventory] {len(rows):3d} {row.get('reviews', 'ERR')!s:>10} reviews  {kind}", file=sys.stderr)
-
-    n, size, groups = group_donors(rows, idsets)
-
-    # per donor: union of its review ids (collection + deck exports + backups count each review once) = its unique
-    # reviews; subjects: a review keeps a known subject over "Deleted cards" when one of the files still has its
-    # card; a donor's main subject is the category with most reviews (deleted cards excluded, since their deck is
-    # unknown; "Unknown" only when the donor sent research exports and nothing with a known subject)
-    group_reviews, cat_reviews, cat_donors = {}, {}, {}
-    for root, members in groups.items():
-        group_reviews[root], per = merge_group([idsets[i] for i in members], [catsets[i] for i in members])
-        for k, v in per.items():
-            cat_reviews[k] = cat_reviews.get(k, 0) + v
-        known = {k: v for k, v in per.items() if k not in ("Deleted cards", "Unknown") and v > 0}
-        if not known and per.get("Unknown", 0) > 0:  # research exports only: subject unknown
-            known = {"Unknown": per["Unknown"]}
-        if known:
-            main_cat = max(known, key=known.get)
-            cat_donors[main_cat] = cat_donors.get(main_cat, 0) + 1
-            for i in members:
-                rows[i]["donor_main_subject"] = main_cat
+    labels = tuple(args.source_labels.split(",") if args.source_labels else ["campaign", "partner"])
+    snap = set(json.loads(Path(args.snapshot).read_text(encoding="utf-8"))) if args.snapshot else None
+    res = inc.full_run(args.folder, args.scratch, labels=labels, workers=args.workers, keep=args.keep, snapshot=snap)
     Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.report).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
-    # a review copied into several donors' files (a shared deck exported with its history) is counted once
-    copies = cross_donor_copies(groups, idsets, keysets)
-    unique_reviews = sum(group_reviews.values()) - copies
-    # review-level dedup (DQ06): near-duplicate rows, whole-second copies and inherited history across donors
-    dedup_total, dedup_stats = review_dedup_total(groups, size, lambda i: np.load(events_dir / f"{i}.npy"))
-    if not args.keep:
-        shutil.rmtree(events_dir, ignore_errors=True)
-    # per source: each donor counted once, under the source holding most of its reviews
-    src_reviews, src_donors = {}, {}
-    for root, members in groups.items():
-        if not group_reviews[root]:
-            continue
-        weight = {}
-        for i in members:
-            weight[rows[i]["source"]] = weight.get(rows[i]["source"], 0) + size[i]
-        src = max(weight, key=weight.get)
-        src_reviews[src] = src_reviews.get(src, 0) + group_reviews[root]
-        src_donors[src] = src_donors.get(src, 0) + 1
-    ok = [r for r in rows if "error" not in r]
-    agg = {
-        "generated": datetime.now().isoformat(timespec="minutes"),
-        "files": len({r["file_sha256"] for r in rows}),
-        "collections": n,
-        "errors": n - len(ok),
-        "exact_duplicates": sum(1 for r in rows if r["duplicate_of"]),
-        "mostly_contained": sum(1 for r in rows if r["contained_in"]),
-        "donors_estimated": len(groups),
-        "reviews_raw_sum": sum(r.get("reviews", 0) for r in ok),
-        "reviews_unique": unique_reviews,
-        "reviews_copied_across_donors": copies,
-        # each review once: the donors' unions minus near-duplicate rows, whole-second copies and inherited history
-        # (scripts/review_dedup.py); the counts behind it stay in review_dedup (not published)
-        "reviews_after_review_dedup": dedup_total,
-        "review_dedup": dedup_stats,
-        "donors_with_reviews": sum(1 for root, c in group_reviews.items() if c > 0),
-        "collections_without_review_history": sum(1 for r in ok if r.get("reviews", 0) == 0),
-        "donors_10k_plus_reviews": sum(1 for c in group_reviews.values() if c >= 10_000),
-        "first_review": min((r["first_review"] for r in ok if r.get("first_review")), default=None),
-        "last_review": max((r["last_review"] for r in ok if r.get("last_review")), default=None),
-        "reviews_by_source": src_reviews,
-        "donors_by_source": src_donors,
-        "reviews_by_category": cat_reviews,
-        "donors_by_category": cat_donors,
-        # donor sizes as buckets only (no per-donor list), so the aggregate stays non-identifying
-        "donors_by_reviews": {
-            label: sum(1 for c in group_reviews.values() if lo <= c < hi)
-            for label, lo, hi in (("1-9,999", 1, 10_000), ("10k-49,999", 10_000, 50_000),
-                                  ("50k-199,999", 50_000, 200_000), ("200k-999,999", 200_000, 1_000_000),
-                                  ("1M+", 1_000_000, 10**12))
-        },
-    }
+    Path(args.report).write_text(json.dumps(res["rows"], ensure_ascii=False, indent=1), encoding="utf-8")
     Path(args.aggregate).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.aggregate).write_text(json.dumps(agg, indent=1), encoding="utf-8")
-    print(json.dumps(agg, indent=1))
-    print(f"[inventory] {n} collections in {time.time() - t0:.0f} s, peak memory {peak_memory_gb()} GB",
-          file=sys.stderr)
+    Path(args.aggregate).write_text(json.dumps(res["agg"], indent=1), encoding="utf-8")
+    print(json.dumps(res["agg"], indent=1))
+    print(f"[inventory] {res['agg']['collections']} collections in {time.time() - t0:.0f} s, peak memory "
+          f"{peak_memory_gb()} GB", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,11 @@
 """Watch the donation folders and refresh the data campaign page when it changes (replaces the 4-hour schedule).
 
 Every --interval seconds (default 60) it stats the files of every donation folder (publish_donations_page.
-DEFAULT_FOLDERS: names, sizes, mtimes; no file is opened) and compares that fingerprint with the one stored in
-pages/data/donations.json. When they differ and the folders have been stable for --settle seconds (so a Dropbox upload in progress is not read half-written), it runs
-scripts/update_donations_site.py, which recomputes the stats, commits only the aggregate json files and pushes.
+DEFAULT_FOLDERS: names, sizes, mtimes; no file is opened). When that fingerprint changed since the last refresh, and
+in any case every --period seconds (300; 120 while files wait to settle), it runs scripts/update_donations_site.py:
+the refresh reads only the new or changed files that have not changed for 2 minutes (a file still being written waits
+for the next cycle; scripts/donations_incremental.py), adds history points when 5+ new donors arrived, commits only
+the aggregate json files and pushes.
 On failure (e.g. a git lock while another commit runs) it retries on a later cycle with a growing back-off.
 Every 30 minutes it syncs the Fushi donation feed (scripts/fetch_fushi_batch.py; private URL kept outside the repo).
 Every 10 minutes it also runs scripts/donations_health.py, which compares the LIVE page with the folders and fixes
@@ -15,7 +17,6 @@ the pid in watcher.pid.
 """
 
 import argparse
-import json
 import os
 import subprocess
 import sys
@@ -25,7 +26,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
-from publish_donations_page import DEFAULT_FOLDERS, OUT, fingerprint  # noqa: E402
+from publish_donations_page import DEFAULT_FOLDERS, fingerprint, read_state  # noqa: E402
 
 PY = REPO / ".venv" / "Scripts" / "python.exe"
 HOME = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "anki-rwkv-donations"
@@ -45,18 +46,11 @@ def pid_alive(pid):
     return str(pid) in out
 
 
-def published_fingerprint():
-    try:
-        return json.loads(OUT.read_text(encoding="utf-8")).get("source_fingerprint")
-    except Exception:  # noqa: BLE001
-        return None
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--folder", action="append", help="donation folder (repeatable; default: DEFAULT_FOLDERS)")
     ap.add_argument("--interval", type=int, default=60)
-    ap.add_argument("--settle", type=int, default=120)
+    ap.add_argument("--period", type=int, default=300, help="refresh at least this often (seconds)")
     args = ap.parse_args()
     folders = [Path(f) for f in (args.folder or DEFAULT_FOLDERS)]
     HOME.mkdir(parents=True, exist_ok=True)
@@ -70,8 +64,9 @@ def main():
             return 0
     PID.write_text(str(os.getpid()))
     STOP.unlink(missing_ok=True)
-    log(f"start pid {os.getpid()} folders {len(folders)} interval {args.interval}s settle {args.settle}s")
-    last_fp, stable_since, backoff_until, fails = None, time.time(), 0.0, 0
+    log(f"start pid {os.getpid()} folders {len(folders)} interval {args.interval}s period {args.period}s "
+        "(incremental refresh)")
+    last_ok_fp, next_refresh, backoff_until, fails = None, 0.0, 0.0, 0
     next_deploy_check = 0.0
     next_fushi_sync = 0.0
     try:
@@ -83,27 +78,34 @@ def main():
                 time.sleep(args.interval)
                 continue
             now = time.time()
-            if fp != last_fp:
-                last_fp, stable_since = fp, now
-            if fp != published_fingerprint() and now - stable_since >= args.settle and now >= backoff_until:
-                r = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "update_donations_site.py")],
-                                   cwd=REPO, capture_output=True, text=True, encoding="utf-8")
-                line = (r.stdout.strip().splitlines() or ["(no output)"])[-1]
-                log(line)
-                if r.returncode or line.startswith("FAIL"):
-                    fails += 1
-                    backoff_until = now + min(3600, 120 * 2 ** min(fails, 5))
-                else:
-                    fails = 0
             if now >= next_fushi_sync:
-                # every 30 minutes: sync the Fushi donation feed (304 when unchanged); new files land in the Fushi
-                # folder and the fingerprint check above picks them up on the next cycles
+                # every 30 minutes (and first): sync the Fushi donation feed (304 when unchanged); new files land in
+                # the Fushi folder and the refresh below picks them up
                 next_fushi_sync = now + 1800
                 fs = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "fetch_fushi_batch.py")], cwd=REPO,
                                     capture_output=True, text=True, encoding="utf-8")
                 last = (fs.stdout.strip().splitlines() or ["(no output)"])[-1]
                 if not last.startswith("UNCHANGED"):
                     log("fushi feed: " + last)
+                try:
+                    fp = fingerprint(folders)
+                except Exception:  # noqa: BLE001 - keep the cycle's first fingerprint
+                    pass
+            if (fp != last_ok_fp or now >= next_refresh) and now >= backoff_until:
+                t0 = time.time()
+                r = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "update_donations_site.py")],
+                                   cwd=REPO, capture_output=True, text=True, encoding="utf-8")
+                line = (r.stdout.strip().splitlines() or ["(no output)"])[-1]
+                waiting = read_state().get("files_waiting", 0)
+                next_refresh = time.time() + (120 if waiting else args.period)
+                if not line.startswith("UNCHANGED") or time.time() - t0 > 60:
+                    log(f"{line} [{time.time() - t0:.0f} s]")
+                if r.returncode or line.startswith("FAIL"):
+                    fails += 1
+                    backoff_until = now + min(3600, 120 * 2 ** min(fails, 5))
+                else:
+                    fails = 0
+                    last_ok_fp = fp
             if now >= next_deploy_check:
                 # every 10 minutes: if GitHub's last site deploy failed (transient artifact errors), deploy main afresh
                 next_deploy_check = now + 600

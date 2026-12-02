@@ -13,6 +13,35 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1202-03 - Incremental campaign refresh, history by upload time, 5-donor points (Agent)
+
+- **Decision (approved by the user 12-02):** the donations watcher no longer reruns the full inventory. Each
+  donation file is read once into a per-file cache outside the repo (`%LOCALAPPDATA%/anki-rwkv-donations/
+  inventory-cache`, keyed by folder + name + size + mtime + version); a refresh reads only new or changed files that
+  have not changed for 2 minutes, and the cross-file steps (donor grouping D-1129-01, shared-deck copies, review
+  dedup D-1129-02) run from cached per-file and per-donor results by review-id and hash ranges
+  (`scripts/donations_incremental.py`). `donor_inventory.py`'s full run uses the same code with a fresh cache.
+- **History:** every file gets an arrival time (campaign: local creation time; Fushi: upload time of the feed state;
+  LMSherlock and Expertium: the first day); a review counts from the earliest file holding it, a donor from its first
+  file with reviews. Rebuilt from the first day once; published points then stay as they are (a late file counts in
+  the next point; `--rebuild-history` recomputes all).
+- **Privacy:** points only on a 15-minute UTC grid, each adding at least 5 donors (bins merged forward), never a single
+  file's arrival time; donations.json shows the totals of the last point (files before it), so its commits also move
+  in 5+ donor steps. `privacy_problems` / `history_problems` refuse any other history (step < 5 donors, off-grid
+  time, extra fields, last point different from the totals). A withdrawn file is purged from the cache.
+- **Evidence (12-02, counts only):** equality: a fresh full run (every package re-read) and the incremental cache
+  (built in four steps: 1,979, +1,097, +18, +18 files) give the identical aggregate on the same 3,110 collections
+  (all published fields and the review-dedup counts); the pre-change in-memory code and the new code are identical on
+  the 242 partner collections and on a 1,002-collection subset. A first full run counted 3 collections as unreadable:
+  a scanner briefly blocked renaming new cache files (access denied); reads now retry, and a renamed folder waits.
+  Cost: the old full run took 50-75 min on 12-01 (and 9.8 GB at 1,002 collections, so about 25+ GB at 3,000); the new
+  full run 21.5 min with 4 reader processes and 4.1 GB; a refresh reads one new file in 1-4 s and compares it with
+  the other ~3,100 collections in about 5 s (one bulk pass of about 40 s from 3 new files up); adding a point
+  (cross-donor steps from the cache) about 2-4 min, under 4.1 GB. History rebuilt from the first day: 206 points,
+  each adding 5-42 donors (median 13); the old history had mostly 1-4 donor steps.
+- **Undo:** revert the commit and restart the watcher (the old full run took 50-100 minutes and 46 GB on 12-02).
+- **Status:** live (watcher restarted on the new code, see the commit).
+
 ### D-1202-02 - Public review-log dataset: new donors only, existing donors stay training-only (You)
 
 - **Decision:** user 12-02: "no let's not do that 30d opt out, let's just do for new donors". Donations received under

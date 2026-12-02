@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-02
 
+- **Agent** - Campaign page refreshes incrementally (per-file cache; only new files are read, cross-file steps from
+  the cache, equal to a full run) and plots its history by upload time in 15-minute points of 5+ new donors each;
+  the headline totals follow the last point (user approved 12-02).
 - **You** - Public review-log dataset: new donors only, through an opt-in at upload; existing donations stay
   training-only for good (no opt-out window, no request to existing donors).
 - **You** - Go threshold for FREE changes (no per-card bytes, negligible compute, e.g. obezag's flags and history

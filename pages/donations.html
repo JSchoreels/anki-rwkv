@@ -105,7 +105,7 @@
 
   <section class="panel" id="sec-history" hidden>
     <div class="panel-head"><h2>Progress over time (unique reviews &middot; donors)</h2></div>
-    <p class="muted">The one-off shares of LMSherlock and Expertium are counted from the first day, so the slope shows the ongoing rate of new submissions.</p>
+    <p class="muted">Plotted by upload time: each review counts from the first file that brought it. The one-off shares of LMSherlock and Expertium are counted from the first day, so the slope shows the ongoing rate of new submissions. Each point adds at least 5 donors (15-minute steps, merged until 5 new donors arrived), so no single donation can be read from the chart.</p>
     <div class="hist-bar"><span id="hist-zoom" class="legend"><button class="chip" data-span="0">All</button><button class="chip" data-span="604800000">7 days</button><button class="chip" data-span="259200000">3 days</button><button class="chip" data-span="86400000">24 h</button></span><span class="muted hist-hint">Drag across the chart to zoom &middot; double-click to reset</span></div>
     <div id="history"></div>
     <p class="muted" id="hist-read" aria-live="polite"></p>
@@ -249,7 +249,7 @@
 
   const short = (n) => (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(Math.round(n)));
   // progress chart with zoom: preset ranges, drag across the plot to zoom into a window, double-click (or All) to reset;
-  // hovering shows the nearest refresh. Zoomed views fit the y axis to the visible data so the slope is readable.
+  // hovering shows the nearest point. Zoomed views fit the y axis to the visible data so the slope is readable.
   let HIST = null, VIEW = null;
   let HW = 720, HH = 220;
   const HL = 60, HR = 16, HT = 12, HB = 34, MIN_SPAN = 30 * 60000;
@@ -274,7 +274,7 @@
     const x = (t) => HL + ((t - t0) / Math.max(1, t1 - t0)) * (HW - HL - HR);
     const y = (v) => HH - HB - ((v - ylo) / (yhi - ylo)) * (HH - HT - HB);
     let path = '';
-    vis.forEach((p, i) => {  // step line: totals hold until the next refresh
+    vis.forEach((p, i) => {  // step line: totals hold until the next point
       const px = x(vts[i]).toFixed(1), py = y(p.reviews).toFixed(1);
       path += i === 0 ? `M${px},${py}` : `H${px}V${py}`;
     });
@@ -348,23 +348,11 @@
     renderHistory();
   }));
   window.addEventListener('resize', () => { if (HIST) renderHistory(); });
-  // The one-off shares (LMSherlock's collections and Expertium's survey) arrived in bulk on 11-26; the chart counts them
-  // from the first point so its slope shows the ongoing rate of new submissions.
-  const ONE_OFF_ARRIVAL = { LMSherlock: '2026-11-26T10:31', Expertium: '2026-11-26T11:50' };
-  Promise.all([
-    fetch('data/donations-history.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])),
-    fetch('data/donations.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
-  ]).then(([h, d]) => {
+  // The history already counts the one-off shares (LMSherlock's collections, Expertium's survey) from its first point,
+  // so its slope shows the ongoing rate of new submissions.
+  fetch('data/donations-history.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).then((h) => {
     if (!Array.isArray(h)) return;
-    const rs = (d && d.donations.reviews_by_source) || {}, ds = (d && d.donations.donors_by_source) || {};
-    const adj = h.map((p) => {
-      const q = { ...p };
-      Object.entries(ONE_OFF_ARRIVAL).forEach(([src, at]) => {
-        if (new Date(p.t) < new Date(at)) { q.reviews += rs[src] || 0; q.donors += ds[src] || 0; }
-      });
-      return q;
-    });
-    HIST = adj; renderHistory();
+    HIST = h; renderHistory();
   }).catch(() => {});
 
   // ETA per milestone at the current pace: a milestone needs both its users and its reviews, so the slower one decides
@@ -406,7 +394,7 @@
     }
   }
 
-  // reviews per day since the first recorded point, with and without the one-shot bulk shares (LMSherlock, Expertium)
+  // reviews per day since the first point (which already holds the one-shot bulk shares of LMSherlock and Expertium)
   Promise.all([
     fetch('data/donations-history.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])),
     fetch('data/donations.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
@@ -415,17 +403,15 @@
     const a = d.donations, rs = a.reviews_by_source || {};
     const days = (new Date(d.inventory_run || d.generated) - new Date(h[0].t)) / 86400000;
     if (!(days > 0.5)) return;
-    const gained = a.reviews_unique - h[0].reviews;
+    const gained = Math.max(0, a.reviews_unique - h[0].reviews);  // ongoing flow: the first point holds the one-offs
     const oneShot = (rs.LMSherlock || 0) + (rs.Expertium || 0);
-    $('c-rate').textContent = `${mill(Math.max(0, gained - oneShot) / days)}/day`;
-    $('c-rate-s').textContent = `ongoing flow; ${mill(gained / days)}/day with the one-off LMSherlock & Expertium shares`;
+    $('c-rate').textContent = `${mill(gained / days)}/day`;
+    $('c-rate-s').textContent = `ongoing flow; ${mill((gained + oneShot) / days)}/day with the one-off LMSherlock & Expertium shares`;
     $('c-rate-card').hidden = false;
     // pace for ETAs: the ongoing flow only (the one-shot LMSherlock and Expertium shares will not repeat)
-    const ds = a.donors_by_source || {};
-    const oneShotDonors = (ds.LMSherlock || 0) + (ds.Expertium || 0);
     PACE = {
-      donorsPerDay: Math.max(0, a.donors_with_reviews - h[0].donors - oneShotDonors) / days,
-      reviewsPerDay: Math.max(0, gained - oneShot) / days,
+      donorsPerDay: Math.max(0, a.donors_with_reviews - h[0].donors) / days,
+      reviewsPerDay: gained / days,
       goals: (d.goals && d.goals.goals) || [], donors: a.donors_with_reviews, reviews: a.reviews_unique,
     };
     fillEta();
