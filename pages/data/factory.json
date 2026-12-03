@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-03T10:31:33+01:00",
- "updated": "2026-12-03 10:31",
- "material": "53521412f70003aa",
+ "generated_at": "2026-12-03T10:46:00+01:00",
+ "updated": "2026-12-03 10:46",
+ "material": "5f580d47f6cc86e7",
  "summary": "running 002106",
  "headline": [
   {
@@ -515,7 +515,7 @@
    "track": "big model",
    "ticket": "002106-sm198",
    "started": "10:30",
-   "elapsed": "0:01",
+   "elapsed": "0:15",
    "progress": null,
    "eta": "~13:40"
   }
@@ -801,6 +801,16 @@
    "when": "Waits for the user: consent set, licence, host and date",
    "decides": "Nothing is published before the user says so",
    "state": "hold"
+  },
+  {
+   "id": "SM199",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 780,
+   "what": "Five-layer Tiny with a shared write-back (SM199), suggested by Logic (Anki RWKV Discord): his EXP-016 removes deck:1 and adds one small shared writer (bottleneck 24, 18k parameters) that writes the upper layers&rsquo; context into the card, deck and note states (&minus;0.215% vs the frozen release Tiny in his run, 1.3k fewer parameters). Our matched screen: from scratch on the session-input base, 5,000 users, one pass, (a) five layers + writer vs (b) six-layer control, two seeds, plus (c) six layers + writer as report only",
+   "when": "Designed 12-03 (Logic&rsquo;s full 10-epoch recipe with distillation would cost 69-87 GPU hours here); being implemented, queued after the extra pass on Big (SM198), about 13 GPU hours",
+   "decides": "Go (smaller than today&rsquo;s Tiny, same per-card state: free-change size bar) if five layers + writer beat the matched six-layer control by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at T24; then the full recipe (Option A) would be proposed",
+   "state": "planned"
   },
   {
    "id": "SM198",

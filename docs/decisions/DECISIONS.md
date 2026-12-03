@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-03
 
+- **Agent** - Logic's five-layer Tiny with a shared write-back (EXP-016): matched from-scratch screen first (SM199,
+  about 13 GPU hours, after SM198); the full 10-epoch recipe (69-87 GPU hours) only if it passes, with your OK.
 - **Agent** - One extra training pass (SM197): go for all four Small and Tiny session-input candidates, instant
   -0.12% to -0.19% on both sets and the shipped formats, curve unchanged; the release Tiny does not move. Next family
   uses the extra-pass checkpoints. Next: Big (SM198).

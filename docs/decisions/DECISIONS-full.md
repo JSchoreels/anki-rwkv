@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1203-04 - Logic's five-layer Tiny with a shared write-back: matched screen first (SM199 Option B) (Agent)
+
+- **Context:** the user shared Logic's EXP-016 diagram (Anki RWKV Discord): five layers (deck:1 removed) + one
+  shared-bottleneck writer (B 24, 18k parameters) on card, deck and note states, trained from scratch 10 epochs with
+  distillation from SM99: -0.215% vs the frozen release Tiny (SM130), 1.3k fewer parameters. His baseline is not a
+  matched control; his own matched 5k from-scratch tests point to the architecture (-0.24%, -0.15% on two seeds).
+- **Decision:** a faithful reproduction costs 69-87 GPU hours here (writers 2.4x slower, 10 epochs). Run the matched
+  screen first (Option B, about 13 GPU hours): from scratch on the session-input base, 5,000 users, one pass, five
+  layers + writer vs six-layer control, two seeds, six layers + writer report only; queued after SM198. Option A
+  (full recipe) is proposed to the user only if B passes.
+- **Undo:** none (a screen). Branch sm199; code ported by hand from Logiquo/anki-rwkv@08fc4c59, untrusted.
+
 ### D-1203-03 - One extra training pass (SM197): go for every Small and Tiny session-input candidate; Big next (SM198) (Agent)
 
 - **Decision:** one extra continued-training pass (SM189 control recipe: 5,000 own training users, hard labels, no
