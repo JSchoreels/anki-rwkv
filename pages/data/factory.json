@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T07:43:03+01:00",
- "updated": "2026-12-03 07:43",
- "material": "ac3213afc1866c29",
- "summary": "running 002091, finished 002090",
+ "generated_at": "2026-12-03T07:59:01+01:00",
+ "updated": "2026-12-03 07:59",
+ "material": "3c2726a465f587d5",
+ "summary": "running 002092, finished 002091",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "One extra training pass (SM197): the next-family candidates with session inputs, continued by one pass of the write-back test&rsquo;s control recipe (SM189: 5,000 of their own training users, hard labels, about 40-70 minutes), against their starting checkpoints. From committed rows: Small two-head with session inputs (SM185) &minus;0.167% instant on the 732 set, &minus;0.155% on decisive users, &minus;0.165% at F6, curve unchanged; six-layer Tiny Instant-Only with session inputs (SM183) &minus;0.151%; the release Tiny (SM130) nothing (&minus;0.001%), so the session-input models look under-trained after one cool-down. Now run on Small Instant-Only with session inputs (SM185) and Tiny two-head with session inputs (SM183)",
-   "id": "SM197, ticket 002091",
+   "id": "SM197, ticket 002092",
    "kind": "gpu",
    "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at the shipped format, curve not worse for two-head models: then the next family ships the extra-pass versions",
    "why": "",
-   "job": "One extra pass on the next-family candidates (SM197): scoring sio-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
+   "job": "One extra pass on the next-family candidates (SM197): scoring sio-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
    "linked": true,
    "track": "small model",
-   "ticket": "002091-sm197",
-   "started": "07:42",
+   "ticket": "002092-sm197",
+   "started": "07:58",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~08:07"
+   "eta": "~08:23"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002091-sm197",
+   "id": "SM197",
+   "what": "One extra pass on the next-family candidates (SM197): scoring sio-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
+   "ended": "07:58",
+   "date": "12-03",
+   "exit": 0,
+   "ran": "0:16"
+  },
+  {
    "ticket": "002090-sm197",
    "id": "SM197",
    "what": "One extra pass on the next-family candidates (SM197): scoring sio-ctl at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92",
@@ -733,15 +742,6 @@
    "date": "12-03",
    "exit": 0,
    "ran": "0:12"
-  },
-  {
-   "ticket": "002085-sm196",
-   "id": "SM196",
-   "what": "Donations data screen (SM196): scoring d-don at w8+s8hx8 (inputs session) on the decisive set, pass 2, cap 0.92",
-   "ended": "05:54",
-   "date": "12-03",
-   "exit": 0,
-   "ran": "0:00"
   }
  ],
  "plan": [
@@ -812,8 +812,8 @@
    "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at the shipped format, curve not worse for two-head models: then the next family ships the extra-pass versions",
    "state": "running",
    "started_at": "2026-12-03T06:24:20+01:00",
-   "started": "07:42",
-   "ticket": "002091-sm197",
+   "started": "07:58",
+   "ticket": "002092-sm197",
    "ends_at": "2026-12-03T11:54:20+01:00"
   },
   {
