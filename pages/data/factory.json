@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T10:27:00+01:00",
- "updated": "2026-12-03 10:27",
- "material": "8a7757260a4c36a8",
- "summary": "running 002105",
+ "generated_at": "2026-12-03T10:30:55+01:00",
+ "updated": "2026-12-03 10:30",
+ "material": "41942487444a3f55",
+ "summary": "running 002106, finished 002105",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,19 +505,19 @@
  },
  "now": [
   {
-   "what": "One extra pass on Big with session inputs (SM198): GPU smoke (trainer smoke x2, 40-user memory / speed probes x2, scorer reproduces SM187 / SM188 REF and SM152 F6 rows)",
-   "id": "002105-sm198",
+   "what": "One extra pass on Big with session inputs (SM198): train sm198-big-io-pass",
+   "id": "002106-sm198",
    "kind": "gpu-train",
    "decides": "",
    "why": "",
-   "job": "One extra pass on Big with session inputs (SM198): GPU smoke (trainer smoke x2, 40-user memory / speed probes x2, scorer reproduces SM187 / SM188 REF and SM152 F6 rows)",
+   "job": "One extra pass on Big with session inputs (SM198): train sm198-big-io-pass",
    "linked": false,
    "track": "small model",
-   "ticket": "002105-sm198",
-   "started": "10:26",
+   "ticket": "002106-sm198",
+   "started": "10:30",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~10:51"
+   "eta": "~13:40"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002105-sm198",
+   "id": "",
+   "what": "One extra pass on Big with session inputs (SM198): GPU smoke (trainer smoke x2, 40-user memory / speed probes x2, scorer reproduces SM187 / SM188 REF and SM152 F6 rows)",
+   "ended": "10:30",
+   "date": "12-03",
+   "exit": 0,
+   "ran": "0:03"
+  },
+  {
    "ticket": "002104-sm197",
    "id": "SM197",
    "what": "One extra pass on the next-family candidates (SM197): scoring start-sm183-io at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
@@ -733,15 +742,6 @@
    "date": "12-03",
    "exit": 0,
    "ran": "0:14"
-  },
-  {
-   "ticket": "002099-sm197",
-   "id": "SM197",
-   "what": "One extra pass on the next-family candidates (SM197): scoring tth-ctl at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
-   "ended": "09:27",
-   "date": "12-03",
-   "exit": 0,
-   "ran": "0:10"
   }
  ],
  "plan": [
