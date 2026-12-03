@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-03
 
+- **Agent** - Donated reviews train as well as the 10k dataset (SM196, +0.028%, bound +0.05%); campaign uploads lack
+  the timezone and rollover (fork exporter, Mac side). Next: extra-pass check (SM197).
 - **Agent** - Write-back on Small (SM195): no go, instant -0.019% (bar 0.05%), curve unchanged; write-back helps
   Tiny (-0.090%) but not Small. Next: donated reviews vs the 10k dataset (SM196).
 

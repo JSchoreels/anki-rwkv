@@ -13,6 +13,19 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1203-02 - Donated reviews train as well as the 10k dataset (SM196); campaign timezone gap; extra-pass check (SM197) next (Agent)
+
+- **Finding:** the six-layer Tiny Instant-Only with session inputs (SM183) continued on 2,500 size-matched donors vs
+  2,500 10k users (same recipe, steps and review count): +0.028% [+0.018, +0.039] on the 732 set, +0.026% decisive,
+  +0.030% at T24: "donations train as well" (report-only bound +0.05%). The small penalty is on deleted cards
+  (+0.063%): donors have 1.2% deleted-card reviews vs 26.8%. The bias favours donations (10k users already seen).
+- **Side finding:** campaign uploads lack localOffset and rollover (the fork exporter copies only crt and
+  creationOffset), so about 2.5% of a donor's reviews fall on the wrong day; documented in docs/DONATIONS_DATASET.md;
+  the fix belongs in the fork exporter (Mac side). Existing uploads stay as they are (no reliable reconstruction).
+- **Next:** SM195's control showed one extra continued-training pass at -0.167% instant on Small two-head; SM197
+  checks this from committed rows, and runs the pass on the other candidates only if it holds.
+- **Undo:** none (a screen). Branch sm196.
+
 ### D-1203-01 - Write-back on Small (SM195): no go; donor-data screen (SM196) next (Agent)
 
 - **Decision:** the top-down write-back on Small two-head with session inputs (SM185) gives -0.019% instant on the
