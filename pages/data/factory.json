@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T19:43:47+01:00",
- "updated": "2026-12-03 19:43",
- "material": "3462c4e55b73b727",
- "summary": "running 002131, finished 002130",
+ "generated_at": "2026-12-03T19:54:14+01:00",
+ "updated": "2026-12-03 19:54",
+ "material": "c30f872360014f26",
+ "summary": "running 002132, finished 002131",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Five-layer Tiny with a shared write-back (SM199), suggested by Logic (Anki RWKV Discord): his EXP-016 removes deck:1 and adds one small shared writer (bottleneck 24, 18k parameters) that writes the upper layers&rsquo; context into the card, deck and note states (&minus;0.215% vs the frozen release Tiny in his run, 1.3k fewer parameters). Our matched screen: from scratch on the session-input base, 5,000 users, one pass, (a) five layers + writer vs (b) six-layer control, two seeds, plus (c) six layers + writer as report only",
-   "id": "SM199, ticket 002131",
+   "id": "SM199, ticket 002132",
    "kind": "gpu",
    "decides": "Go (smaller than today&rsquo;s Tiny, same per-card state: free-change size bar) if five layers + writer beat the matched six-layer control by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at T24; then the full recipe (Option A) would be proposed",
    "why": "",
-   "job": "Five-layer Tiny with shared write-back (SM199): scoring b25 at w8+s8hx8 (w64-c1-d2p1u1) on the 732 set, pass 1, cap 0.8",
+   "job": "Five-layer Tiny with shared write-back (SM199): scoring b25 at w8+s8hx8 (w64-c1-d2p1u1) on the decisive set, pass 1, cap 0.8",
    "linked": true,
    "track": "small model",
-   "ticket": "002131-sm199",
-   "started": "19:43",
+   "ticket": "002132-sm199",
+   "started": "19:53",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~19:55"
+   "eta": "~20:13"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002131-sm199",
+   "id": "SM199",
+   "what": "Five-layer Tiny with shared write-back (SM199): scoring b25 at w8+s8hx8 (w64-c1-d2p1u1) on the 732 set, pass 1, cap 0.8",
+   "ended": "19:53",
+   "date": "12-03",
+   "exit": 0,
+   "ran": "0:10"
+  },
+  {
    "ticket": "002130-sm199",
    "id": "SM199",
    "what": "Five-layer Tiny with shared write-back (SM199): train b25 (w64-c1-d2p1u1, writer none, seed 2025, from scratch, 5,000 gate users, max 81920 reviews)",
@@ -733,15 +742,6 @@
    "date": "12-03",
    "exit": 0,
    "ran": "0:01"
-  },
-  {
-   "ticket": "002125-sm198",
-   "id": "SM198",
-   "what": "One extra pass on Big with session inputs (SM198): scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8",
-   "ended": "18:39",
-   "date": "12-03",
-   "exit": 0,
-   "ran": "0:24"
   }
  ],
  "plan": [
@@ -812,8 +812,8 @@
    "decides": "Go (smaller than today&rsquo;s Tiny, same per-card state: free-change size bar) if five layers + writer beat the matched six-layer control by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at T24; then the full recipe (Option A) would be proposed",
    "state": "running",
    "started_at": "2026-12-03T18:45:31+01:00",
-   "started": "19:43",
-   "ticket": "002131-sm199",
+   "started": "19:53",
+   "ticket": "002132-sm199",
    "ends_at": "2026-12-04T07:45:31+01:00"
   },
   {
