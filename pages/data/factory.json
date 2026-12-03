@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T07:59:01+01:00",
+ "generated_at": "2026-12-03T07:59:46+01:00",
  "updated": "2026-12-03 07:59",
- "material": "3c2726a465f587d5",
- "summary": "running 002092, finished 002091",
+ "material": "663dc849be340e04",
+ "summary": "idle, finished 002093",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,23 +503,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "One extra training pass (SM197): the next-family candidates with session inputs, continued by one pass of the write-back test&rsquo;s control recipe (SM189: 5,000 of their own training users, hard labels, about 40-70 minutes), against their starting checkpoints. From committed rows: Small two-head with session inputs (SM185) &minus;0.167% instant on the 732 set, &minus;0.155% on decisive users, &minus;0.165% at F6, curve unchanged; six-layer Tiny Instant-Only with session inputs (SM183) &minus;0.151%; the release Tiny (SM130) nothing (&minus;0.001%), so the session-input models look under-trained after one cool-down. Now run on Small Instant-Only with session inputs (SM185) and Tiny two-head with session inputs (SM183)",
-   "id": "SM197, ticket 002092",
-   "kind": "gpu",
-   "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at the shipped format, curve not worse for two-head models: then the next family ships the extra-pass versions",
-   "why": "",
-   "job": "One extra pass on the next-family candidates (SM197): scoring sio-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
-   "linked": true,
-   "track": "small model",
-   "ticket": "002092-sm197",
-   "started": "07:58",
-   "elapsed": "0:00",
-   "progress": null,
-   "eta": "~08:23"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -690,6 +674,24 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002093-sm197",
+   "id": "SM197",
+   "what": "One extra pass on the next-family candidates (SM197): scoring sio-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92",
+   "ended": "07:59",
+   "date": "12-03",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
+   "ticket": "002092-sm197",
+   "id": "SM197",
+   "what": "One extra pass on the next-family candidates (SM197): scoring sio-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
+   "ended": "07:59",
+   "date": "12-03",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
    "ticket": "002091-sm197",
    "id": "SM197",
    "what": "One extra pass on the next-family candidates (SM197): scoring sio-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
@@ -724,24 +726,6 @@
    "date": "12-03",
    "exit": 0,
    "ran": "1:04"
-  },
-  {
-   "ticket": "002087-sm197",
-   "id": "SM197",
-   "what": "One extra pass on the next-family candidates (SM197): GPU smoke (training memory of both controls on the longest gate user, committed starting rows reproduced)",
-   "ended": "06:25",
-   "date": "12-03",
-   "exit": 0,
-   "ran": "0:01"
-  },
-  {
-   "ticket": "002086-sm196",
-   "id": "SM196",
-   "what": "Donations data screen (SM196): scoring d-don at w8+lr2.16.4q8x8 (inputs session) on the 732 set, pass 1, cap 0.8",
-   "ended": "06:07",
-   "date": "12-03",
-   "exit": 0,
-   "ran": "0:12"
   }
  ],
  "plan": [
@@ -810,11 +794,10 @@
    "what": "One extra training pass (SM197): the next-family candidates with session inputs, continued by one pass of the write-back test&rsquo;s control recipe (SM189: 5,000 of their own training users, hard labels, about 40-70 minutes), against their starting checkpoints. From committed rows: Small two-head with session inputs (SM185) &minus;0.167% instant on the 732 set, &minus;0.155% on decisive users, &minus;0.165% at F6, curve unchanged; six-layer Tiny Instant-Only with session inputs (SM183) &minus;0.151%; the release Tiny (SM130) nothing (&minus;0.001%), so the session-input models look under-trained after one cool-down. Now run on Small Instant-Only with session inputs (SM185) and Tiny two-head with session inputs (SM183)",
    "when": "Launched 06:24 Thu 12-03 after a GPU smoke; done about 10:30-11:30 (about 5.5 GPU hours, cap 8). Big (SM187, SM188) not run: about 4.5-5 GPU hours each",
    "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at the shipped format, curve not worse for two-head models: then the next family ships the extra-pass versions",
-   "state": "running",
-   "started_at": "2026-12-03T06:24:20+01:00",
-   "started": "07:58",
-   "ticket": "002092-sm197",
-   "ends_at": "2026-12-03T11:54:20+01:00"
+   "state": "partial",
+   "started_at": "2026-12-03T06:25+01:00",
+   "ended": "07:59",
+   "ended_at": "2026-12-03T07:59:45+01:00"
   },
   {
    "id": "SM196",
