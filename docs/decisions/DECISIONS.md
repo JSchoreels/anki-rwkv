@@ -3,6 +3,11 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-03
+
+- **Agent** - Write-back on Small (SM195): no go, instant -0.019% (bar 0.05%), curve unchanged; write-back helps
+  Tiny (-0.090%) but not Small. Next: donated reviews vs the 10k dataset (SM196).
+
 ## 2026-12-02
 
 - **Agent** - obezag's creation-time inputs (SM194): no go (-0.0075% and -0.005%, bar 0.02%); DQ07 needs no fix.

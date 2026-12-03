@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T03:29:04+01:00",
- "updated": "2026-12-03 03:29",
- "material": "b92741f1b445eb3e",
- "summary": "idle, finished 002075",
+ "generated_at": "2026-12-03T03:32:41+01:00",
+ "updated": "2026-12-03 03:32",
+ "material": "6b827654cc22c817",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -787,17 +787,26 @@
    "state": "hold"
   },
   {
+   "id": "SM196",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 240,
+   "what": "Donated reviews vs the 10k dataset (SM196): do donated reviews train as well as the 10k dataset&rsquo;s, review for review? The six-layer Tiny Instant-Only with session inputs (SM183) trained on donor users (revlog-only copies, deduplicated, donors overlapping any evaluation user excluded) against the same training on 10k users, same review count; scored on 10k users neither model trained on. A data-quality screen before any model trained on donations; the weights are never published",
+   "when": "Being designed 03:35 Thu 12-03 (about 3-4 GPU hours)",
+   "decides": "Report only: donations train as well (CI upper bound at most +0.05%), better (at least 0.05% better), or worse (then breakdowns by source and donor size point to filters)",
+   "state": "planned"
+  },
+  {
    "id": "SM195",
    "track": "small model",
    "kind": "gpu",
    "minutes": 540,
    "what": "Top-down write-back on Small (SM195): the writers of the write-back test (SM189, suggested by Logic, Anki RWKV Discord) on Small two-head with session inputs (SM185), against a matched control trained the same way without writers (continued training from the SM185 checkpoint, 5,000 users, at most 40,960 reviews per user); judges both heads, since the small two-head models lose on the curve head against the original big model; +85k parameters (+26%), 0 B per card",
-   "when": "Launched 20:41 Wed 12-02, smoke passed 20:45; done about 04:00-05:30 Thu 12-03 (about 8 GPU hours, cap 10). The Small Instant-Only arm does not fit tonight (another 6.5-7 hours)",
+   "when": "Launched 20:41 Wed 12-02; done 03:30 Thu 12-03 (412 GPU minutes): no go, instant gains about a quarter of the bar, curve unchanged; the Small Instant-Only arm was not run",
    "decides": "Go if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and holds at Small&rsquo;s shipped format, and the curve is at least not worse (CI upper bound at most +0.05%); reports whether write-back helps the curve (at least 0.05% better)",
-   "state": "partial",
+   "state": "done",
    "started_at": "2026-12-02T20:45+01:00",
-   "ended": "03:28",
-   "ended_at": "2026-12-03T03:28:40+01:00"
+   "ended_at": "2026-12-03T03:30+01:00"
   },
   {
    "id": "SM194",
@@ -4260,6 +4269,52 @@
   }
  ],
  "results": [
+  {
+   "date": "12-03",
+   "kind": "gpu",
+   "id": "SM195",
+   "track": "small model",
+   "name": "Top-down write-back on Small (SM195): the writers of the write-back test (SM189, suggested by Logic, Anki RWKV Discord) on Small two-head with session inputs (SM185), against a matched control trained the same way without writers (continued training from SM185, 5,000 users, at most 40,960 reviews per user); both heads judged",
+   "eval": "GPU, about 7 hours; 732 set (719 users) and 757 decisive users at REF, 732 set at Small&rsquo;s shipped format F6; curve and instant, paired user bootstrap 95%; costed bar 0.05% (+85k parameters, 0 B per card).",
+   "fork": "Nothing changed in the fork",
+   "takeaway": "<strong>No go: write-back barely helps Small.</strong> Instant &minus;0.019% on the 732 set, &minus;0.013% on decisive users, &minus;0.012% at F6 (each CI below 0, but a quarter of the 0.05% bar); the curve head does not move (&minus;0.005%, &minus;0.006%, &minus;0.000%, &ldquo;not worse&rdquo;). On Tiny the same writers gave &minus;0.090% (SM189): the gain shrinks as the model grows, and it does not close the small models&rsquo; curve gap.",
+   "inputs": "show-time",
+   "started_at": "2026-12-02T20:45+01:00",
+   "ended_at": "2026-12-03T03:30+01:00",
+   "gpu_minutes": 412,
+   "detail": {
+    "verdict": "No go on the instant bar; curve not worse. The report marks it pending (719 of the 720 users the rule asks for on the 732 set); the point values are far from the bar either way. Branch sm195.",
+    "table": {
+     "head": [
+      "Read-out",
+      "Instant [95% CI]",
+      "Curve [95% CI]"
+     ],
+     "rows": [
+      [
+       "732 set, REF (719 users)",
+       "&minus;0.019% [&minus;0.023, &minus;0.015]",
+       "&minus;0.005% [&minus;0.017, +0.008]"
+      ],
+      [
+       "757 decisive users, REF",
+       "&minus;0.013% [&minus;0.016, &minus;0.011]",
+       "&minus;0.006% [&minus;0.013, +0.003]"
+      ],
+      [
+       "732 set, F6 (720 users)",
+       "&minus;0.012% [&minus;0.015, &minus;0.009]",
+       "&minus;0.000% [&minus;0.010, +0.017]"
+      ]
+     ]
+    },
+    "notes": [
+     "Training with writers ran at about 16,700 reviews/s against 39,000 for the control (2.3&times; slower); peak memory 7.6 GB at 40,960 reviews per user.",
+     "The F6 format costs a little more with writers (+0.064% instant) than without (+0.058%).",
+     "The Small Instant-Only arm (another 6.5&ndash;7 GPU hours) was not run; with the two-head result there is no reason to run it."
+    ]
+   }
+  },
   {
    "date": "12-02",
    "kind": "gpu",

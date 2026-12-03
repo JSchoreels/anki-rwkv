@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1203-01 - Write-back on Small (SM195): no go; donor-data screen (SM196) next (Agent)
+
+- **Decision:** the top-down write-back on Small two-head with session inputs (SM185) gives -0.019% instant on the
+  732 set, -0.013% decisive, -0.012% at F6 (costed bar 0.05%); the curve does not move ("not worse"). On Tiny it gave
+  -0.090% (SM189): the gain shrinks with model size and does not close the small models' curve gap. Write-back stays a
+  Tiny-only candidate; the Small Instant-Only arm is not run.
+- **Next:** donated reviews vs the 10k dataset (SM196): same recipe and review count, donors overlapping evaluation
+  users excluded; report only, weights never published.
+- **Undo:** none (a screen). Branch sm195.
+
 ### D-1202-12 - obezag's creation-time inputs (SM194): no go; DQ07 needs no fix; write-back on Small (SM195) next (Agent)
 
 - **Decision:** creation delay + batch flag (obezag's v2-xab, v2-xabdf batch part) -0.0075% on the 732 set,
