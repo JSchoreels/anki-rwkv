@@ -1,0 +1,28 @@
+[2026-12-03 06:24:19] launch (DRYRUN=0, ARMS=sio tth tio, BUDGET_TOTAL=480)
+[2026-12-03 06:24:20] commit 5d666d87, run tree 7b7a86c7, GPU minutes so far 0, budget 480
+[2026-12-03 06:25:46] smoke: [2026-12-03 06:25:46] exit 0: GPU smoke (training memory of both controls on the longest gate user, committed starting rows reproduced)
+[2026-12-03 07:30:25] sm197-sio-ctl complete: [2026-12-03 07:30:25] exit 0: train sm197-sio-ctl (w64, loss instant, session inputs, SM189's recipe without writers, 5,000 gate users, max 40960 reviews)
+[2026-12-03 07:42:02] sio-ctl w8+s8hx8 (732): 722 users scored (target 723)
+[2026-12-03 07:42:33] sio-ctl w8+s8hx8 (732): 723 users scored (target 723)
+[2026-12-03 07:58:37] sio-ctl w8+s8hx8 (decisive): 760 users scored (target 765)
+[2026-12-03 07:59:16] sio-ctl w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-03 07:59:46] sio-ctl w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-03 08:15:22] sio-ctl w8+lr2.16.4q6x8 (732): 722 users scored (target 723)
+[2026-12-03 08:15:54] sio-ctl w8+lr2.16.4q6x8 (732): 723 users scored (target 723)
+[2026-12-03 08:31:30] start-sm185-io w8+lr2.16.4q6x8 (732): 722 users scored (target 723)
+[2026-12-03 08:32:03] start-sm185-io w8+lr2.16.4q6x8 (732): 723 users scored (target 723)
+[2026-12-03 08:32:04] arm sio done; GPU minutes so far 128
+[2026-12-03 09:17:35] sm197-tth-ctl complete: [2026-12-03 09:17:35] exit 0: train sm197-tth-ctl (w64-c1-d2p1u1, loss both, session inputs, SM189's recipe without writers, 5,000 gate users, max 81920 reviews)
+[2026-12-03 09:27:43] tth-ctl w8+s8hx8 (732): 723 users scored (target 723)
+[2026-12-03 09:41:50] tth-ctl w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-03 09:42:22] tth-ctl w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-03 09:42:22] tth-ctl w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[2026-12-03 09:55:19] tth-ctl w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[2026-12-03 09:55:19] arm tth done; GPU minutes so far 211
+[2026-12-03 10:09:19] start-sm183-io w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-03 10:09:53] start-sm183-io w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-03 10:09:53] start-sm183-io w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[2026-12-03 10:09:54] arm tio done; GPU minutes so far 226
+[2026-12-03 10:09:57] report exit 0 (0 decided, 2 pending): **Small Instant-Only with session inputs (SM185) + one extra pass: GO** [pre-registered] **six-layer Tiny two-head with session inputs (SM183) + one extra pass: GO** (curve not worse) [pre-registered] **Small two-head with session inputs (SM185) + one extra pass: GO** (curve not worse) [post hoc (Part 1, not pre-registered)] **six-layer Tiny Instant-Only with session inputs (SM183) + one extra pass: GO** [post hoc (Part 1, not pre-registered)] 
+[2026-12-03 10:09:57] GPU minutes used: 226
+[2026-12-03 10:09:57] SM197 DONE
