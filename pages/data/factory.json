@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T19:00:22+01:00",
- "updated": "2026-12-03 19:00",
- "material": "208d6c1fcaaeb12b",
- "summary": "running 002130, finished 002129",
+ "generated_at": "2026-12-03T19:01:06+01:00",
+ "updated": "2026-12-03 19:01",
+ "material": "e425b8121e94505b",
+ "summary": "running 002130",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -515,7 +515,7 @@
    "track": "small model",
    "ticket": "002130-sm199",
    "started": "18:59",
-   "elapsed": "0:00",
+   "elapsed": "0:01",
    "progress": null,
    "eta": "~20:16"
   }
@@ -808,7 +808,7 @@
    "kind": "gpu",
    "minutes": 780,
    "what": "Five-layer Tiny with a shared write-back (SM199), suggested by Logic (Anki RWKV Discord): his EXP-016 removes deck:1 and adds one small shared writer (bottleneck 24, 18k parameters) that writes the upper layers&rsquo; context into the card, deck and note states (&minus;0.215% vs the frozen release Tiny in his run, 1.3k fewer parameters). Our matched screen: from scratch on the session-input base, 5,000 users, one pass, (a) five layers + writer vs (b) six-layer control, two seeds, plus (c) six layers + writer as report only",
-   "when": "Implemented and proven on CPU 12-03 (writer off equals stock bit for bit, no leak, 184,524 parameters); started 18:45 Thu 12-03 after the extra pass on Big (SM198); done about 07:30-09:00 Fri 12-04 (840-minute cap)",
+   "when": "Started 18:45 Thu 12-03; the first GPU smoke failed (the scorer did not register the CUDA kernels the new deck write needs), fixed and relaunched 18:56; done about 05:30-07:00 Fri 12-04 (the report-only six layers + writer arm will likely not fit the 840-minute cap)",
    "decides": "Go (smaller than today&rsquo;s Tiny, same per-card state: free-change size bar) if five layers + writer beat the matched six-layer control by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at T24; then the full recipe (Option A) would be proposed",
    "state": "running",
    "started_at": "2026-12-03T18:45:31+01:00",
