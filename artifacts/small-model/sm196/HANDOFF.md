@@ -1,6 +1,8 @@
 # Donated reviews vs the 10k dataset (SM196): handoff
 
-Status: RUNNING. Launched 04:07 Thu 12-03 (launcher pid 26720 at launch); GPU smoke passed 04:08 in 1 minute (both arms train at 81,920 reviews, peak 6,672 MiB arm A and 6,824 MiB arm D, about 16-18k reviews/s on one slot; SM189's b-ctl rescored from the new run tree equals SM189's rows exactly (max difference 0.0); both smoke checkpoints score finite). a-10k training started 04:08.
+Status: DONE 2026-12-03 06:07; read-out written in RESULT.md (verdict: donations train as well, +0.028% [+0.018, +0.039] on the 732 set). Old launch notes follow.
+
+Old status: RUNNING. Launched 04:07 Thu 12-03 (launcher pid 26720 at launch); GPU smoke passed 04:08 in 1 minute (both arms train at 81,920 reviews, peak 6,672 MiB arm A and 6,824 MiB arm D, about 16-18k reviews/s on one slot; SM189's b-ctl rescored from the new run tree equals SM189's rows exactly (max difference 0.0); both smoke checkpoints score finite). a-10k training started 04:08.
 ETA **`SM196 DONE` about 06:50 Thu 12-03** (range 06:30-07:30): a-10k trained about 04:31 (phase A ran at 120k reviews/s) and scored about 05:25,
 d-don trained about 05:50 and scored about 06:45, then the CPU read-out. GPU estimate about 2.7 h; hard stop 6 h
 (`BUDGET_TOTAL` 360: no ticket starts if the minutes used plus its expected minutes exceed it).
