@@ -364,6 +364,222 @@ class Picard:
         return x
 
 
+# ------------------------------------------------------------------ SM199: shared-bottleneck writer (card, deck, note)
+# Idea and reference implementation: suggested by Logic (Anki RWKV Discord). Ported by hand (formulas and init only;
+# nothing copied, imported or run) from Logiquo/anki-rwkv@08fc4c59c9d9f5f77ebe38ee16da482904cf547c (branch
+# exp/tiny-io-writeback), scripts/exp011_five_layer_lab.py: SharedBottleneckMultiStreamWriter (arm d1_cdn_shared24 /
+# d2_cdn_shared24, B = 24) and forward_5l_arm (h_stream_s = the residual stream right after stream s's layer-0 step,
+# h_sup after user:0, Picard passes); writer key of the evaluator at 5bfa2b741b40a354fde41a63440dda5dc4cfbff0.
+# Design: artifacts/small-model/sm199/design.md section 1 (branch sm199). Opt-in: the SM189 classes above are unchanged.
+SHARED_PORTED_FROM = ("Logiquo/anki-rwkv@08fc4c59c9d9f5f77ebe38ee16da482904cf547c "
+                      "(+ 5bfa2b741b40a354fde41a63440dda5dc4cfbff0)")
+STREAM_INDEX = {"card": 0, "deck": 1, "note": 2}
+
+
+class SharedBottleneckWriters(nn.Module):
+    """For each written stream s (card, deck, note), at an answer row:
+         z_s = SiLU(fc_sup(LN_sup(h_sup)) + fc_delta(LN_delta(h_sup - h_s)) + bias_s)            [M, B]
+         k_hat = normalise per head(W_k z_s); v = sigmoid(W_v_scale z_s) (per head) x normalise per head(W_v z_s);
+         a = sigmoid(W_g z_s) (per head) x sigmoid(W_a z_s) (per channel); the write: w = 1, r = 0, kd = k_hat,
+         k = k_hat * a, i.e. S <- S + (v - S k_hat)(a * k_hat)^T on each head (one rank-1 delta-rule step, +0 B).
+    fc_sup (64 -> B, bias) and fc_delta (64 -> B, no bias) and both LayerNorms are shared; bias_s and the heads are per
+    stream. B = 24, three streams: 3,352 + 3 x 5,024 = 18,424 parameters. Init: W_v normal(0.08), bias 0; W_v_scale
+    weight 0, bias -1; W_a weight 0, bias 0; W_g weight 0, bias -2.5 (card) / -3.0 (deck, note); bias_s 0; W_k, fc_sup,
+    fc_delta PyTorch defaults. Parameter names follow the source (stream_bias.<s>, heads.<s>.W_*), so the optimizer's
+    name rules ("scale" / "W_g" -> AdamW without decay) apply as there."""
+
+    kind = "shared"
+
+    def __init__(self, streams=("card", "deck", "note"), d_model: int = 64, n_heads: int = 4, head_dim: int = 16,
+                 bottleneck: int = 24):
+        super().__init__()
+        streams = tuple(streams)
+        if not streams or any(s not in STREAM_INDEX for s in streams) or len(set(streams)) != len(streams):
+            raise ValueError(f"SM199 writer streams {streams!r}: a subset of card, deck, note")
+        self.streams = tuple(sorted(streams, key=STREAM_INDEX.get))
+        self.H, self.K, self.B = n_heads, head_dim, bottleneck
+        C = n_heads * head_dim
+        self.norm_sup = nn.LayerNorm(d_model)
+        self.norm_delta = nn.LayerNorm(d_model)
+        self.fc_sup = nn.Linear(d_model, bottleneck)
+        self.fc_delta = nn.Linear(d_model, bottleneck, bias=False)
+        self.stream_bias = nn.ParameterDict()
+        self.heads = nn.ModuleDict()
+        for s in self.streams:
+            self.stream_bias[s] = nn.Parameter(torch.zeros(bottleneck))
+            head = nn.ModuleDict({"W_k": nn.Linear(bottleneck, C), "W_v": nn.Linear(bottleneck, C),
+                                  "W_v_scale": nn.Linear(bottleneck, n_heads), "W_a": nn.Linear(bottleneck, C),
+                                  "W_g": nn.Linear(bottleneck, n_heads)})
+            nn.init.normal_(head["W_v"].weight, std=0.08)
+            nn.init.zeros_(head["W_v"].bias)
+            nn.init.zeros_(head["W_v_scale"].weight)
+            nn.init.constant_(head["W_v_scale"].bias, -1.0)
+            nn.init.zeros_(head["W_a"].weight)
+            nn.init.constant_(head["W_a"].bias, 0.0)
+            nn.init.zeros_(head["W_g"].weight)
+            nn.init.constant_(head["W_g"].bias, -2.5 if s == "card" else -3.0)
+            self.heads[s] = head
+
+    @staticmethod
+    def streams_of(state_dict):
+        """The written streams of a saved state dict (heads.<stream>.*), in stream order."""
+        found = {k.split(".")[1] for k in state_dict if k.startswith("heads.")}
+        return tuple(sorted(found, key=STREAM_INDEX.get))
+
+    def encode_sup(self, h_sup):
+        return self.fc_sup(self.norm_sup(h_sup.float()))
+
+    def stream(self, name, h_sup, h_s, sup=None, zero_gate=False):
+        """[M, D] answer rows -> (kd, k, v, a) each [M, H, K] float32, and the mean a (a detached scalar)."""
+        M, H, K = h_sup.size(0), self.H, self.K
+        h_sup = h_sup.float()
+        if sup is None:
+            sup = self.encode_sup(h_sup)
+        z = F.silu(sup + self.fc_delta(self.norm_delta(h_sup - h_s.float())) + self.stream_bias[name])
+        hd = self.heads[name]
+        k_hat = F.normalize(hd["W_k"](z).view(M, H, K), dim=-1, p=2.0)
+        v = torch.sigmoid(hd["W_v_scale"](z)).view(M, H, 1) * F.normalize(hd["W_v"](z).view(M, H, K), dim=-1, p=2.0)
+        a_raw = torch.sigmoid(hd["W_a"](z)).view(M, H, K)
+        g = (torch.zeros((M, H, 1), device=z.device, dtype=torch.float32) if zero_gate
+             else torch.sigmoid(hd["W_g"](z)).view(M, H, 1))
+        a = g * a_raw
+        return k_hat, k_hat * a, v, a, (a.detach().mean() if M else z.new_zeros(()))
+
+
+class PicardShared(Picard):
+    """SM189's Picard passes for the shared-bottleneck writer: every stream in writers.streams is written at its own
+    layer-0 step; each stream's write at an answer row reads h_sup (the source step, user:0 by default) and h_s = the
+    residual stream right after that stream's layer-0 step, both from the previous pass. Passes before the last stop
+    after the source step; the gradient flows through the last `unroll` passes (checkpointed as SM189's).
+    write_mask (proof only, default None = no effect): bool [n canonical rows]; answer rows outside it write nothing
+    (a = 0 and k = 0: the write step is the identity, as the zero gate)."""
+
+    def __init__(self, model, writers, k=3, unroll=1, source=H_SOURCE_DEFAULT, zero_gate=False):
+        super().__init__(model, writers, k=k, unroll=unroll, source=source, zero_gate=zero_gate)
+        self.targets = [STREAM_INDEX[s] for s in writers.streams]
+        steps = [tuple(s) for s in model.layer_steps]
+        for i in self.targets:
+            if (i, 0) not in steps or steps.index((i, 0)) >= steps.index(self.source):
+                raise ValueError(f"SM199: stream {i}'s layer 0 must come before the source step {self.source}")
+        self.write_mask = None
+
+    def _setup(self, x0, sub_gather, skips):
+        n, dev = x0.size(0), x0.device
+        maps = stream_maps(sub_gather, n, dev)
+        upd = {}
+        for i in self.targets:
+            fg, _, fp, ft = maps[i]
+            flat_skip = torch.cat([s.reshape(-1) for s in skips[i]]).bool()
+            canon_skip = torch.ones(n, dtype=torch.bool, device=dev).index_copy(0, ft, flat_skip.index_select(0, fp))
+            upd[i] = ~canon_skip
+        any_upd = torch.zeros(n, dtype=torch.bool, device=dev)
+        for i in self.targets:
+            any_upd = any_upd | upd[i]
+        ans = torch.nonzero(any_upd).squeeze(-1)
+        self.stats["answer_rows"] = int(ans.numel())
+        return maps, upd, ans
+
+    def _pass(self, ctx, prev, need_final):
+        x0, sub_gather, sub_lens, selects, skips, maps, ans = ctx
+        model, writers = self.model, self.writers
+        n, D, dev = x0.size(0), model.d_model, x0.device
+        writes = None
+        if prev is not None:
+            hs = prev[0].index_select(0, ans)
+            sup = writers.encode_sup(hs)
+            mask = None
+            if self.write_mask is not None:
+                mask = self.write_mask.index_select(0, ans).to(torch.float32).view(-1, 1, 1)
+            writes = {}
+            for j, i in enumerate(self.targets):
+                name = writers.streams[j]
+                kd, k, v, a, am = writers.stream(name, hs, prev[1 + j].index_select(0, ans), sup,
+                                                 zero_gate=self.zero_gate)
+                if mask is not None:
+                    k, a = k * mask, a * mask
+                self.stats[f"a_mean_{name}"] = float(am)
+                full = []
+                for t in (kd, k, v, a):
+                    buf = torch.zeros((n,) + t.shape[1:], dtype=t.dtype, device=dev)
+                    full.append(buf.index_copy(0, ans, t))
+                writes[i] = full
+        x = x0
+        v0s = [[None] * len(s) for s in sub_gather]
+        captured, h_sup = {}, None
+        for step, (i, layer) in enumerate(model.layer_steps):
+            block = getattr(getattr(model.rwkv_modules, str(i)).blocks, str(layer))
+            fg, fs, fp, ft = maps[i]
+            outputs = []
+            for s, x_split in enumerate(x.index_select(0, fg).split(fs)):
+                L = sub_lens[i][s]
+                x_in = x_split.view(-1, L, D)
+                sel, sk = selects[i][s].view(-1, L), skips[i][s].view(-1, L)
+                if writes is not None and layer == 0 and i in writes:
+                    idx = sub_gather_canon(fg, fs, s)
+                    wr = [t.index_select(0, idx).view((-1, L) + t.shape[1:]) for t in writes[i]]
+                    x_out, v0s[i][s] = written_layer(block, x_in, sel, sk, wr)
+                else:
+                    v0_in = torch.empty_like(x_in) if layer == 0 else v0s[i][s]
+                    x_out, v0s[i][s] = block.forward(x_in, v0_in, sel, sk)
+                outputs.append(x_out.reshape(-1, D))
+            x = x.index_copy(0, ft, torch.cat(outputs).index_select(0, fp))
+            if layer == 0 and i in self.targets:
+                captured[i] = x
+            if (i, layer) == self.source:
+                h_sup = x
+                if not need_final:
+                    break
+        return (h_sup,) + tuple(captured[i] for i in self.targets), (x if need_final else None)
+
+    def streams(self, x0, sub_gather, sub_lens, selects, skips):
+        maps, _, ans = self._setup(x0, sub_gather, skips)
+        ctx = (x0, sub_gather, sub_lens, selects, skips, maps, ans)
+        K = max(1, self.k)
+        grad_start = max(0, K - max(1, self.unroll)) if torch.is_grad_enabled() else K
+        prev, x = None, None
+        for p in range(K):
+            last = p == K - 1
+            if p < grad_start:
+                with torch.no_grad():
+                    prev, x = self._pass(ctx, prev, last)
+            elif not last:   # unrolled pass: gradient checkpointing, exact gradients (SM189's)
+                if prev is None:
+                    prev = torch.utils.checkpoint.checkpoint(lambda _d: self._pass(ctx, None, False)[0],
+                                                             x0.new_zeros(1), use_reentrant=False)
+                else:
+                    prev = torch.utils.checkpoint.checkpoint(lambda *pv: self._pass(ctx, pv, False)[0], *prev,
+                                                             use_reentrant=False)
+            else:
+                prev, x = self._pass(ctx, prev, True)
+        return x
+
+    @torch.no_grad()
+    def online(self, x0, sub_gather, sub_lens, selects, skips):
+        """Proof only: the true online recurrence, one answer row at a time. For the j-th answer row t (row order), a
+        pass whose writes are those of the answer rows before t only (each computed from its own settled h) gives t's
+        settled h_sup / h_s (row t reads nothing written at or after t: its own write is placed after it); a last pass
+        with every write gives the output. len(answer rows) + 1 passes."""
+        maps, _, ans = self._setup(x0, sub_gather, skips)
+        ctx = (x0, sub_gather, sub_lens, selects, skips, maps, ans)
+        n = x0.size(0)
+        first, _ = self._pass(ctx, None, False)
+        settled = [torch.zeros_like(h) for h in first]
+        saved = self.write_mask
+        try:
+            for j, t in enumerate(ans.tolist()):
+                mask = torch.zeros(n, dtype=torch.bool, device=x0.device)
+                mask[ans[:j]] = True
+                self.write_mask = mask
+                cur, _ = self._pass(ctx, tuple(settled), False)
+                for h, c in zip(settled, cur):
+                    h[t] = c[t]
+            self.write_mask = None
+            _, x = self._pass(ctx, tuple(settled), True)
+        finally:
+            self.write_mask = saved
+        return x
+
+
 def sub_gather_canon(fused_gather, sizes, s):
     """Canonical row of every padded row of split s of a stream (padding rows read row 0, their writes are unused:
     padding rows are skipped)."""
@@ -413,10 +629,11 @@ def install_scorer(model, path, k=None, source=None, weights=None, zero_gate=Non
         sd = cq.quantize_state_dict(sd, names, bits, group)
     elif weights != "fp32":
         raise ValueError(f"SM189_WRITER_WEIGHTS {weights!r}")
-    writers = Writers()
+    shared = "fc_sup.weight" in sd   # SM199: a SharedBottleneckWriters state dict (sm199_train.py)
+    writers = SharedBottleneckWriters(SharedBottleneckWriters.streams_of(sd)) if shared else Writers()
     writers.load_state_dict({n: t.float() for n, t in sd.items()}, strict=True)
     writers = writers.to(next(model.parameters()).device).eval()
-    picard = Picard(model, writers, k=k, unroll=1, source=source, zero_gate=zero_gate)
+    picard = (PicardShared if shared else Picard)(model, writers, k=k, unroll=1, source=source, zero_gate=zero_gate)
 
     def _streams(self, x, batch_sub_gather, batch_sub_gather_lens, batch_time_shift_selects, batch_skips):
         # the scorer installs this before model.to(device), and the writers are not a submodule: follow the input
@@ -427,6 +644,9 @@ def install_scorer(model, path, k=None, source=None, weights=None, zero_gate=Non
         raise SystemExit("SM189 writers need the interleaved stream path (Tiny w64-c1-d2p1u1)")
     # the writers stay outside the model (no submodule): the scorer reloads the trunk state dict per label
     model._interleaved_streams = types.MethodType(_streams, model)
-    return {"sm189_writers": str(path), "sm189_picard": k, "sm189_source": source, "sm189_writer_weights": weights,
+    info = {"sm189_writers": str(path), "sm189_picard": k, "sm189_source": source, "sm189_writer_weights": weights,
             "sm189_zero_gate": zero_gate, "sm189_writer_parameters": sum(p.numel() for p in writers.parameters()),
             "sm189_ported_from": PORTED_FROM}
+    if shared:
+        info.update(sm199_writer="shared", sm199_streams=list(writers.streams), sm189_ported_from=SHARED_PORTED_FROM)
+    return info
