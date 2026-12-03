@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T10:30:55+01:00",
- "updated": "2026-12-03 10:30",
- "material": "41942487444a3f55",
- "summary": "running 002106, finished 002105",
+ "generated_at": "2026-12-03T10:31:33+01:00",
+ "updated": "2026-12-03 10:31",
+ "material": "53521412f70003aa",
+ "summary": "running 002106",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,17 +505,17 @@
  },
  "now": [
   {
-   "what": "One extra pass on Big with session inputs (SM198): train sm198-big-io-pass",
-   "id": "002106-sm198",
-   "kind": "gpu-train",
-   "decides": "",
+   "what": "One extra training pass on Big (SM198): the same extra pass as SM197 on Big Instant-Only with session inputs (SM188, the best instant model) and, if time allows, Big two-head with session inputs (SM187), each against its starting checkpoint; scored on the 732 set and Big&rsquo;s own held-out users",
+   "id": "SM198, ticket 002106",
+   "kind": "gpu",
+   "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and Big&rsquo;s held-out users and at the shipped format, curve not worse for the two-head model",
    "why": "",
    "job": "One extra pass on Big with session inputs (SM198): train sm198-big-io-pass",
-   "linked": false,
-   "track": "small model",
+   "linked": true,
+   "track": "big model",
    "ticket": "002106-sm198",
    "started": "10:30",
-   "elapsed": "0:00",
+   "elapsed": "0:01",
    "progress": null,
    "eta": "~13:40"
   }
@@ -691,7 +691,7 @@
  "recent": [
   {
    "ticket": "002105-sm198",
-   "id": "",
+   "id": "SM198",
    "what": "One extra pass on Big with session inputs (SM198): GPU smoke (trainer smoke x2, 40-user memory / speed probes x2, scorer reproduces SM187 / SM188 REF and SM152 F6 rows)",
    "ended": "10:30",
    "date": "12-03",
@@ -808,9 +808,13 @@
    "kind": "gpu",
    "minutes": 600,
    "what": "One extra training pass on Big (SM198): the same extra pass as SM197 on Big Instant-Only with session inputs (SM188, the best instant model) and, if time allows, Big two-head with session inputs (SM187), each against its starting checkpoint; scored on the 732 set and Big&rsquo;s own held-out users",
-   "when": "Being designed 10:15 Thu 12-03 (about 4.5-5 GPU hours per model)",
+   "when": "Launched 10:30 Thu 12-03 after CPU proofs and a GPU smoke (Big&rsquo;s own pipeline, 5,001 own training users, first 40,960 reviews each, peak learning rate 0.2&times; Big&rsquo;s). Big Instant-Only read-out about 14:45-15:15; then Big two-head; done about 19:00-20:00 (about 8.7 GPU hours, cap 12)",
    "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and Big&rsquo;s held-out users and at the shipped format, curve not worse for the two-head model",
-   "state": "planned"
+   "state": "running",
+   "started_at": "2026-12-03T10:26:38+01:00",
+   "started": "10:30",
+   "ticket": "002106-sm198",
+   "ends_at": "2026-12-03T20:26:38+01:00"
   },
   {
    "id": "SM197",
