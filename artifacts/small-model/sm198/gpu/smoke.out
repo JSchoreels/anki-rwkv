@@ -1,0 +1,14 @@
+[2026-12-03 10:26:38] ticket: GPU smoke (trainer smoke x2, 40-user memory / speed probes x2, scorer reproduces SM187 / SM188 REF and SM152 F6 rows) (expected 25 min)
+[queue] 002105-sm198 registered for gpu: One extra pass on Big with session inputs (SM198): GPU smoke (trainer smoke x2, 40-user memory / speed probes x2, scorer reproduces SM187 / SM188 REF and SM152 F6 rows)
+[queue] 002105-sm198 started after 0:00:00; holds gpu
+{"s1_smoke_io": true}
+{"s1_smoke_th": true}
+{"s2_probe_io": true, "reviews_per_second": 13973.061926653465, "peak_allocated_mib": 9843.708984375}
+{"s2_probe_th": true, "reviews_per_second": 14080.071400849662, "peak_allocated_mib": 9843.708984375}
+{"s3_a_sm188_ref": true, "result": "exact"}
+{"s3_b_sm187_ref": true, "result": "exact"}
+{"s3_c_sm99_f6": true, "result": "exact"}
+{"s3_c_sm91s2_f6": true, "result": "exact"}
+{"sm198_gpu_check": true, "seconds": 233}
+[queue] 002105-sm198 finished with exit code 0 after 0:03:53; released gpu
+[2026-12-03 10:30:31] exit 0: GPU smoke (trainer smoke x2, 40-user memory / speed probes x2, scorer reproduces SM187 / SM188 REF and SM152 F6 rows)
