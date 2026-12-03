@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-03T03:32:41+01:00",
- "updated": "2026-12-03 03:32",
- "material": "6b827654cc22c817",
+ "generated_at": "2026-12-03T03:33:07+01:00",
+ "updated": "2026-12-03 03:33",
+ "material": "975c0a115e62602f",
  "summary": "idle",
  "headline": [
   {
@@ -4283,7 +4283,7 @@
    "ended_at": "2026-12-03T03:30+01:00",
    "gpu_minutes": 412,
    "detail": {
-    "verdict": "No go on the instant bar; curve not worse. The report marks it pending (719 of the 720 users the rule asks for on the 732 set); the point values are far from the bar either way. Branch sm195.",
+    "verdict": "No go on the instant bar; curve not worse. The report marks it pending (719 of the 720 users the rule asks for on the 732 set); the point values are far from the bar either way. Branch sm195 (RESULT.md, d7fe023c).",
     "table": {
      "head": [
       "Read-out",
@@ -4311,7 +4311,8 @@
     "notes": [
      "Training with writers ran at about 16,700 reviews/s against 39,000 for the control (2.3&times; slower); peak memory 7.6 GB at 40,960 reviews per user.",
      "The F6 format costs a little more with writers (+0.064% instant) than without (+0.058%).",
-     "The Small Instant-Only arm (another 6.5&ndash;7 GPU hours) was not run; with the two-head result there is no reason to run it."
+     "The Small Instant-Only arm (another 6.5&ndash;7 GPU hours) was not run; with the two-head result there is no reason to run it.",
+     "Side finding: the matched control itself (SM185 plus one continued-training pass, hard labels, no writers, 68 minutes) is &minus;0.167% [&minus;0.206, &minus;0.133] instant and &minus;0.018% curve against its starting model on 723 users of the 732 set: a cheap extra pass may improve Small two-head; not yet checked on the decisive users."
     ]
    }
   },
