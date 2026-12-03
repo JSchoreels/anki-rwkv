@@ -14,6 +14,9 @@ G3  the scorer on the GPU path, 3 users of the 732 set, session inputs, the five
     rows at REF and T24 (the hook is live, deck:0 included). T24 = w8+lr2.16.4q8x8 codes the card and note states only
     (scripts/state_vq.py STATE_STREAMS = (0, 2)); the deck state is float in the scorer at REF and T24, for the control
     and the writer arms alike, so the deck:0 write runs through the float interleaved WKV (no codec change).
+G3 runs first (about 5 min), so a scorer failure stops the smoke before the trainings; an empty row file records
+the tail of its log in the JSON. Regression (12-03 18:48): G3 found the scorer's RWKV7_WKV operators unregistered
+on the GPU for the deck:0 write (fixed in the run tree: sm189_writeback.ensure_cuda_wkv).
 The NVRTC long-T kernel check (SM189's G1) is not repeated: the kernels are unchanged (CPU proof C0: the run tree
 differs from SM195's 7b7a86c7 only in the writer module and the new trainer) and it passed on this GPU (SM195, 12-02).
 """
@@ -37,6 +40,7 @@ USERS = [2388, 4676, 1712]
 PEAK_LIMIT_MIB = 10400
 CAPS = (81920, 40960)
 REF, T24 = "w8+s8hx8", "w8+lr2.16.4q8x8"
+ERRORS = {}
 
 
 def train_smoke(name, arch, writer, max_reviews, extra):
@@ -82,6 +86,8 @@ def scorer(name, arch, pth, label, extra):
             r = json.loads(line)
             if "benchmark" in r:
                 got[r["user_id"]] = r["benchmark"]["instant"]["LogLoss"]
+    if len(got) < len(USERS):
+        ERRORS[name] = {"exit": p.returncode, "tail": (p.stdout + p.stderr)[-600:]}
     return got, round(time.time() - t0)
 
 
@@ -119,9 +125,15 @@ def main():
     WORK.mkdir(parents=True, exist_ok=True)
     G.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    res = {}
-    one = ["--user-list", "6810", "--workers", "1", "--log-every", "1"]
+    res = {"G3_scorer": scorer_checks()}
+    res["G3_scorer"]["errors"] = ERRORS
     chosen = 0
+    if not res["G3_scorer"]["ok"]:
+        res["ok"], res["seconds"] = False, round(time.time() - t0)
+        (G / "check-gpu-sm199.json").write_text(json.dumps(res, indent=1))
+        print(json.dumps({"ok": False, "G3": False, "errors": {k: v["tail"][-200:] for k, v in ERRORS.items()}}))
+        sys.exit(1)
+    one = ["--user-list", "6810", "--workers", "1", "--log-every", "1"]
     for cap in CAPS:
         ok = True
         for arm, arch in (("a", FIVE), ("c", SIX)):
@@ -140,7 +152,6 @@ def main():
         many = ["--smoke", "20", "--workers", "6", "--log-every", "10"]
         res["G2b_a_20users"] = train_smoke("a-20users", FIVE, "shared24", chosen, many)
         res["G2b_b_20users"] = train_smoke("b-20users", SIX, "none", chosen, many)
-    res["G3_scorer"] = scorer_checks()
     res["ok"] = chosen > 0 and res["G3_scorer"]["ok"] and all(res[k]["ok"] for k in res if k.startswith(("G2_b", "G2b")))
     res["seconds"] = round(time.time() - t0)
     (G / "check-gpu-sm199.json").write_text(json.dumps(res, indent=1))
