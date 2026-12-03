@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T18:15:27+01:00",
- "updated": "2026-12-03 18:15",
- "material": "28d8f53061954073",
- "summary": "running 002125, finished 002124",
+ "generated_at": "2026-12-03T18:39:57+01:00",
+ "updated": "2026-12-03 18:39",
+ "material": "7a7b5fdba803798f",
+ "summary": "running 002126, finished 002125",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "One extra training pass on Big (SM198): the same extra pass as SM197 on Big Instant-Only with session inputs (SM188, the best instant model) and, if time allows, Big two-head with session inputs (SM187), each against its starting checkpoint; scored on the 732 set and Big&rsquo;s own held-out users",
-   "id": "SM198, ticket 002125",
+   "id": "SM198, ticket 002126",
    "kind": "gpu",
    "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and Big&rsquo;s held-out users and at the shipped format, curve not worse for the two-head model",
    "why": "",
-   "job": "One extra pass on Big with session inputs (SM198): scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8",
+   "job": "One extra pass on Big with session inputs (SM198): scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92",
    "linked": true,
    "track": "big model",
-   "ticket": "002125-sm198",
-   "started": "18:15",
+   "ticket": "002126-sm198",
+   "started": "18:39",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~18:50"
+   "eta": "~18:59"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002125-sm198",
+   "id": "SM198",
+   "what": "One extra pass on Big with session inputs (SM198): scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8",
+   "ended": "18:39",
+   "date": "12-03",
+   "exit": 0,
+   "ran": "0:24"
+  },
+  {
    "ticket": "002124-sm198",
    "id": "SM198",
    "what": "One extra pass on Big with session inputs (SM198): scoring th-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92",
@@ -730,15 +739,6 @@
    "id": "SM198",
    "what": "One extra pass on Big with session inputs (SM198): scoring th-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 3, cap 0.92",
    "ended": "17:33",
-   "date": "12-03",
-   "exit": 0,
-   "ran": "0:01"
-  },
-  {
-   "ticket": "002119-sm198",
-   "id": "SM198",
-   "what": "One extra pass on Big with session inputs (SM198): scoring th-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 2, cap 0.92",
-   "ended": "17:32",
    "date": "12-03",
    "exit": 0,
    "ran": "0:01"
@@ -822,8 +822,8 @@
    "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and Big&rsquo;s held-out users and at the shipped format, curve not worse for the two-head model",
    "state": "running",
    "started_at": "2026-12-03T10:26:38+01:00",
-   "started": "18:15",
-   "ticket": "002125-sm198",
+   "started": "18:39",
+   "ticket": "002126-sm198",
    "ends_at": "2026-12-03T20:26:38+01:00"
   },
   {
