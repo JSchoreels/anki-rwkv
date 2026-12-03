@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T05:40:48+01:00",
- "updated": "2026-12-03 05:40",
- "material": "0f6354d291d2be9b",
- "summary": "running 002084, finished 002083",
+ "generated_at": "2026-12-03T05:54:45+01:00",
+ "updated": "2026-12-03 05:54",
+ "material": "074bdcf2e649f5d7",
+ "summary": "running 002085, finished 002084",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Donated reviews vs the 10k dataset (SM196): do donated reviews train as well as the 10k dataset&rsquo;s, review for review? The six-layer Tiny Instant-Only with session inputs (SM183) trained on donor users (revlog-only copies, deduplicated, donors overlapping any evaluation user excluded) against the same training on 10k users, same review count; scored on 10k users neither model trained on. A data-quality screen before any model trained on donations; the weights are never published",
-   "id": "SM196, ticket 002084",
+   "id": "SM196, ticket 002085",
    "kind": "gpu",
    "decides": "Report only: donations train as well (CI upper bound at most +0.05%), better (at least 0.05% better), or worse (then breakdowns by source and donor size point to filters)",
    "why": "",
-   "job": "Donations data screen (SM196): scoring d-don at w8+s8hx8 (inputs session) on the decisive set, pass 1, cap 0.8",
+   "job": "Donations data screen (SM196): scoring d-don at w8+s8hx8 (inputs session) on the decisive set, pass 2, cap 0.92",
    "linked": true,
    "track": "small model",
-   "ticket": "002084-sm196",
-   "started": "05:40",
+   "ticket": "002085-sm196",
+   "started": "05:54",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~06:02"
+   "eta": "~06:16"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002084-sm196",
+   "id": "SM196",
+   "what": "Donations data screen (SM196): scoring d-don at w8+s8hx8 (inputs session) on the decisive set, pass 1, cap 0.8",
+   "ended": "05:54",
+   "date": "12-03",
+   "exit": 0,
+   "ran": "0:13"
+  },
+  {
    "ticket": "002083-sm196",
    "id": "SM196",
    "what": "Donations data screen (SM196): scoring d-don at w8+s8hx8 (inputs session) on the 732 set, pass 1, cap 0.8",
@@ -733,15 +742,6 @@
    "date": "12-03",
    "exit": 0,
    "ran": "0:14"
-  },
-  {
-   "ticket": "002078-sm196",
-   "id": "SM196",
-   "what": "Donations data screen (SM196): scoring a-10k at w8+s8hx8 (inputs session) on the 732 set, pass 1, cap 0.8",
-   "ended": "04:41",
-   "date": "12-03",
-   "exit": 0,
-   "ran": "0:10"
   }
  ],
  "plan": [
@@ -812,8 +812,8 @@
    "decides": "Report only: donations train as well (CI upper bound at most +0.05%), better (at least 0.05% better), or worse (then breakdowns by source and donor size point to filters)",
    "state": "running",
    "started_at": "2026-12-03T04:07:35+01:00",
-   "started": "05:40",
-   "ticket": "002084-sm196",
+   "started": "05:54",
+   "ticket": "002085-sm196",
    "ends_at": "2026-12-03T08:07:35+01:00"
   },
   {
