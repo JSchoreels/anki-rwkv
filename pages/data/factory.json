@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T18:48:50+01:00",
- "updated": "2026-12-03 18:48",
- "material": "dd2aa833f61e5368",
- "summary": "idle, finished 002128",
+ "generated_at": "2026-12-03T18:57:16+01:00",
+ "updated": "2026-12-03 18:57",
+ "material": "d3dfd0cd6a19a0a8",
+ "summary": "running 002129",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Five-layer Tiny with a shared write-back (SM199), suggested by Logic (Anki RWKV Discord): his EXP-016 removes deck:1 and adds one small shared writer (bottleneck 24, 18k parameters) that writes the upper layers&rsquo; context into the card, deck and note states (&minus;0.215% vs the frozen release Tiny in his run, 1.3k fewer parameters). Our matched screen: from scratch on the session-input base, 5,000 users, one pass, (a) five layers + writer vs (b) six-layer control, two seeds, plus (c) six layers + writer as report only",
+   "id": "SM199, ticket 002129",
+   "kind": "gpu",
+   "decides": "Go (smaller than today&rsquo;s Tiny, same per-card state: free-change size bar) if five layers + writer beat the matched six-layer control by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at T24; then the full recipe (Option A) would be proposed",
+   "why": "",
+   "job": "Five-layer Tiny with shared write-back (SM199): GPU smoke (writer arms&#x27; memory on the longest gate user at 81,920 / 40,960, 20-user speed probes, scorer zero gate = stock at REF and T24 on 3 users)",
+   "linked": true,
+   "track": "small model",
+   "ticket": "002129-sm199",
+   "started": "18:56",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~19:21"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -794,10 +810,11 @@
    "what": "Five-layer Tiny with a shared write-back (SM199), suggested by Logic (Anki RWKV Discord): his EXP-016 removes deck:1 and adds one small shared writer (bottleneck 24, 18k parameters) that writes the upper layers&rsquo; context into the card, deck and note states (&minus;0.215% vs the frozen release Tiny in his run, 1.3k fewer parameters). Our matched screen: from scratch on the session-input base, 5,000 users, one pass, (a) five layers + writer vs (b) six-layer control, two seeds, plus (c) six layers + writer as report only",
    "when": "Implemented and proven on CPU 12-03 (writer off equals stock bit for bit, no leak, 184,524 parameters); started 18:45 Thu 12-03 after the extra pass on Big (SM198); done about 07:30-09:00 Fri 12-04 (840-minute cap)",
    "decides": "Go (smaller than today&rsquo;s Tiny, same per-card state: free-change size bar) if five layers + writer beat the matched six-layer control by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at T24; then the full recipe (Option A) would be proposed",
-   "state": "partial",
-   "started_at": "2026-12-03T18:45+01:00",
-   "ended": "18:48",
-   "ended_at": "2026-12-03T18:48:26+01:00"
+   "state": "running",
+   "started_at": "2026-12-03T18:45:31+01:00",
+   "started": "18:56",
+   "ticket": "002129-sm199",
+   "ends_at": "2026-12-04T07:45:31+01:00"
   },
   {
    "id": "SM198",
