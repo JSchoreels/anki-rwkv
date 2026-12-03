@@ -51,12 +51,18 @@ def sha256(path):
 def load_user(job):
     """Worker: (user, prepared batch on CPU, raw reviews) with the scorer's e2s-query / neighbour inputs, truncated to
     the user's first max_reviews reviews (None for users with fewer than 8 reviews, as Logic's loader)."""
-    user, max_reviews, seed = job
+    user, max_reviews, seed = job[:3]
     torch.set_num_threads(1)
     from scripts import compress_common as cc
     from scripts import sm31_inputs, sm71_leak
     from rwkv.prepare_batch import prepare
     data = cc.data_path()
+    if len(job) > 3:
+        # SM196 (opt-in, SM196_PLAN): the slot's donor user from the donations export (answer-time layout; the show
+        # times of the session inputs from its show-time layout), same loader and inputs; the batch seed stays the
+        # slot's (seed + slot user)
+        user, data = job[3], Path(job[4])
+        os.environ["SM179_TIME_DATA"] = job[5]
     frame = sm31_inputs.load_frame(data, user, "e2s-query")
     frame, _ = sm71_leak.neutralise(frame, "neighbour", data, user)
     frame = sm31_inputs.apply_frame(frame, "e2s-query")
@@ -66,7 +72,7 @@ def load_user(job):
         return user, None, len(frame)
     with sm31_inputs.query_patch("e2s-query"):
         samples = cc.make_samples(frame, user, len(frame))
-    return user, prepare(samples, seed=seed + user), len(frame)
+    return user, prepare(samples, seed=seed + job[0]), len(frame)
 
 
 def prefetch(pool, items, depth):
@@ -162,6 +168,11 @@ def main():
                   "sm179_inputs": os.environ.get("SM179_INPUTS", ""),
                   "sm193_inputs": os.environ.get("SM193_INPUTS", ""),
                   "sm194_inputs": os.environ.get("SM194_INPUTS", ""), "argv": sys.argv[1:]}
+    plan = None
+    if os.environ.get("SM196_PLAN"):
+        plan_text = Path(os.environ["SM196_PLAN"]).read_text(encoding="utf-8")
+        plan = json.loads(plan_text)
+        provenance["sm196_plan_sha256"] = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
     master, model, writers = build(args.base, args.arm, device)
     tiers = json.loads((ROOT / "artifacts" / "accuracy" / "tiers.json").read_text())
     pool_users = list(tiers["tiers"]["gate"]["train_users"])
@@ -225,6 +236,9 @@ def main():
         model.zero_grad(set_to_none=True)
         acc = step_in = 0
         jobs = [(u, args.max_reviews, args.seed + (10000 if in_b else 0)) for u in users]
+        if plan is not None:   # SM196: slot u -> (donor user, the slot's review count), see load_user
+            jobs = [(u, plan["slots"][str(u)][1], s, plan["slots"][str(u)][0], plan["data"], plan["time_data"])
+                    for u, _, s in jobs]
         with ProcessPoolExecutor(max_workers=args.workers, mp_context=ctx) as pool:
             for user, batch, n_raw in prefetch(pool, jobs, args.workers):
                 if batch is None:
