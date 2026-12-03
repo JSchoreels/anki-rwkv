@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T02:08:45+01:00",
- "updated": "2026-12-03 02:08",
- "material": "f9231bfdaf6bad48",
- "summary": "running 002070, finished 002069",
+ "generated_at": "2026-12-03T02:09:54+01:00",
+ "updated": "2026-12-03 02:09",
+ "material": "e12e644f70b945b8",
+ "summary": "running 002071, finished 002070",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Top-down write-back on Small (SM195): the writers of the write-back test (SM189, suggested by Logic, Anki RWKV Discord) on Small two-head with session inputs (SM185), against a matched control trained the same way without writers (continued training from the SM185 checkpoint, 5,000 users, at most 40,960 reviews per user); judges both heads, since the small two-head models lose on the curve head against the original big model; +85k parameters (+26%), 0 B per card",
-   "id": "SM195, ticket 002070",
+   "id": "SM195, ticket 002071",
    "kind": "gpu",
    "decides": "Go if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and holds at Small&rsquo;s shipped format, and the curve is at least not worse (CI upper bound at most +0.05%); reports whether write-back helps the curve (at least 0.05% better)",
    "why": "",
-   "job": "Top-down write-back on Small (SM195): scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the decisive set, pass 3, cap 0.92",
+   "job": "Top-down write-back on Small (SM195): scoring th-ctl at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8",
    "linked": true,
    "track": "small model",
-   "ticket": "002070-sm195",
-   "started": "02:08",
+   "ticket": "002071-sm195",
+   "started": "02:09",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~02:58"
+   "eta": "~02:34"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002070-sm195",
+   "id": "SM195",
+   "what": "Top-down write-back on Small (SM195): scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the decisive set, pass 3, cap 0.92",
+   "ended": "02:09",
+   "date": "12-03",
+   "exit": 0,
+   "ran": "0:01"
+  },
+  {
    "ticket": "002069-sm195",
    "id": "SM195",
    "what": "Top-down write-back on Small (SM195): scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the decisive set, pass 2, cap 0.92",
@@ -733,15 +742,6 @@
    "date": "12-03",
    "exit": 0,
    "ran": "0:16"
-  },
-  {
-   "ticket": "002064-sm195",
-   "id": "SM195",
-   "what": "Top-down write-back on Small (SM195): scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 3, cap 0.92",
-   "ended": "01:13",
-   "date": "12-03",
-   "exit": 0,
-   "ran": "0:00"
   }
  ],
  "plan": [
@@ -812,8 +812,8 @@
    "decides": "Go if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and holds at Small&rsquo;s shipped format, and the curve is at least not worse (CI upper bound at most +0.05%); reports whether write-back helps the curve (at least 0.05% better)",
    "state": "running",
    "started_at": "2026-12-02T20:26:04+01:00",
-   "started": "02:08",
-   "ticket": "002070-sm195",
+   "started": "02:09",
+   "ticket": "002071-sm195",
    "ends_at": "2026-12-03T05:26:04+01:00"
   },
   {
