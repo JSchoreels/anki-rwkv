@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T10:10:21+01:00",
- "updated": "2026-12-03 10:10",
- "material": "6c606bbc194136cd",
- "summary": "idle, finished 002104",
+ "generated_at": "2026-12-03T10:13:09+01:00",
+ "updated": "2026-12-03 10:13",
+ "material": "9265bdbcb2531236",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -787,17 +787,26 @@
    "state": "hold"
   },
   {
+   "id": "SM198",
+   "track": "big model",
+   "kind": "gpu",
+   "minutes": 600,
+   "what": "One extra training pass on Big (SM198): the same extra pass as SM197 on Big Instant-Only with session inputs (SM188, the best instant model) and, if time allows, Big two-head with session inputs (SM187), each against its starting checkpoint; scored on the 732 set and Big&rsquo;s own held-out users",
+   "when": "Being designed 10:15 Thu 12-03 (about 4.5-5 GPU hours per model)",
+   "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and Big&rsquo;s held-out users and at the shipped format, curve not worse for the two-head model",
+   "state": "planned"
+  },
+  {
    "id": "SM197",
    "track": "small model",
    "kind": "gpu",
    "minutes": 330,
    "what": "One extra training pass (SM197): the next-family candidates with session inputs, continued by one pass of the write-back test&rsquo;s control recipe (SM189: 5,000 of their own training users, hard labels, about 40-70 minutes), against their starting checkpoints. From committed rows: Small two-head with session inputs (SM185) &minus;0.167% instant on the 732 set, &minus;0.155% on decisive users, &minus;0.165% at F6, curve unchanged; six-layer Tiny Instant-Only with session inputs (SM183) &minus;0.151%; the release Tiny (SM130) nothing (&minus;0.001%), so the session-input models look under-trained after one cool-down. Now run on Small Instant-Only with session inputs (SM185) and Tiny two-head with session inputs (SM183)",
-   "when": "Launched 06:24 Thu 12-03 after a GPU smoke; done about 10:30-11:30 (about 5.5 GPU hours, cap 8). Big (SM187, SM188) not run: about 4.5-5 GPU hours each",
+   "when": "Launched 06:24 Thu 12-03; done 10:09 (226 GPU minutes): go for all four Small and Tiny candidates. Big (SM187, SM188) next",
    "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at the shipped format, curve not worse for two-head models: then the next family ships the extra-pass versions",
-   "state": "partial",
+   "state": "done",
    "started_at": "2026-12-03T06:25+01:00",
-   "ended": "10:09",
-   "ended_at": "2026-12-03T10:09:53+01:00"
+   "ended_at": "2026-12-03T10:09+01:00"
   },
   {
    "id": "SM196",
@@ -4284,6 +4293,74 @@
   }
  ],
  "results": [
+  {
+   "date": "12-03",
+   "kind": "gpu",
+   "id": "SM197",
+   "track": "small model",
+   "name": "One extra training pass (SM197): the next-family Small and Tiny candidates with session inputs, continued by one pass of the write-back test&rsquo;s control recipe (SM189: 5,000 of their own training users, hard labels, no teacher, 45-65 minutes), each against its starting checkpoint; the release Tiny without session inputs (SM130) as a control",
+   "eval": "GPU, about 3.8 hours, plus committed rows; 732 set (723 users) and 761 decisive users at REF, 732 set at the shipped format (F6 for Small, T24 for Tiny); paired user bootstrap 95%; bar 0.05% (free in the app), curve not worse for two-head models.",
+   "fork": "Nothing changed in the fork yet: the next family would ship these extra-pass checkpoints",
+   "takeaway": "<strong>One more cheap pass makes every session-input model better: go for all four.</strong> Instant &minus;0.12% to &minus;0.19% on both user sets and at the shipped formats, curve unchanged. The same pass does nothing for the release Tiny without session inputs (SM130, &minus;0.001%), so the session-input models were under-trained after one cool-down (their session weights started at zero), rather than the recipe being better.",
+   "inputs": "show-time",
+   "started_at": "2026-12-03T06:25+01:00",
+   "ended_at": "2026-12-03T10:09+01:00",
+   "gpu_minutes": 226,
+   "detail": {
+    "verdict": "Go for Small Instant-Only and Tiny two-head with session inputs (pre-registered) and for Small two-head and Tiny Instant-Only with session inputs (from earlier runs, judged after the fact). Branch sm197.",
+    "table": {
+     "head": [
+      "Model + one extra pass",
+      "Instant, 732 set [95% CI]",
+      "Instant, decisive users",
+      "Instant, shipped format",
+      "Curve, 732 set"
+     ],
+     "rows": [
+      [
+       "Small Instant-Only with session inputs (SM185)",
+       "<strong>&minus;0.186%</strong> [&minus;0.224, &minus;0.155]",
+       "&minus;0.168%",
+       "&minus;0.185% (F6)",
+       "&ndash;"
+      ],
+      [
+       "Small two-head with session inputs (SM185)",
+       "<strong>&minus;0.167%</strong> [&minus;0.206, &minus;0.133]",
+       "&minus;0.155%",
+       "&minus;0.165% (F6)",
+       "&minus;0.018% [&minus;0.060, +0.030]"
+      ],
+      [
+       "six-layer Tiny Instant-Only with session inputs (SM183)",
+       "<strong>&minus;0.151%</strong> [&minus;0.188, &minus;0.118]",
+       "&minus;0.141%",
+       "&minus;0.151% (T24)",
+       "&ndash;"
+      ],
+      [
+       "six-layer Tiny two-head with session inputs (SM183)",
+       "<strong>&minus;0.135%</strong> [&minus;0.171, &minus;0.102]",
+       "&minus;0.121%",
+       "&minus;0.133% (T24)",
+       "&minus;0.010% [&minus;0.040, +0.019]"
+      ],
+      [
+       "Release Tiny Instant-Only, no session inputs (SM130), control",
+       "&minus;0.001% [&minus;0.007, +0.005]",
+       "&ndash;",
+       "+0.001% (T24)",
+       "&ndash;"
+      ]
+     ]
+    },
+    "notes": [
+     "Found in the write-back on Small screen (SM195), whose matched control was this pass; checked like-for-like from committed rows (same users, same scorer reproducing the starting rows exactly) before the GPU run.",
+     "Training: Small Instant-Only 38,846 reviews/s (65 minutes), Tiny two-head 81,589 reviews/s (45 minutes).",
+     "The pass trains only on users the models already trained on; the 732 set and the decisive users stay held out."
+    ]
+   }
+  },
   {
    "date": "12-03",
    "kind": "gpu",

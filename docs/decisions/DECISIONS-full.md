@@ -13,6 +13,19 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1203-03 - One extra training pass (SM197): go for every Small and Tiny session-input candidate; Big next (SM198) (Agent)
+
+- **Decision:** one extra continued-training pass (SM189 control recipe: 5,000 own training users, hard labels, no
+  teacher, 45-65 GPU minutes) improves instant LogLoss on both held-out sets and at the shipped formats, curve not
+  worse: Small Instant-Only with session inputs (SM185) -0.186% (732) / -0.168% (decisive) / -0.185% (F6); Tiny
+  two-head with session inputs (SM183) -0.135% / -0.121% / -0.133% (T24); Small two-head -0.167% / -0.155% / -0.165%
+  and Tiny Instant-Only -0.151% / -0.141% / -0.151% (post hoc). The release Tiny without session inputs (SM130) does
+  not move (-0.001%): the session-input models were under-trained (session weights started at zero).
+- **Consequence:** the next-family Small and Tiny candidates are the extra-pass checkpoints (branch sm197 lists them).
+  Shipping still needs the fork to pass the show time (bridge passes show_millis None today) and the user's OK.
+- **Next:** the same pass on Big with session inputs (SM198: SM188 first, SM187 if time allows).
+- **Undo:** keep the pre-pass checkpoints (unchanged on their branches).
+
 ### D-1203-02 - Donated reviews train as well as the 10k dataset (SM196); campaign timezone gap; extra-pass check (SM197) next (Agent)
 
 - **Finding:** the six-layer Tiny Instant-Only with session inputs (SM183) continued on 2,500 size-matched donors vs
