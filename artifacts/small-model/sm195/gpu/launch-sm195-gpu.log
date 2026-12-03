@@ -1,0 +1,70 @@
+[2026-12-02 20:35:22] launch (DRYRUN=0, ARMS=th io, BUDGET_TOTAL=600)
+[2026-12-02 20:35:22] commit 714dd611, run tree 7b7a86c7, GPU minutes so far 0, budget 600
+[2026-12-02 20:35:23] ticket: GPU smoke (NVRTC long-T, write-back training memory and speed, scorer hook on both heads, SM185 rows reproduced) (expected 15 min)
+[2026-12-02 20:39:54] exit 1: GPU smoke (NVRTC long-T, write-back training memory and speed, scorer hook on both heads, SM185 rows reproduced)
+[2026-12-02 20:39:54] STOP: GPU smoke failed (gpu/check-gpu-sm195.json, C:/Users/jonat/workspace/wt/sm195/artifacts/small-model/sm195/gpu/smoke.out)
+[2026-12-02 20:39:54] SM195 STOP
+[2026-12-02 20:41:00] launch (DRYRUN=0, ARMS=th io, BUDGET_TOTAL=600)
+[2026-12-02 20:41:01] commit da846294, run tree 7b7a86c7, GPU minutes so far 4, budget 600
+[2026-12-02 20:41:01] ticket: GPU smoke (NVRTC long-T, write-back training memory and speed, scorer hook on both heads, SM185 rows reproduced) (expected 15 min)
+[2026-12-02 20:45:14] exit 0: GPU smoke (NVRTC long-T, write-back training memory and speed, scorer hook on both heads, SM185 rows reproduced)
+[2026-12-02 20:45:14] smoke: [2026-12-02 20:45:14] exit 0: GPU smoke (NVRTC long-T, write-back training memory and speed, scorer hook on both heads, SM185 rows reproduced)
+[2026-12-02 20:45:15] ticket: train sm195-th-ctl (ctl, loss both, session inputs, SM189's recipe, 5,000 gate users, max 40960 reviews) (expected 85 min)
+[2026-12-02 21:53:19] exit 0: train sm195-th-ctl (ctl, loss both, session inputs, SM189's recipe, 5,000 gate users, max 40960 reviews)
+[2026-12-02 21:53:19] sm195-th-ctl complete: [2026-12-02 21:53:19] exit 0: train sm195-th-ctl (ctl, loss both, session inputs, SM189's recipe, 5,000 gate users, max 40960 reviews)
+[2026-12-02 21:53:20] ticket: train sm195-th-wb (wb, loss both, session inputs, SM189's recipe, 5,000 gate users, max 40960 reviews) (expected 175 min)
+[2026-12-03 00:30:24] exit 0: train sm195-th-wb (wb, loss both, session inputs, SM189's recipe, 5,000 gate users, max 40960 reviews)
+[2026-12-03 00:30:24] sm195-th-wb complete: [2026-12-03 00:30:24] exit 0: train sm195-th-wb (wb, loss both, session inputs, SM189's recipe, 5,000 gate users, max 40960 reviews)
+[2026-12-03 00:30:24] ticket: scoring th-ctl at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 20 min)
+[2026-12-03 00:42:22] exit 0: scoring th-ctl at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[2026-12-03 00:42:22] th-ctl w8+s8hx8 (732): 722 users scored (target 723)
+[2026-12-03 00:42:23] ticket: scoring th-ctl at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 20 min)
+[2026-12-03 00:42:58] exit 0: scoring th-ctl at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92
+[2026-12-03 00:42:59] th-ctl w8+s8hx8 (732): 723 users scored (target 723)
+[2026-12-03 00:42:59] ticket: scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 1, cap 0.8 (expected 45 min)
+[2026-12-03 01:11:19] exit 0: scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 1, cap 0.8
+[2026-12-03 01:11:19] th-wb w8+s8hx8 (732): 716 users scored (target 723)
+[2026-12-03 01:11:20] ticket: scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 2, cap 0.92 (expected 45 min)
+[2026-12-03 01:13:02] exit 0: scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 2, cap 0.92
+[2026-12-03 01:13:02] th-wb w8+s8hx8 (732): 719 users scored (target 723)
+[2026-12-03 01:13:02] ticket: scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 3, cap 0.92 (expected 45 min)
+[2026-12-03 01:13:48] exit 0: scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 3, cap 0.92
+[2026-12-03 01:13:48] th-wb w8+s8hx8 (732): 719 users scored (target 723)
+[2026-12-03 01:13:48] ticket: scoring th-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 25 min)
+[2026-12-03 01:30:32] exit 0: scoring th-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[2026-12-03 01:30:32] th-ctl w8+s8hx8 (decisive): 760 users scored (target 765)
+[2026-12-03 01:30:33] ticket: scoring th-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 25 min)
+[2026-12-03 01:31:13] exit 0: scoring th-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[2026-12-03 01:31:13] th-ctl w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-03 01:31:14] ticket: scoring th-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92 (expected 25 min)
+[2026-12-03 01:31:43] exit 0: scoring th-ctl at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92
+[2026-12-03 01:31:44] th-ctl w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-03 01:31:44] ticket: scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the decisive set, pass 1, cap 0.8 (expected 50 min)
+[2026-12-03 02:04:38] exit 0: scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the decisive set, pass 1, cap 0.8
+[2026-12-03 02:04:38] th-wb w8+s8hx8 (decisive): 748 users scored (target 765)
+[2026-12-03 02:04:38] ticket: scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the decisive set, pass 2, cap 0.92 (expected 50 min)
+[2026-12-03 02:08:17] exit 0: scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the decisive set, pass 2, cap 0.92
+[2026-12-03 02:08:18] th-wb w8+s8hx8 (decisive): 757 users scored (target 765)
+[2026-12-03 02:08:18] ticket: scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the decisive set, pass 3, cap 0.92 (expected 50 min)
+[2026-12-03 02:09:20] exit 0: scoring th-wb at w8+s8hx8 (session inputs, writers K=3 from user_id:2) on the decisive set, pass 3, cap 0.92
+[2026-12-03 02:09:21] th-wb w8+s8hx8 (decisive): 757 users scored (target 765)
+[2026-12-03 02:09:21] ticket: scoring th-ctl at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 25 min)
+[2026-12-03 02:25:06] exit 0: scoring th-ctl at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[2026-12-03 02:25:06] th-ctl w8+lr2.16.4q6x8 (732): 722 users scored (target 723)
+[2026-12-03 02:25:06] ticket: scoring th-ctl at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 25 min)
+[2026-12-03 02:25:38] exit 0: scoring th-ctl at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92
+[2026-12-03 02:25:38] th-ctl w8+lr2.16.4q6x8 (732): 723 users scored (target 723)
+[2026-12-03 02:25:39] ticket: scoring th-wb at w8+lr2.16.4q6x8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 1, cap 0.8 (expected 90 min)
+[2026-12-03 03:24:37] exit 0: scoring th-wb at w8+lr2.16.4q6x8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 1, cap 0.8
+[2026-12-03 03:24:37] th-wb w8+lr2.16.4q6x8 (732): 714 users scored (target 723)
+[2026-12-03 03:24:38] ticket: scoring th-wb at w8+lr2.16.4q6x8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 2, cap 0.92 (expected 90 min)
+[2026-12-03 03:27:50] exit 0: scoring th-wb at w8+lr2.16.4q6x8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 2, cap 0.92
+[2026-12-03 03:27:50] th-wb w8+lr2.16.4q6x8 (732): 720 users scored (target 723)
+[2026-12-03 03:27:51] ticket: scoring th-wb at w8+lr2.16.4q6x8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 3, cap 0.92 (expected 90 min)
+[2026-12-03 03:28:41] exit 0: scoring th-wb at w8+lr2.16.4q6x8 (session inputs, writers K=3 from user_id:2) on the 732 set, pass 3, cap 0.92
+[2026-12-03 03:28:41] th-wb w8+lr2.16.4q6x8 (732): 720 users scored (target 723)
+[2026-12-03 03:28:41] arm th scored; GPU minutes so far 412
+[2026-12-03 03:28:41] arm io skipped: 412 GPU minutes used, + 420 expected > 600; a follow-up (ARMS=io, see HANDOFF.md)
+[2026-12-03 03:30:33] report exit 2 (0 decided, 2 pending): **SM195 verdict, Small two-head with session inputs (SM185) + write-back: PENDING; curve head: None** **SM195 verdict, Small Instant-Only with session inputs (SM185) + write-back: not run** 
+[2026-12-03 03:30:33] GPU minutes used: 412
+[2026-12-03 03:30:33] SM195 DONE
