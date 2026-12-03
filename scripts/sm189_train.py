@@ -173,6 +173,7 @@ def main():
         plan_text = Path(os.environ["SM196_PLAN"]).read_text(encoding="utf-8")
         plan = json.loads(plan_text)
         provenance["sm196_plan_sha256"] = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
+    user_log = open(os.environ["SM196_USER_LOG"], "a", encoding="utf-8") if os.environ.get("SM196_USER_LOG") else None
     master, model, writers = build(args.base, args.arm, device)
     tiers = json.loads((ROOT / "artifacts" / "accuracy" / "tiers.json").read_text())
     pool_users = list(tiers["tiers"]["gate"]["train_users"])
@@ -257,6 +258,9 @@ def main():
                             pc.grad = None
                     log_ce += float(ce.detach())
                     log_n += 1
+                    if user_log is not None:   # SM196 (opt-in): each user's loss before the step that uses it
+                        user_log.write(json.dumps({"phase": phase, "user": int(user), "reviews": int(n_raw),
+                                                   "ce": float(ce.detach()), "query_rows": int(n_imm)}) + "\n")
                 reviews += n_raw
                 users_done += 1
                 acc += 1
@@ -281,6 +285,8 @@ def main():
             step_opt(in_b, step_in)
             steps += 1
     seconds = time.perf_counter() - t0
+    if user_log is not None:
+        user_log.close()
     torch.save({k: v.detach().cpu() for k, v in master.state_dict().items()}, out / "master.pth")
     if writers is not None:
         torch.save({k: v.detach().cpu() for k, v in writers.state_dict().items()}, out / "writers.pth")
