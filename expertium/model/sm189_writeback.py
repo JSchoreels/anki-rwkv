@@ -610,6 +610,25 @@ def instant_losses(p_logits, labels):
 
 
 # ------------------------------------------------------------------ scorer hook (scripts/small_model_heldout.py)
+SCORER_MAX_TIMESTEPS = 1 << 23
+
+
+def ensure_cuda_wkv():
+    """SM199 fix (GPU smoke G3, 12-03 18:48): the scorer never registers the NVRTC operators behind RWKV7_WKV (its card /
+    note streams run through the state codecs, coded_wkv). The shared writer also writes deck:0, whose state is float in
+    the scorer, so its write goes through interleaved_wkv -> RWKV7_WKV on CUDA: register the NVRTC backend once (as the
+    trainers do) with a whole-history step limit (interleaved: 2 steps per stream row). Idempotent."""
+    try:
+        torch.ops.rwkv.rwkv7_wkv_forward_float
+        return False
+    except (AttributeError, RuntimeError):
+        pass
+    from rwkv.model import nvrtc
+    nvrtc.register()
+    nvrtc.set_max_timesteps(SCORER_MAX_TIMESTEPS)
+    return True
+
+
 def install_scorer(model, path, k=None, source=None, weights=None, zero_gate=None):
     """Route an eager expertium model's _interleaved_streams through Picard with the writers in `path` (a state dict
     saved by scripts/sm189_train.py). Environment: SM189_PICARD (K, default 3), SM189_SOURCE, SM189_WRITER_WEIGHTS
@@ -639,6 +658,8 @@ def install_scorer(model, path, k=None, source=None, weights=None, zero_gate=Non
         # the scorer installs this before model.to(device), and the writers are not a submodule: follow the input
         if next(writers.parameters()).device != x.device:
             writers.to(x.device)
+        if shared and x.is_cuda:
+            ensure_cuda_wkv()
         return picard.streams(x, batch_sub_gather, batch_sub_gather_lens, batch_time_shift_selects, batch_skips)
     if not model.interleave_on:
         raise SystemExit("SM189 writers need the interleaved stream path (Tiny w64-c1-d2p1u1)")
