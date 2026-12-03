@@ -1,0 +1,367 @@
+{
+ "statistic": "100 x (sum LogLoss x reviews continued / same start - 1), paired user bootstrap 2,000 draws, default_rng(0), 95% CI; negative = the extra pass is better",
+ "comparisons": [
+  {
+   "continued": {
+    "label": "th-ctl/w8+s8hx8",
+    "branch": "sm195",
+    "commit": "d7fe023c",
+    "path": "artifacts/small-model/sm195/gpu/sm195-rows-732.jsonl",
+    "sha256": "400be21b47c1d1cc04f0aa0e3646c362f6ba3c99bbe18c08f33b021544f69577",
+    "users": 723
+   },
+   "start": {
+    "label": "sm185-th-ses/w8+s8hx8",
+    "branch": "sm185",
+    "commit": "9753daa5",
+    "path": "artifacts/small-model/sm185/gpu/sm185-rows-732.jsonl",
+    "sha256": "bb172f0778ae0a27161b83484c9109129d4b17c977af3282203ab4accc5cf981",
+    "users": 723
+   },
+   "nonfinite_any": [],
+   "rule_users": 723,
+   "only_continued": 0,
+   "only_start": 0,
+   "size_mismatch_users": [],
+   "meta_mismatch_users": [],
+   "nonfinite_users": [],
+   "instant": {
+    "pct": -0.1671,
+    "ci": [
+     -0.2064,
+     -0.1329
+    ],
+    "continued_logloss": 0.276632,
+    "start_logloss": 0.277095,
+    "passes_bar": true
+   },
+   "curve": {
+    "pct": -0.0183,
+    "ci": [
+     -0.0597,
+     0.0299
+    ],
+    "continued_logloss": 0.301824,
+    "start_logloss": 0.301879,
+    "passes_bar": false
+   },
+   "pair": "small-th",
+   "model": "Small two-head with session inputs (SM185)",
+   "set": "732",
+   "format": "REF",
+   "like_for_like": "like-for-like: same 723 users, same flags; the SM195 run tree reproduced SM185's committed rows exactly (G4)"
+  },
+  {
+   "continued": {
+    "label": "th-ctl/w8+s8hx8",
+    "branch": "sm195",
+    "commit": "d7fe023c",
+    "path": "artifacts/small-model/sm195/gpu/sm195-rows-decisive.jsonl",
+    "sha256": "9eb062de8ee09ddbc4d0007b7d1acbd2e0b0a027ce45a0545bf1bf8e83519857",
+    "users": 761
+   },
+   "start": {
+    "label": "sm185-th-ses/w8+s8hx8",
+    "branch": "sm185",
+    "commit": "9753daa5",
+    "path": "artifacts/small-model/sm185/gpu/sm185-rows-decisive.jsonl",
+    "sha256": "e3eabee228746b5414945500c21cef01bc0eb9a762c110124485e9d42416f0d3",
+    "users": 761
+   },
+   "nonfinite_any": [],
+   "rule_users": 761,
+   "only_continued": 0,
+   "only_start": 0,
+   "size_mismatch_users": [],
+   "meta_mismatch_users": [],
+   "nonfinite_users": [],
+   "instant": {
+    "pct": -0.1555,
+    "ci": [
+     -0.1971,
+     -0.1232
+    ],
+    "continued_logloss": 0.277803,
+    "start_logloss": 0.278236,
+    "passes_bar": true
+   },
+   "curve": {
+    "pct": -0.0076,
+    "ci": [
+     -0.025,
+     0.0098
+    ],
+    "continued_logloss": 0.302056,
+    "start_logloss": 0.302078,
+    "passes_bar": false
+   },
+   "pair": "small-th",
+   "model": "Small two-head with session inputs (SM185)",
+   "set": "decisive",
+   "format": "REF",
+   "like_for_like": "like-for-like: SM185's 761 decisive users are exactly SM195's 761 (same users-decisive.json, sha 3edad607)"
+  },
+  {
+   "continued": {
+    "label": "th-ctl/w8+lr2.16.4q6x8",
+    "branch": "sm195",
+    "commit": "d7fe023c",
+    "path": "artifacts/small-model/sm195/gpu/sm195-rows-732.jsonl",
+    "sha256": "400be21b47c1d1cc04f0aa0e3646c362f6ba3c99bbe18c08f33b021544f69577",
+    "users": 723
+   },
+   "start": {
+    "label": "sm185-th-ses/w8+lr2.16.4q6x8",
+    "branch": "sm186",
+    "commit": "4037de67",
+    "path": "artifacts/small-model/sm186/gpu/sm186-rows-732.jsonl",
+    "sha256": "bb90eb32453a38de8d4430b5037f65c9e9de82a9f29fd9d5882e2a848f872c36",
+    "users": 723
+   },
+   "nonfinite_any": [],
+   "rule_users": 723,
+   "only_continued": 0,
+   "only_start": 0,
+   "size_mismatch_users": [],
+   "meta_mismatch_users": [],
+   "nonfinite_users": [],
+   "instant": {
+    "pct": -0.1645,
+    "ci": [
+     -0.2037,
+     -0.1299
+    ],
+    "continued_logloss": 0.276792,
+    "start_logloss": 0.277248,
+    "passes_bar": true
+   },
+   "curve": {
+    "pct": -0.0197,
+    "ci": [
+     -0.0609,
+     0.0263
+    ],
+    "continued_logloss": 0.301926,
+    "start_logloss": 0.301986,
+    "passes_bar": false
+   },
+   "pair": "small-th",
+   "model": "Small two-head with session inputs (SM185)",
+   "set": "732",
+   "format": "F6",
+   "like_for_like": "like-for-like: start rows from SM186 (run tree sm186-run); SM195's smoke F6 stock rows equal SM186's on 3 users"
+  },
+  {
+   "continued": {
+    "label": "b-ctl/w8+s8hx8",
+    "branch": "sm189",
+    "commit": "aae4dcf1",
+    "path": "artifacts/small-model/sm189/gpu/sm189-rows-732.jsonl",
+    "sha256": "00a056f4df090d36e65b8e0b1010864256e0c00e17c529ad1aeb3186e221b227",
+    "users": 723
+   },
+   "start": {
+    "label": "sm183-io-ses/w8+s8hx8",
+    "branch": "sm183",
+    "commit": "9c75b66a",
+    "path": "artifacts/small-model/sm183/gpu/sm183-rows-732.jsonl",
+    "sha256": "7c66dc199a2d339714aaa7cddc609be2a264cab934983721499ba4a1db3b6813",
+    "users": 723
+   },
+   "nonfinite_any": [],
+   "rule_users": 723,
+   "only_continued": 0,
+   "only_start": 0,
+   "size_mismatch_users": [],
+   "meta_mismatch_users": [],
+   "nonfinite_users": [],
+   "instant": {
+    "pct": -0.1508,
+    "ci": [
+     -0.1883,
+     -0.1181
+    ],
+    "continued_logloss": 0.277447,
+    "start_logloss": 0.277866,
+    "passes_bar": true
+   },
+   "curve": {
+    "pct": -0.0001,
+    "ci": [
+     -0.0001,
+     -0.0
+    ],
+    "continued_logloss": 0.491287,
+    "start_logloss": 0.491288,
+    "passes_bar": false
+   },
+   "pair": "tiny-io",
+   "model": "six-layer Tiny Instant-Only with session inputs (SM183)",
+   "set": "732",
+   "format": "REF",
+   "like_for_like": "like-for-like: same 723 users and flags; the SM189 scorer reproduced SM183's committed SM130 rows exactly"
+  },
+  {
+   "continued": {
+    "label": "b-ctl/w8+lr2.16.4q8x8",
+    "branch": "sm189",
+    "commit": "aae4dcf1",
+    "path": "artifacts/small-model/sm189/gpu/sm189-rows-732.jsonl",
+    "sha256": "00a056f4df090d36e65b8e0b1010864256e0c00e17c529ad1aeb3186e221b227",
+    "users": 723
+   },
+   "start": {
+    "label": "sm183-io-ses/w8+lr2.16.4q8x8",
+    "branch": "sm186",
+    "commit": "4037de67",
+    "path": "artifacts/small-model/sm186/gpu/sm186-rows-732.jsonl",
+    "sha256": "bb90eb32453a38de8d4430b5037f65c9e9de82a9f29fd9d5882e2a848f872c36",
+    "users": 723
+   },
+   "nonfinite_any": [],
+   "rule_users": 723,
+   "only_continued": 0,
+   "only_start": 0,
+   "size_mismatch_users": [],
+   "meta_mismatch_users": [],
+   "nonfinite_users": [],
+   "instant": {
+    "pct": -0.1513,
+    "ci": [
+     -0.1881,
+     -0.1187
+    ],
+    "continued_logloss": 0.277687,
+    "start_logloss": 0.278108,
+    "passes_bar": true
+   },
+   "curve": {
+    "pct": -0.0001,
+    "ci": [
+     -0.0001,
+     -0.0
+    ],
+    "continued_logloss": 0.491287,
+    "start_logloss": 0.491287,
+    "passes_bar": false
+   },
+   "pair": "tiny-io",
+   "model": "six-layer Tiny Instant-Only with session inputs (SM183)",
+   "set": "732",
+   "format": "T24",
+   "like_for_like": "like-for-like: start rows from SM186; SM189's smoke T24 stock rows equal SM148's on 3 users, as SM186's do"
+  },
+  {
+   "continued": {
+    "label": "a-ctl/w8+s8hx8",
+    "branch": "sm189",
+    "commit": "aae4dcf1",
+    "path": "artifacts/small-model/sm189/gpu/sm189-rows-732.jsonl",
+    "sha256": "00a056f4df090d36e65b8e0b1010864256e0c00e17c529ad1aeb3186e221b227",
+    "users": 723
+   },
+   "start": {
+    "label": "sm130-io-release/w8+s8hx8",
+    "branch": "sm183",
+    "commit": "9c75b66a",
+    "path": "artifacts/small-model/sm183/gpu/sm183-rows-732.jsonl",
+    "sha256": "7c66dc199a2d339714aaa7cddc609be2a264cab934983721499ba4a1db3b6813",
+    "users": 723
+   },
+   "nonfinite_any": [],
+   "rule_users": 723,
+   "only_continued": 0,
+   "only_start": 0,
+   "size_mismatch_users": [],
+   "meta_mismatch_users": [],
+   "nonfinite_users": [],
+   "instant": {
+    "pct": -0.0014,
+    "ci": [
+     -0.0075,
+     0.0046
+    ],
+    "continued_logloss": 0.279508,
+    "start_logloss": 0.279512,
+    "passes_bar": false
+   },
+   "curve": {
+    "pct": -0.0003,
+    "ci": [
+     -0.0003,
+     -0.0002
+    ],
+    "continued_logloss": 0.491283,
+    "start_logloss": 0.491284,
+    "passes_bar": false
+   },
+   "pair": "tiny-rel",
+   "model": "six-layer Tiny Instant-Only (SM130)",
+   "set": "732",
+   "format": "REF",
+   "like_for_like": "like-for-like: start rows from SM183 (equal to SM148's REF rows); SM189's smoke reproduced them exactly"
+  },
+  {
+   "continued": {
+    "label": "a-ctl/w8+lr2.16.4q8x8",
+    "branch": "sm189",
+    "commit": "aae4dcf1",
+    "path": "artifacts/small-model/sm189/gpu/sm189-rows-732.jsonl",
+    "sha256": "00a056f4df090d36e65b8e0b1010864256e0c00e17c529ad1aeb3186e221b227",
+    "users": 723
+   },
+   "start": {
+    "label": "sm130-io-dec2ep32k-t99/w8+lr2.16.4q8x8",
+    "branch": "sm164",
+    "commit": "c30a0070",
+    "path": "artifacts/small-model/sm148/gpu/sm148-rows-732.jsonl",
+    "sha256": "185fd5f25b7272669a8d1d005dd627509383758f59e5bc8d0a6262529720c484",
+    "users": 723
+   },
+   "nonfinite_any": [],
+   "rule_users": 723,
+   "only_continued": 0,
+   "only_start": 0,
+   "size_mismatch_users": [],
+   "meta_mismatch_users": [],
+   "nonfinite_users": [],
+   "instant": {
+    "pct": 0.0007,
+    "ci": [
+     -0.0055,
+     0.0068
+    ],
+    "continued_logloss": 0.279765,
+    "start_logloss": 0.279763,
+    "passes_bar": false
+   },
+   "curve": {
+    "pct": -0.0003,
+    "ci": [
+     -0.0003,
+     -0.0002
+    ],
+    "continued_logloss": 0.491283,
+    "start_logloss": 0.491284,
+    "passes_bar": false
+   },
+   "pair": "tiny-rel",
+   "model": "six-layer Tiny Instant-Only (SM130)",
+   "set": "732",
+   "format": "T24",
+   "like_for_like": "like-for-like: start rows from SM148; SM189's smoke T24 stock rows equal SM148's on 3 users"
+  }
+ ],
+ "missing": [
+  "six-layer Tiny Instant-Only with session inputs (SM183), decisive users: start never scored (SM183 budget gate)",
+  "six-layer Tiny Instant-Only (SM130), decisive users: the continued model a-ctl was not scored there (SM189)",
+  "Small Instant-Only with session inputs (SM185): no continued model yet (SM195 arm io skipped)",
+  "six-layer Tiny two-head with session inputs (SM183): no continued model yet"
+ ],
+ "gate_per_pair": {
+  "small-th": true,
+  "tiny-io": false,
+  "tiny-rel": false
+ },
+ "launch_part2": true
+}
