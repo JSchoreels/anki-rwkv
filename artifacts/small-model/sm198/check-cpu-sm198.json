@@ -1,0 +1,171 @@
+{
+ "checks": {
+  "c1": {
+   "ok": true,
+   "seconds": 2,
+   "run_tree": {
+    "head": "cd22075923ab092adec4abf06cac141b235c0b1e",
+    "source_edits": false,
+    "fingerprint_now": "80b9adf3bf0e66ec3e1485f74afdfaff5733c17424328a7e79c4e3d0925908da"
+   },
+   "scorer_tree": {
+    "head": "05c20ad5",
+    "source_edits": false
+   },
+   "starting_models": {
+    "io": {
+     "git_commit": "cd22075923ab092adec4abf06cac141b235c0b1e",
+     "git_dirty": false,
+     "source_tree_sha256": "80b9adf3bf0e66ec3e1485f74afdfaff5733c17424328a7e79c4e3d0925908da",
+     "implementation_sha256": "4654d729cade8325867c0cd961c615dbad26e11d9889d4f81791edf9555c1009",
+     "status": "complete"
+    },
+    "th": {
+     "git_commit": "cd22075923ab092adec4abf06cac141b235c0b1e",
+     "git_dirty": false,
+     "source_tree_sha256": "80b9adf3bf0e66ec3e1485f74afdfaff5733c17424328a7e79c4e3d0925908da",
+     "implementation_sha256": "4654d729cade8325867c0cd961c615dbad26e11d9889d4f81791edf9555c1009",
+     "status": "complete"
+    }
+   },
+   "expected": {
+    "commit": "cd22075923ab092adec4abf06cac141b235c0b1e",
+    "fingerprint": "80b9adf3bf0e66ec3e1485f74afdfaff5733c17424328a7e79c4e3d0925908da",
+    "implementation": "4654d729cade8325867c0cd961c615dbad26e11d9889d4f81791edf9555c1009"
+   }
+  },
+  "c2": {
+   "ok": true,
+   "seconds": 0,
+   "pair_ok": true,
+   "folders": {
+    "sm198-big-io-pass": {
+     "ok": true,
+     "problems": [],
+     "users": 5001,
+     "reviews": 136797335,
+     "users_capped": 2133
+    },
+    "sm198-big-io-probe": {
+     "ok": true,
+     "problems": [],
+     "users": 40,
+     "reviews": 1064791,
+     "users_capped": 20
+    },
+    "sm198-big-th-pass": {
+     "ok": true,
+     "problems": [],
+     "users": 5001,
+     "reviews": 136797335,
+     "users_capped": 2133
+    },
+    "sm198-big-th-probe": {
+     "ok": true,
+     "problems": [],
+     "users": 40,
+     "reviews": 1064791,
+     "users_capped": 20
+    }
+   }
+  },
+  "c3": {
+   "ok": true,
+   "seconds": 0,
+   "pass_users": 5001,
+   "id_range": [
+    5000,
+    10000
+   ],
+   "set_732": 723,
+   "decisive_big": 765,
+   "overlap_pass_732": 0,
+   "overlap_pass_decisive": 0,
+   "overlap_732_decisive": 0
+  },
+  "c4": {
+   "ok": true,
+   "seconds": 26,
+   "io": {
+    "ok": true,
+    "exit": 0,
+    "committed": "sm188@f62a13a3:artifacts/small-model/sm188/gpu/sm188-rows-732.jsonl",
+    "label": "sm188-big-ses/w8+s8hx8@e2s-query",
+    "users": {
+     "2388": {
+      "ok": true,
+      "ahead": {
+       "size_equal": true,
+       "logloss_cpu": 0.12794,
+       "logloss_committed": 0.127942,
+       "abs_diff": 2.000000000002e-06
+      },
+      "instant": {
+       "size_equal": true,
+       "logloss_cpu": 0.069808,
+       "logloss_committed": 0.069808,
+       "abs_diff": 0.0
+      }
+     },
+     "4676": {
+      "ok": true,
+      "ahead": {
+       "size_equal": true,
+       "logloss_cpu": 0.061647,
+       "logloss_committed": 0.061649,
+       "abs_diff": 2.000000000002e-06
+      },
+      "instant": {
+       "size_equal": true,
+       "logloss_cpu": 0.038062,
+       "logloss_committed": 0.038063,
+       "abs_diff": 1.000000000001e-06
+      }
+     }
+    },
+    "seconds": 15
+   },
+   "th": {
+    "ok": true,
+    "exit": 0,
+    "committed": "sm187@45a8528a:artifacts/small-model/sm187/gpu/sm187-rows-732.jsonl",
+    "label": "sm187-big-ses/w8+s8hx8@e2s-query",
+    "users": {
+     "2388": {
+      "ok": true,
+      "ahead": {
+       "size_equal": true,
+       "logloss_cpu": 0.129306,
+       "logloss_committed": 0.129308,
+       "abs_diff": 2.000000000002e-06
+      },
+      "instant": {
+       "size_equal": true,
+       "logloss_cpu": 0.070887,
+       "logloss_committed": 0.070887,
+       "abs_diff": 0.0
+      }
+     },
+     "4676": {
+      "ok": true,
+      "ahead": {
+       "size_equal": true,
+       "logloss_cpu": 0.054454,
+       "logloss_committed": 0.054454,
+       "abs_diff": 0.0
+      },
+      "instant": {
+       "size_equal": true,
+       "logloss_cpu": 0.038367,
+       "logloss_committed": 0.038367,
+       "abs_diff": 0.0
+      }
+     }
+    },
+    "seconds": 11
+   }
+  }
+ },
+ "all_ok": true,
+ "seconds": 27
+}
