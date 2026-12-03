@@ -1,0 +1,458 @@
+{
+ "C0_tree": {
+  "run_tree_head": "a45887adb0f147a71fec0463a50afca48f6c9b3f",
+  "changed_since_sm195_run": [
+   "expertium/model/sm189_writeback.py",
+   "scripts/sm199_train.py"
+  ],
+  "run_tree_dirty": false,
+  "ok": true
+ },
+ "C1_defaults_sm195_path": {
+  "sm195": {
+   "tensors": 197,
+   "ok": true
+  },
+  "sm199": {
+   "tensors": 197,
+   "ok": true
+  },
+  "tensors": 197,
+  "same_keys": true,
+  "not_bitwise": [],
+  "grad_tensors": 194,
+  "ok": true
+ },
+ "C2_counts": {
+  "writer": 18424,
+  "writer_shared_part": 3352,
+  "writer_per_stream": {
+   "card": 5024,
+   "deck": 5024,
+   "note": 5024
+  },
+  "five": 166100,
+  "six": 185825,
+  "a_total": 184524,
+  "c_total": 204249,
+  "layer_steps_five": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ]
+  ],
+  "layer_steps_six": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "source_step_five": 4,
+  "source_step_six": 4,
+  "written_steps_five": [
+   0,
+   1,
+   2
+  ],
+  "written_steps_six": [
+   0,
+   1,
+   2
+  ],
+  "init": {
+   "card": {
+    "W_g_bias": [
+     -2.5
+    ],
+    "W_g_weight_zero": true,
+    "W_v_scale_bias": [
+     -1.0
+    ],
+    "W_v_scale_weight_zero": true,
+    "W_a_zero_weight_bias": true,
+    "W_v_bias_zero": true,
+    "W_v_weight_std": 0.0792,
+    "stream_bias_zero": true
+   },
+   "deck": {
+    "W_g_bias": [
+     -3.0
+    ],
+    "W_g_weight_zero": true,
+    "W_v_scale_bias": [
+     -1.0
+    ],
+    "W_v_scale_weight_zero": true,
+    "W_a_zero_weight_bias": true,
+    "W_v_bias_zero": true,
+    "W_v_weight_std": 0.0815,
+    "stream_bias_zero": true
+   },
+   "note": {
+    "W_g_bias": [
+     -3.0
+    ],
+    "W_g_weight_zero": true,
+    "W_v_scale_bias": [
+     -1.0
+    ],
+    "W_v_scale_weight_zero": true,
+    "W_a_zero_weight_bias": true,
+    "W_v_bias_zero": true,
+    "W_v_weight_std": 0.0804,
+    "stream_bias_zero": true
+   }
+  },
+  "ok": true
+ },
+ "C3_formulas": {
+  "max_abs_per_stream": {
+   "card": 2.384185791015625e-07,
+   "deck": 1.9371509552001953e-07,
+   "note": 2.1606683731079102e-07
+  },
+  "write_step_max_abs": 4.76837158203125e-07,
+  "ok": true
+ },
+ "C4_zero_gate": {
+  "user": 2388,
+  "reviews": 1200,
+  "w64-c1-d1p1u1": {
+   "off_equals_stock_bitwise": true,
+   "zero_gate_equals_stock_bitwise": true,
+   "gradients": 137,
+   "gradient_keys_same": true,
+   "gradients_not_bitwise": [],
+   "gradients_max_abs": 0.0,
+   "writes_change_logits_max_abs": 0.9709219932556152
+  },
+  "w64-c1-d2p1u1": {
+   "off_equals_stock_bitwise": true,
+   "zero_gate_equals_stock_bitwise": true,
+   "gradients": 162,
+   "gradient_keys_same": true,
+   "gradients_not_bitwise": [],
+   "gradients_max_abs": 0.0,
+   "writes_change_logits_max_abs": 0.9325778484344482
+  },
+  "ok": true
+ },
+ "C5_causality": {
+  "user": 2388,
+  "reviews": 1200,
+  "answer_rows": 1200,
+  "deck_note_answer_rows_equal_card": true,
+  "writes_change_logits_max_abs": 1.9164838790893555,
+  "gate_means": {
+   "a_mean_card": 0.25,
+   "a_mean_deck": 0.25,
+   "a_mean_note": 0.25
+  },
+  "future_perturbation_max_abs": 0.0,
+  "future_perturbation_changes_later_rows": 8.247669219970703,
+  "answer_to_own_query_max_abs": 0.0,
+  "answer_rows_checked": 6,
+  "ok": true
+ },
+ "C6_online": {
+  "init_2388": {
+   "reviews": 150,
+   "max_abs_vs_online": {
+    "K1": 0.5527453422546387,
+    "K3": 0.002336740493774414,
+    "K8": 1.9073486328125e-06
+   }
+  },
+  "init_4676": {
+   "reviews": 150,
+   "max_abs_vs_online": {
+    "K1": 0.7718029022216797,
+    "K3": 0.0016674995422363281,
+    "K8": 1.6689300537109375e-06
+   }
+  },
+  "raised_2388": {
+   "reviews": 150,
+   "max_abs_vs_online": {
+    "K1": 1.6317198276519775,
+    "K3": 0.02790224552154541,
+    "K8": 7.62939453125e-06
+   }
+  },
+  "raised_4676": {
+   "reviews": 150,
+   "max_abs_vs_online": {
+    "K1": 1.5959272384643555,
+    "K3": 0.07472038269042969,
+    "K8": 3.337860107421875e-06
+   }
+  },
+  "ok": true
+ },
+ "C7_scorer": {
+  "runs": {
+   "five_stock": {
+    "exit": 0,
+    "seconds": 7,
+    "users": {
+     "2388": [
+      0.07359,
+      0.0822376877296972,
+      166100
+     ],
+     "4676": [
+      0.039896,
+      0.06438057854446078,
+      166100
+     ]
+    },
+    "hook_line": null
+   },
+   "five_zero": {
+    "exit": 0,
+    "seconds": 9,
+    "users": {
+     "2388": [
+      0.07359,
+      0.0822376877296972,
+      166100
+     ],
+     "4676": [
+      0.039896,
+      0.06438057854446078,
+      166100
+     ]
+    },
+    "hook_line": "[small-model] SM189 {'sm189_writers': 'C:\\\\Users\\\\jonat\\\\workspace\\\\wt\\\\sm199\\\\work\\\\sm199-check\\\\writers-init.pth', 'sm189_picard': 3, 'sm189_source': 'user_id:0', 'sm189_writer_weights': 'w8', 'sm189_zero_gate': True, 'sm189_writer_parameters': 18424, 'sm189_ported_from': 'Logiquo/anki-rwkv@08fc4c59c9d9f5f77ebe38ee16da482904cf547c (+ 5bfa2b741b40a354fde41a63440dda5dc4cfbff0)', 'sm199_writer': 'shared', 'sm199_streams': ['card', 'deck', 'note']}"
+   },
+   "five_init": {
+    "exit": 0,
+    "seconds": 9,
+    "users": {
+     "2388": [
+      0.074191,
+      0.08271584256004741,
+      166100
+     ],
+     "4676": [
+      0.040814,
+      0.06531234321836185,
+      166100
+     ]
+    },
+    "hook_line": "[small-model] SM189 {'sm189_writers': 'C:\\\\Users\\\\jonat\\\\workspace\\\\wt\\\\sm199\\\\work\\\\sm199-check\\\\writers-init.pth', 'sm189_picard': 3, 'sm189_source': 'user_id:0', 'sm189_writer_weights': 'w8', 'sm189_zero_gate': False, 'sm189_writer_parameters': 18424, 'sm189_ported_from': 'Logiquo/anki-rwkv@08fc4c59c9d9f5f77ebe38ee16da482904cf547c (+ 5bfa2b741b40a354fde41a63440dda5dc4cfbff0)', 'sm199_writer': 'shared', 'sm199_streams': ['card', 'deck', 'note']}"
+   },
+   "six_stock": {
+    "exit": 0,
+    "seconds": 5,
+    "users": {
+     "2388": [
+      0.072382,
+      0.08100831417637017,
+      185825
+     ],
+     "4676": [
+      0.039036,
+      0.06350570366868173,
+      185825
+     ]
+    },
+    "hook_line": null
+   },
+   "six_zero": {
+    "exit": 0,
+    "seconds": 10,
+    "users": {
+     "2388": [
+      0.072382,
+      0.08100831417637017,
+      185825
+     ],
+     "4676": [
+      0.039036,
+      0.06350570366868173,
+      185825
+     ]
+    },
+    "hook_line": "[small-model] SM189 {'sm189_writers': 'C:\\\\Users\\\\jonat\\\\workspace\\\\wt\\\\sm199\\\\work\\\\sm199-check\\\\writers-init.pth', 'sm189_picard': 3, 'sm189_source': 'user_id:0', 'sm189_writer_weights': 'w8', 'sm189_zero_gate': True, 'sm189_writer_parameters': 18424, 'sm189_ported_from': 'Logiquo/anki-rwkv@08fc4c59c9d9f5f77ebe38ee16da482904cf547c (+ 5bfa2b741b40a354fde41a63440dda5dc4cfbff0)', 'sm199_writer': 'shared', 'sm199_streams': ['card', 'deck', 'note']}"
+   }
+  },
+  "five_zero_vs_stock": 0.0,
+  "six_zero_vs_stock": 0.0,
+  "five_writers_live": 0.0009317646739010754,
+  "parameters": {
+   "five_stock": [
+    166100
+   ],
+   "five_zero": [
+    166100
+   ],
+   "five_init": [
+    166100
+   ],
+   "six_stock": [
+    185825
+   ],
+   "six_zero": [
+    185825
+   ]
+  },
+  "ok": true
+ },
+ "C8_trainer": {
+  "a": {
+   "exit": 0,
+   "seconds": 12,
+   "status": "smoke",
+   "users": 1,
+   "steps": 1,
+   "reviews": 1200,
+   "trunk_parameters": 166100,
+   "writer_parameters": 18424,
+   "arch": "w64-c1-d1p1u1",
+   "writer": "shared24",
+   "streams": [
+    "card",
+    "deck",
+    "note"
+   ],
+   "optimizer_groups": {
+    "muon": [
+     73,
+     172800
+    ],
+    "adamw_decay": [
+     35,
+     4243
+    ],
+    "adamw_nodecay": [
+     112,
+     7481
+    ]
+   },
+   "writer_gate_means_last_window": {
+    "a_mean_card": 0.037929,
+    "a_mean_deck": 0.023713,
+    "a_mean_note": 0.023713
+   },
+   "nonfinite_users": 0,
+   "ce": [
+    1.11863
+   ],
+   "ok": true
+  },
+  "b": {
+   "exit": 0,
+   "seconds": 7,
+   "status": "smoke",
+   "users": 1,
+   "steps": 1,
+   "reviews": 1200,
+   "trunk_parameters": 185825,
+   "writer_parameters": 0,
+   "arch": "w64-c1-d2p1u1",
+   "writer": "none",
+   "streams": [],
+   "optimizer_groups": {
+    "muon": [
+     74,
+     174080
+    ],
+    "adamw_decay": [
+     40,
+     4822
+    ],
+    "adamw_nodecay": [
+     96,
+     6923
+    ]
+   },
+   "writer_gate_means_last_window": {},
+   "nonfinite_users": 0,
+   "ce": [
+    1.11863
+   ],
+   "ok": true
+  },
+  "c": {
+   "exit": 0,
+   "seconds": 12,
+   "status": "smoke",
+   "users": 1,
+   "steps": 1,
+   "reviews": 1200,
+   "trunk_parameters": 185825,
+   "writer_parameters": 18424,
+   "arch": "w64-c1-d2p1u1",
+   "writer": "shared24",
+   "streams": [
+    "card",
+    "deck",
+    "note"
+   ],
+   "optimizer_groups": {
+    "muon": [
+     85,
+     190976
+    ],
+    "adamw_decay": [
+     40,
+     4822
+    ],
+    "adamw_nodecay": [
+     125,
+     8451
+    ]
+   },
+   "writer_gate_means_last_window": {
+    "a_mean_card": 0.037929,
+    "a_mean_deck": 0.023713,
+    "a_mean_note": 0.023713
+   },
+   "nonfinite_users": 0,
+   "ce": [
+    1.11863
+   ],
+   "ok": true
+  },
+  "ok": true
+ },
+ "all_ok": true,
+ "seconds": 170
+}
