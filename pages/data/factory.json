@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-03T06:27:13+01:00",
- "updated": "2026-12-03 06:27",
- "material": "dc711eccff96b949",
- "summary": "running 002088",
+ "generated_at": "2026-12-03T07:30:50+01:00",
+ "updated": "2026-12-03 07:30",
+ "material": "a6cdadc3cc2a36ec",
+ "summary": "running 002089, finished 002088",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "One extra training pass (SM197): the next-family candidates with session inputs, continued by one pass of the write-back test&rsquo;s control recipe (SM189: 5,000 of their own training users, hard labels, about 40-70 minutes), against their starting checkpoints. From committed rows: Small two-head with session inputs (SM185) &minus;0.167% instant on the 732 set, &minus;0.155% on decisive users, &minus;0.165% at F6, curve unchanged; six-layer Tiny Instant-Only with session inputs (SM183) &minus;0.151%; the release Tiny (SM130) nothing (&minus;0.001%), so the session-input models look under-trained after one cool-down. Now run on Small Instant-Only with session inputs (SM185) and Tiny two-head with session inputs (SM183)",
-   "id": "SM197, ticket 002088",
+   "id": "SM197, ticket 002089",
    "kind": "gpu",
    "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at the shipped format, curve not worse for two-head models: then the next family ships the extra-pass versions",
    "why": "",
-   "job": "One extra pass on the next-family candidates (SM197): train sm197-sio-ctl (w64, loss instant, session inputs, SM189&#x27;s recipe without writers, 5,000 gate users, max 40960 reviews)",
+   "job": "One extra pass on the next-family candidates (SM197): scoring sio-ctl at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
    "linked": true,
    "track": "small model",
-   "ticket": "002088-sm197",
-   "started": "06:25",
-   "elapsed": "0:01",
+   "ticket": "002089-sm197",
+   "started": "07:30",
+   "elapsed": "0:00",
    "progress": null,
-   "eta": "~07:45"
+   "eta": "~07:50"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002088-sm197",
+   "id": "SM197",
+   "what": "One extra pass on the next-family candidates (SM197): train sm197-sio-ctl (w64, loss instant, session inputs, SM189&#x27;s recipe without writers, 5,000 gate users, max 40960 reviews)",
+   "ended": "07:30",
+   "date": "12-03",
+   "exit": 0,
+   "ran": "1:04"
+  },
+  {
    "ticket": "002087-sm197",
    "id": "SM197",
    "what": "One extra pass on the next-family candidates (SM197): GPU smoke (training memory of both controls on the longest gate user, committed starting rows reproduced)",
@@ -733,15 +742,6 @@
    "date": "12-03",
    "exit": 0,
    "ran": "0:10"
-  },
-  {
-   "ticket": "002082-sm196",
-   "id": "SM196",
-   "what": "Donations data screen (SM196): train sm196-d-don (SM189 control recipe, six-layer, session base, seed 2025, 250 / 2500 slots, max 81920 reviews, plan 1)",
-   "ended": "05:30",
-   "date": "12-03",
-   "exit": 0,
-   "ran": "0:21"
   }
  ],
  "plan": [
@@ -812,8 +812,8 @@
    "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at the shipped format, curve not worse for two-head models: then the next family ships the extra-pass versions",
    "state": "running",
    "started_at": "2026-12-03T06:24:20+01:00",
-   "started": "06:25",
-   "ticket": "002088-sm197",
+   "started": "07:30",
+   "ticket": "002089-sm197",
    "ends_at": "2026-12-03T11:54:20+01:00"
   },
   {
