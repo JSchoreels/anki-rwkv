@@ -1,0 +1,341 @@
+{
+ "run_tree": "C:\\Users\\jonat\\workspace\\wt\\sm196-run",
+ "plan_sha256": "f7e55a0fbc7f37bfb51c926f2db179336a022e769cac7f63a65805ea7cfe74cd",
+ "C0": {
+  "run_head": "59e9cc574be15e320b1e3e1accddabb820a00991",
+  "run_dirty": "",
+  "diff_vs_sm194": "scripts/sm189_train.py",
+  "sm189_head": "37b5561bce242e1eecec0bb0b1b01263a087b2db",
+  "sm189_dirty": "",
+  "base_sha_ok": true,
+  "ok": true
+ },
+ "C1": {
+  "per_item": {
+   "1862": {
+    "rows": 5171,
+    "width": 98,
+    "all_identical": true
+   },
+   "5944": {
+    "rows": 5251,
+    "width": 98,
+    "all_identical": true
+   },
+   "6810": {
+    "rows": 156775,
+    "width": 98,
+    "all_identical": true
+   }
+  },
+  "phase_lists_identical": true,
+  "phase_a_users": 250,
+  "phase_b_users": 2500,
+  "long_user_in_slots": false,
+  "ok": true
+ },
+ "C6": {
+  "ok": true,
+  "phase_a": 250,
+  "phase_b": 2500
+ },
+ "C4": {
+  "slots": 2500,
+  "reviews_a": 99603332,
+  "reviews_d": 99603332,
+  "phase_a_reviews_a": 9908581,
+  "phase_a_reviews_d": 9908581,
+  "trainer_reviews_expected": 109511913,
+  "slots_bad": 0,
+  "donors_distinct": true,
+  "ok": true
+ },
+ "C2": {
+  "slots": 24,
+  "widths": [
+   98
+  ],
+  "dtypes": [
+   "torch.float32"
+  ],
+  "same_fields": true,
+  "finite": true,
+  "n_equals_slot_reviews": true,
+  "columns_outside_widened_range": [],
+  "columns_differing_range": {
+   "19": {
+    "a": [
+     -1.367,
+     2.514
+    ],
+    "d": [
+     -1.367,
+     2.556
+    ]
+   },
+   "27": {
+    "a": [
+     -2.245,
+     2.674
+    ],
+    "d": [
+     -2.245,
+     2.791
+    ]
+   },
+   "91": {
+    "a": [
+     -1.0,
+     1.0
+    ],
+    "d": [
+     -1.0,
+     1.0
+    ]
+   },
+   "95": {
+    "a": [
+     -0.984,
+     0.994
+    ],
+    "d": [
+     -1.0,
+     0.998
+    ]
+   },
+   "97": {
+    "a": [
+     -0.984,
+     0.994
+    ],
+    "d": [
+     -1.0,
+     0.998
+    ]
+   }
+  },
+  "arm_a": {
+   "users": 24,
+   "rows": 955012,
+   "rating_share": [
+    0.198,
+    0.1688,
+    0.543,
+    0.0902
+   ],
+   "state_share": [
+    0.1894,
+    0.3157,
+    0.3901,
+    0.0894,
+    0.0154,
+    0.0,
+    0.0
+   ],
+   "deleted_card_share": 0.0,
+   "day_offset_span_median": 1034.0,
+   "duration_ms_q01_10_50_90_99": [
+    1000.0,
+    2486.0,
+    7916.0,
+    39085.0,
+    62129.1
+   ],
+   "duration_zero_share": 0.0002,
+   "duration_60s_plus_share": 0.0613,
+   "elapsed_days_q": [
+    0.0,
+    0.0,
+    2.0,
+    39.0,
+    372.0
+   ],
+   "first_review_share": 0.1944,
+   "elapsed_seconds_q": [
+    21.0,
+    211.0,
+    157175.0,
+    3374785.0,
+    32134210.0
+   ],
+   "session_columns_q": {
+    "sm179_gap": [
+     -0.322,
+     -0.322,
+     -0.318,
+     1.323,
+     6.48
+    ],
+    "sm179_n10": [
+     -2.765,
+     -1.632,
+     -0.167,
+     0.719,
+     1.286
+    ],
+    "sm179_n60": [
+     -2.987,
+     -1.588,
+     -0.235,
+     0.795,
+     1.475
+    ],
+    "sm179_sess_min": [
+     -2.245,
+     -1.628,
+     -0.083,
+     1.141,
+     1.927
+    ],
+    "sm179_sess_pos": [
+     -2.787,
+     -1.599,
+     -0.249,
+     0.846,
+     1.783
+    ],
+    "sm179_sess_again": [
+     -0.727,
+     -0.727,
+     -0.266,
+     1.582,
+     3.891
+    ]
+   }
+  },
+  "arm_d": {
+   "users": 24,
+   "rows": 955012,
+   "rating_share": [
+    0.1983,
+    0.1516,
+    0.6044,
+    0.0456
+   ],
+   "state_share": [
+    0.1122,
+    0.2337,
+    0.4956,
+    0.1498,
+    0.0088,
+    0.0,
+    0.0
+   ],
+   "deleted_card_share": 0.0,
+   "day_offset_span_median": 429.0,
+   "duration_ms_q01_10_50_90_99": [
+    1010.3,
+    2326.0,
+    6512.0,
+    29175.0,
+    60000.0
+   ],
+   "duration_zero_share": 0.0002,
+   "duration_60s_plus_share": 0.0373,
+   "elapsed_days_q": [
+    0.0,
+    0.0,
+    1.0,
+    21.0,
+    240.0
+   ],
+   "first_review_share": 0.1369,
+   "elapsed_seconds_q": [
+    11.0,
+    136.0,
+    109067.0,
+    1848948.0,
+    20740613.8
+   ],
+   "session_columns_q": {
+    "sm179_gap": [
+     -0.322,
+     -0.32,
+     -0.315,
+     1.404,
+     5.971
+    ],
+    "sm179_n10": [
+     -2.765,
+     -1.449,
+     -0.041,
+     0.866,
+     1.389
+    ],
+    "sm179_n60": [
+     -2.987,
+     -1.492,
+     -0.12,
+     0.831,
+     1.498
+    ],
+    "sm179_sess_min": [
+     -2.245,
+     -1.572,
+     -0.092,
+     1.023,
+     1.746
+    ],
+    "sm179_sess_pos": [
+     -2.787,
+     -1.497,
+     -0.155,
+     0.859,
+     1.468
+    ],
+    "sm179_sess_again": [
+     -0.727,
+     -0.727,
+     -0.266,
+     1.582,
+     3.891
+    ]
+   }
+  },
+  "ok": true
+ },
+ "C3": {
+  "selftest": {
+   "ok": true,
+   "leak": {
+    "triple": {
+     "2": 4
+    },
+    "n_triple": 4,
+    "n_control": 0,
+    "n_id": 5
+   },
+   "shifted_1s": {
+    "triple": {},
+    "n_triple": 0,
+    "n_control": 0,
+    "n_id": 0
+   },
+   "clean": {
+    "triple": {},
+    "n_triple": 0,
+    "n_control": 0,
+    "n_id": 0
+   }
+  },
+  "planned_donors_flagged_before_build": 0,
+  "built_rows_triple_matches": 0,
+  "built_rows_shifted_control_matches": 56,
+  "built_rows_answer_id_only_matches": 22703,
+  "donors_excluded": 576,
+  "evaluation_users": 1488,
+  "ok": true
+ },
+ "C5": {
+  "exit": 0,
+  "status": "smoke",
+  "steps": 2,
+  "reviews": 7840,
+  "slot_reviews": 3920,
+  "plan_sha_ok": true,
+  "user_log_rows": 2,
+  "ok": true
+ },
+ "all_ok": true,
+ "seconds": 257
+}
