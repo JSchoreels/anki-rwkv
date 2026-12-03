@@ -5,7 +5,7 @@
 <meta name="nav" content="hide">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campaign Client Integration</title>
-<meta name="description" content="Specification for Anki clients that want to join the Anki-RWKV data campaign: infrastructure, HTTP API, donation file, settings and user flow.">
+<meta name="description" content="Specification for Anki clients that want to join the Anki-RWKV data campaign: infrastructure, HTTP API, the review-history file, publication consent, settings and user flow.">
 <link rel="stylesheet" href="style.css">
 <style>
   .lede { max-width: 78ch; }
@@ -47,7 +47,7 @@
       <div>
         <p class="eyebrow"><a href="./">anki-rwkv</a> &middot; <a href="donations.html">data campaign</a> &middot; client integration</p>
         <h1>Joining the data campaign from your client</h1>
-        <p class="lede">For developers of Anki clients (AnkiDroid, other forks) who want to offer the Anki-RWKV data campaign. It describes the infrastructure, the HTTP API, the donation file, the settings to keep and the user flow. FSRS Helper and the Anki-RWKV build of Anki implement it today.</p>
+        <p class="lede">For developers of Anki clients (AnkiDroid, other forks) who want to offer the Anki-RWKV data campaign. It describes the infrastructure, the HTTP API, the review-history file, the publication consent, the settings to keep and the user flow. FSRS Helper and the Anki-RWKV build of Anki implement it today, with consent text <code>dx-consent-v4</code>.</p>
       </div>
       <button id="theme" class="btn" type="button" aria-label="Toggle light and dark theme">Theme</button>
     </div>
@@ -74,16 +74,16 @@
   <section class="panel" id="infra">
     <div class="panel-head"><h2>1. Infrastructure</h2></div>
     <div class="flow">
-      <div class="box"><b>Your client</b><span>Builds a filtered, media-free <code>.colpkg</code> and uploads it. No account or login.</span></div>
+      <div class="box"><b>Your client</b><span>Builds a filtered review-history file with no card text or media (Anki's research export, or a <code>.colpkg</code>) and uploads it. No account or login.</span></div>
       <div class="box"><b>Campaign page</b><span>GitHub Pages. Says whether the campaign runs, and publishes the totals.</span></div>
-      <div class="box"><b>Upload broker</b><span>Cloudflare Worker. Issues Dropbox upload links and relays large files. Holds the Dropbox credentials.</span></div>
+      <div class="box"><b>Upload broker</b><span>Cloudflare Worker. Issues Dropbox upload links, relays large files and records each upload's publication answer. Holds the Dropbox credentials.</span></div>
       <div class="box"><b>Dropbox</b><span>Stores each donation in the campaign folder and returns a content hash as the receipt.</span></div>
     </div>
     <ul>
       <li><b>Campaign page:</b> <code>https://jschoreels.github.io/anki-rwkv/donations.html</code>, with totals in <code>data/donations.json</code>.</li>
       <li><b>Broker:</b> <code>https://anki-rwkv-donations.jonathan-schoreels.workers.dev/v1/</code>. Clients never see Dropbox credentials.</li>
       <li><b>Files up to 150 MB</b> go straight from the client to Dropbox through a single-use link. <b>Larger files</b> go through the broker in 8 MiB chunks.</li>
-      <li>Dropbox names each file <code>anki-&lt;donor ID&gt;-&lt;UTC time&gt;.colpkg</code> (or <code>.revlog</code>, see <a href="#file-format">File format</a>), so donations from one collection are grouped and never overwrite each other.</li>
+      <li>Dropbox names each file <code>anki-&lt;donor ID&gt;-&lt;UTC time&gt;.revlog</code> or <code>.colpkg</code> (see <a href="#file-format">File format</a>). Every upload gets its own file, so donations from one collection are grouped and never overwrite each other.</li>
     </ul>
   </section>
 
@@ -101,8 +101,8 @@
     <ul>
       <li>A random lowercase UUIDv4, kept in the <b>synced collection config</b> under <code>donationCampaignCollectionId</code>.</li>
       <li>Read it before each upload. If it's missing or not a valid UUIDv4, create one and save it. It then syncs, so a user's phone and desktop donate under the same ID.</li>
-      <li>Let the donor see their ID once it exists (the Anki-RWKV build shows it in the invitation and in <i>Preferences &rsaquo; Syncing</i>, with a Copy button), and tell them to quote it when they ask the campaign to withdraw or delete their uploaded data. Contact details are on the <a href="donate.html#contact">donation page</a>. Don't create an ID just to display it.</li>
-      <li>Send it as <code>X-Collection-ID</code> on the broker requests that start an upload, and write it into the donation file's config (see section 5).</li>
+      <li>Let the donor see their ID once it exists as <i>Your campaign ID</i>, with a Copy button (FSRS Helper and the Anki-RWKV build show it in the invitation; the Anki-RWKV build also in <i>Preferences &rsaquo; Syncing</i> for monthly donors). Tell them to quote it when they ask the campaign to withdraw or delete their uploaded data: they DM <b>@SoundJona</b> on Discord (<a href="donate.html#contact">contact details</a>). Don't create an ID just to display it.</li>
+      <li>Send it as <code>X-Collection-ID</code> on the broker requests that start an upload. The broker files each upload, and its publication answer, under this ID. A <code>.colpkg</code> also carries it in its config (section 5); a <code>.revlog</code> has no place for it, so the header is its only record.</li>
     </ul>
   </section>
 
@@ -116,28 +116,29 @@
       <li>Both headers are optional, need no registration and are only logged, so uploads can be traced back to a client and version.</li>
     </ul>
 
-    <h3>Public sharing consent</h3>
+    <h3 id="public-sharing">Publication consent</h3>
     <ul>
-      <li>Send <code>X-Campaign-Public-Sharing: yes</code> or <code>X-Campaign-Public-Sharing: no</code> on <code>upload-link</code> and <code>upload-session</code>, together with <code>X-Collection-ID</code>. It records whether the donor allows the campaign to publish their uploaded data as an open dataset that anyone can download and reuse, not only researchers. Send the donor's saved choice on every upload, manual or automatic.</li>
+      <li>Send <code>X-Campaign-Public-Sharing: yes</code> or <code>X-Campaign-Public-Sharing: no</code> on <code>upload-link</code> and <code>upload-session</code>, together with <code>X-Collection-ID</code> and <code>X-Campaign-Consent-Text</code>. It answers, for <b>this upload only</b>, whether the donor allows the campaign to publish its review history and scheduling structure in a public dataset that anyone can download and reuse, under the MIT License.</li>
+      <li>Send <code>yes</code> only when the donor ticked the publication checkbox under the wording your client shows now (the consent text version below). Send <code>no</code> in every other case, including a tick stored for older wording. This applies to manual and automatic uploads alike.</li>
       <li>The value must be exactly <code>yes</code> or <code>no</code>. Any other value, including a different case or an empty value, is rejected with HTTP 400 and <code>{"error": "Invalid public sharing flag"}</code>.</li>
-      <li>The header is optional. A request without it, which is what clients that predate the option send, counts as <b>not consented</b>.</li>
-      <li>The broker records the answer per upload, together with the file it names. Each file's own answer decides for that file only: a later <code>yes</code> never covers files uploaded without the header or with <code>no</code>, and a <code>no</code> does not withdraw earlier files. A donor who wants earlier uploads withdrawn asks by DM.</li>
+      <li>The header is optional. A request without it, which is what clients that predate the option send, counts as <b>not consented</b>. Files sent through the Dropbox file request have no answer, so they are never published.</li>
+      <li>The broker records one consent entry per request, with the consent text version and the Dropbox file the request was given. This record is the proof of consent and is kept after the 90-day request log is pruned. Each file's own answer decides for that file only: a later <code>yes</code> never covers files uploaded without the header or with <code>no</code>, and a <code>no</code> does not withdraw earlier files. A donor who wants uploads they already allowed withdrawn DMs <b>@SoundJona</b> with their campaign ID; those uploads are then left out of future releases.</li>
     </ul>
 
-    <h3>Consent text version</h3>
+    <h3 id="consent-text">Consent text version</h3>
     <ul>
-      <li>Send <code>X-Campaign-Consent-Text: &lt;version id&gt;</code> on <code>upload-link</code> and <code>upload-session</code> (not on <code>upload-chunk</code>), next to <code>X-Campaign-Public-Sharing</code>. It names the version of the consent wording the donor saw when they answered. The first value is <code>dx-consent-v1</code>.</li>
+      <li>Send <code>X-Campaign-Consent-Text: &lt;version id&gt;</code> on <code>upload-link</code> and <code>upload-session</code> (not on <code>upload-chunk</code>), next to <code>X-Campaign-Public-Sharing</code>, ticked or not. It names the version of the publication wording the donor saw. The current value is <code>dx-consent-v4</code>; <code>dx-consent-v1</code> to <code>v3</code> named earlier wordings; a tick given under them no longer counts.</li>
       <li>The value is 1 to 32 characters from <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>.</code>, <code>_</code> and <code>-</code>. Anything else, including an empty value, is rejected with HTTP 400 and <code>{"error": "Invalid consent text version"}</code>.</li>
       <li>The header is optional. A request without it, which is what older clients send, has an unknown wording.</li>
-      <li>The broker stores the version with the donor's answer and records a new entry when the answer <b>or</b> the version changes. A <code>yes</code> given for older wording is therefore not treated as a <code>yes</code> for newer wording.</li>
-      <li>Your client must show wording that matches the version it sends, and must send a new version whenever it changes that wording. A client that shows different wording from <code>dx-consent-v1</code> must use its own distinct version id, agreed with the campaign owner (<a href="donate.html#contact">contact details</a>). Don't make up ids.</li>
-      <li>The exact <code>dx-consent-v1</code> wording is this label and help text, in English:
-        <div class="note"><b>Allow my shared data to be published as an open dataset</b><br>Optional. If checked, the campaign may publish your uploaded data (cards, review history and the fields you chose to share) as an open dataset that anyone can download and reuse, including researchers. Uploads never include tags, deck or preset names, add-on data or media. Be careful with the fields you share: private conversations or personal information they contain would be published too. You can withdraw at any time: we then leave your data out of future releases, but copies others have already downloaded are outside our control.</div></li>
+      <li>The broker stores the version with each answer. A <code>yes</code> given under older wording is therefore never treated as a <code>yes</code> under newer wording: the donor must tick the box again.</li>
+      <li>Your client must show wording that matches the version it sends, and must send a new version whenever it changes that wording. A client that shows different wording from <code>dx-consent-v4</code> (other than a faithful translation) must use its own distinct version id, agreed with the campaign owner (<a href="donate.html#contact">contact details</a>). Don't make up ids.</li>
+      <li>The exact <code>dx-consent-v4</code> wording is this label and help text, in English. Show the help text in full under the checkbox, not behind a link:
+        <div class="note"><b>Also publish my review history in a public dataset</b><br>Optional. Without this box, your uploads are used only to train models and are never shared. If you tick it, the campaign may publish the review history and scheduling structure of your uploads in a public dataset that anyone can download and reuse, under the MIT License. The published copy follows the campaign&rsquo;s revlog-only rules: it keeps your reviews and each card&rsquo;s scheduling data, but no card or field text, tags, names of decks, presets, note types, fields or templates, and no media. A history of review times can still identify you to someone who has your own Anki statistics, such as a screenshot of your review heatmap. Published releases are permanent. Your choice applies to each upload: leaving the box unticked keeps that upload out of the public dataset and does not change your earlier uploads. To withdraw uploads you already allowed, DM @SoundJona on Discord with your campaign ID: they are then left out of future releases, but copies already downloaded can&rsquo;t be recalled. You must be 13 or older, or have a parent&rsquo;s permission. The campaign is run by @SoundJona; contact details are on the campaign page.</div></li>
     </ul>
 
     <h3 id="file-format">File format</h3>
     <ul>
-      <li>Instead of the <code>.colpkg</code> described in section 5, a client may upload Anki's research dataset export (<code>.revlog</code>, protobuf <code>anki.stats.Dataset</code>: review logs, cards, decks, no text). Send <code>X-Campaign-Format: revlog</code> on <code>upload-link</code> and <code>upload-session</code> (not on <code>upload-chunk</code>) so the file is named <code>anki-&lt;donor ID&gt;-&lt;UTC time&gt;.revlog</code>.</li>
+      <li>Two formats are accepted (section 5): Anki's research dataset export (<code>.revlog</code>), which FSRS Helper sends, and a collection package (<code>.colpkg</code>), which the Anki-RWKV build sends. Send <code>X-Campaign-Format: revlog</code> or <code>X-Campaign-Format: colpkg</code> on <code>upload-link</code> and <code>upload-session</code> (not on <code>upload-chunk</code>); it sets the file's extension.</li>
       <li>The value must be exactly <code>colpkg</code> or <code>revlog</code>. Any other value, including a different case or an empty value, is rejected with HTTP 400 and <code>{"error": "Invalid file format"}</code>.</li>
       <li>The header is optional. A request without it is a <code>.colpkg</code> upload.</li>
     </ul>
@@ -145,7 +146,7 @@
     <h3>Files up to 150 MB</h3>
     <div class="tbl"><table>
       <tr><th>Request</th><th>Headers and body</th><th>Reply</th></tr>
-      <tr><td><code>POST /v1/upload-link</code></td><td><code>X-Collection-ID: &lt;donor ID&gt;</code>. Optional: <code>X-Campaign-Public-Sharing</code>, <code>X-Campaign-Consent-Text</code> and <code>X-Campaign-Format</code>. Empty body.</td><td><code>{"link": "https://content.dropboxapi.com/apitul/1/…"}</code>. The link can be used once, within 15 minutes.</td></tr>
+      <tr><td><code>POST /v1/upload-link</code></td><td><code>X-Collection-ID: &lt;donor ID&gt;</code>, <code>X-Campaign-Public-Sharing</code>, <code>X-Campaign-Consent-Text</code> and <code>X-Campaign-Format</code> (all optional for the broker, expected from every current client). Empty body.</td><td><code>{"link": "https://content.dropboxapi.com/apitul/1/…"}</code>. The link can be used once, within 15 minutes.</td></tr>
       <tr><td><code>POST &lt;link&gt;</code></td><td><code>Content-Type: application/octet-stream</code>. The whole file as the body.</td><td>Dropbox's JSON, with <code>content-hash</code>.</td></tr>
     </table></div>
     <p>Check that the link starts with <code>https://content.dropboxapi.com/apitul/1/</code>. Request a new link for every attempt, since a failed link may already be used up.</p>
@@ -153,7 +154,7 @@
     <h3>Files over 150 MB</h3>
     <div class="tbl"><table>
       <tr><th>Request</th><th>Headers and body</th><th>Reply</th></tr>
-      <tr><td><code>POST /v1/upload-session</code></td><td><code>X-Collection-ID</code>, and <code>X-Upload-Size: &lt;bytes&gt;</code>. Optional: <code>X-Campaign-Public-Sharing</code>, <code>X-Campaign-Consent-Text</code> and <code>X-Campaign-Format</code>. Empty body.</td><td><code>{"session": "&lt;token&gt;", "offset": 0, "chunk_size": 8388608}</code></td></tr>
+      <tr><td><code>POST /v1/upload-session</code></td><td><code>X-Collection-ID</code> and <code>X-Upload-Size: &lt;bytes&gt;</code>, plus <code>X-Campaign-Public-Sharing</code>, <code>X-Campaign-Consent-Text</code> and <code>X-Campaign-Format</code> as above. Empty body.</td><td><code>{"session": "&lt;token&gt;", "offset": 0, "chunk_size": 8388608}</code></td></tr>
       <tr><td><code>POST /v1/upload-chunk</code></td><td><code>Authorization: Bearer &lt;session&gt;</code> and <code>Content-Type: application/octet-stream</code>. The body is the bytes from <code>offset</code>, of length <code>min(chunk_size, size − offset)</code>; <code>Content-Length</code> must match exactly.</td><td>Not the last chunk: a new <code>{"session", "offset", "chunk_size"}</code>. Last chunk: <code>{"content-hash": "…"}</code>.</td></tr>
     </table></div>
     <ul>
@@ -179,21 +180,30 @@
 
   <section class="panel" id="file">
     <div class="panel-head"><h2>5. The donation file</h2></div>
-    <p>A modern collection package (<code>.colpkg</code>, not the legacy format) without media. Build it as a <b>new, empty collection</b> and copy the selected rows into it. Don't copy the collection and then delete from the copy: deleted text can survive in free SQLite pages, sort caches and config.</p>
+    <p>The campaign collects <b>review history only</b>: grades, intervals and answer times, and the structure scheduling needs (which cards belong to which note, deck and preset). It never keeps card text. Most decks are written by someone else, such as shared or commercial decks, so donors usually can't give the campaign the right to use their text (<a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/issues/667" target="_blank" rel="noopener">fsrs4anki-helper#667</a>). Upload one of the two formats below, without media. On arrival, the campaign converts every file to its revlog-only rules, which also drop any names a <code>.colpkg</code> still holds.</p>
 
     <h3>Which cards</h3>
     <ul>
       <li>A card is included when its <b>home deck</b> (<code>odid</code> if the card is in a filtered deck, else <code>did</code>) is selected <b>and</b> its note type is included.</li>
-      <li>Copy those cards, their notes and the <b>full review log</b> of each card.</li>
+      <li>Include those cards and the <b>full review log</b> of each card.</li>
     </ul>
 
-    <h3>What is kept, changed or removed</h3>
+    <h3>Option A: research dataset export (<code>.revlog</code>)</h3>
+    <ul>
+      <li>Anki's <code>Collection.export_dataset_for_research</code> (Anki 24.11 and later) writes a protobuf <code>anki.stats.Dataset</code>: graded and manual review log entries (grade, interval, previous interval, ease, answer time, review kind); for each card its ID, note ID and home deck (and, from Anki 26.11, its note type ID and card template number); for each deck its ID, parent deck and preset ID; and the time the next day starts. It holds no note text, templates, names, tags, card scheduling state or media.</li>
+      <li>Filter it to the cards selected above, their review log entries, and the decks they use plus those decks' parents.</li>
+      <li>The donor ID is not written into the file; it travels as <code>X-Collection-ID</code>. Send <code>X-Campaign-Format: revlog</code>.</li>
+      <li>This is the simplest option, and the one FSRS Helper uses.</li>
+    </ul>
+
+    <h3>Option B: collection package (<code>.colpkg</code>)</h3>
+    <p>A modern collection package (not the legacy format) without media, sent with <code>X-Campaign-Format: colpkg</code>. It also keeps each card's scheduling state, preset options and day settings. Build it as a <b>new, empty collection</b> and copy the selected rows into it. Don't copy the collection and then delete from the copy: deleted text can survive in free SQLite pages, sort caches and config.</p>
     <div class="tbl"><table>
       <tr><th>Item</th><th>Rule</th></tr>
-      <tr><td>Notes</td><td>The GUID becomes the note ID as text. Fields not selected are emptied. Tags are emptied. The sort field (<code>sfld</code>) and checksum (<code>csum</code>) are recomputed from the kept fields with Anki's HTML stripping that preserves media filenames; never copy the stored values. <code>flags</code> = 0 and <code>data</code> = empty.</td></tr>
+      <tr><td>Notes</td><td>The notes of the included cards. The GUID becomes the note ID as text. <b>Every field is emptied</b>, whatever the donor chose in earlier versions. The sort field (<code>sfld</code>) is empty and the checksum (<code>csum</code>) is that of an empty field; never copy the stored values, which can still hold text. Tags are emptied, <code>flags</code> = 0 and <code>data</code> = empty.</td></tr>
       <tr><td>Cards</td><td>Scheduling columns are copied as they are. In <code>data</code>, keep only <code>pos</code> and <code>lrt</code> (integers) and <code>s</code>, <code>d</code>, <code>dr</code> and <code>decay</code> (numbers), re-encoded. Drop custom data (<code>cd</code>) and every other key.</td></tr>
       <tr><td>Review log</td><td>Every entry of the included cards, unchanged.</td></tr>
-      <tr><td>Note types</td><td>Names, fields and template names are kept. Field descriptions and add-on data are cleared. Templates not selected are reset to an empty config. If no template is selected, CSS and LaTeX header and footer are cleared. Add-on data on the note type is cleared.</td></tr>
+      <tr><td>Note types</td><td><b>Every card template is reset to an empty config</b> (no question or answer format). CSS and the LaTeX header and footer are cleared, and so are field descriptions and add-on data on fields, templates and the note type. Names of note types, fields and templates may stay (the Anki-RWKV build keeps them); the campaign removes them on arrival.</td></tr>
       <tr><td>Decks</td><td>The decks holding the included cards, plus their parent decks. Each level of a name becomes <code>Deck &lt;id&gt;</code>, so the tree is kept without names. Descriptions, filtered-deck searches and add-on data are cleared.</td></tr>
       <tr><td>Presets</td><td>The presets of those decks, renamed <code>Preset &lt;id&gt;</code>. Scheduling options are kept. The optimizer search and add-on data are cleared.</td></tr>
       <tr><td>Collection</td><td>Keep the creation time (<code>crt</code>) and <code>creationOffset</code>, and set <code>donationCampaignCollectionId</code>. Nothing else from the user's config.</td></tr>
@@ -217,27 +227,23 @@ group by home_deck_id, mid</pre>
     <div class="tbl"><table>
       <tr><th>Key</th><th>Value</th><th>Meaning</th></tr>
       <tr><td><code>donationCampaignDeckIds</code></td><td>sorted list of deck IDs</td><td>Selected home decks. Before the first save: all normal decks.</td></tr>
-      <tr><td><code>donationCampaignSharing</code></td><td>object, see below</td><td>Included note types and their selected fields and templates.</td></tr>
+      <tr><td><code>donationCampaignSharing</code></td><td>object, see below</td><td>Included note types.</td></tr>
       <tr><td><code>donationCampaignReminder</code></td><td>epoch seconds, or <code>null</code></td><td>When to invite or upload next. Missing = due now. <code>null</code> = "Don't remind me".</td></tr>
       <tr><td><code>donationCampaignAutomaticUpload</code></td><td><code>true</code> or missing</td><td>The user opted in to monthly automatic uploads. Off by default.</td></tr>
-      <tr><td><code>donationCampaignPublicSharing</code></td><td><code>true</code> or missing</td><td>The donor allows the campaign to publish their uploaded data as an open dataset. Opt-in: missing means no, and it is never pre-ticked for a donor who has not answered. Sent as <code>X-Campaign-Public-Sharing</code> on every upload (<code>yes</code> when <code>true</code>, else <code>no</code>).</td></tr>
+      <tr><td><code>donationCampaignPublicSharing</code></td><td>a consent text version (such as <code>"dx-consent-v4"</code>), or missing</td><td>The version of the wording under which the donor last ticked the publication checkbox; missing when they left it unticked. It counts as ticked <b>only</b> when it equals your client's current version: <code>true</code> (stored by earlier builds) or an older version means unticked, and the box is shown unticked. Opt-in: never pre-ticked for a donor who has not answered. Sent as <code>X-Campaign-Public-Sharing: yes</code> when it counts as ticked, else <code>no</code>.</td></tr>
+      <tr><td><code>donationCampaignConsentText</code></td><td>a consent text version, or missing</td><td>The version of the wording the donor last saw in the invitation and answered, ticked or not. Automatic uploads wait until it equals the current version (section 7). FSRS Helper keeps it; recommended for new clients.</td></tr>
       <tr><td><code>donationCampaignLargeUploadConsent</code></td><td><code>true</code> or missing</td><td>Automatic uploads may send files over 150 MB through the Cloudflare relay.</td></tr>
       <tr><td><code>donationCampaignLastReview</code></td><td>revlog ID</td><td>The newest review in the last successful upload. Remove it whenever the selection changes.</td></tr>
       <tr><td><code>donationCampaignFailedUploads</code></td><td>integer</td><td>Automatic uploads that failed in a row.</td></tr>
     </table></div>
-    <p>The consent text version is not a setting. It is fixed in the client build, together with the wording it goes with, and sent as <code>X-Campaign-Consent-Text</code> on every upload.</p>
+    <p>The current consent text version is not a setting. It is fixed in the client build, together with the wording it goes with, and sent as <code>X-Campaign-Consent-Text</code> on every upload. The profile only records which version the donor ticked and which they last saw.</p>
     <h3>Sharing format</h3>
 <pre>{
-  "&lt;note type ID&gt;": {
-    "include": true,
-    "flds":  ["id:&lt;field ID&gt;:&lt;field name&gt;", …],
-    "tmpls": ["id:&lt;template ID&gt;:&lt;template name&gt;", …]
-  }
+  "&lt;note type ID&gt;": { "include": true }
 }</pre>
     <ul>
-      <li>Use <code>name:&lt;name&gt;</code> for a field or template without an ID (created before Anki 23.10).</li>
-      <li>Before the first save, everything is included. After that, a new note type, field or template starts <b>unticked</b>, so nothing new is shared without the user's choice.</li>
-      <li>An included note type with no field selected still shares its cards' review history, with empty fields.</li>
+      <li>Before the first save, every note type is included. After that, a new note type starts <b>unticked</b>, so nothing new is shared without the user's choice. An entry without <code>include</code> predates that key and counts as included.</li>
+      <li>Earlier builds of the Anki-RWKV client also stored <code>flds</code> and <code>tmpls</code> (shared fields and templates). Ignore them: uploads never include card text or templates.</li>
     </ul>
   </section>
 
@@ -248,24 +254,25 @@ group by home_deck_id, mid</pre>
       <li>Once after the collection opens, and after the startup sync, if the reminder is due and the campaign is running (section 2). Show it on the main deck screen, not during study.</li>
       <li>Three choices:
         <ul>
-          <li><b>Upload</b>: starts an upload.</li>
+          <li><b>Upload</b> (FSRS Helper: "Upload my review history"): starts an upload.</li>
           <li><b>Later</b> (the default action, also used when the user closes the invitation): reminder = now + 1 day.</li>
           <li><b>Don't remind me</b>: reminder = <code>null</code>, and automatic uploads are turned off.</li>
         </ul>
       </li>
-      <li>The invitation shows a summary of what will be shared, a way to open the sharing preferences, a "How uploads work" note and the "Upload every month" opt-in, which is unticked unless the user already opted in, and, directly below it, the optional "Allow my shared data to be published as an open dataset" checkbox with its own short explanation. That checkbox is unticked unless the user already allowed it.</li>
+      <li>The invitation shows a "What you'll share" summary (section 8), a way to open the sharing preferences (decks and note types only), a "How uploads work" note, the "Automatically upload every month" opt-in, unticked unless the user already opted in, and, directly below it, the optional <b>Also publish my review history in a public dataset</b> checkbox with the full <code>dx-consent-v4</code> help text (section 4). That checkbox is unticked unless <code>donationCampaignPublicSharing</code> equals the current version. Below them, once a donor ID exists, <i>Your campaign ID</i> with a Copy button.</li>
     </ul>
     <h3>An upload</h3>
     <ol>
       <li>Set the reminder to now + 1 day (unless it is <code>null</code>), so a crash or failure is retried the next day.</li>
-      <li>Save the current deck and sharing choices and, when the upload was started from the invitation, the state of the public sharing checkbox (set <code>donationCampaignPublicSharing</code> when ticked, remove it when not). <b>Later</b> and <b>Don't remind me</b> store nothing. Then build the file and upload it (section 4); the saved choice is what the upload sends.</li>
-      <li>On success: reminder = now + 1 calendar month (unless it is <code>null</code> and the upload was manual). Save the newest revlog ID in <code>donationCampaignLastReview</code> if the selection didn't change during the upload. Clear the failure count. If the user ticked "Upload every month", set <code>donationCampaignAutomaticUpload</code> and <code>donationCampaignLargeUploadConsent</code>.</li>
+      <li>Save the current deck and note type choices. When the upload was started from the invitation, also save the donor's answer: set <code>donationCampaignPublicSharing</code> to the current consent text version when the box is ticked and remove it when not, and set <code>donationCampaignConsentText</code> to the current version. <b>Later</b> and <b>Don't remind me</b> store nothing. Then build the file and upload it (section 4); the saved answer is what the upload sends.</li>
+      <li>On success: reminder = now + 1 calendar month (unless it is <code>null</code> and the upload was manual). Save the newest revlog ID in <code>donationCampaignLastReview</code> if the selection didn't change during the upload. Clear the failure count. If the user ticked "Automatically upload every month", set <code>donationCampaignAutomaticUpload</code> and <code>donationCampaignLargeUploadConsent</code>.</li>
       <li>Cancel stops the upload at once. The reminder stays at tomorrow.</li>
     </ol>
     <h3>Monthly automatic uploads</h3>
     <ul>
-      <li>When the reminder is due and the user opted in, upload in the background with the saved choices, without asking. The saved public sharing choice is sent with these uploads as well.</li>
-      <li>Let monthly donors change the public sharing choice in the client's settings (the Anki-RWKV build adds it to <i>Preferences &rsaquo; Syncing</i> next to the monthly option), so they can allow or withdraw it without an invitation. Stopping the monthly uploads does not clear it.</li>
+      <li>When the reminder is due and the user opted in, upload in the background with the saved choices, without asking. The saved publication answer is sent with these uploads too: <code>yes</code> only while it equals the current version.</li>
+      <li>When a client release changes the publication wording (a new consent text version), pause automatic uploads until the donor has seen the invitation again, whatever they answered before. FSRS Helper does this by comparing <code>donationCampaignConsentText</code> with the current version. Never carry a tick over to new wording.</li>
+      <li>You may let monthly donors change the publication answer in the client's settings, with the full help text under the checkbox (the Anki-RWKV build adds it to <i>Preferences &rsaquo; Syncing</i> next to the monthly option). Unticking only affects later uploads; it never withdraws earlier ones. Stopping the monthly uploads does not clear it.</li>
       <li>If no review is newer than <code>donationCampaignLastReview</code>, skip the upload and set the reminder to one month later.</li>
       <li>If the file is over 150 MB and <code>donationCampaignLargeUploadConsent</code> isn't set, ask once before using the relay.</li>
       <li>A failure retries the next day. Tell the user only after 3 failures in a row.</li>
@@ -277,38 +284,49 @@ group by home_deck_id, mid</pre>
   <section class="panel" id="consent">
     <div class="panel-head"><h2>8. What users must be told</h2></div>
     <ul>
-      <li>What is shared: the cards and review history matching both their deck and note type choices, plus the fields and templates they choose. Tags, deck and preset names, and media are left out.</li>
+      <li><b>What is shared:</b> the review history (grades, intervals, answer times) of the cards that match both their deck and note type choices, with card, note, deck and preset IDs. Never note text, card templates, tags, media, or the names of decks or presets. If your <code>.colpkg</code> keeps note type, field or template names, say so, and that the campaign removes them on arrival.</li>
       <li>A random ID syncs with the collection so donations from their devices can be grouped.</li>
       <li>Dropbox delivers the file to the campaign. Files over 150 MB pass through the campaign's Cloudflare service.</li>
       <li>Automatic uploads use the saved choices without asking again, and can be turned off at any time.</li>
-      <li>For abuse handling, the campaign logs each upload request for 90 days: the client and version, the donor ID, the country and network, and a hashed IP address (never the IP itself).</li>
-      <li>The data is used to train models published under the MIT license. Unless the donor ticks the optional public sharing checkbox, the files themselves are never shared, and only totals are published.</li>
-      <li>The optional checkbox, worded as the <code>dx-consent-v1</code> label "Allow my shared data to be published as an open dataset" (the full wording is in section 4): if ticked, the campaign may publish the donor's uploaded data (cards, review history and the fields they chose to share) as an open dataset that anyone can download and reuse, including researchers. Say plainly that the dataset is open to anyone, not only to researchers. Warn the donor to be careful with the fields they share, because private conversations or personal information in them would be published too. Uploads never include tags, deck or preset names, add-on data or media. The donor can withdraw at any time: the campaign then leaves their data out of future releases, but copies others have already downloaded are outside the campaign's control. Show wording that matches the consent text version your client sends.</li>
-      <li>Never start an upload without the user's action or opt-in. Keep <b>Later</b> as the default button and the monthly opt-in and the public sharing opt-in unticked.</li>
+      <li>For abuse handling, the campaign logs each upload request for 90 days: the client and version, the donor ID, the country and network, and a hashed IP address (never the IP itself). As the record of consent, it also keeps the publication answer of each upload and the version of the wording shown; that record is not deleted after 90 days.</li>
+      <li>The data is used to train models published under the MIT License. Without the publication checkbox, uploads are used only to train models and are never shared; only totals are published.</li>
+      <li><b>The publication checkbox</b>, with the <code>dx-consent-v4</code> label and help text shown in full (section 4). It must convey, in this wording or a faithful translation:
+        <ul>
+          <li>it is optional and unticked by default;</li>
+          <li>if ticked, the review history and scheduling structure of the upload may be published in a public dataset that anyone can download and reuse, under the MIT License, without card or field text, tags, names or media;</li>
+          <li>a history of review times can still identify the donor to someone who has their own Anki statistics, such as a screenshot of their review heatmap;</li>
+          <li>published releases are permanent: copies already downloaded can't be recalled;</li>
+          <li>the answer applies to each upload: leaving the box unticked keeps that upload out and does not change earlier uploads;</li>
+          <li>to withdraw uploads already allowed, DM <b>@SoundJona</b> on Discord with the campaign ID; they are then left out of future releases;</li>
+          <li>the donor must be 13 or older, or have a parent's permission;</li>
+          <li>the campaign is run by <b>@SoundJona</b>, with contact details on the campaign page.</li>
+        </ul>
+      </li>
+      <li>Never start an upload without the user's action or opt-in. Keep <b>Later</b> as the default button, and the monthly opt-in and the publication checkbox unticked.</li>
     </ul>
-    <p>FSRS Helper's wording, with translations, is in <a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/locale/en_US.json">locale/en_US.json</a> (the <code>campaign-*</code> keys).</p>
+    <p>FSRS Helper's wording, with translations, is in <a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/854cd4aeaf1ef4d1492015696d3fe4f102922c91/locale/en_US.json">locale/en_US.json</a> (the <code>campaign-*</code> keys). The Anki-RWKV build's is in <a href="https://github.com/JSchoreels/anki/blob/5804573d5a24714fe7e059fe02dffd9f501e9b39/ftl/qt/qt-misc.ftl">ftl/qt/qt-misc.ftl</a> (the <code>qt-misc-campaign-*</code> keys). In both, the <code>campaign-public</code> and <code>campaign-public-help</code> strings hold the <code>dx-consent-v4</code> wording.</p>
   </section>
 
   <section class="panel" id="refs">
     <div class="panel-head"><h2>9. Reference implementations</h2></div>
+    <p>FSRS Helper at <a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/pull/665">fsrs4anki-helper#665</a> (commit <code>854cd4a</code>), the Anki-RWKV build at <code>5804573d5</code>, the broker at <code>5ca2012c</code>.</p>
     <div class="tbl"><table>
       <tr><th>Topic</th><th>FSRS Helper (Python)</th><th>Anki-RWKV build and broker</th></tr>
-      <tr><td>Campaign check and totals</td><td><a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/campaign/dialogs.py#L61-L107">dialogs.py L61–107</a></td><td></td></tr>
-      <tr><td>Invitation timing and buttons</td><td><a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/campaign/dialogs.py#L116-L285">dialogs.py L116–285</a></td><td></td></tr>
-      <tr><td>Donor ID</td><td><a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/campaign/export.py#L93-L100">export.py L93–100</a></td><td></td></tr>
-      <tr><td>Donation file</td><td><a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/campaign/export.py#L123-L453">export.py L123–453</a></td><td><a href="https://github.com/JSchoreels/anki/blob/3083f288fbfa03b35d61f2c53194bee4a3282eae/rslib/src/import_export/campaign.rs#L18-L272">campaign.rs L18–272</a>, <a href="https://github.com/JSchoreels/anki/blob/3083f288fbfa03b35d61f2c53194bee4a3282eae/proto/anki/import_export.proto#L41-L62">import_export.proto L41–62</a></td></tr>
-      <tr><td>Sharing choices and review counts</td><td><a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/campaign/sharing.py#L17-L172">sharing.py L17–172</a></td><td></td></tr>
-      <tr><td>Upload client</td><td><a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/campaign/upload.py#L318-L380">upload.py L318–380</a></td><td></td></tr>
-      <tr><td>Broker</td><td></td><td><a href="https://github.com/JSchoreels/anki-rwkv/blob/59bec8846ec3757e6eddafa41eda9ee3ee964d4c/donation-worker/worker.mjs">donation-worker/worker.mjs</a></td></tr>
-      <tr><td>Upload flow, reminders, monthly uploads</td><td><a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/campaign/transfer.py#L45-L297">transfer.py L45–297</a></td><td></td></tr>
+      <tr><td>Campaign check, invitation and publication checkbox</td><td><a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/854cd4aeaf1ef4d1492015696d3fe4f102922c91/campaign/dialogs.py">campaign/dialogs.py</a></td><td><a href="https://github.com/JSchoreels/anki/blob/5804573d5a24714fe7e059fe02dffd9f501e9b39/qt/aqt/donation_campaign.py">qt/aqt/donation_campaign.py</a></td></tr>
+      <tr><td>Donor ID and donation file</td><td><a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/854cd4aeaf1ef4d1492015696d3fe4f102922c91/campaign/export.py">campaign/export.py</a> (<code>.revlog</code>)</td><td><a href="https://github.com/JSchoreels/anki/blob/5804573d5a24714fe7e059fe02dffd9f501e9b39/rslib/src/import_export/campaign.rs">rslib/src/import_export/campaign.rs</a> (<code>.colpkg</code>)</td></tr>
+      <tr><td>Sharing choices and review counts</td><td><a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/854cd4aeaf1ef4d1492015696d3fe4f102922c91/campaign/sharing.py">campaign/sharing.py</a></td><td><a href="https://github.com/JSchoreels/anki/blob/5804573d5a24714fe7e059fe02dffd9f501e9b39/qt/aqt/donation_sharing.py">qt/aqt/donation_sharing.py</a></td></tr>
+      <tr><td>Upload client</td><td><a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/854cd4aeaf1ef4d1492015696d3fe4f102922c91/campaign/upload.py">campaign/upload.py</a></td><td><a href="https://github.com/JSchoreels/anki/blob/5804573d5a24714fe7e059fe02dffd9f501e9b39/qt/aqt/donation_transfer.py">qt/aqt/donation_transfer.py</a></td></tr>
+      <tr><td>Upload flow, reminders, monthly uploads</td><td><a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/854cd4aeaf1ef4d1492015696d3fe4f102922c91/campaign/transfer.py">campaign/transfer.py</a></td><td><a href="https://github.com/JSchoreels/anki/blob/5804573d5a24714fe7e059fe02dffd9f501e9b39/qt/aqt/donation_transfer.py">qt/aqt/donation_transfer.py</a></td></tr>
+      <tr><td>Broker</td><td></td><td><a href="https://github.com/JSchoreels/anki-rwkv/blob/5ca2012c69a2f7e30c9fb1fba5c1492a02e3b83c/donation-worker/worker.mjs">donation-worker/worker.mjs</a></td></tr>
     </table></div>
   </section>
 
   <section class="panel" id="testing">
     <div class="panel-head"><h2>10. Testing</h2></div>
     <ul>
-      <li>Every upload to the real broker lands in the campaign's dataset. Test the protocol against a local fake broker first; FSRS Helper's <a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/31cd5ca4afcd11d3d06a721c2d19999c7440f891/tests/test_campaign_upload.py">tests/test_campaign_upload.py</a> has one.</li>
-      <li>Check the privacy rules by exporting a collection with marker text in tags, deck names, unselected fields and card custom data, then reopening the <code>.colpkg</code> and checking that no marker is left.</li>
+      <li>Every upload to the real broker lands in the campaign's dataset. Test the protocol against a local fake broker first; FSRS Helper's <a href="https://github.com/open-spaced-repetition/fsrs4anki-helper/blob/854cd4aeaf1ef4d1492015696d3fe4f102922c91/tests/test_campaign_upload.py">tests/test_campaign_upload.py</a> has one.</li>
+      <li>Check that no card text leaves the device: put marker text in note fields, card templates, CSS, tags, deck and preset names and card custom data, export, then search the file for every marker. None may be left.</li>
+      <li>Check the publication answer: an unticked box, a stored <code>true</code> and a stored older version must all send <code>no</code>; only a tick under the current wording sends <code>yes</code>, always with your current <code>X-Campaign-Consent-Text</code>.</li>
       <li>Before your first real uploads, contact <b>@SoundJona</b> on Discord, so test donations can be told apart.</li>
     </ul>
   </section>
