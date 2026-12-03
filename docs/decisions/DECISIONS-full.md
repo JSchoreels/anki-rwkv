@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1203-05 - One extra training pass on Big (SM198): no go; next family keeps the existing Big models (Agent)
+
+- **Decision:** Big Instant-Only with session inputs (SM188) + pass: instant -0.000% [-0.006, +0.005] (732 set),
+  -0.001% (held-out users). Big two-head with session inputs (SM187) + pass: instant -0.008%, curve +0.069%
+  [+0.036, +0.110]: no go for both. Big was already converged; the extra pass is a Small and Tiny recipe only (SM197).
+- **Next:** the five-layer Tiny with a shared write-back screen (SM199) started 18:45 as queued.
+- **Undo:** none (a screen). Branch sm198.
+
 ### D-1203-04 - Logic's five-layer Tiny with a shared write-back: matched screen first (SM199 Option B) (Agent)
 
 - **Context:** the user shared Logic's EXP-016 diagram (Anki RWKV Discord): five layers (deck:1 removed) + one

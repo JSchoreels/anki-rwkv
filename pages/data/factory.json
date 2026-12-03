@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-03T18:45:55+01:00",
- "updated": "2026-12-03 18:45",
- "material": "4276b5a17afaf7e8",
+ "generated_at": "2026-12-03T18:47:27+01:00",
+ "updated": "2026-12-03 18:47",
+ "material": "7b5e12fd785ae625",
  "summary": "running 002128",
  "headline": [
   {
@@ -505,17 +505,17 @@
  },
  "now": [
   {
-   "what": "Five-layer Tiny with shared write-back (SM199): GPU smoke (writer arms&#x27; memory on the longest gate user at 81,920 / 40,960, 20-user speed probes, scorer zero gate = stock at REF and T24 on 3 users)",
-   "id": "002128-sm199",
-   "kind": "gpu-train",
-   "decides": "",
+   "what": "Five-layer Tiny with a shared write-back (SM199), suggested by Logic (Anki RWKV Discord): his EXP-016 removes deck:1 and adds one small shared writer (bottleneck 24, 18k parameters) that writes the upper layers&rsquo; context into the card, deck and note states (&minus;0.215% vs the frozen release Tiny in his run, 1.3k fewer parameters). Our matched screen: from scratch on the session-input base, 5,000 users, one pass, (a) five layers + writer vs (b) six-layer control, two seeds, plus (c) six layers + writer as report only",
+   "id": "SM199, ticket 002128",
+   "kind": "gpu",
+   "decides": "Go (smaller than today&rsquo;s Tiny, same per-card state: free-change size bar) if five layers + writer beat the matched six-layer control by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at T24; then the full recipe (Option A) would be proposed",
    "why": "",
    "job": "Five-layer Tiny with shared write-back (SM199): GPU smoke (writer arms&#x27; memory on the longest gate user at 81,920 / 40,960, 20-user speed probes, scorer zero gate = stock at REF and T24 on 3 users)",
-   "linked": false,
+   "linked": true,
    "track": "small model",
    "ticket": "002128-sm199",
    "started": "18:45",
-   "elapsed": "0:00",
+   "elapsed": "0:01",
    "progress": null,
    "eta": "~19:10"
   }
@@ -808,9 +808,13 @@
    "kind": "gpu",
    "minutes": 780,
    "what": "Five-layer Tiny with a shared write-back (SM199), suggested by Logic (Anki RWKV Discord): his EXP-016 removes deck:1 and adds one small shared writer (bottleneck 24, 18k parameters) that writes the upper layers&rsquo; context into the card, deck and note states (&minus;0.215% vs the frozen release Tiny in his run, 1.3k fewer parameters). Our matched screen: from scratch on the session-input base, 5,000 users, one pass, (a) five layers + writer vs (b) six-layer control, two seeds, plus (c) six layers + writer as report only",
-   "when": "Implemented and proven on CPU 12-03 (writer off equals stock bit for bit, no leak, 184,524 parameters); launcher waiting since 11:05 for the extra pass on Big (SM198); done about 09:00-10:00 Fri 12-04 (about 10 GPU hours for the main arms, 840-minute cap)",
+   "when": "Implemented and proven on CPU 12-03 (writer off equals stock bit for bit, no leak, 184,524 parameters); started 18:45 Thu 12-03 after the extra pass on Big (SM198); done about 07:30-09:00 Fri 12-04 (840-minute cap)",
    "decides": "Go (smaller than today&rsquo;s Tiny, same per-card state: free-change size bar) if five layers + writer beat the matched six-layer control by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at T24; then the full recipe (Option A) would be proposed",
-   "state": "planned"
+   "state": "running",
+   "started_at": "2026-12-03T18:45:31+01:00",
+   "started": "18:45",
+   "ticket": "002128-sm199",
+   "ends_at": "2026-12-04T07:45:31+01:00"
   },
   {
    "id": "SM198",
@@ -818,12 +822,11 @@
    "kind": "gpu",
    "minutes": 600,
    "what": "One extra training pass on Big (SM198): the same extra pass as SM197 on Big Instant-Only with session inputs (SM188, the best instant model) and, if time allows, Big two-head with session inputs (SM187), each against its starting checkpoint; scored on the 732 set and Big&rsquo;s own held-out users",
-   "when": "Launched 10:30 Thu 12-03. Big Instant-Only (SM188) read out 14:36: no go, the pass changes nothing on the instant head (&minus;0.000% [&minus;0.006, +0.005] on the 732 set, &minus;0.001% on held-out users); Big already converged after its two session-input epochs. Big two-head (SM187, one session-input epoch) training since 14:36; done about 19:00-20:00",
+   "when": "Launched 10:30 Thu 12-03; done 18:42 (496 GPU minutes): no go for both Big models",
    "decides": "Go per model (free in the app) if instant improves by at least 0.05% with CI below 0 on the 732 set and Big&rsquo;s held-out users and at the shipped format, curve not worse for the two-head model",
-   "state": "partial",
+   "state": "done",
    "started_at": "2026-12-03T10:30+01:00",
-   "ended": "18:42",
-   "ended_at": "2026-12-03T18:42:41+01:00"
+   "ended_at": "2026-12-03T18:42+01:00"
   },
   {
    "id": "SM197",
@@ -4322,6 +4325,49 @@
   }
  ],
  "results": [
+  {
+   "date": "12-03",
+   "kind": "gpu",
+   "id": "SM198",
+   "track": "big model",
+   "name": "One extra training pass on Big (SM198): Big Instant-Only with session inputs (SM188) and Big two-head with session inputs (SM187), each continued by one pass of Big&rsquo;s own pipeline (5,001 own training users, first 40,960 reviews each, hard labels, peak learning rate 0.2&times; Big&rsquo;s), against its starting checkpoint",
+   "eval": "GPU, about 8.3 hours; 732 set (716 users) and Big&rsquo;s 765 held-out users at REF, 732 set at Big&rsquo;s shipped format F6; paired user bootstrap 95%; bar 0.05%, curve not worse for the two-head model.",
+   "fork": "Nothing changed in the fork",
+   "takeaway": "<strong>No go: the extra pass does not help Big.</strong> Big Instant-Only does not move (&minus;0.000% [&minus;0.006, +0.005]); Big two-head gains only &minus;0.008% on the instant head and loses +0.069% on the curve. Unlike Small and Tiny (&minus;0.12% to &minus;0.19%, SM197), Big was already converged; the next family keeps the existing Big models.",
+   "inputs": "show-time",
+   "started_at": "2026-12-03T10:30+01:00",
+   "ended_at": "2026-12-03T18:42+01:00",
+   "gpu_minutes": 496,
+   "detail": {
+    "verdict": "No go for Big Instant-Only (SM188) and Big two-head (SM187, curve worse). Branch sm198.",
+    "table": {
+     "head": [
+      "Model + one extra pass",
+      "Instant, 732 set [95% CI]",
+      "Instant, held-out users",
+      "Curve, 732 set [95% CI]"
+     ],
+     "rows": [
+      [
+       "Big Instant-Only with session inputs (SM188)",
+       "&minus;0.000% [&minus;0.006, +0.005]",
+       "&minus;0.001%",
+       "+0.067% (not trained)"
+      ],
+      [
+       "Big two-head with session inputs (SM187)",
+       "&minus;0.008% [&minus;0.015, &minus;0.001]",
+       "&minus;0.009%",
+       "+0.069% [+0.036, +0.110]"
+      ]
+     ]
+    },
+    "notes": [
+     "Big Instant-Only had two session-input epochs, Big two-head one; neither left the room the Small and Tiny cool-downs did.",
+     "Training ran at about 14,150 reviews/s (161 minutes per model, peak 10.1 GB)."
+    ]
+   }
+  },
   {
    "date": "12-03",
    "kind": "gpu",
