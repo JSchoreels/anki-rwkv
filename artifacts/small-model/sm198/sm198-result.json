@@ -1,0 +1,432 @@
+{
+ "arms": {
+  "io": {
+   "name": "Big Instant-Only with session inputs (SM188)",
+   "verdict": "NO GO",
+   "curve_label": null,
+   "training": {
+    "status": "complete",
+    "updates": 10819,
+    "review_presentations": 136797335,
+    "training_seconds": 9663.619963899982,
+    "reviews_per_second": 14155.910053481884,
+    "peak_allocated_mib": 10072.65478515625,
+    "peak_reserved_mib": 12420.0,
+    "implementation_sha256": "4654d729cade8325867c0cd961c615dbad26e11d9889d4f81791edf9555c1009",
+    "trainer_identical": true
+   },
+   "sets": {
+    "732 REF": {
+     "continued": {
+      "label": "io-pass/w8+s8hx8",
+      "branch": "local",
+      "commit": "working file",
+      "path": "C:\\Users\\jonat\\workspace\\wt\\sm198\\artifacts\\small-model\\sm198\\gpu\\sm198-rows-732.jsonl",
+      "sha256": "bca708703d1e435c209871cef30a946ebb96349af12d67e0f0a5c7fd13a3bc3e",
+      "users": 716
+     },
+     "start": {
+      "label": "sm188-big-ses/w8+s8hx8",
+      "branch": "sm188",
+      "commit": "f62a13a3",
+      "path": "artifacts/small-model/sm188/gpu/sm188-rows-732.jsonl",
+      "sha256": "cc6264c129a4cd2fb28748b79bc9346fdef1d89c3340e41b59ca6b35e0882906",
+      "users": 716
+     },
+     "nonfinite_any": [],
+     "rule_users": 716,
+     "only_continued": 0,
+     "only_start": 0,
+     "size_mismatch_users": [],
+     "meta_mismatch_users": [],
+     "instant": {
+      "pct": -0.0003,
+      "ci": [
+       -0.0063,
+       0.0055
+      ],
+      "continued_logloss": 0.271267,
+      "start_logloss": 0.271268,
+      "passes_bar": false
+     },
+     "curve": {
+      "pct": 0.067,
+      "ci": [
+       0.0382,
+       0.0995
+      ],
+      "continued_logloss": 0.304345,
+      "start_logloss": 0.304141,
+      "passes_bar": false
+     }
+    },
+    "decisive REF": {
+     "continued": {
+      "label": "io-pass/w8+s8hx8",
+      "branch": "local",
+      "commit": "working file",
+      "path": "C:\\Users\\jonat\\workspace\\wt\\sm198\\artifacts\\small-model\\sm198\\gpu\\sm198-rows-decisive.jsonl",
+      "sha256": "71eb645bfa6891de679f8b184e4d9f86c08646ae72fb83bb0822fd3b8d00805a",
+      "users": 765
+     },
+     "start": {
+      "label": "sm188-big-ses/w8+s8hx8",
+      "branch": "sm188",
+      "commit": "f62a13a3",
+      "path": "artifacts/small-model/sm188/gpu/sm188-rows-decisive.jsonl",
+      "sha256": "64b98f0009e2d93fea06dae7ee05053382c41b9d478590573a9ed187deee6798",
+      "users": 765
+     },
+     "nonfinite_any": [],
+     "rule_users": 765,
+     "only_continued": 0,
+     "only_start": 0,
+     "size_mismatch_users": [],
+     "meta_mismatch_users": [],
+     "instant": {
+      "pct": -0.0009,
+      "ci": [
+       -0.0056,
+       0.0038
+      ],
+      "continued_logloss": 0.279047,
+      "start_logloss": 0.279049,
+      "passes_bar": false
+     },
+     "curve": {
+      "pct": 0.0843,
+      "ci": [
+       0.0643,
+       0.1064
+      ],
+      "continued_logloss": 0.31435,
+      "start_logloss": 0.314085,
+      "passes_bar": false
+     }
+    },
+    "732 F6": {
+     "continued": {
+      "label": "io-pass/w8+lr2.16.4q6x8",
+      "branch": "local",
+      "commit": "working file",
+      "path": "C:\\Users\\jonat\\workspace\\wt\\sm198\\artifacts\\small-model\\sm198\\gpu\\sm198-rows-732.jsonl",
+      "sha256": "bca708703d1e435c209871cef30a946ebb96349af12d67e0f0a5c7fd13a3bc3e",
+      "users": 718
+     },
+     "start": {
+      "label": "start-sm188/w8+lr2.16.4q6x8",
+      "branch": "local",
+      "commit": "working file",
+      "path": "C:\\Users\\jonat\\workspace\\wt\\sm198\\artifacts\\small-model\\sm198\\gpu\\sm198-rows-732.jsonl",
+      "sha256": "bca708703d1e435c209871cef30a946ebb96349af12d67e0f0a5c7fd13a3bc3e",
+      "users": 718
+     },
+     "nonfinite_any": [],
+     "rule_users": 718,
+     "only_continued": 0,
+     "only_start": 0,
+     "size_mismatch_users": [],
+     "meta_mismatch_users": [],
+     "instant": {
+      "pct": -0.0003,
+      "ci": [
+       -0.0066,
+       0.0055
+      ],
+      "continued_logloss": 0.273756,
+      "start_logloss": 0.273757,
+      "passes_bar": false
+     },
+     "curve": {
+      "pct": 0.0648,
+      "ci": [
+       0.0379,
+       0.097
+      ],
+      "continued_logloss": 0.306369,
+      "start_logloss": 0.30617,
+      "passes_bar": false
+     }
+    }
+   }
+  },
+  "th": {
+   "name": "Big two-head with session inputs (SM187)",
+   "verdict": "NO GO",
+   "curve_label": "curve worse",
+   "training": {
+    "status": "complete",
+    "updates": 10819,
+    "review_presentations": 136797335,
+    "training_seconds": 9673.686768600019,
+    "reviews_per_second": 14141.178877533306,
+    "peak_allocated_mib": 10071.42333984375,
+    "peak_reserved_mib": 12418.0,
+    "implementation_sha256": "4654d729cade8325867c0cd961c615dbad26e11d9889d4f81791edf9555c1009",
+    "trainer_identical": true
+   },
+   "sets": {
+    "732 REF": {
+     "continued": {
+      "label": "th-pass/w8+s8hx8",
+      "branch": "local",
+      "commit": "working file",
+      "path": "C:\\Users\\jonat\\workspace\\wt\\sm198\\artifacts\\small-model\\sm198\\gpu\\sm198-rows-732.jsonl",
+      "sha256": "bca708703d1e435c209871cef30a946ebb96349af12d67e0f0a5c7fd13a3bc3e",
+      "users": 716
+     },
+     "start": {
+      "label": "sm187-big-ses/w8+s8hx8",
+      "branch": "sm187",
+      "commit": "45a8528a",
+      "path": "artifacts/small-model/sm187/gpu/sm187-rows-732.jsonl",
+      "sha256": "dfeed875764156647c9590f68fe7056924655d8e3535fb5a96abc9b8dd125105",
+      "users": 716
+     },
+     "nonfinite_any": [],
+     "rule_users": 716,
+     "only_continued": 0,
+     "only_start": 0,
+     "size_mismatch_users": [],
+     "meta_mismatch_users": [],
+     "instant": {
+      "pct": -0.0081,
+      "ci": [
+       -0.0152,
+       -0.0011
+      ],
+      "continued_logloss": 0.272018,
+      "start_logloss": 0.27204,
+      "passes_bar": false
+     },
+     "curve": {
+      "pct": 0.0688,
+      "ci": [
+       0.0359,
+       0.1099
+      ],
+      "continued_logloss": 0.297858,
+      "start_logloss": 0.297654,
+      "passes_bar": false
+     }
+    },
+    "decisive REF": {
+     "continued": {
+      "label": "th-pass/w8+s8hx8",
+      "branch": "local",
+      "commit": "working file",
+      "path": "C:\\Users\\jonat\\workspace\\wt\\sm198\\artifacts\\small-model\\sm198\\gpu\\sm198-rows-decisive.jsonl",
+      "sha256": "71eb645bfa6891de679f8b184e4d9f86c08646ae72fb83bb0822fd3b8d00805a",
+      "users": 765
+     },
+     "start": {
+      "label": "sm187-big-ses/w8+s8hx8",
+      "branch": "sm187",
+      "commit": "45a8528a",
+      "path": "artifacts/small-model/sm187/gpu/sm187-rows-decisive.jsonl",
+      "sha256": "4f990a7649c68f63ece3f61d9c87946c16474e04d7aca9453bcafcfc9143f54b",
+      "users": 765
+     },
+     "nonfinite_any": [],
+     "rule_users": 765,
+     "only_continued": 0,
+     "only_start": 0,
+     "size_mismatch_users": [],
+     "meta_mismatch_users": [],
+     "instant": {
+      "pct": -0.0087,
+      "ci": [
+       -0.0147,
+       -0.0027
+      ],
+      "continued_logloss": 0.2798,
+      "start_logloss": 0.279824,
+      "passes_bar": false
+     },
+     "curve": {
+      "pct": 0.0696,
+      "ci": [
+       0.0377,
+       0.103
+      ],
+      "continued_logloss": 0.308161,
+      "start_logloss": 0.307946,
+      "passes_bar": false
+     }
+    },
+    "732 F6": {
+     "continued": {
+      "label": "th-pass/w8+lr2.16.4q6x8",
+      "branch": "local",
+      "commit": "working file",
+      "path": "C:\\Users\\jonat\\workspace\\wt\\sm198\\artifacts\\small-model\\sm198\\gpu\\sm198-rows-732.jsonl",
+      "sha256": "bca708703d1e435c209871cef30a946ebb96349af12d67e0f0a5c7fd13a3bc3e",
+      "users": 718
+     },
+     "start": {
+      "label": "start-sm187/w8+lr2.16.4q6x8",
+      "branch": "local",
+      "commit": "working file",
+      "path": "C:\\Users\\jonat\\workspace\\wt\\sm198\\artifacts\\small-model\\sm198\\gpu\\sm198-rows-732.jsonl",
+      "sha256": "bca708703d1e435c209871cef30a946ebb96349af12d67e0f0a5c7fd13a3bc3e",
+      "users": 718
+     },
+     "nonfinite_any": [],
+     "rule_users": 718,
+     "only_continued": 0,
+     "only_start": 0,
+     "size_mismatch_users": [],
+     "meta_mismatch_users": [],
+     "instant": {
+      "pct": -0.0077,
+      "ci": [
+       -0.0145,
+       -0.0012
+      ],
+      "continued_logloss": 0.274486,
+      "start_logloss": 0.274507,
+      "passes_bar": false
+     },
+     "curve": {
+      "pct": 0.0648,
+      "ci": [
+       0.0314,
+       0.1032
+      ],
+      "continued_logloss": 0.299935,
+      "start_logloss": 0.299741,
+      "passes_bar": false
+     }
+    }
+   }
+  }
+ },
+ "rule": {
+  "bar_pct": 0.05,
+  "min_rule_users": {
+   "732 REF": 715,
+   "decisive REF": 740,
+   "732 F6": 710
+  }
+ },
+ "gpu_minutes": {
+  "total": 495.7,
+  "tickets": [
+   {
+    "what": "GPU smoke (trainer smoke x2, 40-user memory / speed probes x2, scorer reproduces SM187 / SM188 REF and SM152 F6 rows)",
+    "start": 1796289998,
+    "minutes": 3.9
+   },
+   {
+    "what": "train sm198-big-io-pass",
+    "start": 1796290232,
+    "minutes": 161.2
+   },
+   {
+    "what": "scoring io-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 1, cap 0.8",
+    "start": 1796299906,
+    "minutes": 12.5
+   },
+   {
+    "what": "scoring io-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 2, cap 0.92",
+    "start": 1796300654,
+    "minutes": 1.3
+   },
+   {
+    "what": "scoring io-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 3, cap 0.92",
+    "start": 1796300734,
+    "minutes": 0.9
+   },
+   {
+    "what": "scoring io-pass (w8+s8hx8, fork::, session inputs) on the decisive set, pass 1, cap 0.8",
+    "start": 1796300789,
+    "minutes": 14.3
+   },
+   {
+    "what": "scoring io-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8",
+    "start": 1796301650,
+    "minutes": 24.3
+   },
+   {
+    "what": "scoring io-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92",
+    "start": 1796303109,
+    "minutes": 1.9
+   },
+   {
+    "what": "scoring io-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92",
+    "start": 1796303224,
+    "minutes": 1.3
+   },
+   {
+    "what": "scoring start-sm188 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8",
+    "start": 1796303303,
+    "minutes": 24.1
+   },
+   {
+    "what": "scoring start-sm188 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92",
+    "start": 1796304750,
+    "minutes": 2.4
+   },
+   {
+    "what": "scoring start-sm188 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92",
+    "start": 1796304894,
+    "minutes": 1.5
+   },
+   {
+    "what": "train sm198-big-th-pass",
+    "start": 1796304983,
+    "minutes": 161.7
+   },
+   {
+    "what": "scoring th-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 1, cap 0.8",
+    "start": 1796314686,
+    "minutes": 12.7
+   },
+   {
+    "what": "scoring th-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 2, cap 0.92",
+    "start": 1796315449,
+    "minutes": 1.3
+   },
+   {
+    "what": "scoring th-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 3, cap 0.92",
+    "start": 1796315526,
+    "minutes": 1.0
+   },
+   {
+    "what": "scoring th-pass (w8+s8hx8, fork::, session inputs) on the decisive set, pass 1, cap 0.8",
+    "start": 1796315588,
+    "minutes": 14.3
+   },
+   {
+    "what": "scoring th-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8",
+    "start": 1796316448,
+    "minutes": 24.4
+   },
+   {
+    "what": "scoring th-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92",
+    "start": 1796317915,
+    "minutes": 1.9
+   },
+   {
+    "what": "scoring th-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92",
+    "start": 1796318027,
+    "minutes": 1.3
+   },
+   {
+    "what": "scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8",
+    "start": 1796318107,
+    "minutes": 24.3
+   },
+   {
+    "what": "scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92",
+    "start": 1796319568,
+    "minutes": 1.9
+   },
+   {
+    "what": "scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92",
+    "start": 1796319682,
+    "minutes": 1.3
+   }
+  ]
+ }
+}

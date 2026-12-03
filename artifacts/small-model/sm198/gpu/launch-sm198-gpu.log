@@ -1,0 +1,76 @@
+[2026-12-03 10:26:37] launch (DRYRUN=0)
+{"pair_ok": true, "folders": {"sm198-big-io-pass": {"ok": true, "problems": [], "users": 5001, "reviews": 136797335, "users_capped": 2133}, "sm198-big-io-probe": {"ok": true, "problems": [], "users": 40, "reviews": 1064791, "users_capped": 20}, "sm198-big-th-pass": {"ok": true, "problems": [], "users": 5001, "reviews": 136797335, "users_capped": 2133}, "sm198-big-th-probe": {"ok": true, "problems": [], "users": 40, "reviews": 1064791, "users_capped": 20}}}
+[2026-12-03 10:26:37] commit ac9792c8, run tree cd220759, scorer tree 05c20ad5, GPU minutes so far 0, budget 720
+[2026-12-03 10:26:38] ticket: GPU smoke (trainer smoke x2, 40-user memory / speed probes x2, scorer reproduces SM187 / SM188 REF and SM152 F6 rows) (expected 25 min)
+[2026-12-03 10:30:31] exit 0: GPU smoke (trainer smoke x2, 40-user memory / speed probes x2, scorer reproduces SM187 / SM188 REF and SM152 F6 rows)
+[2026-12-03 10:30:31] smoke: {"s2_probe_io": true, "reviews_per_second": 13973.061926653465, "peak_allocated_mib": 9843.708984375} {"s2_probe_th": true, "reviews_per_second": 14080.071400849662, "peak_allocated_mib": 9843.708984375} {"sm198_gpu_check": true, "seconds": 233} 
+[2026-12-03 10:30:32] train: sm198-big-io-pass (SM179_INPUTS=session, expected ~190 min)
+[2026-12-03 13:11:45] exit 0: train sm198-big-io-pass
+[2026-12-03 13:11:45] sm198-big-io-pass complete: 136,797,335 reviews, 10819 updates, 161.1 min, 14,156 reviews/s, peak allocated 10,073 MiB, reserved 12,420 MiB, trainer 4654d729
+[2026-12-03 13:11:45] ticket: scoring io-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 1, cap 0.8 (expected 20 min)
+[2026-12-03 13:24:13] exit 0: scoring io-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 1, cap 0.8
+[2026-12-03 13:24:13] io-pass w8+s8hx8 (732): 710 users scored (target 723)
+[2026-12-03 13:24:14] ticket: scoring io-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 2, cap 0.92 (expected 20 min)
+[2026-12-03 13:25:34] exit 0: scoring io-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 2, cap 0.92
+[2026-12-03 13:25:34] io-pass w8+s8hx8 (732): 715 users scored (target 723)
+[2026-12-03 13:25:34] ticket: scoring io-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 3, cap 0.92 (expected 20 min)
+[2026-12-03 13:26:28] exit 0: scoring io-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 3, cap 0.92
+[2026-12-03 13:26:28] io-pass w8+s8hx8 (732): 716 users scored (target 723)
+[2026-12-03 13:26:29] ticket: scoring io-pass (w8+s8hx8, fork::, session inputs) on the decisive set, pass 1, cap 0.8 (expected 20 min)
+[2026-12-03 13:40:49] exit 0: scoring io-pass (w8+s8hx8, fork::, session inputs) on the decisive set, pass 1, cap 0.8
+[2026-12-03 13:40:49] io-pass w8+s8hx8 (decisive): 765 users scored (target 765)
+[2026-12-03 13:40:50] ticket: scoring io-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8 (expected 35 min)
+[2026-12-03 14:05:08] exit 0: scoring io-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8
+[2026-12-03 14:05:09] io-pass w8+lr2.16.4q6x8 (732): 710 users scored (target 723)
+[2026-12-03 14:05:09] ticket: scoring io-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92 (expected 20 min)
+[2026-12-03 14:07:04] exit 0: scoring io-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92
+[2026-12-03 14:07:04] io-pass w8+lr2.16.4q6x8 (732): 714 users scored (target 723)
+[2026-12-03 14:07:04] ticket: scoring io-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92 (expected 20 min)
+[2026-12-03 14:08:22] exit 0: scoring io-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92
+[2026-12-03 14:08:22] io-pass w8+lr2.16.4q6x8 (732): 718 users scored (target 723)
+[2026-12-03 14:08:23] ticket: scoring start-sm188 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8 (expected 35 min)
+[2026-12-03 14:32:30] exit 0: scoring start-sm188 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8
+[2026-12-03 14:32:30] start-sm188 w8+lr2.16.4q6x8 (732): 710 users scored (target 723)
+[2026-12-03 14:32:30] ticket: scoring start-sm188 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92 (expected 20 min)
+[2026-12-03 14:34:53] exit 0: scoring start-sm188 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92
+[2026-12-03 14:34:54] start-sm188 w8+lr2.16.4q6x8 (732): 714 users scored (target 723)
+[2026-12-03 14:34:54] ticket: scoring start-sm188 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92 (expected 20 min)
+[2026-12-03 14:36:21] exit 0: scoring start-sm188 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92
+[2026-12-03 14:36:21] start-sm188 w8+lr2.16.4q6x8 (732): 718 users scored (target 723)
+[2026-12-03 14:36:22] report exit 0 (0 decided, 2 pending): **Big Instant-Only with session inputs (SM188) + one extra pass: NO GO** [pre-registered] **Big two-head with session inputs (SM187) + one extra pass: NOT RUN** (no rows of the pass model) 
+[2026-12-03 14:36:23] train: sm198-big-th-pass (SM179_INPUTS=session, expected ~190 min)
+[2026-12-03 17:18:06] exit 0: train sm198-big-th-pass
+[2026-12-03 17:18:06] sm198-big-th-pass complete: 136,797,335 reviews, 10819 updates, 161.2 min, 14,141 reviews/s, peak allocated 10,071 MiB, reserved 12,418 MiB, trainer 4654d729
+[2026-12-03 17:18:06] ticket: scoring th-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 1, cap 0.8 (expected 20 min)
+[2026-12-03 17:30:48] exit 0: scoring th-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 1, cap 0.8
+[2026-12-03 17:30:48] th-pass w8+s8hx8 (732): 710 users scored (target 723)
+[2026-12-03 17:30:49] ticket: scoring th-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 2, cap 0.92 (expected 20 min)
+[2026-12-03 17:32:05] exit 0: scoring th-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 2, cap 0.92
+[2026-12-03 17:32:05] th-pass w8+s8hx8 (732): 715 users scored (target 723)
+[2026-12-03 17:32:05] ticket: scoring th-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 3, cap 0.92 (expected 20 min)
+[2026-12-03 17:33:07] exit 0: scoring th-pass (w8+s8hx8, fork::, session inputs) on the 732 set, pass 3, cap 0.92
+[2026-12-03 17:33:08] th-pass w8+s8hx8 (732): 716 users scored (target 723)
+[2026-12-03 17:33:08] ticket: scoring th-pass (w8+s8hx8, fork::, session inputs) on the decisive set, pass 1, cap 0.8 (expected 20 min)
+[2026-12-03 17:47:28] exit 0: scoring th-pass (w8+s8hx8, fork::, session inputs) on the decisive set, pass 1, cap 0.8
+[2026-12-03 17:47:28] th-pass w8+s8hx8 (decisive): 765 users scored (target 765)
+[2026-12-03 17:47:28] ticket: scoring th-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8 (expected 35 min)
+[2026-12-03 18:11:55] exit 0: scoring th-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8
+[2026-12-03 18:11:55] th-pass w8+lr2.16.4q6x8 (732): 710 users scored (target 723)
+[2026-12-03 18:11:55] ticket: scoring th-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92 (expected 20 min)
+[2026-12-03 18:13:46] exit 0: scoring th-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92
+[2026-12-03 18:13:46] th-pass w8+lr2.16.4q6x8 (732): 714 users scored (target 723)
+[2026-12-03 18:13:46] ticket: scoring th-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92 (expected 20 min)
+[2026-12-03 18:15:06] exit 0: scoring th-pass (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92
+[2026-12-03 18:15:06] th-pass w8+lr2.16.4q6x8 (732): 718 users scored (target 723)
+[2026-12-03 18:15:07] ticket: scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8 (expected 35 min)
+[2026-12-03 18:39:27] exit 0: scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 1, cap 0.8
+[2026-12-03 18:39:28] start-sm187 w8+lr2.16.4q6x8 (732): 710 users scored (target 723)
+[2026-12-03 18:39:28] ticket: scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92 (expected 20 min)
+[2026-12-03 18:41:22] exit 0: scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 2, cap 0.92
+[2026-12-03 18:41:22] start-sm187 w8+lr2.16.4q6x8 (732): 714 users scored (target 723)
+[2026-12-03 18:41:22] ticket: scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92 (expected 20 min)
+[2026-12-03 18:42:41] exit 0: scoring start-sm187 (w8+lr2.16.4q6x8, fork::, session inputs) on the 732 set, pass 3, cap 0.92
+[2026-12-03 18:42:41] start-sm187 w8+lr2.16.4q6x8 (732): 718 users scored (target 723)
+[2026-12-03 18:42:42] report exit 0 (0 decided, 2 pending): **Big Instant-Only with session inputs (SM188) + one extra pass: NO GO** [pre-registered] **Big two-head with session inputs (SM187) + one extra pass: NO GO** (curve worse) [pre-registered] 
+[2026-12-03 18:42:43] GPU minutes used: 496
+[2026-12-03 18:42:43] SM198 DONE
