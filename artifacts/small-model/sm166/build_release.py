@@ -7,8 +7,10 @@ uploads nothing.
 
 Before: time_vectors.py has written <out>/time-vectors/<key>/time_user_*.npz for every key (see run_all.sh), and
 <out>/fork-main/ holds the fork main files (run_all.sh extracts them with git cat-file from fork main FORK_COMMIT).
-WEIGHTS-NOTICE.md is the exact text of WEIGHTS-NOTICE.next.md beside this script (no build-time patching); the build
-stops unless fork main holds the same bytes.
+Hand-written package files (NumPy reference, test-vector checkers, make_testvectors.py, WEIGHTS-NOTICE.md) come from
+the repository's release/package/ (canonical since 2026-12-04, release/package/sources.py profiles "2026-11-28-big" and
+"2026-11-28-w64"); the source package folders give only the generated files (COPY). WEIGHTS-NOTICE.md is shipped
+verbatim (no build-time patching); the build stops unless fork main holds the same bytes.
 After: verify_release.py extracts every zip into an empty folder and runs its checks.
 
 Layout (as the 13 November release rwkv-family-2026-11-13): one zip per model with one top-level folder named after the
@@ -29,7 +31,10 @@ WT = Path("C:/Users/jonat/workspace/wt")
 FORK = Path("C:/Users/jonat/workspace/anki")
 FORK_COMMIT = "6cb164606984c14432ef5e9befdedd6cc070f539"   # fork main: Tiny ensemble (SM170), batched codec (SM168), notice
 SPEED_COMMIT = "eda153ddb"                                   # fork main of the speed re-measure (SM163)
-NOTICE = HERE / "WEIGHTS-NOTICE.next.md"                     # shipped verbatim as WEIGHTS-NOTICE.md
+sys.path.insert(0, str(ROOT / "release" / "package"))
+import sources  # noqa: E402  release/package/sources.py: the canonical hand-written package files
+
+NOTICE = sources.NOTICE                                      # shipped verbatim as WEIGHTS-NOTICE.md
 FORK_INFER = "qt/aqt/rwkv_inference"
 HF = ROOT / "artifacts/hf-family/repo-new"          # the 13 November release's manuals (read only)
 TAG = "rwkv-family-2026-11-28"                       # proposed tag, not created
@@ -41,7 +46,8 @@ BIG_REF = {"curve": 0.29958, "instant": 0.277157}
 PACKAGES = [
     {"zip": "rwkv-big-two-head", "key": "sm91s2", "size": "Big", "variant": "two-head",
      "name": "the show-time big model (SM91s2)", "label": "sm91s2-big-showtime",
-     "src": WT / "big-package/artifacts/models/sm91s2", "base": HF / "rwkv-big-two-head/INTEGRATION.md",
+     "src": WT / "big-package/artifacts/models/sm91s2",
+     "profile": "2026-11-28-big", "base": HF / "rwkv-big-two-head/INTEGRATION.md",
      "pred": "the same model (the 13 November package rwkv-big-two-head)",
      "fork_weights": "RWKV_trained_on_5000_10000.bin", "fork_master": "RWKV_trained_on_5000_10000.pth",
      "fork_int8": None, "fork_head": "RWKV_trained_on_5000_10000.time_head",
@@ -55,7 +61,8 @@ PACKAGES = [
              "answer-time head and the fork's new state format (sections A.3 and A.4)."},
     {"zip": "rwkv-big-instant-only", "key": "sm99", "size": "Big", "variant": "Instant-Only",
      "name": "the show-time instant-only big model (SM99)", "label": "sm99-big-inst-e2",
-     "src": WT / "big-package/artifacts/models/sm99", "base": HF / "rwkv-big-instant-only/INTEGRATION.md",
+     "src": WT / "big-package/artifacts/models/sm99",
+     "profile": "2026-11-28-big", "base": HF / "rwkv-big-instant-only/INTEGRATION.md",
      "pred": "the same model (the 13 November package rwkv-big-instant-only)",
      "fork_weights": "sm99/weights.f32.bin", "fork_master": None, "fork_int8": None, "fork_head": "sm99/time_head",
      "logloss": {"instant": 0.275894},
@@ -68,7 +75,8 @@ PACKAGES = [
              " fork's new state format (sections A.3 and A.4)."},
     {"zip": "rwkv-small-two-head", "key": "sm118", "size": "Small", "variant": "two-head",
      "name": "the show-time two-head cool-down for Small (SM118)", "label": "sm118-e26-dec2ep32k-t91s2",
-     "src": WT / "fork-rc-export/artifacts/models/sm118", "base": HF / "rwkv-small-two-head/INTEGRATION.md",
+     "src": WT / "fork-rc-export/artifacts/models/sm118",
+     "profile": "2026-11-28-w64", "base": HF / "rwkv-small-two-head/INTEGRATION.md",
      "pred": "the show-time retrain (SM92), package sm92 of the 13 November release",
      "fork_weights": "sm118/weights.f32.bin", "fork_master": None, "fork_int8": "sm118/weights.int8.bin",
      "fork_head": "sm118/time_head",
@@ -85,7 +93,8 @@ PACKAGES = [
              " w8+s8)."},
     {"zip": "rwkv-small-instant-only", "key": "sm113", "size": "Small", "variant": "Instant-Only",
      "name": "the longer Small Instant-Only model (SM113)", "label": "sm113-inst-e35st-st-dec2ep32k-t99",
-     "src": WT / "time-heads-package/artifacts/models/sm113", "base": HF / "rwkv-small-instant-only/INTEGRATION.md",
+     "src": WT / "time-heads-package/artifacts/models/sm113",
+     "profile": "2026-11-28-w64", "base": HF / "rwkv-small-instant-only/INTEGRATION.md",
      "pred": "the Small Instant-Only model (SM98), package sm98 of the 13 November release",
      "fork_weights": "sm113/weights.f32.bin", "fork_master": None, "fork_int8": "sm113/weights.int8.bin",
      "fork_head": "sm113/time_head",
@@ -102,7 +111,8 @@ PACKAGES = [
              " in the fork it now runs beside the show-time two-head cool-down for Small (SM118)."},
     {"zip": "rwkv-tiny-two-head", "key": "sm130th", "size": "Tiny", "variant": "two-head",
      "name": "the six-layer Tiny two-head model (SM130)", "label": "sm130-th-dec2ep32k-t91s2",
-     "src": WT / "fork-rc-export/artifacts/models/sm130th", "base": HF / "rwkv-tiny-two-head/INTEGRATION.md",
+     "src": WT / "fork-rc-export/artifacts/models/sm130th",
+     "profile": "2026-11-28-w64", "base": HF / "rwkv-tiny-two-head/INTEGRATION.md",
      "pred": "the Tiny two-head model (SM106), package sm106 of the 13 November release",
      "fork_weights": "sm130th/weights.f32.bin", "fork_master": None, "fork_int8": "sm130th/weights.int8.bin",
      "fork_head": "sm130th/time_head",
@@ -119,7 +129,8 @@ PACKAGES = [
      "six_layer": True},
     {"zip": "rwkv-tiny-instant-only", "key": "sm130io", "size": "Tiny", "variant": "Instant-Only",
      "name": "the six-layer Tiny Instant-Only model (SM130)", "label": "sm130-io-dec2ep32k-t99",
-     "src": WT / "fork-rc-export/artifacts/models/sm130io", "base": HF / "rwkv-tiny-instant-only/INTEGRATION.md",
+     "src": WT / "fork-rc-export/artifacts/models/sm130io",
+     "profile": "2026-11-28-w64", "base": HF / "rwkv-tiny-instant-only/INTEGRATION.md",
      "pred": "the Tiny Instant-Only model (SM101), package sm101 of the 13 November release",
      "fork_weights": "sm130io/weights.f32.bin", "fork_master": None, "fork_int8": "sm130io/weights.int8.bin",
      "fork_head": "sm130io/time_head",
@@ -136,10 +147,9 @@ PACKAGES = [
      "six_layer": True},
 ]
 
-# files copied from a source package folder (everything else, such as logs, stays out)
+# generated files copied from a source package folder (its scripts and logs stay out: the scripts come from
+# release/package/, see sources.install)
 COPY = ["architecture.json", "manifest.json", "parity.json", "weights.f32.bin", "weights.int8.bin", "master.pth",
-        "reference/run_reference.py", "reference/small_model_numpy.py", "reference/small_model_recurrent.py",
-        "reference/weights_io.py", "testvectors/check_testvectors.py", "testvectors/make_testvectors.py",
         "testvectors/user_900001.npz", "testvectors/user_900002.npz"]
 
 FORMATS = {
@@ -435,7 +445,11 @@ def write_zip(src, out):
 def main():
     ap = ArgumentParser(description=__doc__)
     ap.add_argument("--out", default=str(ROOT / "work/release-2026-11-28"))
+    ap.add_argument("--record-dir", default=str(HERE),
+                    help="where release-manifest.json and SHA256SUMS are recorded (a scratch folder for a check build)")
     args = ap.parse_args()
+    record = Path(args.record_dir)
+    record.mkdir(parents=True, exist_ok=True)
     out = Path(args.out)
     fork_main = out / "fork-main"
     pkg_root, dist = out / "pkg", out / "dist"
@@ -445,9 +459,9 @@ def main():
     dist.mkdir(parents=True)
     notice = NOTICE.read_bytes()                     # shipped as is: no build-time patching
     if notice != fork_blob("WEIGHTS-NOTICE.md"):
-        raise SystemExit("WEIGHTS-NOTICE.md: fork main differs from WEIGHTS-NOTICE.next.md")
+        raise SystemExit("WEIGHTS-NOTICE.md: fork main differs from release/package/WEIGHTS-NOTICE.md")
     manifest = {"tag_proposed": TAG, "published": False, "fork_main": FORK_COMMIT,
-                "weights_notice": {"source": "artifacts/small-model/sm166/WEIGHTS-NOTICE.next.md",
+                "weights_notice": {"source": "release/package/WEIGHTS-NOTICE.md",
                                    "sha256": sha256_bytes(notice)}, "packages": {}, "assets": {}}
     for p in PACKAGES:
         pkg = pkg_root / p["zip"]
@@ -456,23 +470,19 @@ def main():
             dst = pkg / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src / rel, dst)
+        installed = sources.install(p["profile"], pkg)   # scripts + WEIGHTS-NOTICE.md from release/package/
         extra = sorted(str(f.relative_to(src)).replace("\\", "/") for f in src.rglob("*") if f.is_file()
-                       and str(f.relative_to(src)).replace("\\", "/") not in COPY)
+                       and str(f.relative_to(src)).replace("\\", "/") not in COPY + installed)
         # synthetic users only: no other user_*.npz may exist in the source testvectors
         users = sorted(f.name for f in (src / "testvectors").glob("*.npz"))
         if users != ["user_900001.npz", "user_900002.npz"]:
             raise SystemExit(f"{p['zip']}: unexpected test vectors {users}")
-        (pkg / "WEIGHTS-NOTICE.md").write_bytes(notice)
         for ext in ("f32.bin", "int8.bin", "json"):
             data = fork_blob(f"{p['fork_head']}.{ext}")
             staged = (fork_main / p["key"] / f"time_head.{ext}").read_bytes()
             if data != staged:
                 raise SystemExit(f"{p['zip']}: staged head file differs from fork main")
             (pkg / f"time_head.{ext}").write_bytes(data)
-        shutil.copyfile(HERE / "package_files/reference/answer_time_numpy.py", pkg / "reference/answer_time_numpy.py")
-        shutil.copyfile(HERE / "package_files/testvectors/check_time_vectors.py",
-                        pkg / "testvectors/check_time_vectors.py")
-        shutil.copyfile(HERE / "package_files/reference/run_reference.py", pkg / "reference/run_reference.py")
         tv = out / "time-vectors" / p["key"]
         time_report = json.loads((tv / "time-vectors-report.json").read_text(encoding="utf-8"))
         if time_report["result"] != "PASS":
@@ -510,6 +520,7 @@ def main():
         manifest["packages"][p["zip"]] = {
             "model": p["name"], "key": p["key"], "label": p["label"], "size": p["size"], "variant": p["variant"],
             "source": str(src).replace("\\", "/"), "source_files_left_out": extra,
+            "package_sources": {"profile": p["profile"], "files": installed},
             "integration_part_b": str(p["base"].relative_to(ROOT)).replace("\\", "/"),
             "state_format": {"name": p["fmt"], **FORMATS[p["fmt"]]}, "fork_files": files,
             "time_vectors": time_report, "files": listing}
@@ -523,8 +534,8 @@ def main():
     (dist / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     for n in names + ["SHA256SUMS"]:
         manifest["assets"][n] = {"bytes": (dist / n).stat().st_size, "sha256": sha256(dist / n)}
-    (HERE / "release-manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
-    shutil.copyfile(dist / "SHA256SUMS", HERE / "SHA256SUMS")
+    (record / "release-manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
+    shutil.copyfile(dist / "SHA256SUMS", record / "SHA256SUMS")
     print((dist / "SHA256SUMS").read_text(encoding="utf-8"))
 
 

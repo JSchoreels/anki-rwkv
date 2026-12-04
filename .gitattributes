@@ -1,3 +1,6 @@
 # Preserve the exact source bytes identified by benchmark SHA-256 values.
 docs/data-quality/implementations/*.py -text
 scripts/review_relations.py -text
+
+# Release package sources: exact bytes (some shipped files have CRLF line ends); see release/package/sources.py.
+release/package/** -text
