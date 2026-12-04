@@ -1,6 +1,6 @@
 # Grade order in training for the next-family two-head models (SM201): design
 
-Written Fri 2026-12-04 about 10:00, before any GPU ticket and before any score of an arm (only CPU proofs and measurements of the current candidates on 3 short users ran). Branch `sm201` (from `origin/main` `12967d09`), worktree `C:/Users/jonat/workspace/wt/sm201`. Run tree `C:/Users/jonat/workspace/wt/sm201-run`, branch `sm201-run` = the write-back test's run tree (SM195, `7b7a86c7`) + the SM201 edits (`a5d12524`). Track: small model.
+Written Fri 2026-12-04 about 09:20, before any GPU ticket and before any score of an arm (only CPU proofs and measurements of the current candidates on 3 short users ran). Branch `sm201` (from `origin/main` `12967d09`), worktree `C:/Users/jonat/workspace/wt/sm201`. Run tree `C:/Users/jonat/workspace/wt/sm201-run`, branch `sm201-run` = the write-back test's run tree (SM195, `7b7a86c7`) + the SM201 edits (`a5d12524`). Track: small model.
 
 ## The question
 
