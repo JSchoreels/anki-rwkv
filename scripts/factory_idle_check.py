@@ -5,17 +5,28 @@ QUIET - nothing runs, but a GPU quiet window (artifacts/coordination/queue/quiet
 IDLE  - nothing runs and no quiet window: the factory is wasting time; start the next backlog item.
 
 Used by the main session's hourly check (cron) so a dead watcher never leaves the GPU idle for hours.
+
+After the verdict line (unchanged, always the first line; the exit code depends only on it), one line per open PR or
+issue of JSchoreels/anki-rwkv that waits for a reply from the maintainer (the last comment or review, or the opening
+if there is none, is not by JSchoreels):
+
+    ATTENTION: PR #1 "Materialize test-vector members once" by 7huig, 97 h old, last activity by 7huig 97 h ago
+
+If gh fails: one line "ATTENTION: PR/issue check failed: <reason>"; the verdict and exit code are not affected.
+(Outside PR #1 waited four days unanswered; see CONTRIBUTING.md.)
 """
 
 import json
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PY = ROOT / ".venv" / "Scripts" / "python.exe"
 QUIET = ROOT / "artifacts" / "coordination" / "queue" / "quiet.json"
+REPO = "JSchoreels/anki-rwkv"
+MAINTAINER = "JSchoreels"
 PATTERNS = ("launch-sm", "run-sm", "launch_", "r01_queue.py run", "score_", "train_", "_report.py",
             "cargo", "rustc")
 
@@ -71,21 +82,70 @@ def quiet_now():
     return None
 
 
-def main():
+def _when(stamp):
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+
+
+def _gh_json(args):
+    r = subprocess.run(["gh", *args, "-R", REPO, "--state", "open", "--limit", "100"], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=60)
+    if r.returncode != 0:
+        raise RuntimeError(((r.stderr or r.stdout).strip().splitlines() or [f"gh exit {r.returncode}"])[0][:200])
+    return json.loads(r.stdout or "[]")
+
+
+def waiting_items():
+    """ATTENTION lines for open PRs and issues whose last word (comment, review, or the opening) is not the
+    maintainer's. Never raises: a failure becomes one ATTENTION line."""
+    try:
+        now = datetime.now(timezone.utc)
+        items = [("PR", x) for x in _gh_json(["pr", "list", "--json", "number,title,author,createdAt,comments,reviews"])]
+        items += [("issue", x) for x in _gh_json(["issue", "list", "--json", "number,title,author,createdAt,comments"])]
+        lines = []
+        for kind, x in sorted(items, key=lambda t: t[1]["number"]):
+            author = (x.get("author") or {}).get("login") or "?"
+            events = [(_when(x["createdAt"]), author)]
+            events += [(_when(c["createdAt"]), (c.get("author") or {}).get("login") or "?")
+                       for c in x.get("comments") or [] if c.get("createdAt")]
+            events += [(_when(r["submittedAt"]), (r.get("author") or {}).get("login") or "?")
+                       for r in x.get("reviews") or [] if r.get("submittedAt")]
+            last_at, last_by = max(events, key=lambda e: e[0])
+            if last_by == MAINTAINER:
+                continue
+            age = (now - _when(x["createdAt"])).total_seconds() / 3600
+            idle = (now - last_at).total_seconds() / 3600
+            lines.append(f'ATTENTION: {kind} #{x["number"]} "{x["title"]}" by {author}, {age:.0f} h old, '
+                         f"last activity by {last_by} {idle:.0f} h ago")
+        return lines
+    except Exception as exc:  # noqa: BLE001 - the PR watch must never break the idle check
+        return [f"ATTENTION: PR/issue check failed: {type(exc).__name__}: {exc}".splitlines()[0][:300]]
+
+
+def verdict():
+    """(the verdict line, exit code): BUSY 0, QUIET 3, IDLE 4."""
     q = queue_state()
     gpu_busy, gpu_txt = gpu_state()
     procs = processes()
     stamp = datetime.now().strftime("%m-%d %H:%M")
     if q or gpu_busy or procs:
         why = "; ".join(q + ([gpu_txt] if gpu_busy else []) + [f"{len(procs)} job process(es)"] * bool(procs))
-        print(f"BUSY {stamp}: {why}")
-        return 0
+        return f"BUSY {stamp}: {why}", 0
     window = quiet_now()
     if window:
-        print(f"QUIET {stamp}: quiet window {window}; {gpu_txt}")
-        return 3
-    print(f"IDLE {stamp}: queue empty, {gpu_txt}, no launcher or scorer alive")
-    return 4
+        return f"QUIET {stamp}: quiet window {window}; {gpu_txt}", 3
+    return f"IDLE {stamp}: queue empty, {gpu_txt}, no launcher or scorer alive", 4
+
+
+def main():
+    try:  # PR titles may hold characters the console code page lacks: never crash on them
+        sys.stdout.reconfigure(errors="replace")
+    except Exception:  # noqa: BLE001
+        pass
+    line, code = verdict()
+    print(line, flush=True)
+    for attention in waiting_items():
+        print(attention, flush=True)
+    return code
 
 
 if __name__ == "__main__":

@@ -50,7 +50,7 @@ flowchart LR
 - **The main session** (an AI coding agent) keeps the plan, reads out finished work, updates the factory page and the decision log, and starts the next backlog item.
 - **Short-lived agents** each run one step (a design, a launch, a read-out, a fork port) and stop. Before a long wait they write a `HANDOFF.md`, and a fresh agent picks up from that file when the results land, instead of one agent waiting for hours.
 - **GPU jobs run detached** in hidden processes, so they keep running when an agent stops.
-- **The hourly idle check** [`scripts/factory_idle_check.py`](scripts/factory_idle_check.py) prints BUSY, QUIET or IDLE from the queue, the GPU load, live launcher processes and the quiet windows. IDLE means nothing runs and no quiet window explains it, so the main session reads out what finished and starts the next item. It exists because a dead watcher once left the GPU idle for about eight hours.
+- **The hourly idle check** [`scripts/factory_idle_check.py`](scripts/factory_idle_check.py) prints BUSY, QUIET or IDLE from the queue, the GPU load, live launcher processes and the quiet windows. IDLE means nothing runs and no quiet window explains it, so the main session reads out what finished and starts the next item. It exists because a dead watcher once left the GPU idle for about eight hours. After the verdict it prints one `ATTENTION:` line per open issue or pull request waiting for the maintainer's reply (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 - **The owner** decides releases, installs, anything touching a private Anki profile, and any real trade-off between accuracy and size or speed beyond the agreed budgets. Obvious calls are taken by the agents and logged for review.
 
 ### Where to look
