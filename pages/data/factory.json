@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-04T13:23:44+01:00",
- "updated": "2026-12-04 13:23",
- "material": "522b98c9a302b1e1",
- "summary": "running 002194, finished 002193",
+ "generated_at": "2026-12-04T13:37:32+01:00",
+ "updated": "2026-12-04 13:37",
+ "material": "a5f0950a1a613606",
+ "summary": "running 002195, finished 002194",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Answer-time heads for the next family (SM200): an answer-time head trained alone on each of the six frozen next-family models (Big two-head and Instant-Only with session inputs (SM187, SM188); Small two-head and Instant-Only with session inputs plus the extra pass (SM185); six-layer Tiny two-head and Instant-Only with session inputs plus the extra pass (SM183)), with the recipe of the 11-28 heads (SM117, SM138) and the per-user recalibration check (SM140); the models stay frozen, so their grade predictions do not change",
-   "id": "SM200, ticket 002194",
+   "id": "SM200, ticket 002195",
    "kind": "gpu",
    "decides": "Per model, the same gate as the 11-28 heads: grade predictions unchanged bit for bit, the head beats both answer-time baselines with CI below 0, recalibration go rule; passing heads go into the next-family release candidate",
    "why": "",
-   "job": "Answer-time heads for the next family (SM200): per-review dump of the Small Instant-Only model with session inputs and one extra pass (SM185, SM197) on the 732 set (723 users, pass 1, cap 0.8)",
+   "job": "Answer-time heads for the next family (SM200): the Big two-head model with session inputs (SM187): smoke (head training on 4 users: 3 small + the longest cut at 400k, peak GPU memory; time scoring of 3 users; grade check of 2 users)",
    "linked": true,
    "track": "small model",
-   "ticket": "002194-sm200",
-   "started": "13:23",
+   "ticket": "002195-sm200",
+   "started": "13:37",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~13:53"
+   "eta": "~13:57"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002194-sm200",
+   "id": "SM200",
+   "what": "Answer-time heads for the next family (SM200): per-review dump of the Small Instant-Only model with session inputs and one extra pass (SM185, SM197) on the 732 set (723 users, pass 1, cap 0.8)",
+   "ended": "13:37",
+   "date": "12-04",
+   "exit": 0,
+   "ran": "0:13"
+  },
+  {
    "ticket": "002193-sm200",
    "id": "SM200",
    "what": "Answer-time heads for the next family (SM200): SM120 scoring of the Small Instant-Only model with session inputs and one extra pass (SM185, SM197): P(Good or Easy), P(Easy), P(set and answered within S s) on the 732 set (723 users, pass 1, cap 0.8; the baselines of the recalibration)",
@@ -733,15 +742,6 @@
    "date": "12-04",
    "exit": 0,
    "ran": "0:01"
-  },
-  {
-   "ticket": "002188-sm200",
-   "id": "SM200",
-   "what": "Answer-time heads for the next family (SM200): per-review dump of the Small two-head model with session inputs and one extra pass (SM185, SM195) on the 732 set (723 users, pass 1, cap 0.8)",
-   "ended": "11:59",
-   "date": "12-04",
-   "exit": 0,
-   "ran": "0:14"
   }
  ],
  "plan": [
@@ -822,8 +822,8 @@
    "decides": "Per model, the same gate as the 11-28 heads: grade predictions unchanged bit for bit, the head beats both answer-time baselines with CI below 0, recalibration go rule; passing heads go into the next-family release candidate",
    "state": "running",
    "started_at": "2026-12-04T07:31:40+01:00",
-   "started": "13:23",
-   "ticket": "002194-sm200",
+   "started": "13:37",
+   "ticket": "002195-sm200",
    "ends_at": "2026-12-04T18:31:40+01:00"
   },
   {
