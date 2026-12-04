@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-04T07:02:08+01:00",
- "updated": "2026-12-04 07:02",
- "material": "dc4cfd90bc8f732e",
- "summary": "idle, finished 002165",
+ "generated_at": "2026-12-04T07:07:01+01:00",
+ "updated": "2026-12-04 07:07",
+ "material": "975ce24688f9e2ac",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -792,12 +792,11 @@
    "kind": "gpu",
    "minutes": 780,
    "what": "Five-layer Tiny with a shared write-back (SM199), suggested by Logic (Anki RWKV Discord): his EXP-016 removes deck:1 and adds one small shared writer (bottleneck 24, 18k parameters) that writes the upper layers&rsquo; context into the card, deck and note states (&minus;0.215% vs the frozen release Tiny in his run, 1.3k fewer parameters). Our matched screen: from scratch on the session-input base, 5,000 users, one pass, (a) five layers + writer vs (b) six-layer control, two seeds, plus (c) six layers + writer as report only",
-   "when": "Started 18:45 Thu 12-03; the first GPU smoke failed (the scorer did not register the CUDA kernels the new deck write needs), fixed and relaunched 18:56; done about 05:30-07:00 Fri 12-04 (the report-only six layers + writer arm will likely not fit the 840-minute cap)",
+   "when": "Ran 18:56 Thu 12-03 to 07:03 Fri 12-04 (728 GPU minutes): five layers + writer fail at the shipped T24 format; six layers + the same writer is the strongest arm",
    "decides": "Go (smaller than today&rsquo;s Tiny, same per-card state: free-change size bar) if five layers + writer beat the matched six-layer control by at least 0.05% with CI below 0 on the 732 set and decisive users at REF and at T24; then the full recipe (Option A) would be proposed",
-   "state": "partial",
+   "state": "done",
    "started_at": "2026-12-03T18:45+01:00",
-   "ended": "07:01",
-   "ended_at": "2026-12-04T07:01:41+01:00"
+   "ended_at": "2026-12-04T07:03+01:00"
   },
   {
    "id": "SM198",
@@ -4308,6 +4307,62 @@
   }
  ],
  "results": [
+  {
+   "date": "12-04",
+   "kind": "gpu",
+   "id": "SM199",
+   "track": "small model",
+   "name": "Five-layer Tiny with a shared write-back (SM199), suggested by Logic (Anki RWKV Discord): matched from-scratch screen on the session-input base (5,000 users, one pass): (a) five layers + one shared writer (bottleneck 24, 18k parameters) on card, deck and note vs (b) the six-layer control, two seeds; (c) six layers + the same writer as report only",
+   "eval": "GPU, about 12 hours; 732 set (717 users) and decisive users (754) at REF, 732 set at T24; instant head, paired user bootstrap 95%; free size bar 0.05%. From-scratch one-pass models: absolute LogLoss levels are not release-comparable.",
+   "fork": "Nothing changed in the fork",
+   "takeaway": "<strong>Five layers + writer: no go, the gain disappears at the shipped format.</strong> &minus;0.11% / &minus;0.17% (two seeds) on the 732 set and about &minus;0.15% on decisive users at REF, but only &minus;0.013% [&minus;0.049, +0.025] at T24. <strong>Six layers + the same shared writer is the strongest arm:</strong> &minus;0.257% at REF, &minus;0.286% on decisive users and &minus;0.161% at T24, for 18k more parameters (+10%) and 0 B per card. Removing deck:1 with the writer in costs +0.146%, unlike in Logic&rsquo;s runs.",
+   "inputs": "show-time",
+   "started_at": "2026-12-03T18:45+01:00",
+   "ended_at": "2026-12-04T07:03+01:00",
+   "gpu_minutes": 728,
+   "detail": {
+    "verdict": "Five layers + writer fails at T24 (the report marks it pending on a user count; the T24 read-out fails either way). Six layers + shared writer (report only) passes every read-out by a wide margin. Branch sm199.",
+    "table": {
+     "head": [
+      "Comparison",
+      "732 set, REF [95% CI]",
+      "Decisive users, REF",
+      "732 set, T24 [95% CI]"
+     ],
+     "rows": [
+      [
+       "Five layers + writer vs six-layer control, seed 2025",
+       "&minus;0.111% [&minus;0.146, &minus;0.073]",
+       "&minus;0.151%",
+       "&minus;0.013% [&minus;0.049, +0.025]"
+      ],
+      [
+       "Same, seed 2026",
+       "&minus;0.165% [&minus;0.206, &minus;0.126]",
+       "&minus;0.141%",
+       "&ndash;"
+      ],
+      [
+       "Six layers + writer vs six-layer control (report only)",
+       "<strong>&minus;0.257%</strong> [&minus;0.296, &minus;0.219]",
+       "&minus;0.286%",
+       "<strong>&minus;0.161%</strong> [&minus;0.199, &minus;0.125]"
+      ],
+      [
+       "Five layers + writer vs six layers + writer",
+       "+0.146% [+0.108, +0.183]",
+       "+0.133%",
+       "+0.148%"
+      ]
+     ]
+    },
+    "notes": [
+     "The first launch stopped at its GPU smoke (the scorer did not register the CUDA kernels the deck write needs); fixed and relaunched within 10 minutes.",
+     "Seed spread: the control moves +0.051% / +0.026% between seeds, the writer arm &minus;0.001% / +0.025%.",
+     "Training: writer arms about 30,500 reviews/s, control about 59,000; the shared writer is not cheaper to train than the full writers."
+    ]
+   }
+  },
   {
    "date": "12-03",
    "kind": "gpu",

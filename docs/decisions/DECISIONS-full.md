@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1204-01 - Five-layer Tiny with a shared write-back (SM199): no go at T24; six layers + shared writer is the lead (Agent)
+
+- **Finding:** matched from-scratch screen (session-input base, 5,000 users, one pass). Five layers + shared writer
+  vs the six-layer control: -0.111% / -0.165% (two seeds, 732 set REF), about -0.15% decisive, but -0.013%
+  [-0.049, +0.025] at the shipped T24 format: fails the pre-registered rule. Six layers + the same shared writer
+  (report only): -0.257% (732 REF), -0.286% (decisive), -0.161% at T24, +18k parameters, 0 B per card. Removing
+  deck:1 with the writer in costs +0.146% (unlike Logic's runs).
+- **Next:** do not run Logic's full five-layer recipe (Option A). The lead is six layers + shared writer; a
+  confirmatory test on a trained base (and a K=3 vs online check, being done on CPU) would come after the answer-time
+  heads (SM200) and needs to be proposed to the user (costed change: +10% Tiny parameters).
+- **Undo:** none (a screen). Branch sm199.
+
 ### D-1203-05 - One extra training pass on Big (SM198): no go; next family keeps the existing Big models (Agent)
 
 - **Decision:** Big Instant-Only with session inputs (SM188) + pass: instant -0.000% [-0.006, +0.005] (732 set),

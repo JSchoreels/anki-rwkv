@@ -3,6 +3,11 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-04
+
+- **Agent** - Five-layer Tiny with a shared write-back (SM199): no go (gain vanishes at T24: -0.013%). Six layers +
+  the same shared writer: -0.26% at REF, -0.16% at T24 for +10% parameters, the new lead.
+
 ## 2026-12-03
 
 - **Agent** - One extra training pass on Big (SM198): no go (Instant-Only -0.000%; two-head -0.008% instant, curve
