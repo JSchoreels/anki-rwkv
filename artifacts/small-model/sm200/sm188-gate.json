@@ -1,0 +1,4142 @@
+{
+ "model": "sm188",
+ "name": "the Big Instant-Only model with session inputs (SM188)",
+ "pool": 722,
+ "missing": [
+  296,
+  481,
+  510,
+  551,
+  1125,
+  1354,
+  1870,
+  2073,
+  2267,
+  2594,
+  3735,
+  4661
+ ],
+ "users": 710,
+ "refused": false,
+ "baseline_mismatch": [],
+ "time": {
+  "all": {
+   "reviews": 26348231,
+   "uncensored": 24866077,
+   "time_logloss": {
+    "model": 1.87424,
+    "ablation": 2.05497,
+    "card_last": 2.48116,
+    "user_median": 2.39987
+   },
+   "mae_ln_s": {
+    "model": 0.48365,
+    "ablation": 0.5161,
+    "card_last": 0.75093,
+    "user_median": 0.66029
+   },
+   "time_logloss_grade_mixed": {
+    "model": 1.89713,
+    "ablation": 2.06791
+   },
+   "mae_ln_s_grade_mixed": {
+    "model": 0.49563,
+    "ablation": 0.52462
+   },
+   "vs": {
+    "model_vs_card_last": {
+     "time_logloss": {
+      "delta": -0.60693,
+      "ci": [
+       -0.62871,
+       -0.58605
+      ],
+      "relative_pct": -24.46,
+      "users_better": 710
+     },
+     "mae_ln_s": {
+      "delta": -0.26727,
+      "ci": [
+       -0.28177,
+       -0.25377
+      ],
+      "relative_pct": -35.59,
+      "users_better": 710
+     }
+    },
+    "ablation_vs_card_last": {
+     "time_logloss": {
+      "delta": -0.42619,
+      "ci": [
+       -0.44645,
+       -0.40677
+      ],
+      "relative_pct": -17.18,
+      "users_better": 710
+     },
+     "mae_ln_s": {
+      "delta": -0.23483,
+      "ci": [
+       -0.24858,
+       -0.22153
+      ],
+      "relative_pct": -31.27,
+      "users_better": 706
+     }
+    },
+    "model_vs_user_median": {
+     "time_logloss": {
+      "delta": -0.52564,
+      "ci": [
+       -0.55139,
+       -0.50042
+      ],
+      "relative_pct": -21.9,
+      "users_better": 710
+     },
+     "mae_ln_s": {
+      "delta": -0.17664,
+      "ci": [
+       -0.19101,
+       -0.16223
+      ],
+      "relative_pct": -26.75,
+      "users_better": 708
+     }
+    },
+    "ablation_vs_user_median": {
+     "time_logloss": {
+      "delta": -0.3449,
+      "ci": [
+       -0.36894,
+       -0.32085
+      ],
+      "relative_pct": -14.37,
+      "users_better": 708
+     },
+     "mae_ln_s": {
+      "delta": -0.14419,
+      "ci": [
+       -0.15799,
+       -0.13089
+      ],
+      "relative_pct": -21.84,
+      "users_better": 698
+     }
+    },
+    "model_vs_ablation": {
+     "time_logloss": {
+      "delta": -0.18073,
+      "ci": [
+       -0.18946,
+       -0.17235
+      ],
+      "relative_pct": -8.8,
+      "users_better": 706
+     },
+     "mae_ln_s": {
+      "delta": -0.03244,
+      "ci": [
+       -0.03528,
+       -0.02984
+      ],
+      "relative_pct": -6.29,
+      "users_better": 677
+     }
+    }
+   }
+  },
+  "later_day": {
+   "reviews": 18560759,
+   "uncensored": 17475117,
+   "time_logloss": {
+    "model": 1.85665,
+    "ablation": 2.03896,
+    "card_last": 2.47807,
+    "user_median": 2.37898
+   },
+   "mae_ln_s": {
+    "model": 0.47659,
+    "ablation": 0.50828,
+    "card_last": 0.74075,
+    "user_median": 0.64916
+   },
+   "time_logloss_grade_mixed": {
+    "model": 1.88127,
+    "ablation": 2.05319
+   },
+   "mae_ln_s_grade_mixed": {
+    "model": 0.48927,
+    "ablation": 0.51767
+   },
+   "vs": {
+    "model_vs_card_last": {
+     "time_logloss": {
+      "delta": -0.62142,
+      "ci": [
+       -0.64631,
+       -0.59758
+      ],
+      "relative_pct": -25.08,
+      "users_better": 710
+     },
+     "mae_ln_s": {
+      "delta": -0.26416,
+      "ci": [
+       -0.28045,
+       -0.24889
+      ],
+      "relative_pct": -35.66,
+      "users_better": 710
+     }
+    },
+    "ablation_vs_card_last": {
+     "time_logloss": {
+      "delta": -0.43911,
+      "ci": [
+       -0.46241,
+       -0.41658
+      ],
+      "relative_pct": -17.72,
+      "users_better": 710
+     },
+     "mae_ln_s": {
+      "delta": -0.23246,
+      "ci": [
+       -0.24801,
+       -0.21745
+      ],
+      "relative_pct": -31.38,
+      "users_better": 707
+     }
+    },
+    "model_vs_user_median": {
+     "time_logloss": {
+      "delta": -0.52233,
+      "ci": [
+       -0.54946,
+       -0.49733
+      ],
+      "relative_pct": -21.96,
+      "users_better": 710
+     },
+     "mae_ln_s": {
+      "delta": -0.17257,
+      "ci": [
+       -0.18797,
+       -0.15812
+      ],
+      "relative_pct": -26.58,
+      "users_better": 708
+     }
+    },
+    "ablation_vs_user_median": {
+     "time_logloss": {
+      "delta": -0.34002,
+      "ci": [
+       -0.36498,
+       -0.31664
+      ],
+      "relative_pct": -14.29,
+      "users_better": 708
+     },
+     "mae_ln_s": {
+      "delta": -0.14087,
+      "ci": [
+       -0.15476,
+       -0.12723
+      ],
+      "relative_pct": -21.7,
+      "users_better": 696
+     }
+    },
+    "model_vs_ablation": {
+     "time_logloss": {
+      "delta": -0.18231,
+      "ci": [
+       -0.19301,
+       -0.17272
+      ],
+      "relative_pct": -8.94,
+      "users_better": 703
+     },
+     "mae_ln_s": {
+      "delta": -0.0317,
+      "ci": [
+       -0.03485,
+       -0.02876
+      ],
+      "relative_pct": -6.24,
+      "users_better": 667
+     }
+    }
+   }
+  }
+ },
+ "grade_check": {
+  "pass": true,
+  "existing_equal": null
+ },
+ "train": {
+  "status": "complete",
+  "users_done": 1991,
+  "step": 11344,
+  "rows": 92924348,
+  "same_day_rows": 29982203,
+  "skipped": [
+   [
+    3509,
+    "OOM: CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.66 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.50 GiB is allocated by PyTorch, an"
+   ],
+   [
+    9570,
+    "OOM: CUDA out of memory. Tried to allocate 1.47 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.83 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.57 GiB is allocated by PyTorch, an"
+   ],
+   [
+    3100,
+    "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 2.04 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.53 GiB is allocated by PyTorch, an"
+   ],
+   [
+    953,
+    "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.49 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.62 GiB is allocated by PyTorch, an"
+   ],
+   [
+    8852,
+    "OOM: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.50 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.51 GiB is allocated by PyTorch, an"
+   ],
+   [
+    2198,
+    "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.80 GiB is free. 12.72 GiB allowed; Of the allocated memory 10.89 GiB is allocated by PyTorch, an"
+   ],
+   [
+    4666,
+    "OOM: CUDA out of memory. Tried to allocate 1.42 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.69 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.37 GiB is allocated by PyTorch, an"
+   ],
+   [
+    2890,
+    "OOM: CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.64 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.26 GiB is allocated by PyTorch, an"
+   ],
+   [
+    2060,
+    "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.73 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.34 GiB is allocated by PyTorch, an"
+   ],
+   [
+    474,
+    "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.82 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.03 GiB is allocated by PyTorch, an"
+   ],
+   [
+    1916,
+    "OOM: CUDA out of memory. Tried to allocate 1.38 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.67 GiB is free. 12.72 GiB allowed; Of the allocated memory 10.88 GiB is allocated by PyTorch, an"
+   ],
+   [
+    7534,
+    "OOM: CUDA out of memory. Tried to allocate 1.42 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.52 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.90 GiB is allocated by PyTorch, an"
+   ],
+   [
+    4162,
+    "OOM: CUDA out of memory. Tried to allocate 1.51 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.51 GiB is free. 12.72 GiB allowed; Of the allocated memory 12.42 GiB is allocated by PyTorch, an"
+   ],
+   [
+    3691,
+    "OOM: CUDA out of memory. Tried to allocate 1.45 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.82 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.12 GiB is allocated by PyTorch, an"
+   ],
+   [
+    8855,
+    "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.56 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.89 GiB is allocated by PyTorch, an"
+   ],
+   [
+    6126,
+    "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.68 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.54 GiB is allocated by PyTorch, an"
+   ],
+   [
+    3104,
+    "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.50 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.95 GiB is allocated by PyTorch, an"
+   ],
+   [
+    8559,
+    "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.58 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.75 GiB is allocated by PyTorch, an"
+   ],
+   [
+    7511,
+    "OOM: CUDA out of memory. Tried to allocate 1.52 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.92 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.64 GiB is allocated by PyTorch, an"
+   ],
+   [
+    6988,
+    "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.53 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.55 GiB is allocated by PyTorch, an"
+   ],
+   [
+    7244,
+    "OOM: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.88 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.47 GiB is allocated by PyTorch, an"
+   ],
+   [
+    5209,
+    "OOM: CUDA out of memory. Tried to allocate 1.45 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.80 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.17 GiB is allocated by PyTorch, an"
+   ],
+   [
+    9493,
+    "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.76 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.67 GiB is allocated by PyTorch, an"
+   ],
+   [
+    8441,
+    "OOM: CUDA out of memory. Tried to allocate 1.42 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.64 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.13 GiB is allocated by PyTorch, an"
+   ],
+   [
+    1778,
+    "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.95 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.26 GiB is allocated by PyTorch, an"
+   ],
+   [
+    2349,
+    "OOM: CUDA out of memory. Tried to allocate 1.41 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.46 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.35 GiB is allocated by PyTorch, an"
+   ],
+   [
+    9105,
+    "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.44 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.34 GiB is allocated by PyTorch, an"
+   ],
+   [
+    7927,
+    "OOM: CUDA out of memory. Tried to allocate 1.51 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.50 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.66 GiB is allocated by PyTorch, an"
+   ],
+   [
+    2064,
+    "OOM: CUDA out of memory. Tried to allocate 1.14 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.55 GiB is free. 12.72 GiB allowed; Of the allocated memory 12.25 GiB is allocated by PyTorch, an"
+   ],
+   [
+    667,
+    "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.54 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.77 GiB is allocated by PyTorch, an"
+   ],
+   [
+    4475,
+    "OOM: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 15.89 GiB of which 2.08 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.67 GiB is allocated by PyTorch, an"
+   ],
+   [
+    2331,
+    "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.43 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.53 GiB is allocated by PyTorch, an"
+   ],
+   [
+    7238,
+    "OOM: CUDA out of memory. Tried to allocate 1.47 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.64 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.70 GiB is allocated by PyTorch, an"
+   ],
+   [
+    1573,
+    "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.56 GiB is free. 12.72 GiB allowed; Of the allocated memory 12.33 GiB is allocated by PyTorch, an"
+   ],
+   [
+    4916,
+    "OOM: CUDA out of memory. Tried to allocate 1.51 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.51 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.50 GiB is allocated by PyTorch, an"
+   ],
+   [
+    272,
+    "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 2.04 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.34 GiB is allocated by PyTorch, an"
+   ],
+   [
+    3278,
+    "OOM: CUDA out of memory. Tried to allocate 1.44 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.76 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.87 GiB is allocated by PyTorch, an"
+   ],
+   [
+    3217,
+    "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.68 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.66 GiB is allocated by PyTorch, an"
+   ],
+   [
+    2745,
+    "OOM: CUDA out of memory. Tried to allocate 1.40 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.73 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.45 GiB is allocated by PyTorch, an"
+   ],
+   [
+    2459,
+    "OOM: CUDA out of memory. Tried to allocate 1.33 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.70 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.04 GiB is allocated by PyTorch, an"
+   ],
+   [
+    7796,
+    "OOM: CUDA out of memory. Tried to allocate 280.00 MiB. GPU 0 has a total capacity of 15.89 GiB of which 1.92 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.58 GiB is allocated by PyTorch, "
+   ],
+   [
+    2245,
+    "OOM: CUDA out of memory. Tried to allocate 1.44 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.72 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.55 GiB is allocated by PyTorch, an"
+   ],
+   [
+    6431,
+    "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.72 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.75 GiB is allocated by PyTorch, an"
+   ],
+   [
+    2200,
+    "OOM: CUDA out of memory. Tried to allocate 1.44 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.57 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.35 GiB is allocated by PyTorch, an"
+   ],
+   [
+    7128,
+    "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.56 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.75 GiB is allocated by PyTorch, an"
+   ],
+   [
+    6597,
+    "OOM: CUDA out of memory. Tried to allocate 1.42 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.60 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.73 GiB is allocated by PyTorch, an"
+   ],
+   [
+    1996,
+    "OOM: CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.54 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.55 GiB is allocated by PyTorch, an"
+   ],
+   [
+    7022,
+    "OOM: CUDA out of memory. Tried to allocate 1.17 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.50 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.73 GiB is allocated by PyTorch, an"
+   ],
+   [
+    8959,
+    "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.47 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.59 GiB is allocated by PyTorch, an"
+   ],
+   [
+    7155,
+    "OOM: CUDA out of memory. Tried to allocate 1.29 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.45 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.65 GiB is allocated by PyTorch, an"
+   ],
+   [
+    6885,
+    "OOM: CUDA out of memory. Tried to allocate 1.45 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.93 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.43 GiB is allocated by PyTorch, an"
+   ],
+   [
+    4613,
+    "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.52 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.74 GiB is allocated by PyTorch, an"
+   ],
+   [
+    4921,
+    "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.91 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.18 GiB is allocated by PyTorch, an"
+   ],
+   [
+    119,
+    "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.56 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.60 GiB is allocated by PyTorch, an"
+   ],
+   [
+    4091,
+    "OOM: CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.58 GiB is free. 12.72 GiB allowed; Of the allocated memory 12.20 GiB is allocated by PyTorch, an"
+   ],
+   [
+    7756,
+    "OOM: CUDA out of memory. Tried to allocate 1.45 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.57 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.93 GiB is allocated by PyTorch, an"
+   ],
+   [
+    2485,
+    "OOM: CUDA out of memory. Tried to allocate 1.21 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.53 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.53 GiB is allocated by PyTorch, an"
+   ],
+   [
+    7420,
+    "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.96 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.23 GiB is allocated by PyTorch, an"
+   ],
+   [
+    3658,
+    "OOM: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.73 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.51 GiB is allocated by PyTorch, an"
+   ],
+   [
+    3232,
+    "OOM: CUDA out of memory. Tried to allocate 1.51 GiB. GPU 0 has a total capacity of 15.89 GiB of which 2.00 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.34 GiB is allocated by PyTorch, an"
+   ],
+   [
+    8332,
+    "OOM: CUDA out of memory. Tried to allocate 1.22 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.49 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.61 GiB is allocated by PyTorch, an"
+   ],
+   [
+    5507,
+    "OOM: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.72 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.68 GiB is allocated by PyTorch, an"
+   ],
+   [
+    9713,
+    "OOM: CUDA out of memory. Tried to allocate 1018.00 MiB. GPU 0 has a total capacity of 15.89 GiB of which 1.77 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.27 GiB is allocated by PyTorch,"
+   ],
+   [
+    4915,
+    "OOM: CUDA out of memory. Tried to allocate 1.39 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.53 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.53 GiB is allocated by PyTorch, an"
+   ],
+   [
+    5991,
+    "OOM: CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 15.89 GiB of which 2.15 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.32 GiB is allocated by PyTorch, an"
+   ],
+   [
+    5126,
+    "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.77 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.36 GiB is allocated by PyTorch, an"
+   ],
+   [
+    6090,
+    "OOM: CUDA out of memory. Tried to allocate 1.44 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.82 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.62 GiB is allocated by PyTorch, an"
+   ],
+   [
+    8846,
+    "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.62 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.10 GiB is allocated by PyTorch, an"
+   ],
+   [
+    4149,
+    "OOM: CUDA out of memory. Tried to allocate 1.44 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.48 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.91 GiB is allocated by PyTorch, an"
+   ]
+  ],
+  "seconds_this_run": 3198.4,
+  "peak_gpu_gib": 12.42,
+  "head_values": 175552,
+  "inputs": {
+   "total": 1306,
+   "frozen": 1280,
+   "snapshots": 6,
+   "d_model": 128,
+   "head_p": 512,
+   "explicit": 26,
+   "explicit_names": [
+    "card_last_ln_t_1",
+    "card_last_ln_t_2",
+    "card_last_ln_t_3",
+    "card_none_1",
+    "card_none_2",
+    "card_none_3",
+    "card_reviews_ln1p",
+    "card_last_grade_1",
+    "card_last_grade_2",
+    "card_last_grade_3",
+    "card_last_grade_4",
+    "user_median_ln_t_g1",
+    "user_median_ln_t_g2",
+    "user_median_ln_t_g3",
+    "user_median_ln_t_g4",
+    "user_count_ln1p_g1",
+    "user_count_ln1p_g2",
+    "user_count_ln1p_g3",
+    "user_count_ln1p_g4",
+    "user_median_ln_t_all",
+    "user_prev_ln_t",
+    "user_prev_none",
+    "user_ema_ln_t",
+    "elapsed_days_ln1p",
+    "new_card",
+    "user_index_ln1p"
+   ]
+  },
+  "mean_time_loss": 1.8226,
+  "trunk_unchanged_in_memory": true
+ },
+ "gate": {
+  "grade_unchanged": true,
+  "beats_both_time_baselines": true,
+  "pass": true
+ },
+ "rus": {
+  "3": {
+   "rows": 26348231,
+   "users_with_rows": 710,
+   "event_rate": 0.18637,
+   "predictors": {
+    "model": {
+     "logloss": 0.280278,
+     "brier": 0.08702,
+     "mean_p": 0.18351,
+     "ece": 0.00751,
+     "auc": 0.90758,
+     "max_bin_gap": 0.03368,
+     "reliability": [
+      [
+       1313508,
+       0.00033,
+       0.00049
+      ],
+      [
+       1324879,
+       0.00153,
+       0.00154
+      ],
+      [
+       1301186,
+       0.00363,
+       0.00323
+      ],
+      [
+       1332262,
+       0.00674,
+       0.00585
+      ],
+      [
+       1297461,
+       0.01101,
+       0.00928
+      ],
+      [
+       1340902,
+       0.01667,
+       0.01412
+      ],
+      [
+       1318946,
+       0.02403,
+       0.02034
+      ],
+      [
+       1307243,
+       0.03324,
+       0.02787
+      ],
+      [
+       1318905,
+       0.04482,
+       0.0384
+      ],
+      [
+       1301256,
+       0.05928,
+       0.0519
+      ],
+      [
+       1311446,
+       0.07747,
+       0.07012
+      ],
+      [
+       1356538,
+       0.1014,
+       0.09527
+      ],
+      [
+       1300293,
+       0.13254,
+       0.12838
+      ],
+      [
+       1290365,
+       0.17266,
+       0.17231
+      ],
+      [
+       1329470,
+       0.22599,
+       0.23046
+      ],
+      [
+       1341451,
+       0.29643,
+       0.30825
+      ],
+      [
+       1299759,
+       0.38523,
+       0.40814
+      ],
+      [
+       1333738,
+       0.49992,
+       0.5336
+      ],
+      [
+       1304510,
+       0.66465,
+       0.69475
+      ],
+      [
+       1324113,
+       0.90932,
+       0.90983
+      ]
+     ]
+    },
+    "ablation": {
+     "logloss": 0.309976,
+     "brier": 0.095348,
+     "mean_p": 0.1974,
+     "ece": 0.0112,
+     "auc": 0.88207,
+     "max_bin_gap": 0.01937,
+     "reliability": [
+      [
+       1328090,
+       0.00374,
+       0.00527
+      ],
+      [
+       1298283,
+       0.00797,
+       0.00813
+      ],
+      [
+       1353456,
+       0.01249,
+       0.0114
+      ],
+      [
+       1313220,
+       0.018,
+       0.01507
+      ],
+      [
+       1283577,
+       0.02436,
+       0.01927
+      ],
+      [
+       1322606,
+       0.03194,
+       0.02469
+      ],
+      [
+       1316945,
+       0.04115,
+       0.03226
+      ],
+      [
+       1280651,
+       0.05209,
+       0.04124
+      ],
+      [
+       1390240,
+       0.06578,
+       0.05274
+      ],
+      [
+       1311225,
+       0.08272,
+       0.06793
+      ],
+      [
+       1296705,
+       0.10281,
+       0.08659
+      ],
+      [
+       1350289,
+       0.128,
+       0.10931
+      ],
+      [
+       1292927,
+       0.15933,
+       0.14009
+      ],
+      [
+       1290741,
+       0.19786,
+       0.17849
+      ],
+      [
+       1320586,
+       0.24737,
+       0.22961
+      ],
+      [
+       1356580,
+       0.31295,
+       0.29733
+      ],
+      [
+       1301566,
+       0.39815,
+       0.38638
+      ],
+      [
+       1296731,
+       0.50862,
+       0.49853
+      ],
+      [
+       1319805,
+       0.66132,
+       0.64682
+      ],
+      [
+       1324008,
+       0.89246,
+       0.87744
+      ]
+     ]
+    },
+    "base_a": {
+     "logloss": 0.387975,
+     "brier": 0.122709,
+     "mean_p": 0.1583,
+     "ece": 0.02807,
+     "auc": 0.80346,
+     "max_bin_gap": 0.09852,
+     "reliability": [
+      [
+       1325407,
+       0.00326,
+       0.00426
+      ],
+      [
+       1322749,
+       0.01188,
+       0.0132
+      ],
+      [
+       1282228,
+       0.02199,
+       0.02499
+      ],
+      [
+       1336132,
+       0.03332,
+       0.03779
+      ],
+      [
+       1360074,
+       0.04484,
+       0.04824
+      ],
+      [
+       1270209,
+       0.05635,
+       0.06027
+      ],
+      [
+       1265967,
+       0.06727,
+       0.07622
+      ],
+      [
+       1446146,
+       0.07927,
+       0.08924
+      ],
+      [
+       1284863,
+       0.09146,
+       0.10553
+      ],
+      [
+       1333707,
+       0.10501,
+       0.11994
+      ],
+      [
+       1313073,
+       0.12094,
+       0.13899
+      ],
+      [
+       1243964,
+       0.13808,
+       0.15367
+      ],
+      [
+       1335133,
+       0.1572,
+       0.17672
+      ],
+      [
+       1285584,
+       0.17951,
+       0.20581
+      ],
+      [
+       1397046,
+       0.20792,
+       0.24019
+      ],
+      [
+       1326203,
+       0.24335,
+       0.29829
+      ],
+      [
+       1283222,
+       0.28309,
+       0.3546
+      ],
+      [
+       1321891,
+       0.33839,
+       0.43046
+      ],
+      [
+       1278131,
+       0.42649,
+       0.49487
+      ],
+      [
+       1336502,
+       0.55977,
+       0.65829
+      ]
+     ]
+    },
+    "base_b": {
+     "logloss": 0.413015,
+     "brier": 0.130777,
+     "mean_p": 0.15815,
+     "ece": 0.02823,
+     "auc": 0.76439,
+     "max_bin_gap": 0.06144,
+     "reliability": [
+      [
+       1324185,
+       0.00511,
+       0.00732
+      ],
+      [
+       1301663,
+       0.01595,
+       0.01974
+      ],
+      [
+       1335685,
+       0.02921,
+       0.04014
+      ],
+      [
+       1284810,
+       0.0423,
+       0.055
+      ],
+      [
+       1299902,
+       0.05421,
+       0.0699
+      ],
+      [
+       1395903,
+       0.0651,
+       0.0831
+      ],
+      [
+       1241257,
+       0.07566,
+       0.09619
+      ],
+      [
+       1305070,
+       0.08642,
+       0.10637
+      ],
+      [
+       1288910,
+       0.09904,
+       0.12484
+      ],
+      [
+       1327961,
+       0.11237,
+       0.13451
+      ],
+      [
+       1367370,
+       0.12692,
+       0.14792
+      ],
+      [
+       1348360,
+       0.14304,
+       0.16861
+      ],
+      [
+       1374091,
+       0.16265,
+       0.19139
+      ],
+      [
+       1293850,
+       0.18249,
+       0.21538
+      ],
+      [
+       1301037,
+       0.20548,
+       0.24128
+      ],
+      [
+       1247805,
+       0.23301,
+       0.29445
+      ],
+      [
+       1365383,
+       0.26842,
+       0.32807
+      ],
+      [
+       1323550,
+       0.32827,
+       0.38963
+      ],
+      [
+       1313979,
+       0.41088,
+       0.44818
+      ],
+      [
+       1307460,
+       0.51713,
+       0.56694
+      ]
+     ]
+    }
+   },
+   "vs": {
+    "model_vs_ablation": {
+     "logloss": {
+      "delta": -0.029698,
+      "ci": [
+       -0.031439,
+       -0.027966
+      ],
+      "relative_pct": -9.58
+     },
+     "brier": {
+      "delta": -0.008328,
+      "ci": [
+       -0.008996,
+       -0.007676
+      ],
+      "relative_pct": -8.73
+     }
+    },
+    "model_vs_base_a": {
+     "logloss": {
+      "delta": -0.107697,
+      "ci": [
+       -0.116526,
+       -0.098654
+      ],
+      "relative_pct": -27.76
+     },
+     "brier": {
+      "delta": -0.03569,
+      "ci": [
+       -0.0393,
+       -0.031997
+      ],
+      "relative_pct": -29.08
+     }
+    },
+    "model_vs_base_b": {
+     "logloss": {
+      "delta": -0.132737,
+      "ci": [
+       -0.143348,
+       -0.121868
+      ],
+      "relative_pct": -32.14
+     },
+     "brier": {
+      "delta": -0.043758,
+      "ci": [
+       -0.048211,
+       -0.039276
+      ],
+      "relative_pct": -33.46
+     }
+    }
+   },
+   "reliable": true
+  },
+  "5": {
+   "rows": 26348231,
+   "users_with_rows": 710,
+   "event_rate": 0.34887,
+   "predictors": {
+    "model": {
+     "logloss": 0.41157,
+     "brier": 0.133971,
+     "mean_p": 0.34715,
+     "ece": 0.00663,
+     "auc": 0.87755,
+     "max_bin_gap": 0.01696,
+     "reliability": [
+      [
+       1320294,
+       0.00225,
+       0.00269
+      ],
+      [
+       1317468,
+       0.00953,
+       0.00919
+      ],
+      [
+       1317677,
+       0.02059,
+       0.01913
+      ],
+      [
+       1301278,
+       0.03575,
+       0.0339
+      ],
+      [
+       1321218,
+       0.05626,
+       0.05346
+      ],
+      [
+       1326465,
+       0.08328,
+       0.07955
+      ],
+      [
+       1308010,
+       0.11661,
+       0.11099
+      ],
+      [
+       1318567,
+       0.15573,
+       0.14821
+      ],
+      [
+       1297483,
+       0.19973,
+       0.19103
+      ],
+      [
+       1322087,
+       0.24804,
+       0.24045
+      ],
+      [
+       1315201,
+       0.30026,
+       0.29516
+      ],
+      [
+       1350021,
+       0.35642,
+       0.35523
+      ],
+      [
+       1341778,
+       0.41677,
+       0.42139
+      ],
+      [
+       1286310,
+       0.47975,
+       0.48958
+      ],
+      [
+       1348474,
+       0.54724,
+       0.56185
+      ],
+      [
+       1275851,
+       0.61864,
+       0.63488
+      ],
+      [
+       1313676,
+       0.69335,
+       0.71031
+      ],
+      [
+       1315370,
+       0.77369,
+       0.78823
+      ],
+      [
+       1333593,
+       0.86231,
+       0.8689
+      ],
+      [
+       1317410,
+       0.96382,
+       0.9605
+      ]
+     ]
+    },
+    "ablation": {
+     "logloss": 0.44343,
+     "brier": 0.14481,
+     "mean_p": 0.35367,
+     "ece": 0.00503,
+     "auc": 0.85538,
+     "max_bin_gap": 0.01902,
+     "reliability": [
+      [
+       1323745,
+       0.00891,
+       0.0111
+      ],
+      [
+       1300660,
+       0.02236,
+       0.02151
+      ],
+      [
+       1350351,
+       0.0384,
+       0.03529
+      ],
+      [
+       1274956,
+       0.0579,
+       0.05322
+      ],
+      [
+       1350501,
+       0.08137,
+       0.07592
+      ],
+      [
+       1315265,
+       0.10927,
+       0.10369
+      ],
+      [
+       1293211,
+       0.14039,
+       0.13413
+      ],
+      [
+       1314233,
+       0.17525,
+       0.16981
+      ],
+      [
+       1300979,
+       0.21387,
+       0.20894
+      ],
+      [
+       1343629,
+       0.25685,
+       0.25349
+      ],
+      [
+       1362572,
+       0.30511,
+       0.30384
+      ],
+      [
+       1261224,
+       0.35624,
+       0.35605
+      ],
+      [
+       1315109,
+       0.41086,
+       0.4109
+      ],
+      [
+       1326533,
+       0.47169,
+       0.4714
+      ],
+      [
+       1292758,
+       0.5373,
+       0.53735
+      ],
+      [
+       1347573,
+       0.60898,
+       0.60653
+      ],
+      [
+       1300168,
+       0.68642,
+       0.67925
+      ],
+      [
+       1334579,
+       0.76926,
+       0.75583
+      ],
+      [
+       1323946,
+       0.85935,
+       0.84033
+      ],
+      [
+       1316239,
+       0.9573,
+       0.94269
+      ]
+     ]
+    },
+    "base_a": {
+     "logloss": 0.534076,
+     "brier": 0.180361,
+     "mean_p": 0.31985,
+     "ece": 0.02906,
+     "auc": 0.77537,
+     "max_bin_gap": 0.06815,
+     "reliability": [
+      [
+       1326111,
+       0.01914,
+       0.02041
+      ],
+      [
+       1303734,
+       0.05309,
+       0.05433
+      ],
+      [
+       1344557,
+       0.08668,
+       0.08751
+      ],
+      [
+       1279662,
+       0.11941,
+       0.11905
+      ],
+      [
+       1284860,
+       0.14955,
+       0.15096
+      ],
+      [
+       1407593,
+       0.17763,
+       0.18831
+      ],
+      [
+       1230572,
+       0.20455,
+       0.22617
+      ],
+      [
+       1392071,
+       0.23194,
+       0.249
+      ],
+      [
+       1281253,
+       0.25848,
+       0.27297
+      ],
+      [
+       1322869,
+       0.28334,
+       0.30163
+      ],
+      [
+       1329924,
+       0.31004,
+       0.33355
+      ],
+      [
+       1319658,
+       0.33817,
+       0.36681
+      ],
+      [
+       1329792,
+       0.36723,
+       0.4089
+      ],
+      [
+       1242102,
+       0.39725,
+       0.44903
+      ],
+      [
+       1391763,
+       0.432,
+       0.47781
+      ],
+      [
+       1332730,
+       0.47209,
+       0.53045
+      ],
+      [
+       1295177,
+       0.51596,
+       0.58411
+      ],
+      [
+       1275317,
+       0.57626,
+       0.63887
+      ],
+      [
+       1345817,
+       0.65046,
+       0.71387
+      ],
+      [
+       1312669,
+       0.75527,
+       0.80625
+      ]
+     ]
+    },
+    "base_b": {
+     "logloss": 0.572332,
+     "brier": 0.195884,
+     "mean_p": 0.32126,
+     "ece": 0.02761,
+     "auc": 0.72471,
+     "max_bin_gap": 0.04743,
+     "reliability": [
+      [
+       1301770,
+       0.03258,
+       0.03709
+      ],
+      [
+       1342703,
+       0.07222,
+       0.08052
+      ],
+      [
+       1316517,
+       0.11454,
+       0.13011
+      ],
+      [
+       1258491,
+       0.14962,
+       0.16783
+      ],
+      [
+       1387882,
+       0.17593,
+       0.20599
+      ],
+      [
+       1313231,
+       0.20282,
+       0.24629
+      ],
+      [
+       1318594,
+       0.22964,
+       0.26544
+      ],
+      [
+       1251482,
+       0.25042,
+       0.28034
+      ],
+      [
+       1370608,
+       0.2729,
+       0.30568
+      ],
+      [
+       1250925,
+       0.29369,
+       0.32497
+      ],
+      [
+       1280292,
+       0.316,
+       0.34251
+      ],
+      [
+       1533650,
+       0.34054,
+       0.36493
+      ],
+      [
+       1291335,
+       0.36123,
+       0.38807
+      ],
+      [
+       1277037,
+       0.38246,
+       0.42403
+      ],
+      [
+       1223198,
+       0.41424,
+       0.46167
+      ],
+      [
+       1361006,
+       0.45076,
+       0.49465
+      ],
+      [
+       1337344,
+       0.4959,
+       0.52334
+      ],
+      [
+       1243602,
+       0.55252,
+       0.5792
+      ],
+      [
+       1392283,
+       0.61045,
+       0.63433
+      ],
+      [
+       1296281,
+       0.70652,
+       0.72162
+      ]
+     ]
+    }
+   },
+   "vs": {
+    "model_vs_ablation": {
+     "logloss": {
+      "delta": -0.03186,
+      "ci": [
+       -0.03374,
+       -0.03015
+      ],
+      "relative_pct": -7.18
+     },
+     "brier": {
+      "delta": -0.010838,
+      "ci": [
+       -0.011527,
+       -0.010194
+      ],
+      "relative_pct": -7.48
+     }
+    },
+    "model_vs_base_a": {
+     "logloss": {
+      "delta": -0.122506,
+      "ci": [
+       -0.130208,
+       -0.114853
+      ],
+      "relative_pct": -22.94
+     },
+     "brier": {
+      "delta": -0.046389,
+      "ci": [
+       -0.049539,
+       -0.043264
+      ],
+      "relative_pct": -25.72
+     }
+    },
+    "model_vs_base_b": {
+     "logloss": {
+      "delta": -0.160762,
+      "ci": [
+       -0.169208,
+       -0.152192
+      ],
+      "relative_pct": -28.09
+     },
+     "brier": {
+      "delta": -0.061913,
+      "ci": [
+       -0.065589,
+       -0.058245
+      ],
+      "relative_pct": -31.61
+     }
+    }
+   },
+   "reliable": true
+  },
+  "8": {
+   "rows": 26348231,
+   "users_with_rows": 710,
+   "event_rate": 0.50037,
+   "predictors": {
+    "model": {
+     "logloss": 0.458531,
+     "brier": 0.15084,
+     "mean_p": 0.49404,
+     "ece": 0.00673,
+     "auc": 0.86281,
+     "max_bin_gap": 0.01277,
+     "reliability": [
+      [
+       1318756,
+       0.00872,
+       0.00988
+      ],
+      [
+       1314469,
+       0.03262,
+       0.03319
+      ],
+      [
+       1320735,
+       0.06694,
+       0.06823
+      ],
+      [
+       1298497,
+       0.11281,
+       0.11479
+      ],
+      [
+       1349355,
+       0.16856,
+       0.17156
+      ],
+      [
+       1302614,
+       0.22987,
+       0.23629
+      ],
+      [
+       1350322,
+       0.29419,
+       0.30322
+      ],
+      [
+       1278240,
+       0.35869,
+       0.37054
+      ],
+      [
+       1305814,
+       0.42116,
+       0.43336
+      ],
+      [
+       1305673,
+       0.4823,
+       0.49507
+      ],
+      [
+       1360240,
+       0.54199,
+       0.55414
+      ],
+      [
+       1293172,
+       0.5986,
+       0.60986
+      ],
+      [
+       1373476,
+       0.65269,
+       0.66313
+      ],
+      [
+       1314501,
+       0.7047,
+       0.71489
+      ],
+      [
+       1297419,
+       0.75333,
+       0.7624
+      ],
+      [
+       1289503,
+       0.8,
+       0.80831
+      ],
+      [
+       1309246,
+       0.8458,
+       0.85171
+      ],
+      [
+       1339762,
+       0.8915,
+       0.89452
+      ],
+      [
+       1314442,
+       0.9368,
+       0.93592
+      ],
+      [
+       1311995,
+       0.98276,
+       0.97961
+      ]
+     ]
+    },
+    "ablation": {
+     "logloss": 0.489618,
+     "brier": 0.162277,
+     "mean_p": 0.49207,
+     "ece": 0.01119,
+     "auc": 0.84197,
+     "max_bin_gap": 0.02227,
+     "reliability": [
+      [
+       1325169,
+       0.01997,
+       0.02312
+      ],
+      [
+       1317753,
+       0.05664,
+       0.0553
+      ],
+      [
+       1301027,
+       0.0972,
+       0.09713
+      ],
+      [
+       1310772,
+       0.14317,
+       0.14719
+      ],
+      [
+       1300818,
+       0.19389,
+       0.20315
+      ],
+      [
+       1353111,
+       0.2485,
+       0.26228
+      ],
+      [
+       1277292,
+       0.3039,
+       0.31986
+      ],
+      [
+       1308926,
+       0.35853,
+       0.37763
+      ],
+      [
+       1399496,
+       0.41522,
+       0.43749
+      ],
+      [
+       1266594,
+       0.47017,
+       0.49238
+      ],
+      [
+       1287154,
+       0.52199,
+       0.54372
+      ],
+      [
+       1376399,
+       0.57523,
+       0.59522
+      ],
+      [
+       1331044,
+       0.62869,
+       0.6454
+      ],
+      [
+       1259374,
+       0.67916,
+       0.69274
+      ],
+      [
+       1315294,
+       0.72877,
+       0.73707
+      ],
+      [
+       1369492,
+       0.78002,
+       0.78448
+      ],
+      [
+       1302861,
+       0.83058,
+       0.82923
+      ],
+      [
+       1300590,
+       0.87956,
+       0.87263
+      ],
+      [
+       1336052,
+       0.92815,
+       0.91741
+      ],
+      [
+       1309013,
+       0.97696,
+       0.96849
+      ]
+     ]
+    },
+    "base_a": {
+     "logloss": 0.570283,
+     "brier": 0.19469,
+     "mean_p": 0.47757,
+     "ece": 0.02308,
+     "auc": 0.77228,
+     "max_bin_gap": 0.04839,
+     "reliability": [
+      [
+       1310655,
+       0.05112,
+       0.04911
+      ],
+      [
+       1324278,
+       0.12502,
+       0.12744
+      ],
+      [
+       1329692,
+       0.18795,
+       0.1899
+      ],
+      [
+       1294065,
+       0.24331,
+       0.24252
+      ],
+      [
+       1302363,
+       0.29082,
+       0.29339
+      ],
+      [
+       1401299,
+       0.33543,
+       0.34453
+      ],
+      [
+       1312812,
+       0.37499,
+       0.3909
+      ],
+      [
+       1295785,
+       0.41122,
+       0.42876
+      ],
+      [
+       1250688,
+       0.44444,
+       0.46017
+      ],
+      [
+       1340658,
+       0.47606,
+       0.4941
+      ],
+      [
+       1416466,
+       0.50823,
+       0.52926
+      ],
+      [
+       1266908,
+       0.53799,
+       0.56562
+      ],
+      [
+       1226622,
+       0.56538,
+       0.60397
+      ],
+      [
+       1393833,
+       0.59663,
+       0.63474
+      ],
+      [
+       1228499,
+       0.62898,
+       0.6687
+      ],
+      [
+       1367203,
+       0.66115,
+       0.70676
+      ],
+      [
+       1365449,
+       0.70196,
+       0.74891
+      ],
+      [
+       1280511,
+       0.74807,
+       0.79646
+      ],
+      [
+       1323413,
+       0.79693,
+       0.83633
+      ],
+      [
+       1317032,
+       0.8683,
+       0.89893
+      ]
+     ]
+    },
+    "base_b": {
+     "logloss": 0.62027,
+     "brier": 0.216226,
+     "mean_p": 0.48041,
+     "ece": 0.01996,
+     "auc": 0.70947,
+     "max_bin_gap": 0.03134,
+     "reliability": [
+      [
+       1325133,
+       0.09307,
+       0.0958
+      ],
+      [
+       1283112,
+       0.17832,
+       0.19907
+      ],
+      [
+       1356791,
+       0.23918,
+       0.25568
+      ],
+      [
+       1237404,
+       0.2948,
+       0.32561
+      ],
+      [
+       1436566,
+       0.33678,
+       0.36356
+      ],
+      [
+       1285413,
+       0.37414,
+       0.40128
+      ],
+      [
+       1216012,
+       0.40312,
+       0.43215
+      ],
+      [
+       1498534,
+       0.43303,
+       0.45978
+      ],
+      [
+       1187872,
+       0.45797,
+       0.47538
+      ],
+      [
+       1267942,
+       0.47989,
+       0.50726
+      ],
+      [
+       1407828,
+       0.50674,
+       0.53808
+      ],
+      [
+       1360376,
+       0.52894,
+       0.54718
+      ],
+      [
+       1188780,
+       0.54943,
+       0.57007
+      ],
+      [
+       1472904,
+       0.5752,
+       0.60447
+      ],
+      [
+       1256156,
+       0.60162,
+       0.6189
+      ],
+      [
+       1324252,
+       0.63071,
+       0.64373
+      ],
+      [
+       1301015,
+       0.66499,
+       0.67174
+      ],
+      [
+       1285007,
+       0.69385,
+       0.70426
+      ],
+      [
+       1322997,
+       0.7443,
+       0.7657
+      ],
+      [
+       1334137,
+       0.82035,
+       0.82416
+      ]
+     ]
+    }
+   },
+   "vs": {
+    "model_vs_ablation": {
+     "logloss": {
+      "delta": -0.031087,
+      "ci": [
+       -0.033232,
+       -0.029141
+      ],
+      "relative_pct": -6.35
+     },
+     "brier": {
+      "delta": -0.011437,
+      "ci": [
+       -0.012184,
+       -0.010753
+      ],
+      "relative_pct": -7.05
+     }
+    },
+    "model_vs_base_a": {
+     "logloss": {
+      "delta": -0.111752,
+      "ci": [
+       -0.118871,
+       -0.104968
+      ],
+      "relative_pct": -19.6
+     },
+     "brier": {
+      "delta": -0.043851,
+      "ci": [
+       -0.046692,
+       -0.041099
+      ],
+      "relative_pct": -22.52
+     }
+    },
+    "model_vs_base_b": {
+     "logloss": {
+      "delta": -0.161739,
+      "ci": [
+       -0.168956,
+       -0.154467
+      ],
+      "relative_pct": -26.08
+     },
+     "brier": {
+      "delta": -0.065387,
+      "ci": [
+       -0.068412,
+       -0.062328
+      ],
+      "relative_pct": -30.24
+     }
+    }
+   },
+   "reliable": true
+  },
+  "10": {
+   "rows": 26348231,
+   "users_with_rows": 710,
+   "event_rate": 0.56292,
+   "predictors": {
+    "model": {
+     "logloss": 0.459451,
+     "brier": 0.150742,
+     "mean_p": 0.55413,
+     "ece": 0.00899,
+     "auc": 0.85846,
+     "max_bin_gap": 0.01818,
+     "reliability": [
+      [
+       1319892,
+       0.01532,
+       0.01642
+      ],
+      [
+       1318959,
+       0.0551,
+       0.05609
+      ],
+      [
+       1304289,
+       0.10901,
+       0.11165
+      ],
+      [
+       1333246,
+       0.17728,
+       0.18004
+      ],
+      [
+       1312560,
+       0.2525,
+       0.2565
+      ],
+      [
+       1282264,
+       0.32521,
+       0.33313
+      ],
+      [
+       1335280,
+       0.39454,
+       0.40576
+      ],
+      [
+       1325069,
+       0.46064,
+       0.47659
+      ],
+      [
+       1346524,
+       0.52231,
+       0.54001
+      ],
+      [
+       1328132,
+       0.57944,
+       0.59735
+      ],
+      [
+       1268791,
+       0.63083,
+       0.64901
+      ],
+      [
+       1372040,
+       0.67945,
+       0.69544
+      ],
+      [
+       1249938,
+       0.72445,
+       0.73806
+      ],
+      [
+       1373241,
+       0.76663,
+       0.78016
+      ],
+      [
+       1260946,
+       0.80667,
+       0.81817
+      ],
+      [
+       1322622,
+       0.8442,
+       0.85401
+      ],
+      [
+       1333364,
+       0.88136,
+       0.88907
+      ],
+      [
+       1310045,
+       0.91704,
+       0.92142
+      ],
+      [
+       1336591,
+       0.95183,
+       0.95255
+      ],
+      [
+       1314438,
+       0.98682,
+       0.98481
+      ]
+     ]
+    },
+    "ablation": {
+     "logloss": 0.489188,
+     "brier": 0.161832,
+     "mean_p": 0.54977,
+     "ece": 0.01437,
+     "auc": 0.83809,
+     "max_bin_gap": 0.02789,
+     "reliability": [
+      [
+       1323520,
+       0.02968,
+       0.03319
+      ],
+      [
+       1315405,
+       0.08676,
+       0.08471
+      ],
+      [
+       1322044,
+       0.14627,
+       0.14713
+      ],
+      [
+       1315045,
+       0.20854,
+       0.21572
+      ],
+      [
+       1311180,
+       0.27172,
+       0.28609
+      ],
+      [
+       1282035,
+       0.33356,
+       0.35424
+      ],
+      [
+       1353960,
+       0.39433,
+       0.41862
+      ],
+      [
+       1297996,
+       0.45255,
+       0.4794
+      ],
+      [
+       1286482,
+       0.50621,
+       0.5341
+      ],
+      [
+       1343244,
+       0.55783,
+       0.58568
+      ],
+      [
+       1369563,
+       0.60818,
+       0.63489
+      ],
+      [
+       1255862,
+       0.65458,
+       0.67909
+      ],
+      [
+       1317769,
+       0.69813,
+       0.71992
+      ],
+      [
+       1334361,
+       0.74148,
+       0.75972
+      ],
+      [
+       1303585,
+       0.78319,
+       0.79764
+      ],
+      [
+       1354185,
+       0.82428,
+       0.83465
+      ],
+      [
+       1297485,
+       0.86463,
+       0.87011
+      ],
+      [
+       1343956,
+       0.90407,
+       0.90442
+      ],
+      [
+       1299278,
+       0.9425,
+       0.93765
+      ],
+      [
+       1321276,
+       0.98073,
+       0.97527
+      ]
+     ]
+    },
+    "base_a": {
+     "logloss": 0.560269,
+     "brier": 0.190177,
+     "mean_p": 0.54386,
+     "ece": 0.01949,
+     "auc": 0.77528,
+     "max_bin_gap": 0.0396,
+     "reliability": [
+      [
+       1327941,
+       0.07213,
+       0.06784
+      ],
+      [
+       1321446,
+       0.17078,
+       0.17255
+      ],
+      [
+       1276484,
+       0.245,
+       0.24533
+      ],
+      [
+       1369623,
+       0.30818,
+       0.30871
+      ],
+      [
+       1264749,
+       0.36232,
+       0.36799
+      ],
+      [
+       1392252,
+       0.40988,
+       0.41746
+      ],
+      [
+       1289090,
+       0.45225,
+       0.46611
+      ],
+      [
+       1265913,
+       0.49024,
+       0.50386
+      ],
+      [
+       1399135,
+       0.52633,
+       0.53886
+      ],
+      [
+       1338590,
+       0.55972,
+       0.57733
+      ],
+      [
+       1207774,
+       0.58909,
+       0.60899
+      ],
+      [
+       1271042,
+       0.61598,
+       0.64061
+      ],
+      [
+       1351068,
+       0.64349,
+       0.67238
+      ],
+      [
+       1304800,
+       0.6726,
+       0.70326
+      ],
+      [
+       1398102,
+       0.70148,
+       0.73797
+      ],
+      [
+       1255795,
+       0.73191,
+       0.77009
+      ],
+      [
+       1344387,
+       0.76587,
+       0.80424
+      ],
+      [
+       1322571,
+       0.80609,
+       0.84569
+      ],
+      [
+       1329086,
+       0.84787,
+       0.8788
+      ],
+      [
+       1318383,
+       0.90373,
+       0.92795
+      ]
+     ]
+    },
+    "base_b": {
+     "logloss": 0.61558,
+     "brier": 0.213767,
+     "mean_p": 0.54722,
+     "ece": 0.01577,
+     "auc": 0.7055,
+     "max_bin_gap": 0.02905,
+     "reliability": [
+      [
+       1299870,
+       0.13427,
+       0.13448
+      ],
+      [
+       1348665,
+       0.24292,
+       0.26764
+      ],
+      [
+       1282446,
+       0.31046,
+       0.33188
+      ],
+      [
+       1279928,
+       0.37033,
+       0.39938
+      ],
+      [
+       1405687,
+       0.41327,
+       0.43289
+      ],
+      [
+       1348973,
+       0.44857,
+       0.46715
+      ],
+      [
+       1179088,
+       0.47875,
+       0.49956
+      ],
+      [
+       1376494,
+       0.50675,
+       0.52761
+      ],
+      [
+       1381028,
+       0.53341,
+       0.55994
+      ],
+      [
+       1355860,
+       0.56154,
+       0.58071
+      ],
+      [
+       1321864,
+       0.58609,
+       0.60228
+      ],
+      [
+       1232181,
+       0.60384,
+       0.61887
+      ],
+      [
+       1342528,
+       0.62505,
+       0.651
+      ],
+      [
+       1244843,
+       0.64814,
+       0.66123
+      ],
+      [
+       1424778,
+       0.67064,
+       0.67103
+      ],
+      [
+       1167027,
+       0.69209,
+       0.69766
+      ],
+      [
+       1448506,
+       0.7149,
+       0.72177
+      ],
+      [
+       1273987,
+       0.74708,
+       0.76172
+      ],
+      [
+       1308747,
+       0.79764,
+       0.8138
+      ],
+      [
+       1325731,
+       0.85886,
+       0.85814
+      ]
+     ]
+    }
+   },
+   "vs": {
+    "model_vs_ablation": {
+     "logloss": {
+      "delta": -0.029737,
+      "ci": [
+       -0.032019,
+       -0.027742
+      ],
+      "relative_pct": -6.08
+     },
+     "brier": {
+      "delta": -0.01109,
+      "ci": [
+       -0.011902,
+       -0.010378
+      ],
+      "relative_pct": -6.85
+     }
+    },
+    "model_vs_base_a": {
+     "logloss": {
+      "delta": -0.100818,
+      "ci": [
+       -0.107776,
+       -0.094498
+      ],
+      "relative_pct": -17.99
+     },
+     "brier": {
+      "delta": -0.039435,
+      "ci": [
+       -0.042326,
+       -0.036886
+      ],
+      "relative_pct": -20.74
+     }
+    },
+    "model_vs_base_b": {
+     "logloss": {
+      "delta": -0.156129,
+      "ci": [
+       -0.163108,
+       -0.149081
+      ],
+      "relative_pct": -25.36
+     },
+     "brier": {
+      "delta": -0.063025,
+      "ci": [
+       -0.066079,
+       -0.060043
+      ],
+      "relative_pct": -29.48
+     }
+    }
+   },
+   "reliable": true
+  },
+  "15": {
+   "rows": 26348231,
+   "users_with_rows": 710,
+   "event_rate": 0.6557,
+   "predictors": {
+    "model": {
+     "logloss": 0.440054,
+     "brier": 0.142785,
+     "mean_p": 0.64947,
+     "ece": 0.00644,
+     "auc": 0.85335,
+     "max_bin_gap": 0.01134,
+     "reliability": [
+      [
+       1314645,
+       0.03412,
+       0.03639
+      ],
+      [
+       1323326,
+       0.11697,
+       0.12053
+      ],
+      [
+       1320634,
+       0.21351,
+       0.22141
+      ],
+      [
+       1318658,
+       0.31446,
+       0.32437
+      ],
+      [
+       1310655,
+       0.40891,
+       0.42025
+      ],
+      [
+       1317582,
+       0.49111,
+       0.50182
+      ],
+      [
+       1295000,
+       0.56035,
+       0.57032
+      ],
+      [
+       1357440,
+       0.61993,
+       0.63001
+      ],
+      [
+       1276198,
+       0.67096,
+       0.6808
+      ],
+      [
+       1342199,
+       0.715,
+       0.72437
+      ],
+      [
+       1266752,
+       0.75386,
+       0.76287
+      ],
+      [
+       1360578,
+       0.78894,
+       0.79698
+      ],
+      [
+       1307639,
+       0.8214,
+       0.82843
+      ],
+      [
+       1304642,
+       0.85081,
+       0.85654
+      ],
+      [
+       1352932,
+       0.87861,
+       0.88319
+      ],
+      [
+       1316039,
+       0.90458,
+       0.90825
+      ],
+      [
+       1313463,
+       0.92855,
+       0.93104
+      ],
+      [
+       1328086,
+       0.95115,
+       0.95245
+      ],
+      [
+       1300341,
+       0.97222,
+       0.97152
+      ],
+      [
+       1321422,
+       0.99224,
+       0.99089
+      ]
+     ]
+    },
+    "ablation": {
+     "logloss": 0.468545,
+     "brier": 0.153426,
+     "mean_p": 0.64196,
+     "ece": 0.01395,
+     "auc": 0.83208,
+     "max_bin_gap": 0.02736,
+     "reliability": [
+      [
+       1325685,
+       0.05639,
+       0.06314
+      ],
+      [
+       1299967,
+       0.16335,
+       0.16357
+      ],
+      [
+       1335642,
+       0.25858,
+       0.26379
+      ],
+      [
+       1305830,
+       0.34354,
+       0.35705
+      ],
+      [
+       1303716,
+       0.41791,
+       0.44038
+      ],
+      [
+       1341770,
+       0.4847,
+       0.51179
+      ],
+      [
+       1310211,
+       0.54427,
+       0.57163
+      ],
+      [
+       1314343,
+       0.59694,
+       0.62335
+      ],
+      [
+       1280915,
+       0.64387,
+       0.66877
+      ],
+      [
+       1326837,
+       0.68651,
+       0.70949
+      ],
+      [
+       1345003,
+       0.72618,
+       0.74709
+      ],
+      [
+       1335838,
+       0.7626,
+       0.78068
+      ],
+      [
+       1293388,
+       0.79549,
+       0.81164
+      ],
+      [
+       1311946,
+       0.82598,
+       0.83962
+      ],
+      [
+       1368503,
+       0.8557,
+       0.86744
+      ],
+      [
+       1273382,
+       0.88355,
+       0.8926
+      ],
+      [
+       1312262,
+       0.90973,
+       0.91626
+      ],
+      [
+       1336043,
+       0.93565,
+       0.93935
+      ],
+      [
+       1308040,
+       0.96058,
+       0.96072
+      ],
+      [
+       1318910,
+       0.98601,
+       0.98391
+      ]
+     ]
+    },
+    "base_a": {
+     "logloss": 0.519097,
+     "brier": 0.172916,
+     "mean_p": 0.64285,
+     "ece": 0.0143,
+     "auc": 0.78383,
+     "max_bin_gap": 0.02769,
+     "reliability": [
+      [
+       1317750,
+       0.11323,
+       0.10696
+      ],
+      [
+       1322726,
+       0.25835,
+       0.25213
+      ],
+      [
+       1340640,
+       0.35038,
+       0.34842
+      ],
+      [
+       1302976,
+       0.42394,
+       0.42746
+      ],
+      [
+       1277695,
+       0.48245,
+       0.48534
+      ],
+      [
+       1353064,
+       0.53275,
+       0.53975
+      ],
+      [
+       1281993,
+       0.57564,
+       0.58798
+      ],
+      [
+       1413669,
+       0.61415,
+       0.62669
+      ],
+      [
+       1203946,
+       0.64761,
+       0.66076
+      ],
+      [
+       1404331,
+       0.67784,
+       0.69059
+      ],
+      [
+       1317744,
+       0.70692,
+       0.72152
+      ],
+      [
+       1231771,
+       0.73104,
+       0.7484
+      ],
+      [
+       1399081,
+       0.75373,
+       0.77452
+      ],
+      [
+       1206021,
+       0.77679,
+       0.79471
+      ],
+      [
+       1418859,
+       0.80039,
+       0.8241
+      ],
+      [
+       1306234,
+       0.82586,
+       0.85191
+      ],
+      [
+       1290786,
+       0.8526,
+       0.87701
+      ],
+      [
+       1344118,
+       0.88077,
+       0.90846
+      ],
+      [
+       1289788,
+       0.9096,
+       0.9303
+      ],
+      [
+       1325039,
+       0.94672,
+       0.96051
+      ]
+     ]
+    },
+    "base_b": {
+     "logloss": 0.583537,
+     "brier": 0.199201,
+     "mean_p": 0.6468,
+     "ece": 0.00988,
+     "auc": 0.69877,
+     "max_bin_gap": 0.02649,
+     "reliability": [
+      [
+       1326536,
+       0.23247,
+       0.23159
+      ],
+      [
+       1311260,
+       0.36638,
+       0.38843
+      ],
+      [
+       1358333,
+       0.44405,
+       0.46422
+      ],
+      [
+       1260363,
+       0.49632,
+       0.52281
+      ],
+      [
+       1349398,
+       0.53157,
+       0.54869
+      ],
+      [
+       1335206,
+       0.56341,
+       0.57192
+      ],
+      [
+       1340789,
+       0.5948,
+       0.60756
+      ],
+      [
+       1310353,
+       0.6234,
+       0.64533
+      ],
+      [
+       1299034,
+       0.64709,
+       0.66141
+      ],
+      [
+       1329562,
+       0.66828,
+       0.67701
+      ],
+      [
+       1355192,
+       0.69053,
+       0.69726
+      ],
+      [
+       1381674,
+       0.70871,
+       0.71247
+      ],
+      [
+       1211120,
+       0.72277,
+       0.72241
+      ],
+      [
+       1366221,
+       0.73651,
+       0.73428
+      ],
+      [
+       1201425,
+       0.75338,
+       0.74909
+      ],
+      [
+       1354803,
+       0.77608,
+       0.7811
+      ],
+      [
+       1349315,
+       0.80073,
+       0.80731
+      ],
+      [
+       1253773,
+       0.82583,
+       0.83498
+      ],
+      [
+       1320621,
+       0.85848,
+       0.86273
+      ],
+      [
+       1333253,
+       0.90668,
+       0.90431
+      ]
+     ]
+    }
+   },
+   "vs": {
+    "model_vs_ablation": {
+     "logloss": {
+      "delta": -0.028491,
+      "ci": [
+       -0.031116,
+       -0.026258
+      ],
+      "relative_pct": -6.08
+     },
+     "brier": {
+      "delta": -0.010641,
+      "ci": [
+       -0.011631,
+       -0.009811
+      ],
+      "relative_pct": -6.94
+     }
+    },
+    "model_vs_base_a": {
+     "logloss": {
+      "delta": -0.079043,
+      "ci": [
+       -0.085303,
+       -0.073804
+      ],
+      "relative_pct": -15.23
+     },
+     "brier": {
+      "delta": -0.030131,
+      "ci": [
+       -0.032752,
+       -0.027941
+      ],
+      "relative_pct": -17.43
+     }
+    },
+    "model_vs_base_b": {
+     "logloss": {
+      "delta": -0.143482,
+      "ci": [
+       -0.150333,
+       -0.136789
+      ],
+      "relative_pct": -24.59
+     },
+     "brier": {
+      "delta": -0.056416,
+      "ci": [
+       -0.059515,
+       -0.053438
+      ],
+      "relative_pct": -28.32
+     }
+    }
+   },
+   "reliable": true
+  },
+  "20": {
+   "rows": 26348231,
+   "users_with_rows": 710,
+   "event_rate": 0.70477,
+   "predictors": {
+    "model": {
+     "logloss": 0.417043,
+     "brier": 0.133902,
+     "mean_p": 0.69901,
+     "ece": 0.00584,
+     "auc": 0.85318,
+     "max_bin_gap": 0.01166,
+     "reliability": [
+      [
+       1310457,
+       0.05259,
+       0.05565
+      ],
+      [
+       1332052,
+       0.17392,
+       0.17827
+      ],
+      [
+       1318284,
+       0.29779,
+       0.30383
+      ],
+      [
+       1285349,
+       0.40756,
+       0.41626
+      ],
+      [
+       1360370,
+       0.50149,
+       0.51315
+      ],
+      [
+       1332911,
+       0.58012,
+       0.59176
+      ],
+      [
+       1265082,
+       0.64232,
+       0.65309
+      ],
+      [
+       1304388,
+       0.69356,
+       0.7029
+      ],
+      [
+       1302936,
+       0.73732,
+       0.74517
+      ],
+      [
+       1368831,
+       0.77551,
+       0.78288
+      ],
+      [
+       1291255,
+       0.80831,
+       0.81499
+      ],
+      [
+       1370615,
+       0.83726,
+       0.84333
+      ],
+      [
+       1307339,
+       0.86363,
+       0.86971
+      ],
+      [
+       1314592,
+       0.88703,
+       0.89202
+      ],
+      [
+       1266338,
+       0.90817,
+       0.91274
+      ],
+      [
+       1374433,
+       0.92824,
+       0.93161
+      ],
+      [
+       1290973,
+       0.94707,
+       0.9493
+      ],
+      [
+       1311203,
+       0.96404,
+       0.96519
+      ],
+      [
+       1314524,
+       0.97982,
+       0.97984
+      ],
+      [
+       1326299,
+       0.99436,
+       0.99356
+      ]
+     ]
+    },
+    "ablation": {
+     "logloss": 0.446014,
+     "brier": 0.144565,
+     "mean_p": 0.69039,
+     "ece": 0.01443,
+     "auc": 0.82986,
+     "max_bin_gap": 0.02661,
+     "reliability": [
+      [
+       1320830,
+       0.08221,
+       0.09082
+      ],
+      [
+       1326845,
+       0.22833,
+       0.23206
+      ],
+      [
+       1303858,
+       0.3417,
+       0.34809
+      ],
+      [
+       1325787,
+       0.4323,
+       0.44756
+      ],
+      [
+       1322507,
+       0.50698,
+       0.52847
+      ],
+      [
+       1263221,
+       0.56808,
+       0.59383
+      ],
+      [
+       1402825,
+       0.62181,
+       0.64842
+      ],
+      [
+       1297006,
+       0.66917,
+       0.69538
+      ],
+      [
+       1241977,
+       0.70846,
+       0.73325
+      ],
+      [
+       1392200,
+       0.7449,
+       0.76675
+      ],
+      [
+       1285947,
+       0.77821,
+       0.79916
+      ],
+      [
+       1380149,
+       0.80823,
+       0.82625
+      ],
+      [
+       1315477,
+       0.83617,
+       0.85225
+      ],
+      [
+       1229252,
+       0.86078,
+       0.87509
+      ],
+      [
+       1312880,
+       0.88374,
+       0.89568
+      ],
+      [
+       1384524,
+       0.90667,
+       0.91701
+      ],
+      [
+       1273980,
+       0.92819,
+       0.93601
+      ],
+      [
+       1329743,
+       0.94835,
+       0.95376
+      ],
+      [
+       1322949,
+       0.96802,
+       0.97067
+      ],
+      [
+       1316274,
+       0.9884,
+       0.98793
+      ]
+     ]
+    },
+    "base_a": {
+     "logloss": 0.482971,
+     "brier": 0.158344,
+     "mean_p": 0.69578,
+     "ece": 0.0116,
+     "auc": 0.79221,
+     "max_bin_gap": 0.01943,
+     "reliability": [
+      [
+       1317912,
+       0.14142,
+       0.13408
+      ],
+      [
+       1294426,
+       0.31891,
+       0.3061
+      ],
+      [
+       1309044,
+       0.41521,
+       0.40899
+      ],
+      [
+       1337832,
+       0.49109,
+       0.49461
+      ],
+      [
+       1334102,
+       0.55263,
+       0.55302
+      ],
+      [
+       1342815,
+       0.60302,
+       0.60583
+      ],
+      [
+       1251925,
+       0.64401,
+       0.65202
+      ],
+      [
+       1367876,
+       0.6798,
+       0.69091
+      ],
+      [
+       1334709,
+       0.71187,
+       0.72358
+      ],
+      [
+       1221193,
+       0.73875,
+       0.75281
+      ],
+      [
+       1409553,
+       0.76418,
+       0.77848
+      ],
+      [
+       1277090,
+       0.78791,
+       0.79826
+      ],
+      [
+       1362776,
+       0.80854,
+       0.82204
+      ],
+      [
+       1328485,
+       0.82809,
+       0.84574
+      ],
+      [
+       1226367,
+       0.84874,
+       0.86436
+      ],
+      [
+       1405862,
+       0.87066,
+       0.89009
+      ],
+      [
+       1287674,
+       0.89308,
+       0.91209
+      ],
+      [
+       1331270,
+       0.91518,
+       0.93385
+      ],
+      [
+       1284712,
+       0.93686,
+       0.95338
+      ],
+      [
+       1322608,
+       0.96412,
+       0.97326
+      ]
+     ]
+    },
+    "base_b": {
+     "logloss": 0.553343,
+     "brier": 0.185991,
+     "mean_p": 0.69999,
+     "ece": 0.00647,
+     "auc": 0.69546,
+     "max_bin_gap": 0.02013,
+     "reliability": [
+      [
+       1328808,
+       0.31576,
+       0.31543
+      ],
+      [
+       1325754,
+       0.44802,
+       0.46064
+      ],
+      [
+       1322670,
+       0.5181,
+       0.53331
+      ],
+      [
+       1254616,
+       0.56103,
+       0.58116
+      ],
+      [
+       1361943,
+       0.59692,
+       0.60185
+      ],
+      [
+       1320778,
+       0.629,
+       0.64153
+      ],
+      [
+       1374251,
+       0.65959,
+       0.67698
+      ],
+      [
+       1160917,
+       0.68148,
+       0.68789
+      ],
+      [
+       1296859,
+       0.69865,
+       0.70174
+      ],
+      [
+       1319042,
+       0.71622,
+       0.71848
+      ],
+      [
+       1331915,
+       0.73465,
+       0.73906
+      ],
+      [
+       1483475,
+       0.7515,
+       0.75446
+      ],
+      [
+       1167586,
+       0.76588,
+       0.76484
+      ],
+      [
+       1413359,
+       0.77931,
+       0.7747
+      ],
+      [
+       1283043,
+       0.79673,
+       0.79091
+      ],
+      [
+       1341120,
+       0.81707,
+       0.81897
+      ],
+      [
+       1257259,
+       0.84415,
+       0.84995
+      ],
+      [
+       1360805,
+       0.8667,
+       0.87002
+      ],
+      [
+       1324734,
+       0.88737,
+       0.8836
+      ],
+      [
+       1319297,
+       0.92874,
+       0.92751
+      ]
+     ]
+    }
+   },
+   "vs": {
+    "model_vs_ablation": {
+     "logloss": {
+      "delta": -0.028971,
+      "ci": [
+       -0.03193,
+       -0.026467
+      ],
+      "relative_pct": -6.5
+     },
+     "brier": {
+      "delta": -0.010663,
+      "ci": [
+       -0.011796,
+       -0.009709
+      ],
+      "relative_pct": -7.38
+     }
+    },
+    "model_vs_base_a": {
+     "logloss": {
+      "delta": -0.065928,
+      "ci": [
+       -0.071428,
+       -0.060999
+      ],
+      "relative_pct": -13.65
+     },
+     "brier": {
+      "delta": -0.024442,
+      "ci": [
+       -0.026734,
+       -0.02241
+      ],
+      "relative_pct": -15.44
+     }
+    },
+    "model_vs_base_b": {
+     "logloss": {
+      "delta": -0.136301,
+      "ci": [
+       -0.143156,
+       -0.129408
+      ],
+      "relative_pct": -24.63
+     },
+     "brier": {
+      "delta": -0.052089,
+      "ci": [
+       -0.055139,
+       -0.049029
+      ],
+      "relative_pct": -28.01
+     }
+    }
+   },
+   "reliable": true
+  },
+  "30": {
+   "rows": 26348231,
+   "users_with_rows": 710,
+   "event_rate": 0.75893,
+   "predictors": {
+    "model": {
+     "logloss": 0.379407,
+     "brier": 0.119996,
+     "mean_p": 0.75322,
+     "ece": 0.00578,
+     "auc": 0.85654,
+     "max_bin_gap": 0.02418,
+     "reliability": [
+      [
+       1321802,
+       0.07771,
+       0.08792
+      ],
+      [
+       1316485,
+       0.24383,
+       0.26801
+      ],
+      [
+       1312533,
+       0.3948,
+       0.41552
+      ],
+      [
+       1319298,
+       0.51436,
+       0.52874
+      ],
+      [
+       1288453,
+       0.60358,
+       0.61411
+      ],
+      [
+       1373657,
+       0.67312,
+       0.68248
+      ],
+      [
+       1287582,
+       0.72807,
+       0.73489
+      ],
+      [
+       1305700,
+       0.77141,
+       0.77597
+      ],
+      [
+       1289344,
+       0.80717,
+       0.81087
+      ],
+      [
+       1316369,
+       0.83737,
+       0.84009
+      ],
+      [
+       1401383,
+       0.86464,
+       0.86611
+      ],
+      [
+       1281681,
+       0.88797,
+       0.88984
+      ],
+      [
+       1319107,
+       0.90765,
+       0.90846
+      ],
+      [
+       1314977,
+       0.92527,
+       0.92662
+      ],
+      [
+       1342760,
+       0.94107,
+       0.94207
+      ],
+      [
+       1302392,
+       0.95506,
+       0.95587
+      ],
+      [
+       1292504,
+       0.96731,
+       0.96762
+      ],
+      [
+       1332925,
+       0.97841,
+       0.97866
+      ],
+      [
+       1306283,
+       0.98834,
+       0.98814
+      ],
+      [
+       1322996,
+       0.99678,
+       0.99635
+      ]
+     ]
+    },
+    "ablation": {
+     "logloss": 0.40651,
+     "brier": 0.129449,
+     "mean_p": 0.74537,
+     "ece": 0.01357,
+     "auc": 0.83237,
+     "max_bin_gap": 0.01931,
+     "reliability": [
+      [
+       1323549,
+       0.11979,
+       0.13298
+      ],
+      [
+       1315341,
+       0.31016,
+       0.32186
+      ],
+      [
+       1327785,
+       0.44009,
+       0.45497
+      ],
+      [
+       1292362,
+       0.53348,
+       0.55096
+      ],
+      [
+       1362380,
+       0.60527,
+       0.62281
+      ],
+      [
+       1301460,
+       0.6623,
+       0.68122
+      ],
+      [
+       1344832,
+       0.70863,
+       0.72794
+      ],
+      [
+       1221010,
+       0.74653,
+       0.76522
+      ],
+      [
+       1404742,
+       0.77968,
+       0.79803
+      ],
+      [
+       1325079,
+       0.80958,
+       0.82748
+      ],
+      [
+       1314249,
+       0.83518,
+       0.85274
+      ],
+      [
+       1275983,
+       0.85798,
+       0.87443
+      ],
+      [
+       1333877,
+       0.87889,
+       0.89435
+      ],
+      [
+       1346179,
+       0.89853,
+       0.91177
+      ],
+      [
+       1309437,
+       0.91652,
+       0.92858
+      ],
+      [
+       1306590,
+       0.93304,
+       0.94294
+      ],
+      [
+       1290002,
+       0.94839,
+       0.95648
+      ],
+      [
+       1305520,
+       0.96286,
+       0.96884
+      ],
+      [
+       1327637,
+       0.97679,
+       0.98059
+      ],
+      [
+       1320217,
+       0.99137,
+       0.99213
+      ]
+     ]
+    },
+    "base_a": {
+     "logloss": 0.42766,
+     "brier": 0.136976,
+     "mean_p": 0.75283,
+     "ece": 0.00958,
+     "auc": 0.80876,
+     "max_bin_gap": 0.01484,
+     "reliability": [
+      [
+       1312105,
+       0.16916,
+       0.16221
+      ],
+      [
+       1301045,
+       0.38877,
+       0.37532
+      ],
+      [
+       1324852,
+       0.49776,
+       0.48606
+      ],
+      [
+       1349525,
+       0.57422,
+       0.57143
+      ],
+      [
+       1302220,
+       0.63323,
+       0.63685
+      ],
+      [
+       1286294,
+       0.6799,
+       0.68407
+      ],
+      [
+       1312918,
+       0.7185,
+       0.7234
+      ],
+      [
+       1301508,
+       0.7511,
+       0.7568
+      ],
+      [
+       1428562,
+       0.77975,
+       0.78931
+      ],
+      [
+       1301798,
+       0.80465,
+       0.81829
+      ],
+      [
+       1283539,
+       0.82616,
+       0.83875
+      ],
+      [
+       1280226,
+       0.84601,
+       0.85708
+      ],
+      [
+       1409451,
+       0.86487,
+       0.87549
+      ],
+      [
+       1253563,
+       0.88132,
+       0.89616
+      ],
+      [
+       1284930,
+       0.89767,
+       0.90903
+      ],
+      [
+       1340387,
+       0.91535,
+       0.92972
+      ],
+      [
+       1335034,
+       0.9322,
+       0.94463
+      ],
+      [
+       1287047,
+       0.94779,
+       0.95937
+      ],
+      [
+       1324191,
+       0.9633,
+       0.97512
+      ],
+      [
+       1329036,
+       0.98159,
+       0.98641
+      ]
+     ]
+    },
+    "base_b": {
+     "logloss": 0.506815,
+     "brier": 0.166302,
+     "mean_p": 0.75719,
+     "ece": 0.00319,
+     "auc": 0.69369,
+     "max_bin_gap": 0.01354,
+     "reliability": [
+      [
+       1342882,
+       0.42592,
+       0.42856
+      ],
+      [
+       1228625,
+       0.54207,
+       0.55051
+      ],
+      [
+       1392440,
+       0.5935,
+       0.60704
+      ],
+      [
+       1324354,
+       0.63979,
+       0.6446
+      ],
+      [
+       1291784,
+       0.67399,
+       0.67624
+      ],
+      [
+       1304913,
+       0.70252,
+       0.70486
+      ],
+      [
+       1319947,
+       0.72099,
+       0.72028
+      ],
+      [
+       1395221,
+       0.73726,
+       0.74053
+      ],
+      [
+       1344084,
+       0.75176,
+       0.75708
+      ],
+      [
+       1145894,
+       0.76666,
+       0.77102
+      ],
+      [
+       1519593,
+       0.78334,
+       0.78397
+      ],
+      [
+       1226700,
+       0.79762,
+       0.79706
+      ],
+      [
+       1209887,
+       0.81288,
+       0.81212
+      ],
+      [
+       1430618,
+       0.82808,
+       0.82715
+      ],
+      [
+       1343811,
+       0.84466,
+       0.84307
+      ],
+      [
+       1235902,
+       0.86231,
+       0.86392
+      ],
+      [
+       1329085,
+       0.88381,
+       0.88405
+      ],
+      [
+       1317292,
+       0.90369,
+       0.9004
+      ],
+      [
+       1317396,
+       0.91977,
+       0.91589
+      ],
+      [
+       1327803,
+       0.95474,
+       0.95202
+      ]
+     ]
+    }
+   },
+   "vs": {
+    "model_vs_ablation": {
+     "logloss": {
+      "delta": -0.027103,
+      "ci": [
+       -0.030656,
+       -0.02401
+      ],
+      "relative_pct": -6.67
+     },
+     "brier": {
+      "delta": -0.009453,
+      "ci": [
+       -0.010798,
+       -0.008214
+      ],
+      "relative_pct": -7.3
+     }
+    },
+    "model_vs_base_a": {
+     "logloss": {
+      "delta": -0.048253,
+      "ci": [
+       -0.053728,
+       -0.043376
+      ],
+      "relative_pct": -11.28
+     },
+     "brier": {
+      "delta": -0.01698,
+      "ci": [
+       -0.019199,
+       -0.015009
+      ],
+      "relative_pct": -12.4
+     }
+    },
+    "model_vs_base_b": {
+     "logloss": {
+      "delta": -0.127409,
+      "ci": [
+       -0.134623,
+       -0.120493
+      ],
+      "relative_pct": -25.14
+     },
+     "brier": {
+      "delta": -0.046306,
+      "ci": [
+       -0.049521,
+       -0.043184
+      ],
+      "relative_pct": -27.84
+     }
+    }
+   },
+   "reliable": true
+  }
+ },
+ "reliable": true
+}

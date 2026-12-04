@@ -1,6 +1,6 @@
 # Handoff: answer-time heads for the next family (SM200)
 
-**Status (Fri 12-04 ~01:37): launcher running, waiting for SM199.** Nothing has run on the GPU yet. Design
+**Status (Fri 12-04 ~20:30): CLOSED. `SM200 DONE` 19:40:57, 584 GPU min; read-out steps 1-3 done (RESULT.md). All six heads pass the gate (-19.8% to -21.9% vs user median), recalibration go for all six; Big heads trained on 1,922 users (69 OOM skips). Step 4 (export) not started.** (Old status: launcher running, waiting for SM199; nothing had run on the GPU yet.) Design
 `design.md` (pre-registered before any GPU ticket). CPU proof PASS (SM117 checks C0-C9 + the new C10 session-input check on all six models, 44 checks, 864 s) (`check-cpu-sm200.json`, log
 `check-cpu-sm200.out`). Dry run OK (`gpu/launch-sm200-gpu-dryrun.log`). Branch `sm200`, worktree
 `C:/Users/jonat/workspace/wt/sm200`, launched from commit `0a461b1f`.

@@ -1,0 +1,698 @@
+{
+ "status": "complete",
+ "model": "sm188",
+ "model_name": "the Big Instant-Only model with session inputs (SM188)",
+ "users_done": 1991,
+ "users": 1922,
+ "step": 11344,
+ "steps_planned": 14360,
+ "rows_planned": 117634406,
+ "passes": 167,
+ "batch": 8192,
+ "lr": 0.002,
+ "warmup": 0.02,
+ "buffer_rows": 500000,
+ "cap": 400000,
+ "seed": 0,
+ "inputs_kind": "e2s-query",
+ "optimizer": "AdamW (betas 0.9/0.999, eps 1e-8, no weight decay), the two heads only",
+ "trainable_model_parameters": [],
+ "model_parameters_in_optimizer": 0,
+ "head_values": 175552,
+ "ablation_values": 11712,
+ "inputs": {
+  "total": 1306,
+  "frozen": 1280,
+  "snapshots": 6,
+  "d_model": 128,
+  "head_p": 512,
+  "explicit": 26,
+  "explicit_names": [
+   "card_last_ln_t_1",
+   "card_last_ln_t_2",
+   "card_last_ln_t_3",
+   "card_none_1",
+   "card_none_2",
+   "card_none_3",
+   "card_reviews_ln1p",
+   "card_last_grade_1",
+   "card_last_grade_2",
+   "card_last_grade_3",
+   "card_last_grade_4",
+   "user_median_ln_t_g1",
+   "user_median_ln_t_g2",
+   "user_median_ln_t_g3",
+   "user_median_ln_t_g4",
+   "user_count_ln1p_g1",
+   "user_count_ln1p_g2",
+   "user_count_ln1p_g3",
+   "user_count_ln1p_g4",
+   "user_median_ln_t_all",
+   "user_prev_ln_t",
+   "user_prev_none",
+   "user_ema_ln_t",
+   "elapsed_days_ln1p",
+   "new_card",
+   "user_index_ln1p"
+  ]
+ },
+ "trunk_unchanged_in_memory": true,
+ "mean_time_loss": 1.8226,
+ "mean_time_loss_ablation": 2.01482,
+ "seconds_this_run": 3198.4,
+ "device": "cuda",
+ "peak_gpu_gib": 12.42,
+ "released_master": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm188-big-ses-e2\\expertium\\big-inst\\master.pth",
+ "released_master_sha256": "2f8d94eac043a87c38dd3cfe4535a8f654f1401c47c658d841ad2e58bb82ccc4",
+ "skipped": [
+  [
+   3509,
+   "OOM: CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.66 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.50 GiB is allocated by PyTorch, an"
+  ],
+  [
+   9570,
+   "OOM: CUDA out of memory. Tried to allocate 1.47 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.83 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.57 GiB is allocated by PyTorch, an"
+  ],
+  [
+   3100,
+   "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 2.04 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.53 GiB is allocated by PyTorch, an"
+  ],
+  [
+   953,
+   "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.49 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.62 GiB is allocated by PyTorch, an"
+  ],
+  [
+   8852,
+   "OOM: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.50 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.51 GiB is allocated by PyTorch, an"
+  ],
+  [
+   2198,
+   "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.80 GiB is free. 12.72 GiB allowed; Of the allocated memory 10.89 GiB is allocated by PyTorch, an"
+  ],
+  [
+   4666,
+   "OOM: CUDA out of memory. Tried to allocate 1.42 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.69 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.37 GiB is allocated by PyTorch, an"
+  ],
+  [
+   2890,
+   "OOM: CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.64 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.26 GiB is allocated by PyTorch, an"
+  ],
+  [
+   2060,
+   "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.73 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.34 GiB is allocated by PyTorch, an"
+  ],
+  [
+   474,
+   "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.82 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.03 GiB is allocated by PyTorch, an"
+  ],
+  [
+   1916,
+   "OOM: CUDA out of memory. Tried to allocate 1.38 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.67 GiB is free. 12.72 GiB allowed; Of the allocated memory 10.88 GiB is allocated by PyTorch, an"
+  ],
+  [
+   7534,
+   "OOM: CUDA out of memory. Tried to allocate 1.42 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.52 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.90 GiB is allocated by PyTorch, an"
+  ],
+  [
+   4162,
+   "OOM: CUDA out of memory. Tried to allocate 1.51 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.51 GiB is free. 12.72 GiB allowed; Of the allocated memory 12.42 GiB is allocated by PyTorch, an"
+  ],
+  [
+   3691,
+   "OOM: CUDA out of memory. Tried to allocate 1.45 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.82 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.12 GiB is allocated by PyTorch, an"
+  ],
+  [
+   8855,
+   "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.56 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.89 GiB is allocated by PyTorch, an"
+  ],
+  [
+   6126,
+   "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.68 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.54 GiB is allocated by PyTorch, an"
+  ],
+  [
+   3104,
+   "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.50 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.95 GiB is allocated by PyTorch, an"
+  ],
+  [
+   8559,
+   "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.58 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.75 GiB is allocated by PyTorch, an"
+  ],
+  [
+   7511,
+   "OOM: CUDA out of memory. Tried to allocate 1.52 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.92 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.64 GiB is allocated by PyTorch, an"
+  ],
+  [
+   6988,
+   "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.53 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.55 GiB is allocated by PyTorch, an"
+  ],
+  [
+   7244,
+   "OOM: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.88 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.47 GiB is allocated by PyTorch, an"
+  ],
+  [
+   5209,
+   "OOM: CUDA out of memory. Tried to allocate 1.45 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.80 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.17 GiB is allocated by PyTorch, an"
+  ],
+  [
+   9493,
+   "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.76 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.67 GiB is allocated by PyTorch, an"
+  ],
+  [
+   8441,
+   "OOM: CUDA out of memory. Tried to allocate 1.42 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.64 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.13 GiB is allocated by PyTorch, an"
+  ],
+  [
+   1778,
+   "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.95 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.26 GiB is allocated by PyTorch, an"
+  ],
+  [
+   2349,
+   "OOM: CUDA out of memory. Tried to allocate 1.41 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.46 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.35 GiB is allocated by PyTorch, an"
+  ],
+  [
+   9105,
+   "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.44 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.34 GiB is allocated by PyTorch, an"
+  ],
+  [
+   7927,
+   "OOM: CUDA out of memory. Tried to allocate 1.51 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.50 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.66 GiB is allocated by PyTorch, an"
+  ],
+  [
+   2064,
+   "OOM: CUDA out of memory. Tried to allocate 1.14 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.55 GiB is free. 12.72 GiB allowed; Of the allocated memory 12.25 GiB is allocated by PyTorch, an"
+  ],
+  [
+   667,
+   "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.54 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.77 GiB is allocated by PyTorch, an"
+  ],
+  [
+   4475,
+   "OOM: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 15.89 GiB of which 2.08 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.67 GiB is allocated by PyTorch, an"
+  ],
+  [
+   2331,
+   "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.43 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.53 GiB is allocated by PyTorch, an"
+  ],
+  [
+   7238,
+   "OOM: CUDA out of memory. Tried to allocate 1.47 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.64 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.70 GiB is allocated by PyTorch, an"
+  ],
+  [
+   1573,
+   "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.56 GiB is free. 12.72 GiB allowed; Of the allocated memory 12.33 GiB is allocated by PyTorch, an"
+  ],
+  [
+   4916,
+   "OOM: CUDA out of memory. Tried to allocate 1.51 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.51 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.50 GiB is allocated by PyTorch, an"
+  ],
+  [
+   272,
+   "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 2.04 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.34 GiB is allocated by PyTorch, an"
+  ],
+  [
+   3278,
+   "OOM: CUDA out of memory. Tried to allocate 1.44 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.76 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.87 GiB is allocated by PyTorch, an"
+  ],
+  [
+   3217,
+   "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.68 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.66 GiB is allocated by PyTorch, an"
+  ],
+  [
+   2745,
+   "OOM: CUDA out of memory. Tried to allocate 1.40 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.73 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.45 GiB is allocated by PyTorch, an"
+  ],
+  [
+   2459,
+   "OOM: CUDA out of memory. Tried to allocate 1.33 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.70 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.04 GiB is allocated by PyTorch, an"
+  ],
+  [
+   7796,
+   "OOM: CUDA out of memory. Tried to allocate 280.00 MiB. GPU 0 has a total capacity of 15.89 GiB of which 1.92 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.58 GiB is allocated by PyTorch, "
+  ],
+  [
+   2245,
+   "OOM: CUDA out of memory. Tried to allocate 1.44 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.72 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.55 GiB is allocated by PyTorch, an"
+  ],
+  [
+   6431,
+   "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.72 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.75 GiB is allocated by PyTorch, an"
+  ],
+  [
+   2200,
+   "OOM: CUDA out of memory. Tried to allocate 1.44 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.57 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.35 GiB is allocated by PyTorch, an"
+  ],
+  [
+   7128,
+   "OOM: CUDA out of memory. Tried to allocate 1.46 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.56 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.75 GiB is allocated by PyTorch, an"
+  ],
+  [
+   6597,
+   "OOM: CUDA out of memory. Tried to allocate 1.42 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.60 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.73 GiB is allocated by PyTorch, an"
+  ],
+  [
+   1996,
+   "OOM: CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.54 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.55 GiB is allocated by PyTorch, an"
+  ],
+  [
+   7022,
+   "OOM: CUDA out of memory. Tried to allocate 1.17 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.50 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.73 GiB is allocated by PyTorch, an"
+  ],
+  [
+   8959,
+   "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.47 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.59 GiB is allocated by PyTorch, an"
+  ],
+  [
+   7155,
+   "OOM: CUDA out of memory. Tried to allocate 1.29 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.45 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.65 GiB is allocated by PyTorch, an"
+  ],
+  [
+   6885,
+   "OOM: CUDA out of memory. Tried to allocate 1.45 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.93 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.43 GiB is allocated by PyTorch, an"
+  ],
+  [
+   4613,
+   "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.52 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.74 GiB is allocated by PyTorch, an"
+  ],
+  [
+   4921,
+   "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.91 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.18 GiB is allocated by PyTorch, an"
+  ],
+  [
+   119,
+   "OOM: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.56 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.60 GiB is allocated by PyTorch, an"
+  ],
+  [
+   4091,
+   "OOM: CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.58 GiB is free. 12.72 GiB allowed; Of the allocated memory 12.20 GiB is allocated by PyTorch, an"
+  ],
+  [
+   7756,
+   "OOM: CUDA out of memory. Tried to allocate 1.45 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.57 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.93 GiB is allocated by PyTorch, an"
+  ],
+  [
+   2485,
+   "OOM: CUDA out of memory. Tried to allocate 1.21 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.53 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.53 GiB is allocated by PyTorch, an"
+  ],
+  [
+   7420,
+   "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.96 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.23 GiB is allocated by PyTorch, an"
+  ],
+  [
+   3658,
+   "OOM: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.73 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.51 GiB is allocated by PyTorch, an"
+  ],
+  [
+   3232,
+   "OOM: CUDA out of memory. Tried to allocate 1.51 GiB. GPU 0 has a total capacity of 15.89 GiB of which 2.00 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.34 GiB is allocated by PyTorch, an"
+  ],
+  [
+   8332,
+   "OOM: CUDA out of memory. Tried to allocate 1.22 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.49 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.61 GiB is allocated by PyTorch, an"
+  ],
+  [
+   5507,
+   "OOM: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.72 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.68 GiB is allocated by PyTorch, an"
+  ],
+  [
+   9713,
+   "OOM: CUDA out of memory. Tried to allocate 1018.00 MiB. GPU 0 has a total capacity of 15.89 GiB of which 1.77 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.27 GiB is allocated by PyTorch,"
+  ],
+  [
+   4915,
+   "OOM: CUDA out of memory. Tried to allocate 1.39 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.53 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.53 GiB is allocated by PyTorch, an"
+  ],
+  [
+   5991,
+   "OOM: CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 15.89 GiB of which 2.15 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.32 GiB is allocated by PyTorch, an"
+  ],
+  [
+   5126,
+   "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.77 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.36 GiB is allocated by PyTorch, an"
+  ],
+  [
+   6090,
+   "OOM: CUDA out of memory. Tried to allocate 1.44 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.82 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.62 GiB is allocated by PyTorch, an"
+  ],
+  [
+   8846,
+   "OOM: CUDA out of memory. Tried to allocate 1.43 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.62 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.10 GiB is allocated by PyTorch, an"
+  ],
+  [
+   4149,
+   "OOM: CUDA out of memory. Tried to allocate 1.44 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.48 GiB is free. 12.72 GiB allowed; Of the allocated memory 11.91 GiB is allocated by PyTorch, an"
+  ]
+ ],
+ "rows": 92924348,
+ "same_day_rows": 29982203,
+ "rows_planned_mismatch": [],
+ "duration_input_nonzero": 0,
+ "grade_out_of_range": 0,
+ "duplicate_review_th": 0,
+ "reviews_forward": 109096027,
+ "first_loss": 2.7725887298583984,
+ "first_loss_ablation": 2.7725887298583984,
+ "pass_losses": [
+  2.46791,
+  2.10695,
+  1.93987,
+  1.94464,
+  1.88875,
+  1.70248,
+  1.93543,
+  1.82293,
+  1.8202,
+  1.71324,
+  1.86186,
+  1.88605,
+  1.54765,
+  1.99593,
+  1.90342,
+  1.86337,
+  1.86192,
+  1.73526,
+  1.78667,
+  1.96369,
+  1.83581,
+  1.80574,
+  1.83374,
+  1.79004,
+  1.80505,
+  1.68094,
+  1.80434,
+  1.77868,
+  1.7798,
+  1.8425,
+  1.88885,
+  1.65093,
+  1.84394,
+  1.82433,
+  1.84874,
+  1.85679,
+  1.83269,
+  1.72733,
+  1.83346,
+  1.89111,
+  1.87895,
+  1.8449,
+  1.60653,
+  1.95317,
+  1.8479,
+  1.852,
+  1.77401,
+  1.7647,
+  1.71547,
+  1.71865,
+  1.7716,
+  1.74907,
+  1.80006,
+  1.81642,
+  1.71953,
+  1.85341,
+  1.96641,
+  1.35254,
+  1.78303,
+  1.59819,
+  1.7868,
+  1.87371,
+  1.88255,
+  1.72606,
+  1.89471,
+  1.82072,
+  1.65523,
+  1.97846,
+  1.81158,
+  1.7763,
+  1.62338,
+  1.85939,
+  1.89374,
+  1.67427,
+  1.8856,
+  1.77267,
+  1.73833,
+  1.86355,
+  1.81944,
+  1.87179,
+  1.80268,
+  1.72498,
+  1.71175,
+  1.72875,
+  1.82403,
+  1.88266,
+  1.83566,
+  1.7523,
+  1.79267,
+  1.93849,
+  1.87344,
+  1.90976,
+  1.73652,
+  1.83363,
+  1.87637,
+  1.84617,
+  1.65648,
+  1.88598,
+  1.8444,
+  1.80422,
+  1.80963,
+  1.75211,
+  1.79572,
+  1.75142,
+  1.71479,
+  1.96942,
+  1.8118,
+  1.69585,
+  1.80643,
+  1.842,
+  1.85559,
+  1.84177,
+  1.9873,
+  1.89212,
+  1.80925,
+  1.76182,
+  1.91045,
+  1.72361,
+  1.96036,
+  1.86617,
+  1.69847,
+  1.77776,
+  1.74472,
+  1.95312,
+  1.91386,
+  1.87937,
+  1.86571,
+  1.7992,
+  1.86908,
+  1.84775,
+  1.69707,
+  1.91132,
+  1.89395,
+  1.74937,
+  1.81674,
+  1.72809,
+  1.91271,
+  1.85408,
+  1.88008,
+  1.84062,
+  1.78424,
+  1.65094,
+  1.87093,
+  1.77742,
+  1.77346,
+  1.85871,
+  1.89042,
+  1.83765,
+  1.79679,
+  1.93919,
+  1.78025,
+  1.91007,
+  1.89198,
+  1.81565,
+  1.84885,
+  1.87653,
+  1.8809,
+  1.89985,
+  1.89829,
+  1.8467,
+  1.88897,
+  1.73754,
+  1.81534,
+  1.79237,
+  1.78393,
+  1.81352,
+  1.91838
+ ],
+ "pass_losses_ablation": [
+  2.65351,
+  2.28114,
+  2.14447,
+  2.16371,
+  2.11635,
+  1.91461,
+  2.15414,
+  2.09776,
+  1.99957,
+  1.96148,
+  2.06848,
+  2.12067,
+  1.77585,
+  2.20155,
+  2.15942,
+  2.15748,
+  2.06275,
+  1.97579,
+  1.92498,
+  2.16507,
+  2.08922,
+  1.98601,
+  2.03187,
+  1.91987,
+  1.96816,
+  1.87856,
+  2.02792,
+  1.96723,
+  1.98503,
+  2.01013,
+  2.03475,
+  1.98588,
+  1.98252,
+  2.04081,
+  1.9753,
+  2.08678,
+  2.02437,
+  1.90796,
+  2.0492,
+  2.13702,
+  2.07006,
+  2.00208,
+  1.78618,
+  2.09474,
+  2.04024,
+  2.09609,
+  1.98125,
+  1.91811,
+  1.94351,
+  1.92234,
+  1.99418,
+  1.91864,
+  1.99766,
+  2.00678,
+  2.00455,
+  2.06064,
+  2.11457,
+  1.53676,
+  1.98189,
+  1.80158,
+  1.98561,
+  1.97729,
+  2.06245,
+  1.87941,
+  2.11283,
+  2.00327,
+  1.89347,
+  2.19045,
+  2.0493,
+  1.95824,
+  1.8741,
+  2.03063,
+  2.08225,
+  1.86426,
+  2.10179,
+  1.9318,
+  1.95128,
+  2.07488,
+  1.93111,
+  2.03684,
+  2.04252,
+  1.89448,
+  1.90213,
+  1.88752,
+  2.04452,
+  2.0569,
+  2.02906,
+  1.88752,
+  1.96964,
+  2.07201,
+  2.0717,
+  2.10917,
+  1.95186,
+  2.02311,
+  1.99917,
+  2.01565,
+  1.8629,
+  2.05181,
+  2.03162,
+  1.99433,
+  1.96478,
+  1.97089,
+  2.0826,
+  1.91574,
+  1.89223,
+  2.14987,
+  2.02614,
+  1.86477,
+  2.06804,
+  2.04693,
+  2.09772,
+  2.07377,
+  2.10172,
+  2.10467,
+  2.03984,
+  1.95714,
+  2.102,
+  1.91964,
+  2.1682,
+  2.03323,
+  1.90081,
+  1.92557,
+  1.90876,
+  2.15136,
+  2.11147,
+  2.00373,
+  2.0327,
+  1.95268,
+  2.02687,
+  2.05194,
+  1.91663,
+  2.07958,
+  2.07337,
+  1.87273,
+  2.05461,
+  1.93583,
+  2.08866,
+  2.01922,
+  2.07717,
+  2.00649,
+  1.95996,
+  1.79542,
+  2.05985,
+  1.9555,
+  1.96551,
+  2.05576,
+  2.02408,
+  2.04262,
+  2.00741,
+  2.11344,
+  1.94682,
+  2.11164,
+  2.02875,
+  1.98582,
+  2.02645,
+  2.08128,
+  2.08134,
+  2.07801,
+  2.11087,
+  2.05412,
+  2.15205,
+  1.85202,
+  1.96843,
+  1.99277,
+  1.93347,
+  1.9807,
+  2.13129
+ ],
+ "nonfinite_features": 0,
+ "master": "C:\\Users\\jonat\\workspace\\wt\\sm200\\artifacts\\small-model\\sm200-sm188-head\\master.pth",
+ "master_sha256": "a9c90b2699aaa9c8ee910d36e3ecc99fe06714fff3fcbcf025dc78591955e100",
+ "head": "C:\\Users\\jonat\\workspace\\wt\\sm200\\artifacts\\small-model\\sm200-sm188-head\\head.pth",
+ "head_sha256": "4318c01ce8233e02d36c6e510918a5155eb83a68f203816c755b1198290cf767",
+ "ablation": "C:\\Users\\jonat\\workspace\\wt\\sm200\\artifacts\\small-model\\sm200-sm188-head\\ablation-head.pth"
+}

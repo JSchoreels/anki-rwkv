@@ -1,0 +1,77 @@
+[queue] 002195-sm200 registered for gpu: Answer-time heads for the next family (SM200): the Big two-head model with session inputs (SM187): smoke (head training on 4 users: 3 small + the longest cut at 400k, peak GPU memory; time scoring of 3 users; grade check of 2 users)
+[queue] 002195-sm200 started after 0:00:00; holds gpu
+[sm117-train] the Big two-head model with session inputs (SM187): 4 users (4 to go), 388,720 labelled rows planned, 380 steps of 1,024; inputs 1306 (6 x 128 + head_p 512 + 26); model parameters trainable [], in the optimizer 0; head 175,552 + ablation 11,712 values; device cuda
+[sm117-train] user 1996: out of memory (attempt 1 of 2), cache freed
+[sm117-train] user 1996: out of memory (attempt 2 of 2), cache freed
+[sm117-train] step 1: time loss 2.7726 / ablation 2.7726 nats over 1,024 rows (zero output layers: ln 16 = 2.7726)
+[sm117-train] step 5/380: time loss 2.7282 / ablation 2.7539 nats (last 5 steps), lr 1.25e-03, users 4/4, 21,997 reviews, 0.3 min this run
+[sm117-train] step 10/380: time loss 2.2899 / ablation 2.6238 nats (last 5 steps), lr 2.00e-03, users 4/4, 21,997 reviews, 0.3 min this run
+[sm117-train] step 15/380: time loss 2.0768 / ablation 2.4210 nats (last 5 steps), lr 2.00e-03, users 4/4, 21,997 reviews, 0.3 min this run
+[sm117-train] complete: 4/4 users, 17 steps, 16,574 rows (8,405 same-day), mean time loss 2.3370 / ablation 2.5780, skipped 1, trunk unchanged True, 0.3 min -> C:\Users\jonat\workspace\wt\sm200\artifacts\small-model\sm200\work\smoke-sm200-sm187-train
+[sm117-score] the Big two-head model with session inputs (SM187): 3 users, 3 to score, heads ['model', 'ablation']
+[sm117-score] done 3 users in 6 s -> C:\Users\jonat\workspace\wt\sm200\artifacts\small-model\sm200\work\smoke-sm200-sm187-time.jsonl
+[small-model] CUDA recurrences vs float32 reference, max abs error: {'fork/bits0': 1.7881393432617188e-07, 'fork/bits8': 0.00021678954362869263, 'fork/bits4': 1.4901161193847656e-07, 'K16/bits0': 8.940696716308594e-08, 'K16/bits8': 0.00042257457971572876, 'K16/bits8h': 0.0012838095426559448, 'K16/bits4h': 7.425248622894287e-05, 'K16/bits4hg': 8.940696716308594e-08, 'K32/bits0': 1.1920928955078125e-07, 'K32/bits8': 0.001328926533460617, 'K32/bits8h': 0.0011486411094665527, 'K32/bits4h': 0.00013078749179840088, 'K32/bits4hg': 1.4901161193847656e-07}
+[small-model] 2 users, 2 to score, grid ['sm187-rel/w8+s8@e2s-query'], scorer {'metrics': 'array', 'lanes': 1}
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+[small-model] 1/2 user 2388 (3685 reviews) | 10s, 360 review-evals/s
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 2/2 user 4676 (3716 reviews) | 10s, 714 review-evals/s
+[small-model] CUDA recurrences vs float32 reference, max abs error: {'fork/bits0': 1.7881393432617188e-07, 'fork/bits8': 0.00021678954362869263, 'fork/bits4': 1.4901161193847656e-07, 'K16/bits0': 8.940696716308594e-08, 'K16/bits8': 0.00042257457971572876, 'K16/bits8h': 0.0012838095426559448, 'K16/bits4h': 7.425248622894287e-05, 'K16/bits4hg': 8.940696716308594e-08, 'K32/bits0': 1.1920928955078125e-07, 'K32/bits8': 0.001328926533460617, 'K32/bits8h': 0.0011486411094665527, 'K32/bits4h': 0.00013078749179840088, 'K32/bits4hg': 1.4901161193847656e-07}
+[small-model] 2 users, 2 to score, grid ['sm187-trunk/w8+s8@e2s-query'], scorer {'metrics': 'array', 'lanes': 1}
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+[small-model] 1/2 user 2388 (3685 reviews) | 8s, 469 review-evals/s
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 2/2 user 4676 (3716 reviews) | 8s, 930 review-evals/s
+[queue] 002195-sm200 finished with exit code 0 after 0:01:01; released gpu
