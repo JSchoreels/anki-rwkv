@@ -72,11 +72,14 @@ def run_check(args):
 
     # C0 masters
     c0 = {}
-    for key in H.ORDER:
+    # SM200: the masters of the checked models only (the older family masters and the SM92 shipped head are not part of
+    # this run, and their keys need SM179_INPUTS unset)
+    for key in report["models"]:
         info = H.model_info(key)
         c0[key] = {"master": str(info["master"]), "sha256_ok": H.sha256(info["master"]) == info["sha256"], "label": info["label"]}
-    c0["sm92_shipped_head_exists"] = Path(H.MODELS["sm92"]["shipped_head"]).exists()
-    mark("C0_masters", all(v["sha256_ok"] for k, v in c0.items() if isinstance(v, dict)) and c0["sm92_shipped_head_exists"], masters=c0)
+    c0["sm92_shipped_head_exists"] = Path(H.MODELS["sm92"]["shipped_head"]).exists() if "sm92" in report["models"] else None
+    mark("C0_masters", all(v["sha256_ok"] for k, v in c0.items() if isinstance(v, dict))
+         and c0["sm92_shipped_head_exists"] is not False, masters=c0)
 
     plan_rec = json.loads((H.HERE / "plan.json").read_text())
     small = [r for r in plan_rec["order"] if 400 <= r["reviews"] <= 3000 and r["same_day"] > 0][:3]
@@ -159,6 +162,22 @@ def run_check(args):
             f3 = all(all(p["stock_vs_capture_path"]) and p["features_finite"] and p["head_p_feeds_p_linear"] and p["feature_shape"][1] == inputs - EXPLICIT_DIM
                      for p in probes)
             mark(f"C3_capture_bitwise_{key}", f3, probes=probes)
+            # C10 (SM200) session inputs: the model's mode is this process's, the batches carry 92 + 6 inputs with the six
+            # session columns (24-29) live, the model's input layer is 98 wide, and the key is refused without SM179_INPUTS
+            if H.MODELS[key].get("extra_inputs"):
+                from rwkv import extra_inputs as xi
+                _, bx, _, _ = smh.LeakBatches([eval_small[0]], data, counts, "neighbour", 0, H.INPUTS)[0]
+                st = bx.start.reshape(-1, bx.start.shape[-1]).float()
+                ses = st[:, 24:24 + xi.DIMS]
+                width_in = [int(p.shape[1]) for n, p in model.named_parameters() if n.startswith("features2card") and p.dim() == 2][:1]
+                env_off = {k: v for k, v in env.items() if k != "SM179_INPUTS"}
+                refused = subprocess.run(py + ["info", "--model", key], capture_output=True, text=True, env=env_off, cwd=str(ROOT))
+                f10 = (xi.MODE == H.MODELS[key]["extra_inputs"] and xi.DIMS == 6 and int(st.shape[1]) == 92 + xi.DIMS
+                       and width_in == [92 + xi.DIMS] and bool((ses.std(0) > 0).all()) and bool(torch.isfinite(ses).all())
+                       and refused.returncode != 0 and "needs SM179_INPUTS=session" in refused.stdout + refused.stderr)
+                mark(f"C10_session_inputs_{key}", f10, mode=xi.MODE, columns=xi.COLUMNS, batch_width=int(st.shape[1]),
+                     input_layer_width=width_in, session_std=[round(float(x), 4) for x in ses.std(0)],
+                     refused_without_env=refused.returncode != 0, refusal=(refused.stdout + refused.stderr)[-300:])
             # C4a show-time audit
             user = small[1]["user_id"]
             rev0 = revlog(data, user)
@@ -180,8 +199,11 @@ def run_check(args):
             for j in picks:
                 def edit(frame, j=j):
                     frame = frame.copy()
-                    cd, ce = frame.columns.get_loc("duration"), frame.columns.get_loc("elapsed_seconds")
+                    cd = frame.columns.get_loc("duration")
                     frame.iloc[j, cd] = int(frame["duration"].iat[j]) + 5000
+                    if "elapsed_seconds" not in frame.columns:   # SM200: the session-input reads (rating, duration[, review_time]
+                        return frame                             # of both exports) get the same longer answer, show time kept
+                    ce = frame.columns.get_loc("elapsed_seconds")
                     frame.iloc[j, ce] = int(frame["elapsed_seconds"].iat[j]) + 5
                     if nxt[j] >= 0 and int(frame["elapsed_seconds"].iat[nxt[j]]) >= 5:
                         frame.iloc[nxt[j], ce] = int(frame["elapsed_seconds"].iat[nxt[j]]) - 5

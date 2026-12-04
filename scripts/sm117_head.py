@@ -125,8 +125,38 @@ MODELS["sm130io"] = {"name": "the six-layer Tiny Instant-Only model (SM130)", "s
                      "master": WTD / "sm130/artifacts/small-model/sm130-io-dec2ep32k-p2/expertium/E89-F65e-F77a/master.pth",
                      "sha256": "23f037282379199bd113a5297737c920fcbefd702b7b76eecc0095b8a31186a2",
                      "existing": WTD / "sm130/artifacts/small-model/sm130/gpu/sm130-rows.jsonl"}
-ORDER = ("sm106", "sm98", "sm101", "sm99", "sm91s2", "sm92", "sm113", "sm115", "sm118", "sm130th", "sm130io")
-RUN = "sm138"   # SM138 outputs (gate / result files); inputs (plan, priors, baselines) stay in HERE (SM117's)
+# SM200 (answer-time heads for the next family): the same recipe on the six next-family models, all trained with the
+# session inputs (SM179, rwkv/extra_inputs.py, 98 model inputs). "extra_inputs" = the SM179_INPUTS mode the model needs:
+# verified_master refuses a model whose mode differs from this process's (so every train / score / dump of these keys
+# runs with SM179_INPUTS=session, exactly as the models were trained and scored, and the older keys without it). Keys =
+# the fork's package folders (rc-next-family/models/<key>). Masters read only, sha256 pinned (equal to
+# rc-next-family/EXPORT.md, read 12-04). The recorded rows of these models are at w8+s8hx8 (REF), not w8+s8, so
+# "existing" is None here; the SM200 GPU smoke reproduces the recorded REF rows instead (sm200_gpu_check.py).
+WTS = "C:/Users/jonat/workspace/wt/"
+for _k, _name, _short, _kind, _arch, _two, _label, _master, _sha in (
+        ("sm187", "the Big two-head model with session inputs (SM187)", "Big two-head (session)", "fork", "", True,
+         "sm187-big-ses", "sm179-run/artifacts/small-model/sm187-big-ses/expertium/big-showtime/master.pth",
+         "88d288300a873cfd0efdcbdf780615e1a55d15abeece4d112c99a7e530ea828e"),
+        ("sm188", "the Big Instant-Only model with session inputs (SM188)", "Big Instant-Only (session)", "fork", "", False,
+         "sm188-big-ses", "sm179-run/artifacts/small-model/sm188-big-ses-e2/expertium/big-inst/master.pth",
+         "2f8d94eac043a87c38dd3cfe4535a8f654f1401c47c658d841ad2e58bb82ccc4"),
+        ("sm195th", "the Small two-head model with session inputs and one extra pass (SM185, SM195)", "Small two-head (session)",
+         "expertium", "w64", True, "th-ctl", "sm195/work/sm195-train/sm195-th-ctl/master.pth",
+         "73eebab2a72a4e862798f2091416ad850513f5381d9b6cac27446ec18dc7557f"),
+        ("sm197sio", "the Small Instant-Only model with session inputs and one extra pass (SM185, SM197)",
+         "Small Instant-Only (session)", "expertium", "w64", False, "sio-ctl", "sm197/work/sm197-train/sm197-sio-ctl/master.pth",
+         "d4cdf423a38e0869703016428418e06c6858bb82f5d6d1aed20a86de4b3b7e8e"),
+        ("sm197tth", "the six-layer Tiny two-head model with session inputs and one extra pass (SM183, SM197)",
+         "Tiny two-head (session)", "expertium", "w64-c1-d2p1u1", True, "tth-ctl", "sm197/work/sm197-train/sm197-tth-ctl/master.pth",
+         "aac37db7f65039f4acc3e1ac716ce81d86e1e71479db8f850bd350a0214b248f"),
+        ("sm189tio", "the six-layer Tiny Instant-Only model with session inputs and one extra pass (SM183, SM189)",
+         "Tiny Instant-Only (session)", "expertium", "w64-c1-d2p1u1", False, "b-ctl", "sm189/work/sm189-train/sm189-b-ctl/master.pth",
+         "e0816e5a752c880193ad2e3aa46c6022d3862fefaec387838f7caa45a9bf80b0")):
+    MODELS[_k] = {"name": _name, "short": _short, "kind": _kind, "arch": _arch, "package": None, "two_head": _two,
+                  "label": _label, "master": Path(WTS + _master), "sha256": _sha, "existing": None, "extra_inputs": "session"}
+NEXT_FAMILY = ("sm197tth", "sm189tio", "sm195th", "sm197sio", "sm187", "sm188")
+ORDER = ("sm106", "sm98", "sm101", "sm99", "sm91s2", "sm92", "sm113", "sm115", "sm118", "sm130th", "sm130io") + NEXT_FAMILY
+RUN = "sm200"   # SM200 outputs (gate / result files); inputs (plan, priors, baselines) stay in HERE (SM117's)
 OUT = ROOT / f"artifacts/small-model/{RUN}"
 
 
@@ -148,6 +178,10 @@ def model_info(key):
 
 def verified_master(key):
     m = model_info(key)
+    from rwkv import extra_inputs   # SM200: the model's input mode must be this process's (SM179_INPUTS)
+    if extra_inputs.MODE != m.get("extra_inputs", ""):
+        raise SystemExit(f"{key}: needs SM179_INPUTS={m.get('extra_inputs', '') or '(unset)'}, this process has "
+                         f"{extra_inputs.MODE or '(unset)'}")
     got = sha256(m["master"])
     if got != m["sha256"]:
         raise SystemExit(f"{key}: {m['master']} sha256 {got} != the package manifest's {m['sha256']}")
@@ -1030,7 +1064,7 @@ def score(args):
 def gradecompare(args):
     info = model_info(args.model)
     users = json.loads(Path(args.users_file).read_text())["users"]
-    ex = info["existing"] if Path(info["existing"]).exists() else None
+    ex = info["existing"] if info.get("existing") and Path(info["existing"]).exists() else None   # SM200: None for the next-family keys
     out = grade_compare(args.rows, args.dump, args.rel_tag, args.new_tag, users, existing=ex,
                         existing_label=info["existing_label"] if ex else None, variant=VARIANT)
     atomic_json(args.out, out)
@@ -1186,7 +1220,7 @@ def ci(d, nd=4, pct=False):
 def report(args):
     """All six: artifacts/small-model/sm117/sm117-result.{md,json} from the <key>-gate.json files."""
     res = {k: json.loads((OUT / f"{k}-gate.json").read_text()) for k in ORDER if (OUT / f"{k}-gate.json").exists()}
-    L = ["# Answer-time heads for the six-layer Tiny (SM138): result", "",
+    L = ["# Answer-time heads for the next family (SM200): result", "",
          "An answer-time head (the answer-time head on richer frozen features (SM82c) recipe) trained alone on each frozen "
          "family model, on show-time inputs with same-day reviews included, then scored on the 732 set (722 users), "
          "show-time inputs, leak-free. Pre-registered rules: `design.md`. Answer time = front + back together, from the moment "

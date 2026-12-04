@@ -58,6 +58,8 @@ HEAD_DIRS = {k: Path(f"C:/Users/jonat/workspace/wt/sm117/artifacts/small-model/s
 HEAD_DIRS.update({k: Path(f"C:/Users/jonat/workspace/wt/sm119/artifacts/small-model/sm119-{k}-head") for k in ("sm113", "sm115", "sm118")})
 # SM140 (rolling recalibration for the six-layer Tiny): the answer-time heads of SM138 for the two six-layer Tiny models (SM130), read only
 HEAD_DIRS.update({k: Path(f"C:/Users/jonat/workspace/wt/sm138/artifacts/small-model/sm138-{k}-head") for k in ("sm130th", "sm130io")})
+# SM200 (answer-time heads for the next family): the six heads trained in this tree (artifacts/small-model/sm200-<key>-head)
+HEAD_DIRS.update({k: Path(f"C:/Users/jonat/workspace/wt/sm200/artifacts/small-model/sm200-{k}-head") for k in h117.NEXT_FAMILY})
 SM117_ROWS = Path("C:/Users/jonat/workspace/wt/sm117/artifacts/small-model/sm117/gpu")
 
 

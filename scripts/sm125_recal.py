@@ -528,7 +528,7 @@ def s_list(lst):
 
 
 def write_md(res, path):
-    L = [("# Rolling recalibration for the Big models (SM128): result" if TAG == "sm128" else "# Rolling recalibration on the 732 set (SM125): result"), "",
+    L = [(os.environ.get("SM125_TITLE") or ("# Rolling recalibration for the Big models (SM128): result" if TAG == "sm128" else "# Rolling recalibration on the 732 set (SM125): result")), "",   # SM200: SM125_TITLE
          "**What answer time means.** The answer time is the whole time on the card, front and back together: from the moment the question is shown to the moment a grade button is pressed, capped at the preset's maximum answer seconds. Every \"within S s\" below means answered within S s, reading the back included.", "",
          f"Scoring only (no training), CPU recalibration of per-review outputs re-dumped on the GPU with fast Good/Easy prediction (SM120)'s code, on the 732 set (723 users, show-time inputs, leak-free, SM117's time-labelled test reviews). Pre-registered in `design.md`. Scheme: per user, Platt scaling per event refitted every {ROLL_DAYS} days on the user's latest {ROLL_ROWS:,} earlier reviews (earlier days only); raw model until {N_MIN:,} earlier reviews; repair (non-decreasing in S, Easy within Good or Easy within recalled, each timed event at most the raw P(set)). Grade-only P(set) is not recalibrated. Reliable = ECE (20 equal-mass bins) below 0.01 and LogLoss below every baseline of SM120 (not recalibrated), each difference with the 95% CI (2,000 user bootstraps, seed 0, review-weighted) below 0 and at least 0.05%.", ""]
     L += ["## Verdict per model (pre-registered rules)", "",
