@@ -8,8 +8,12 @@ S1  training with the hinge (arm g2's settings: the probe density both arms shar
 S2  the run tree's scorer (SM201 unset) reproduces the references' committed rows on 3 users of the 732 set, both heads,
     |d| <= 1.5e-6: Small two-head + pass (SM195 th-ctl) at REF and F6 (sm195 rows), six-layer Tiny two-head + pass
     (SM197 tth-ctl) at REF and T24 (sm197 rows).
-S3  measure mode (SM201_GRADE_PROBES=2000) on the same 3 users, Small th-ctl at REF and F6 in one run: rows within 2e-6
-    of S2's, an npz per user and label, the shown order (with the app's pooling) never broken, rates printed.
+S3  measure mode (SM201_GRADE_PROBES=2000) on the same 3 users, Small th-ctl at REF and F6 in one run: rows within
+    S3_TOL of S2's (per state format), an npz per user and label, the shown order (with the app's pooling) never broken,
+    rates printed. Tolerance amended 12-04 (design.md "Smoke tolerance amended 12-04", gpu/s3-floor.json from
+    sm201_s3_floor.py): the probe rows change the GPU kernel shapes, and a float difference of a few 1e-7 can flip a
+    coded state value, which moves the 6-decimal LogLoss rows by up to 5e-6 at REF and 3.1e-5 at F6 under a leak-free
+    shape change (plain scorer, prepare padding factor 0.3 / 3.0); with float states (w8) probes change nothing (0.0).
 """
 import json
 import math
@@ -37,6 +41,9 @@ USERS = [2388, 4676, 1712]
 PEAK_LIMIT_MIB = 10400
 TOL = 1.5e-6
 REF, F6, T24 = "w8+s8hx8", "w8+lr2.16.4q6x8", "w8+lr2.16.4q8x8"
+# S3 rows vs the plain rows, per state format: about 4-6x the measured noise floor of a leak-free GPU shape change
+# (rows max |d| 5e-6 at REF, 3.1e-5 at F6; measure mode itself 4e-6 / 4.3e-5; gpu/s3-floor.json, 12-04)
+S3_TOL = {REF: 2e-5, F6: 2e-4}
 EDGES = "0,1,3,5,9,16,32,128,300,1000"
 SPEC = json.loads((HERE / "arms.json").read_text())["arms"]["g2"]["grade_order"]
 
@@ -149,11 +156,11 @@ def main():
         plain = s2[f"small {label}"]["run_tree"] or {}
         d = max_abs(got.get(label, {}), plain)
         per = sm.summarize(measure, f"m/{label}@e2s-query")
-        s3[label] = {"max_abs_vs_plain": d, "users": sorted(per),
+        s3[label] = {"max_abs_vs_plain": d, "tolerance": S3_TOL[label], "users": sorted(per),
                      "rates": {u: {k: round(v[k], 4) for k in ("probes", "display_broken_90", "pool_changed_any_90",
                                                                "shown_broken_90", "raw_broken_90")}
                                for u, v in per.items()}}
-        ok3 = ok3 and d is not None and d <= 2e-6 and sorted(per) == USERS \
+        ok3 = ok3 and d is not None and d <= S3_TOL[label] and sorted(per) == sorted(USERS) \
             and all(v["shown_broken_90"] == 0.0 for v in per.values())
     s3["ok"] = bool(ok3)
     res["S3_measure"] = s3
