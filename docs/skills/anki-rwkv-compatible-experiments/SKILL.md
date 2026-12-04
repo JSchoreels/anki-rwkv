@@ -1,0 +1,105 @@
+---
+name: anki-rwkv-compatible-experiments
+description: Use when designing, training, scoring or reporting an RWKV spaced-repetition experiment that should be comparable with, or portable into, JSchoreels/anki-rwkv (the "factory") and its Anki fork JSchoreels/anki. It covers the evaluation users, labels, state formats, matched controls, go rules and report format. Every value is read from the repos at run time, never from memory.
+---
+
+# Experiments compatible with JSchoreels/anki-rwkv
+
+The goal is that a result you produce can be dropped next to the factory's results, and that a model you train can be
+scored by the factory's scorer and shipped by the fork, without anyone redoing the work.
+
+**Rule zero:** do not hard-code numbers from this file, from earlier chats or from your memory: user counts, thresholds,
+format names, model IDs, LogLoss values. Look each one up in the sources below at the start of every task. They change.
+
+## 1. Before every task: read the current state
+
+1. **Factory page.** Read https://jschoreels.github.io/anki-rwkv/factory.html and its data,
+   https://jschoreels.github.io/anki-rwkv/data/factory.json.
+   - **The headline "Best" card:** the current best models and the reference row every % is measured against.
+   - **The newest "done" result rows:** each gives the experiment ID (SMnnn), the verdict, and the branch that holds
+     its code and RESULT.md ("Branch smNNN (RESULT.md, <commit>)").
+   - **"running" and "planned" rows:** do not duplicate them.
+2. **Latest commits.** Check both repos:
+   - `gh api repos/JSchoreels/anki-rwkv/commits?per_page=20` plus `git ls-remote https://github.com/JSchoreels/anki-rwkv`
+     to find the newest `smNNN` and `smNNN-run` branches.
+   - `gh api repos/JSchoreels/anki/commits?per_page=20` for the fork (and its open release branch, if the factory
+     page mentions one).
+   - Note the commit hashes you base your work on, and cite them in your report.
+3. **Decision log.** Read `docs/decisions/DECISIONS.md` on anki-rwkv main for the current go rules, the bars per change
+   type, and any rule the maintainer changed recently. `DECISIONS-full.md` has the details and the "why".
+
+## 2. Where each piece of truth lives (read, do not copy)
+
+| What | Source in JSchoreels/anki-rwkv |
+|---|---|
+| Training, validation and sealed test users | `artifacts/accuracy/tiers.json` (main) |
+| Evaluation pools (the standard set, larger sets, which are valid for which models) | `scripts/eval_pools.py` on the newest `smNNN-run` branch; its docstring says which pool is the standard and which models each pool is valid for |
+| Decisive users of the latest small-model experiment | `artifacts/small-model/smNNN/users-decisive.json` on the newest `smNNN` branch |
+| Held-out users for Big models | `users-decisive-big.json` in the newest Big experiment folder (see the factory rows for the Big track) |
+| Scorer: users, inputs, labels, formats | `scripts/small_model_heldout.py` on the newest `smNNN-run` branch (its docstring and `--help`) |
+| Labels | the FSRS-6 benchmark test reviews from the run's label DB, as the scorer loads them |
+| Card and note state formats, which streams are coded | `scripts/state_vq.py` (`STATE_STREAMS`, the format grammar such as `w8+...`) |
+| Shipped format per size | the factory headline and the newest release notes of the fork (`RELEASE.md`, release docs under `docs/`) |
+| Architecture variants and stream layout | `expertium/variants.py`, `expertium/model/` in the run tree |
+| Training recipes | the newest `smNNN-run` branch's `scripts/sm*_train.py` and the experiment's `design.md` |
+| Statistics and report code | `artifacts/small-model/smNNN/smNNN_report.py` (paired user bootstrap, draws, seed) |
+| Session inputs and show-time inputs | the factory rows for the session-input experiments, and the `SM179_INPUTS` handling in the run tree |
+| Dataset and revision | `anki-revlogs-10k`, the ORIGINAL export, revision pinned in the run tree's `run.json` (not the `-id` variant unless an experiment says so) |
+| Known data issues | `docs/DATA_QUALITY.md` (main) |
+
+If two sources disagree, the newest commit wins. Say which one you used.
+
+## 3. Protocol for a comparable result
+
+- **Never train on, tune on, or early-stop on** the evaluation pools, the decisive users, the Big held-out users or the
+  sealed test users. Check every user list against `tiers.json` before training.
+- **Matched control.** Compare against a control trained the same way: same base checkpoint or from-scratch recipe,
+  same users, order, seed, steps and learning rates, with only your change switched off. A comparison against a frozen
+  released model is context, not evidence: report it separately if you show it.
+- **Seeds.** If the effect is near the bar, run a second seed of both arms. The decision log gives the measured seed
+  noise; compare your effect with it.
+- **Inputs:** show-time inputs, as the current candidates use. Add session inputs when the base model has them.
+- **Labels and users:** score on the scorer's labels and the standard pool, plus the decisive users. If your own
+  pipeline scores something else (every query row, a different pool), ALSO score the factory way, or say clearly that
+  you did not.
+- **Formats:** score at full precision (the scorer's REF format) AND at the size's shipped state format. Many gains
+  shrink or vanish at the shipped format, because the shipped format compresses card and note states.
+- **Statistics:** use the paired user bootstrap from the latest report script. Report each % with its 95% CI and the
+  number of users. A user missing on one side (e.g. out of memory) is dropped from both sides; say how many.
+- **Go rule:** apply the bar from the decision log for your change type (free vs costed; the size budgets per model).
+  State which bar applies and why.
+- **App compatibility:** the Anki fork runs the model one review at a time, in Rust. If training uses an
+  approximation (e.g. Picard passes), also check the exact sequential computation on a user subset, and report the
+  difference.
+- **Costs:** report parameters, bytes per card and per note at the shipped format, training reviews/s, and an
+  estimate of the extra compute per review in the app.
+
+## 4. Making a model portable into the factory and the fork
+
+- Save checkpoints in the same state-dict layout as the newest run tree's checkpoints. Put new modules under new keys,
+  so that old code ignores them and a "switched off" model loads unchanged.
+- Make every new feature opt-in through a flag or an environment variable, with the default path bit-identical to
+  the stock code. Give a test that proves it.
+- Write the method down, not only the code: the formulas, which states are read or written and when (query vs answer
+  rows), and what the state codec must see. The fork needs this to port it to Rust.
+- Before proposing anything that changes the state, check the shipped format's codec rules (`state_vq.py`) and the
+  fork's export and loader code (see the fork's `RELEASE.md` and its model loader under `rslib/src/rwkv/`).
+
+## 5. Report template (one block per experiment)
+
+- **Question,** and the base model as "plain name (ID)", with the commit hashes used.
+- **Arms and the matched control,** with the exact recipe (users, steps, seed).
+- **Results:** for each arm, the % change with 95% CI and users, on the standard pool and the decisive users at
+  REF, and on the standard pool at the shipped format. Both heads if the model has two.
+- **Costs:** parameters, bytes per card and note, training reviews/s, GPU minutes.
+- **Verdict against the bar from the decision log,** quoting the rule.
+- **Anything you could not do the factory's way,** and why.
+
+Use "%" of LogLoss (never "points"), and the name and ID form for every model. Then the result can go straight onto
+the factory page.
+
+## 6. Do not
+
+- Ship or commit raw `anki-revlogs-10k` rows. Test fixtures must be synthetic.
+- Reuse numbers from this file or from memory instead of reading the sources in section 2.
+- Present a result against a frozen baseline as a like-for-like gain.
