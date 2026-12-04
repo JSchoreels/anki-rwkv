@@ -1,0 +1,82 @@
+{
+ "key": "sm197sio",
+ "model": "the Small Instant-Only model with session inputs and one extra pass (SM185, SM197)",
+ "head_dir": "artifacts/small-model/sm200-sm197sio-head",
+ "master": "C:\\Users\\jonat\\workspace\\wt\\sm197\\work\\sm197-train\\sm197-sio-ctl\\master.pth",
+ "master_sha256": "d4cdf423a38e0869703016428418e06c6858bb82f5d6d1aed20a86de4b3b7e8e",
+ "trunk_equals_fork": "sm197sio/weights.f32.bin: 420 tensors, names and values bit for bit",
+ "fork_weights_sha256": "04604274f78111d5922b2ec73e4039ea2616746de608db3748fab94fc89c753e",
+ "head_shapes": {
+  "time_mlps.0.hidden.weight": [
+   128,
+   474
+  ],
+  "time_mlps.0.hidden.bias": [
+   128
+  ],
+  "time_mlps.0.out.weight": [
+   64,
+   128
+  ],
+  "time_mlps.0.out.bias": [
+   64
+  ],
+  "time_head.format_version": [
+   1
+  ]
+ },
+ "head_files": {
+  "time_head.f32.bin": {
+   "bytes": 276402,
+   "sha256": "d854cedd73b23d68d2ee736333df0df6cdd46374d3c3e28e8dad000386bfb2b4"
+  },
+  "time_head.int8.bin": {
+   "bytes": 70586,
+   "sha256": "575a0d4f567114d12661e74ca28d4db49560d3353aa9e31c1215c016dd687939"
+  },
+  "time_head.json": {
+   "bytes": 4953,
+   "sha256": "f08b39db259a18d023ef380310307462a4b4f8f6cdb48e4511241066eb6096e3"
+  }
+ },
+ "users": {
+  "900001": {
+   "time_rows": 1588,
+   "same_day": 329,
+   "later_day": 1259,
+   "first_500_rows": {
+    "time_rows": 233,
+    "same_day": 73,
+    "later_day": 160
+   }
+  },
+  "900002": {
+   "time_rows": 1406,
+   "same_day": 414,
+   "later_day": 992,
+   "first_500_rows": {
+    "time_rows": 228,
+    "same_day": 113,
+    "later_day": 115
+   }
+  }
+ },
+ "numpy_logit_selfcheck_max_abs": 5.572370310957808e-06,
+ "fixture": {
+  "path": "rslib/src/rwkv/testdata/sm197sio-time-vectors.json.gz",
+  "bytes": 558043,
+  "sha256": "62a9b605ef3730b05cd56fb6c4a332df89ab83f96b7c3a9c83c01ff1ad304b1d",
+  "rows": "those of sm197sio-vectors.json.gz (first 500 per user, with the session raw values)"
+ },
+ "int8_meaning": "int8 trunk + int8 head",
+ "rc": {
+  "folder": "rc-next-family/models/sm197sio",
+  "files": [
+   "time_head.f32.bin",
+   "time_head.int8.bin",
+   "time_head.json",
+   "testvectors/time_user_900001.npz",
+   "testvectors/time_user_900002.npz"
+  ]
+ }
+}

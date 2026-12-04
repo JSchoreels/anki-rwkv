@@ -1,0 +1,82 @@
+{
+ "key": "sm188",
+ "model": "the Big Instant-Only model with session inputs (SM188)",
+ "head_dir": "artifacts/small-model/sm200-sm188-head",
+ "master": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm188-big-ses-e2\\expertium\\big-inst\\master.pth",
+ "master_sha256": "2f8d94eac043a87c38dd3cfe4535a8f654f1401c47c658d841ad2e58bb82ccc4",
+ "trunk_equals_fork": "sm188/weights.f32.bin: 504 tensors, names and values bit for bit",
+ "fork_weights_sha256": "57040a1d80ac1918cd20a376228bc7a821229baf95421e6b72cb81444a63531a",
+ "head_shapes": {
+  "time_mlps.0.hidden.weight": [
+   128,
+   1306
+  ],
+  "time_mlps.0.hidden.bias": [
+   128
+  ],
+  "time_mlps.0.out.weight": [
+   64,
+   128
+  ],
+  "time_mlps.0.out.bias": [
+   64
+  ],
+  "time_head.format_version": [
+   1
+  ]
+ },
+ "head_files": {
+  "time_head.f32.bin": {
+   "bytes": 702386,
+   "sha256": "25cca5eb5549fe896b80dd01b7f8367c5be883e567340a5c9243b52e8a886122"
+  },
+  "time_head.int8.bin": {
+   "bytes": 177082,
+   "sha256": "178c3332f1a398a41971d058dbe3b86271e5503c04a6e7c833aed08dd7e69eaa"
+  },
+  "time_head.json": {
+   "bytes": 4962,
+   "sha256": "e2518f7c74b04092af0cd246e3b028fc0d54b3a105a414fd53bb0692862aff4a"
+  }
+ },
+ "users": {
+  "900001": {
+   "time_rows": 1588,
+   "same_day": 329,
+   "later_day": 1259,
+   "first_500_rows": {
+    "time_rows": 233,
+    "same_day": 73,
+    "later_day": 160
+   }
+  },
+  "900002": {
+   "time_rows": 1406,
+   "same_day": 414,
+   "later_day": 992,
+   "first_500_rows": {
+    "time_rows": 228,
+    "same_day": 113,
+    "later_day": 115
+   }
+  }
+ },
+ "numpy_logit_selfcheck_max_abs": 4.196840333925422e-06,
+ "fixture": {
+  "path": "rslib/src/rwkv/testdata/sm188-time-vectors.json.gz",
+  "bytes": 557822,
+  "sha256": "00e0f080e1a726f323a272d6409d83730562ebf8b7ebe09cd94107d4a8f3b040",
+  "rows": "those of sm188-vectors.json.gz (first 500 per user, with the session raw values)"
+ },
+ "int8_meaning": "f32 trunk + int8 head (the fork has no int8 Big weights)",
+ "rc": {
+  "folder": "rc-next-family/models/sm188",
+  "files": [
+   "time_head.f32.bin",
+   "time_head.int8.bin",
+   "time_head.json",
+   "testvectors/time_user_900001.npz",
+   "testvectors/time_user_900002.npz"
+  ]
+ }
+}

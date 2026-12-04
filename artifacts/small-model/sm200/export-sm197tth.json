@@ -1,0 +1,82 @@
+{
+ "key": "sm197tth",
+ "model": "the six-layer Tiny two-head model with session inputs and one extra pass (SM183, SM197)",
+ "head_dir": "artifacts/small-model/sm200-sm197tth-head",
+ "master": "C:\\Users\\jonat\\workspace\\wt\\sm197\\work\\sm197-train\\sm197-tth-ctl\\master.pth",
+ "master_sha256": "aac37db7f65039f4acc3e1ac716ce81d86e1e71479db8f850bd350a0214b248f",
+ "trunk_equals_fork": "sm197tth/weights.f32.bin: 210 tensors, names and values bit for bit",
+ "fork_weights_sha256": "00db4100a7f9a183215eb423d00520979ac4f5b5f8aa2280019166c2081265db",
+ "head_shapes": {
+  "time_mlps.0.hidden.weight": [
+   128,
+   346
+  ],
+  "time_mlps.0.hidden.bias": [
+   128
+  ],
+  "time_mlps.0.out.weight": [
+   64,
+   128
+  ],
+  "time_mlps.0.out.bias": [
+   64
+  ],
+  "time_head.format_version": [
+   1
+  ]
+ },
+ "head_files": {
+  "time_head.f32.bin": {
+   "bytes": 210866,
+   "sha256": "c639b7dafa05e9b43a7e34d75adaca66666e25fba3d4803ce26fbf89e2592aa2"
+  },
+  "time_head.int8.bin": {
+   "bytes": 54202,
+   "sha256": "a6ebee9f91ba6bcac25323c5e2b46a9a0d335b57eab6fe78dfb6df0d4985a60c"
+  },
+  "time_head.json": {
+   "bytes": 4802,
+   "sha256": "59f5e1ceb27013b1264bfe79d5a15b80473921526ce4a2211fe11a9ff6595322"
+  }
+ },
+ "users": {
+  "900001": {
+   "time_rows": 1588,
+   "same_day": 329,
+   "later_day": 1259,
+   "first_500_rows": {
+    "time_rows": 233,
+    "same_day": 73,
+    "later_day": 160
+   }
+  },
+  "900002": {
+   "time_rows": 1406,
+   "same_day": 414,
+   "later_day": 992,
+   "first_500_rows": {
+    "time_rows": 228,
+    "same_day": 113,
+    "later_day": 115
+   }
+  }
+ },
+ "numpy_logit_selfcheck_max_abs": 3.910721859234911e-06,
+ "fixture": {
+  "path": "rslib/src/rwkv/testdata/sm197tth-time-vectors.json.gz",
+  "bytes": 558722,
+  "sha256": "c8b9fea0c077694cbeebc94cde5c4029d589a9cbe516dc798b7c9f513bd15d94",
+  "rows": "those of sm197tth-vectors.json.gz (first 500 per user, with the session raw values)"
+ },
+ "int8_meaning": "int8 trunk + int8 head",
+ "rc": {
+  "folder": "rc-next-family/models/sm197tth",
+  "files": [
+   "time_head.f32.bin",
+   "time_head.int8.bin",
+   "time_head.json",
+   "testvectors/time_user_900001.npz",
+   "testvectors/time_user_900002.npz"
+  ]
+ }
+}

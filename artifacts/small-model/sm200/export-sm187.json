@@ -1,0 +1,82 @@
+{
+ "key": "sm187",
+ "model": "the Big two-head model with session inputs (SM187)",
+ "head_dir": "artifacts/small-model/sm200-sm187-head",
+ "master": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm187-big-ses\\expertium\\big-showtime\\master.pth",
+ "master_sha256": "88d288300a873cfd0efdcbdf780615e1a55d15abeece4d112c99a7e530ea828e",
+ "trunk_equals_fork": "sm187/weights.f32.bin: 504 tensors, names and values bit for bit",
+ "fork_weights_sha256": "da23a858e02e9d0166aac5128ffdb0f5bca34ffd2c5f943301929ad32e9eea37",
+ "head_shapes": {
+  "time_mlps.0.hidden.weight": [
+   128,
+   1306
+  ],
+  "time_mlps.0.hidden.bias": [
+   128
+  ],
+  "time_mlps.0.out.weight": [
+   64,
+   128
+  ],
+  "time_mlps.0.out.bias": [
+   64
+  ],
+  "time_head.format_version": [
+   1
+  ]
+ },
+ "head_files": {
+  "time_head.f32.bin": {
+   "bytes": 702386,
+   "sha256": "06e6fe43bc45fd200371627e6aabb9c81369fb3a8502de74ff452e3ff502af34"
+  },
+  "time_head.int8.bin": {
+   "bytes": 177082,
+   "sha256": "684d8b7606cc73787cb46ae7b5b234fbe28604c73c48cb0efec0afdaf1c72c19"
+  },
+  "time_head.json": {
+   "bytes": 4958,
+   "sha256": "67f0fb7f4dda6cd5c677aba1accd146e8220428a24188f0fceb351c6f9f218ea"
+  }
+ },
+ "users": {
+  "900001": {
+   "time_rows": 1588,
+   "same_day": 329,
+   "later_day": 1259,
+   "first_500_rows": {
+    "time_rows": 233,
+    "same_day": 73,
+    "later_day": 160
+   }
+  },
+  "900002": {
+   "time_rows": 1406,
+   "same_day": 414,
+   "later_day": 992,
+   "first_500_rows": {
+    "time_rows": 228,
+    "same_day": 113,
+    "later_day": 115
+   }
+  }
+ },
+ "numpy_logit_selfcheck_max_abs": 4.044472404984845e-06,
+ "fixture": {
+  "path": "rslib/src/rwkv/testdata/sm187-time-vectors.json.gz",
+  "bytes": 559555,
+  "sha256": "3c6144572453d35d11f5817e57dcad400864a874b5eea0bd5b4d1d330e2e843b",
+  "rows": "those of sm187-vectors.json.gz (first 500 per user, with the session raw values)"
+ },
+ "int8_meaning": "f32 trunk + int8 head (the fork has no int8 Big weights)",
+ "rc": {
+  "folder": "rc-next-family/models/sm187",
+  "files": [
+   "time_head.f32.bin",
+   "time_head.int8.bin",
+   "time_head.json",
+   "testvectors/time_user_900001.npz",
+   "testvectors/time_user_900002.npz"
+  ]
+ }
+}

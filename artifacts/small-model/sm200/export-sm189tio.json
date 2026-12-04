@@ -1,0 +1,82 @@
+{
+ "key": "sm189tio",
+ "model": "the six-layer Tiny Instant-Only model with session inputs and one extra pass (SM183, SM189)",
+ "head_dir": "artifacts/small-model/sm200-sm189tio-head",
+ "master": "C:\\Users\\jonat\\workspace\\wt\\sm189\\work\\sm189-train\\sm189-b-ctl\\master.pth",
+ "master_sha256": "e0816e5a752c880193ad2e3aa46c6022d3862fefaec387838f7caa45a9bf80b0",
+ "trunk_equals_fork": "sm189tio/weights.f32.bin: 210 tensors, names and values bit for bit",
+ "fork_weights_sha256": "f69e18cb8610406578537f0b46a60df7ac743219c818a346e19b3c4c79902df9",
+ "head_shapes": {
+  "time_mlps.0.hidden.weight": [
+   128,
+   346
+  ],
+  "time_mlps.0.hidden.bias": [
+   128
+  ],
+  "time_mlps.0.out.weight": [
+   64,
+   128
+  ],
+  "time_mlps.0.out.bias": [
+   64
+  ],
+  "time_head.format_version": [
+   1
+  ]
+ },
+ "head_files": {
+  "time_head.f32.bin": {
+   "bytes": 210866,
+   "sha256": "cb39158ea51ec315a624a8b4a4d4f37ccce5d2d4b0e8437b18a705ff2a0a092b"
+  },
+  "time_head.int8.bin": {
+   "bytes": 54202,
+   "sha256": "6d5833d56eaa0e12b7f8d8d0a00756088c6a0187291c9ea0c179118ec10f6f96"
+  },
+  "time_head.json": {
+   "bytes": 4806,
+   "sha256": "a8d61650a622e81021827ebe29361e4af13b534c8a466c4e350d663050a1892d"
+  }
+ },
+ "users": {
+  "900001": {
+   "time_rows": 1588,
+   "same_day": 329,
+   "later_day": 1259,
+   "first_500_rows": {
+    "time_rows": 233,
+    "same_day": 73,
+    "later_day": 160
+   }
+  },
+  "900002": {
+   "time_rows": 1406,
+   "same_day": 414,
+   "later_day": 992,
+   "first_500_rows": {
+    "time_rows": 228,
+    "same_day": 113,
+    "later_day": 115
+   }
+  }
+ },
+ "numpy_logit_selfcheck_max_abs": 3.502015610834519e-06,
+ "fixture": {
+  "path": "rslib/src/rwkv/testdata/sm189tio-time-vectors.json.gz",
+  "bytes": 557590,
+  "sha256": "319f8fca932bfc544cb109d3fb42d396a593c095520b40c3bf91588dafe72a8a",
+  "rows": "those of sm189tio-vectors.json.gz (first 500 per user, with the session raw values)"
+ },
+ "int8_meaning": "int8 trunk + int8 head",
+ "rc": {
+  "folder": "rc-next-family/models/sm189tio",
+  "files": [
+   "time_head.f32.bin",
+   "time_head.int8.bin",
+   "time_head.json",
+   "testvectors/time_user_900001.npz",
+   "testvectors/time_user_900002.npz"
+  ]
+ }
+}

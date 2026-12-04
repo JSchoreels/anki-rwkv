@@ -1,0 +1,82 @@
+{
+ "key": "sm195th",
+ "model": "the Small two-head model with session inputs and one extra pass (SM185, SM195)",
+ "head_dir": "artifacts/small-model/sm200-sm195th-head",
+ "master": "C:\\Users\\jonat\\workspace\\wt\\sm195\\work\\sm195-train\\sm195-th-ctl\\master.pth",
+ "master_sha256": "73eebab2a72a4e862798f2091416ad850513f5381d9b6cac27446ec18dc7557f",
+ "trunk_equals_fork": "sm195th/weights.f32.bin: 420 tensors, names and values bit for bit",
+ "fork_weights_sha256": "7e832af0b20c6bc18cccd99076f401af4d46c09b0300eb34fb2878a1d1fe56bf",
+ "head_shapes": {
+  "time_mlps.0.hidden.weight": [
+   128,
+   474
+  ],
+  "time_mlps.0.hidden.bias": [
+   128
+  ],
+  "time_mlps.0.out.weight": [
+   64,
+   128
+  ],
+  "time_mlps.0.out.bias": [
+   64
+  ],
+  "time_head.format_version": [
+   1
+  ]
+ },
+ "head_files": {
+  "time_head.f32.bin": {
+   "bytes": 276402,
+   "sha256": "3dde32c0157335d081a41ad8afb035560f7fb275367bb6a4bd2225adba48e114"
+  },
+  "time_head.int8.bin": {
+   "bytes": 70586,
+   "sha256": "4f450de1d28b366e1555a765706414ec3e2179800f9e787cff33c4ed45c4b6bd"
+  },
+  "time_head.json": {
+   "bytes": 4949,
+   "sha256": "f1c9c9e058d36600840dae2c684208d8a81f0d34eed1f2a1508fb2e99f35dcf5"
+  }
+ },
+ "users": {
+  "900001": {
+   "time_rows": 1588,
+   "same_day": 329,
+   "later_day": 1259,
+   "first_500_rows": {
+    "time_rows": 233,
+    "same_day": 73,
+    "later_day": 160
+   }
+  },
+  "900002": {
+   "time_rows": 1406,
+   "same_day": 414,
+   "later_day": 992,
+   "first_500_rows": {
+    "time_rows": 228,
+    "same_day": 113,
+    "later_day": 115
+   }
+  }
+ },
+ "numpy_logit_selfcheck_max_abs": 5.0379745575312995e-06,
+ "fixture": {
+  "path": "rslib/src/rwkv/testdata/sm195th-time-vectors.json.gz",
+  "bytes": 557700,
+  "sha256": "015ebd7e803f159a52f96b2d418b1ba15fa1cf035e26ea4571729a43e84c5548",
+  "rows": "those of sm195th-vectors.json.gz (first 500 per user, with the session raw values)"
+ },
+ "int8_meaning": "int8 trunk + int8 head",
+ "rc": {
+  "folder": "rc-next-family/models/sm195th",
+  "files": [
+   "time_head.f32.bin",
+   "time_head.int8.bin",
+   "time_head.json",
+   "testvectors/time_user_900001.npz",
+   "testvectors/time_user_900002.npz"
+  ]
+ }
+}
