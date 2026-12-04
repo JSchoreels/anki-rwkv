@@ -1,0 +1,87 @@
+{
+ "status": "complete",
+ "arch": "w64-c1-d1p1u1",
+ "writer": "shared24",
+ "streams": [
+  "card",
+  "deck",
+  "note"
+ ],
+ "source": "user_id:0",
+ "seed": 2026,
+ "users": 5000,
+ "steps": 5000,
+ "reviews": 202522883,
+ "nonfinite_users": 0,
+ "training_seconds": 6196.4,
+ "reviews_per_second": 32684,
+ "peak_allocated_mib": 9636,
+ "writer_gate_means_last_window": {
+  "a_mean_card": 0.064277,
+  "a_mean_deck": 0.035908,
+  "a_mean_note": 0.024397
+ },
+ "optimizer_groups": {
+  "muon": [
+   73,
+   172800
+  ],
+  "adamw_decay": [
+   35,
+   4243
+  ],
+  "adamw_nodecay": [
+   112,
+   7481
+  ]
+ },
+ "args": {
+  "arch": "w64-c1-d1p1u1",
+  "writer": "shared24",
+  "streams": "card,deck,note",
+  "source": "user_id:0",
+  "out": "C:/Users/jonat/workspace/wt/sm199/work/sm199-train/sm199-a26",
+  "seed": 2026,
+  "users": 5000,
+  "max_reviews": 81920,
+  "accum_users": 1,
+  "muon_lr": 0.0025,
+  "adamw_lr": 0.0007,
+  "warmup": 20,
+  "decay_start": 0.7,
+  "clip": 1.0,
+  "picard": 3,
+  "unroll": 2,
+  "workers": 6,
+  "memory_fraction": 0.8,
+  "smoke": 0,
+  "user_list": "",
+  "log_every": 100
+ },
+ "commit": "bef15a0417c7d271d46c8b5365d64b6290ae3967",
+ "dirty": false,
+ "sm179_inputs": "session",
+ "argv": [
+  "--arch",
+  "w64-c1-d1p1u1",
+  "--writer",
+  "shared24",
+  "--seed",
+  "2026",
+  "--out",
+  "C:/Users/jonat/workspace/wt/sm199/work/sm199-train/sm199-a26",
+  "--max-reviews",
+  "81920",
+  "--workers",
+  "6",
+  "--memory-fraction",
+  "0.8",
+  "--log-every",
+  "100"
+ ],
+ "trunk_parameters": 166100,
+ "writer_parameters": 18424,
+ "master_sha256": "6112312e34a4178ca0ec6c72ad9e6920276ff3a2df40cc2d99645a6bc7a6a42a",
+ "writers_sha256": "9a7f8eeab31080fe5fdeed2125ac979b7536c4994ebdc47a6231484b65386a71",
+ "ported_from": "Logiquo/anki-rwkv@08fc4c59c9d9f5f77ebe38ee16da482904cf547c (scripts/exp011_five_layer_lab.py)"
+}

@@ -1,0 +1,61 @@
+[2026-12-03 11:05:26] launch (DRYRUN=0)
+[2026-12-03 11:05:27] commit 17b81c94, run tree a45887ad, GPU minutes so far 0, budget 840
+[2026-12-03 11:05:27] waiting for the extra pass on Big (SM198) to end (SM198 DONE / STOP in its log; polling every 5 min)
+[2026-12-03 12:05:27] waiting for the extra pass on Big (SM198) to end (SM198 DONE / STOP in its log; polling every 5 min)
+[2026-12-03 13:05:28] waiting for the extra pass on Big (SM198) to end (SM198 DONE / STOP in its log; polling every 5 min)
+[2026-12-03 14:05:28] waiting for the extra pass on Big (SM198) to end (SM198 DONE / STOP in its log; polling every 5 min)
+[2026-12-03 15:05:29] waiting for the extra pass on Big (SM198) to end (SM198 DONE / STOP in its log; polling every 5 min)
+[2026-12-03 16:05:29] waiting for the extra pass on Big (SM198) to end (SM198 DONE / STOP in its log; polling every 5 min)
+[2026-12-03 17:05:30] waiting for the extra pass on Big (SM198) to end (SM198 DONE / STOP in its log; polling every 5 min)
+[2026-12-03 18:05:30] waiting for the extra pass on Big (SM198) to end (SM198 DONE / STOP in its log; polling every 5 min)
+[2026-12-03 18:45:31] SM198 ended: [2026-12-03 18:42:43] SM198 DONE
+[2026-12-03 18:48:26] STOP: GPU smoke failed (gpu/check-gpu-sm199.json, C:/Users/jonat/workspace/wt/sm199/artifacts/small-model/sm199/gpu/smoke.out)
+[2026-12-03 18:48:26] SM199 STOP
+[2026-12-03 18:56:46] launch (DRYRUN=0)
+[2026-12-03 18:56:47] commit 1ec8bb6a, run tree bef15a04, GPU minutes so far 3, budget 840
+[2026-12-03 18:56:47] SM198 ended: [2026-12-03 18:42:43] SM198 DONE
+[2026-12-03 18:59:52] smoke: [2026-12-03 18:59:52] exit 0: GPU smoke (writer arms' memory on the longest gate user at 81,920 / 40,960, 20-user speed probes, scorer zero gate = stock at REF and T24 on 3 users)
+[2026-12-03 18:59:52] cap 81920 reviews per user; expected training minutes a 145, b 77, c 152; primary arms left about 693 GPU min (+ c 267 if it fits): ETA SM199 DONE about Fri 04 Dec 11:19 with c, Fri 04 Dec 06:47 without
+[2026-12-03 19:43:21] sm199-b25 complete: [2026-12-03 19:43:21] exit 0: train b25 (w64-c1-d2p1u1, writer none, seed 2025, from scratch, 5,000 gate users, max 81920 reviews)
+[2026-12-03 19:53:44] b25 w8+s8hx8 (732): 723 users scored (target 723)
+[2026-12-03 20:08:26] b25 w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-03 20:08:58] b25 w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-03 20:08:59] b25 w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[2026-12-03 20:21:58] b25 w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[2026-12-03 21:56:10] sm199-a25 complete: [2026-12-03 21:56:10] exit 0: train a25 (w64-c1-d1p1u1, writer shared24, seed 2025, from scratch, 5,000 gate users, max 81920 reviews)
+[2026-12-03 22:16:04] a25 w8+s8hx8 (732): 711 users scored (target 723)
+[2026-12-03 22:17:48] a25 w8+s8hx8 (732): 717 users scored (target 723)
+[2026-12-03 22:18:30] a25 w8+s8hx8 (732): 717 users scored (target 723)
+[2026-12-03 22:44:37] a25 w8+s8hx8 (decisive): 745 users scored (target 765)
+[2026-12-03 22:46:54] a25 w8+s8hx8 (decisive): 753 users scored (target 765)
+[2026-12-03 22:48:20] a25 w8+s8hx8 (decisive): 754 users scored (target 765)
+[2026-12-03 23:38:42] a25 w8+lr2.16.4q8x8 (732): 711 users scored (target 723)
+[2026-12-03 23:41:32] a25 w8+lr2.16.4q8x8 (732): 717 users scored (target 723)
+[2026-12-03 23:42:49] a25 w8+lr2.16.4q8x8 (732): 717 users scored (target 723)
+[2026-12-03 23:42:50] seed 2025 read-out (no dumps; seed 2026 pending), a25 vs b25 set / change / CI:  732_ref | -0.111% | [-0.146, -0.073] ; decisive_ref | -0.151% | [-0.197, -0.112] ; 732_t24 | -0.013% | [-0.049, +0.025] ;
+[2026-12-04 00:30:12] sm199-b26 complete: [2026-12-04 00:30:12] exit 0: train b26 (w64-c1-d2p1u1, writer none, seed 2026, from scratch, 5,000 gate users, max 81920 reviews)
+[2026-12-04 00:42:10] b26 w8+s8hx8 (732): 723 users scored (target 723)
+[2026-12-04 01:06:01] b26 w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-04 01:07:07] b26 w8+s8hx8 (decisive): 761 users scored (target 765)
+[2026-12-04 01:07:07] b26 w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[2026-12-04 02:50:31] sm199-a26 complete: [2026-12-04 02:50:31] exit 0: train a26 (w64-c1-d1p1u1, writer shared24, seed 2026, from scratch, 5,000 gate users, max 81920 reviews)
+[2026-12-04 03:10:49] a26 w8+s8hx8 (732): 711 users scored (target 723)
+[2026-12-04 03:12:27] a26 w8+s8hx8 (732): 717 users scored (target 723)
+[2026-12-04 03:13:09] a26 w8+s8hx8 (732): 717 users scored (target 723)
+[2026-12-04 03:36:03] a26 w8+s8hx8 (decisive): 745 users scored (target 765)
+[2026-12-04 03:38:21] a26 w8+s8hx8 (decisive): 753 users scored (target 765)
+[2026-12-04 03:39:39] a26 w8+s8hx8 (decisive): 754 users scored (target 765)
+[2026-12-04 03:39:39] primary arms scored; GPU minutes so far 526
+[2026-12-04 05:19:43] sm199-c25 complete: [2026-12-04 05:19:43] exit 0: train c25 (w64-c1-d2p1u1, writer shared24, seed 2025, from scratch, 5,000 gate users, max 81920 reviews)
+[2026-12-04 05:38:59] c25 w8+s8hx8 (732): 711 users scored (target 723)
+[2026-12-04 05:40:38] c25 w8+s8hx8 (732): 717 users scored (target 723)
+[2026-12-04 05:41:20] c25 w8+s8hx8 (732): 717 users scored (target 723)
+[2026-12-04 06:04:28] c25 w8+s8hx8 (decisive): 743 users scored (target 765)
+[2026-12-04 06:07:17] c25 w8+s8hx8 (decisive): 751 users scored (target 765)
+[2026-12-04 06:08:39] c25 w8+s8hx8 (decisive): 752 users scored (target 765)
+[2026-12-04 06:55:57] c25 w8+lr2.16.4q8x8 (732): 711 users scored (target 723)
+[2026-12-04 07:00:29] c25 w8+lr2.16.4q8x8 (732): 717 users scored (target 723)
+[2026-12-04 07:01:42] c25 w8+lr2.16.4q8x8 (732): 717 users scored (target 723)
+[2026-12-04 07:03:40] report exit 2 (0 decided, 2 pending): **SM199 verdict (five-layer Tiny + shared-bottleneck writer vs the matched six-layer control, from scratch, Option B screen): PENDING** **Seed-pair spread of the effect (2025 - 2026): 732_ref -0.111% / -0.165% (difference +0.054%); decisive_ref -0.151% / -0.141% (difference -0.011%)** 
+[2026-12-04 07:03:40] GPU minutes used: 728
+[2026-12-04 07:03:40] SM199 DONE
