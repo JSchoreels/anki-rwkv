@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-04T20:18:44+01:00",
- "updated": "2026-12-04 20:18",
- "material": "f9e0f7be75b96913",
- "summary": "running 002219, finished 002218",
+ "generated_at": "2026-12-04T20:37:05+01:00",
+ "updated": "2026-12-04 20:37",
+ "material": "18dfdd3a6d21ae10",
+ "summary": "running 002220, finished 002219",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Grade order in training (SM201), asked by the user (ideally 0% broken Again &le; Hard &le; Good &le; Easy): the extra pass of the Small and Tiny two-head candidates with session inputs (SM185, SM183) re-run with a strong grade-order penalty (two weights for Tiny, the better one for Small), 20 horizons from 5 minutes to 100 years; measured exactly as the fork computes button intervals: how often the app&rsquo;s pooling has to change a button (today about 10.5% of reviews). Shown order stays 0% broken by the app&rsquo;s pooling",
-   "id": "SM201, ticket 002219",
+   "id": "SM201, ticket 002220",
    "kind": "gpu",
    "decides": "Go if the pooling changes a button on at most 0.10% of reviews (near zero) or at most 1.0% (SM33 level), with curve at most +0.15% (CI upper bound +0.25%) and instant CI upper bound at most +0.05% vs the current candidate, on the 732 set and decisive users at REF and at the shipped format",
    "why": "",
-   "job": "Grade order in training (SM201): button-order measure (2000 what-if probes per user) of ref-tth at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
+   "job": "Grade order in training (SM201): button-order measure (2000 what-if probes per user) of ref-tth at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
    "linked": true,
    "track": "small model",
-   "ticket": "002219-sm201",
-   "started": "20:18",
+   "ticket": "002220-sm201",
+   "started": "20:36",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~20:43"
+   "eta": "~21:01"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002219-sm201",
+   "id": "SM201",
+   "what": "Grade order in training (SM201): button-order measure (2000 what-if probes per user) of ref-tth at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
+   "ended": "20:36",
+   "date": "12-04",
+   "exit": 0,
+   "ran": "0:18"
+  },
+  {
    "ticket": "002218-sm201",
    "id": "SM201",
    "what": "Grade order in training (SM201): button-order measure (2000 what-if probes per user) of ref-tth at w8+s8hx8+w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8",
@@ -733,15 +742,6 @@
    "date": "12-04",
    "exit": 1,
    "ran": "0:00"
-  },
-  {
-   "ticket": "002213-sm201",
-   "id": "SM201",
-   "what": "Grade order in training (SM201): GPU smoke (hinge training memory of Tiny at 81,920 and Small at 40,960 reviews on the longest gate user, references&#x27; committed rows reproduced, measure mode on 3 users)",
-   "ended": "19:43",
-   "date": "12-04",
-   "exit": 1,
-   "ran": "0:01"
   }
  ],
  "plan": [
@@ -812,8 +812,8 @@
    "decides": "Go if the pooling changes a button on at most 0.10% of reviews (near zero) or at most 1.0% (SM33 level), with curve at most +0.15% (CI upper bound +0.25%) and instant CI upper bound at most +0.05% vs the current candidate, on the 732 set and decisive users at REF and at the shipped format",
    "state": "running",
    "started_at": "2026-12-04T19:41:36+01:00",
-   "started": "20:18",
-   "ticket": "002219-sm201",
+   "started": "20:36",
+   "ticket": "002220-sm201",
    "ends_at": "2026-12-05T06:33:36+01:00"
   },
   {
