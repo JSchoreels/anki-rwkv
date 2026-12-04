@@ -46,6 +46,7 @@
   .src-legend { font-size: 14px; color: var(--muted); margin-top: 10px; }
   .src-legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 6px 0 0; vertical-align: -1px; background: var(--accent); }
   .src-legend .li { display: inline-block; white-space: nowrap; margin-right: 14px; }
+  .hist-legend svg { vertical-align: middle; margin-right: 6px; }
   .src-legend .sw.s1 { background: var(--c-accepted); }
   .src-legend .sw.s2 { background: var(--c-fastmode); }
   .src-legend .sw.s3 { background: var(--c-stack_candidate); }
@@ -129,6 +130,8 @@
     <div class="hist-bar"><span id="hist-zoom" class="legend"><button class="chip" data-span="0">All</button><button class="chip" data-span="604800000">7 days</button><button class="chip" data-span="259200000">3 days</button><button class="chip" data-span="86400000">24 h</button></span><span class="muted hist-hint">Drag across the chart to zoom &middot; double-click to reset</span></div>
     <div id="history"></div>
     <p class="muted" id="hist-read" aria-live="polite"></p>
+    <p class="src-legend hist-legend"><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="var(--accent)" stroke-width="2.5"/></svg>Unique reviews</span><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="2" x2="25" y1="5" y2="5" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/></svg>Log projection</span><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/></svg>Levelling-off projection</span></p>
+    <p class="muted">Projection (All view, until the levelling-off curve is within 1% of its plateau, at least 14 days ahead): both curves are fitted to every point since the FSRS Helper update on 30 Nov, which made donating much faster, and are refitted whenever new data arrives. The log curve keeps growing, more slowly each day; the levelling-off curve assumes the wave of new donors fades towards a ceiling (the plateau, dotted guide line). Both start from the latest point. Both fit the days since the update well; which one holds will only show over the next week or two.</p>
   </section>
 
   <section class="panel" id="sec-sources" hidden>
@@ -371,19 +374,62 @@
   let HW = 720, HH = 220;
   const HL = 60, HR = 16, HT = 12, HB = 34, MIN_SPAN = 30 * 60000;
   const when = (t) => new Date(t).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+  // Projection after the FSRS Helper update (about 03:00 UTC on 30 Nov), which made donating much faster. Two curves
+  // are fitted by least squares to every point since then (grid over the time constant, exact fit of the rest):
+  // log a + b ln(1 + t/tau) keeps growing more slowly forever; levelling off a + c (1 - e^(-t/tau)) tends to a ceiling.
+  const REL = Date.parse('2026-11-30T03:00:00Z'), DAY = 86400000, AHEAD = 14 * DAY, MAX_AHEAD = 90 * DAY;
+  let PROJ = null;
+  function fitBasis(xs, ys, g) {
+    const n = xs.length, gs = xs.map(g);
+    const mg = gs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+    let sgg = 0, sgy = 0;
+    gs.forEach((v, i) => { sgg += (v - mg) ** 2; sgy += (v - mg) * (ys[i] - my); });
+    if (sgg <= 0) return null;
+    const b = sgy / sgg, a = my - b * mg;
+    const sse = gs.reduce((s2, v, i) => s2 + (a + b * v - ys[i]) ** 2, 0);
+    return b > 0 ? { a, b, sse } : null;
+  }
+  function fitProjection(h) {
+    const pts = h.map((p) => [(Date.parse(p.t) - REL) / DAY, p.reviews]).filter(([x]) => x >= 0);
+    if (pts.length < 12) return null;
+    const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+    const best = (mk) => {
+      let top = null;
+      for (let k = 0; k <= 240; k++) {
+        const tau = 0.05 * 4000 ** (k / 240), f = fitBasis(xs, ys, mk(tau));
+        if (f && (!top || f.sse < top.sse)) top = { ...f, tau };
+      }
+      return top;
+    };
+    const lg = best((tau) => (x) => Math.log1p(x / tau)), lv = best((tau) => (x) => 1 - Math.exp(-x / tau));
+    if (!lg || !lv) return null;
+    // anchor both curves on the latest point, so the dotted lines extend the real line without a jump
+    const tl = Date.parse(h[h.length - 1].t), yl = h[h.length - 1].reviews;
+    const fl = (t) => lg.a + lg.b * Math.log1p(Math.max(0, t - REL) / DAY / lg.tau);
+    const fv = (t) => lv.a + lv.b * (1 - Math.exp(-Math.max(0, t - REL) / DAY / lv.tau));
+    const ol = yl - fl(tl), ov = yl - fv(tl);
+    // the levelling-off curve's plateau, and when it is within 1% of it (at least 14 days ahead, at most 90)
+    const cap = lv.a + lv.b + ov;
+    const near = REL + Math.max(0, lv.tau * Math.log(lv.b / (0.01 * cap))) * DAY;
+    const end = Math.min(tl + MAX_AHEAD, Math.max(tl + AHEAD, near));
+    return { from: tl, end, near, cap, log: { f: (t) => fl(t) + ol }, lev: { f: (t) => fv(t) + ov } };
+  }
   function renderHistory() {
     const h = HIST;
     if (!Array.isArray(h) || h.length < 2) return;
+    $('sec-history').hidden = false;  // unhide first: a hidden box measures 0 wide
     // draw at the box's real width so labels keep their size on phones
     HW = Math.max(300, Math.min(720, $('history').clientWidth || 720)); HH = HW < 520 ? 200 : 220;
     const ts = h.map((p) => new Date(p.t).getTime());
     const a0 = ts[0], a1 = ts[ts.length - 1];
-    const [t0, t1] = VIEW || [a0, a1];
+    if (!PROJ) PROJ = fitProjection(h);
+    const proj = !VIEW && PROJ;
+    const [t0, t1] = VIEW || [a0, proj ? PROJ.end : a1];
     // keep the last point before the window (the step line holds its value) and the first one after it
     let i0 = 0; while (i0 + 1 < h.length && ts[i0 + 1] <= t0) i0++;
     let i1 = h.length - 1; while (i1 > 0 && ts[i1 - 1] >= t1) i1--;
     const vis = h.slice(i0, i1 + 1), vts = ts.slice(i0, i1 + 1), vy = vis.map((p) => p.reviews);
-    let ylo = 0, yhi = Math.max(...vy) * 1.1;
+    let ylo = 0, yhi = Math.max(...vy, ...(proj ? [PROJ.log.f(t1), PROJ.lev.f(t1)] : [])) * 1.1;
     if (VIEW) {
       const lo = Math.min(...vy), hi = Math.max(...vy), pad = Math.max((hi - lo) * 0.12, hi * 0.002);
       ylo = Math.max(0, lo - pad); yhi = hi + pad;
@@ -398,6 +444,20 @@
     const inView = vis.map((p, i) => [p, vts[i]]).filter(([, t]) => t >= t0 && t <= t1);
     const r = inView.length > 80 ? 2.2 : 3.5;
     const dots = inView.map(([p, t]) => `<circle cx="${x(t).toFixed(1)}" cy="${y(p.reviews).toFixed(1)}" r="${r}" fill="var(--accent)"/>`).join('');
+    let projSvg = '';
+    if (proj) {
+      const curve = (f) => Array.from({ length: 81 }, (_, k) => PROJ.from + (k / 80) * (t1 - PROJ.from))
+        .map((t, k) => `${k ? 'L' : 'M'}${x(t).toFixed(1)},${y(f(t)).toFixed(1)}`).join('');
+      const end = (f, txt, dy) => `<text x="${(x(t1) - 4).toFixed(1)}" y="${(y(f(t1)) + dy).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--ink)">${txt}</text>`;
+      const above = PROJ.log.f(t1) >= PROJ.lev.f(t1);
+      projSvg = `<line x1="${x(REL).toFixed(1)}" x2="${x(REL).toFixed(1)}" y1="${HT}" y2="${HH - HB}" stroke="var(--line)" stroke-dasharray="2 3"/>`
+        + `<text x="${(x(REL) + 4).toFixed(1)}" y="${HT + 10}" text-anchor="start" font-size="12" fill="var(--muted)">${HW < 520 ? 'Helper update' : 'FSRS Helper update'}</text>`
+        + `<path d="${curve(PROJ.log.f)}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>`
+        + `<path d="${curve(PROJ.lev.f)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/>`
+        + end(PROJ.log.f, `log ${short(PROJ.log.f(t1))}`, above ? -8 : 16)
+        + `<line x1="${x(PROJ.from).toFixed(1)}" x2="${x(t1).toFixed(1)}" y1="${y(PROJ.cap).toFixed(1)}" y2="${y(PROJ.cap).toFixed(1)}" stroke="var(--muted)" stroke-opacity="0.45" stroke-dasharray="1 4"/>`
+        + end(PROJ.lev.f, `plateau ~${short(PROJ.cap)}`, above ? 16 : -8);
+    }
     const span = yhi - ylo, dec = span < 2e5 ? 3 : span < 2e6 ? 2 : span < 2e7 ? 1 : 0;
     const ylab = (v) => (v >= 1e6 ? (v / 1e6).toFixed(dec) + 'M' : short(v));
     const yt = VIEW ? [0, 1 / 3, 2 / 3, 1].map((f) => ylo + f * (yhi - ylo)) : [0, 0.5, 1].map((f) => (f * yhi) / 1.1);
@@ -412,13 +472,15 @@
     $('history').innerHTML = `<svg id="hist-svg" viewBox="0 0 ${HW} ${HH}" width="100%" role="img" aria-label="Unique donated reviews over time">`
       + `<defs><clipPath id="hist-clip"><rect x="${HL}" y="0" width="${HW - HL - HR}" height="${HH - HB + 4}"/></clipPath></defs>`
       + `${yticks}<line x1="${HL}" x2="${HW - HR}" y1="${HH - HB}" y2="${HH - HB}" stroke="var(--line)"/>${xticks}`
-      + `<g clip-path="url(#hist-clip)"><path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>${dots}</g>`
+      + `<g clip-path="url(#hist-clip)">${projSvg}<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>${dots}</g>`
       + `<line id="hist-cross" y1="${HT}" y2="${HH - HB}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>`
       + `<circle id="hist-hot" r="5.5" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>`
       + `<rect id="hist-brush" y="${HT}" height="${HH - HT - HB}" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" visibility="hidden"/>`
       + `<rect id="hist-hit" x="${HL}" y="0" width="${HW - HL - HR}" height="${HH - HB}" fill="transparent"/></svg>`;
     const last = h[h.length - 1];
-    const idle = `${VIEW ? `${xl(t0)} → ${xl(t1)} · ` : ''}latest ${mill(last.reviews)} reviews · ${last.donors} donors`;
+    const dayStr = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const idle = `${VIEW ? `${xl(t0)} → ${xl(t1)} · ` : ''}latest ${mill(last.reviews)} reviews · ${last.donors} donors`
+      + (proj ? ` · levelling off: plateau ~${mill(PROJ.cap)}, within 1% by ${dayStr(PROJ.near)} · log by then: ${mill(PROJ.log.f(t1))}` : '');
     $('hist-read').textContent = idle;
     document.querySelectorAll('#hist-zoom .chip').forEach((b) => {
       const s = +b.dataset.span;
@@ -438,6 +500,12 @@
       }
       if (!inView.length) return;
       const t = tx(px);
+      if (proj && t > a1) {
+        cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.setAttribute('visibility', 'visible');
+        hot.setAttribute('cx', px); hot.setAttribute('cy', y(PROJ.log.f(t))); hot.setAttribute('visibility', 'visible');
+        $('hist-read').textContent = `${when(t)} · projected: log ${mill(PROJ.log.f(t))}, levelling off ${mill(PROJ.lev.f(t))}`;
+        return;
+      }
       const [p, pt] = inView.reduce((b, c) => (Math.abs(c[1] - t) < Math.abs(b[1] - t) ? c : b));
       cross.setAttribute('x1', x(pt)); cross.setAttribute('x2', x(pt)); cross.setAttribute('visibility', 'visible');
       hot.setAttribute('cx', x(pt)); hot.setAttribute('cy', y(p.reviews)); hot.setAttribute('visibility', 'visible');
@@ -469,7 +537,7 @@
   // so its slope shows the ongoing rate of new submissions.
   fetch('data/donations-history.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).then((h) => {
     if (!Array.isArray(h)) return;
-    HIST = h; renderHistory();
+    HIST = h; PROJ = null; renderHistory();
   }).catch(() => {});
 
   // ETA per milestone at the current pace: a milestone needs both its users and its reviews, so the slower one decides
