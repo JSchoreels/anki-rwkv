@@ -18,6 +18,13 @@ instant head for --loss instant (SM189) and every parameter outside the streams 
 (the instant head and the curve head).
 
   python scripts/sm195_train.py --arm ctl|wb --base <master.pth> --out <folder> [--loss both] [--smoke N]
+
+SM201 (grade order in training, artifacts/small-model/sm201/design.md on branch sm201): --grade-order JSON
+{"weight": W, "density": D, "horizons_days": [...], "margin": M, "seed": S} adds SM33's what-if grade probe rows
+(scripts/sm201_probes.py, before a seeded share D of each user's committed rows; skip, no label) and SM33's hinge
+W x mean relu(logit R_g(t) - logit R_{g+1}(t) + M) over adjacent probe pairs and the horizons
+(expertium.model.variant_model.grade_order_penalty) to the stock two-head loss (--loss both only). Absent (default) =
+nothing of it runs: the trainer is SM195's bit for bit.
 """
 import argparse
 import dataclasses
@@ -56,7 +63,8 @@ def sha256(path):
 def load_user(job):
     """Worker (SM189's, verbatim): (user, prepared batch on CPU, raw reviews) with the scorer's e2s-query / neighbour
     inputs, truncated to the user's first max_reviews reviews (None for users with fewer than 8 reviews)."""
-    user, max_reviews, seed = job
+    user, max_reviews, seed = job[:3]
+    grade_order = job[3] if len(job) > 3 else None   # SM201 (None = SM195's worker bit for bit)
     torch.set_num_threads(1)
     from scripts import compress_common as cc
     from scripts import sm31_inputs, sm71_leak
@@ -69,9 +77,17 @@ def load_user(job):
         frame = frame.iloc[:max_reviews].copy()
     if len(frame) < 8:
         return user, None, len(frame)
-    with sm31_inputs.query_patch("e2s-query"):
+    if not grade_order:
+        with sm31_inputs.query_patch("e2s-query"):
+            samples = cc.make_samples(frame, user, len(frame))
+        return user, prepare(samples, seed=seed + user), len(frame)
+    from scripts import sm201_probes
+    from scripts.gpu_r01_samples import fix_leading_shift
+    with sm31_inputs.query_patch("e2s-query"), sm201_probes.probes(grade_order, user):
         samples = cc.make_samples(frame, user, len(frame))
-    return user, prepare(samples, seed=seed + user), len(frame)
+    batch = prepare(samples, seed=seed + user)
+    fix_leading_shift(batch)
+    return user, batch, len(frame)
 
 
 def prefetch(pool, items, depth):
@@ -176,7 +192,11 @@ def main():
     ap.add_argument("--smoke", type=int, default=0, help="train only this many users per phase (smoke; scratch out)")
     ap.add_argument("--users", default="", help="smoke only: comma-separated users (phase A and B)")
     ap.add_argument("--log-every", type=int, default=100)
+    ap.add_argument("--grade-order", default="", help="SM201: JSON {weight, density, horizons_days, margin, seed}")
     args = ap.parse_args()
+    grade_order = json.loads(args.grade_order) if args.grade_order else None
+    if grade_order is not None and (args.loss != "both" or args.arm != "ctl"):
+        raise SystemExit("--grade-order: the two-head loss (--loss both) without writers (--arm ctl) only")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -196,6 +216,15 @@ def main():
         from expertium.model.sm189_writeback import parse_source
         parse_source(model, args.source)   # fail early on a source that is not a layer step
     routed = Routed(model, writers, args.picard, args.source) if args.loss == "both" else None
+    if grade_order is not None:   # SM201: SM33's hinge on the compute copy's loss (variant_model.grade_order_penalty)
+        model.grade_order_weight = float(grade_order["weight"])
+        model.grade_order_horizons = [float(day) * 86400.0 for day in grade_order["horizons_days"]]
+        model.grade_order_margin = float(grade_order.get("margin", 0.0))
+        grade_order = {"weight": model.grade_order_weight, "density": float(grade_order["density"]),
+                       "horizons_days": [float(d) for d in grade_order["horizons_days"]],
+                       "margin": model.grade_order_margin, "seed": int(grade_order.get("seed", 201))}
+        from expertium.model.variant_model import GRADE_ORDER_LAST
+        go_sum, go_n = 0.0, 0
     tiers = json.loads((ROOT / "artifacts" / "accuracy" / "tiers.json").read_text())
     pool_users = list(tiers["tiers"]["gate"]["train_users"])
     rng = random.Random(args.seed)
@@ -261,6 +290,8 @@ def main():
         model.zero_grad(set_to_none=True)
         acc = step_in = 0
         jobs = [(u, args.max_reviews, args.seed + (10000 if in_b else 0)) for u in users]
+        if grade_order is not None:
+            jobs = [job + (grade_order,) for job in jobs]
         with ProcessPoolExecutor(max_workers=args.workers, mp_context=ctx) as pool:
             for user, batch, n_raw in prefetch(pool, jobs, args.workers):
                 if batch is None:
@@ -290,6 +321,9 @@ def main():
                             pm.grad = g if pm.grad is None else pm.grad.add_(g)
                             pc.grad = None
                     log_ce += float(ce.detach())
+                    if grade_order is not None and GRADE_ORDER_LAST[0] is not None:
+                        go_sum += float(GRADE_ORDER_LAST[0])
+                        go_n += 1
                     log_curve += float(curve.detach()) if curve is not None else 0.0
                     log_n += 1
                 reviews += n_raw
@@ -310,6 +344,9 @@ def main():
                             "reviews_per_second": round(reviews / dt), "ce": round(log_ce / max(log_n, 1), 5)}
                     if args.loss == "both":
                         line["curve"] = round(log_curve / max(log_n, 1), 5)
+                    if grade_order is not None:
+                        line["grade_order_penalty"] = round(go_sum / max(go_n, 1), 6)
+                        go_sum, go_n = 0.0, 0
                     print(json.dumps({**line, "peak_allocated_mib": round(peak / 2**20), "lr": schedule(in_b, step_in),
                                       **{k: round(v, 5) for k, v in stats.items() if k.startswith("a_mean")}}),
                           flush=True)
@@ -329,7 +366,8 @@ def main():
               "trunk_parameters": sum(p.numel() for p in master.parameters()),
               "writer_parameters": sum(p.numel() for p in writers.parameters()) if writers is not None else 0,
               "master_sha256": sha256(out / "master.pth"),
-              "ported_from": "Logiquo/anki-rwkv@e3ea08ff7afd0cabafe8e0a4bd0d563a9b31e9a0"}
+              "ported_from": "Logiquo/anki-rwkv@e3ea08ff7afd0cabafe8e0a4bd0d563a9b31e9a0",
+              **({"grade_order": grade_order} if grade_order is not None else {})}
     (out / "result.json").write_text(json.dumps(result, indent=1))
     print(json.dumps({k: result[k] for k in ("status", "users", "steps", "reviews", "training_seconds",
                                              "reviews_per_second", "peak_allocated_mib")}), flush=True)

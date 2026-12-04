@@ -44,6 +44,10 @@ passfail-notime); labels get the suffix "@V" and rows the field "inputs". Defaul
 the review count and LogLoss sum bucketed by the card's number of prior answers in the revlog (bucket k = [E_k, E_k+1),
 last bucket open), for the benchmark reviews (same kept set and sklearn log_loss as the benchmark LogLoss) and for every
 review the scorer predicts (the benchmark set ends at 127 prior answers). Off (default) = today's rows, bit for bit.
+SM201 (grade order, measure): SM201_GRADE_PROBES=N and SM201_GRADE_OUT=<folder> (both set; --inputs e2s-query,
+expertium GRU-head models, one lane) add N what-if grade probe rows per user (scripts/sm201_probes.py: skip, no label,
+so the rows' metrics stay those of the plain scorer within rounding) and write each user's button intervals, computed as
+the fork does, to <folder>/<label>/<user>.npz (scripts/sm201_measure.py). Unset (default) = today's scorer, bit for bit.
 
 usage: small_model_heldout.py --model fork=fork::<pth> --model decay=expertium:iter36:<pth> --variants fp32,w8+s8
        --out artifacts/small-model/heldout.jsonl --time-limit 3000 [--device cpu --count 2]
@@ -72,6 +76,10 @@ from scripts.compress_score_heldout import UserBatches, first  # noqa: E402
 
 TIERS = ROOT / "artifacts" / "accuracy" / "tiers.json"
 STATE_MODULES = (0, 2)  # card, note (rwkv_modules order card, deck, note, preset, user)
+
+
+# SM201 measure mode (see the module docstring); 0 / unset = off
+SM201_PROBES = int(os.environ.get("SM201_GRADE_PROBES", "0") or 0)
 
 
 def heldout_users(counts, pool=464):
@@ -273,6 +281,14 @@ class LeakBatches(UserBatches):
             from rwkv.prepare_batch import prepare
             if self.inputs != "normal":   # SM31 / SM29 input variants (scripts/sm31_inputs.py)
                 from scripts import sm31_inputs
+                if SM201_PROBES:   # SM201 measure: what-if grade probe rows (scripts/sm201_probes.py)
+                    from scripts import sm201_probes
+                    from scripts.gpu_r01_samples import fix_leading_shift
+                    with sm201_probes.probes({"count": SM201_PROBES}, user):
+                        samples = sm31_inputs.samples(self.data, user, self.inputs, self.mode)
+                    batch = prepare(samples, seed=2025 + user + self.seed_offset)
+                    fix_leading_shift(batch)
+                    return user, batch, None, time.perf_counter() - started
                 samples = sm31_inputs.samples(self.data, user, self.inputs, self.mode)
                 batch = prepare(samples, seed=2025 + user + self.seed_offset)
                 return user, batch, None, time.perf_counter() - started
@@ -539,6 +555,10 @@ def main():
         raise SystemExit("--prior-buckets: array metrics and full-history scoring only")
     if args.dump_scope == "all" and (not args.dump or args.legacy_metrics or args.window or args.start_of_day):
         raise SystemExit("--dump-scope all: needs --dump, array metrics, full-history scoring, no --start-of-day")
+    if SM201_PROBES and (args.inputs != "e2s-query" or args.lanes > 1 or args.start_of_day or args.window
+                         or args.dump or not os.environ.get("SM201_GRADE_OUT")):
+        raise SystemExit("SM201_GRADE_PROBES: --inputs e2s-query, one lane, no --start-of-day / --window / --dump, "
+                         "and SM201_GRADE_OUT set")
     if cpu:
         torch.set_num_threads(2)
         args.workers = 0
@@ -617,6 +637,9 @@ def main():
             # CPU: the Hooks path (reference WKV + shift gather); CUDA: the eager model's state-VQ slots (SM44)
             layout = (state_vq.install(model) if cpu and not args.emulate_gpu_path
                       else state_vq.install_scoring(model))
+            if SM201_PROBES:   # SM201 measure: keep the head outputs of each evaluation
+                from scripts import sm201_measure
+                sm201_measure.install_capture(model)
             if os.environ.get("SM189_WRITERS"):   # SM189 top-down write-back (opt-in; unset = this scorer unchanged)
                 if cpu and not args.emulate_gpu_path:
                     raise SystemExit("SM189_WRITERS: the GPU scoring path only (on CPU add --emulate-gpu-path)")
@@ -843,7 +866,12 @@ def main():
                 else:
                     torch.cuda.synchronize()
             model_seconds = round(time.perf_counter() - t0, 3)
-            rows.append({"user_id": user, "label": label, "tag": tag, "variant": variant, "kind": kind,
+            sm201_fields = {}
+            if SM201_PROBES:   # SM201 measure: the probed reviews' button intervals -> <SM201_GRADE_OUT>/<label>/<user>.npz
+                from scripts import sm201_measure
+                sm201_fields = {"sm201_probes": sm201_measure.record(model, user, label, gpu_batch.labels,
+                                                                     counts[str(user)], os.environ["SM201_GRADE_OUT"])}
+            rows.append({"user_id": user, "label": label, "tag": tag, "variant": variant, "kind": kind, **sm201_fields,
                          "arch": specs[tag][1], "checkpoint": specs[tag][2], "parameters": params,
                          "weight_bytes": nbytes, **state_fields(state_bits), "reviews": counts[str(user)],
                          **({"state_vq": vq_info, "vq_codebooks": args.vq_codebooks,

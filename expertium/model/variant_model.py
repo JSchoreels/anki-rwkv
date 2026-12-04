@@ -27,7 +27,7 @@ GRADE_ORDER_LAST = [None, None]
 
 
 def grade_order_penalty(model, out_w, out_s_raw, out_d_raw, global_labels, horizons):
-    """relu(logit R_g(t) - logit R_{g+1}(t)) averaged over (probe pair, horizon). One host sync (the probe row count)."""
+    """relu(logit R_g(t) - logit R_{g+1}(t) [+ margin, SM201]) averaged over (probe pair, horizon). One host sync (the probe row count)."""
     if not model.gru_on:
         raise ValueError("grade_order needs the GRU curve head")
     marker = global_labels[..., 1].reshape(-1)
@@ -43,7 +43,8 @@ def grade_order_penalty(model, out_w, out_s_raw, out_d_raw, global_labels, horiz
         d = out_d_raw.reshape(-1, n_curves).index_select(0, index).float().unsqueeze(1)
         r = model.gru_forgetting_curve(w, s, d, t)                               # [P, H]
         logits.append(torch.log(r / (1 - r)))
-    hinge = torch.relu(logits[0] - logits[1])
+    margin = float(getattr(model, "grade_order_margin", 0.0))   # SM201: logit margin; 0.0 (default) = SM33 bit for bit
+    hinge = torch.relu(logits[0] - logits[1] + margin) if margin else torch.relu(logits[0] - logits[1])
     value = hinge.sum() / (hinge.numel() + 1e-8)
     GRADE_ORDER_LAST[0], GRADE_ORDER_LAST[1] = value.detach(), rows.numel()
     return value
