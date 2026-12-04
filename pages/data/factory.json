@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-04T07:07:01+01:00",
- "updated": "2026-12-04 07:07",
- "material": "975ce24688f9e2ac",
- "summary": "idle",
+ "generated_at": "2026-12-04T07:31:59+01:00",
+ "updated": "2026-12-04 07:31",
+ "material": "4d38912218354bdf",
+ "summary": "running 002169",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Answer-time heads for the next family (SM200): GPU smoke R: the committed REF rows of the six frozen models reproduced on 3 users (session inputs, cap 0.8)",
+   "id": "002169-sm200",
+   "kind": "gpu-train",
+   "decides": "",
+   "why": "",
+   "job": "Answer-time heads for the next family (SM200): GPU smoke R: the committed REF rows of the six frozen models reproduced on 3 users (session inputs, cap 0.8)",
+   "linked": false,
+   "track": "small model",
+   "ticket": "002169-sm200",
+   "started": "07:31",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~07:51"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -4321,7 +4337,7 @@
    "ended_at": "2026-12-04T07:03+01:00",
    "gpu_minutes": 728,
    "detail": {
-    "verdict": "Five layers + writer fails at T24 (the report marks it pending on a user count; the T24 read-out fails either way). Six layers + shared writer (report only) passes every read-out by a wide margin. Branch sm199.",
+    "verdict": "Five layers + writer fails at T24 (the report marks it pending on a user count; the T24 read-out fails either way). Six layers + shared writer (report only) passes every read-out by a wide margin. Branch sm199 (RESULT.md, 2db4392d).",
     "table": {
      "head": [
       "Comparison",
@@ -4359,7 +4375,9 @@
     "notes": [
      "The first launch stopped at its GPU smoke (the scorer did not register the CUDA kernels the deck write needs); fixed and relaunched within 10 minutes.",
      "Seed spread: the control moves +0.051% / +0.026% between seeds, the writer arm &minus;0.001% / +0.025%.",
-     "Training: writer arms about 30,500 reviews/s, control about 59,000; the shared writer is not cheaper to train than the full writers."
+     "Training: writer arms about 33,000-36,000 reviews/s, control about 71,000-78,000 (2.2&times; slower), peak 10.8 GB.",
+     "Pending only because the 6 longest users of the 732 set do not fit in GPU memory with the writer scorer; all comparisons are paired on the same users.",
+     "Three repeated writer passes vs eight (a stand-in for the app&rsquo;s one-review-at-a-time computation), 20 users on the CPU: about 0.005% in aggregate, so the screen&rsquo;s approximation does not drive the result."
     ]
    }
   },
