@@ -98,7 +98,44 @@ If two sources disagree, the newest commit wins. Say which one you used.
 Use "%" of LogLoss (never "points"), and the name and ID form for every model. Then the result can go straight onto
 the factory page.
 
-## 6. Do not
+## 6. Proposing a result to the factory (issue or pull request)
+
+You may open an issue or a pull request on https://github.com/JSchoreels/anki-rwkv when an experiment:
+- **meets the acceptance criteria:** it passes the go rule from `docs/decisions/DECISIONS.md` for its change type,
+  measured as in section 3; or
+- **comes close.** Close means one of:
+  - the point estimate reaches the bar but the CI does not;
+  - it passes at REF but not at the shipped format;
+  - the gap to the bar is within the seed noise the decision log reports.
+  Say plainly which of these applies.
+
+Search existing issues, PRs and factory rows first. If the idea is already tested or running, comment there instead
+of opening a duplicate.
+
+**Issue (a proposal, no code needed).** Title: `Proposal: <short name> (<your own ID>)`. Body:
+- the report template of section 5;
+- the matched-control evidence;
+- which criteria pass or fail;
+- the commit hashes of both repos you based it on;
+- a link to your code and logs;
+- what you would need from the factory (e.g. a run on the decisive users, a port to the fork).
+
+**Pull request (code the factory can run).**
+- Base it on the newest `smNNN-run` branch, or on main for scripts and docs.
+- Keep every change opt-in (flag or environment variable), with the default path bit-identical to the stock code,
+  and include the test that proves it.
+- Add your design and results under `artifacts/small-model/<your-id>/` (`design.md`, `RESULT.md`, aggregate result
+  JSON only).
+- Use your own ID prefix (not `SMnnn`); the maintainer assigns the factory ID.
+- Do not edit `pages/`, `docs/decisions/` or other experiments' folders: the maintainer updates the factory page and
+  the decision log.
+- No dataset rows, no checkpoints (`.pth`), no per-user rows of non-public users.
+
+**In both:**
+- Credit the people whose ideas you build on.
+- Mark clearly which numbers are yours and which come from the factory.
+
+## 7. Do not
 
 - Ship or commit raw `anki-revlogs-10k` rows. Test fixtures must be synthetic.
 - Reuse numbers from this file or from memory instead of reading the sources in section 2.
