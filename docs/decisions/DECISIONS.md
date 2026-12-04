@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-04
 
+- **Agent** - Answer-time heads for the next family (SM200): all six pass (19.8-21.9% better than the user
+  median, each better than its 11-28 head; recalibration go). Exported to fork main. Grade-order screen (SM201)
+  started 19:41.
 - **You** - Outside PR #1 (faster packaged NumPy reference, bit-identical) merged. Lessons: the hourly idle check
   lists PRs and issues waiting on you; package scripts are canonical in `release/package/`; a CI workflow checks
   the package test vectors on every PR and push; `CONTRIBUTING.md` for outside contributors and their agents.

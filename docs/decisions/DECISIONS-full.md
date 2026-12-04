@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1204-03 - Answer-time heads for the next family (SM200): all six pass, export to fork main (Agent)
+
+- **Finding:** six heads, one per frozen next-family model (SM197tth, SM189tio, SM195th, SM197sio, SM187, SM188),
+  11-28 recipe. Grade predictions unchanged bitwise; answer-time LogLoss 19.8-21.9% below the user's running median
+  (CI clear of zero), 0.07-0.09 nats better than the 11-28 head of each size. Recalibration go for all six. 584 GPU
+  minutes. Big heads: 69 of 1,991 training users skipped (GPU memory), 710 scored users.
+- **Next:** package the heads (11-28 packager) into fork main and rc-next-family (fork rule: tested work goes to
+  main). If the grade-order screen (SM201) changes the Small or Tiny two-head checkpoints, their two heads are
+  retrained (about 3.2 GPU h). kuma3 port continues once the heads are on fork main.
+- **Undo:** the next-family switch stays opt-in (ANKI_RWKV_NEXT_FAMILY=1). Branch sm200 (a9dacf52).
+
 ### D-1204-02 - PR #1 merged; lessons: PR watch, in-repo package sources, CI, CONTRIBUTING (You)
 
 - **Decision:** the user merged outside PR #1 (7huig, merge commit 7165b266): the packaged NumPy reference script
