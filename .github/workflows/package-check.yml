@@ -1,0 +1,72 @@
+name: Package test vectors
+
+# Runs the release packages' test-vector checkers with the in-repo package sources (release/package/) on CPU only.
+# Weights and .npz test vectors are never committed: they come from the published release assets, checked against
+# the release's SHA256SUMS in the repo. The checked package = published data files + the repo's scripts.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testvectors:
+    name: ${{ matrix.package }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { package: rwkv-big-two-head, profile: 2026-11-28-big }
+          - { package: rwkv-big-instant-only, profile: 2026-11-28-big }
+          - { package: rwkv-small-two-head, profile: 2026-11-28-w64 }
+          - { package: rwkv-small-instant-only, profile: 2026-11-28-w64 }
+          - { package: rwkv-tiny-two-head, profile: 2026-11-28-w64 }
+          - { package: rwkv-tiny-instant-only, profile: 2026-11-28-w64 }
+    env:
+      RELEASE: rwkv-family-2026-11-28
+      SUMS: artifacts/small-model/sm166/SHA256SUMS
+      PKG: ${{ matrix.package }}
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            release/package
+            artifacts/small-model/sm166
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b  # v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Install NumPy (the checkers need nothing else)
+        run: python -m pip install --disable-pip-version-check numpy==2.5.4
+      - name: Download the published package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" -p "$PKG.zip" -D "$RUNNER_TEMP/dl"
+          grep "  $PKG.zip\$" "$SUMS" > "$RUNNER_TEMP/dl/SHA256SUMS"
+          (cd "$RUNNER_TEMP/dl" && sha256sum -c SHA256SUMS)
+          unzip -q "$RUNNER_TEMP/dl/$PKG.zip" -d "$RUNNER_TEMP/pkgs"
+      - name: Put the in-repo package sources in place
+        run: |
+          echo "Published package vs release/package (differences are expected only where the repo is newer):"
+          python release/package/sources.py check --profile "$PROFILE" "$RUNNER_TEMP/pkgs/$PKG" || true
+          python release/package/sources.py install --profile "$PROFILE" "$RUNNER_TEMP/pkgs/$PKG"
+          python release/package/sources.py check --profile "$PROFILE" "$RUNNER_TEMP/pkgs/$PKG"
+      - name: check_testvectors.py (fp32 + int8, recurrent + parallel)
+        working-directory: ${{ runner.temp }}/pkgs
+        run: python -I -X utf8 "$PKG/testvectors/check_testvectors.py"
+      - name: check_time_vectors.py (answer-time head)
+        working-directory: ${{ runner.temp }}/pkgs
+        run: python -I -X utf8 "$PKG/testvectors/check_time_vectors.py"
