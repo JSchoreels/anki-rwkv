@@ -11,6 +11,18 @@ scored by the factory's scorer and shipped by the fork, without anyone redoing t
 **Rule zero:** do not hard-code numbers from this file, from earlier chats or from your memory: user counts, thresholds,
 format names, model IDs, LogLoss values. Look each one up in the sources below at the start of every task. They change.
 
+## 0. Keep this skill up to date
+
+This file changes as the factory's protocol changes. The canonical copy is
+https://raw.githubusercontent.com/JSchoreels/anki-rwkv/main/docs/skills/anki-rwkv-compatible-experiments/SKILL.md.
+- **When to check:** at the start of every task, and at least once a day during long-running work.
+- **How to check:** compare your copy with the latest commit touching it:
+  `gh api "repos/JSchoreels/anki-rwkv/commits?path=docs/skills/anki-rwkv-compatible-experiments/SKILL.md&per_page=1"`
+- **If it changed:** re-read the whole file before going on, and say in your next report which version (commit) you
+  followed.
+- **Running experiments:** if an update changes the protocol, finish the experiment under the old rules, but note it
+  in the report.
+
 ## 1. Before every task: read the current state
 
 1. **Factory page.** Read https://jschoreels.github.io/anki-rwkv/factory.html and its data,
