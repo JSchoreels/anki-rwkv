@@ -174,16 +174,25 @@ def intervals(path):
     """The per-review arrays of one user's params file (cached in <user>.iv.npz)."""
     path = Path(path)
     cache = path.with_name(path.stem + ".iv.npz")
-    z = np.load(path)
+    with np.load(path) as f:
+        z = {k: f[k] for k in f.files}
+    head = {"reviews": int(z["reviews"]), "probes": int(z["probes"])}
     if cache.exists():
-        return {"reviews": int(z["reviews"]), "probes": int(z["probes"]), **dict(np.load(cache))}
+        try:
+            with np.load(cache) as f:
+                return {**head, **{k: f[k] for k in f.files}}
+        except (OSError, ValueError):   # being replaced by a concurrent `compute`: recompute here
+            pass
     params = z["params"].astype(np.float64)
     n = params.shape[-1] // 3
     arrays = per_review(params[..., :n], params[..., n:2 * n], params[..., 2 * n:]) if len(params) else {}
-    tmp = cache.with_name(cache.stem + ".tmp.npz")
-    np.savez(tmp, **arrays)
-    os.replace(tmp, cache)
-    return {"reviews": int(z["reviews"]), "probes": int(z["probes"]), **arrays}
+    tmp = cache.with_name(f"{cache.stem}.{os.getpid()}.tmp.npz")
+    try:
+        np.savez(tmp, **arrays)
+        os.replace(tmp, cache)
+    except OSError:   # Windows: the cache is open in another process; the arrays are returned uncached
+        Path(tmp).unlink(missing_ok=True)
+    return {**head, **arrays}
 
 
 def safe(label):
