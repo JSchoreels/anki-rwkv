@@ -13,6 +13,37 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1204-02 - PR #1 merged; lessons: PR watch, in-repo package sources, CI, CONTRIBUTING (You)
+
+- **Decision:** the user merged outside PR #1 (7huig, merge commit 7165b266): the packaged NumPy reference script
+  read each `.npz` member once instead of on every row (4.2 times faster, outputs bit-identical, 8/8 checks PASS).
+  It had waited four days without an answer. The user approved four follow-ups, done by an agent:
+  1. **PR watch.** `scripts/factory_idle_check.py` (hourly cron) prints, after its unchanged BUSY / QUIET / IDLE
+     line, one `ATTENTION: <PR|issue> #<n> "<title>" by <author>, <age> h old, last activity by <login> <h> h ago`
+     line per open PR or issue whose last comment or review (or the opening) is not by JSchoreels. If gh fails it
+     prints `ATTENTION: PR/issue check failed: <reason>`; the exit code depends only on the verdict.
+  2. **In-repo package sources.** The hand-written package files were canonical only in git-ignored worktree folders
+     (`wt/fork-rc-export/artifacts/models/sm130th` and siblings). They now live in `release/package/` (`common/`,
+     `big/`, `w64/`, `makers/<family>-<arch>/`, `WEIGHTS-NOTICE.md`, stored byte for byte with `-text`), with
+     `release/package/sources.py` (profiles `2026-11-28-big`, `2026-11-28-w64`, `next-big`, `next-w64`; `install`,
+     `check`, `list`). `artifacts/small-model/sm166/build_release.py` copies only generated files from the source
+     folders and the scripts from there (the PR #1 overlay line is gone; its `run_reference.py` is the canonical
+     one); it gained `--record-dir` so a check build does not overwrite the release records.
+     `WEIGHTS-NOTICE.next.md` and `sm166/package_files/` moved into `release/package/`.
+     Check build (CPU, scratch folder) vs the 11-28 package: the only differing file is `reference/run_reference.py`
+     in each of the six packages (PR #1); INTEGRATION.md, notice and every other file identical; zips differ only in
+     that member. The rebuilt Tiny and Big two-head packages pass both checkers.
+  3. **CI.** `.github/workflows/package-check.yml` (pull requests, pushes to main; `contents: read`; actions pinned
+     by commit) downloads the six published `rwkv-family-2026-11-28` zips, checks them against
+     `artifacts/small-model/sm166/SHA256SUMS`, installs the in-repo files and runs `check_testvectors.py` and
+     `check_time_vectors.py` on CPU. No `.npz` is committed.
+  4. **CONTRIBUTING.md** at the repo root (canonical code, bit-identity, the agent skill, PR #1 as the example); the
+     skill's section 6 points to it.
+- **Open:** the next-family RC packages (`rc-next-family/models/*`) still carry the old `run_reference.py`
+  (`sources.py check` shows it as the only differing file); their build should run `sources.py install --profile
+  next-big|next-w64`.
+- **Undo:** revert the commits; the old overlay files are in git history (`artifacts/small-model/sm166/package_files/`).
+
 ### D-1204-01 - Five-layer Tiny with a shared write-back (SM199): no go at T24; six layers + shared writer is the lead (Agent)
 
 - **Finding:** matched from-scratch screen (session-input base, 5,000 users, one pass). Five layers + shared writer

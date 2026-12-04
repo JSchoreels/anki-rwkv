@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-04
 
+- **You** - Outside PR #1 (faster packaged NumPy reference, bit-identical) merged. Lessons: the hourly idle check
+  lists PRs and issues waiting on you; package scripts are canonical in `release/package/`; a CI workflow checks
+  the package test vectors on every PR and push; `CONTRIBUTING.md` for outside contributors and their agents.
 - **Agent** - Five-layer Tiny with a shared write-back (SM199): no go (gain vanishes at T24: -0.013%). Six layers +
   the same shared writer: -0.26% at REF, -0.16% at T24 for +10% parameters, the new lead.
 

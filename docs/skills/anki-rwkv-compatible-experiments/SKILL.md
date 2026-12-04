@@ -124,6 +124,8 @@ You may open an issue or a pull request on https://github.com/JSchoreels/anki-rw
 Search existing issues, PRs and factory rows first. If the idea is already tested or running, comment there instead
 of opening a duplicate.
 
+Issues and PRs are watched hourly for ones waiting on the maintainer; read `CONTRIBUTING.md` (repo root) first.
+
 **Issue (a proposal, no code needed).** Title: `Proposal: <short name> (<your own ID>)`. Body:
 - the report template of section 5;
 - the matched-control evidence;
