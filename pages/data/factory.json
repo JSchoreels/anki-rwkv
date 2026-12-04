@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-04T08:52:21+01:00",
- "updated": "2026-12-04 08:52",
- "material": "f622a5434816726f",
- "summary": "running 002178, finished 002177",
+ "generated_at": "2026-12-04T09:22:29+01:00",
+ "updated": "2026-12-04 09:22",
+ "material": "e52174cfb5bbb54c",
+ "summary": "running 002178",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -515,7 +515,7 @@
    "track": "small model",
    "ticket": "002178-sm200",
    "started": "08:51",
-   "elapsed": "0:00",
+   "elapsed": "0:30",
    "progress": null,
    "eta": "~10:21"
   }
@@ -801,6 +801,16 @@
    "when": "Waits for the user: consent set, licence, host and date",
    "decides": "Nothing is published before the user says so",
    "state": "hold"
+  },
+  {
+   "id": "SM201",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 652,
+   "what": "Grade order in training (SM201), asked by the user (ideally 0% broken Again &le; Hard &le; Good &le; Easy): the extra pass of the Small and Tiny two-head candidates with session inputs (SM185, SM183) re-run with a strong grade-order penalty (two weights for Tiny, the better one for Small), 20 horizons from 5 minutes to 100 years; measured exactly as the fork computes button intervals: how often the app&rsquo;s pooling has to change a button (today about 10.5% of reviews). Shown order stays 0% broken by the app&rsquo;s pooling",
+   "when": "Designed and proven on CPU 09:21 Fri 12-04; waits for the answer-time heads (SM200); done about 05:00-08:00 Sat 12-05 (about 11 GPU hours, cap 14). Big not queued (about 7 more GPU hours and a port of the penalty to Big&rsquo;s curve head)",
+   "decides": "Go if the pooling changes a button on at most 0.10% of reviews (near zero) or at most 1.0% (SM33 level), with curve at most +0.15% (CI upper bound +0.25%) and instant CI upper bound at most +0.05% vs the current candidate, on the 732 set and decisive users at REF and at the shipped format",
+   "state": "planned"
   },
   {
    "id": "SM200",
