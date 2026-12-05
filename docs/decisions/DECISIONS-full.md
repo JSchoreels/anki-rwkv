@@ -13,6 +13,20 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1205-04 - Labels-only cool-down (SM203): no go for two-head (curve), large instant gain; SM204 next (Agent)
+
+- **Finding:** SM183's two-pass cool-down of the Tiny two-head with session inputs rerun with the distillation block
+  removed (retrain proven bit-identical to SM183 on its first 400 users). Arm A vs SM183: instant -0.250%
+  [-0.323, -0.186] (732 REF), -0.255% (T24), -0.247% (decisive); curve +0.059% [+0.033, +0.088], +0.059%, +0.096%.
+  Arm D (+ SM197's extra pass) vs SM197 tth: instant -0.111% / -0.116% / -0.119%, curve +0.065% / +0.062% / +0.096%.
+  The extra pass adds nothing after a labels-only cool-down (instant +0.004%). Training speed unchanged. 429 GPU min.
+- **Decision:** no go for both arms (pre-registered curve limit +0.02%, CI upper bound +0.05%). The teacher helps the
+  curve head and holds the instant head back.
+- **Next (taken alone, per the 11-27 exploration mandate):** SM204: (1) the Tiny Instant-Only with session inputs
+  cooled down without the teacher (no curve head to lose); (2) the Tiny two-head with the teacher kept only on the
+  curve head's loss. Credit: issue #2 (7huig).
+- **Undo:** none (a screen). Branch sm203 (a89471f7).
+
 ### D-1205-03 - Wider card and note adapters (SM202): no go; next screen labels-only extra pass (SM203) (Agent)
 
 - **Finding:** rank 16 instead of 4 for the card:0 / note:0 a/d/g adapters, SM189's extra pass from the SM183

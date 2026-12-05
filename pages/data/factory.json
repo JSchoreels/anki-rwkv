@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05T14:08:21+01:00",
- "updated": "2026-12-05 14:08",
- "material": "1f406ceb8be4a10f",
- "summary": "idle, finished 002278",
+ "generated_at": "2026-12-05T14:12:53+01:00",
+ "updated": "2026-12-05 14:12",
+ "material": "1d4f094c54e7d6e9",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -735,14 +735,11 @@
    "kind": "gpu",
    "minutes": 480,
    "what": "Labels-only cool-down (SM203), from issue #2 (7huig&rsquo;s independent replication of the session inputs): the two-pass cool-down of the six-layer Tiny two-head model with session inputs (SM183) rerun with the teacher term removed (today it mixes the targets 50/50 with the big model&rsquo;s predictions), arm A vs the committed SM183 model; arm D adds the extra pass (SM197) on top, vs the next-family Tiny two-head model (SM197). Same users, order, seed and schedule; the retrain was proven bit-identical to SM183 on its first 400 users",
-   "when": "Designed and proven on CPU, GPU smoke passed; started 06:58 Sat 12-05; done about 14:30-16:00 (about 8 GPU hours; a second seed only if an effect lands near the bar, then about 22:00-23:30; cap 18 hours)",
+   "when": "Ran 06:58 to 14:08 Sat 12-05 (429 GPU minutes): instant much better, curve worse than the limit",
    "decides": "Go (free change, 0.02% bar) if the instant change is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users, with curve no worse than +0.02% (CI upper bound +0.05%); a go would change the next family&rsquo;s training recipe. Prior against: on Small, training without a teacher was 0.21% worse (SM176)",
    "state": "done",
-   "started_at": "2026-12-05T06:58:37+01:00",
-   "ended": "14:07",
-   "exit": 0,
-   "started": "06:58",
-   "ended_at": "2026-12-05T14:07:57+01:00"
+   "started_at": "2026-12-05T06:58+01:00",
+   "ended_at": "2026-12-05T14:08+01:00"
   },
   {
    "id": "SM202",
@@ -4358,6 +4355,75 @@
   }
  ],
  "results": [
+  {
+   "date": "12-05",
+   "kind": "gpu",
+   "id": "SM203",
+   "track": "small model",
+   "name": "Labels-only cool-down (SM203), from issue #2 (7huig): the cool-down of the six-layer Tiny two-head model with session inputs (SM183) rerun without the teacher term (arm A, vs SM183); arm D adds the extra pass (vs the next-family Tiny two-head, SM197)",
+   "eval": "GPU, 7.2 hours; 732 set (723 users) at REF and T24, decisive users (761) at REF; both heads; paired user bootstrap 95%; free change: instant bar 0.02%, curve no worse than +0.02% (CI upper bound +0.05%)",
+   "fork": "Nothing changed in the fork",
+   "takeaway": "<strong>No go for the two-head model, but a large instant gain: the teacher holds the instant head back.</strong> Without the teacher, instant improves by 0.25% (CI &minus;0.32 to &minus;0.19) vs the teacher cool-down and by 0.11% vs the next-family model with its extra pass, at REF, T24 and on decisive users alike; but the curve head gets worse by +0.06% (+0.10% on decisive users), beyond the +0.02% limit. The extra pass adds nothing after a labels-only cool-down: its earlier gain (SM197) was mostly undoing the teacher&rsquo;s pull. Next: the same for the Instant-Only model (no curve head to lose), and the teacher kept only for the curve head of two-head models (SM204).",
+   "inputs": "show-time",
+   "started_at": "2026-12-05T06:58+01:00",
+   "ended_at": "2026-12-05T14:08+01:00",
+   "gpu_minutes": 429,
+   "detail": {
+    "verdict": "No go for both arms (curve limit fails on every set; instant bar passes everywhere). Branch sm203 (RESULT.md, a89471f7).",
+    "table": {
+     "head": [
+      "Arm",
+      "Set / format",
+      "Instant [95% CI]",
+      "Curve [95% CI]"
+     ],
+     "rows": [
+      [
+       "A: labels-only cool-down vs teacher cool-down (SM183)",
+       "732 set, REF",
+       "&minus;0.250% [&minus;0.323, &minus;0.186]",
+       "+0.059% [+0.033, +0.088]"
+      ],
+      [
+       "A",
+       "732 set, T24",
+       "&minus;0.255% [&minus;0.327, &minus;0.190]",
+       "+0.059% [+0.033, +0.087]"
+      ],
+      [
+       "A",
+       "Decisive users, REF",
+       "&minus;0.247% [&minus;0.363, &minus;0.164]",
+       "+0.096% [+0.075, +0.117]"
+      ],
+      [
+       "D: + extra pass vs next-family Tiny two-head (SM197)",
+       "732 set, REF",
+       "&minus;0.111% [&minus;0.153, &minus;0.076]",
+       "+0.065% [+0.038, +0.093]"
+      ],
+      [
+       "D",
+       "732 set, T24",
+       "&minus;0.116% [&minus;0.157, &minus;0.080]",
+       "+0.062% [+0.036, +0.089]"
+      ],
+      [
+       "D",
+       "Decisive users, REF",
+       "&minus;0.119% [&minus;0.196, &minus;0.066]",
+       "+0.096% [+0.078, +0.114]"
+      ]
+     ]
+    },
+    "notes": [
+     "The labels-only retrain reproduced SM183&rsquo;s teacher-on run bit for bit on its first 400 users before the teacher was removed, so the comparison is matched.",
+     "Training speed unchanged (about 65,000 reviews/s with or without the teacher).",
+     "The curve cost is broad: only 263 of 723 users improve on the curve in arm A.",
+     "Idea and first evidence: issue #2 by 7huig (&minus;0.76% instant from session inputs with a labels-only cool-down)."
+    ]
+   }
+  },
   {
    "date": "12-05",
    "kind": "gpu",

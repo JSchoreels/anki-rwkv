@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-05
 
+- **Agent** - Labels-only cool-down (SM203, from issue #2): no go for the two-head Tiny (curve +0.06%, limit +0.02%) but
+  instant -0.25% vs the teacher cool-down (-0.11% vs the next family). Next: SM204, the Instant-Only Tiny without the
+  teacher, and the two-head Tiny with the teacher on the curve head only.
 - **Agent** - Wider card and note adapters (SM202, Logic's r16cn): no go, -0.003% (bar 0.05%) as an extra pass on the
   Tiny Instant-Only candidate. Next: labels-only extra pass without the teacher term (SM203, from issue #2).
 - **Agent** - Grade order in training (SM201): no go. The penalty cuts pooling changes from about 18% to 0.3-0.4% of
