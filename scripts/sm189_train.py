@@ -15,6 +15,13 @@ user's first max_reviews reviews from a zero state as one batch; BF16 compute co
 loss = the instant head's 4-class cross-entropy on query rows; Picard K = 3, unrolled gradient over the last two passes
 in phase B (one in phase A); batch seed = seed + user (+ 10,000 in phase B). Writes `master.pth` (trunk, loadable by the
 scorer as expertium:w64-c1-d2p1u1), `writers.pth` (wb), `result.json`, `train.log` lines on stdout.
+
+SM202 (opt-in, `--lora-rank R`, R > 4): the card:0 and note:0 a / d / g adapters get R - 4 new ranks
+(expertium/model/sm202_lora.py, split layout: the stock rank-4 term unchanged plus a new term whose output side starts
+at zero, so step 0 is the base model bit for bit; the CPU random state is restored after the new modules are built).
+The new parameters train in the "new" group (`--lora-lr-group new`, default: lr_new, also in phase A, as the writers)
+or with the trunk (`trunk`). master.pth is saved in the merged layout (standard keys at rank R), loadable by the scorer
+as expertium:w64-c1-d2p1u1-r{R}cn. Without the flag (default 0) nothing of this runs: the stock recipe bit for bit.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -85,7 +92,7 @@ def prefetch(pool, items, depth):
         yield result
 
 
-def build(base, arm, device):
+def build(base, arm, device, lora_rank=0, seed=2025):
     from expertium import variants
     from expertium.model.sm189_writeback import Writers
     sd = torch.load(base, map_location="cpu", weights_only=True)
@@ -93,9 +100,17 @@ def build(base, arm, device):
     if master.card_features_dim != sd["features2card.0.weight"].shape[1]:
         raise SystemExit(f"input width {sd['features2card.0.weight'].shape[1]} != model {master.card_features_dim} "
                          "(set SM179_INPUTS=session for a session model)")
+    if lora_rank:   # SM202: split adapters; the CPU random state ends as in the stock path (two builds, nothing else)
+        from expertium.model import sm202_lora
+        model = variants.build(ARCH)
+        rng_state = torch.get_rng_state()
+        sm202_lora.install_split(master, lora_rank)
+        sm202_lora.install_split(model, lora_rank)
+        torch.set_rng_state(rng_state)
+        sd = sm202_lora.expand_base(sd, lora_rank, seed)
     master.load_state_dict(sd, strict=True)
     master = master.to(device)
-    model = variants.build(ARCH).to(device).selective_cast(torch.bfloat16)
+    model = (model if lora_rank else variants.build(ARCH)).to(device).selective_cast(torch.bfloat16)
     model.copy_downcast_(master, dtype=torch.bfloat16)
     writers = Writers().to(device) if arm == "wb" else None
     return master, model, writers
@@ -138,6 +153,8 @@ def main():
     ap.add_argument("--smoke", type=int, default=0, help="train only this many users per phase (smoke; scratch out)")
     ap.add_argument("--users", default="", help="smoke only: comma-separated users (phase A and B)")
     ap.add_argument("--log-every", type=int, default=100)
+    ap.add_argument("--lora-rank", type=int, default=0, help="SM202: card:0 / note:0 a/d/g adapter rank (0 = stock 4)")
+    ap.add_argument("--lora-lr-group", default="new", choices=("new", "trunk"), help="SM202: group of the new ranks")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -153,7 +170,7 @@ def main():
                                                          "expertium"], cwd=ROOT, text=True).strip()),
                   "base": str(args.base), "base_sha256": sha256(args.base),
                   "sm179_inputs": os.environ.get("SM179_INPUTS", ""), "argv": sys.argv[1:]}
-    master, model, writers = build(args.base, args.arm, device)
+    master, model, writers = build(args.base, args.arm, device, args.lora_rank, args.seed)
     tiers = json.loads((ROOT / "artifacts" / "accuracy" / "tiers.json").read_text())
     pool_users = list(tiers["tiers"]["gate"]["train_users"])
     rng = random.Random(args.seed)
@@ -165,11 +182,16 @@ def main():
         phase_a = phase_b = [int(u) for u in args.users.split(",")]
     if args.smoke:
         phase_a, phase_b = phase_a[:args.smoke], phase_b[:args.smoke]
-    head, trunk = [], []
+    head, trunk, new_lora = [], [], []
+    new_lora_names = set()
+    if args.lora_rank:
+        from expertium.model import sm202_lora
+    if args.lora_rank and args.lora_lr_group == "new":
+        new_lora_names = {n for n, _ in master.named_parameters() if sm202_lora.is_new(n)}
     for name, p in master.named_parameters():
-        (head if name.startswith(HEAD_PREFIXES) else trunk).append(p)
-    groups = [{"name": "new", "params": list(writers.parameters()) if writers is not None else [], "lr": args.lr_new,
-               "weight_decay": 1e-4},
+        (head if name.startswith(HEAD_PREFIXES) else new_lora if name in new_lora_names else trunk).append(p)
+    groups = [{"name": "new", "params": (list(writers.parameters()) if writers is not None else []) + new_lora,
+               "lr": args.lr_new, "weight_decay": 1e-4},
               {"name": "head", "params": head, "lr": args.lr_head, "weight_decay": 1e-4},
               {"name": "trunk", "params": trunk, "lr": 0.0, "weight_decay": 1e-4}]
     opt = torch.optim.AdamW([g for g in groups if g["params"]], betas=(0.9, 0.99), eps=1e-8)
@@ -189,7 +211,7 @@ def main():
         for p in trunk:
             p.requires_grad_(on)
         for name, p in model.named_parameters():
-            p.requires_grad_(True if name.startswith(HEAD_PREFIXES) else on)
+            p.requires_grad_(True if name.startswith(HEAD_PREFIXES) or name in new_lora_names else on)
 
     def step_opt(in_b, step):
         lr_n, lr_h, lr_t = schedule(in_b, step)
@@ -251,14 +273,21 @@ def main():
                     print(json.dumps({"phase": phase, "users": users_done, "steps": steps,
                                       "reviews_per_second": round(reviews / dt), "ce": round(log_ce / max(log_n, 1), 5),
                                       "peak_allocated_mib": round(peak / 2**20), "lr": schedule(in_b, step_in),
-                                      **{k: round(v, 5) for k, v in stats.items() if k.startswith("a_mean")}}),
+                                      **{k: round(v, 5) for k, v in stats.items() if k.startswith("a_mean")},
+                                      **({"lora_norms": sm202_lora.extra_norms(master)} if args.lora_rank else {})}),
                           flush=True)
                     log_ce, log_n = 0.0, 0
         if acc > 0:
             step_opt(in_b, step_in)
             steps += 1
     seconds = time.perf_counter() - t0
-    torch.save({k: v.detach().cpu() for k, v in master.state_dict().items()}, out / "master.pth")
+    saved = {k: v.detach().cpu() for k, v in master.state_dict().items()}
+    if args.lora_rank:   # SM202: the merged layout (standard keys at the larger rank), scorer arch <ARCH>-r{R}cn
+        provenance["lora"] = {"rank": args.lora_rank, "lr_group": args.lora_lr_group,
+                              "scorer_arch": f"{ARCH}-r{args.lora_rank}cn", "norms": sm202_lora.extra_norms(saved),
+                              "new_parameters": sum(saved[k].numel() for k in saved if sm202_lora.is_new(k))}
+        saved = sm202_lora.merged_state_dict(saved)
+    torch.save(saved, out / "master.pth")
     if writers is not None:
         torch.save({k: v.detach().cpu() for k, v in writers.state_dict().items()}, out / "writers.pth")
     result = {"status": "complete" if not args.smoke and not args.users else "smoke", "arm": args.arm,

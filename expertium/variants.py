@@ -117,6 +117,14 @@ STATE_LANES = re.compile(r"^(.+)-v([0-9]+)k([0-9]+)$")
 STATE_LANE_STREAMS = ("card_id", "note_id")
 
 
+# Wider card and note adapters (SM202, Logic's r16cn, artifacts/small-model/sm202/design.md): `<preset>-r{R}cn` = <preset>
+# with the a / d / g adapter rank (a_lora, decay_lora, gate_lora) of the card and note streams set to R (stock 4), e.g.
+# w64-c1-d2p1u1-r16cn. Standard modules and keys at the larger rank (the merged layout of expertium/model/sm202_lora.py);
+# names without the suffix never reach this branch, so every other preset is unchanged.
+LORA_CN = re.compile(r"^(.+)-r([0-9]+)cn$")
+LORA_CN_STREAMS = ("card_id", "note_id")
+
+
 def tiny_cut(name, cards, decks, presets, users):
     parent = preset("w64")
     depths = {"card_id": cards, "deck_id": decks, "note_id": 1, "preset_id": presets, "user_id": users}
@@ -172,6 +180,12 @@ def preset(name):
                    for stream, c in w64.base.modules]
         strip = tuple(e for e in w64.strip_cmix if not (e.startswith("card_id:") and int(e.partition(":")[2]) >= depth))
         return replace(w64, name=name, base=replace(w64.base, modules=modules), strip_cmix=strip)
+    lora_cn = LORA_CN.match(name) if isinstance(name, str) else None
+    if lora_cn:   # SM202: <preset>-r{R}cn, card and note a / d / g adapters at rank R
+        parent, rank = preset(lora_cn.group(1)), int(lora_cn.group(2))
+        modules = [(stream, replace(c, a_lora=rank, decay_lora=rank, gate_lora=rank) if stream in LORA_CN_STREAMS else c)
+                   for stream, c in parent.base.modules]
+        return replace(parent, name=name, base=replace(parent.base, modules=modules))
     lanes = STATE_LANES.match(name) if isinstance(name, str) else None
     if lanes:   # SM137: <preset>-v{V}k{K}, the card and note state cut to V value x K key lanes per head
         return replace(preset(lanes.group(1)), name=name, state_value_lanes=int(lanes.group(2)),
