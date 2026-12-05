@@ -4,6 +4,7 @@ Branch `sm202`, worktree `C:/Users/jonat/workspace/wt/sm202`. Run tree `C:/Users
 
 ## Status
 
+- **READ-OUT DONE 12-05: NO GO** (732 set REF -0.0030% [-0.0048, -0.0015], T24 -0.0035%, decisive -0.0028%; training 83,588 vs 80,127 reviews/s = 0.959x; 153 GPU minutes). See `RESULT.md`. No second seed, nothing pending.
 - CPU proofs K0-K6: `check-cpu-sm202.json` (`pass`: default path bit for bit, step 0 = base bit for bit incl. gradients, rank 16 trains, layouts round-trip, scorer reads rank 16 at REF and T24, user lists clean vs `tiers.json`).
 - Launcher `launch-sm202-gpu.sh` LAUNCHED Sat 12-05 04:04 (detached, WMI hidden, WMI pid 21992; launch commit 859c194a). First ticket (GPU smoke) started 04:04 as queue ticket 002254.
 - GPU smoke PASSED 04:06 (94 s, `gpu/check-gpu-sm202.json`): S1 training at 81,920 reviews on the longest gate user, peak 6,224 MiB (control) / 6,266 MiB (rank 16), losses finite; S2 the scorer reproduced SM189's committed `b-ctl` rows exactly (max difference 0.0 at REF and T24, tolerances 2e-5 / 2e-4); S3 the step-0 rank-16 checkpoint gave the SM183 base's rows exactly (0.0) on the GPU path and the smoke rank-16 checkpoint scored with finite rows. Training of `sm202-ctl` started 04:06 (ticket 002255; phase A at about 123k reviews/s).

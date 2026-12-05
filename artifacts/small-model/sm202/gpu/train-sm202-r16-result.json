@@ -1,0 +1,121 @@
+{
+ "status": "complete",
+ "arm": "ctl",
+ "users": 5500,
+ "steps": 2750,
+ "reviews": 222527100,
+ "training_seconds": 2777.2,
+ "reviews_per_second": 80127,
+ "peak_allocated_mib": 7757,
+ "phase_a_users": 500,
+ "phase_b_users": 5000,
+ "args": {
+  "arm": "ctl",
+  "base": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm183-io-ses-p2/expertium/E89-F65e-F77a/master.pth",
+  "out": "C:/Users/jonat/workspace/wt/sm202/work/sm202-train/sm202-r16",
+  "phase_a_users": 500,
+  "phase_b_users": 5000,
+  "max_reviews": 81920,
+  "accum_users": 2,
+  "lr_new": 0.0015,
+  "lr_head": 0.00025,
+  "lr_trunk": 0.00014,
+  "picard": 3,
+  "unroll": 2,
+  "seed": 2025,
+  "workers": 6,
+  "memory_fraction": 0.8,
+  "smoke": 0,
+  "users": "",
+  "log_every": 100,
+  "lora_rank": 16,
+  "lora_lr_group": "new"
+ },
+ "commit": "b538cad0d2119e9fd3fa81eec955d88e76083b75",
+ "dirty": false,
+ "base": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm183-io-ses-p2/expertium/E89-F65e-F77a/master.pth",
+ "base_sha256": "8756f467bc367a4bccc34d615c92eb1d7825c8b35fe0d498aa1c4aa12e7cfb19",
+ "sm179_inputs": "session",
+ "argv": [
+  "--arm",
+  "ctl",
+  "--base",
+  "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm183-io-ses-p2/expertium/E89-F65e-F77a/master.pth",
+  "--out",
+  "C:/Users/jonat/workspace/wt/sm202/work/sm202-train/sm202-r16",
+  "--max-reviews",
+  "81920",
+  "--workers",
+  "6",
+  "--memory-fraction",
+  "0.8",
+  "--log-every",
+  "100",
+  "--seed",
+  "2025",
+  "--lora-rank",
+  "16",
+  "--lora-lr-group",
+  "new"
+ ],
+ "lora": {
+  "rank": 16,
+  "lr_group": "new",
+  "scorer_arch": "w64-c1-d2p1u1-r16cn",
+  "norms": {
+   "card.a_in": [
+    1.61038,
+    11.37157
+   ],
+   "card.a_out": [
+    1.17495,
+    15.61248
+   ],
+   "card.d_in": [
+    1.02196,
+    12.08208
+   ],
+   "card.d_out": [
+    1.02722,
+    28.24152
+   ],
+   "card.g_in": [
+    2.09373,
+    8.24665
+   ],
+   "card.g_out": [
+    0.3597,
+    13.9258
+   ],
+   "note.a_in": [
+    0.85312,
+    3.39305
+   ],
+   "note.a_out": [
+    0.7782,
+    6.58197
+   ],
+   "note.d_in": [
+    0.93974,
+    12.29552
+   ],
+   "note.d_out": [
+    0.8337,
+    22.79117
+   ],
+   "note.g_in": [
+    1.28421,
+    4.16513
+   ],
+   "note.g_out": [
+    0.64974,
+    12.25302
+   ]
+  },
+  "new_parameters": 9216
+ },
+ "trunk_parameters": 195041,
+ "writer_parameters": 0,
+ "master_sha256": "766542be5193822d2218a67555d6fe0b48980aded4fa18322b1c964aa4dc266e",
+ "ported_from": "Logiquo/anki-rwkv@e3ea08ff7afd0cabafe8e0a4bd0d563a9b31e9a0"
+}

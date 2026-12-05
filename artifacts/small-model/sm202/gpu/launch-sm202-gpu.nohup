@@ -1,0 +1,24 @@
+[sm202 12-05 04:04:32] launch (DRYRUN=0, BUDGET_TOTAL=600)
+[sm202 12-05 04:04:33] commit 859c194a, run tree b538cad0, GPU minutes so far 0, budget 600
+[sm202 12-05 04:06:08] smoke: [sm202 12-05 04:06:08] exit 0: GPU smoke (training memory and speed of the control and the rank-16 arm at 81,920 reviews on the longest gate user, SM189 b-ctl's committed rows reproduced, rank-16 layout on the GPU scorer)
+[sm202 12-05 04:50:35] sm202-ctl complete: [sm202 12-05 04:50:34] exit 0: train sm202-ctl (SM189's extra-pass recipe from the SM183 Instant-Only session base, seed 2025, max 81920 reviews)
+[sm202 12-05 05:36:57] sm202-r16 complete: [sm202 12-05 05:36:57] exit 0: train sm202-r16 (SM189's extra-pass recipe from the SM183 Instant-Only session base, seed 2025, max 81920 reviews, --lora-rank 16 --lora-lr-group new)
+[sm202 12-05 05:52:24] ctl w8+s8hx8 (732): 722 users (target 723)
+[sm202 12-05 05:52:24] ctl w8+lr2.16.4q8x8 (732): 721 users (target 723)
+[sm202 12-05 05:53:00] ctl w8+s8hx8 (732): 723 users (target 723)
+[sm202 12-05 05:53:00] ctl w8+lr2.16.4q8x8 (732): 723 users (target 723)
+[sm202 12-05 06:08:22] r16 w8+s8hx8 (732): 722 users (target 723)
+[sm202 12-05 06:08:22] r16 w8+lr2.16.4q8x8 (732): 721 users (target 723)
+[sm202 12-05 06:09:01] r16 w8+s8hx8 (732): 723 users (target 723)
+[sm202 12-05 06:09:01] r16 w8+lr2.16.4q8x8 (732): 723 users (target 723)
+[sm202 12-05 06:23:03] ctl w8+s8hx8 (decisive): 761 users (target 765)
+[sm202 12-05 06:23:35] ctl w8+s8hx8 (decisive): 761 users (target 765)
+[sm202 12-05 06:23:35] ctl w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm202 12-05 06:37:27] r16 w8+s8hx8 (decisive): 761 users (target 765)
+[sm202 12-05 06:37:59] r16 w8+s8hx8 (decisive): 761 users (target 765)
+[sm202 12-05 06:37:59] r16 w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm202 12-05 06:37:59] seed 2025 done; GPU minutes so far 153
+[sm202 12-05 06:37:59] near-bar check exit 1 (0 = second seed due, 1 = not, 2 = pending): {"first_seed": {"732_ref": [-0.003, [-0.0048, -0.0015]], "732_t24": [-0.0035, [-0.0053, -0.0017]], "decisive_ref": [-0.0028, [-0.0042, -0.0015]]}, "near_bar": {}}
+[sm202 12-05 06:38:00] report exit 0 (0 decided, 2 pending): **SM202 verdict (wider card and note adapters, rank 16, on six-layer Tiny Instant-Only with session inputs + one extra pass (SM183, SM189)): NO GO**
+[sm202 12-05 06:38:00] GPU minutes used: 153
+[sm202 12-05 06:38:00] SM202 DONE
