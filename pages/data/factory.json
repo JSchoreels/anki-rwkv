@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05T14:47:21+01:00",
- "updated": "2026-12-05 14:47",
- "material": "680488ec09669dc8",
- "summary": "running 002282, finished 002281",
+ "generated_at": "2026-12-05T14:48:50+01:00",
+ "updated": "2026-12-05 14:48",
+ "material": "a81015ab9f9a02b6",
+ "summary": "running 002282",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -515,7 +515,7 @@
    "track": "small model",
    "ticket": "002282-sm204",
    "started": "14:46",
-   "elapsed": "0:00",
+   "elapsed": "0:01",
    "progress": null,
    "eta": "~17:31"
   }
@@ -745,6 +745,17 @@
   }
  ],
  "plan": [
+  {
+   "id": "SM204",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 715,
+   "what": "The teacher only where it helps (SM204), after the labels-only cool-down (SM203) and issue #2 (7huig): arm I cools down the six-layer Tiny Instant-Only model with session inputs (SM183) without the teacher (no curve head to lose), vs the committed SM183 Instant-Only model (report only: the next-family Tiny Instant-Only, SM189); arm C cools down the Tiny two-head model with session inputs with the teacher kept only for the curve head (instant head on plain labels), vs SM183. Retrains proven bit-identical to SM183 on the first 400 users",
+   "when": "Designed and proven on CPU, GPU smoke passed; started 14:36 Sat 12-05; arm I scored about 20:00-21:00; done about 02:30-03:30 Sun 12-06 (about 12 GPU hours; a second seed only near a limit; cap 27 hours)",
+   "decides": "Go per arm (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users; for arm C also curve no worse than +0.02% (CI upper bound +0.05%). A go for arm I could replace the next-family Tiny Instant-Only model; a go for arm C would change the two-head recipe",
+   "state": "planned",
+   "started_at": "2026-12-05T14:36+01:00"
+  },
   {
    "id": "SM203",
    "track": "small model",
