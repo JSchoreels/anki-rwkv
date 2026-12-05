@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05T14:36:43+01:00",
- "updated": "2026-12-05 14:36",
- "material": "8c8a60bc9267e131",
- "summary": "running 002280, finished 002279",
+ "generated_at": "2026-12-05T14:45:41+01:00",
+ "updated": "2026-12-05 14:45",
+ "material": "fb7295d476d1ea1d",
+ "summary": "idle, finished 002280",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,23 +503,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Teacher only where it helps (SM204): train sm204-io-ctlcheck",
-   "id": "002280-sm204",
-   "kind": "gpu-train",
-   "decides": "",
-   "why": "",
-   "job": "Teacher only where it helps (SM204): train sm204-io-ctlcheck",
-   "linked": false,
-   "track": "small model",
-   "ticket": "002280-sm204",
-   "started": "14:36",
-   "elapsed": "0:00",
-   "progress": null,
-   "eta": "~14:51"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -690,6 +674,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002280-sm204",
+   "id": "",
+   "what": "Teacher only where it helps (SM204): train sm204-io-ctlcheck",
+   "ended": "14:45",
+   "date": "12-05",
+   "exit": 1,
+   "ran": "0:08"
+  },
+  {
    "ticket": "002279-sm204",
    "id": "",
    "what": "Teacher only where it helps (SM204): trainer smoke of sm204-io-lo-p1 (2 users x 512 reviews, scratch copy)",
@@ -733,15 +726,6 @@
    "date": "12-05",
    "exit": 0,
    "ran": "0:09"
-  },
-  {
-   "ticket": "002274-sm203",
-   "id": "SM203",
-   "what": "Labels-only cool-down (SM203): train sm203-lo1 (extra pass: SM197 tth&#x27;s recipe, loss both, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)",
-   "ended": "13:30",
-   "date": "12-05",
-   "exit": 0,
-   "ran": "0:45"
   }
  ],
  "plan": [
