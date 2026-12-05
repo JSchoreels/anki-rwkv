@@ -1,0 +1,56 @@
+[sm203 12-05 06:58:36] launch (DRYRUN=0, BUDGET_TOTAL=1080)
+{"folders": {"sm203-th-ctlcheck": {"arm": "ctlcheck", "pass": 1, "teacher": true, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm183-th-ses-p1/start/master.pth"}, "sm203-th-lo-p1": {"arm": "lo", "pass": 1, "teacher": false, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm203-th-lo-p1/start/master.pth"}}, "ok": true, "problems": [], "warnings": []}
+[sm203 12-05 06:58:37] commit e07caa3c, run trees cd220759 / 7b7a86c7, GPU minutes so far 0, budget 1080
+[sm203 12-05 06:58:37] ticket: trainer smoke of sm203-th-lo-p1 (2 users x 512 reviews, scratch copy) (expected 8 min)
+[sm203 12-05 06:58:50] exit 0: trainer smoke of sm203-th-lo-p1 (2 users x 512 reviews, scratch copy)
+[sm203 12-05 06:58:50] trainer smoke: {"smoke": "sm203-th-lo-p1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 11.4}
+[sm203 12-05 06:58:50] train: sm203-th-ctlcheck (session inputs, expected ~15 min, until users-00400)
+[sm203 12-05 07:07:23] snapshot stop of sm203-th-ctlcheck (reached users-00400)
+[sm203 12-05 07:07:53] exit 1: train sm203-th-ctlcheck
+{"g1_ok": true, "problems": []}
+[sm203 12-05 07:07:55] G1 control reproduction: pass
+[sm203 12-05 07:07:55] ticket: GPU smoke (extra-pass memory on the longest gate user, committed control rows reproduced at REF and T24) (expected 15 min)
+[sm203 12-05 07:09:06] exit 0: GPU smoke (extra-pass memory on the longest gate user, committed control rows reproduced at REF and T24)
+[sm203 12-05 07:09:06] smoke: [sm203 12-05 07:09:06] exit 0: GPU smoke (extra-pass memory on the longest gate user, committed control rows reproduced at REF and T24)
+[sm203 12-05 07:09:07] train: sm203-th-lo-p1 (session inputs, expected ~165 min)
+[sm203 12-05 09:37:46] exit 0: train sm203-th-lo-p1
+[sm203 12-05 09:37:47] sm203-th-lo-p1 complete: 581,942,724 reviews, 148.2 min, 65,443 reviews/s, peak allocated 4,223 MiB, update offset end 728574, teacher in result False
+[sm203-prepare] p2 sm203-th-lo-p2: 8,000 users, 581,942,724 reviews, from sm203-th-lo-p1 master 509602c78638, update offset 728574, lr_resume {"total_reviews": 1163885448, "reviews_offset": 581942724}
+{"folders": {"sm203-th-ctlcheck": {"arm": "ctlcheck", "pass": 1, "teacher": true, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm183-th-ses-p1/start/master.pth"}, "sm203-th-lo-p1": {"arm": "lo", "pass": 1, "teacher": false, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm203-th-lo-p1/start/master.pth"}, "sm203-th-lo-p2": {"arm": "lo", "pass": 2, "teacher": false, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm203-th-lo-p1/expertium/E89-F65e-F77a/master.pth"}}, "ok": true, "problems": [], "warnings": []}
+[sm203 12-05 09:37:47] train: sm203-th-lo-p2 (session inputs, expected ~165 min)
+[sm203 12-05 12:06:58] exit 0: train sm203-th-lo-p2
+[sm203 12-05 12:06:58] sm203-th-lo-p2 complete: 581,942,724 reviews, 148.5 min, 65,306 reviews/s, peak allocated 4,225 MiB, update offset end 750652, teacher in result False
+[sm203 12-05 12:06:59] ticket: scoring lo at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min)
+[sm203 12-05 12:16:58] exit 0: scoring lo at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm203 12-05 12:16:59] lo w8+s8hx8 (732): 723 users scored (target 723)
+[sm203 12-05 12:16:59] ticket: scoring lo at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm203 12-05 12:31:23] exit 0: scoring lo at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm203 12-05 12:31:23] lo w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm203 12-05 12:31:23] ticket: scoring lo at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 22 min)
+[sm203 12-05 12:31:57] exit 0: scoring lo at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm203 12-05 12:31:57] lo w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm203 12-05 12:31:57] lo w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm203 12-05 12:31:58] ticket: scoring lo at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 18 min)
+[sm203 12-05 12:44:41] exit 0: scoring lo at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm203 12-05 12:44:42] lo w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm203 12-05 12:44:42] ticket: train sm203-lo1 (extra pass: SM197 tth's recipe, loss both, session inputs, 5,000 gate users, max 81920 reviews, seed 2025) (expected 60 min)
+[sm203 12-05 13:30:11] exit 0: train sm203-lo1 (extra pass: SM197 tth's recipe, loss both, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)
+[sm203 12-05 13:30:11] sm203-lo1 complete: [sm203 12-05 13:30:11] exit 0: train sm203-lo1 (extra pass: SM197 tth's recipe, loss both, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)
+[sm203 12-05 13:30:12] ticket: scoring lo1 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min)
+[sm203 12-05 13:40:08] exit 0: scoring lo1 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm203 12-05 13:40:08] lo1 w8+s8hx8 (732): 723 users scored (target 723)
+[sm203 12-05 13:40:09] ticket: scoring lo1 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm203 12-05 13:54:19] exit 0: scoring lo1 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm203 12-05 13:54:19] lo1 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm203 12-05 13:54:20] ticket: scoring lo1 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 22 min)
+[sm203 12-05 13:54:53] exit 0: scoring lo1 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm203 12-05 13:54:53] lo1 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm203 12-05 13:54:53] lo1 w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm203 12-05 13:54:53] ticket: scoring lo1 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 18 min)
+[sm203 12-05 14:07:57] exit 0: scoring lo1 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm203 12-05 14:07:57] lo1 w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm203 12-05 14:07:58] first seed done; GPU minutes so far 429
+[sm203 12-05 14:07:59] near-bar check exit 1 (0 = second seed due, 1 = not, 2 = pending): {"first_seed": {"A": {"732_ref": [-0.2501, [-0.3227, -0.1858]], "732_t24": [-0.2548, [-0.3274, -0.1902]], "decisive_ref": [-0.2466, [-0.3625, -0.1638]]}, "D": {"732_ref": [-0.1114, [-0.1533, -0.0755]], "732_t24": [-0.1157, [-0.1572, -0.0799]], "decisive_ref": [-0.1188, [-0.1955, -0.0657]]}}, "near_bar": {"A": {}, "D": {}}, "second_seed": ""}
+[sm203 12-05 14:08:06] report exit 0 (0 decided, 2 pending): **A: six-layer Tiny two-head with session inputs, labels-only cool-down (SM203) vs six-layer Tiny two-head with session inputs (SM183), teacher cool-down: NO GO (instant passes, curve worse than the limit)** **D: six-layer Tiny two-head with session inputs, labels-only cool-down + one extra pass (SM203) vs six-layer Tiny two-head with session inputs + one extra pass (SM183, SM197), teacher cool-down + pass: NO GO (instant passes, curve worse than the limit)** 
+[sm203 12-05 14:08:06] GPU minutes used: 429
+[sm203 12-05 14:08:06] SM203 DONE

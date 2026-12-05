@@ -1,0 +1,702 @@
+{
+ "bar_instant": -0.02,
+ "curve_limit": [
+  0.02,
+  0.05
+ ],
+ "rule": {
+  "A": {
+   "arm": "six-layer Tiny two-head with session inputs, labels-only cool-down (SM203)",
+   "control": "six-layer Tiny two-head with session inputs (SM183), teacher cool-down",
+   "verdict": "NO GO (instant passes, curve worse than the limit)",
+   "detail": {
+    "instant_passes": {
+     "732_ref": true,
+     "732_t24": true,
+     "decisive_ref": true
+    },
+    "curve_ok": {
+     "732_ref": false,
+     "732_t24": false,
+     "decisive_ref": false
+    }
+   },
+   "sets": {
+    "732_ref": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.2501,
+      "ci": [
+       -0.3227,
+       -0.1858
+      ],
+      "arm_logloss": 0.277977,
+      "control_logloss": 0.278674,
+      "users_better": 476,
+      "users_worse": 246,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0588,
+      "ci": [
+       0.0327,
+       0.0884
+      ],
+      "arm_logloss": 0.303481,
+      "control_logloss": 0.303303,
+      "users_better": 263,
+      "users_worse": 460,
+      "answers_128_plus": null
+     }
+    },
+    "732_t24": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.2548,
+      "ci": [
+       -0.3274,
+       -0.1902
+      ],
+      "arm_logloss": 0.278178,
+      "control_logloss": 0.278888,
+      "users_better": 490,
+      "users_worse": 233,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0592,
+      "ci": [
+       0.0334,
+       0.087
+      ],
+      "arm_logloss": 0.303606,
+      "control_logloss": 0.303426,
+      "users_better": 265,
+      "users_worse": 458,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 1,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.2466,
+      "ci": [
+       -0.3625,
+       -0.1638
+      ],
+      "arm_logloss": 0.27913,
+      "control_logloss": 0.27982,
+      "users_better": 499,
+      "users_worse": 262,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.096,
+      "ci": [
+       0.0749,
+       0.1169
+      ],
+      "arm_logloss": 0.303758,
+      "control_logloss": 0.303466,
+      "users_better": 226,
+      "users_worse": 534,
+      "answers_128_plus": null
+     }
+    }
+   }
+  },
+  "D": {
+   "arm": "six-layer Tiny two-head with session inputs, labels-only cool-down + one extra pass (SM203)",
+   "control": "six-layer Tiny two-head with session inputs + one extra pass (SM183, SM197), teacher cool-down + pass",
+   "verdict": "NO GO (instant passes, curve worse than the limit)",
+   "detail": {
+    "instant_passes": {
+     "732_ref": true,
+     "732_t24": true,
+     "decisive_ref": true
+    },
+    "curve_ok": {
+     "732_ref": false,
+     "732_t24": false,
+     "decisive_ref": false
+    }
+   },
+   "sets": {
+    "732_ref": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.1114,
+      "ci": [
+       -0.1533,
+       -0.0755
+      ],
+      "arm_logloss": 0.277988,
+      "control_logloss": 0.278298,
+      "users_better": 432,
+      "users_worse": 290,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0645,
+      "ci": [
+       0.0382,
+       0.0926
+      ],
+      "arm_logloss": 0.303467,
+      "control_logloss": 0.303272,
+      "users_better": 267,
+      "users_worse": 454,
+      "answers_128_plus": null
+     }
+    },
+    "732_t24": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.1157,
+      "ci": [
+       -0.1572,
+       -0.0799
+      ],
+      "arm_logloss": 0.278196,
+      "control_logloss": 0.278519,
+      "users_better": 444,
+      "users_worse": 277,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0621,
+      "ci": [
+       0.0357,
+       0.0887
+      ],
+      "arm_logloss": 0.303594,
+      "control_logloss": 0.303406,
+      "users_better": 270,
+      "users_worse": 453,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 1,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.1188,
+      "ci": [
+       -0.1955,
+       -0.0657
+      ],
+      "arm_logloss": 0.279149,
+      "control_logloss": 0.279481,
+      "users_better": 456,
+      "users_worse": 305,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0961,
+      "ci": [
+       0.0781,
+       0.114
+      ],
+      "arm_logloss": 0.303754,
+      "control_logloss": 0.303463,
+      "users_better": 223,
+      "users_worse": 537,
+      "answers_128_plus": null
+     }
+    }
+   }
+  }
+ },
+ "report_only": {
+  "lo_vs_sm197": {
+   "arm": "six-layer Tiny two-head with session inputs, labels-only cool-down (SM203)",
+   "control": "six-layer Tiny two-head with session inputs + one extra pass (SM183, SM197), teacher cool-down + pass",
+   "sets": {
+    "732_ref": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.1153,
+      "ci": [
+       -0.1556,
+       -0.0806
+      ],
+      "arm_logloss": 0.277977,
+      "control_logloss": 0.278298,
+      "users_better": 408,
+      "users_worse": 312,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0689,
+      "ci": [
+       0.0343,
+       0.1126
+      ],
+      "arm_logloss": 0.303481,
+      "control_logloss": 0.303272,
+      "users_better": 267,
+      "users_worse": 456,
+      "answers_128_plus": null
+     }
+    },
+    "732_t24": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.1224,
+      "ci": [
+       -0.1626,
+       -0.0879
+      ],
+      "arm_logloss": 0.278178,
+      "control_logloss": 0.278519,
+      "users_better": 418,
+      "users_worse": 304,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0658,
+      "ci": [
+       0.032,
+       0.1089
+      ],
+      "arm_logloss": 0.303606,
+      "control_logloss": 0.303406,
+      "users_better": 268,
+      "users_worse": 455,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 1,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.1257,
+      "ci": [
+       -0.2043,
+       -0.0709
+      ],
+      "arm_logloss": 0.27913,
+      "control_logloss": 0.279481,
+      "users_better": 425,
+      "users_worse": 336,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0971,
+      "ci": [
+       0.0712,
+       0.1253
+      ],
+      "arm_logloss": 0.303758,
+      "control_logloss": 0.303463,
+      "users_better": 258,
+      "users_worse": 503,
+      "answers_128_plus": null
+     }
+    }
+   }
+  },
+  "lo1_vs_lo": {
+   "arm": "six-layer Tiny two-head with session inputs, labels-only cool-down + one extra pass (SM203)",
+   "control": "six-layer Tiny two-head with session inputs, labels-only cool-down (SM203)",
+   "sets": {
+    "732_ref": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": 0.0039,
+      "ci": [
+       -0.0018,
+       0.0096
+      ],
+      "arm_logloss": 0.277988,
+      "control_logloss": 0.277977,
+      "users_better": 428,
+      "users_worse": 293,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.0044,
+      "ci": [
+       -0.0333,
+       0.0218
+      ],
+      "arm_logloss": 0.303467,
+      "control_logloss": 0.303481,
+      "users_better": 401,
+      "users_worse": 321,
+      "answers_128_plus": null
+     }
+    },
+    "732_t24": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": 0.0067,
+      "ci": [
+       0.0012,
+       0.0123
+      ],
+      "arm_logloss": 0.278196,
+      "control_logloss": 0.278178,
+      "users_better": 415,
+      "users_worse": 307,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.0037,
+      "ci": [
+       -0.0327,
+       0.0222
+      ],
+      "arm_logloss": 0.303594,
+      "control_logloss": 0.303606,
+      "users_better": 399,
+      "users_worse": 323,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 1,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": 0.0069,
+      "ci": [
+       0.0021,
+       0.0116
+      ],
+      "arm_logloss": 0.279149,
+      "control_logloss": 0.27913,
+      "users_better": 426,
+      "users_worse": 334,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.001,
+      "ci": [
+       -0.0189,
+       0.0152
+      ],
+      "arm_logloss": 0.303754,
+      "control_logloss": 0.303758,
+      "users_better": 419,
+      "users_worse": 342,
+      "answers_128_plus": null
+     }
+    }
+   }
+  },
+  "lo1_vs_sm183": {
+   "arm": "six-layer Tiny two-head with session inputs, labels-only cool-down + one extra pass (SM203)",
+   "control": "six-layer Tiny two-head with session inputs (SM183), teacher cool-down",
+   "sets": {
+    "732_ref": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.2462,
+      "ci": [
+       -0.3202,
+       -0.181
+      ],
+      "arm_logloss": 0.277988,
+      "control_logloss": 0.278674,
+      "users_better": 501,
+      "users_worse": 221,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0544,
+      "ci": [
+       0.0185,
+       0.0943
+      ],
+      "arm_logloss": 0.303467,
+      "control_logloss": 0.303303,
+      "users_better": 319,
+      "users_worse": 403,
+      "answers_128_plus": null
+     }
+    },
+    "732_t24": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.2481,
+      "ci": [
+       -0.3217,
+       -0.1834
+      ],
+      "arm_logloss": 0.278196,
+      "control_logloss": 0.278888,
+      "users_better": 506,
+      "users_worse": 216,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0556,
+      "ci": [
+       0.0196,
+       0.0951
+      ],
+      "arm_logloss": 0.303594,
+      "control_logloss": 0.303426,
+      "users_better": 319,
+      "users_worse": 404,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 1,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.2398,
+      "ci": [
+       -0.3549,
+       -0.1582
+      ],
+      "arm_logloss": 0.279149,
+      "control_logloss": 0.27982,
+      "users_better": 520,
+      "users_worse": 241,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.095,
+      "ci": [
+       0.0709,
+       0.1173
+      ],
+      "arm_logloss": 0.303754,
+      "control_logloss": 0.303466,
+      "users_better": 272,
+      "users_worse": 489,
+      "answers_128_plus": null
+     }
+    }
+   }
+  }
+ },
+ "format_cost_t24_vs_ref": {
+  "lo": {
+   "instant": {
+    "pct": 0.0721,
+    "ci": [
+     0.0651,
+     0.0796
+    ],
+    "arm_logloss": 0.278178,
+    "control_logloss": 0.277977,
+    "users_better": 153,
+    "users_worse": 567,
+    "answers_128_plus": null
+   },
+   "curve": {
+    "pct": 0.0411,
+    "ci": [
+     0.0314,
+     0.0497
+    ],
+    "arm_logloss": 0.303606,
+    "control_logloss": 0.303481,
+    "users_better": 206,
+    "users_worse": 516,
+    "answers_128_plus": null
+   }
+  },
+  "lo1": {
+   "instant": {
+    "pct": 0.0749,
+    "ci": [
+     0.0677,
+     0.0824
+    ],
+    "arm_logloss": 0.278196,
+    "control_logloss": 0.277988,
+    "users_better": 155,
+    "users_worse": 567,
+    "answers_128_plus": null
+   },
+   "curve": {
+    "pct": 0.0419,
+    "ci": [
+     0.0317,
+     0.0507
+    ],
+    "arm_logloss": 0.303594,
+    "control_logloss": 0.303467,
+    "users_better": 203,
+    "users_worse": 520,
+    "answers_128_plus": null
+   }
+  },
+  "sm183": {
+   "instant": {
+    "pct": 0.0768,
+    "ci": [
+     0.0702,
+     0.0838
+    ],
+    "arm_logloss": 0.278888,
+    "control_logloss": 0.278674,
+    "users_better": 145,
+    "users_worse": 575,
+    "answers_128_plus": null
+   },
+   "curve": {
+    "pct": 0.0407,
+    "ci": [
+     0.0323,
+     0.0485
+    ],
+    "arm_logloss": 0.303426,
+    "control_logloss": 0.303303,
+    "users_better": 209,
+    "users_worse": 507,
+    "answers_128_plus": null
+   }
+  },
+  "sm197": {
+   "instant": {
+    "pct": 0.0792,
+    "ci": [
+     0.0724,
+     0.0865
+    ],
+    "arm_logloss": 0.278519,
+    "control_logloss": 0.278298,
+    "users_better": 138,
+    "users_worse": 585,
+    "answers_128_plus": null
+   },
+   "curve": {
+    "pct": 0.0442,
+    "ci": [
+     0.0355,
+     0.0524
+    ],
+    "arm_logloss": 0.303406,
+    "control_logloss": 0.303272,
+    "users_better": 212,
+    "users_worse": 509,
+    "answers_128_plus": null
+   }
+  }
+ },
+ "training": {
+  "sm203-th-lo-p1": {
+   "status": "complete",
+   "review_presentations": 581942724,
+   "training_seconds": 8892.3503852,
+   "reviews_per_second": 65443.07171797431,
+   "peak_allocated_mib": 4222.8642578125,
+   "updates": 22078,
+   "update_offset_end": 728574,
+   "teacher_in_result": false,
+   "teacher_run": {
+    "training_seconds": 8971.4576941001,
+    "reviews_per_second": 64866.01663213583,
+    "peak_allocated_mib": 4224.099609375
+   },
+   "speed_ratio_vs_teacher": 1.0089
+  },
+  "sm203-th-lo-p2": {
+   "status": "complete",
+   "review_presentations": 581942724,
+   "training_seconds": 8911.080992199946,
+   "reviews_per_second": 65305.51394487229,
+   "peak_allocated_mib": 4224.53857421875,
+   "updates": 22078,
+   "update_offset_end": 750652,
+   "teacher_in_result": false,
+   "teacher_run": {
+    "training_seconds": 9025.366560199996,
+    "reviews_per_second": 64478.56938755787,
+    "peak_allocated_mib": 4225.77392578125
+   },
+   "speed_ratio_vs_teacher": 1.0128
+  },
+  "sm203-lo1": {
+   "status": "complete",
+   "users": 5500,
+   "steps": 2750,
+   "reviews": 222527100,
+   "training_seconds": 2724.7,
+   "reviews_per_second": 81670,
+   "peak_allocated_mib": 8066,
+   "commit": "7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090"
+  },
+  "sm197-tth-ctl (teacher cool-down + pass, SM197)": {
+   "reviews": 222527100,
+   "training_seconds": 2727.4,
+   "reviews_per_second": 81589,
+   "peak_allocated_mib": 8066
+  }
+ },
+ "stream": {
+  "p1": {
+   "updates": [
+    22078,
+    22078
+   ],
+   "same_stream_updates": 22078,
+   "same_stream_all": true,
+   "loss_differs_updates": 22078,
+   "mean_loss": [
+    0.8344712921837956,
+    0.8378915788136966
+   ]
+  },
+  "p2": {
+   "updates": [
+    22078,
+    22078
+   ],
+   "same_stream_updates": 22078,
+   "same_stream_all": true,
+   "loss_differs_updates": 22078,
+   "mean_loss": [
+    0.8272376814750662,
+    0.8323766241558064
+   ]
+  }
+ },
+ "gpu_minutes": 429.4
+}

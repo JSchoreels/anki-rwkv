@@ -4,6 +4,8 @@ Branch `sm203`, worktree `C:/Users/jonat/workspace/wt/sm203`. **No run-tree bran
 
 ## Status
 
+- **DONE 12-05 (read-out written).** `SM203 DONE` 14:08, 429 GPU minutes, one seed. Both arms NO GO (instant passes, curve worse than the limit). See `RESULT.md`.
+
 - **RUNNING.** Launcher `launch-sm203-gpu.sh` LAUNCHED Sat 12-05 06:58 (detached, WMI hidden, WMI pid 9808; launch commit `e07caa3c`).
 - Question (design.md): (a) six-layer Tiny two-head with session inputs, SM183's cool-down rerun with the distillation block removed (`lo`), against the committed SM183 model (teacher on; matched recipe, control not retrained in the same run); (d) one extra pass on top (SM197 tth's recipe, `lo1`), against SM197's `tth-ctl`. Free change: bar -0.02% instant with the CI upper bound below 0 on the 732 set at REF, at T24 and on the decisive users at REF; curve <= +0.02% with the CI upper bound <= +0.05% on the same three, else NO GO.
 - The brief's first premise was wrong: the SM189 / SM197 extra-pass trainers already train with hard labels and no teacher; the teacher is only in the cool-down (`options.distillation`: SM91s2 replay targets, alpha 0.9 / decay_alpha 0.5, i.e. a 50/50 target mix throughout, since the cool-down decays from its first update). Main session chose (a) + (d) at about 06:50.
