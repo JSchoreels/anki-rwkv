@@ -119,8 +119,9 @@ is what users feel after opening or syncing a collection. Design for it:
   be re-encoded, which costs time, and full-precision gains can vanish at the shipped format.
 - **Do not hide a sequential dependency behind a training approximation** (e.g. repeated Picard passes). The app
   computes the exact sequential version: report the training slowdown and the gap to the exact computation.
-- **Speed budget:** if `docs/decisions/DECISIONS.md` sets one, apply it and say whether you meet it. If none is set,
-  report all three speeds against the matched control so the maintainer can judge.
+- **Speed budget:** read the current one in `docs/decisions/DECISIONS.md` (set 12-05: full-history replay at least
+  0.9x and training at least 0.8x of the matched control). Say whether you meet it. Since 12-05, write-backs into
+  the deck state are a no go: they slowed replay to about 0.5-0.7x for a small accuracy gain.
 
 ## 5. Report template (one block per experiment)
 

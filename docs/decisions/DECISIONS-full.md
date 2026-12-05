@@ -13,6 +13,22 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1205-01 - Shared write-back into the deck state: no go on speed; speed budget for proposals (You)
+
+- **Decision:** user 12-05: "such slowdown for so little accuracy is no go for me". The shared-bottleneck writer that
+  writes into deck:0 (Logic's EXP-016, EXP-020; our five-layer screen SM199 and the Rust port on the fork branch
+  `shared-writer`) is not adopted. Measured: replay 0.68-0.74x on 1 thread and 0.46-0.67x on 4 threads, training
+  about 0.45x (71-78k -> 33-36k reviews/s), for -0.16% at T24 (six layers + writer) and -0.013% at T24 (five layers).
+  The cost is the review-to-review chain the deck write creates, not the writer's arithmetic.
+- **Speed budget (working rule, set by the assistant from the user's verdict, user may change it):** a proposal
+  must keep full-history replay at >= 0.9x (1 and 4 threads, shipped format) and training at >= 0.8x of its matched
+  control; show-time latency is reported too. Changes inside a layer (e.g. adapter rank, inputs) are judged on
+  accuracy and size as before.
+- **Next:** Logic's separable "r16cn" part (card:0 / note:0 adapter rank 4 -> 16, +9k parameters, 0 B per card) can
+  be screened alone on the six-layer candidate (planned SM202 after SM201). A card + note writer (no deck write) is
+  only screened if a CPU replay benchmark of the Rust port first shows it within the budget.
+- **Undo:** the branch stays as a record; a later change of the budget needs the user.
+
 ### D-1204-03 - Answer-time heads for the next family (SM200): all six pass, export to fork main (Agent)
 
 - **Finding:** six heads, one per frozen next-family model (SM197tth, SM189tio, SM195th, SM197sio, SM187, SM188),

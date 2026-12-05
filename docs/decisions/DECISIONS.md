@@ -3,6 +3,13 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-05
+
+- **You** - Shared write-back into the deck state (Logic's EXP-016 / EXP-020, our SM199 and its Rust port): no go,
+  too much slowdown (replay about 0.5-0.7x on 4 threads, training about 0.45x) for too little accuracy. Speed is now
+  a cost like size: working budget replay >= 0.9x and training >= 0.8x of the matched control (provisional, yours
+  to change). The `shared-writer` fork branch stays unmerged.
+
 ## 2026-12-04
 
 - **Agent** - Answer-time heads for the next family (SM200): all six pass (19.8-21.9% better than the user
