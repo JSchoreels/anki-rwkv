@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05T05:53:21+01:00",
- "updated": "2026-12-05 05:53",
- "material": "f3584f02554c957c",
- "summary": "running 002259, finished 002258",
+ "generated_at": "2026-12-05T06:08:49+01:00",
+ "updated": "2026-12-05 06:08",
+ "material": "18c6b994dee3b646",
+ "summary": "running 002260, finished 002259",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Wider card and note adapters (SM202), the separable part of Logic&rsquo;s EXP-020 (Anki RWKV Discord): the a/d/g adapters of the card and note layers go from rank 4 to rank 16 (+9,216 parameters, +5% of the Tiny, 0 B per card and note, no new dependency between reviews), trained as SM189&rsquo;s extra pass from the six-layer Tiny Instant-Only base with session inputs (SM183), against a matched retrain of the control; the new ranks start at zero so step 0 equals the base",
-   "id": "SM202, ticket 002259",
+   "id": "SM202, ticket 002260",
    "kind": "gpu",
    "decides": "Go (costed bar) if the instant change is at least 0.05% better with CI below 0 on the 732 set at REF and at T24 and on the decisive users at REF; shipping a go needs a small fork change (rank 16 for card and note on Small and Tiny)",
    "why": "",
-   "job": "Wider card and note adapters (SM202): scoring r16 at w8+s8hx8+w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8",
+   "job": "Wider card and note adapters (SM202): scoring r16 at w8+s8hx8+w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 2, cap 0.92",
    "linked": true,
    "track": "small model",
-   "ticket": "002259-sm202",
-   "started": "05:53",
+   "ticket": "002260-sm202",
+   "started": "06:08",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~06:23"
+   "eta": "~06:38"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002259-sm202",
+   "id": "SM202",
+   "what": "Wider card and note adapters (SM202): scoring r16 at w8+s8hx8+w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8",
+   "ended": "06:08",
+   "date": "12-05",
+   "exit": 0,
+   "ran": "0:15"
+  },
+  {
    "ticket": "002258-sm202",
    "id": "SM202",
    "what": "Wider card and note adapters (SM202): scoring ctl at w8+s8hx8+w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 2, cap 0.92",
@@ -733,15 +742,6 @@
    "date": "12-05",
    "exit": 0,
    "ran": "0:01"
-  },
-  {
-   "ticket": "002253-sm201",
-   "id": "SM201",
-   "what": "Grade order in training (SM201): button-order measure (2000 what-if probes per user) of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92",
-   "ended": "03:32",
-   "date": "12-05",
-   "exit": 0,
-   "ran": "0:00"
   }
  ],
  "plan": [
@@ -755,8 +755,8 @@
    "decides": "Go (costed bar) if the instant change is at least 0.05% better with CI below 0 on the 732 set at REF and at T24 and on the decisive users at REF; shipping a go needs a small fork change (rank 16 for card and note on Small and Tiny)",
    "state": "running",
    "started_at": "2026-12-05T04:04:34+01:00",
-   "started": "05:53",
-   "ticket": "002259-sm202",
+   "started": "06:08",
+   "ticket": "002260-sm202",
    "ends_at": "2026-12-05T07:24:34+01:00"
   },
   {
