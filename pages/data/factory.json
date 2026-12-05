@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05T04:06:36+01:00",
- "updated": "2026-12-05 04:06",
- "material": "bc7716ec9d2b225a",
- "summary": "running 002255, finished 002254",
+ "generated_at": "2026-12-05T04:07:45+01:00",
+ "updated": "2026-12-05 04:07",
+ "material": "8551808f243dfc17",
+ "summary": "running 002255",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,17 +505,17 @@
  },
  "now": [
   {
-   "what": "Wider card and note adapters (SM202): train sm202-ctl (SM189&#x27;s extra-pass recipe from the SM183 Instant-Only session base, seed 2025, max 81920 reviews)",
-   "id": "002255-sm202",
-   "kind": "gpu-train",
-   "decides": "",
+   "what": "Wider card and note adapters (SM202), the separable part of Logic&rsquo;s EXP-020 (Anki RWKV Discord): the a/d/g adapters of the card and note layers go from rank 4 to rank 16 (+9,216 parameters, +5% of the Tiny, 0 B per card and note, no new dependency between reviews), trained as SM189&rsquo;s extra pass from the six-layer Tiny Instant-Only base with session inputs (SM183), against a matched retrain of the control; the new ranks start at zero so step 0 equals the base",
+   "id": "SM202, ticket 002255",
+   "kind": "gpu",
+   "decides": "Go (costed bar) if the instant change is at least 0.05% better with CI below 0 on the 732 set at REF and at T24 and on the decisive users at REF; shipping a go needs a small fork change (rank 16 for card and note on Small and Tiny)",
    "why": "",
    "job": "Wider card and note adapters (SM202): train sm202-ctl (SM189&#x27;s extra-pass recipe from the SM183 Instant-Only session base, seed 2025, max 81920 reviews)",
-   "linked": false,
+   "linked": true,
    "track": "small model",
    "ticket": "002255-sm202",
    "started": "04:06",
-   "elapsed": "0:00",
+   "elapsed": "0:01",
    "progress": null,
    "eta": "~05:01"
   }
@@ -691,7 +691,7 @@
  "recent": [
   {
    "ticket": "002254-sm202",
-   "id": "",
+   "id": "SM202",
    "what": "Wider card and note adapters (SM202): GPU smoke (training memory and speed of the control and the rank-16 arm at 81,920 reviews on the longest gate user, SM189 b-ctl&#x27;s committed rows reproduced, rank-16 layout on the GPU scorer)",
    "ended": "04:06",
    "date": "12-05",
@@ -745,6 +745,20 @@
   }
  ],
  "plan": [
+  {
+   "id": "SM202",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 200,
+   "what": "Wider card and note adapters (SM202), the separable part of Logic&rsquo;s EXP-020 (Anki RWKV Discord): the a/d/g adapters of the card and note layers go from rank 4 to rank 16 (+9,216 parameters, +5% of the Tiny, 0 B per card and note, no new dependency between reviews), trained as SM189&rsquo;s extra pass from the six-layer Tiny Instant-Only base with session inputs (SM183), against a matched retrain of the control; the new ranks start at zero so step 0 equals the base",
+   "when": "Designed and proven on CPU, GPU smoke passed; started 04:04 Sat 12-05; done about 07:00-07:30 (about 200 GPU minutes; a second seed adds about 3 hours only if the effect lands near the bar; cap 600)",
+   "decides": "Go (costed bar) if the instant change is at least 0.05% better with CI below 0 on the 732 set at REF and at T24 and on the decisive users at REF; shipping a go needs a small fork change (rank 16 for card and note on Small and Tiny)",
+   "state": "running",
+   "started_at": "2026-12-05T04:04:34+01:00",
+   "started": "04:06",
+   "ticket": "002255-sm202",
+   "ends_at": "2026-12-05T07:24:34+01:00"
+  },
   {
    "id": "DX00",
    "track": "data export",
