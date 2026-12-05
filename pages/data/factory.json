@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05T19:56:09+01:00",
- "updated": "2026-12-05 19:56",
- "material": "8d5007f46b5a43fc",
- "summary": "running 002285, finished 002284",
+ "generated_at": "2026-12-05T20:10:17+01:00",
+ "updated": "2026-12-05 20:10",
+ "material": "b82c37f9bcc9cf39",
+ "summary": "running 002286, finished 002285",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "The teacher only where it helps (SM204), after the labels-only cool-down (SM203) and issue #2 (7huig): arm I cools down the six-layer Tiny Instant-Only model with session inputs (SM183) without the teacher (no curve head to lose), vs the committed SM183 Instant-Only model (report only: the next-family Tiny Instant-Only, SM189); arm C cools down the Tiny two-head model with session inputs with the teacher kept only for the curve head (instant head on plain labels), vs SM183. Retrains proven bit-identical to SM183 on the first 400 users",
-   "id": "SM204, ticket 002285",
+   "id": "SM204, ticket 002286",
    "kind": "gpu",
    "decides": "Go per arm (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users; for arm C also curve no worse than +0.02% (CI upper bound +0.05%). A go for arm I could replace the next-family Tiny Instant-Only model; a go for arm C would change the two-head recipe",
    "why": "",
-   "job": "Teacher only where it helps (SM204): scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
+   "job": "Teacher only where it helps (SM204): scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
    "linked": true,
    "track": "small model",
-   "ticket": "002285-sm204",
-   "started": "19:55",
+   "ticket": "002286-sm204",
+   "started": "20:09",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~20:17"
+   "eta": "~20:31"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002285-sm204",
+   "id": "SM204",
+   "what": "Teacher only where it helps (SM204): scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
+   "ended": "20:09",
+   "date": "12-05",
+   "exit": 0,
+   "ran": "0:14"
+  },
+  {
    "ticket": "002284-sm204",
    "id": "SM204",
    "what": "Teacher only where it helps (SM204): scoring io-lo at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
@@ -733,15 +742,6 @@
    "date": "12-05",
    "exit": 1,
    "ran": "0:08"
-  },
-  {
-   "ticket": "002279-sm204",
-   "id": "SM204",
-   "what": "Teacher only where it helps (SM204): trainer smoke of sm204-io-lo-p1 (2 users x 512 reviews, scratch copy)",
-   "ended": "14:36",
-   "date": "12-05",
-   "exit": 0,
-   "ran": "0:00"
   }
  ],
  "plan": [
@@ -755,8 +755,8 @@
    "decides": "Go per arm (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users; for arm C also curve no worse than +0.02% (CI upper bound +0.05%). A go for arm I could replace the next-family Tiny Instant-Only model; a go for arm C would change the two-head recipe",
    "state": "running",
    "started_at": "2026-12-05T14:36:21+01:00",
-   "started": "19:55",
-   "ticket": "002285-sm204",
+   "started": "20:09",
+   "ticket": "002286-sm204",
    "ends_at": "2026-12-06T02:31:21+01:00"
   },
   {
