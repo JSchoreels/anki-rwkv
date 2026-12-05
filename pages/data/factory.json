@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05T07:09:32+01:00",
- "updated": "2026-12-05 07:09",
- "material": "d59731a0402ad3f8",
- "summary": "running 002268, finished 002267",
+ "generated_at": "2026-12-05T07:10:17+01:00",
+ "updated": "2026-12-05 07:10",
+ "material": "d92b4fa4f98ccdb8",
+ "summary": "running 002268",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,17 +505,17 @@
  },
  "now": [
   {
-   "what": "Labels-only cool-down (SM203): train sm203-th-lo-p1",
-   "id": "002268-sm203",
-   "kind": "gpu-train",
-   "decides": "",
+   "what": "Labels-only cool-down (SM203), from issue #2 (7huig&rsquo;s independent replication of the session inputs): the two-pass cool-down of the six-layer Tiny two-head model with session inputs (SM183) rerun with the teacher term removed (today it mixes the targets 50/50 with the big model&rsquo;s predictions), arm A vs the committed SM183 model; arm D adds the extra pass (SM197) on top, vs the next-family Tiny two-head model (SM197). Same users, order, seed and schedule; the retrain was proven bit-identical to SM183 on its first 400 users",
+   "id": "SM203, ticket 002268",
+   "kind": "gpu",
+   "decides": "Go (free change, 0.02% bar) if the instant change is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users, with curve no worse than +0.02% (CI upper bound +0.05%); a go would change the next family&rsquo;s training recipe. Prior against: on Small, training without a teacher was 0.21% worse (SM176)",
    "why": "",
    "job": "Labels-only cool-down (SM203): train sm203-th-lo-p1",
-   "linked": false,
+   "linked": true,
    "track": "small model",
    "ticket": "002268-sm203",
    "started": "07:09",
-   "elapsed": "0:00",
+   "elapsed": "0:01",
    "progress": null,
    "eta": "~09:54"
   }
@@ -691,7 +691,7 @@
  "recent": [
   {
    "ticket": "002267-sm203",
-   "id": "",
+   "id": "SM203",
    "what": "Labels-only cool-down (SM203): GPU smoke (extra-pass memory on the longest gate user, committed control rows reproduced at REF and T24)",
    "ended": "07:09",
    "date": "12-05",
@@ -700,7 +700,7 @@
   },
   {
    "ticket": "002266-sm203",
-   "id": "",
+   "id": "SM203",
    "what": "Labels-only cool-down (SM203): train sm203-th-ctlcheck",
    "ended": "07:07",
    "date": "12-05",
@@ -709,7 +709,7 @@
   },
   {
    "ticket": "002265-sm203",
-   "id": "",
+   "id": "SM203",
    "what": "Labels-only cool-down (SM203): trainer smoke of sm203-th-lo-p1 (2 users x 512 reviews, scratch copy)",
    "ended": "06:58",
    "date": "12-05",
@@ -745,6 +745,20 @@
   }
  ],
  "plan": [
+  {
+   "id": "SM203",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 480,
+   "what": "Labels-only cool-down (SM203), from issue #2 (7huig&rsquo;s independent replication of the session inputs): the two-pass cool-down of the six-layer Tiny two-head model with session inputs (SM183) rerun with the teacher term removed (today it mixes the targets 50/50 with the big model&rsquo;s predictions), arm A vs the committed SM183 model; arm D adds the extra pass (SM197) on top, vs the next-family Tiny two-head model (SM197). Same users, order, seed and schedule; the retrain was proven bit-identical to SM183 on its first 400 users",
+   "when": "Designed and proven on CPU, GPU smoke passed; started 06:58 Sat 12-05; done about 14:30-16:00 (about 8 GPU hours; a second seed only if an effect lands near the bar, then about 22:00-23:30; cap 18 hours)",
+   "decides": "Go (free change, 0.02% bar) if the instant change is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users, with curve no worse than +0.02% (CI upper bound +0.05%); a go would change the next family&rsquo;s training recipe. Prior against: on Small, training without a teacher was 0.21% worse (SM176)",
+   "state": "running",
+   "started_at": "2026-12-05T06:58:37+01:00",
+   "started": "07:09",
+   "ticket": "002268-sm203",
+   "ends_at": "2026-12-05T14:58:37+01:00"
+  },
   {
    "id": "SM202",
    "track": "small model",
