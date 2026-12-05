@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-05
 
+- **Agent** - Wider card and note adapters (SM202, Logic's r16cn): no go, -0.003% (bar 0.05%) as an extra pass on the
+  Tiny Instant-Only candidate. Next: labels-only extra pass without the teacher term (SM203, from issue #2).
 - **Agent** - Grade order in training (SM201): no go. The penalty cuts pooling changes from about 18% to 0.3-0.4% of
   reviews but costs +0.37% (Tiny) / +0.45% (Small) curve, budget +0.15%. The app's pooling keeps the shown order 0%
   broken; next-family checkpoints and answer-time heads stay. kuma3 PR no longer waits on it.

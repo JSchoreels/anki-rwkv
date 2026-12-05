@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1205-03 - Wider card and note adapters (SM202): no go; next screen labels-only extra pass (SM203) (Agent)
+
+- **Finding:** rank 16 instead of 4 for the card:0 / note:0 a/d/g adapters, SM189's extra pass from the SM183
+  Instant-Only base vs a matched retrained control: -0.0030% [-0.0048, -0.0015] (732 REF, 723 users), -0.0035% (T24),
+  -0.0028% (decisive, 761); costed bar 0.05%. +9,216 parameters, 0 B per card, training 0.96x. Matches Logic's
+  warm-start EXP-018 (-0.0017%). Same-seed control retrain differs from SM189 by +0.003% (GPU training not
+  bit-reproducible): screens retrain their control in the same run.
+- **Next:** SM203 tests the extra pass with the teacher term off (idea from issue #2: a labels-only cool-down gave a
+  larger session-input gain than our teacher-on recipe). Free change, 0.02% bar.
+- **Undo:** none (a screen). Branch sm202 (4984b335).
+
 ### D-1205-02 - Grade order in training (SM201): no go on cost; the app's pooling stays the guarantee (Agent)
 
 - **Finding:** hinge penalty on Again <= Hard <= Good <= Easy at 20 horizons, in the extra pass of the Small and Tiny

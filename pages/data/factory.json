@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05T06:38:27+01:00",
- "updated": "2026-12-05 06:38",
- "material": "1f6f57cb2bee965b",
- "summary": "idle, finished 002264",
+ "generated_at": "2026-12-05T06:44:47+01:00",
+ "updated": "2026-12-05 06:44",
+ "material": "f57650930531dd06",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -735,14 +735,11 @@
    "kind": "gpu",
    "minutes": 200,
    "what": "Wider card and note adapters (SM202), the separable part of Logic&rsquo;s EXP-020 (Anki RWKV Discord): the a/d/g adapters of the card and note layers go from rank 4 to rank 16 (+9,216 parameters, +5% of the Tiny, 0 B per card and note, no new dependency between reviews), trained as SM189&rsquo;s extra pass from the six-layer Tiny Instant-Only base with session inputs (SM183), against a matched retrain of the control; the new ranks start at zero so step 0 equals the base",
-   "when": "Designed and proven on CPU, GPU smoke passed; started 04:04 Sat 12-05; done about 07:00-07:30 (about 200 GPU minutes; a second seed adds about 3 hours only if the effect lands near the bar; cap 600)",
+   "when": "Ran 04:04 to 06:38 Sat 12-05 (153 GPU minutes): no go, no second seed needed",
    "decides": "Go (costed bar) if the instant change is at least 0.05% better with CI below 0 on the 732 set at REF and at T24 and on the decisive users at REF; shipping a go needs a small fork change (rank 16 for card and note on Small and Tiny)",
    "state": "done",
-   "started_at": "2026-12-05T04:04:34+01:00",
-   "ended": "06:37",
-   "exit": 0,
-   "started": "04:04",
-   "ended_at": "2026-12-05T06:37:58+01:00"
+   "started_at": "2026-12-05T04:04+01:00",
+   "ended_at": "2026-12-05T06:38+01:00"
   },
   {
    "id": "DX00",
@@ -4346,6 +4343,51 @@
   }
  ],
  "results": [
+  {
+   "date": "12-05",
+   "kind": "gpu",
+   "id": "SM202",
+   "track": "small model",
+   "name": "Wider card and note adapters (SM202), the separable part of Logic&rsquo;s EXP-020: card and note a/d/g adapters at rank 16 instead of 4, in SM189&rsquo;s extra pass from the six-layer Tiny Instant-Only base with session inputs (SM183), vs a matched retrained control",
+   "eval": "GPU, 2.5 hours; 732 set (723 users) at REF and T24, decisive users (761) at REF; instant head; paired user bootstrap 95%; costed bar 0.05%",
+   "fork": "Nothing changed in the fork",
+   "takeaway": "<strong>No go: the wider adapters gain almost nothing as an extra pass.</strong> &minus;0.0030% on the 732 set at REF, &minus;0.0035% at T24 and &minus;0.0028% on decisive users, about 15 times below the 0.05% bar, for +9,216 parameters (+5%), 0 B per card and 4% slower training. Logic&rsquo;s own warm-start test (EXP-018) found the same (&minus;0.0017%); the from-scratch question would need a full training run.",
+   "inputs": "show-time",
+   "started_at": "2026-12-05T04:04+01:00",
+   "ended_at": "2026-12-05T06:38+01:00",
+   "gpu_minutes": 153,
+   "detail": {
+    "verdict": "No go (pre-registered costed bar 0.05%, CI below 0, on the 732 set at REF and T24 and the decisive users). Branch sm202 (RESULT.md, 4984b335).",
+    "table": {
+     "head": [
+      "Set / format",
+      "Instant change [95% CI]",
+      "Users"
+     ],
+     "rows": [
+      [
+       "732 set, REF",
+       "&minus;0.0030% [&minus;0.0048, &minus;0.0015]",
+       "723"
+      ],
+      [
+       "732 set, T24",
+       "&minus;0.0035% [&minus;0.0053, &minus;0.0017]",
+       "723"
+      ],
+      [
+       "Decisive users, REF",
+       "&minus;0.0028% [&minus;0.0042, &minus;0.0015]",
+       "761"
+      ]
+     ]
+    },
+    "notes": [
+     "Training: control 83,588 reviews/s, rank 16 80,127 (0.96x); peak 7.7 GB.",
+     "A same-seed retrain of the control differs from SM189&rsquo;s committed model by +0.003%: GPU training of this recipe is not bit-reproducible, so screens retrain their control in the same run."
+    ]
+   }
+  },
   {
    "date": "12-05",
    "kind": "gpu",
