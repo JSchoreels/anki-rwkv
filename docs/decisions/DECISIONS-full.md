@@ -13,6 +13,19 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1205-02 - Grade order in training (SM201): no go on cost; the app's pooling stays the guarantee (Agent)
+
+- **Finding:** hinge penalty on Again <= Hard <= Good <= Easy at 20 horizons, in the extra pass of the Small and Tiny
+  two-head candidates. Pooling changes a button on 0.40% (Tiny, weight 0.3), 0.058% (Tiny, weight 1.0 + margin) and
+  0.33% (Small, weight 0.3) of reviews vs about 18-19% for the references; but curve +0.366% / +0.607% / +0.446%
+  (732 REF), instant +0.012% to +0.032%; budget curve <= +0.15% (CI upper +0.25%). Shipped formats and decisive users
+  agree. Inversions remain at other grid times on about 6% of reviews. 450 GPU minutes.
+- **Decision:** no go for every arm (pre-registered rule). The user's "ideally 0% broken" is met for what users see
+  by the app's display-time pooling (PAVA, on by default), which keeps the shown order 0% broken.
+- **Next:** next-family two-head checkpoints and their answer-time heads (SM200) stay; the kuma3 port no longer waits
+  on this. Big (SM187) not run.
+- **Undo:** none (a screen). Branch sm201 (8e967f93).
+
 ### D-1205-01 - Shared write-back into the deck state: no go on speed; speed budget for proposals (You)
 
 - **Decision:** user 12-05: "such slowdown for so little accuracy is no go for me". The shared-bottleneck writer that

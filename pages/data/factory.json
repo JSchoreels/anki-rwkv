@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05T03:32:49+01:00",
- "updated": "2026-12-05 03:32",
- "material": "0b7763832cca8016",
- "summary": "idle, finished 002253",
+ "generated_at": "2026-12-05T03:46:45+01:00",
+ "updated": "2026-12-05 03:46",
+ "material": "148533d2b171b364",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -792,14 +792,11 @@
    "kind": "gpu",
    "minutes": 652,
    "what": "Grade order in training (SM201), asked by the user (ideally 0% broken Again &le; Hard &le; Good &le; Easy): the extra pass of the Small and Tiny two-head candidates with session inputs (SM185, SM183) re-run with a strong grade-order penalty (two weights for Tiny, the better one for Small), 20 horizons from 5 minutes to 100 years; measured exactly as the fork computes button intervals: how often the app&rsquo;s pooling has to change a button (today about 10.5% of reviews). Shown order stays 0% broken by the app&rsquo;s pooling",
-   "when": "Designed and proven on CPU 09:21 Fri 12-04; started 19:41 Fri 12-04 after the answer-time heads (SM200), stopped 19:43 at its GPU smoke (tolerance too tight: GPU rounding noise, no leak; tolerance amended), relaunched 19:58; done about 05:00-06:00 Sat 12-05 (about 10 GPU hours, cap 14) (about 11 GPU hours, cap 14). Big not queued (about 7 more GPU hours and a port of the penalty to Big&rsquo;s curve head)",
+   "when": "Designed and proven on CPU 09:21 Fri 12-04; started 19:41 Fri 12-04 after the answer-time heads (SM200), stopped 19:43 at its GPU smoke (tolerance too tight: GPU rounding noise, no leak; tolerance amended), relaunched 19:58, done 03:40 Sat 12-05 (450 GPU minutes): no arm within the cost budget (about 11 GPU hours, cap 14). Big not queued (about 7 more GPU hours and a port of the penalty to Big&rsquo;s curve head)",
    "decides": "Go if the pooling changes a button on at most 0.10% of reviews (near zero) or at most 1.0% (SM33 level), with curve at most +0.15% (CI upper bound +0.25%) and instant CI upper bound at most +0.05% vs the current candidate, on the 732 set and decisive users at REF and at the shipped format",
    "state": "done",
-   "started_at": "2026-12-04T19:41:36+01:00",
-   "ended": "03:32",
-   "exit": 0,
-   "started": "19:41",
-   "ended_at": "2026-12-05T03:32:22+01:00"
+   "started_at": "2026-12-04T19:58+01:00",
+   "ended_at": "2026-12-05T03:40+01:00"
   },
   {
    "id": "SM200",
@@ -4334,6 +4331,61 @@
   }
  ],
  "results": [
+  {
+   "date": "12-05",
+   "kind": "gpu",
+   "id": "SM201",
+   "track": "small model",
+   "name": "Grade order in training (SM201), asked by the user: the extra pass of the Small and Tiny two-head candidates with session inputs (SM185, SM183) re-run with a grade-order penalty (hinge on Again &le; Hard &le; Good &le; Easy at 20 horizons), two strengths on Tiny, the cheaper one on Small",
+   "eval": "GPU, 7.5 hours; 732 set (723 users) and decisive users (761) at REF and at the shipped format; order measured as the fork computes button intervals (2,000 what-if probes per user); paired user bootstrap 95%",
+   "fork": "Nothing changed in the fork: the app&rsquo;s pooling keeps the shown order 0% broken",
+   "takeaway": "<strong>No go: training the order in costs far more curve accuracy than the budget.</strong> The penalty cuts how often the app&rsquo;s pooling has to change a button from about 18-19% of reviews to 0.3-0.4% (0.06% at the strongest setting), but costs +0.37% curve on Tiny and +0.45% on Small (budget +0.15%), and +0.61% at the strongest setting. Instant changes little (+0.01% to +0.03%). The shown order stays 0% broken through the app&rsquo;s pooling, so nothing changes for users; the next-family checkpoints and their answer-time heads stay.",
+   "inputs": "show-time",
+   "started_at": "2026-12-04T19:58+01:00",
+   "ended_at": "2026-12-05T03:40+01:00",
+   "gpu_minutes": 450,
+   "detail": {
+    "verdict": "No go for every arm (pre-registered cost budget: curve at most +0.15%, CI upper bound +0.25%; instant CI upper bound at most +0.05%). Branch sm201 (RESULT.md, 8e967f93).",
+    "table": {
+     "head": [
+      "Model, arm",
+      "Pooling changes a button (arm / reference)",
+      "Curve, 732 REF [95% CI]",
+      "Instant, 732 REF [95% CI]",
+      "Curve, shipped format / decisive"
+     ],
+     "rows": [
+      [
+       "the six-layer Tiny two-head model with session inputs and one extra pass (SM183, SM197), penalty weight 0.3",
+       "0.40% / 18.05%",
+       "+0.366% [+0.306, +0.436]",
+       "+0.012% [+0.008, +0.017]",
+       "+0.366% (T24) / +0.372%"
+      ],
+      [
+       "the same Tiny (SM183, SM197), penalty weight 1.0 + margin (tuning arm)",
+       "0.058% / 18.05%",
+       "+0.607% [+0.515, +0.713]",
+       "+0.032%",
+       "&ndash;"
+      ],
+      [
+       "the Small two-head model with session inputs and one extra pass (SM185, SM195), penalty weight 0.3",
+       "0.33% / 19.49%",
+       "+0.446% [+0.361, +0.545]",
+       "+0.025% [+0.020, +0.030]",
+       "+0.443% (F6) / +0.401%"
+      ]
+     ]
+    },
+    "notes": [
+     "The penalty fixes its 20 training horizons, but the curve is still inverted at some of 61 grid times on about 6% of reviews (reference about 94-95%).",
+     "Training speed unchanged (Tiny about 70,000 reviews/s, Small about 33,000); peak 9.5 GB.",
+     "The first launch stopped at its GPU smoke (tolerance tighter than GPU rounding noise; no leak); relaunched after 15 minutes.",
+     "Big two-head (SM187) not run: about 7 more GPU hours and unlikely to fit the budget given Small and Tiny."
+    ]
+   }
+  },
   {
    "date": "12-04",
    "kind": "gpu",

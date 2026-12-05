@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-05
 
+- **Agent** - Grade order in training (SM201): no go. The penalty cuts pooling changes from about 18% to 0.3-0.4% of
+  reviews but costs +0.37% (Tiny) / +0.45% (Small) curve, budget +0.15%. The app's pooling keeps the shown order 0%
+  broken; next-family checkpoints and answer-time heads stay. kuma3 PR no longer waits on it.
 - **You** - Shared write-back into the deck state (Logic's EXP-016 / EXP-020, our SM199 and its Rust port): no go,
   too much slowdown (replay about 0.5-0.7x on 4 threads, training about 0.45x) for too little accuracy. Speed is now
   a cost like size: working budget replay >= 0.9x and training >= 0.8x of the matched control (provisional, yours
