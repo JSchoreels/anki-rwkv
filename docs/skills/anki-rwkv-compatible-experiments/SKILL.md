@@ -97,13 +97,39 @@ If two sources disagree, the newest commit wins. Say which one you used.
 - Before proposing anything that changes the state, check the shipped format's codec rules (`state_vq.py`) and the
   fork's export and loader code (see the fork's `RELEASE.md` and its model loader under `rslib/src/rwkv/`).
 
+### Speed: avoid changes that slow the app down
+
+Accuracy is not the only cost. The fork rebuilds each user's state by replaying their whole history, and that speed
+is what users feel after opening or syncing a collection. Design for it:
+- **Keep each review's computation bottom-up** (card -> deck -> note -> preset -> user). One-way flow lets the
+  engine compute a layer for thousands of reviews at once, on several threads. Anything that sends information back
+  down (a write-back from upper layers into lower states) is a speed cost and must be justified as one.
+- **If you write back down, only write into states whose next use is far away.** A card's next review is usually
+  days later, so card writes keep most of the parallelism. Deck, preset and user states are used again on the very
+  next review, so writing into them forces a one-review-at-a-time chain through every layer. Note is in between
+  (sibling cards are often answered back to back). Measured example: the shared writer into card, deck and note
+  (the five-layer Tiny with a shared write-back (SM199) and its Rust port) cut replay speed to about 0.5-0.7x on
+  4 threads and training speed to about 0.45x, while its arithmetic was cheap: the chain, not the math, is the cost.
+- **Prefer changes inside a layer over new links between layers:** wider or higher-rank adapters, new input
+  features, a different rank. They keep all the parallelism and cost only their arithmetic.
+- **Measure three speeds, not one:** show-time latency (scoring one card), full-history replay in reviews/s on
+  1 and on 4 threads, and training reviews/s. A "0% slowdown" on show-time latency says nothing about the other
+  two. The fork's Rust size benchmark (`model_size_bench.rs` under `rslib/src/rwkv/`) measures replay directly.
+- **Measure speed and accuracy at the shipped state format.** Writes force the compressed card and note states to
+  be re-encoded, which costs time, and full-precision gains can vanish at the shipped format.
+- **Do not hide a sequential dependency behind a training approximation** (e.g. repeated Picard passes). The app
+  computes the exact sequential version: report the training slowdown and the gap to the exact computation.
+- **Speed budget:** if `docs/decisions/DECISIONS.md` sets one, apply it and say whether you meet it. If none is set,
+  report all three speeds against the matched control so the maintainer can judge.
+
 ## 5. Report template (one block per experiment)
 
 - **Question,** and the base model as "plain name (ID)", with the commit hashes used.
 - **Arms and the matched control,** with the exact recipe (users, steps, seed).
 - **Results:** for each arm, the % change with 95% CI and users, on the standard pool and the decisive users at
   REF, and on the standard pool at the shipped format. Both heads if the model has two.
-- **Costs:** parameters, bytes per card and note, training reviews/s, GPU minutes.
+- **Costs:** parameters, bytes per card and note, training reviews/s, replay reviews/s (1 and 4 threads) and
+  show-time latency vs the matched control, GPU minutes.
 - **Verdict against the bar from the decision log,** quoting the rule.
 - **Anything you could not do the factory's way,** and why.
 
