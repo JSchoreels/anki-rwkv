@@ -1,0 +1,443 @@
+{
+ "trees": {
+  "run_tree_head": "b538cad0d2119e9fd3fa81eec955d88e76083b75",
+  "train_ref_head": "37b5561bce242e1eecec0bb0b1b01263a087b2db",
+  "score_ref_head": "a5d12524f79da113495d8b33afd4d1f8b7d1510c"
+ },
+ "K0": {
+  "changed_vs_a5d12524": [
+   "expertium/model/sm202_lora.py",
+   "expertium/variants.py",
+   "scripts/sm189_train.py"
+  ],
+  "dirty": false,
+  "ok": true
+ },
+ "K6_data": {
+  "train_users": 5000,
+  "set_732": 723,
+  "decisive": 765,
+  "sealed": 500,
+  "train_and_732": 0,
+  "train_and_decisive": 0,
+  "train_and_sealed": 0,
+  "732_and_sealed": 0,
+  "decisive_and_sealed": 0,
+  "smoke_users_and_sealed": 0,
+  "smoke_training_user_6810_in_train": true,
+  "decisive_sha256": "3edad607634df5a54c89224ae50fca3687437a0a3018df7c22dd7f7b79ee7c5f",
+  "ok": true
+ },
+ "K1a_trainer_default": {
+  "exit": [
+   0,
+   0
+  ],
+  "seconds": [
+   9,
+   9
+  ],
+  "log_lines": [
+   4,
+   4
+  ],
+  "keys_equal": true,
+  "tensors_unequal": [],
+  "tensors_changed_vs_base": 162,
+  "ce_equal": true,
+  "ok": true
+ },
+ "K1c_preset_default": {
+  "sm201_run": "686019a6bdd65ac461b982995b7795e3c7920b38e61ddaa611dc0f21573479f2",
+  "sm202_run": "686019a6bdd65ac461b982995b7795e3c7920b38e61ddaa611dc0f21573479f2",
+  "ok": true
+ },
+ "K1b_scorer_default": {
+  "sm201_run": {
+   "exit": 0,
+   "seconds": 7,
+   "rows": {
+    "w8+s8hx8": {
+     "2388": [
+      0.072382,
+      0.274781
+     ],
+     "4676": [
+      0.039036,
+      0.284597
+     ]
+    },
+    "w8+lr2.16.4q8x8": {
+     "2388": [
+      0.072428,
+      0.274781
+     ],
+     "4676": [
+      0.039029,
+      0.284596
+     ]
+    }
+   }
+  },
+  "sm202_run": {
+   "exit": 0,
+   "seconds": 7,
+   "rows": {
+    "w8+s8hx8": {
+     "2388": [
+      0.072382,
+      0.274781
+     ],
+     "4676": [
+      0.039036,
+      0.284597
+     ]
+    },
+    "w8+lr2.16.4q8x8": {
+     "2388": [
+      0.072428,
+      0.274781
+     ],
+     "4676": [
+      0.039029,
+      0.284596
+     ]
+    }
+   }
+  },
+  "max_abs": 0.0,
+  "ok": true
+ },
+ "K2_K4_model": {
+  "K2_rng_state_after_build_equal": true,
+  "new_parameter_tensors": 12,
+  "new_parameters": 9216,
+  "user": 2388,
+  "reviews": 1200,
+  "K2_fp32_logits_bitwise": true,
+  "K2_bf16_copy_logits_bitwise": true,
+  "K2_train_mode_logits_bitwise": true,
+  "K2_stock_gradients_compared": 162,
+  "K2_stock_gradients_unequal": [],
+  "K2_new_out_side_gradient_nonzero": true,
+  "K2_merged_step0_max_abs_logit": 2.86102294921875e-06,
+  "K4_split_of_merged_bitwise": true,
+  "K4_merged_round_trip_bitwise": true,
+  "step0_checkpoint": "C:\\Users\\jonat\\workspace\\wt\\sm202\\work\\sm202-check\\step0-r16-merged.pth",
+  "stock_arch_refuses_r16": true,
+  "parameters": {
+   "base": 185825,
+   "r16": 195041,
+   "added": 9216,
+   "added_pct": 4.96
+  },
+  "int8_model_bytes": {
+   "base": {
+    "codes": 177171,
+    "scales": 15172,
+    "other": 34616,
+    "total": 226959
+   },
+   "r16": {
+    "codes": 186387,
+    "scales": 15460,
+    "other": 34616,
+    "total": 236463
+   },
+   "added": 9504
+  },
+  "weight_macs_per_row": {
+   "base": 164880,
+   "r16": 174096,
+   "added": 9216,
+   "added_pct": 5.59
+  },
+  "ok": true
+ },
+ "K3_r16_trains": {
+  "exit": 0,
+  "seconds": 11,
+  "log": [
+   {
+    "phase": "B",
+    "users": 3,
+    "steps": 1,
+    "reviews_per_second": 257,
+    "ce": 0.45096,
+    "peak_allocated_mib": 0,
+    "lr": [
+     0.00075,
+     0.0001875,
+     0.00014
+    ],
+    "lora_norms": {
+     "card.a_in": [
+      0.27808,
+      11.37304
+     ],
+     "card.a_out": [
+      0.03995,
+      15.61263
+     ],
+     "card.d_in": [
+      0.27383,
+      12.08577
+     ],
+     "card.d_out": [
+      0.03819,
+      28.24684
+     ],
+     "card.g_in": [
+      0.2761,
+      8.2503
+     ],
+     "card.g_out": [
+      0.04152,
+      13.93102
+     ],
+     "note.a_in": [
+      0.27289,
+      3.39697
+     ],
+     "note.a_out": [
+      0.0413,
+      6.58212
+     ],
+     "note.d_in": [
+      0.27905,
+      12.29619
+     ],
+     "note.d_out": [
+      0.03927,
+      22.7908
+     ],
+     "note.g_in": [
+      0.27638,
+      4.17046
+     ],
+     "note.g_out": [
+      0.04155,
+      12.25159
+     ]
+    }
+   },
+   {
+    "phase": "B",
+    "users": 4,
+    "steps": 2,
+    "reviews_per_second": 290,
+    "ce": 0.73381,
+    "peak_allocated_mib": 0,
+    "lr": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lora_norms": {
+     "card.a_in": [
+      0.28101,
+      11.37309
+     ],
+     "card.a_out": [
+      0.05805,
+      15.61266
+     ],
+     "card.d_in": [
+      0.27682,
+      12.0855
+     ],
+     "card.d_out": [
+      0.05589,
+      28.24676
+     ],
+     "card.g_in": [
+      0.27697,
+      8.25043
+     ],
+     "card.g_out": [
+      0.05875,
+      13.93108
+     ],
+     "note.a_in": [
+      0.27576,
+      3.39709
+     ],
+     "note.a_out": [
+      0.05863,
+      6.58217
+     ],
+     "note.d_in": [
+      0.28053,
+      12.29625
+     ],
+     "note.d_out": [
+      0.05625,
+      22.79079
+     ],
+     "note.g_in": [
+      0.27664,
+      4.1703
+     ],
+     "note.g_out": [
+      0.05903,
+      12.25161
+     ]
+    }
+   }
+  ],
+  "lora": {
+   "rank": 16,
+   "lr_group": "new",
+   "scorer_arch": "w64-c1-d2p1u1-r16cn",
+   "norms": {
+    "card.a_in": [
+     0.28101,
+     11.37309
+    ],
+    "card.a_out": [
+     0.05805,
+     15.61266
+    ],
+    "card.d_in": [
+     0.27682,
+     12.0855
+    ],
+    "card.d_out": [
+     0.05589,
+     28.24676
+    ],
+    "card.g_in": [
+     0.27697,
+     8.25043
+    ],
+    "card.g_out": [
+     0.05875,
+     13.93108
+    ],
+    "note.a_in": [
+     0.27576,
+     3.39709
+    ],
+    "note.a_out": [
+     0.05863,
+     6.58217
+    ],
+    "note.d_in": [
+     0.28053,
+     12.29625
+    ],
+    "note.d_out": [
+     0.05625,
+     22.79079
+    ],
+    "note.g_in": [
+     0.27664,
+     4.1703
+    ],
+    "note.g_out": [
+     0.05903,
+     12.25161
+    ]
+   },
+   "new_parameters": 9216
+  },
+  "trunk_parameters": 195041,
+  "out_side_nonzero": true,
+  "loads_as_r16cn": true,
+  "round_trip_bitwise": true,
+  "path": "C:\\Users\\jonat\\workspace\\wt\\sm202\\work\\sm202-check\\k3-r16\\master.pth",
+  "ok": true
+ },
+ "K5_scorer": {
+  "base": {
+   "exit": 0,
+   "seconds": 8,
+   "rows": {
+    "w8+s8hx8": {
+     "2388": [
+      0.072382,
+      0.274781
+     ],
+     "4676": [
+      0.039036,
+      0.284597
+     ]
+    },
+    "w8+lr2.16.4q8x8": {
+     "2388": [
+      0.072428,
+      0.274781
+     ],
+     "4676": [
+      0.039029,
+      0.284596
+     ]
+    }
+   }
+  },
+  "step0": {
+   "exit": 0,
+   "seconds": 7,
+   "rows": {
+    "w8+s8hx8": {
+     "2388": [
+      0.072382,
+      0.274781
+     ],
+     "4676": [
+      0.039036,
+      0.284597
+     ]
+    },
+    "w8+lr2.16.4q8x8": {
+     "2388": [
+      0.072428,
+      0.274781
+     ],
+     "4676": [
+      0.039032,
+      0.284596
+     ]
+    }
+   }
+  },
+  "trained": {
+   "exit": 0,
+   "seconds": 7,
+   "rows": {
+    "w8+s8hx8": {
+     "2388": [
+      0.072323,
+      0.274781
+     ],
+     "4676": [
+      0.039084,
+      0.284597
+     ]
+    },
+    "w8+lr2.16.4q8x8": {
+     "2388": [
+      0.072343,
+      0.274782
+     ],
+     "4676": [
+      0.039039,
+      0.284597
+     ]
+    }
+   }
+  },
+  "step0_vs_base_max_abs": {
+   "w8+s8hx8": 0.0,
+   "w8+lr2.16.4q8x8": 2.9999999999960614e-06
+  },
+  "tolerance": {
+   "w8+s8hx8": 2e-06,
+   "w8+lr2.16.4q8x8": 2e-05
+  },
+  "trained_vs_base_max_abs": 8.500000000000174e-05,
+  "ok": true
+ },
+ "pass": true,
+ "seconds": 80
+}
