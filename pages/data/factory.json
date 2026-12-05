@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05T19:45:42+01:00",
- "updated": "2026-12-05 19:45",
- "material": "1cd93d9c313d336b",
- "summary": "idle, finished 002283",
+ "generated_at": "2026-12-05T19:46:17+01:00",
+ "updated": "2026-12-05 19:46",
+ "material": "3b0c055293e96594",
+ "summary": "running 002284",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "The teacher only where it helps (SM204), after the labels-only cool-down (SM203) and issue #2 (7huig): arm I cools down the six-layer Tiny Instant-Only model with session inputs (SM183) without the teacher (no curve head to lose), vs the committed SM183 Instant-Only model (report only: the next-family Tiny Instant-Only, SM189); arm C cools down the Tiny two-head model with session inputs with the teacher kept only for the curve head (instant head on plain labels), vs SM183. Retrains proven bit-identical to SM183 on the first 400 users",
+   "id": "SM204, ticket 002284",
+   "kind": "gpu",
+   "decides": "Go per arm (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users; for arm C also curve no worse than +0.02% (CI upper bound +0.05%). A go for arm I could replace the next-family Tiny Instant-Only model; a go for arm C would change the two-head recipe",
+   "why": "",
+   "job": "Teacher only where it helps (SM204): scoring io-lo at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
+   "linked": true,
+   "track": "small model",
+   "ticket": "002284-sm204",
+   "started": "19:45",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~20:00"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -737,10 +753,11 @@
    "what": "The teacher only where it helps (SM204), after the labels-only cool-down (SM203) and issue #2 (7huig): arm I cools down the six-layer Tiny Instant-Only model with session inputs (SM183) without the teacher (no curve head to lose), vs the committed SM183 Instant-Only model (report only: the next-family Tiny Instant-Only, SM189); arm C cools down the Tiny two-head model with session inputs with the teacher kept only for the curve head (instant head on plain labels), vs SM183. Retrains proven bit-identical to SM183 on the first 400 users",
    "when": "Designed and proven on CPU, GPU smoke passed; started 14:36 Sat 12-05; arm I scored about 20:00-21:00; done about 02:30-03:30 Sun 12-06 (about 12 GPU hours; a second seed only near a limit; cap 27 hours)",
    "decides": "Go per arm (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users; for arm C also curve no worse than +0.02% (CI upper bound +0.05%). A go for arm I could replace the next-family Tiny Instant-Only model; a go for arm C would change the two-head recipe",
-   "state": "partial",
-   "started_at": "2026-12-05T14:36+01:00",
-   "ended": "19:45",
-   "ended_at": "2026-12-05T19:45:20+01:00"
+   "state": "running",
+   "started_at": "2026-12-05T14:36:21+01:00",
+   "started": "19:45",
+   "ticket": "002284-sm204",
+   "ends_at": "2026-12-06T02:31:21+01:00"
   },
   {
    "id": "SM203",
