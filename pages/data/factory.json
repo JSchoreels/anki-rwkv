@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05T13:30:34+01:00",
- "updated": "2026-12-05 13:30",
- "material": "527a8f1fcc595c6d",
- "summary": "running 002275, finished 002274",
+ "generated_at": "2026-12-05T13:40:31+01:00",
+ "updated": "2026-12-05 13:40",
+ "material": "e7e0fa0afd22c93a",
+ "summary": "running 002276, finished 002275",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Labels-only cool-down (SM203), from issue #2 (7huig&rsquo;s independent replication of the session inputs): the two-pass cool-down of the six-layer Tiny two-head model with session inputs (SM183) rerun with the teacher term removed (today it mixes the targets 50/50 with the big model&rsquo;s predictions), arm A vs the committed SM183 model; arm D adds the extra pass (SM197) on top, vs the next-family Tiny two-head model (SM197). Same users, order, seed and schedule; the retrain was proven bit-identical to SM183 on its first 400 users",
-   "id": "SM203, ticket 002275",
+   "id": "SM203, ticket 002276",
    "kind": "gpu",
    "decides": "Go (free change, 0.02% bar) if the instant change is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users, with curve no worse than +0.02% (CI upper bound +0.05%); a go would change the next family&rsquo;s training recipe. Prior against: on Small, training without a teacher was 0.21% worse (SM176)",
    "why": "",
-   "job": "Labels-only cool-down (SM203): scoring lo1 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
+   "job": "Labels-only cool-down (SM203): scoring lo1 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
    "linked": true,
    "track": "small model",
-   "ticket": "002275-sm203",
-   "started": "13:30",
+   "ticket": "002276-sm203",
+   "started": "13:40",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~13:45"
+   "eta": "~14:02"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002275-sm203",
+   "id": "SM203",
+   "what": "Labels-only cool-down (SM203): scoring lo1 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
+   "ended": "13:40",
+   "date": "12-05",
+   "exit": 0,
+   "ran": "0:09"
+  },
+  {
    "ticket": "002274-sm203",
    "id": "SM203",
    "what": "Labels-only cool-down (SM203): train sm203-lo1 (extra pass: SM197 tth&#x27;s recipe, loss both, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)",
@@ -733,15 +742,6 @@
    "date": "12-05",
    "exit": 0,
    "ran": "0:09"
-  },
-  {
-   "ticket": "002269-sm203",
-   "id": "SM203",
-   "what": "Labels-only cool-down (SM203): train sm203-th-lo-p2",
-   "ended": "12:06",
-   "date": "12-05",
-   "exit": 0,
-   "ran": "2:28"
   }
  ],
  "plan": [
@@ -755,8 +755,8 @@
    "decides": "Go (free change, 0.02% bar) if the instant change is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users, with curve no worse than +0.02% (CI upper bound +0.05%); a go would change the next family&rsquo;s training recipe. Prior against: on Small, training without a teacher was 0.21% worse (SM176)",
    "state": "running",
    "started_at": "2026-12-05T06:58:37+01:00",
-   "started": "13:30",
-   "ticket": "002275-sm203",
+   "started": "13:40",
+   "ticket": "002276-sm203",
    "ends_at": "2026-12-05T14:58:37+01:00"
   },
   {
