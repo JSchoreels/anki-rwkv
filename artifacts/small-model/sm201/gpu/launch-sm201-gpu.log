@@ -6,3 +6,127 @@
 [sm201 12-04 19:43:10] exit 1: GPU smoke (hinge training memory of Tiny at 81,920 and Small at 40,960 reviews on the longest gate user, references' committed rows reproduced, measure mode on 3 users)
 [sm201 12-04 19:43:10] STOP: GPU smoke failed (gpu/check-gpu-sm201.json, C:/Users/jonat/workspace/wt/sm201/artifacts/small-model/sm201/gpu/smoke.out)
 [sm201 12-04 19:43:10] SM201 STOP
+[sm201 12-04 19:58:19] launch (DRYRUN=0, BUDGET_TOTAL=840)
+[sm201 12-04 19:58:21] commit 3b7470f0, run tree a5d12524, GPU minutes so far 2, budget 840
+[sm201 12-04 19:58:22] ticket: button-order measure (2000 what-if probes per user) of ref-tth at w8+s8hx8+w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 35 min; GPU minutes so far 2)
+[sm201 12-04 20:18:20] exit 0: button-order measure (2000 what-if probes per user) of ref-tth at w8+s8hx8+w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm201 12-04 20:18:20] ref-tth w8+s8hx8 (732, measure): 723 users (target 723)
+[sm201 12-04 20:18:20] ref-tth w8+lr2.16.4q8x8 (732, measure): 723 users (target 723)
+[sm201 12-04 20:18:21] ticket: button-order measure (2000 what-if probes per user) of ref-tth at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 25 min; GPU minutes so far 22)
+[sm201 12-04 20:36:36] exit 0: button-order measure (2000 what-if probes per user) of ref-tth at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm201 12-04 20:36:36] ref-tth w8+s8hx8 (decisive, measure): 760 users (target 765)
+[sm201 12-04 20:36:36] ticket: button-order measure (2000 what-if probes per user) of ref-tth at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 25 min; GPU minutes so far 40)
+[sm201 12-04 20:37:19] exit 0: button-order measure (2000 what-if probes per user) of ref-tth at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm201 12-04 20:37:19] ref-tth w8+s8hx8 (decisive, measure): 762 users (target 765)
+[sm201 12-04 20:37:19] ticket: button-order measure (2000 what-if probes per user) of ref-tth at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92 (expected 25 min; GPU minutes so far 40)
+[sm201 12-04 20:37:48] exit 0: button-order measure (2000 what-if probes per user) of ref-tth at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92
+[sm201 12-04 20:37:48] ref-tth w8+s8hx8 (decisive, measure): 762 users (target 765)
+[sm201 12-04 20:37:48] ticket: train sm201-tiny-g1 (w64-c1-d2p1u1, two-head loss + grade-order hinge arm g1, session inputs, SM189's recipe without writers, 5,000 gate users, max 81920 reviews) (expected 65 min; GPU minutes so far 41)
+[sm201 12-04 21:31:03] exit 0: train sm201-tiny-g1 (w64-c1-d2p1u1, two-head loss + grade-order hinge arm g1, session inputs, SM189's recipe without writers, 5,000 gate users, max 81920 reviews)
+[sm201 12-04 21:31:03] sm201-tiny-g1 complete: [sm201 12-04 21:31:03] exit 0: train sm201-tiny-g1 (w64-c1-d2p1u1, two-head loss + grade-order hinge arm g1, session inputs, SM189's recipe without writers, 5,000 gate users, max 81920 reviews)
+[sm201 12-04 21:31:04] ticket: scoring of tg1 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min; GPU minutes so far 94)
+[sm201 12-04 21:41:14] exit 0: scoring of tg1 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm201 12-04 21:41:14] tg1 w8+s8hx8 (732, score): 723 users (target 723)
+[sm201 12-04 21:41:14] ticket: button-order measure (2000 what-if probes per user) of tg1 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 20 min; GPU minutes so far 104)
+[sm201 12-04 21:51:30] exit 0: button-order measure (2000 what-if probes per user) of tg1 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm201 12-04 21:51:30] tg1 w8+s8hx8 (732, measure): 722 users (target 723)
+[sm201 12-04 21:51:31] ticket: button-order measure (2000 what-if probes per user) of tg1 at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 20 min; GPU minutes so far 115)
+[sm201 12-04 21:52:00] exit 0: button-order measure (2000 what-if probes per user) of tg1 at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92
+[sm201 12-04 21:52:00] tg1 w8+s8hx8 (732, measure): 723 users (target 723)
+[sm201 12-04 21:52:01] ticket: train sm201-tiny-g2 (w64-c1-d2p1u1, two-head loss + grade-order hinge arm g2, session inputs, SM189's recipe without writers, 5,000 gate users, max 81920 reviews) (expected 65 min; GPU minutes so far 115)
+[sm201 12-04 22:45:07] exit 0: train sm201-tiny-g2 (w64-c1-d2p1u1, two-head loss + grade-order hinge arm g2, session inputs, SM189's recipe without writers, 5,000 gate users, max 81920 reviews)
+[sm201 12-04 22:45:07] sm201-tiny-g2 complete: [sm201 12-04 22:45:07] exit 0: train sm201-tiny-g2 (w64-c1-d2p1u1, two-head loss + grade-order hinge arm g2, session inputs, SM189's recipe without writers, 5,000 gate users, max 81920 reviews)
+[sm201 12-04 22:45:07] ticket: scoring of tg2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min; GPU minutes so far 168)
+[sm201 12-04 22:55:21] exit 0: scoring of tg2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm201 12-04 22:55:22] tg2 w8+s8hx8 (732, score): 723 users (target 723)
+[sm201 12-04 22:55:22] ticket: button-order measure (2000 what-if probes per user) of tg2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 20 min; GPU minutes so far 179)
+[sm201 12-04 23:05:42] exit 0: button-order measure (2000 what-if probes per user) of tg2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm201 12-04 23:05:42] tg2 w8+s8hx8 (732, measure): 722 users (target 723)
+[sm201 12-04 23:05:42] ticket: button-order measure (2000 what-if probes per user) of tg2 at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 20 min; GPU minutes so far 189)
+[sm201 12-04 23:06:11] exit 0: button-order measure (2000 what-if probes per user) of tg2 at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92
+[sm201 12-04 23:06:11] tg2 w8+s8hx8 (732, measure): 723 users (target 723)
+[sm201 12-04 23:11:24] selected arm: g1 (selected g1 (no arm within budget: the cheaper curve): {"g1": {"pending": [], "cost_ok": false, "curve": {"pct": 0.3658, "ci": [0.306, 0.4356], "arm_logloss": 0.304381, "reference_logloss": 0.303272}, "instant": {"pct": 0.0124, "ci": [0.0078, 0.0168], "arm_logloss": 0.278333, "reference_logloss": 0.278298}, "pool_changed_any_90": 0.3999}, "g2": {"pending": [], "cost_ok": false, "curve": {"pct": 0.)
+[sm201 12-04 23:11:25] ticket: scoring of tg1 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min; GPU minutes so far 189)
+[sm201 12-04 23:25:24] exit 0: scoring of tg1 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm201 12-04 23:25:24] tg1 w8+s8hx8 (decisive, score): 761 users (target 765)
+[sm201 12-04 23:25:24] ticket: scoring of tg1 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 22 min; GPU minutes so far 203)
+[sm201 12-04 23:25:55] exit 0: scoring of tg1 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm201 12-04 23:25:55] tg1 w8+s8hx8 (decisive, score): 761 users (target 765)
+[sm201 12-04 23:25:55] tg1 w8+s8hx8 (decisive, score): no progress in the last pass, 761 users; moving on
+[sm201 12-04 23:25:55] ticket: scoring of tg1 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 18 min; GPU minutes so far 204)
+[sm201 12-04 23:38:54] exit 0: scoring of tg1 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm201 12-04 23:38:54] tg1 w8+lr2.16.4q8x8 (732, score): 723 users (target 723)
+[sm201 12-04 23:38:54] ticket: button-order measure (2000 what-if probes per user) of tg1 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 22 min; GPU minutes so far 217)
+[sm201 12-04 23:52:50] exit 0: button-order measure (2000 what-if probes per user) of tg1 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm201 12-04 23:52:50] tg1 w8+lr2.16.4q8x8 (732, measure): 722 users (target 723)
+[sm201 12-04 23:52:50] ticket: button-order measure (2000 what-if probes per user) of tg1 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 22 min; GPU minutes so far 231)
+[sm201 12-04 23:53:21] exit 0: button-order measure (2000 what-if probes per user) of tg1 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 2, cap 0.92
+[sm201 12-04 23:53:21] tg1 w8+lr2.16.4q8x8 (732, measure): 723 users (target 723)
+[sm201 12-04 23:53:21] ticket: button-order measure (2000 what-if probes per user) of tg1 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 25 min; GPU minutes so far 231)
+[sm201 12-05 00:08:23] exit 0: button-order measure (2000 what-if probes per user) of tg1 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm201 12-05 00:08:23] tg1 w8+s8hx8 (decisive, measure): 760 users (target 765)
+[sm201 12-05 00:08:24] ticket: button-order measure (2000 what-if probes per user) of tg1 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 25 min; GPU minutes so far 246)
+[sm201 12-05 00:09:08] exit 0: button-order measure (2000 what-if probes per user) of tg1 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm201 12-05 00:09:09] tg1 w8+s8hx8 (decisive, measure): 762 users (target 765)
+[sm201 12-05 00:09:09] ticket: button-order measure (2000 what-if probes per user) of tg1 at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92 (expected 25 min; GPU minutes so far 247)
+[sm201 12-05 00:09:37] exit 0: button-order measure (2000 what-if probes per user) of tg1 at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92
+[sm201 12-05 00:09:37] tg1 w8+s8hx8 (decisive, measure): 762 users (target 765)
+[sm201 12-05 00:09:37] Tiny done; GPU minutes so far 248
+[sm201 12-05 00:09:38] ticket: button-order measure (2000 what-if probes per user) of ref-sth at w8+s8hx8+w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 40 min; GPU minutes so far 248)
+[sm201 12-05 00:33:33] exit 0: button-order measure (2000 what-if probes per user) of ref-sth at w8+s8hx8+w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm201 12-05 00:33:33] ref-sth w8+s8hx8 (732, measure): 722 users (target 723)
+[sm201 12-05 00:33:33] ref-sth w8+lr2.16.4q6x8 (732, measure): 722 users (target 723)
+[sm201 12-05 00:33:34] ticket: button-order measure (2000 what-if probes per user) of ref-sth at w8+s8hx8+w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 40 min; GPU minutes so far 271)
+[sm201 12-05 00:34:13] exit 0: button-order measure (2000 what-if probes per user) of ref-sth at w8+s8hx8+w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92
+[sm201 12-05 00:34:13] ref-sth w8+s8hx8 (732, measure): 723 users (target 723)
+[sm201 12-05 00:34:13] ref-sth w8+lr2.16.4q6x8 (732, measure): 723 users (target 723)
+[sm201 12-05 00:34:14] ticket: button-order measure (2000 what-if probes per user) of ref-sth at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 25 min; GPU minutes so far 272)
+[sm201 12-05 00:51:32] exit 0: button-order measure (2000 what-if probes per user) of ref-sth at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm201 12-05 00:51:32] ref-sth w8+s8hx8 (decisive, measure): 760 users (target 765)
+[sm201 12-05 00:51:33] ticket: button-order measure (2000 what-if probes per user) of ref-sth at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 25 min; GPU minutes so far 289)
+[sm201 12-05 00:52:16] exit 0: button-order measure (2000 what-if probes per user) of ref-sth at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm201 12-05 00:52:16] ref-sth w8+s8hx8 (decisive, measure): 761 users (target 765)
+[sm201 12-05 00:52:17] ticket: button-order measure (2000 what-if probes per user) of ref-sth at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92 (expected 25 min; GPU minutes so far 290)
+[sm201 12-05 00:52:49] exit 0: button-order measure (2000 what-if probes per user) of ref-sth at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92
+[sm201 12-05 00:52:49] ref-sth w8+s8hx8 (decisive, measure): 761 users (target 765)
+[sm201 12-05 00:52:50] ticket: train sm201-small-g1 (w64, two-head loss + grade-order hinge arm g1, session inputs, SM189's recipe without writers, 5,000 gate users, max 40960 reviews) (expected 90 min; GPU minutes so far 291)
+[sm201 12-05 02:09:27] exit 0: train sm201-small-g1 (w64, two-head loss + grade-order hinge arm g1, session inputs, SM189's recipe without writers, 5,000 gate users, max 40960 reviews)
+[sm201 12-05 02:09:27] sm201-small-g1 complete: [sm201 12-05 02:09:27] exit 0: train sm201-small-g1 (w64, two-head loss + grade-order hinge arm g1, session inputs, SM189's recipe without writers, 5,000 gate users, max 40960 reviews)
+[sm201 12-05 02:09:28] ticket: scoring of sg1 at w8+s8hx8+w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 35 min; GPU minutes so far 367)
+[sm201 12-05 02:31:32] exit 0: scoring of sg1 at w8+s8hx8+w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm201 12-05 02:31:32] sg1 w8+s8hx8 (732, score): 722 users (target 723)
+[sm201 12-05 02:31:32] sg1 w8+lr2.16.4q6x8 (732, score): 722 users (target 723)
+[sm201 12-05 02:31:33] ticket: scoring of sg1 at w8+s8hx8+w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 35 min; GPU minutes so far 389)
+[sm201 12-05 02:32:10] exit 0: scoring of sg1 at w8+s8hx8+w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92
+[sm201 12-05 02:32:10] sg1 w8+s8hx8 (732, score): 723 users (target 723)
+[sm201 12-05 02:32:10] sg1 w8+lr2.16.4q6x8 (732, score): 723 users (target 723)
+[sm201 12-05 02:32:11] ticket: scoring of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 25 min; GPU minutes so far 390)
+[sm201 12-05 02:48:34] exit 0: scoring of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm201 12-05 02:48:34] sg1 w8+s8hx8 (decisive, score): 760 users (target 765)
+[sm201 12-05 02:48:35] ticket: scoring of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 25 min; GPU minutes so far 406)
+[sm201 12-05 02:49:15] exit 0: scoring of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm201 12-05 02:49:15] sg1 w8+s8hx8 (decisive, score): 761 users (target 765)
+[sm201 12-05 02:49:16] ticket: scoring of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92 (expected 25 min; GPU minutes so far 407)
+[sm201 12-05 02:49:45] exit 0: scoring of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92
+[sm201 12-05 02:49:45] sg1 w8+s8hx8 (decisive, score): 761 users (target 765)
+[sm201 12-05 02:49:46] ticket: button-order measure (2000 what-if probes per user) of sg1 at w8+s8hx8+w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 40 min; GPU minutes so far 408)
+[sm201 12-05 03:13:22] exit 0: button-order measure (2000 what-if probes per user) of sg1 at w8+s8hx8+w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm201 12-05 03:13:23] sg1 w8+s8hx8 (732, measure): 722 users (target 723)
+[sm201 12-05 03:13:23] sg1 w8+lr2.16.4q6x8 (732, measure): 722 users (target 723)
+[sm201 12-05 03:13:23] ticket: button-order measure (2000 what-if probes per user) of sg1 at w8+s8hx8+w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 40 min; GPU minutes so far 431)
+[sm201 12-05 03:14:02] exit 0: button-order measure (2000 what-if probes per user) of sg1 at w8+s8hx8+w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92
+[sm201 12-05 03:14:03] sg1 w8+s8hx8 (732, measure): 723 users (target 723)
+[sm201 12-05 03:14:03] sg1 w8+lr2.16.4q6x8 (732, measure): 723 users (target 723)
+[sm201 12-05 03:14:04] ticket: button-order measure (2000 what-if probes per user) of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 25 min; GPU minutes so far 432)
+[sm201 12-05 03:31:10] exit 0: button-order measure (2000 what-if probes per user) of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm201 12-05 03:31:10] sg1 w8+s8hx8 (decisive, measure): 760 users (target 765)
+[sm201 12-05 03:31:11] ticket: button-order measure (2000 what-if probes per user) of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 25 min; GPU minutes so far 449)
+[sm201 12-05 03:31:50] exit 0: button-order measure (2000 what-if probes per user) of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm201 12-05 03:31:50] sg1 w8+s8hx8 (decisive, measure): 761 users (target 765)
+[sm201 12-05 03:31:51] ticket: button-order measure (2000 what-if probes per user) of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92 (expected 25 min; GPU minutes so far 450)
+[sm201 12-05 03:32:22] exit 0: button-order measure (2000 what-if probes per user) of sg1 at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92
+[sm201 12-05 03:32:22] sg1 w8+s8hx8 (decisive, measure): 761 users (target 765)
+[sm201 12-05 03:32:23] Small done; GPU minutes so far 450
+[sm201 12-05 03:40:44] report exit 0 (0 decided, 2 pending): **six-layer Tiny two-head with session inputs + one extra pass (SM183, SM197), arm g1 (hinge weight 0.3, no margin): NO GO (cost)** **six-layer Tiny two-head with session inputs + one extra pass (SM183, SM197), arm g2 (hinge weight 1.0, logit margin 0.02): TUNING ARM (732 REF only)** **Small two-head with session inputs + one extra pass (SM185, SM195), arm g1 (hinge weight 0.3, no margin): NO GO (cost)** 
+[sm201 12-05 03:40:44] GPU minutes used: 450
+[sm201 12-05 03:40:44] SM201 DONE

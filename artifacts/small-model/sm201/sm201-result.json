@@ -1,0 +1,789 @@
+{
+ "sizes": {
+  "tiny-g1": {
+   "name": "six-layer Tiny two-head with session inputs + one extra pass (SM183, SM197)",
+   "arm": "g1",
+   "spec": {
+    "label": "hinge weight 0.3, no margin",
+    "grade_order": {
+     "weight": 0.3,
+     "density": 0.08,
+     "horizons_days": [
+      0.00347222,
+      0.00694444,
+      0.04166667,
+      0.16666667,
+      0.5,
+      1,
+      2,
+      4,
+      7,
+      15,
+      30,
+      60,
+      120,
+      240,
+      480,
+      960,
+      1920,
+      3650,
+      7300,
+      36500
+     ],
+     "margin": 0.0,
+     "seed": 201
+    }
+   },
+   "verdict": "NO GO (cost)",
+   "sets": {
+    "732 REF": {
+     "cost": {
+      "arm": {
+       "label": "tg1/w8+s8hx8",
+       "source": "local:C:\\Users\\jonat\\workspace\\wt\\sm201\\artifacts\\small-model\\sm201\\gpu\\sm201-rows-732.jsonl",
+       "sha256": "dde6087a8a33d3d657f7b6c53f76c86acf9c69e6d07b64fdd0772a17d716b314",
+       "users": 723
+      },
+      "reference": {
+       "label": "tth-ctl/w8+s8hx8",
+       "source": "sm197:artifacts/small-model/sm197/gpu/sm197-rows-732.jsonl",
+       "sha256": "0972b41962b3383688de783b51009a6b63db5c6fc97efbdf1424d85a4d816917",
+       "users": 723
+      },
+      "rule_users": 723,
+      "size_mismatch_users": [],
+      "nonfinite_any": [],
+      "instant": {
+       "pct": 0.0124,
+       "ci": [
+        0.0078,
+        0.0168
+       ],
+       "arm_logloss": 0.278333,
+       "reference_logloss": 0.278298
+      },
+      "curve": {
+       "pct": 0.3658,
+       "ci": [
+        0.306,
+        0.4356
+       ],
+       "arm_logloss": 0.304381,
+       "reference_logloss": 0.303272
+      }
+     },
+     "order": {
+      "users": 723,
+      "probes": 1446000,
+      "pool_changed_any_90": 0.3999,
+      "display_broken_90": 0.3999,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 0.1817,
+      "raw_broken_90": 1.9556,
+      "pool_changed_any_80": 0.6032,
+      "pool_changed_any_95": 0.1932,
+      "curve_inverted_any": 5.7568,
+      "curve_inverted_by_time_max": 3.7192
+     },
+     "order_ref": {
+      "users": 723,
+      "probes": 1446000,
+      "pool_changed_any_90": 18.0506,
+      "display_broken_90": 18.0506,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 10.7142,
+      "raw_broken_90": 26.1393,
+      "pool_changed_any_80": 22.8767,
+      "pool_changed_any_95": 15.2643,
+      "curve_inverted_any": 93.9764,
+      "curve_inverted_by_time_max": 90.4838
+     },
+     "order_delta": {
+      "users": 723,
+      "delta": -17.6506,
+      "ci": [
+       -20.3142,
+       -15.0446
+      ],
+      "better_users": 685,
+      "worse_users": 0
+     }
+    },
+    "732 T24": {
+     "cost": {
+      "arm": {
+       "label": "tg1/w8+lr2.16.4q8x8",
+       "source": "local:C:\\Users\\jonat\\workspace\\wt\\sm201\\artifacts\\small-model\\sm201\\gpu\\sm201-rows-732.jsonl",
+       "sha256": "dde6087a8a33d3d657f7b6c53f76c86acf9c69e6d07b64fdd0772a17d716b314",
+       "users": 723
+      },
+      "reference": {
+       "label": "tth-ctl/w8+lr2.16.4q8x8",
+       "source": "sm197:artifacts/small-model/sm197/gpu/sm197-rows-732.jsonl",
+       "sha256": "0972b41962b3383688de783b51009a6b63db5c6fc97efbdf1424d85a4d816917",
+       "users": 723
+      },
+      "rule_users": 723,
+      "size_mismatch_users": [],
+      "nonfinite_any": [],
+      "instant": {
+       "pct": 0.0116,
+       "ci": [
+        0.007,
+        0.0163
+       ],
+       "arm_logloss": 0.278551,
+       "reference_logloss": 0.278519
+      },
+      "curve": {
+       "pct": 0.3661,
+       "ci": [
+        0.3066,
+        0.4354
+       ],
+       "arm_logloss": 0.304517,
+       "reference_logloss": 0.303406
+      }
+     },
+     "order": {
+      "users": 723,
+      "probes": 1446000,
+      "pool_changed_any_90": 0.3848,
+      "display_broken_90": 0.3848,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 0.1781,
+      "raw_broken_90": 1.937,
+      "pool_changed_any_80": 0.5856,
+      "pool_changed_any_95": 0.1818,
+      "curve_inverted_any": 5.689,
+      "curve_inverted_by_time_max": 3.6427
+     },
+     "order_ref": {
+      "users": 723,
+      "probes": 1446000,
+      "pool_changed_any_90": 17.8462,
+      "display_broken_90": 17.8462,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 10.6091,
+      "raw_broken_90": 25.7663,
+      "pool_changed_any_80": 22.7119,
+      "pool_changed_any_95": 15.111,
+      "curve_inverted_any": 93.9687,
+      "curve_inverted_by_time_max": 90.4791
+     },
+     "order_delta": {
+      "users": 723,
+      "delta": -17.4614,
+      "ci": [
+       -20.1041,
+       -14.8821
+      ],
+      "better_users": 686,
+      "worse_users": 0
+     }
+    },
+    "decisive REF": {
+     "cost": {
+      "arm": {
+       "label": "tg1/w8+s8hx8",
+       "source": "local:C:\\Users\\jonat\\workspace\\wt\\sm201\\artifacts\\small-model\\sm201\\gpu\\sm201-rows-decisive.jsonl",
+       "sha256": "eea80e5f9fb6157bdd598b40cb84bb96042c75b1b482a25a48a14b8eabc79f0d",
+       "users": 761
+      },
+      "reference": {
+       "label": "tth-ctl/w8+s8hx8",
+       "source": "sm197:artifacts/small-model/sm197/gpu/sm197-rows-decisive.jsonl",
+       "sha256": "8a44eff840f9faa1957f514e56b0caacf7d87316a7ca5b67e4fb61c455006129",
+       "users": 761
+      },
+      "rule_users": 761,
+      "size_mismatch_users": [],
+      "nonfinite_any": [],
+      "instant": {
+       "pct": 0.0112,
+       "ci": [
+        0.0071,
+        0.0159
+       ],
+       "arm_logloss": 0.279513,
+       "reference_logloss": 0.279481
+      },
+      "curve": {
+       "pct": 0.3719,
+       "ci": [
+        0.302,
+        0.4613
+       ],
+       "arm_logloss": 0.304591,
+       "reference_logloss": 0.303463
+      }
+     },
+     "order": {
+      "users": 762,
+      "probes": 1524000,
+      "pool_changed_any_90": 0.5412,
+      "display_broken_90": 0.5412,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 0.2599,
+      "raw_broken_90": 2.2001,
+      "pool_changed_any_80": 0.7862,
+      "pool_changed_any_95": 0.2548,
+      "curve_inverted_any": 5.4608,
+      "curve_inverted_by_time_max": 3.507
+     },
+     "order_ref": {
+      "users": 762,
+      "probes": 1524000,
+      "pool_changed_any_90": 18.6558,
+      "display_broken_90": 18.6558,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 10.3911,
+      "raw_broken_90": 27.5809,
+      "pool_changed_any_80": 24.0186,
+      "pool_changed_any_95": 15.3682,
+      "curve_inverted_any": 94.3213,
+      "curve_inverted_by_time_max": 91.4463
+     },
+     "order_delta": {
+      "users": 762,
+      "delta": -18.1145,
+      "ci": [
+       -20.956,
+       -15.5714
+      ],
+      "better_users": 706,
+      "worse_users": 0
+     }
+    }
+   }
+  },
+  "tiny-g2": {
+   "name": "six-layer Tiny two-head with session inputs + one extra pass (SM183, SM197)",
+   "arm": "g2",
+   "spec": {
+    "label": "hinge weight 1.0, logit margin 0.02",
+    "grade_order": {
+     "weight": 1.0,
+     "density": 0.08,
+     "horizons_days": [
+      0.00347222,
+      0.00694444,
+      0.04166667,
+      0.16666667,
+      0.5,
+      1,
+      2,
+      4,
+      7,
+      15,
+      30,
+      60,
+      120,
+      240,
+      480,
+      960,
+      1920,
+      3650,
+      7300,
+      36500
+     ],
+     "margin": 0.02,
+     "seed": 201
+    }
+   },
+   "verdict": "TUNING ARM (732 REF only)",
+   "sets": {
+    "732 REF": {
+     "cost": {
+      "arm": {
+       "label": "tg2/w8+s8hx8",
+       "source": "local:C:\\Users\\jonat\\workspace\\wt\\sm201\\artifacts\\small-model\\sm201\\gpu\\sm201-rows-732.jsonl",
+       "sha256": "dde6087a8a33d3d657f7b6c53f76c86acf9c69e6d07b64fdd0772a17d716b314",
+       "users": 723
+      },
+      "reference": {
+       "label": "tth-ctl/w8+s8hx8",
+       "source": "sm197:artifacts/small-model/sm197/gpu/sm197-rows-732.jsonl",
+       "sha256": "0972b41962b3383688de783b51009a6b63db5c6fc97efbdf1424d85a4d816917",
+       "users": 723
+      },
+      "rule_users": 723,
+      "size_mismatch_users": [],
+      "nonfinite_any": [],
+      "instant": {
+       "pct": 0.0319,
+       "ci": [
+        0.0262,
+        0.0383
+       ],
+       "arm_logloss": 0.278387,
+       "reference_logloss": 0.278298
+      },
+      "curve": {
+       "pct": 0.6074,
+       "ci": [
+        0.515,
+        0.7133
+       ],
+       "arm_logloss": 0.305114,
+       "reference_logloss": 0.303272
+      }
+     },
+     "order": {
+      "users": 723,
+      "probes": 1446000,
+      "pool_changed_any_90": 0.0575,
+      "display_broken_90": 0.0575,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 0.0272,
+      "raw_broken_90": 0.6038,
+      "pool_changed_any_80": 0.1136,
+      "pool_changed_any_95": 0.0204,
+      "curve_inverted_any": 1.9254,
+      "curve_inverted_by_time_max": 1.244
+     },
+     "order_ref": {
+      "users": 723,
+      "probes": 1446000,
+      "pool_changed_any_90": 18.0506,
+      "display_broken_90": 18.0506,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 10.7142,
+      "raw_broken_90": 26.1393,
+      "pool_changed_any_80": 22.8767,
+      "pool_changed_any_95": 15.2643,
+      "curve_inverted_any": 93.9764,
+      "curve_inverted_by_time_max": 90.4838
+     },
+     "order_delta": {
+      "users": 723,
+      "delta": -17.993,
+      "ci": [
+       -20.6738,
+       -15.3186
+      ],
+      "better_users": 685,
+      "worse_users": 0
+     }
+    }
+   }
+  },
+  "small-g1": {
+   "name": "Small two-head with session inputs + one extra pass (SM185, SM195)",
+   "arm": "g1",
+   "spec": {
+    "label": "hinge weight 0.3, no margin",
+    "grade_order": {
+     "weight": 0.3,
+     "density": 0.08,
+     "horizons_days": [
+      0.00347222,
+      0.00694444,
+      0.04166667,
+      0.16666667,
+      0.5,
+      1,
+      2,
+      4,
+      7,
+      15,
+      30,
+      60,
+      120,
+      240,
+      480,
+      960,
+      1920,
+      3650,
+      7300,
+      36500
+     ],
+     "margin": 0.0,
+     "seed": 201
+    }
+   },
+   "verdict": "NO GO (cost)",
+   "sets": {
+    "732 REF": {
+     "cost": {
+      "arm": {
+       "label": "sg1/w8+s8hx8",
+       "source": "local:C:\\Users\\jonat\\workspace\\wt\\sm201\\artifacts\\small-model\\sm201\\gpu\\sm201-rows-732.jsonl",
+       "sha256": "dde6087a8a33d3d657f7b6c53f76c86acf9c69e6d07b64fdd0772a17d716b314",
+       "users": 723
+      },
+      "reference": {
+       "label": "th-ctl/w8+s8hx8",
+       "source": "sm195:artifacts/small-model/sm195/gpu/sm195-rows-732.jsonl",
+       "sha256": "400be21b47c1d1cc04f0aa0e3646c362f6ba3c99bbe18c08f33b021544f69577",
+       "users": 723
+      },
+      "rule_users": 723,
+      "size_mismatch_users": [],
+      "nonfinite_any": [],
+      "instant": {
+       "pct": 0.025,
+       "ci": [
+        0.0203,
+        0.0299
+       ],
+       "arm_logloss": 0.276701,
+       "reference_logloss": 0.276632
+      },
+      "curve": {
+       "pct": 0.4455,
+       "ci": [
+        0.3607,
+        0.5446
+       ],
+       "arm_logloss": 0.303169,
+       "reference_logloss": 0.301824
+      }
+     },
+     "order": {
+      "users": 723,
+      "probes": 1446000,
+      "pool_changed_any_90": 0.3272,
+      "display_broken_90": 0.3272,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 0.1558,
+      "raw_broken_90": 1.777,
+      "pool_changed_any_80": 0.498,
+      "pool_changed_any_95": 0.1871,
+      "curve_inverted_any": 5.8606,
+      "curve_inverted_by_time_max": 3.7192
+     },
+     "order_ref": {
+      "users": 723,
+      "probes": 1446000,
+      "pool_changed_any_90": 19.4849,
+      "display_broken_90": 19.4849,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 12.1663,
+      "raw_broken_90": 29.2765,
+      "pool_changed_any_80": 26.6213,
+      "pool_changed_any_95": 15.5901,
+      "curve_inverted_any": 95.4749,
+      "curve_inverted_by_time_max": 88.7612
+     },
+     "order_delta": {
+      "users": 723,
+      "delta": -19.1577,
+      "ci": [
+       -21.9674,
+       -16.5679
+      ],
+      "better_users": 686,
+      "worse_users": 0
+     }
+    },
+    "732 F6": {
+     "cost": {
+      "arm": {
+       "label": "sg1/w8+lr2.16.4q6x8",
+       "source": "local:C:\\Users\\jonat\\workspace\\wt\\sm201\\artifacts\\small-model\\sm201\\gpu\\sm201-rows-732.jsonl",
+       "sha256": "dde6087a8a33d3d657f7b6c53f76c86acf9c69e6d07b64fdd0772a17d716b314",
+       "users": 723
+      },
+      "reference": {
+       "label": "th-ctl/w8+lr2.16.4q6x8",
+       "source": "sm195:artifacts/small-model/sm195/gpu/sm195-rows-732.jsonl",
+       "sha256": "400be21b47c1d1cc04f0aa0e3646c362f6ba3c99bbe18c08f33b021544f69577",
+       "users": 723
+      },
+      "rule_users": 723,
+      "size_mismatch_users": [],
+      "nonfinite_any": [],
+      "instant": {
+       "pct": 0.0285,
+       "ci": [
+        0.0236,
+        0.0333
+       ],
+       "arm_logloss": 0.276871,
+       "reference_logloss": 0.276792
+      },
+      "curve": {
+       "pct": 0.4425,
+       "ci": [
+        0.3576,
+        0.5421
+       ],
+       "arm_logloss": 0.303262,
+       "reference_logloss": 0.301926
+      }
+     },
+     "order": {
+      "users": 723,
+      "probes": 1446000,
+      "pool_changed_any_90": 0.3142,
+      "display_broken_90": 0.3142,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 0.1498,
+      "raw_broken_90": 1.7471,
+      "pool_changed_any_80": 0.4814,
+      "pool_changed_any_95": 0.1819,
+      "curve_inverted_any": 5.8053,
+      "curve_inverted_by_time_max": 3.6619
+     },
+     "order_ref": {
+      "users": 723,
+      "probes": 1446000,
+      "pool_changed_any_90": 19.356,
+      "display_broken_90": 19.356,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 12.0448,
+      "raw_broken_90": 29.0002,
+      "pool_changed_any_80": 26.4068,
+      "pool_changed_any_95": 15.4657,
+      "curve_inverted_any": 95.445,
+      "curve_inverted_by_time_max": 88.6593
+     },
+     "order_delta": {
+      "users": 723,
+      "delta": -19.0418,
+      "ci": [
+       -21.8504,
+       -16.4387
+      ],
+      "better_users": 690,
+      "worse_users": 0
+     }
+    },
+    "decisive REF": {
+     "cost": {
+      "arm": {
+       "label": "sg1/w8+s8hx8",
+       "source": "local:C:\\Users\\jonat\\workspace\\wt\\sm201\\artifacts\\small-model\\sm201\\gpu\\sm201-rows-decisive.jsonl",
+       "sha256": "eea80e5f9fb6157bdd598b40cb84bb96042c75b1b482a25a48a14b8eabc79f0d",
+       "users": 761
+      },
+      "reference": {
+       "label": "th-ctl/w8+s8hx8",
+       "source": "sm195:artifacts/small-model/sm195/gpu/sm195-rows-decisive.jsonl",
+       "sha256": "9eb062de8ee09ddbc4d0007b7d1acbd2e0b0a027ce45a0545bf1bf8e83519857",
+       "users": 761
+      },
+      "rule_users": 761,
+      "size_mismatch_users": [],
+      "nonfinite_any": [],
+      "instant": {
+       "pct": 0.0213,
+       "ci": [
+        0.0175,
+        0.0254
+       ],
+       "arm_logloss": 0.277863,
+       "reference_logloss": 0.277803
+      },
+      "curve": {
+       "pct": 0.4009,
+       "ci": [
+        0.3252,
+        0.4927
+       ],
+       "arm_logloss": 0.303267,
+       "reference_logloss": 0.302056
+      }
+     },
+     "order": {
+      "users": 761,
+      "probes": 1522000,
+      "pool_changed_any_90": 0.4421,
+      "display_broken_90": 0.4421,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 0.1992,
+      "raw_broken_90": 2.0882,
+      "pool_changed_any_80": 0.6464,
+      "pool_changed_any_95": 0.2352,
+      "curve_inverted_any": 6.3162,
+      "curve_inverted_by_time_max": 4.0979
+     },
+     "order_ref": {
+      "users": 761,
+      "probes": 1522000,
+      "pool_changed_any_90": 20.1825,
+      "display_broken_90": 20.1825,
+      "shown_broken_90": 0.0,
+      "pool_changed_good_90": 12.1481,
+      "raw_broken_90": 30.2569,
+      "pool_changed_any_80": 27.3749,
+      "pool_changed_any_95": 15.9169,
+      "curve_inverted_any": 95.5354,
+      "curve_inverted_by_time_max": 89.0287
+     },
+     "order_delta": {
+      "users": 761,
+      "delta": -19.7404,
+      "ci": [
+       -22.8286,
+       -17.0724
+      ],
+      "better_users": 719,
+      "worse_users": 0
+     }
+    }
+   }
+  }
+ },
+ "training": {
+  "sm201-small-g1": {
+   "status": "complete",
+   "reviews": 150546886,
+   "training_seconds": 4592.7,
+   "reviews_per_second": 32780,
+   "peak_allocated_mib": 9447,
+   "grade_order": {
+    "weight": 0.3,
+    "density": 0.08,
+    "horizons_days": [
+     0.00347222,
+     0.00694444,
+     0.04166667,
+     0.16666667,
+     0.5,
+     1.0,
+     2.0,
+     4.0,
+     7.0,
+     15.0,
+     30.0,
+     60.0,
+     120.0,
+     240.0,
+     480.0,
+     960.0,
+     1920.0,
+     3650.0,
+     7300.0,
+     36500.0
+    ],
+    "margin": 0.0,
+    "seed": 201
+   }
+  },
+  "sm201-tiny-g1": {
+   "status": "complete",
+   "reviews": 222527100,
+   "training_seconds": 3190.7,
+   "reviews_per_second": 69743,
+   "peak_allocated_mib": 9460,
+   "grade_order": {
+    "weight": 0.3,
+    "density": 0.08,
+    "horizons_days": [
+     0.00347222,
+     0.00694444,
+     0.04166667,
+     0.16666667,
+     0.5,
+     1.0,
+     2.0,
+     4.0,
+     7.0,
+     15.0,
+     30.0,
+     60.0,
+     120.0,
+     240.0,
+     480.0,
+     960.0,
+     1920.0,
+     3650.0,
+     7300.0,
+     36500.0
+    ],
+    "margin": 0.0,
+    "seed": 201
+   }
+  },
+  "sm201-tiny-g2": {
+   "status": "complete",
+   "reviews": 222527100,
+   "training_seconds": 3181.7,
+   "reviews_per_second": 69941,
+   "peak_allocated_mib": 9460,
+   "grade_order": {
+    "weight": 1.0,
+    "density": 0.08,
+    "horizons_days": [
+     0.00347222,
+     0.00694444,
+     0.04166667,
+     0.16666667,
+     0.5,
+     1.0,
+     2.0,
+     4.0,
+     7.0,
+     15.0,
+     30.0,
+     60.0,
+     120.0,
+     240.0,
+     480.0,
+     960.0,
+     1920.0,
+     3650.0,
+     7300.0,
+     36500.0
+    ],
+    "margin": 0.02,
+    "seed": 201
+   }
+  }
+ },
+ "gpu_minutes": 450.0,
+ "selection": {
+  "chosen": "g1",
+  "why": "no arm within budget: the cheaper curve",
+  "arms": {
+   "g1": {
+    "pending": [],
+    "cost_ok": false,
+    "curve": {
+     "pct": 0.3658,
+     "ci": [
+      0.306,
+      0.4356
+     ],
+     "arm_logloss": 0.304381,
+     "reference_logloss": 0.303272
+    },
+    "instant": {
+     "pct": 0.0124,
+     "ci": [
+      0.0078,
+      0.0168
+     ],
+     "arm_logloss": 0.278333,
+     "reference_logloss": 0.278298
+    },
+    "pool_changed_any_90": 0.3999
+   },
+   "g2": {
+    "pending": [],
+    "cost_ok": false,
+    "curve": {
+     "pct": 0.6074,
+     "ci": [
+      0.515,
+      0.7133
+     ],
+     "arm_logloss": 0.305114,
+     "reference_logloss": 0.303272
+    },
+    "instant": {
+     "pct": 0.0319,
+     "ci": [
+      0.0262,
+      0.0383
+     ],
+     "arm_logloss": 0.278387,
+     "reference_logloss": 0.278298
+    },
+    "pool_changed_any_90": 0.0575
+   }
+  }
+ }
+}
