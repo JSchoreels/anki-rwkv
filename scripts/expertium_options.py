@@ -8,6 +8,8 @@ sets `full_run.lr_schedule`); without them the accepted path is untouched. One k
     "optimizer": "expertium-iter53" | {"kind": "muon", ...}                                            item 3
     "end_to_start_intervals": true                                                                     item 4
     "distillation": {"teacher": "<.pth>", "alpha": 0.9, "decay_alpha": 0.5[, "cache": "<dir>"]}          item 5
+                    [, "heads": "curve"]  SM204, opt-in: the teacher mixes into the curve target only; the instant
+                    target is the one-hot label (absent or "both" = both heads, the path as before, unchanged)
 
 Teacher cache (docs/SMALL_MODEL.md, "KD cost"): an R01 training batch is a pure function of (user, offset, reviews,
 seed = training_seed + user + offset), whatever the epoch's user order, so the teacher's targets for a batch are the
@@ -159,6 +161,10 @@ class Teacher:
         self.decay_alpha = float(spec.get("decay_alpha", self.alpha))
         if not (0.0 <= self.alpha <= 1.0 and 0.0 <= self.decay_alpha <= 1.0):
             raise ValueError("distillation alphas must lie in [0, 1]")
+        # SM204: "heads": "curve" keeps the teacher on the curve target only (CatchUp.loss); default "both".
+        self.heads = spec.get("heads", "both")
+        if self.heads not in ("both", "curve"):
+            raise ValueError(f"distillation heads must be 'both' or 'curve', not {self.heads!r}")
         self.replay = None
         if spec.get("kd_source", "online") != "online":  # SM11: stored full-history targets, no teacher model
             self.replay = ReplayTargets(spec)
@@ -255,6 +261,7 @@ class Teacher:
         return {"teacher": str(self.path), "teacher_sha256": self.sha256, "teacher_parameters": self.parameters,
                 "alpha": self.alpha, "decay_alpha": self.decay_alpha,
                 **({"cache": str(self.cache)} if self.cache is not None else {}),
+                **({"heads": self.heads} if self.heads != "both" else {}),
                 **(self.replay.describe() if self.replay is not None else {})}
 
 
@@ -356,6 +363,19 @@ def make_optimizer(spec, master):
     raise ValueError(f"Unknown optimizer option {spec!r}")
 
 
+def curve_only_kd_mix(kd_mix, labels):
+    """SM204: the teacher's targets with its rating probabilities replaced by the one-hot rating label, so that
+    VariantSrsRWKV._get_loss_variant mixes the teacher into the curve target only. Its instant target becomes
+    alpha x one_hot + (1 - alpha) x one_hot = one_hot exactly (each entry 0 or 1, so the float sum is exact): the
+    instant term is the hard-label cross-entropy (the soft cross-entropy formula with a one-hot target), the curve
+    target stays alpha x teacher curve + (1 - alpha) x label. The label index is the model's own:
+    clamp(rating - 1, min=0) of labels[..., 3] after .float(). Built by comparison (no device sync)."""
+    curve, rating_probs, alpha = kd_mix
+    rating = torch.clamp(labels.float()[..., 3] - 1, min=0).long()
+    one_hot = (rating.unsqueeze(-1) == torch.arange(4, device=rating.device)).to(rating_probs.dtype)
+    return curve, one_hot, alpha
+
+
 class CatchUp:
     """Per-case state for the catch-up switches; run_case calls it at five points (see module docstring)."""
 
@@ -438,7 +458,10 @@ class CatchUp:
         if self.teacher is None:
             return model.get_loss(batch)
         decaying = self.schedule is not None and self.schedule.decaying(reviews_done + self.reviews_offset)
-        return model.get_loss(batch, kd_mix=self.teacher.targets(batch, decaying, key, labels))
+        kd_mix = self.teacher.targets(batch, decaying, key, labels)
+        if self.teacher.heads == "curve":
+            kd_mix = curve_only_kd_mix(kd_mix, batch.labels)
+        return model.get_loss(batch, kd_mix=kd_mix)
 
     def describe(self, master):
         out = {"keys": sorted(key for key in KEYS if key in self.options)}
