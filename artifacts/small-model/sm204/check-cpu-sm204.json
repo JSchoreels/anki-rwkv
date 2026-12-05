@@ -1,0 +1,366 @@
+{
+ "checks": {
+  "P0": {
+   "trees": {
+    "sm179-run": {
+     "head": "cd220759",
+     "dirty": "",
+     "want": "cd220759"
+    },
+    "sm195-run": {
+     "head": "7b7a86c7",
+     "dirty": "",
+     "want": "7b7a86c7"
+    },
+    "sm204-run": {
+     "head": "2c944cef",
+     "dirty": "",
+     "want": "2c944cef"
+    }
+   },
+   "sm204_run_changed_files": [
+    "scripts/expertium_options.py"
+   ],
+   "sm183_passes_resumed": {
+    "sm183-io-ses-p1": false,
+    "sm183-io-ses-p2": false,
+    "sm183-th-ses-p1": false,
+    "sm183-th-ses-p2": false
+   },
+   "pair": {
+    "folders": {
+     "sm204-io-ctlcheck": {
+      "arm": "io-ctlcheck",
+      "pass": 1,
+      "tree": "C:\\Users\\jonat\\workspace\\wt\\sm179-run",
+      "teacher": "both",
+      "seed": 2025,
+      "users": 8000,
+      "reviews": 581942724,
+      "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm183-io-ses-p1/start/master.pth"
+     },
+     "sm204-io-lo-p1": {
+      "arm": "io-lo",
+      "pass": 1,
+      "tree": "C:\\Users\\jonat\\workspace\\wt\\sm179-run",
+      "teacher": false,
+      "seed": 2025,
+      "users": 8000,
+      "reviews": 581942724,
+      "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm204-io-lo-p1/start/master.pth"
+     },
+     "sm204-th-ctlcheck": {
+      "arm": "th-ctlcheck",
+      "pass": 1,
+      "tree": "C:\\Users\\jonat\\workspace\\wt\\sm204-run",
+      "teacher": "both",
+      "seed": 2025,
+      "users": 8000,
+      "reviews": 581942724,
+      "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm183-th-ses-p1/start/master.pth"
+     },
+     "sm204-th-kc-p1": {
+      "arm": "th-kc",
+      "pass": 1,
+      "tree": "C:\\Users\\jonat\\workspace\\wt\\sm204-run",
+      "teacher": "curve",
+      "seed": 2025,
+      "users": 8000,
+      "reviews": 581942724,
+      "start": "C:/Users/jonat/workspace/wt/sm204-run/artifacts/small-model/sm204-th-kc-p1/start/master.pth"
+     }
+    },
+    "ok": true,
+    "problems": [],
+    "warnings": []
+   },
+   "ok": true,
+   "seconds": 0
+  },
+  "P1": {
+   "sm204-th-ctlcheck": {
+    "updates": [
+     6,
+     6
+    ],
+    "differing_updates": [],
+    "teacher_describe_equal": true,
+    "teacher_heads_key": false,
+    "fields_compared": [
+     "user",
+     "offset",
+     "reviews",
+     "seed",
+     "start_sha256",
+     "loss_hex",
+     "terms",
+     "plain",
+     "alpha0",
+     "both",
+     "grad_sha256",
+     "kd_alpha"
+    ],
+    "first_loss_hex": "0x1.3517da0000000p+0",
+    "grad_sha256_first": [
+     "ebc415a91d9961f0",
+     "ebc415a91d9961f0"
+    ],
+    "ok": true
+   },
+   "sm204-io-ctlcheck": {
+    "updates": [
+     6,
+     6
+    ],
+    "differing_updates": [],
+    "teacher_describe_equal": true,
+    "teacher_heads_key": false,
+    "fields_compared": [
+     "user",
+     "offset",
+     "reviews",
+     "seed",
+     "start_sha256",
+     "loss_hex",
+     "terms",
+     "plain",
+     "alpha0",
+     "both",
+     "grad_sha256",
+     "kd_alpha"
+    ],
+    "first_loss_hex": "0x1.b4d2f20000000p-1",
+    "grad_sha256_first": [
+     "66be81b73d751fd4",
+     "66be81b73d751fd4"
+    ],
+    "ok": true
+   },
+   "ok": true,
+   "seconds": 79
+  },
+  "P2": {
+   "a_labels_only": {
+    "teacher": null,
+    "no_teacher_every_update": true,
+    "loss_equals_plain_bitwise": true,
+    "terms_equal_plain": true,
+    "updates": 6,
+    "losses": [
+     0.855981,
+     0.610769,
+     0.587404,
+     0.698515,
+     1.164047,
+     0.074412
+    ],
+    "terms_first_update": {
+     "average_loss": 0.8559810519218445,
+     "ahead_avg": 0.45183035731315613,
+     "ahead_raw_avg": 0.45183008909225464,
+     "imm_avg": 0.8559810519218445,
+     "w_loss_avg": 0.0366862453520298
+    },
+    "finite": true,
+    "ok": true
+   },
+   "b_teacher": {
+    "teacher": {
+     "teacher": "C:\\Users\\jonat\\workspace\\wt\\sm99\\artifacts\\small-model\\sm99-big-inst-e2\\expertium\\big-inst\\master.pth",
+     "teacher_sha256": "c49e45d698194da033caa1231f598f875922a4a2a3e921714a3fd433d37e5768",
+     "teacher_parameters": null,
+     "alpha": 0.9,
+     "decay_alpha": 0.5,
+     "kd_source": "replay",
+     "replay": "C:\\Users\\jonat\\workspace\\anki-rwkv\\artifacts\\cache\\kd-replay\\sm99-big-inst-final8k-neighbour-e2s",
+     "replay_manifest_sha256": "db0d15a971ae78e5d2a75243d1df8d90bbb79a486a91b2c55e4be918c7d86150",
+     "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+    },
+    "teacher_every_update": true,
+    "kd_alpha": [
+     0.5
+    ],
+    "teacher_loss_minus_plain": [
+     -0.002809,
+     0.046258,
+     -0.046765,
+     -0.041305,
+     -0.031201,
+     0.035547
+    ],
+    "alpha0_vs_plain_rel_max": 0.0,
+    "terms_first_update": {
+     "trainer (teacher mix)": {
+      "average_loss": 0.8531718850135803,
+      "ahead_avg": 0.3915519416332245,
+      "ahead_raw_avg": 0.3915521204471588,
+      "imm_avg": 0.8531718850135803,
+      "w_loss_avg": 0.0366862453520298
+     },
+     "plain (hard labels)": {
+      "average_loss": 0.8559810519218445,
+      "ahead_avg": 0.45183035731315613,
+      "ahead_raw_avg": 0.45183008909225464,
+      "imm_avg": 0.8559810519218445,
+      "w_loss_avg": 0.0366862453520298
+     },
+     "alpha 0": {
+      "average_loss": 0.8559810519218445,
+      "ahead_avg": 0.45183035731315613,
+      "ahead_raw_avg": 0.45183008909225464,
+      "imm_avg": 0.8559810519218445,
+      "w_loss_avg": 0.0366862453520298
+     }
+    },
+    "updates": 6,
+    "finite": true,
+    "ok": true
+   },
+   "c_same_batches": {
+    "same_batches": true,
+    "first_update_plain_equal_bitwise": true,
+    "ok": true
+   },
+   "d_instant_only_loss": {
+    "curve_loss_weight": 0.0,
+    "max_abs_loss_minus_instant_term": 0.0,
+    "ok": true
+   },
+   "ok": true,
+   "seconds": 17
+  },
+  "P3": {
+   "a_switch": {
+    "teacher": {
+     "teacher": "C:\\Users\\jonat\\workspace\\wt\\sm91s2\\artifacts\\small-model\\sm91s2-big-showtime\\expertium\\big-showtime\\master.pth",
+     "teacher_sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590",
+     "teacher_parameters": null,
+     "alpha": 0.9,
+     "decay_alpha": 0.5,
+     "heads": "curve",
+     "kd_source": "replay",
+     "replay": "C:\\Users\\jonat\\workspace\\anki-rwkv\\artifacts\\cache\\kd-replay\\sm91s2-big-showtime-final8k-neighbour-e2s",
+     "replay_manifest_sha256": "82d79b14b9d7b7019efb4ed4cc9de9763954614d6224527b498099e5a5d31e41",
+     "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+    },
+    "every_update": true,
+    "targets_one_hot": true,
+    "query_rows": [
+     195,
+     224,
+     124,
+     110,
+     151,
+     31
+    ],
+    "ok": true
+   },
+   "b_curve_keeps_teacher": {
+    "curve_terms_equal_teacher_both_bitwise": true,
+    "curve_term_minus_plain": [
+     -0.065592,
+     0.030556,
+     0.06453,
+     -0.044126,
+     -0.039127,
+     0.104461
+    ],
+    "ok": true
+   },
+   "c_instant_hard_labels": {
+    "instant_vs_hard_label_rel_max": 0.0,
+    "instant_bitwise_equal_hard_label_updates": 6,
+    "instant_term_minus_teacher_mixed": [
+     -0.003218,
+     -0.047829,
+     0.041294,
+     0.043798,
+     0.022738,
+     -0.044471
+    ],
+    "ok": true
+   },
+   "d_same_batches": {
+    "same_batches": true,
+    "first_update_plain_equal_bitwise": true,
+    "ok": true,
+    "first_update_curve_terms_equal_control_trainer_bitwise": true
+   },
+   "terms_first_update": {
+    "arm C trainer": {
+     "average_loss": 1.2041772603988647,
+     "ahead_avg": 0.34914737939834595,
+     "ahead_raw_avg": 0.3491472899913788,
+     "imm_avg": 0.8550288081169128,
+     "w_loss_avg": 0.10889840126037598
+    },
+    "teacher on both heads (SM183)": {
+     "average_loss": 1.2073951959609985,
+     "ahead_avg": 0.34914737939834595,
+     "ahead_raw_avg": 0.3491472899913788,
+     "imm_avg": 0.8582468032836914,
+     "w_loss_avg": 0.10889840126037598
+    },
+    "hard labels (no teacher)": {
+     "average_loss": 1.2697688341140747,
+     "ahead_avg": 0.4147391617298126,
+     "ahead_raw_avg": 0.41473856568336487,
+     "imm_avg": 0.8550288081169128,
+     "w_loss_avg": 0.10889840126037598
+    }
+   },
+   "ok": true,
+   "seconds": 20
+  },
+  "P4": {
+   "set_732": 723,
+   "decisive": 765,
+   "sealed": 500,
+   "decisive_sha256": "3edad607634df5a54c89224ae50fca3687437a0a3018df7c22dd7f7b79ee7c5f",
+   "732_and_sealed": 0,
+   "decisive_and_sealed": 0,
+   "proof_smoke_users_and_sealed": 0,
+   "proof_users_in_final_train": true,
+   "sm204-io-lo-p1": {
+    "users": 8000,
+    "equals_final_train": true,
+    "and_732": 0,
+    "and_decisive": 0,
+    "and_sealed": 0
+   },
+   "sm204-th-kc-p1": {
+    "users": 8000,
+    "equals_final_train": true,
+    "and_732": 0,
+    "and_decisive": 0,
+    "and_sealed": 0
+   },
+   "ok": true,
+   "seconds": 0
+  },
+  "P5": {
+   "ok": true,
+   "sm197_vs_sm183_732_ref": {
+    "users": 723,
+    "instant": -0.135,
+    "instant_ci": [
+     -0.171,
+     -0.1023
+    ],
+    "curve": -0.0101
+   },
+   "sm189_b_wb_vs_ctl_732_ref": {
+    "users": 720,
+    "instant": -0.0904,
+    "instant_ci": [
+     -0.1026,
+     -0.0796
+    ]
+   },
+   "expected": "SM197 RESULT.md: -0.135% [-0.171, -0.102] instant, -0.010% curve; SM189 RESULT.md arm B: -0.090% [-0.103, -0.080] on 720 users",
+   "seconds": 2
+  }
+ },
+ "all_ok": true,
+ "seconds": 117
+}
