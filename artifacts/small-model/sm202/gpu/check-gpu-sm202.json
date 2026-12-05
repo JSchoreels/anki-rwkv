@@ -1,0 +1,428 @@
+{
+ "S1_ctl": {
+  "exit": 0,
+  "seconds": 25,
+  "max_reviews": 81920,
+  "log": [
+   {
+    "phase": "A",
+    "users": 1,
+    "steps": 0,
+    "reviews_per_second": 7227,
+    "ce": 0.64726,
+    "peak_allocated_mib": 938,
+    "lr": [
+     0.0015,
+     0.00025,
+     0.0
+    ]
+   },
+   {
+    "phase": "B",
+    "users": 2,
+    "steps": 1,
+    "reviews_per_second": 7681,
+    "ce": 0.64723,
+    "peak_allocated_mib": 6224,
+    "lr": [
+     0.00075,
+     0.0001875,
+     0.00014
+    ]
+   }
+  ],
+  "status": "smoke",
+  "users": 2,
+  "reviews": 163840,
+  "training_seconds": 21.5,
+  "reviews_per_second": 7605,
+  "peak_allocated_mib": 6224,
+  "lora": null,
+  "ok": true,
+  "path": "C:\\Users\\jonat\\workspace\\wt\\sm202\\work\\sm202-gpu-check\\train-ctl\\master.pth"
+ },
+ "S1_r16": {
+  "exit": 0,
+  "seconds": 23,
+  "max_reviews": 81920,
+  "log": [
+   {
+    "phase": "A",
+    "users": 1,
+    "steps": 0,
+    "reviews_per_second": 7978,
+    "ce": 0.64726,
+    "peak_allocated_mib": 4858,
+    "lr": [
+     0.0015,
+     0.00025,
+     0.0
+    ],
+    "lora_norms": {
+     "card.a_in": [
+      0.27808,
+      11.37304
+     ],
+     "card.a_out": [
+      0.0,
+      15.61263
+     ],
+     "card.d_in": [
+      0.27383,
+      12.08577
+     ],
+     "card.d_out": [
+      0.0,
+      28.24684
+     ],
+     "card.g_in": [
+      0.2761,
+      8.2503
+     ],
+     "card.g_out": [
+      0.0,
+      13.93102
+     ],
+     "note.a_in": [
+      0.27289,
+      3.39697
+     ],
+     "note.a_out": [
+      0.0,
+      6.58212
+     ],
+     "note.d_in": [
+      0.27905,
+      12.29619
+     ],
+     "note.d_out": [
+      0.0,
+      22.7908
+     ],
+     "note.g_in": [
+      0.27638,
+      4.17046
+     ],
+     "note.g_out": [
+      0.0,
+      12.25159
+     ]
+    }
+   },
+   {
+    "phase": "B",
+    "users": 2,
+    "steps": 1,
+    "reviews_per_second": 8354,
+    "ce": 0.64712,
+    "peak_allocated_mib": 6266,
+    "lr": [
+     0.00075,
+     0.0001875,
+     0.00014
+    ],
+    "lora_norms": {
+     "card.a_in": [
+      0.27808,
+      11.37304
+     ],
+     "card.a_out": [
+      0.033,
+      15.61263
+     ],
+     "card.d_in": [
+      0.27383,
+      12.08577
+     ],
+     "card.d_out": [
+      0.03003,
+      28.24684
+     ],
+     "card.g_in": [
+      0.2761,
+      8.2503
+     ],
+     "card.g_out": [
+      0.04123,
+      13.93102
+     ],
+     "note.a_in": [
+      0.27289,
+      3.39697
+     ],
+     "note.a_out": [
+      0.0405,
+      6.58212
+     ],
+     "note.d_in": [
+      0.27905,
+      12.29619
+     ],
+     "note.d_out": [
+      0.03584,
+      22.7908
+     ],
+     "note.g_in": [
+      0.27638,
+      4.17046
+     ],
+     "note.g_out": [
+      0.04138,
+      12.25159
+     ]
+    }
+   }
+  ],
+  "status": "smoke",
+  "users": 2,
+  "reviews": 163840,
+  "training_seconds": 19.8,
+  "reviews_per_second": 8264,
+  "peak_allocated_mib": 6266,
+  "lora": {
+   "rank": 16,
+   "lr_group": "new",
+   "scorer_arch": "w64-c1-d2p1u1-r16cn",
+   "norms": {
+    "card.a_in": [
+     0.27988,
+     11.37303
+    ],
+    "card.a_out": [
+     0.04892,
+     15.61253
+    ],
+    "card.d_in": [
+     0.27518,
+     12.08573
+    ],
+    "card.d_out": [
+     0.04463,
+     28.24678
+    ],
+    "card.g_in": [
+     0.27677,
+     8.25014
+    ],
+    "card.g_out": [
+     0.0608,
+     13.93065
+    ],
+    "note.a_in": [
+     0.27551,
+     3.39703
+    ],
+    "note.a_out": [
+     0.05885,
+     6.58241
+    ],
+    "note.d_in": [
+     0.28075,
+     12.29611
+    ],
+    "note.d_out": [
+     0.05224,
+     22.79078
+    ],
+    "note.g_in": [
+     0.27696,
+     4.17045
+    ],
+    "note.g_out": [
+     0.06104,
+     12.25174
+    ]
+   },
+   "new_parameters": 9216
+  },
+  "ok": true,
+  "path": "C:\\Users\\jonat\\workspace\\wt\\sm202\\work\\sm202-gpu-check\\train-r16\\master.pth"
+ },
+ "S1_speed_ratio_r16_vs_ctl": 1.087,
+ "S2_w8+s8hx8": {
+  "run_tree": {
+   "2388": {
+    "instant": 0.072424,
+    "curve": 0.274778
+   },
+   "4676": {
+    "instant": 0.039181,
+    "curve": 0.284592
+   },
+   "1712": {
+    "instant": 0.299128,
+    "curve": 0.941565
+   }
+  },
+  "committed": {
+   "2388": {
+    "instant": 0.072424,
+    "curve": 0.274778
+   },
+   "4676": {
+    "instant": 0.039181,
+    "curve": 0.284592
+   },
+   "1712": {
+    "instant": 0.299128,
+    "curve": 0.941565
+   }
+  },
+  "max_abs": 0.0,
+  "tolerance": 2e-05,
+  "exit": 0,
+  "seconds": 12,
+  "ok": true
+ },
+ "S2_w8+lr2.16.4q8x8": {
+  "run_tree": {
+   "2388": {
+    "instant": 0.072429,
+    "curve": 0.274778
+   },
+   "4676": {
+    "instant": 0.039202,
+    "curve": 0.284591
+   },
+   "1712": {
+    "instant": 0.298972,
+    "curve": 0.941565
+   }
+  },
+  "committed": {
+   "2388": {
+    "instant": 0.072429,
+    "curve": 0.274778
+   },
+   "4676": {
+    "instant": 0.039202,
+    "curve": 0.284591
+   },
+   "1712": {
+    "instant": 0.298972,
+    "curve": 0.941565
+   }
+  },
+  "max_abs": 0.0,
+  "tolerance": 0.0002,
+  "exit": 0,
+  "seconds": 12,
+  "ok": true
+ },
+ "S3_w8+s8hx8": {
+  "base": {
+   "2388": {
+    "instant": 0.072382,
+    "curve": 0.274781
+   },
+   "4676": {
+    "instant": 0.039036,
+    "curve": 0.284597
+   },
+   "1712": {
+    "instant": 0.300085,
+    "curve": 0.941567
+   }
+  },
+  "step0": {
+   "2388": {
+    "instant": 0.072382,
+    "curve": 0.274781
+   },
+   "4676": {
+    "instant": 0.039036,
+    "curve": 0.284597
+   },
+   "1712": {
+    "instant": 0.300085,
+    "curve": 0.941567
+   }
+  },
+  "r16_smoke": {
+   "2388": {
+    "instant": 0.072451,
+    "curve": 0.274781
+   },
+   "4676": {
+    "instant": 0.039108,
+    "curve": 0.284597
+   },
+   "1712": {
+    "instant": 0.299944,
+    "curve": 0.941567
+   }
+  },
+  "step0_vs_base_max_abs": 0.0,
+  "tolerance": 2e-05,
+  "exits": [
+   0,
+   0,
+   0
+  ],
+  "seconds": [
+   11,
+   11,
+   11
+  ],
+  "ok": true
+ },
+ "S3_w8+lr2.16.4q8x8": {
+  "base": {
+   "2388": {
+    "instant": 0.072428,
+    "curve": 0.274781
+   },
+   "4676": {
+    "instant": 0.039023,
+    "curve": 0.284596
+   },
+   "1712": {
+    "instant": 0.299831,
+    "curve": 0.941566
+   }
+  },
+  "step0": {
+   "2388": {
+    "instant": 0.072428,
+    "curve": 0.274781
+   },
+   "4676": {
+    "instant": 0.039023,
+    "curve": 0.284596
+   },
+   "1712": {
+    "instant": 0.299831,
+    "curve": 0.941566
+   }
+  },
+  "r16_smoke": {
+   "2388": {
+    "instant": 0.072481,
+    "curve": 0.274781
+   },
+   "4676": {
+    "instant": 0.039122,
+    "curve": 0.284596
+   },
+   "1712": {
+    "instant": 0.299736,
+    "curve": 0.941566
+   }
+  },
+  "step0_vs_base_max_abs": 0.0,
+  "tolerance": 0.0002,
+  "exits": [
+   0,
+   0,
+   0
+  ],
+  "seconds": [
+   11,
+   11,
+   11
+  ],
+  "ok": true
+ },
+ "ok": true,
+ "seconds": 94
+}
