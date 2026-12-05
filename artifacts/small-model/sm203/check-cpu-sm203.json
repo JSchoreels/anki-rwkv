@@ -1,0 +1,179 @@
+{
+ "checks": {
+  "K0": {
+   "run_tree": {
+    "head": "cd220759",
+    "dirty": ""
+   },
+   "pass_tree": {
+    "head": "7b7a86c7",
+    "dirty": ""
+   },
+   "pair": {
+    "folders": {
+     "sm203-th-ctlcheck": {
+      "arm": "ctlcheck",
+      "pass": 1,
+      "teacher": true,
+      "seed": 2025,
+      "users": 8000,
+      "reviews": 581942724,
+      "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm183-th-ses-p1/start/master.pth"
+     },
+     "sm203-th-lo-p1": {
+      "arm": "lo",
+      "pass": 1,
+      "teacher": false,
+      "seed": 2025,
+      "users": 8000,
+      "reviews": 581942724,
+      "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm203-th-lo-p1/start/master.pth"
+     }
+    },
+    "ok": true,
+    "problems": [],
+    "warnings": []
+   },
+   "sm183_passes_resumed": {
+    "sm183-th-ses-p1": false,
+    "sm183-th-ses-p2": false
+   },
+   "ok": true,
+   "seconds": 0
+  },
+  "K1": {
+   "a_labels_only": {
+    "teacher": null,
+    "no_teacher_every_update": true,
+    "loss_equals_plain_bitwise": true,
+    "terms_equal_plain": true,
+    "updates": 6,
+    "losses": [
+     1.269769,
+     0.881421,
+     0.650992,
+     1.262059,
+     1.853586,
+     0.437942
+    ],
+    "terms_first_update": {
+     "average_loss": 1.2697688341140747,
+     "ahead_avg": 0.4147391617298126,
+     "ahead_raw_avg": 0.41473856568336487,
+     "imm_avg": 0.8550288081169128,
+     "w_loss_avg": 0.10889840126037598
+    },
+    "finite": true,
+    "ok": true
+   },
+   "b_teacher": {
+    "teacher": {
+     "teacher": "C:\\Users\\jonat\\workspace\\wt\\sm91s2\\artifacts\\small-model\\sm91s2-big-showtime\\expertium\\big-showtime\\master.pth",
+     "teacher_sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590",
+     "teacher_parameters": null,
+     "alpha": 0.9,
+     "decay_alpha": 0.5,
+     "kd_source": "replay",
+     "replay": "C:\\Users\\jonat\\workspace\\anki-rwkv\\artifacts\\cache\\kd-replay\\sm91s2-big-showtime-final8k-neighbour-e2s",
+     "replay_manifest_sha256": "82d79b14b9d7b7019efb4ed4cc9de9763954614d6224527b498099e5a5d31e41",
+     "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+    },
+    "teacher_every_update": true,
+    "kd_alpha": [
+     0.5
+    ],
+    "teacher_loss_minus_plain": [
+     -0.062374,
+     0.078335,
+     0.023199,
+     -0.088007,
+     -0.061983,
+     0.148919
+    ],
+    "alpha0_vs_plain_rel_max": 0.0,
+    "terms_first_update": {
+     "trainer (teacher mix)": {
+      "average_loss": 1.2073951959609985,
+      "ahead_avg": 0.34914737939834595,
+      "ahead_raw_avg": 0.3491472899913788,
+      "imm_avg": 0.8582468032836914,
+      "w_loss_avg": 0.10889840126037598
+     },
+     "plain (hard labels)": {
+      "average_loss": 1.2697688341140747,
+      "ahead_avg": 0.4147391617298126,
+      "ahead_raw_avg": 0.41473856568336487,
+      "imm_avg": 0.8550288081169128,
+      "w_loss_avg": 0.10889840126037598
+     },
+     "alpha 0": {
+      "average_loss": 1.2697688341140747,
+      "ahead_avg": 0.4147391617298126,
+      "ahead_raw_avg": 0.41473856568336487,
+      "imm_avg": 0.8550288081169128,
+      "w_loss_avg": 0.10889840126037598
+     }
+    },
+    "updates": 6,
+    "finite": true,
+    "ok": true
+   },
+   "c_same_batches": {
+    "same_batches": true,
+    "first_update_plain_equal_bitwise": true,
+    "ok": true
+   },
+   "ok": true,
+   "seconds": 34
+  },
+  "K2": {
+   "cooldown_users": 8000,
+   "cooldown_equals_final_train": true,
+   "gate_train_in_final_train": true,
+   "set_732": 723,
+   "decisive": 765,
+   "sealed": 500,
+   "cooldown_and_732": 0,
+   "cooldown_and_decisive": 0,
+   "cooldown_and_sealed": 0,
+   "gate_and_732": 0,
+   "gate_and_decisive": 0,
+   "gate_and_sealed": 0,
+   "732_and_sealed": 0,
+   "decisive_and_sealed": 0,
+   "smoke_users_and_sealed": 0,
+   "smoke_training_user_6810_in_gate": true,
+   "decisive_sha256": "3edad607634df5a54c89224ae50fca3687437a0a3018df7c22dd7f7b79ee7c5f",
+   "ok": true,
+   "seconds": 0
+  },
+  "K3": {
+   "ok": true,
+   "732_ref": {
+    "users": 723,
+    "instant": -0.135,
+    "instant_ci": [
+     -0.171,
+     -0.1023
+    ],
+    "curve": -0.0101,
+    "curve_ci": [
+     -0.0397,
+     0.0189
+    ]
+   },
+   "decisive_ref": {
+    "instant": -0.1211,
+    "curve": -0.0011
+   },
+   "732_t24": {
+    "instant": -0.1325,
+    "curve": -0.0066
+   },
+   "expected (SM197 RESULT.md)": "732 REF instant -0.135% [-0.171, -0.102], curve -0.010%; decisive -0.121% / -0.001%; T24 -0.133% / -0.007%",
+   "seconds": 1
+  }
+ },
+ "all_ok": true,
+ "seconds": 35
+}
