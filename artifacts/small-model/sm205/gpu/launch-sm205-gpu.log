@@ -1,0 +1,50 @@
+[sm205 12-06 08:05:49] launch (DRYRUN=0, BUDGET_TOTAL=1300)
+{"folders": {"sm205-io-ctlcheck": {"arm": "io-ctlcheck", "pass": 1, "tree": "C:\\Users\\jonat\\workspace\\wt\\sm179-run", "teacher": "both", "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm185-io-ses-p1/start/master.pth"}, "sm205-io-lo-p1": {"arm": "io-lo", "pass": 1, "tree": "C:\\Users\\jonat\\workspace\\wt\\sm179-run", "teacher": false, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm205-io-lo-p1/start/master.pth"}}, "ok": true, "problems": [], "warnings": []}
+[sm205 12-06 08:05:50] commit 24a4a6ca, run trees cd220759 / 7b7a86c7, GPU minutes so far 0, budget 1300
+[sm205 12-06 08:05:50] ticket: trainer smoke of sm205-io-lo-p1 (2 users x 512 reviews, scratch copy) (expected 8 min)
+[sm205 12-06 08:06:02] exit 0: trainer smoke of sm205-io-lo-p1 (2 users x 512 reviews, scratch copy)
+[sm205 12-06 08:06:03] trainer smoke sm205-io-lo-p1: {"smoke": "sm205-io-lo-p1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 11.5}
+[sm205 12-06 08:06:03] train: sm205-io-ctlcheck in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~30 min, until users-00400)
+[sm205 12-06 08:25:08] snapshot stop of sm205-io-ctlcheck (reached users-00400)
+[sm205 12-06 08:25:39] exit 1: train sm205-io-ctlcheck
+{"g1_ok": true, "arm": "io", "problems": []}
+[sm205 12-06 08:25:41] control reproduction (io, G1, wt/sm179-run): pass
+[sm205 12-06 08:25:41] ticket: GPU smoke (the scorer reproduces the control's committed rows at REF and F6) (expected 15 min)
+[sm205 12-06 08:26:41] exit 0: GPU smoke (the scorer reproduces the control's committed rows at REF and F6)
+[sm205 12-06 08:26:41] smoke: [sm205 12-06 08:26:41] exit 0: GPU smoke (the scorer reproduces the control's committed rows at REF and F6)
+{"folders": {"sm205-io-ctlcheck": {"arm": "io-ctlcheck", "pass": 1, "tree": "C:\\Users\\jonat\\workspace\\wt\\sm179-run", "teacher": "both", "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm185-io-ses-p1/start/master.pth"}, "sm205-io-lo-p1": {"arm": "io-lo", "pass": 1, "tree": "C:\\Users\\jonat\\workspace\\wt\\sm179-run", "teacher": false, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm205-io-lo-p1/start/master.pth"}}, "ok": true, "problems": [], "warnings": []}
+[sm205 12-06 08:26:42] train: sm205-io-lo-p1 in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~360 min)
+[sm205 12-06 14:02:42] exit 0: train sm205-io-lo-p1
+[sm205 12-06 14:02:42] sm205-io-lo-p1 complete: 581,942,724 reviews, 335.7 min, 28,892 reviews/s, peak allocated 7,441 MiB, update offset end 794808, teacher in result False
+[sm205-prepare] p2 C:\Users\jonat\workspace\wt\sm179-run\artifacts\small-model\sm205-io-lo-p2: 8,000 users, 581,942,724 reviews, from sm205-io-lo-p1 master d38eae0cd640, update offset 794808, lr_resume {"total_reviews": 1163885448, "reviews_offset": 581942724}
+{"folders": {"sm205-io-ctlcheck": {"arm": "io-ctlcheck", "pass": 1, "tree": "C:\\Users\\jonat\\workspace\\wt\\sm179-run", "teacher": "both", "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm185-io-ses-p1/start/master.pth"}, "sm205-io-lo-p1": {"arm": "io-lo", "pass": 1, "tree": "C:\\Users\\jonat\\workspace\\wt\\sm179-run", "teacher": false, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm205-io-lo-p1/start/master.pth"}, "sm205-io-lo-p2": {"arm": "io-lo", "pass": 2, "tree": "C:\\Users\\jonat\\workspace\\wt\\sm179-run", "teacher": false, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm205-io-lo-p1/expertium/E89-F65e-F77a/master.pth"}}, "ok": true, "problems": [], "warnings": []}
+[sm205 12-06 14:02:43] train: sm205-io-lo-p2 in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~360 min)
+[sm205 12-06 19:39:13] exit 0: train sm205-io-lo-p2
+[sm205 12-06 19:39:13] sm205-io-lo-p2 complete: 581,942,724 reviews, 336.2 min, 28,853 reviews/s, peak allocated 7,452 MiB, update offset end 816886, teacher in result False
+[sm205 12-06 19:39:13] ticket: scoring io-lo at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 18 min)
+[sm205 12-06 19:51:04] exit 0: scoring io-lo at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm205 12-06 19:51:05] io-lo w8+s8hx8 (732): 722 users scored (target 723)
+[sm205 12-06 19:51:05] ticket: scoring io-lo at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 18 min)
+[sm205 12-06 19:51:38] exit 0: scoring io-lo at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92
+[sm205 12-06 19:51:38] io-lo w8+s8hx8 (732): 723 users scored (target 723)
+[sm205 12-06 19:51:38] ticket: scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 24 min)
+[sm205 12-06 20:08:04] exit 0: scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm205 12-06 20:08:04] io-lo w8+s8hx8 (decisive): 760 users scored (target 765)
+[sm205 12-06 20:08:04] ticket: scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 24 min)
+[sm205 12-06 20:08:45] exit 0: scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm205 12-06 20:08:45] io-lo w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm205 12-06 20:08:46] ticket: scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92 (expected 24 min)
+[sm205 12-06 20:09:15] exit 0: scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92
+[sm205 12-06 20:09:16] io-lo w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm205 12-06 20:09:16] ticket: scoring io-lo at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 22 min)
+[sm205 12-06 20:24:58] exit 0: scoring io-lo at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm205 12-06 20:24:59] io-lo w8+lr2.16.4q6x8 (732): 722 users scored (target 723)
+[sm205 12-06 20:24:59] ticket: scoring io-lo at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 22 min)
+[sm205 12-06 20:25:33] exit 0: scoring io-lo at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92
+[sm205 12-06 20:25:33] io-lo w8+lr2.16.4q6x8 (732): 723 users scored (target 723)
+[sm205 12-06 20:25:35] SM205 scored: **S: Small Instant-Only with session inputs, labels-only cool-down (SM205) vs Small Instant-Only with session inputs (SM185), teacher cool-down: GO**
+[sm205 12-06 20:25:35] first seed done; GPU minutes so far 740
+[sm205 12-06 20:25:36] near-bar check exit 1 (0 = a second seed due, 1 = none, 2 = pending): SECOND_SEED=
+[sm205 12-06 20:25:39] report exit 0 (0 decided, 2 pending): **S: Small Instant-Only with session inputs, labels-only cool-down (SM205) vs Small Instant-Only with session inputs (SM185), teacher cool-down: GO** 
+[sm205 12-06 20:25:39] GPU minutes used: 740
+[sm205 12-06 20:25:39] SM205 DONE

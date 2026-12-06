@@ -8,20 +8,7 @@ Run trees (do not edit `scripts/`, `expertium/` or `rwkv/` of either while the l
 
 ## Status
 
-- **RUNNING.** Launcher `launch-sm205-gpu.sh` LAUNCHED Sun 12-06 08:05:48 (detached, WMI hidden, WMI pid 1348; launch commit `24a4a6ca`). Before launch `factory_idle_check.py` said IDLE and no other launcher was alive.
-- **Arm** (`io-lo`): Small Instant-Only with session inputs, SM185's two-pass cool-down without the teacher (the show-time instant-only big model (SM99)), hard labels only, against the committed Small Instant-Only with session inputs (SM185) (`sm185-io-ses-p2`, sha256 `aa6e61ce...`).
-- **Report only:** against the next-family Small Instant-Only, Small Instant-Only with session inputs + one extra pass (SM185, SM197; `sm197sio`, sha256 `d4cdf423...`).
-- **Big Instant-Only with session inputs (SM188): not run.** It needs about 1,800 GPU minutes on its own (two 410-430 minute epochs, and a retrained control because its epoch 1 was resumed twice), beyond the 1,300 budget (design.md).
-- **Rule:** free change. The instant change must be at most -0.02% with the CI upper bound below 0 on the 732 set at REF, the 732 set at F6 (`w8+lr2.16.4q6x8`, the Small's shipped format) and the decisive users at REF.
-- **CPU proofs P0, P1, P2, P4, P5:** `check-cpu-sm205.json` ALL OK (79 s).
-  - The control-check folder reproduces SM185's own pass-1 updates bit for bit (loss, terms, gradients).
-  - The arm's loss is the hard-label loss bit for bit; the curve terms carry weight 0.
-  - The users are clean against `tiers.json`.
-  - The report selftest reproduces SM197's and SM185's committed numbers.
-- **Trainer smoke PASSED** 08:06 (`sm205-io-lo-p1`, 2 users x 512 reviews, 12 s).
-- **G1 PASSED** 08:25 (`gpu/check-ctl-io-sm205.json`, 19.6 GPU min): `wt/sm179-run` retrained SM185's Small Instant-Only teacher cool-down to its 400-user snapshot bit for bit (1,189 updates, all 420 master and 736 optimizer tensors, and the per-update log equal). So the committed SM185 Instant-Only model is what a matched retrain gives.
-- **Scorer smoke PASSED** 08:26 (`gpu/check-gpu-sm205.json`). S2 reproduced SM185 Instant-Only's committed rows exactly (max difference 0.0) on the 732 set at REF and F6 and on the decisive users at REF. S3 (report only) reproduced `sm197sio`'s SM197 rows exactly at REF and F6 too.
-- **Pass 1** (`sm205-io-lo-p1`) started 08:26:42, about 30,000 reviews/s in its first seconds. GPU minutes so far: 20.8.
+- **DONE** (launcher `SM205 DONE` 12-06 20:25, report exit 0). Verdict **GO**: instant -0.2529% [-0.3041, -0.2083] on the 732 set at REF, -0.2528% [-0.3037, -0.2071] at F6, -0.2364% [-0.3052, -0.1865] on the decisive users at REF, against the Small Instant-Only with session inputs (SM185). Report only: -0.067% against `sm197sio`. G1 passed. GPU minutes 739.7. See `RESULT.md`.
 
 ## Log and outputs
 
