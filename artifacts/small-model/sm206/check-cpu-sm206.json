@@ -1,0 +1,260 @@
+{
+ "Z0": {
+  "sm206_run_head": "b4522fe9",
+  "sm206_run_changed_vs_05c20ad5": [
+   "scripts/small_model_heldout.py"
+  ],
+  "sm187_run_head": "05c20ad5",
+  "sm187_run_dirty": "",
+  "checkpoints": {
+   "sm187": {
+    "path": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm187-big-ses/expertium/big-showtime/master.pth",
+    "sha256_ok": true
+   },
+   "sm188": {
+    "path": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm188-big-ses-e2/expertium/big-inst/master.pth",
+    "sha256_ok": true
+   }
+  },
+  "fork_next_family_sha256": {
+   "sm187": true,
+   "sm188": true
+  },
+  "ok": true
+ },
+ "Z1": {
+  "ok": true,
+  "sm187": {
+   "exit": [
+    0,
+    0
+   ],
+   "seconds": [
+    12,
+    13
+   ],
+   "users": [
+    2388,
+    4676
+   ],
+   "rows_equal_except_timing": true,
+   "inputs_equal_bitwise": true,
+   "input_shapes": [
+    [
+     5781,
+     98
+    ],
+    [
+     6554,
+     98
+    ]
+   ],
+   "instant_logloss": {
+    "2388": 0.070887,
+    "4676": 0.038367
+   }
+  },
+  "sm188": {
+   "exit": [
+    0,
+    0
+   ],
+   "seconds": [
+    11,
+    11
+   ],
+   "users": [
+    2388,
+    4676
+   ],
+   "rows_equal_except_timing": true,
+   "inputs_equal_bitwise": true,
+   "input_shapes": [
+    [
+     5781,
+     98
+    ],
+    [
+     6554,
+     98
+    ]
+   ],
+   "instant_logloss": {
+    "2388": 0.069808,
+    "4676": 0.038062
+   }
+  }
+ },
+ "Z2": {
+  "ok": true,
+  "sm187": {
+   "exit": 0,
+   "seconds": 11,
+   "per_user": {
+    "2388": {
+     "columns_changed": [
+      22
+     ],
+     "zero_col22_all_zero": true,
+     "unset_col22_nonzero_rows": 3310,
+     "rows": 5781,
+     "unset_col22_nonzero_on_query_rows": 0,
+     "query_rows": 2096,
+     "unset_col22_values": [
+      -2.0,
+      -1.0,
+      0.0,
+      1.0
+     ],
+     "other_columns_equal": true
+    },
+    "4676": {
+     "columns_changed": [
+      22
+     ],
+     "zero_col22_all_zero": true,
+     "unset_col22_nonzero_rows": 2316,
+     "rows": 6554,
+     "unset_col22_nonzero_on_query_rows": 0,
+     "query_rows": 2838,
+     "unset_col22_values": [
+      -2.0,
+      -1.0,
+      0.0,
+      1.0
+     ],
+     "other_columns_equal": true
+    }
+   },
+   "rows_zero_inputs": {
+    "2388": [
+     22
+    ],
+    "4676": [
+     22
+    ]
+   },
+   "benchmark_logloss_unset_vs_zero22": {
+    "2388": {
+     "instant": [
+      0.070887,
+      0.07535
+     ],
+     "curve": [
+      0.129306,
+      0.153093
+     ]
+    },
+    "4676": {
+     "instant": [
+      0.038367,
+      0.040385
+     ],
+     "curve": [
+      0.054454,
+      0.051532
+     ]
+    }
+   },
+   "ok": true
+  },
+  "sm188": {
+   "exit": 0,
+   "seconds": 11,
+   "per_user": {
+    "2388": {
+     "columns_changed": [
+      22
+     ],
+     "zero_col22_all_zero": true,
+     "unset_col22_nonzero_rows": 3310,
+     "rows": 5781,
+     "unset_col22_nonzero_on_query_rows": 0,
+     "query_rows": 2096,
+     "unset_col22_values": [
+      -2.0,
+      -1.0,
+      0.0,
+      1.0
+     ],
+     "other_columns_equal": true
+    },
+    "4676": {
+     "columns_changed": [
+      22
+     ],
+     "zero_col22_all_zero": true,
+     "unset_col22_nonzero_rows": 2316,
+     "rows": 6554,
+     "unset_col22_nonzero_on_query_rows": 0,
+     "query_rows": 2838,
+     "unset_col22_values": [
+      -2.0,
+      -1.0,
+      0.0,
+      1.0
+     ],
+     "other_columns_equal": true
+    }
+   },
+   "rows_zero_inputs": {
+    "2388": [
+     22
+    ],
+    "4676": [
+     22
+    ]
+   },
+   "benchmark_logloss_unset_vs_zero22": {
+    "2388": {
+     "instant": [
+      0.069808,
+      0.075052
+     ],
+     "curve": [
+      0.12794,
+      0.160778
+     ]
+    },
+    "4676": {
+     "instant": [
+      0.038062,
+      0.041853
+     ],
+     "curve": [
+      0.061647,
+      0.064257
+     ]
+    }
+   },
+   "ok": true
+  }
+ },
+ "Z3": {
+  "ok": true,
+  "sm187_vs_sm91s2": {
+   "users": 716,
+   "instant": {
+    "pct": -0.6097,
+    "ci": [
+     -0.7386,
+     -0.4958
+    ]
+   },
+   "curve": -0.0185
+  },
+  "sm188_vs_sm99": {
+   "users": 716,
+   "instant": {
+    "pct": -0.7846,
+    "ci": [
+     -0.9513,
+     -0.6389
+    ]
+   }
+  },
+  "expected": "SM187 RESULT.md: -0.610% [-0.739, -0.496] instant, -0.018% curve; SM188 (D-1201-01): -0.785% [-0.951, -0.639] instant; 716 users each"
+ },
+ "all_ok": true,
+ "seconds": 69
+}
