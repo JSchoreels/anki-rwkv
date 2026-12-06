@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-06T21:08:28+01:00",
- "updated": "2026-12-06 21:08",
- "material": "a1ef9875aca0ef26",
+ "generated_at": "2026-12-06T21:12:36+01:00",
+ "updated": "2026-12-06 21:12",
+ "material": "1989b110700140c2",
  "summary": "running 002321",
  "headline": [
   {
@@ -515,7 +515,7 @@
    "track": "small model",
    "ticket": "002321-sm207",
    "started": "21:07",
-   "elapsed": "0:00",
+   "elapsed": "0:04",
    "progress": null,
    "eta": "~01:20"
   }
@@ -751,7 +751,7 @@
    "kind": "gpu",
    "minutes": 45,
    "what": "Does Big read the review type (SM206): Small and Tiny zero the review-type input (learning, review, relearning, filtered); Big with session inputs (SM187) and Big Instant-Only with session inputs (SM188) still read it after each answer. Scores both with that input zeroed at evaluation only, vs their committed rows (716 users of the 732 set, REF)",
-   "when": "Designed and proven on CPU; launcher waiting for SM205; done about 21:30-22:00 Sun 12-06 (about 45 GPU minutes)",
+   "when": "Ran 20:28 to 21:05 Sun 12-06 (37 GPU minutes): Big relies heavily on it",
    "decides": "Report only: how much Big relies on the review type today. A small reliance would justify a Big cool-down with the input removed, so all sizes behave the same in every app",
    "state": "done",
    "started_at": "2026-12-06T20:27:57+01:00",
@@ -4430,6 +4430,61 @@
   }
  ],
  "results": [
+  {
+   "date": "12-06",
+   "kind": "gpu",
+   "id": "SM206",
+   "track": "big model",
+   "name": "Does Big read the review type (SM206): Big with session inputs (SM187) and Big Instant-Only with session inputs (SM188) scored with the review-type input (learning, review, relearning, filtered) zeroed at evaluation only, vs unchanged",
+   "eval": "GPU, 37 minutes; 716 users of the 732 set at REF (the 7 longest never fit Big); paired user bootstrap 95%; report only",
+   "fork": "Nothing changed",
+   "takeaway": "<strong>Big relies heavily on the review type in its after-answer updates.</strong> With it zeroed, Big with session inputs gets 3.0% worse on instant and 6.9% on curve, and Big Instant-Only 3.3% on instant, with almost every user worse. This overstates the cost of removing it: zero is the code of an ordinary review, so the check tells Big that every answer, learning and relearning steps included, was a normal review. Small and Tiny, trained without it, show the information is mostly recoverable from intervals and grades; only a Big cool-down with the input removed can measure the real cost.",
+   "inputs": "show-time",
+   "started_at": "2026-12-06T20:28+01:00",
+   "ended_at": "2026-12-06T21:05+01:00",
+   "gpu_minutes": 37,
+   "detail": {
+    "verdict": "Report only. Branch sm206 (RESULT.md, 628b6604).",
+    "table": {
+     "head": [
+      "Model",
+      "Head",
+      "Change with input zeroed [95% CI]",
+      "Better / worse users"
+     ],
+     "rows": [
+      [
+       "Big with session inputs (SM187)",
+       "instant",
+       "+3.03% [+2.86, +3.21]",
+       "5 / 711"
+      ],
+      [
+       "Big with session inputs (SM187)",
+       "curve",
+       "+6.90% [+6.25, +7.65]",
+       "25 / 691"
+      ],
+      [
+       "Big Instant-Only with session inputs (SM188)",
+       "instant",
+       "+3.28% [+3.09, +3.47]",
+       "4 / 712"
+      ],
+      [
+       "Big Instant-Only with session inputs (SM188)",
+       "curve (report only)",
+       "+4.91% [+4.43, +5.45]",
+       "16 / 700"
+      ]
+     ]
+    },
+    "notes": [
+     "Scaled review type: &minus;2 first answer, &minus;1 learning, 0 review, +1 relearning, +2 and up filtered.",
+     "The prediction row never sees the review type in any size; only Big&rsquo;s after-answer updates read it."
+    ]
+   }
+  },
   {
    "date": "12-06",
    "kind": "gpu",

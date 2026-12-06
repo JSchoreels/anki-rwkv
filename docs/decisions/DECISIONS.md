@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-06
 
+- **Agent** - Does Big read the review type (SM206), report only: yes, heavily (zeroing it at evaluation costs +3.0%
+  instant / +6.9% curve on Big, but zero means "ordinary review", so this overstates a retrain). A Big cool-down
+  without the input (SM208) is proposed after SM207; yours to confirm.
 - **Agent** - Labels-only cool-down for the Small Instant-Only (SM205): go, instant -0.25% vs SM185 and -0.07% vs the
   next-family `sm197sio`, which it replaces. Both Instant-Only models (SM204, SM205) now go to the fork together.
 - **Agent** - The teacher only where it helps (SM204, from issue #2): go for the Tiny Instant-Only cooled down without
