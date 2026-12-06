@@ -6,7 +6,7 @@ Scorer tree: `C:/Users/jonat/workspace/wt/sm206-run` (branch `sm206-run`, `b4522
 
 ## Status
 
-- **WAITING** since Sun 12-06 about 12:15. The launcher is detached and waits for `SM205 DONE|STOP` in `C:/Users/jonat/workspace/wt/sm205/artifacts/small-model/sm205/gpu/launch-sm205-gpu.log`, then for `sm206_wait.py idle` = IDLE.
+- **DONE** 12-06 21:05 (`SM206 DONE`, report Status complete, 716 users, GPU minutes 37.2). Result in `RESULT.md`. The SM207 launcher may start.
 - **CPU proofs:** `check-cpu-sm206.json` ALL OK (Z0-Z3).
 - **The SM207 launcher** (branch `sm207`) waits for this launcher's `SM206 DONE|STOP`.
 
