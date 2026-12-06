@@ -693,6 +693,14 @@ def main():
     sm71_fields = {**({"deleted_cards": args.deleted_cards} if args.deleted_cards != "keep" else {}),
                    **({"seed_offset": args.seed_offset} if args.seed_offset else {}),
                    **({"inputs": args.inputs} if args.inputs != "normal" else {})}
+    # SM206: SM206_ZERO_INPUTS="22" (comma list of model input columns) sets those columns of the prepared batch's
+    # `start` (every row; the model's first Linear reads it) to 0 at evaluation only, on a copy; rows get the field
+    # "zero_inputs". Unset or empty = as before (no copy, no field).
+    zero_inputs = [int(i) for i in os.environ.get("SM206_ZERO_INPUTS", "").split(",") if i.strip()]
+    if zero_inputs:
+        if args.start_of_day or args.window:
+            raise SystemExit("SM206_ZERO_INPUTS: full-history scoring without --start-of-day only")
+        sm71_fields["zero_inputs"] = zero_inputs
     loader = torch.utils.data.DataLoader(dataset, batch_size=1,
                                          num_workers=args.workers, collate_fn=first,
                                          prefetch_factor=1 if args.workers else None)
@@ -706,6 +714,11 @@ def main():
         if isinstance(batch, tuple):   # SM81 --start-of-day: (normal, start of day)
             batch, sod_batch = batch
         gpu_batch = batch.to(device)
+        if zero_inputs:   # SM206: the zeroed columns on a copy (the loader's batch stays unchanged)
+            if max(zero_inputs) >= gpu_batch.start.size(-1) or min(zero_inputs) < 0:
+                raise SystemExit(f"SM206_ZERO_INPUTS {zero_inputs}: outside the {gpu_batch.start.size(-1)} input columns")
+            gpu_batch.start = gpu_batch.start.clone().index_fill_(
+                -1, torch.tensor(zero_inputs, dtype=torch.long, device=gpu_batch.start.device), 0.0)
         prior = card_prior_answers(cc.data_path(run), user) if prior_edges is not None else None
         for label in grid:
             if label in done.get(user, set()):
