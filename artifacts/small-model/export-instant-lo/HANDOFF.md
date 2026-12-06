@@ -57,7 +57,11 @@ launcher waits for the GPU and runs all of it.
 3. **SM200 CPU proof** on both models: `artifacts/small-model/sm200lo/check-cpu-sm200lo.json`, 18 checks PASS
    (C0-C10, 111 s).
 4. **Tiny ensemble weight fit** (CPU): `artifacts/small-model/export-instant-lo/ens/run_wfit_cpu.sh` (data in
-   `rc-instant-lo/work/ens/`): RESULT LINE BELOW (filled when the fit ended).
+   `rc-instant-lo/work/ens/`, done 21:2x Sun): **w = 0.70** (probability average 0.70) for (`sm197tth`,
+   `sm204tio`) on the 100 training users (4,050,530 reviews), -0.091% instant LogLoss vs the Instant-Only model alone
+   on those users (the sm189tio pair: 0.72, -0.066%); dumps match rows within 4.9e-7. `ens/wfit-T24.json`,
+   `ens/fit.out`. The 732-set go check (SM160 rule) is the launcher's GPU ticket; the fork gets the weight only if it
+   is valid and go.
 
 ## Waiting for the GPU (running, detached)
 

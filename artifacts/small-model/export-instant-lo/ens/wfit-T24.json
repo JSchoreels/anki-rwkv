@@ -1,0 +1,35 @@
+{
+ "label": "T24",
+ "variant": "w8+lr2.16.4q8x8@e2s-query",
+ "rule": "grid w = 0.00..1.00 step 0.01, minimum summed per-review LogLoss on the training users (users-wfit.json); logit average decides, probability average reported",
+ "sizes": {
+  "Tiny": {
+   "w_logit": 0.7,
+   "w_prob": 0.7,
+   "users": 100,
+   "reviews": 4050530,
+   "train_pct_vs_io": {
+    "logit_fit": -0.09146461786161408,
+    "prob_fit": -0.09052848640962452,
+    "logit_half": -0.05347417471555094,
+    "th_alone": 0.3937887684083208
+   },
+   "train_curve_logit_pct_vs_io": [
+    0.39379,
+    0.2635,
+    0.1538,
+    0.06451,
+    -0.00453,
+    -0.05347,
+    -0.08242,
+    -0.09146,
+    -0.0807,
+    -0.05019,
+    0.0
+   ],
+   "missing_dump": [],
+   "nonfinite": [],
+   "max_dump_vs_row": 4.949304038825986e-07
+  }
+ }
+}
