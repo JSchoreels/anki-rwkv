@@ -1,0 +1,242 @@
+{
+ "checks": {
+  "P0": {
+   "trees": {
+    "sm179-run": {
+     "head": "cd220759",
+     "dirty": "",
+     "want": "cd220759"
+    },
+    "sm195-run": {
+     "head": "7b7a86c7",
+     "dirty": "",
+     "want": "7b7a86c7"
+    }
+   },
+   "sm185_passes_resumed": {
+    "sm185-io-ses-p1": false,
+    "sm185-io-ses-p2": false
+   },
+   "pair": {
+    "folders": {
+     "sm205-io-ctlcheck": {
+      "arm": "io-ctlcheck",
+      "pass": 1,
+      "tree": "C:\\Users\\jonat\\workspace\\wt\\sm179-run",
+      "teacher": "both",
+      "seed": 2025,
+      "users": 8000,
+      "reviews": 581942724,
+      "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm185-io-ses-p1/start/master.pth"
+     },
+     "sm205-io-lo-p1": {
+      "arm": "io-lo",
+      "pass": 1,
+      "tree": "C:\\Users\\jonat\\workspace\\wt\\sm179-run",
+      "teacher": false,
+      "seed": 2025,
+      "users": 8000,
+      "reviews": 581942724,
+      "start": "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm205-io-lo-p1/start/master.pth"
+     }
+    },
+    "ok": true,
+    "problems": [],
+    "warnings": []
+   },
+   "ok": true,
+   "seconds": 0
+  },
+  "P1": {
+   "updates": [
+    6,
+    6
+   ],
+   "differing_updates": [],
+   "teacher_describe_equal": true,
+   "teacher": {
+    "teacher": "C:\\Users\\jonat\\workspace\\wt\\sm99\\artifacts\\small-model\\sm99-big-inst-e2\\expertium\\big-inst\\master.pth",
+    "teacher_sha256": "c49e45d698194da033caa1231f598f875922a4a2a3e921714a3fd433d37e5768",
+    "teacher_parameters": null,
+    "alpha": 0.9,
+    "decay_alpha": 0.5,
+    "kd_source": "replay",
+    "replay": "C:\\Users\\jonat\\workspace\\anki-rwkv\\artifacts\\cache\\kd-replay\\sm99-big-inst-final8k-neighbour-e2s",
+    "replay_manifest_sha256": "db0d15a971ae78e5d2a75243d1df8d90bbb79a486a91b2c55e4be918c7d86150",
+    "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+   },
+   "fields_compared": [
+    "user",
+    "offset",
+    "reviews",
+    "seed",
+    "start_sha256",
+    "loss_hex",
+    "terms",
+    "plain",
+    "alpha0",
+    "both",
+    "grad_sha256",
+    "kd_alpha"
+   ],
+   "first_loss_hex": "0x1.b0f6a60000000p-1",
+   "grad_sha256_first": [
+    "d47dd962cf6c32b7",
+    "d47dd962cf6c32b7"
+   ],
+   "trainer_loss_equals_teacher_mix_bitwise": true,
+   "ok": true,
+   "seconds": 57
+  },
+  "P2": {
+   "a_labels_only": {
+    "teacher": null,
+    "no_teacher_every_update": true,
+    "loss_equals_plain_bitwise": true,
+    "terms_equal_plain": true,
+    "updates": 6,
+    "losses": [
+     0.845038,
+     0.610545,
+     0.597154,
+     0.679212,
+     1.172901,
+     0.072523
+    ],
+    "terms_first_update": {
+     "average_loss": 0.8450384140014648,
+     "ahead_avg": 0.45406222343444824,
+     "ahead_raw_avg": 0.4540618062019348,
+     "imm_avg": 0.8450384140014648,
+     "w_loss_avg": 0.03942118212580681
+    },
+    "finite": true,
+    "ok": true
+   },
+   "b_teacher": {
+    "teacher": {
+     "teacher": "C:\\Users\\jonat\\workspace\\wt\\sm99\\artifacts\\small-model\\sm99-big-inst-e2\\expertium\\big-inst\\master.pth",
+     "teacher_sha256": "c49e45d698194da033caa1231f598f875922a4a2a3e921714a3fd433d37e5768",
+     "teacher_parameters": null,
+     "alpha": 0.9,
+     "decay_alpha": 0.5,
+     "kd_source": "replay",
+     "replay": "C:\\Users\\jonat\\workspace\\anki-rwkv\\artifacts\\cache\\kd-replay\\sm99-big-inst-final8k-neighbour-e2s",
+     "replay_manifest_sha256": "db0d15a971ae78e5d2a75243d1df8d90bbb79a486a91b2c55e4be918c7d86150",
+     "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+    },
+    "teacher_every_update": true,
+    "kd_alpha": [
+     0.5
+    ],
+    "teacher_loss_minus_plain": [
+     0.000593,
+     0.047596,
+     -0.052162,
+     -0.031174,
+     -0.036674,
+     0.035832
+    ],
+    "alpha0_vs_plain_rel_max": 0.0,
+    "terms_first_update": {
+     "trainer (teacher mix)": {
+      "average_loss": 0.8456317782402039,
+      "ahead_avg": 0.39170482754707336,
+      "ahead_raw_avg": 0.3917049467563629,
+      "imm_avg": 0.8456317782402039,
+      "w_loss_avg": 0.03942118212580681
+     },
+     "plain (hard labels)": {
+      "average_loss": 0.8450384140014648,
+      "ahead_avg": 0.45406222343444824,
+      "ahead_raw_avg": 0.4540618062019348,
+      "imm_avg": 0.8450384140014648,
+      "w_loss_avg": 0.03942118212580681
+     },
+     "alpha 0": {
+      "average_loss": 0.8450384140014648,
+      "ahead_avg": 0.45406222343444824,
+      "ahead_raw_avg": 0.4540618062019348,
+      "imm_avg": 0.8450384140014648,
+      "w_loss_avg": 0.03942118212580681
+     }
+    },
+    "updates": 6,
+    "finite": true,
+    "ok": true
+   },
+   "c_same_batches": {
+    "same_batches": true,
+    "first_update_plain_equal_bitwise": true,
+    "ok": true
+   },
+   "d_instant_only_loss": {
+    "curve_loss_weight": 0.0,
+    "max_abs_loss_minus_instant_term": 0.0,
+    "ok": true
+   },
+   "ok": true,
+   "seconds": 21
+  },
+  "P4": {
+   "set_732": 723,
+   "decisive": 765,
+   "sealed": 500,
+   "decisive_sha256": "3edad607634df5a54c89224ae50fca3687437a0a3018df7c22dd7f7b79ee7c5f",
+   "732_and_sealed": 0,
+   "decisive_and_sealed": 0,
+   "proof_smoke_users_and_sealed": 0,
+   "proof_users_in_final_train": true,
+   "sm205-io-lo-p1": {
+    "users": 8000,
+    "equals_final_train": true,
+    "and_732": 0,
+    "and_decisive": 0,
+    "and_sealed": 0
+   },
+   "ok": true,
+   "seconds": 0
+  },
+  "P5": {
+   "ok": true,
+   "sm197sio_vs_sm185io": {
+    "732_ref": {
+     "users": 723,
+     "instant": -0.1856,
+     "ci": [
+      -0.2238,
+      -0.1549
+     ]
+    },
+    "732_f6": {
+     "users": 723,
+     "instant": -0.1853,
+     "ci": [
+      -0.223,
+      -0.1541
+     ]
+    },
+    "decisive_ref": {
+     "users": 761,
+     "instant": -0.1683,
+     "ci": [
+      -0.206,
+      -0.139
+     ]
+    }
+   },
+   "sm185io_vs_sm185ioctl_732_ref": {
+    "users": 723,
+    "instant": -0.6194,
+    "instant_ci": [
+     -0.7431,
+     -0.5054
+    ]
+   },
+   "expected": "SM197 RESULT.md (Small Instant-Only + one extra pass): -0.186% [-0.224, -0.155] 732 REF, -0.185% [-0.223, -0.154] 732 F6, -0.168% [-0.206, -0.139] decisive REF; SM185 RESULT.md (Instant-Only session arm vs matched control): -0.619% [-0.743, -0.505] 732 REF",
+   "seconds": 1
+  }
+ },
+ "all_ok": true,
+ "seconds": 79
+}
