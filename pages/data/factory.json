@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-06T08:29:07+01:00",
- "updated": "2026-12-06 08:29",
- "material": "d9372c1f6424aa56",
+ "generated_at": "2026-12-06T12:14:02+01:00",
+ "updated": "2026-12-06 12:14",
+ "material": "d1c90c71d7d7318f",
  "summary": "running 002305",
  "headline": [
   {
@@ -515,7 +515,7 @@
    "track": "small model",
    "ticket": "002305-sm205",
    "started": "08:26",
-   "elapsed": "0:02",
+   "elapsed": "3:47",
    "progress": null,
    "eta": "~14:26"
   }
@@ -745,6 +745,26 @@
   }
  ],
  "plan": [
+  {
+   "id": "SM206",
+   "track": "big model",
+   "kind": "gpu",
+   "minutes": 45,
+   "what": "Does Big read the review type (SM206): Small and Tiny zero the review-type input (learning, review, relearning, filtered); Big with session inputs (SM187) and Big Instant-Only with session inputs (SM188) still read it after each answer. Scores both with that input zeroed at evaluation only, vs their committed rows (716 users of the 732 set, REF)",
+   "when": "Designed and proven on CPU; launcher waiting for SM205; done about 21:30-22:00 Sun 12-06 (about 45 GPU minutes)",
+   "decides": "Report only: how much Big relies on the review type today. A small reliance would justify a Big cool-down with the input removed, so all sizes behave the same in every app",
+   "state": "planned"
+  },
+  {
+   "id": "SM207",
+   "track": "small model",
+   "kind": "gpu",
+   "minutes": 1150,
+   "what": "A teacher with session inputs (SM207), after SM203/SM204 and issue #2 (7huig): the Small and Tiny cool-downs were distilled from Big teachers without session inputs. Arm T: the six-layer Tiny two-head with session inputs (SM183&rsquo;s recipe) distilled from Big with session inputs (SM187), vs SM183; arm I2: the Tiny Instant-Only distilled from Big Instant-Only with session inputs (SM188), vs the no-teacher Tiny Instant-Only (SM204 arm I). New teacher targets for 8,000 users (about 11.7 GB), proven identical to the old ones with session inputs off",
+   "when": "Designed and proven on CPU; launcher waiting for SM205 and SM206; arm T scored about 08:00 Mon 12-07; done about 18:00 Mon (up to 07:00 Tue with second seeds; cap 1,980 GPU minutes)",
+   "decides": "Go per arm (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users; for arm T also curve no worse than +0.02% (CI upper bound +0.05%). A go would give the next family session-aware teachers",
+   "state": "planned"
+  },
   {
    "id": "SM205",
    "track": "small model",
