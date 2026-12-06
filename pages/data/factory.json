@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-06T08:27:10+01:00",
- "updated": "2026-12-06 08:27",
- "material": "5444a6386b0f14c9",
- "summary": "running 002305, finished 002304",
+ "generated_at": "2026-12-06T08:29:07+01:00",
+ "updated": "2026-12-06 08:29",
+ "material": "d9372c1f6424aa56",
+ "summary": "running 002305",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,17 +505,17 @@
  },
  "now": [
   {
-   "what": "Labels-only cool-down for the Small Instant-Only (SM205), after SM204 arm I: the cool-down of the Small Instant-Only model with session inputs (SM185) rerun without the teacher, vs the committed SM185 Instant-Only model (report only: the next-family Small Instant-Only); Big Instant-Only (SM188) only if it fits the budget",
+   "what": "Labels-only cool-down for the Small Instant-Only (SM205), after SM204 arm I: the cool-down of the Small Instant-Only model with session inputs (SM185) rerun without the teacher, vs the committed SM185 Instant-Only model (report only: the next-family Small Instant-Only). Retrain proven bit-identical to SM185 on its first 400 users. Big Instant-Only (SM188) left out: about 1,800 GPU minutes with a retrained control",
    "id": "SM205, ticket 002305",
    "kind": "gpu",
-   "decides": "Go (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and the shipped format and the decisive users; a go would change the next family&rsquo;s Small Instant-Only, exported together with the SM204 Tiny Instant-Only",
+   "decides": "Go (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and F6 (the Small&rsquo;s shipped format) and the decisive users; a go would change the next family&rsquo;s Small Instant-Only, exported together with the SM204 Tiny Instant-Only",
    "why": "",
    "job": "Labels-only cool-down for the Small Instant-Only (SM205): train sm205-io-lo-p1",
    "linked": true,
    "track": "small model",
    "ticket": "002305-sm205",
    "started": "08:26",
-   "elapsed": "0:00",
+   "elapsed": "0:02",
    "progress": null,
    "eta": "~14:26"
   }
@@ -749,15 +749,15 @@
    "id": "SM205",
    "track": "small model",
    "kind": "gpu",
-   "minutes": 900,
-   "what": "Labels-only cool-down for the Small Instant-Only (SM205), after SM204 arm I: the cool-down of the Small Instant-Only model with session inputs (SM185) rerun without the teacher, vs the committed SM185 Instant-Only model (report only: the next-family Small Instant-Only); Big Instant-Only (SM188) only if it fits the budget",
-   "when": "Design, CPU proofs and launch in progress Sun 12-06 morning",
-   "decides": "Go (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and the shipped format and the decisive users; a go would change the next family&rsquo;s Small Instant-Only, exported together with the SM204 Tiny Instant-Only",
+   "minutes": 760,
+   "what": "Labels-only cool-down for the Small Instant-Only (SM205), after SM204 arm I: the cool-down of the Small Instant-Only model with session inputs (SM185) rerun without the teacher, vs the committed SM185 Instant-Only model (report only: the next-family Small Instant-Only). Retrain proven bit-identical to SM185 on its first 400 users. Big Instant-Only (SM188) left out: about 1,800 GPU minutes with a retrained control",
+   "when": "Designed and proven on CPU, GPU smokes passed; started 08:06 Sun 12-06; done about 20:30-21:00 (about 13 GPU hours; cap 1,300 minutes, a second seed would not fit)",
+   "decides": "Go (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and F6 (the Small&rsquo;s shipped format) and the decisive users; a go would change the next family&rsquo;s Small Instant-Only, exported together with the SM204 Tiny Instant-Only",
    "state": "running",
+   "started_at": "2026-12-06T08:05:50+01:00",
    "started": "08:26",
    "ticket": "002305-sm205",
-   "started_at": "2026-12-06T08:05:50+01:00",
-   "ends_at": "2026-12-06T23:05:50+01:00"
+   "ends_at": "2026-12-06T20:45:50+01:00"
   },
   {
    "id": "SM204",
