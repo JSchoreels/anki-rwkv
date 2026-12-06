@@ -155,8 +155,26 @@ for _k, _name, _short, _kind, _arch, _two, _label, _master, _sha in (
     MODELS[_k] = {"name": _name, "short": _short, "kind": _kind, "arch": _arch, "package": None, "two_head": _two,
                   "label": _label, "master": Path(WTS + _master), "sha256": _sha, "existing": None, "extra_inputs": "session"}
 NEXT_FAMILY = ("sm197tth", "sm189tio", "sm195th", "sm197sio", "sm187", "sm188")
-ORDER = ("sm106", "sm98", "sm101", "sm99", "sm91s2", "sm92", "sm113", "sm115", "sm118", "sm130th", "sm130io") + NEXT_FAMILY
-RUN = "sm200"   # SM200 outputs (gate / result files); inputs (plan, priors, baselines) stay in HERE (SM117's)
+# export-instant-lo (the SM200 recipe re-fitted, D-1206-01 / D-1206-02): the two labels-only Instant-Only models that
+# replace sm189tio / sm197sio in the next family, same entries as SM200's (session inputs, existing None: their recorded
+# rows are REF rows of SM204 / SM205, reproduced by the GPU smoke R of artifacts/small-model/sm200lo/sm200lo_gpu_check.py).
+# Masters read only (the sm179-run tree), sha256 pinned (read 12-06 from the files; = rc-instant-lo manifests).
+for _k, _name, _short, _arch, _label, _master, _sha in (
+        ("sm204tio", "the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I)",
+         "Tiny Instant-Only (session, labels only)", "w64-c1-d2p1u1", "io-lo",
+         "sm179-run/artifacts/small-model/sm204-io-lo-p2/expertium/E89-F65e-F77a/master.pth",
+         "2e2d8b16d2c2b60b478714d0bbeb78dca5556c916bec90adb8a4d7da6b8ce080"),
+        ("sm205sio", "the Small Instant-Only model with session inputs cooled down without the teacher (SM205)",
+         "Small Instant-Only (session, labels only)", "w64", "io-lo",
+         "sm179-run/artifacts/small-model/sm205-io-lo-p2/expertium/E89-F65e-F77a/master.pth",
+         "27311904cfaf1418a7d024848c8ae6c51036b72ead9544661691f0e0d9b19487")):
+    MODELS[_k] = {"name": _name, "short": _short, "kind": "expertium", "arch": _arch, "package": None, "two_head": False,
+                  "label": _label, "master": Path(WTS + _master), "sha256": _sha, "existing": None, "extra_inputs": "session"}
+LABELS_ONLY = ("sm204tio", "sm205sio")
+ORDER = ("sm106", "sm98", "sm101", "sm99", "sm91s2", "sm92", "sm113", "sm115", "sm118", "sm130th", "sm130io") + NEXT_FAMILY     + LABELS_ONLY
+# SM200 outputs (gate / result files); inputs (plan, priors, baselines) stay in HERE (SM117's). export-instant-lo runs
+# with SM117_RUN=sm200lo (artifacts/small-model/sm200lo/).
+RUN = os.environ.get("SM117_RUN", "sm200")
 OUT = ROOT / f"artifacts/small-model/{RUN}"
 
 
@@ -1220,7 +1238,7 @@ def ci(d, nd=4, pct=False):
 def report(args):
     """All six: artifacts/small-model/sm117/sm117-result.{md,json} from the <key>-gate.json files."""
     res = {k: json.loads((OUT / f"{k}-gate.json").read_text()) for k in ORDER if (OUT / f"{k}-gate.json").exists()}
-    L = ["# Answer-time heads for the next family (SM200): result", "",
+    L = [os.environ.get("SM117_TITLE", "# Answer-time heads for the next family (SM200): result"), "",
          "An answer-time head (the answer-time head on richer frozen features (SM82c) recipe) trained alone on each frozen "
          "family model, on show-time inputs with same-day reviews included, then scored on the 732 set (722 users), "
          "show-time inputs, leak-free. Pre-registered rules: `design.md`. Answer time = front + back together, from the moment "

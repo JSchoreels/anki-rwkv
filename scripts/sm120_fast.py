@@ -60,6 +60,8 @@ HEAD_DIRS.update({k: Path(f"C:/Users/jonat/workspace/wt/sm119/artifacts/small-mo
 HEAD_DIRS.update({k: Path(f"C:/Users/jonat/workspace/wt/sm138/artifacts/small-model/sm138-{k}-head") for k in ("sm130th", "sm130io")})
 # SM200 (answer-time heads for the next family): the six heads trained in this tree (artifacts/small-model/sm200-<key>-head)
 HEAD_DIRS.update({k: Path(f"C:/Users/jonat/workspace/wt/sm200/artifacts/small-model/sm200-{k}-head") for k in h117.NEXT_FAMILY})
+# export-instant-lo (the SM200 recipe re-fitted on the two labels-only Instant-Only models): artifacts/small-model/sm200lo-<key>-head
+HEAD_DIRS.update({k: Path(f"C:/Users/jonat/workspace/wt/export-instant-lo/artifacts/small-model/sm200lo-{k}-head") for k in h117.LABELS_ONLY})
 SM117_ROWS = Path("C:/Users/jonat/workspace/wt/sm117/artifacts/small-model/sm117/gpu")
 
 
