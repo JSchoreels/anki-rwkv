@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-06T20:29:08+01:00",
+ "generated_at": "2026-12-06T20:29:48+01:00",
  "updated": "2026-12-06 20:29",
- "material": "ff788951c00cbea5",
- "summary": "running 002315, finished 002314",
+ "material": "89c800c6f46b0792",
+ "summary": "running 002315",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -515,7 +515,7 @@
    "track": "big model",
    "ticket": "002315-sm206",
    "started": "20:28",
-   "elapsed": "0:00",
+   "elapsed": "0:01",
    "progress": null,
    "eta": "~20:48"
   }
@@ -754,9 +754,9 @@
    "when": "Designed and proven on CPU; launcher waiting for SM205; done about 21:30-22:00 Sun 12-06 (about 45 GPU minutes)",
    "decides": "Report only: how much Big relies on the review type today. A small reliance would justify a Big cool-down with the input removed, so all sizes behave the same in every app",
    "state": "running",
+   "started_at": "2026-12-06T20:27:57+01:00",
    "started": "20:28",
    "ticket": "002315-sm206",
-   "started_at": "2026-12-06T20:27:57+01:00",
    "ends_at": "2026-12-06T21:12:57+01:00"
   },
   {
@@ -775,7 +775,7 @@
    "kind": "gpu",
    "minutes": 760,
    "what": "Labels-only cool-down for the Small Instant-Only (SM205), after SM204 arm I: the cool-down of the Small Instant-Only model with session inputs (SM185) rerun without the teacher, vs the committed SM185 Instant-Only model (report only: the next-family Small Instant-Only). Retrain proven bit-identical to SM185 on its first 400 users. Big Instant-Only (SM188) left out: about 1,800 GPU minutes with a retrained control",
-   "when": "Designed and proven on CPU, GPU smokes passed; started 08:06 Sun 12-06; done about 20:30-21:00 (about 13 GPU hours; cap 1,300 minutes, a second seed would not fit)",
+   "when": "Ran 08:06 to 20:25 Sun 12-06 (740 GPU minutes): go",
    "decides": "Go (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and F6 (the Small&rsquo;s shipped format) and the decisive users; a go would change the next family&rsquo;s Small Instant-Only, exported together with the SM204 Tiny Instant-Only",
    "state": "done",
    "started_at": "2026-12-06T08:05:50+01:00",
@@ -4425,6 +4425,69 @@
   }
  ],
  "results": [
+  {
+   "date": "12-06",
+   "kind": "gpu",
+   "id": "SM205",
+   "track": "small model",
+   "name": "Labels-only cool-down for the Small Instant-Only (SM205), from issue #2 (7huig): the cool-down of the Small Instant-Only model with session inputs (SM185) rerun without the teacher, vs the committed SM185 model",
+   "eval": "GPU, 12.3 hours; 732 set (723 users) at REF and F6, decisive users (761) at REF; paired user bootstrap 95%; free change: instant bar 0.02%",
+   "fork": "Nothing changed yet; the new Small Instant-Only candidate for the next family, exported together with the Tiny one (SM204)",
+   "takeaway": "<strong>Go: the Small Instant-Only is 0.25% better without the teacher, and 0.07% better than the next-family Small Instant-Only.</strong> Instant improves by 0.25% (CI &minus;0.30 to &minus;0.21) vs SM185 at REF and at the shipped F6 format, and by 0.24% on decisive users; 565 of 723 users improve. Against the next-family model with its extra pass (SM197) it is 0.067% better (CI &minus;0.086 to &minus;0.049), with one training pass fewer. Same pattern as the Tiny (SM204), slightly larger. Next: a teacher with session inputs (SM207).",
+   "inputs": "show-time",
+   "started_at": "2026-12-06T08:06+01:00",
+   "ended_at": "2026-12-06T20:25+01:00",
+   "gpu_minutes": 740,
+   "detail": {
+    "verdict": "Go on every set. Branch sm205.",
+    "table": {
+     "head": [
+      "Comparison",
+      "Set / format",
+      "Instant [95% CI]",
+      "Better / worse users"
+     ],
+     "rows": [
+      [
+       "No teacher vs SM185",
+       "732 set, REF",
+       "&minus;0.253% [&minus;0.304, &minus;0.208]",
+       "565 / 157"
+      ],
+      [
+       "No teacher vs SM185",
+       "732 set, F6",
+       "&minus;0.253% [&minus;0.304, &minus;0.207]",
+       "572 / 149"
+      ],
+      [
+       "No teacher vs SM185",
+       "Decisive users, REF",
+       "&minus;0.236% [&minus;0.305, &minus;0.187]",
+       "595 / 165"
+      ],
+      [
+       "No teacher vs next-family Small Instant-Only (SM197), report only",
+       "732 set, REF",
+       "&minus;0.067% [&minus;0.086, &minus;0.049]",
+       "&ndash;"
+      ],
+      [
+       "Same",
+       "Decisive users, REF",
+       "&minus;0.068% [&minus;0.103, &minus;0.043]",
+       "&ndash;"
+      ]
+     ]
+    },
+    "notes": [
+     "The retrain reproduced SM185&rsquo;s teacher-on run bit for bit on its first 400 users, so the committed SM185 model is a matched control.",
+     "Training speed unchanged: 1.003 to 1.006 times SM185&rsquo;s reviews/s (about 28,900 reviews/s).",
+     "No app cost: same architecture, size and state format.",
+     "Idea: issue #2 by 7huig."
+    ]
+   }
+  },
   {
    "date": "12-06",
    "kind": "gpu",

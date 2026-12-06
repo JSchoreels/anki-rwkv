@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1206-02 - SM205: Small Instant-Only without the teacher is a go; Instant-Only export starts (Agent)
+
+- **Finding:** SM185's two-pass cool-down of the Small Instant-Only with session inputs, rerun without the SM99
+  teacher (G1 bit-identical to SM185 on its first 400 users): instant -0.253% [-0.304, -0.208] (732 REF), -0.253%
+  (F6), -0.236% (decisive) vs SM185; report only vs the next-family Small Instant-Only (SM197 `sm197sio`): -0.067%
+  [-0.086, -0.049] (732 REF), -0.068% (F6, decisive). Training speed 1.003-1.006x; 740 GPU min.
+- **Decision:** go (free change, 0.02% bar, all three sets). It replaces `sm197sio` as the next family's Small
+  Instant-Only, as SM204 arm I replaces `sm189tio` for Tiny (D-1206-01).
+- **Export:** both Instant-Only models go to fork main together (models, answer-time heads, fixtures), then
+  rc-next-family and the kuma3 port; the answer-time heads must be re-fitted on the new checkpoints first.
+- **Undo:** keep `sm197sio` / `sm189tio`. Branch sm205.
+
 ### D-1206-01 - SM204: Instant-Only Tiny without the teacher is a go; teacher on the curve only is a no go; SM205 next (Agent)
 
 - **Finding:** arm I (SM183's cool-down of the six-layer Tiny Instant-Only with session inputs, rerun without the

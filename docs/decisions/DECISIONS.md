@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-06
 
+- **Agent** - Labels-only cool-down for the Small Instant-Only (SM205): go, instant -0.25% vs SM185 and -0.07% vs the
+  next-family `sm197sio`, which it replaces. Both Instant-Only models (SM204, SM205) now go to the fork together.
 - **Agent** - The teacher only where it helps (SM204, from issue #2): go for the Tiny Instant-Only cooled down without
   the teacher (instant -0.20% vs SM183, -0.05% vs the next-family `sm189tio`, which it replaces); no go for the
   two-head with the teacher on the curve only (curve +0.05%). Export waits for SM205 (same for the Small
