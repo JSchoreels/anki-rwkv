@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-06T20:08:34+01:00",
- "updated": "2026-12-06 20:08",
- "material": "e9bc7337115256da",
- "summary": "running 002310, finished 002309",
+ "generated_at": "2026-12-06T20:09:09+01:00",
+ "updated": "2026-12-06 20:09",
+ "material": "b613299e1392e058",
+ "summary": "running 002311, finished 002310",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,14 +506,14 @@
  "now": [
   {
    "what": "Labels-only cool-down for the Small Instant-Only (SM205), after SM204 arm I: the cool-down of the Small Instant-Only model with session inputs (SM185) rerun without the teacher, vs the committed SM185 Instant-Only model (report only: the next-family Small Instant-Only). Retrain proven bit-identical to SM185 on its first 400 users. Big Instant-Only (SM188) left out: about 1,800 GPU minutes with a retrained control",
-   "id": "SM205, ticket 002310",
+   "id": "SM205, ticket 002311",
    "kind": "gpu",
    "decides": "Go (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and F6 (the Small&rsquo;s shipped format) and the decisive users; a go would change the next family&rsquo;s Small Instant-Only, exported together with the SM204 Tiny Instant-Only",
    "why": "",
-   "job": "Labels-only cool-down for the Small Instant-Only (SM205): scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
+   "job": "Labels-only cool-down for the Small Instant-Only (SM205): scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92",
    "linked": true,
    "track": "small model",
-   "ticket": "002310-sm205",
+   "ticket": "002311-sm205",
    "started": "20:08",
    "elapsed": "0:00",
    "progress": null,
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002310-sm205",
+   "id": "SM205",
+   "what": "Labels-only cool-down for the Small Instant-Only (SM205): scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
+   "ended": "20:08",
+   "date": "12-06",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
    "ticket": "002309-sm205",
    "id": "SM205",
    "what": "Labels-only cool-down for the Small Instant-Only (SM205): scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
@@ -733,15 +742,6 @@
    "date": "12-06",
    "exit": 0,
    "ran": "5:35"
-  },
-  {
-   "ticket": "002304-sm205",
-   "id": "SM205",
-   "what": "Labels-only cool-down for the Small Instant-Only (SM205): GPU smoke (the scorer reproduces the control&#x27;s committed rows at REF and F6)",
-   "ended": "08:26",
-   "date": "12-06",
-   "exit": 0,
-   "ran": "0:01"
   }
  ],
  "plan": [
@@ -776,7 +776,7 @@
    "state": "running",
    "started_at": "2026-12-06T08:05:50+01:00",
    "started": "20:08",
-   "ticket": "002310-sm205",
+   "ticket": "002311-sm205",
    "ends_at": "2026-12-06T20:45:50+01:00"
   },
   {
