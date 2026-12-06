@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-06T12:14:02+01:00",
- "updated": "2026-12-06 12:14",
- "material": "d1c90c71d7d7318f",
- "summary": "running 002305",
+ "generated_at": "2026-12-06T14:03:02+01:00",
+ "updated": "2026-12-06 14:03",
+ "material": "918cf15af2ae29e7",
+ "summary": "running 002306, finished 002305",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Labels-only cool-down for the Small Instant-Only (SM205), after SM204 arm I: the cool-down of the Small Instant-Only model with session inputs (SM185) rerun without the teacher, vs the committed SM185 Instant-Only model (report only: the next-family Small Instant-Only). Retrain proven bit-identical to SM185 on its first 400 users. Big Instant-Only (SM188) left out: about 1,800 GPU minutes with a retrained control",
-   "id": "SM205, ticket 002305",
+   "id": "SM205, ticket 002306",
    "kind": "gpu",
    "decides": "Go (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and F6 (the Small&rsquo;s shipped format) and the decisive users; a go would change the next family&rsquo;s Small Instant-Only, exported together with the SM204 Tiny Instant-Only",
    "why": "",
-   "job": "Labels-only cool-down for the Small Instant-Only (SM205): train sm205-io-lo-p1",
+   "job": "Labels-only cool-down for the Small Instant-Only (SM205): train sm205-io-lo-p2",
    "linked": true,
    "track": "small model",
-   "ticket": "002305-sm205",
-   "started": "08:26",
-   "elapsed": "3:47",
+   "ticket": "002306-sm205",
+   "started": "14:02",
+   "elapsed": "0:00",
    "progress": null,
-   "eta": "~14:26"
+   "eta": "~20:02"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002305-sm205",
+   "id": "SM205",
+   "what": "Labels-only cool-down for the Small Instant-Only (SM205): train sm205-io-lo-p1",
+   "ended": "14:02",
+   "date": "12-06",
+   "exit": 0,
+   "ran": "5:35"
+  },
+  {
    "ticket": "002304-sm205",
    "id": "SM205",
    "what": "Labels-only cool-down for the Small Instant-Only (SM205): GPU smoke (the scorer reproduces the control&#x27;s committed rows at REF and F6)",
@@ -733,15 +742,6 @@
    "date": "12-06",
    "exit": 0,
    "ran": "0:00"
-  },
-  {
-   "ticket": "002299-sm204",
-   "id": "SM204",
-   "what": "Teacher only where it helps (SM204): scoring th-kc-s2 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
-   "ended": "07:38",
-   "date": "12-06",
-   "exit": 0,
-   "ran": "0:14"
   }
  ],
  "plan": [
@@ -775,8 +775,8 @@
    "decides": "Go (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and F6 (the Small&rsquo;s shipped format) and the decisive users; a go would change the next family&rsquo;s Small Instant-Only, exported together with the SM204 Tiny Instant-Only",
    "state": "running",
    "started_at": "2026-12-06T08:05:50+01:00",
-   "started": "08:26",
-   "ticket": "002305-sm205",
+   "started": "14:02",
+   "ticket": "002306-sm205",
    "ends_at": "2026-12-06T20:45:50+01:00"
   },
   {
