@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-06T20:30:31+01:00",
- "updated": "2026-12-06 20:30",
- "material": "a0f5011bf738dc14",
- "summary": "running 002315",
+ "generated_at": "2026-12-06T20:42:36+01:00",
+ "updated": "2026-12-06 20:42",
+ "material": "29fcea370797083c",
+ "summary": "running 002316, finished 002315",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Does Big read the review type (SM206): Small and Tiny zero the review-type input (learning, review, relearning, filtered); Big with session inputs (SM187) and Big Instant-Only with session inputs (SM188) still read it after each answer. Scores both with that input zeroed at evaluation only, vs their committed rows (716 users of the 732 set, REF)",
-   "id": "SM206, ticket 002315",
+   "id": "SM206, ticket 002316",
    "kind": "gpu",
    "decides": "Report only: how much Big relies on the review type today. A small reliance would justify a Big cool-down with the input removed, so all sizes behave the same in every app",
    "why": "",
-   "job": "Does Big read the review type (SM206): scoring sm187z22 (input 22 zeroed, REF, fork::, session inputs) on the 732 set, pass 1, cap 0.8",
+   "job": "Does Big read the review type (SM206): scoring sm187z22 (input 22 zeroed, REF, fork::, session inputs) on the 732 set, pass 2, cap 0.92",
    "linked": true,
    "track": "big model",
-   "ticket": "002315-sm206",
-   "started": "20:28",
-   "elapsed": "0:01",
+   "ticket": "002316-sm206",
+   "started": "20:42",
+   "elapsed": "0:00",
    "progress": null,
-   "eta": "~20:48"
+   "eta": "~21:02"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002315-sm206",
+   "id": "SM206",
+   "what": "Does Big read the review type (SM206): scoring sm187z22 (input 22 zeroed, REF, fork::, session inputs) on the 732 set, pass 1, cap 0.8",
+   "ended": "20:42",
+   "date": "12-06",
+   "exit": 0,
+   "ran": "0:13"
+  },
+  {
    "ticket": "002314-sm206",
    "id": "SM206",
    "what": "Does Big read the review type (SM206): GPU smoke (the switch unset reproduces SM187&#x27;s and SM188&#x27;s committed rows, REF, 3 users)",
@@ -733,15 +742,6 @@
    "date": "12-06",
    "exit": 0,
    "ran": "0:00"
-  },
-  {
-   "ticket": "002309-sm205",
-   "id": "SM205",
-   "what": "Labels-only cool-down for the Small Instant-Only (SM205): scoring io-lo at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
-   "ended": "20:08",
-   "date": "12-06",
-   "exit": 0,
-   "ran": "0:16"
   }
  ],
  "plan": [
@@ -755,8 +755,8 @@
    "decides": "Report only: how much Big relies on the review type today. A small reliance would justify a Big cool-down with the input removed, so all sizes behave the same in every app",
    "state": "running",
    "started_at": "2026-12-06T20:27:57+01:00",
-   "started": "20:28",
-   "ticket": "002315-sm206",
+   "started": "20:42",
+   "ticket": "002316-sm206",
    "ends_at": "2026-12-06T21:12:57+01:00"
   },
   {
