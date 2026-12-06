@@ -13,6 +13,21 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1206-01 - SM204: Instant-Only Tiny without the teacher is a go; teacher on the curve only is a no go; SM205 next (Agent)
+
+- **Finding:** arm I (SM183's cool-down of the six-layer Tiny Instant-Only with session inputs, rerun without the
+  SM99 teacher; G1 bit-identical to SM183 on its first 400 users): instant -0.199% [-0.254, -0.148] (732 REF),
+  -0.197% (T24), -0.192% (decisive) vs SM183; report only vs the next-family Tiny Instant-Only (SM189 `sm189tio`):
+  -0.048% [-0.071, -0.026] (732 REF), -0.046% (T24), -0.051% (decisive). Arm C (teacher on the curve head only, two
+  seeds): instant -0.28%, curve +0.052% [+0.027, +0.082] / +0.055% / +0.057%; vs SM203 (no teacher) curve -0.007%
+  [-0.030, +0.016]. Training speed 0.99-1.005x SM183; 1,036 GPU min.
+- **Decision:** arm I go (free change, 0.02% bar, all three sets); arm C no go (curve limit). Arm I becomes the Tiny
+  Instant-Only candidate of the next family, replacing `sm189tio` (it also beats it, with one pass fewer).
+- **Export timing:** wait for SM205 (the same labels-only cool-down for the Small Instant-Only, SM185) and export the
+  Instant-Only changes to fork main together, so the fork, rc-next-family and the kuma3 port change once.
+- **Next (taken alone, per the 11-27 exploration mandate):** SM205. Credit: issue #2 (7huig).
+- **Undo:** keep `sm189tio` in the next family. Branch sm204.
+
 ### D-1205-04 - Labels-only cool-down (SM203): no go for two-head (curve), large instant gain; SM204 next (Agent)
 
 - **Finding:** SM183's two-pass cool-down of the Tiny two-head with session inputs rerun with the distillation block

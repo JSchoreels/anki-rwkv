@@ -3,6 +3,13 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-06
+
+- **Agent** - The teacher only where it helps (SM204, from issue #2): go for the Tiny Instant-Only cooled down without
+  the teacher (instant -0.20% vs SM183, -0.05% vs the next-family `sm189tio`, which it replaces); no go for the
+  two-head with the teacher on the curve only (curve +0.05%). Export waits for SM205 (same for the Small
+  Instant-Only) so the fork changes once.
+
 ## 2026-12-05
 
 - **Agent** - Labels-only cool-down (SM203, from issue #2): no go for the two-head Tiny (curve +0.06%, limit +0.02%) but
