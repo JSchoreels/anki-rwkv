@@ -1,0 +1,53 @@
+[sm204 12-05 14:36:20] launch (DRYRUN=0, BUDGET_TOTAL=1620)
+[sm204 12-05 14:36:21] commit 2adec45c, run trees cd220759 / 2c944cef / 7b7a86c7, GPU minutes so far 0, budget 1620
+[sm204 12-05 14:36:38] trainer smoke sm204-io-lo-p1: {"smoke": "sm204-io-lo-p1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 15.2}
+[sm204 12-05 14:36:39] train: sm204-io-ctlcheck in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~15 min, until users-00400)
+[sm204 12-05 14:45:11] snapshot stop of sm204-io-ctlcheck (reached users-00400)
+[sm204 12-05 14:45:42] exit 1: train sm204-io-ctlcheck
+[sm204 12-05 14:45:44] control reproduction (io, G1, wt/sm179-run): pass
+[sm204 12-05 14:46:57] smoke: [sm204 12-05 14:46:57] exit 0: GPU smoke (the scorer reproduces both controls' committed rows at REF and T24)
+[sm204 12-05 14:46:57] train: sm204-io-lo-p1 in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~165 min)
+[sm204 12-05 17:16:08] exit 0: train sm204-io-lo-p1
+[sm204 12-05 17:16:08] sm204-io-lo-p1 complete: 581,942,724 reviews, 148.8 min, 65,174 reviews/s, peak allocated 4,223 MiB, update offset end 927276, teacher in result False
+[sm204 12-05 17:16:09] train: sm204-io-lo-p2 in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~165 min)
+[sm204 12-05 19:45:50] exit 0: train sm204-io-lo-p2
+[sm204 12-05 19:45:50] sm204-io-lo-p2 complete: 581,942,724 reviews, 148.8 min, 65,171 reviews/s, peak allocated 4,225 MiB, update offset end 949354, teacher in result False
+[sm204 12-05 19:55:42] io-lo w8+s8hx8 (732): 723 users scored (target 723)
+[sm204 12-05 20:09:54] io-lo w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm204 12-05 20:10:28] io-lo w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm204 12-05 20:10:28] io-lo w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm204 12-05 20:23:35] io-lo w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm204 12-05 20:23:39] SM204 I scored: **I: six-layer Tiny Instant-Only with session inputs, labels-only cool-down (SM204 arm I) vs six-layer Tiny Instant-Only with session inputs (SM183), teacher cool-down: GO**
+[sm204 12-05 20:23:54] trainer smoke sm204-th-kc-p1: {"smoke": "sm204-th-kc-p1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 13.4}
+[sm204 12-05 20:23:55] train: sm204-th-ctlcheck in C:/Users/jonat/workspace/wt/sm204-run (session inputs, expected ~15 min, until users-00400)
+[sm204 12-05 20:32:27] snapshot stop of sm204-th-ctlcheck (reached users-00400)
+[sm204 12-05 20:32:57] exit 1: train sm204-th-ctlcheck
+[sm204 12-05 20:32:59] control reproduction (th, G1c, wt/sm204-run default path): pass
+[sm204 12-05 20:33:00] train: sm204-th-kc-p1 in C:/Users/jonat/workspace/wt/sm204-run (session inputs, expected ~165 min)
+[sm204 12-05 23:04:11] exit 0: train sm204-th-kc-p1
+[sm204 12-05 23:04:11] sm204-th-kc-p1 complete: 581,942,724 reviews, 150.6 min, 64,399 reviews/s, peak allocated 4,224 MiB, update offset end 728574, teacher in result curve
+[sm204 12-05 23:04:12] train: sm204-th-kc-p2 in C:/Users/jonat/workspace/wt/sm204-run (session inputs, expected ~165 min)
+[sm204 12-06 01:35:23] exit 0: train sm204-th-kc-p2
+[sm204 12-06 01:35:23] sm204-th-kc-p2 complete: 581,942,724 reviews, 150.8 min, 64,322 reviews/s, peak allocated 4,226 MiB, update offset end 750652, teacher in result curve
+[sm204 12-06 01:45:42] th-kc w8+s8hx8 (732): 723 users scored (target 723)
+[sm204 12-06 01:59:36] th-kc w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm204 12-06 02:00:07] th-kc w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm204 12-06 02:00:07] th-kc w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm204 12-06 02:12:50] th-kc w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm204 12-06 02:12:50] first seeds done; GPU minutes so far 696
+[sm204 12-06 02:12:51] near-bar check exit 0 (0 = a second seed due, 1 = none, 2 = pending): SECOND_SEED=th-kc
+[sm204 12-06 02:12:51] second seed of th-kc (training_seed 2026, rows reshuffled)
+[sm204 12-06 02:12:52] train: sm204-th-kc-s2-p1 in C:/Users/jonat/workspace/wt/sm204-run (session inputs, expected ~165 min)
+[sm204 12-06 04:43:32] exit 0: train sm204-th-kc-s2-p1
+[sm204 12-06 04:43:33] sm204-th-kc-s2-p1 complete: 581,942,724 reviews, 150.4 min, 64,468 reviews/s, peak allocated 4,225 MiB, update offset end 728574, teacher in result curve
+[sm204 12-06 04:43:34] train: sm204-th-kc-s2-p2 in C:/Users/jonat/workspace/wt/sm204-run (session inputs, expected ~165 min)
+[sm204 12-06 07:14:44] exit 0: train sm204-th-kc-s2-p2
+[sm204 12-06 07:14:45] sm204-th-kc-s2-p2 complete: 581,942,724 reviews, 150.5 min, 64,460 reviews/s, peak allocated 4,228 MiB, update offset end 750652, teacher in result curve
+[sm204 12-06 07:24:39] th-kc-s2 w8+s8hx8 (732): 723 users scored (target 723)
+[sm204 12-06 07:38:48] th-kc-s2 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm204 12-06 07:39:24] th-kc-s2 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm204 12-06 07:39:24] th-kc-s2 w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm204 12-06 07:52:10] th-kc-s2 w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm204 12-06 07:52:20] report exit 0 (0 decided, 2 pending): **I: six-layer Tiny Instant-Only with session inputs, labels-only cool-down (SM204 arm I) vs six-layer Tiny Instant-Only with session inputs (SM183), teacher cool-down: GO** **C: six-layer Tiny two-head with session inputs, teacher on the curve head only (SM204 arm C) vs six-layer Tiny two-head with session inputs (SM183), teacher cool-down: NO GO (instant passes, curve worse than the limit)** 
+[sm204 12-06 07:52:20] GPU minutes used: 1036
+[sm204 12-06 07:52:20] SM204 DONE

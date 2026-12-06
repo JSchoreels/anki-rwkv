@@ -9,22 +9,10 @@ Run trees (do not edit `scripts/`, `expertium/` or `rwkv/` of any of them while 
 
 ## Status
 
-- **RUNNING.** Launcher `launch-sm204-gpu.sh` LAUNCHED Sat 12-05 14:36 (detached, WMI hidden, WMI pid 42676; launch commit `2adec45c`).
-- **Arms:**
-  - **I** (`io-lo`): six-layer Tiny Instant-Only with session inputs, SM183's cool-down without the teacher (SM99), against the committed SM183 Instant-Only model.
-  - **C** (`th-kc`): six-layer Tiny two-head with session inputs, SM183's cool-down with the teacher (SM91s2) on the curve head only (instant on hard labels), against the committed SM183 two-head model.
-  - Order: I, then C.
-- **Rule:** free change. The instant change must be at most -0.02% with the CI upper bound below 0 on the 732 set at REF, the 732 set at T24 and the decisive users at REF. Arm C must also keep the curve at most +0.02% with the CI upper bound at most +0.05% on the same three.
-- **CPU proofs P0-P5:** `check-cpu-sm204.json` ALL OK.
-  - The default path of `wt/sm204-run` is bit-identical to `wt/sm179-run` (loss, terms, gradients) on both chains.
-  - Arm I's loss is the hard-label loss bit for bit.
-  - Arm C's curve terms are the teacher-mix terms bit for bit, and its instant term is the hard-label term bit for bit (CPU).
-  - The users are clean against `tiers.json`, and the report selftests reproduce SM197 and SM189.
-- **Trainer smoke PASSED** 14:36 (`sm204-io-lo-p1`, 2 users x 512 reviews, 15 s).
-- **G1 PASSED** 14:45 (`gpu/check-ctl-io-sm204.json`): `wt/sm179-run` retrained SM183's Instant-Only teacher cool-down to its 400-user snapshot bit for bit (1,189 updates, all 210 master and 368 optimizer tensors, and the per-update log equal). So the committed SM183 Instant-Only model is what a matched retrain gives.
-- **Scorer smoke PASSED** 14:46 (`gpu/check-gpu-sm204.json`). S2 reproduced the committed rows exactly (max difference 0.0) for SM183 Instant-Only (732 REF, 732 T24, decisive REF) and SM183 two-head (732 REF, T24). S3 (report only) reproduced `sm189tio`'s SM189 rows exactly too.
-- **Arm I pass 1** (`sm204-io-lo-p1`) started 14:46:57: about 61,000 reviews/s in its first minute, 7.8 GB on the GPU in total.
-- **Still to come:** arm C's trainer smoke and G1c (the `wt/sm204-run` default path on the GPU) run after arm I's scoring.
+- **DONE** (launcher `SM204 DONE` 12-06 07:52, report exit 0 = decided). Read-out in `RESULT.md`.
+- **Arm I: GO.** Instant -0.1985% [-0.2544, -0.1477] (732 REF), -0.1972% (732 T24), -0.1922% (decisive REF); 1 seed. Also -0.048% against `sm189tio`.
+- **Arm C: NO GO.** Instant passes (-0.28%), curve worse than the limit (+0.0518% [+0.0271, +0.0821] on the 732 set at REF); 2 seeds.
+- **G1 and G1c passed.** Training speed ratios vs SM183 0.993-1.005; GPU minutes 1,036.
 
 ## Log and outputs
 
