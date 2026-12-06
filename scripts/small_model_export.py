@@ -160,9 +160,10 @@ def architecture(arch):
     depths = [c.n_layers for _, c in base.modules]
     steps = layer_steps(interleave_schedule(depths)) if v.interleave else \
         [(i, layer) for i, depth in enumerate(depths) for layer in range(depth)]
-    return {
+    from rwkv import extra_inputs as _extra   # SM179: session inputs (SM179_INPUTS) widen the input to 92 + 6
+    spec = {
         "format": "anki-rwkv small-model export", "spec_version": SPEC_VERSION, "architecture": v.name,
-        "d_model": d, "card_features": 92, "features_fc_dim": base.features_fc_mult * d,
+        "d_model": d, "card_features": 92 + _extra.DIMS, "features_fc_dim": base.features_fc_mult * d,
         "head_fc_dim": base.head_fc_mult * d,
         "curve_head": "power_mixture" if v.gru_head else "softmax_mixture",
         "num_curves": v.gru_head or base.num_curves, "num_points": base.num_points,
@@ -183,6 +184,19 @@ def architecture(arch):
                     "p_imm": "1 - P(again) of the 4-rating head (instant head), clamped to [1e-5, 1 - 1e-5]",
                     "p_rating": "softmax over again/hard/good/easy"},
     }
+    if _extra.MODE:   # next family: the six session columns at input indices 24..29 (rwkv/extra_inputs.py)
+        spec["extra_inputs"] = _extra.MODE
+        spec["inputs"]["features"] = (
+            f"{92 + _extra.DIMS} card features: the 92 of rwkv.prepare_batch / rwkv.data_processing with the "
+            f"{_extra.DIMS} {_extra.MODE} columns of rwkv/extra_inputs.py (SM179_INPUTS={_extra.MODE}) inserted after "
+            f"the 24 deterministic features (indices 24..{23 + _extra.DIMS}: {', '.join(_extra.COLUMNS)}); the codes "
+            f"and calendar move to {24 + _extra.DIMS}..{91 + _extra.DIMS}")
+        spec["inputs"]["extra_columns"] = list(_extra.COLUMNS)
+        if _extra.MODE == "session":
+            spec["inputs"]["session_scale"] = {k: list(_extra.SCALE[k]) for k in _extra.COLUMNS}
+            spec["inputs"]["session_gap_seconds"] = _extra.SESSION_GAP_SECONDS
+            spec["inputs"]["again_window"] = _extra.AGAIN_WINDOW
+    return spec
 
 
 def load_checkpoint(path):
@@ -443,6 +457,9 @@ def main():
             p.add_argument("--start", type=int, default=0)
             p.add_argument("--dtype", choices=("float32", "float64"), default="float32")
     args = parser.parse_args()
+    # next family: the held-out scorer module installs the state-quant patch of rwkv.model.rwkv_model at import and
+    # refuses once that module is loaded; the "fork" variant (Big) imports it, so load the scorer module first.
+    from scripts import small_model_heldout  # noqa: F401
     if args.command == "export":
         export(args.checkpoint, args.arch, args.out)
     elif args.command == "verify":
