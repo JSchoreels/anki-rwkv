@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-06T08:25:41+01:00",
- "updated": "2026-12-06 08:25",
- "material": "54791221c6711f00",
- "summary": "idle, finished 002303",
+ "generated_at": "2026-12-06T08:26:16+01:00",
+ "updated": "2026-12-06 08:26",
+ "material": "c037f8f196101934",
+ "summary": "running 002304",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Labels-only cool-down for the Small Instant-Only (SM205), after SM204 arm I: the cool-down of the Small Instant-Only model with session inputs (SM185) rerun without the teacher, vs the committed SM185 Instant-Only model (report only: the next-family Small Instant-Only); Big Instant-Only (SM188) only if it fits the budget",
+   "id": "SM205, ticket 002304",
+   "kind": "gpu",
+   "decides": "Go (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and the shipped format and the decisive users; a go would change the next family&rsquo;s Small Instant-Only, exported together with the SM204 Tiny Instant-Only",
+   "why": "",
+   "job": "Labels-only cool-down for the Small Instant-Only (SM205): GPU smoke (the scorer reproduces the control&#x27;s committed rows at REF and F6)",
+   "linked": true,
+   "track": "small model",
+   "ticket": "002304-sm205",
+   "started": "08:25",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~08:40"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -737,12 +753,11 @@
    "what": "Labels-only cool-down for the Small Instant-Only (SM205), after SM204 arm I: the cool-down of the Small Instant-Only model with session inputs (SM185) rerun without the teacher, vs the committed SM185 Instant-Only model (report only: the next-family Small Instant-Only); Big Instant-Only (SM188) only if it fits the budget",
    "when": "Design, CPU proofs and launch in progress Sun 12-06 morning",
    "decides": "Go (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and the shipped format and the decisive users; a go would change the next family&rsquo;s Small Instant-Only, exported together with the SM204 Tiny Instant-Only",
-   "state": "done",
-   "ended": "08:25",
-   "exit": 1,
-   "started": "08:05",
+   "state": "running",
+   "started": "08:25",
+   "ticket": "002304-sm205",
    "started_at": "2026-12-06T08:05:50+01:00",
-   "ended_at": "2026-12-06T08:25:10+01:00"
+   "ends_at": "2026-12-06T23:05:50+01:00"
   },
   {
    "id": "SM204",
