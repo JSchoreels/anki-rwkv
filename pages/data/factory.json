@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-06T04:43:53+01:00",
- "updated": "2026-12-06 04:43",
- "material": "cbc292219c08017e",
- "summary": "running 002297, finished 002296",
+ "generated_at": "2026-12-06T07:14:42+01:00",
+ "updated": "2026-12-06 07:14",
+ "material": "6291e476fa37011e",
+ "summary": "idle, finished 002297",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,23 +503,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "The teacher only where it helps (SM204), after the labels-only cool-down (SM203) and issue #2 (7huig): arm I cools down the six-layer Tiny Instant-Only model with session inputs (SM183) without the teacher (no curve head to lose), vs the committed SM183 Instant-Only model (report only: the next-family Tiny Instant-Only, SM189); arm C cools down the Tiny two-head model with session inputs with the teacher kept only for the curve head (instant head on plain labels), vs SM183. Retrains proven bit-identical to SM183 on the first 400 users",
-   "id": "SM204, ticket 002297",
-   "kind": "gpu",
-   "decides": "Go per arm (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users; for arm C also curve no worse than +0.02% (CI upper bound +0.05%). A go for arm I could replace the next-family Tiny Instant-Only model; a go for arm C would change the two-head recipe",
-   "why": "",
-   "job": "Teacher only where it helps (SM204): train sm204-th-kc-s2-p2",
-   "linked": true,
-   "track": "small model",
-   "ticket": "002297-sm204",
-   "started": "04:43",
-   "elapsed": "0:00",
-   "progress": null,
-   "eta": "~07:28"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -690,6 +674,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002297-sm204",
+   "id": "SM204",
+   "what": "Teacher only where it helps (SM204): train sm204-th-kc-s2-p2",
+   "ended": "07:14",
+   "date": "12-06",
+   "exit": 0,
+   "ran": "2:30"
+  },
+  {
    "ticket": "002296-sm204",
    "id": "SM204",
    "what": "Teacher only where it helps (SM204): train sm204-th-kc-s2-p1",
@@ -733,15 +726,6 @@
    "date": "12-06",
    "exit": 0,
    "ran": "0:10"
-  },
-  {
-   "ticket": "002291-sm204",
-   "id": "SM204",
-   "what": "Teacher only where it helps (SM204): train sm204-th-kc-p2",
-   "ended": "01:35",
-   "date": "12-06",
-   "exit": 0,
-   "ran": "2:31"
   }
  ],
  "plan": [
@@ -753,11 +737,10 @@
    "what": "The teacher only where it helps (SM204), after the labels-only cool-down (SM203) and issue #2 (7huig): arm I cools down the six-layer Tiny Instant-Only model with session inputs (SM183) without the teacher (no curve head to lose), vs the committed SM183 Instant-Only model (report only: the next-family Tiny Instant-Only, SM189); arm C cools down the Tiny two-head model with session inputs with the teacher kept only for the curve head (instant head on plain labels), vs SM183. Retrains proven bit-identical to SM183 on the first 400 users",
    "when": "Designed and proven on CPU, GPU smoke passed; started 14:36 Sat 12-05; arm I scored about 20:00-21:00; done about 02:30-03:30 Sun 12-06 (about 12 GPU hours; a second seed only near a limit; cap 27 hours)",
    "decides": "Go per arm (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users; for arm C also curve no worse than +0.02% (CI upper bound +0.05%). A go for arm I could replace the next-family Tiny Instant-Only model; a go for arm C would change the two-head recipe",
-   "state": "running",
-   "started_at": "2026-12-05T14:36:21+01:00",
-   "started": "04:43",
-   "ticket": "002297-sm204",
-   "ends_at": "2026-12-06T02:31:21+01:00"
+   "state": "partial",
+   "started_at": "2026-12-05T14:36+01:00",
+   "ended": "07:14",
+   "ended_at": "2026-12-06T07:14:18+01:00"
   },
   {
    "id": "SM203",
