@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-07T00:55:37+01:00",
- "updated": "2026-12-07 00:55",
- "material": "997dba0ea5f537cd",
- "summary": "running 002324, finished 002323",
+ "generated_at": "2026-12-07T03:26:07+01:00",
+ "updated": "2026-12-07 03:26",
+ "material": "2a8fecff69f86cdd",
+ "summary": "running 002325, finished 002324",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "A teacher with session inputs (SM207), after SM203/SM204 and issue #2 (7huig): the Small and Tiny cool-downs were distilled from Big teachers without session inputs. Arm T: the six-layer Tiny two-head with session inputs (SM183&rsquo;s recipe) distilled from Big with session inputs (SM187), vs SM183; arm I2: the Tiny Instant-Only distilled from Big Instant-Only with session inputs (SM188), vs the no-teacher Tiny Instant-Only (SM204 arm I). New teacher targets for 8,000 users (about 11.7 GB), proven identical to the old ones with session inputs off",
-   "id": "SM207, ticket 002324",
+   "id": "SM207, ticket 002325",
    "kind": "gpu",
    "decides": "Go per arm (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users; for arm T also curve no worse than +0.02% (CI upper bound +0.05%). A go would give the next family session-aware teachers",
    "why": "",
-   "job": "A teacher with session inputs (SM207): train sm207-th-t187-p1",
+   "job": "A teacher with session inputs (SM207): train sm207-th-t187-p2",
    "linked": true,
    "track": "small model",
-   "ticket": "002324-sm207",
-   "started": "00:55",
+   "ticket": "002325-sm207",
+   "started": "03:25",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~03:40"
+   "eta": "~06:10"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002324-sm207",
+   "id": "SM207",
+   "what": "A teacher with session inputs (SM207): train sm207-th-t187-p1",
+   "ended": "03:25",
+   "date": "12-07",
+   "exit": 0,
+   "ran": "2:30"
+  },
+  {
    "ticket": "002323-sm207",
    "id": "SM207",
    "what": "A teacher with session inputs (SM207): GPU smoke (the scorer reproduces both controls&#x27; committed rows at REF and T24)",
@@ -733,15 +742,6 @@
    "date": "12-06",
    "exit": 0,
    "ran": "0:01"
-  },
-  {
-   "ticket": "002318-sm206",
-   "id": "SM206",
-   "what": "Does Big read the review type (SM206): scoring sm188z22 (input 22 zeroed, REF, fork::, session inputs) on the 732 set, pass 1, cap 0.8",
-   "ended": "21:02",
-   "date": "12-06",
-   "exit": 0,
-   "ran": "0:16"
   }
  ],
  "plan": [
@@ -769,8 +769,8 @@
    "when": "Designed and proven on CPU; launcher waiting for SM205 and SM206; arm T scored about 08:00 Mon 12-07; done about 18:00 Mon (up to 07:00 Tue with second seeds; cap 1,980 GPU minutes)",
    "decides": "Go per arm (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users; for arm T also curve no worse than +0.02% (CI upper bound +0.05%). A go would give the next family session-aware teachers",
    "state": "running",
-   "started": "00:55",
-   "ticket": "002324-sm207",
+   "started": "03:25",
+   "ticket": "002325-sm207",
    "started_at": "2026-12-06T21:07:59+01:00",
    "ends_at": "2026-12-07T16:17:59+01:00"
   },
