@@ -13,6 +13,19 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1207-01 - Stopping rule for exploration screens; January: first fully MIT models on donated data (You)
+
+- **Decision:** user 12-07 agreed: if two weeks in a row produce no go worth at least 0.05% LogLoss (either head, on
+  the standard pool, against the current best of that size), no new exploration screens are opened. The GPU then goes
+  to finishing exports and the release, and to training on donated data.
+- **Context:** throughput 20-44 results a week, GPU 95-150 h a week; the no-go share rose from about 1 in 10 (weeks
+  45-47) to about half (weeks 48-49), and recent gos are small (SM204 -0.05%, SM205 -0.07% vs the next family).
+- **January:** the user expects enough donated data in January to train the first fully MIT-licensed models (trained
+  only on donations, no research-terms dataset rows). That retrain is the next generation's main lever.
+- **How it is applied:** the hourly check counts, per ISO week, gos of at least 0.05%; running screens (SM207, a
+  confirmed SM208) finish normally. The rule week starts Mon 12-07.
+- **Undo:** the user can reopen exploration at any time.
+
 ### D-1206-02 - SM205: Small Instant-Only without the teacher is a go; Instant-Only export starts (Agent)
 
 - **Finding:** SM185's two-pass cool-down of the Small Instant-Only with session inputs, rerun without the SM99

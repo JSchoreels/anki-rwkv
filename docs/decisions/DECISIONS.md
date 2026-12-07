@@ -3,6 +3,11 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-07
+
+- **You** - Stopping rule: after two weeks in a row without a go worth at least 0.05%, no new exploration screens;
+  the GPU goes to exports, the release and training on donated data. January: first fully MIT models on donations.
+
 ## 2026-12-06
 
 - **Agent** - Does Big read the review type (SM206), report only: yes, heavily (zeroing it at evaluation costs +3.0%
