@@ -13,6 +13,27 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1208-01 - SM207: a session-aware teacher is a no go on both arms (Agent)
+
+- **Finding (two seeds pooled, paired user bootstrap 95%):**
+  - Arm T, six-layer Tiny two-head with session inputs distilled from Big with session inputs (SM187), vs SM183
+    (teacher SM91s2 without session inputs): instant -0.217% [-0.278, -0.164] (732 REF), -0.218% (T24), -0.216%
+    [-0.313, -0.148] (decisive); curve +0.012% [-0.007, +0.034] (732 REF), +0.013% (T24), +0.021% [+0.009, +0.035]
+    (decisive). The decisive curve point is over the +0.02% limit, so the arm fails. Instant agrees across seeds
+    (-0.220% / -0.215%); the curve does not (seed 2025 alone passed, hence the interim "GO" at 12-07 21:30).
+  - Arm I2, Tiny Instant-Only with session inputs distilled from Big Instant-Only with session inputs (SM188), vs the
+    no-teacher Tiny Instant-Only (SM204 arm I): -0.011% [-0.019, -0.002] (732 REF), -0.016% [-0.025, -0.007] (T24),
+    -0.018% [-0.025, -0.011] (decisive). Real but under the 0.02% bar for free changes.
+- **Decision:** no go on both (the launcher's own rule). The next family keeps the no-teacher Instant-Only models
+  (SM204 arm I `sm204tio`, SM205 `sm205sio`) and its current two-heads. A session-aware teacher removes most of the
+  curve cost of dropping the teacher (SM203: +0.06%) but not all; for instant, no teacher is as good and needs no
+  target export (about 222 GPU min per teacher).
+- **Cost:** 1,714 GPU min; training 0.993-0.999x SM183's reviews/s. An unclean PC reboot (12-07 14:22) cost 7 hours;
+  the run resumed from snapshots.
+- **Follow-up:** the results go to issue #2 (7huig) as the one authorized comment.
+- **Evidence:** branch sm207, RESULT.md 8e8872f4; `artifacts/small-model/sm207/sm207-result.json`.
+- **Undo:** none needed (nothing shipped).
+
 ### D-1207-01 - Stopping rule for exploration screens; January: first fully MIT models on donated data (You)
 
 - **Decision:** user 12-07 agreed: if two weeks in a row produce no go worth at least 0.05% LogLoss (either head, on

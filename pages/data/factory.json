@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-07T12:51:47+01:00",
- "updated": "2026-12-07 12:51",
- "material": "49c8b30011a51024",
- "summary": "running 002333, finished 002332",
+ "generated_at": "2026-12-08T10:30:54+01:00",
+ "updated": "2026-12-08 10:30",
+ "material": "439d88b566908841",
+ "summary": "idle, finished 002351",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,23 +503,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "A teacher with session inputs (SM207), after SM203/SM204 and issue #2 (7huig): the Small and Tiny cool-downs were distilled from Big teachers without session inputs. Arm T: the six-layer Tiny two-head with session inputs (SM183&rsquo;s recipe) distilled from Big with session inputs (SM187), vs SM183; arm I2: the Tiny Instant-Only distilled from Big Instant-Only with session inputs (SM188), vs the no-teacher Tiny Instant-Only (SM204 arm I). New teacher targets for 8,000 users (about 11.7 GB), proven identical to the old ones with session inputs off",
-   "id": "SM207, ticket 002333",
-   "kind": "gpu",
-   "decides": "Go per arm (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users; for arm T also curve no worse than +0.02% (CI upper bound +0.05%). A go would give the next family session-aware teachers",
-   "why": "",
-   "job": "A teacher with session inputs (SM207): train sm207-io-t188-p2",
-   "linked": true,
-   "track": "small model",
-   "ticket": "002333-sm207",
-   "started": "12:51",
-   "elapsed": "0:00",
-   "progress": null,
-   "eta": "~15:36"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -690,58 +674,58 @@
  "waiting": [],
  "recent": [
   {
-   "ticket": "002332-sm207",
+   "ticket": "002351-sm207",
    "id": "SM207",
-   "what": "A teacher with session inputs (SM207): train sm207-io-t188-p1",
-   "ended": "12:51",
-   "date": "12-07",
-   "exit": 0,
-   "ran": "2:30"
-  },
-  {
-   "ticket": "002331-sm207",
-   "id": "SM207",
-   "what": "A teacher with session inputs (SM207): trainer smoke of sm207-io-t188-p1 (2 users x 512 reviews, scratch copy)",
-   "ended": "10:20",
-   "date": "12-07",
-   "exit": 0,
-   "ran": "0:00"
-  },
-  {
-   "ticket": "002330-sm207",
-   "id": "SM207",
-   "what": "A teacher with session inputs (SM207): replay targets from Big Instant-Only with session inputs (SM188) on show-time and session inputs, the 8,000 cool-down users (581942738 reviews left, ~243 min)",
-   "ended": "10:16",
-   "date": "12-07",
-   "exit": 0,
-   "ran": "3:41"
-  },
-  {
-   "ticket": "002329-sm207",
-   "id": "SM207",
-   "what": "A teacher with session inputs (SM207): scoring th-t187 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8",
-   "ended": "06:35",
-   "date": "12-07",
+   "what": "A teacher with session inputs (SM207): scoring io-t188-s2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8",
+   "ended": "10:27",
+   "date": "12-08",
    "exit": 0,
    "ran": "0:12"
   },
   {
-   "ticket": "002328-sm207",
+   "ticket": "002350-sm207",
    "id": "SM207",
-   "what": "A teacher with session inputs (SM207): scoring th-t187 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
-   "ended": "06:22",
-   "date": "12-07",
+   "what": "A teacher with session inputs (SM207): scoring io-t188-s2 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
+   "ended": "10:14",
+   "date": "12-08",
    "exit": 0,
    "ran": "0:00"
   },
   {
-   "ticket": "002327-sm207",
+   "ticket": "002349-sm207",
    "id": "SM207",
-   "what": "A teacher with session inputs (SM207): scoring th-t187 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
-   "ended": "06:21",
-   "date": "12-07",
+   "what": "A teacher with session inputs (SM207): scoring io-t188-s2 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
+   "ended": "10:14",
+   "date": "12-08",
    "exit": 0,
    "ran": "0:14"
+  },
+  {
+   "ticket": "002348-sm207",
+   "id": "SM207",
+   "what": "A teacher with session inputs (SM207): scoring io-t188-s2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
+   "ended": "10:00",
+   "date": "12-08",
+   "exit": 0,
+   "ran": "0:09"
+  },
+  {
+   "ticket": "002347-sm207",
+   "id": "SM207",
+   "what": "A teacher with session inputs (SM207): train sm207-io-t188-s2-p2",
+   "ended": "09:50",
+   "date": "12-08",
+   "exit": 0,
+   "ran": "2:30"
+  },
+  {
+   "ticket": "002346-sm207",
+   "id": "SM207",
+   "what": "A teacher with session inputs (SM207): train sm207-io-t188-s2-p1",
+   "ended": "07:19",
+   "date": "12-08",
+   "exit": 0,
+   "ran": "2:29"
   }
  ],
  "plan": [
@@ -766,13 +750,14 @@
    "kind": "gpu",
    "minutes": 1150,
    "what": "A teacher with session inputs (SM207), after SM203/SM204 and issue #2 (7huig): the Small and Tiny cool-downs were distilled from Big teachers without session inputs. Arm T: the six-layer Tiny two-head with session inputs (SM183&rsquo;s recipe) distilled from Big with session inputs (SM187), vs SM183; arm I2: the Tiny Instant-Only distilled from Big Instant-Only with session inputs (SM188), vs the no-teacher Tiny Instant-Only (SM204 arm I). New teacher targets for 8,000 users (about 11.7 GB), proven identical to the old ones with session inputs off",
-   "when": "Designed and proven on CPU; launcher waiting for SM205 and SM206; arm T scored about 08:00 Mon 12-07; done about 18:00 Mon (up to 07:00 Tue with second seeds; cap 1,980 GPU minutes)",
+   "when": "Ran 21:07 Sun 12-06 to 10:27 Tue 12-08 with second seeds (1,714 GPU minutes; 7 hours lost to an unclean reboot): no go on both arms",
    "decides": "Go per arm (free change) if instant is at least 0.02% better with CI below 0 on the 732 set at REF and T24 and the decisive users; for arm T also curve no worse than +0.02% (CI upper bound +0.05%). A go would give the next family session-aware teachers",
-   "state": "running",
-   "started": "12:51",
-   "ticket": "002333-sm207",
+   "state": "done",
    "started_at": "2026-12-06T21:07:59+01:00",
-   "ends_at": "2026-12-07T16:17:59+01:00"
+   "ended": "10:27",
+   "exit": 0,
+   "started": "21:07",
+   "ended_at": "2026-12-08T10:27:38+01:00"
   },
   {
    "id": "SM205",
@@ -4430,6 +4415,76 @@
   }
  ],
  "results": [
+  {
+   "date": "12-08",
+   "kind": "gpu",
+   "id": "SM207",
+   "track": "small model",
+   "name": "A teacher with session inputs (SM207), from issue #2 (7huig): the six-layer Tiny two-head with session inputs distilled from Big with session inputs (SM187) vs SM183 (arm T), and the Tiny Instant-Only distilled from Big Instant-Only with session inputs (SM188) vs the no-teacher Tiny Instant-Only (SM204 arm I) (arm I2)",
+   "eval": "GPU, 28.6 hours (two seeds per arm); 732 set (723 users) at REF and T24, decisive users (761) at REF; paired user bootstrap 95%, seeds pooled; free change: instant bar 0.02%, curve limit +0.02% (CI upper bound +0.05%)",
+   "fork": "Nothing changed; the next family keeps the no-teacher Tiny and Small Instant-Only models (SM204, SM205)",
+   "takeaway": "<strong>No go on both arms.</strong> With the session-aware teacher, the Tiny two-head gains 0.22% on instant (CI &minus;0.28 to &minus;0.16) vs SM183, but its curve is 0.021% worse on the decisive users (CI +0.009 to +0.035), just over the +0.02% limit; the first seed alone passed, the second did not. The Tiny Instant-Only with the session-aware teacher is only 0.011% to 0.018% better than with no teacher at all (SM204 arm I), real but under the 0.02% bar. A session-aware teacher removes most of the curve cost of dropping the teacher (SM203: +0.06%) but not all of it; for instant, no teacher remains as good and needs no target export.",
+   "inputs": "show-time",
+   "started_at": "2026-12-06T21:07+01:00",
+   "ended_at": "2026-12-08T10:27+01:00",
+   "gpu_minutes": 1714,
+   "detail": {
+    "verdict": "No go on both arms. Branch sm207 (RESULT.md, 8e8872f4).",
+    "table": {
+     "head": [
+      "Comparison",
+      "Set / format",
+      "Instant [95% CI]",
+      "Curve [95% CI]"
+     ],
+     "rows": [
+      [
+       "Arm T: SM187 teacher vs SM183",
+       "732 set, REF",
+       "&minus;0.217% [&minus;0.278, &minus;0.164]",
+       "+0.012% [&minus;0.007, +0.034]"
+      ],
+      [
+       "Arm T",
+       "732 set, T24",
+       "&minus;0.218% [&minus;0.279, &minus;0.163]",
+       "+0.013% [&minus;0.007, +0.034]"
+      ],
+      [
+       "Arm T",
+       "Decisive users, REF",
+       "&minus;0.216% [&minus;0.313, &minus;0.148]",
+       "+0.021% [+0.009, +0.035]"
+      ],
+      [
+       "Arm I2: SM188 teacher vs no teacher (SM204 arm I)",
+       "732 set, REF",
+       "&minus;0.011% [&minus;0.019, &minus;0.002]",
+       "&ndash;"
+      ],
+      [
+       "Arm I2",
+       "732 set, T24",
+       "&minus;0.016% [&minus;0.025, &minus;0.007]",
+       "&ndash;"
+      ],
+      [
+       "Arm I2",
+       "Decisive users, REF",
+       "&minus;0.018% [&minus;0.025, &minus;0.011]",
+       "&ndash;"
+      ]
+     ]
+    },
+    "notes": [
+     "Arm T instant agrees across seeds (&minus;0.220% and &minus;0.215%); its curve does not, which is why the first-seed read-out on 12-07 said go.",
+     "New teacher targets for 8,000 users took about 222 GPU minutes per teacher (213 for the old ones).",
+     "Training speed 0.993 to 0.999 times SM183 (64,200 to 64,800 reviews/s).",
+     "An unclean PC reboot at 14:22 on 12-07 stopped the run for 7 hours; it resumed from the last snapshot.",
+     "Idea: issue #2 by 7huig."
+    ]
+   }
+  },
   {
    "date": "12-06",
    "kind": "gpu",

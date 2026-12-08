@@ -3,6 +3,13 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-08
+
+- **Agent** - A teacher with session inputs (SM207, from issue #2): no go on both arms. The Tiny two-head distilled
+  from Big with session inputs gains 0.22% on instant vs SM183, but its curve is +0.021% on the decisive users, just
+  over the +0.02% limit (the second seed failed it). The Tiny Instant-Only gains only 0.01-0.02% over no teacher
+  (SM204 arm I), under the bar. The next family keeps the no-teacher Instant-Only models and SM183/SM197 two-heads.
+
 ## 2026-12-07
 
 - **You** - Stopping rule: after two weeks in a row without a go worth at least 0.05%, no new exploration screens;
