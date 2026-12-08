@@ -149,7 +149,8 @@ model_part() {  # model_part MODEL: prepare, smokes, timing blocks, held-out
     stopped && die "STOP file present"
     for i in $(seq 1 10); do   # R01 replicate rule: system CPU <= 10% before a timing block (at most 10 minutes)
       [ "$DRYRUN" = 1 ] && break
-      cpu=$("$PY" -X utf8 "$S/speed_wait.py" cpu | tr -d '\r') && break
+      cpu=$("$PY" -X utf8 "$S/speed_wait.py" cpu); crc=$?; cpu=${cpu//$'\r'/}   # no pipe: $? is python's exit status
+      [ "$crc" = 0 ] && break
       [ "$i" = 10 ] && log "system CPU still ${cpu}% after 10 minutes; block $m b$b starts anyway (noted)"
       sleep 55
     done
@@ -165,8 +166,9 @@ if [ "$DRYRUN" != 1 ]; then
   n=0
   while true; do
     stopped && die "STOP file present (before the gate)"
-    e=$("$PY" -X utf8 "$S/speed_wait.py" ended | tr -d '\r'); erc=$?
-    qq=$("$PY" -X utf8 "$S/speed_wait.py" queue | tr -d '\r'); qrc=$?
+    # no pipe here: with "| tr" the status would be tr's (always 0); the first launch at 19:40 passed the gate wrongly
+    e=$("$PY" -X utf8 "$S/speed_wait.py" ended); erc=$?; e=${e//$'\r'/}
+    qq=$("$PY" -X utf8 "$S/speed_wait.py" queue); qrc=$?; qq=${qq//$'\r'/}
     [ "$erc" = 0 ] && [ "$qrc" = 0 ] && { log "SPEED0093 gate passed: $e; $qq"; break; }
     [ $((n % 12)) = 0 ] && log "waiting: $e; $qq"
     n=$((n + 1)); sleep 300

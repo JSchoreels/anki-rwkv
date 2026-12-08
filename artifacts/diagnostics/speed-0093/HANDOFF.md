@@ -8,7 +8,7 @@ Branch `speed-0093`, worktree `C:/Users/jonat/workspace/wt/speed-0093`, folder `
 
 ## Status
 
-- **WAITING** (launcher started STATUS_START, WMI-launched bash PID STATUS_PID). It waits until the SM208 launcher log's last line ends with `SM208 DONE` or `SM208 STOP` and `r01_queue.py status` shows no running and no waiting ticket, then runs everything below.
+- **WAITING** since Tue 12-08 19:41:47 (WMI-launched bash PID 13548, launcher shell pid 6065 in its log, commit on `speed-0093`). A first start at 19:40 passed the gate wrongly (exit status of a pipe) and was killed at 19:41 before its only ticket left the queue; nothing ran on the GPU (log line 19:41:39). It waits until the SM208 launcher log's last line ends with `SM208 DONE` or `SM208 STOP` and `r01_queue.py status` shows no running and no waiting ticket, then runs everything below.
 - **Expected:** SM208 ends about 03:00 Wed 12-09 (its HANDOFF; about 12:00 if its second seed or control arm is due). This work then needs about 200 GPU minutes (cap 360): done about 06:30 Wed 12-09 (or about 15:30).
 
 ## Log and outputs (`gpu/`)
