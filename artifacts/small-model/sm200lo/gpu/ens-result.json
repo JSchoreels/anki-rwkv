@@ -1,0 +1,150 @@
+{
+ "label": "<tag>/w8+lr2.16.4q8x8@e2s-query",
+ "models": {
+  "tth-ctl": "six-layer Tiny two-head with session inputs (SM183) + one extra pass (sm197tth)",
+  "io-lo": "six-layer Tiny Instant-Only with session inputs cooled down without the teacher (SM204 arm I, sm204tio)"
+ },
+ "wfit": {
+  "w_logit": 0.7,
+  "w_prob": 0.7,
+  "users": 100,
+  "reviews": 4050530,
+  "train_pct_vs_io": {
+   "logit_fit": -0.09146461786161408,
+   "prob_fit": -0.09052848640962452,
+   "logit_half": -0.05347417471555094,
+   "th_alone": 0.3937887684083208
+  },
+  "train_curve_logit_pct_vs_io": [
+   0.39379,
+   0.2635,
+   0.1538,
+   0.06451,
+   -0.00453,
+   -0.05347,
+   -0.08242,
+   -0.09146,
+   -0.0807,
+   -0.05019,
+   0.0
+  ],
+  "missing_dump": [],
+  "nonfinite": [],
+  "max_dump_vs_row": 4.949304038825986e-07
+ },
+ "e732": {
+  "users": 723,
+  "reviews": 30479310,
+  "missing_dump": [],
+  "nonfinite": [],
+  "max_dump_vs_row": 4.996976926685548e-07,
+  "coverage_ok": true,
+  "rows_ok": 1.0,
+  "w_fit": 0.7,
+  "w_prob_fit": 0.7,
+  "w_oracle": 0.7,
+  "D_fit": {
+   "value": -0.07935963917394817,
+   "ci": [
+    -0.08903063268458578,
+    -0.06928402857516475
+   ],
+   "users": 723
+  },
+  "D_half": {
+   "value": -0.0452614535489837,
+   "ci": [
+    -0.06369791704023048,
+    -0.025800630605245824
+   ],
+   "users": 723
+  },
+  "D_prob_fit": {
+   "value": -0.08024244582441886,
+   "ci": [
+    -0.09021502717921875,
+    -0.07023226799209721
+   ],
+   "users": 723
+  },
+  "D_oracle": {
+   "value": -0.07935963917394817,
+   "ci": [
+    -0.08903063268458578,
+    -0.06928402857516475
+   ],
+   "users": 723
+  },
+  "TH_vs_IO": {
+   "value": 0.34548419921744955,
+   "ci": [
+    0.29124705567514897,
+    0.4051277806735304
+   ],
+   "users": 723
+  },
+  "E_fit_vs_TH": {
+   "value": -0.423381123507216,
+   "ci": [
+    -0.4756392181173527,
+    -0.3768091923772155
+   ],
+   "users": 723
+  },
+  "curve_logit_pct_vs_io": [
+   0.34548,
+   0.23225,
+   0.13662,
+   0.05852,
+   -0.00209,
+   -0.04526,
+   -0.07101,
+   -0.07936,
+   -0.07031,
+   -0.04386,
+   0.0
+  ],
+  "go": true,
+  "D_old_w_069": {
+   "value": -0.07930792284436272,
+   "ci": [
+    -0.08936572951527444,
+    -0.06878639992232233
+   ],
+   "users": 723
+  },
+  "D_old_w_072": {
+   "value": -0.07894114520753392,
+   "ci": [
+    -0.08788152624953,
+    -0.06960561818734612
+   ],
+   "users": 723
+  },
+  "logloss": {
+   "io_alone": 0.2775596542147282,
+   "th_alone": 0.27851857896344273,
+   "ensemble_w_fit": 0.2773393838746516,
+   "ensemble_w_069": 0.2773395274183167
+  }
+ },
+ "heldout": {
+  "wfit_users": 100,
+  "in_any_train_tier": 0,
+  "in_732": 0,
+  "in_final_test": 0
+ },
+ "repro_vs_committed_rows": {
+  "tth-ctl": {
+   "users_compared": 723,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "io-lo": {
+   "users_compared": 723,
+   "max_abs_diff": 0.0,
+   "ok": true
+  }
+ },
+ "valid": true
+}

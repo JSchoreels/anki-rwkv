@@ -1,0 +1,75 @@
+[sm200lo 12-06 20:46:52] launch (DRYRUN=0, pid 196040, 40040897 Answer-time heads for the labels-only Instant-Only models (SM200 recipe, sm200lo): model en; models sm204tio sm205sio; budget 360 GPU min; GPU minutes so far 0)
+[sm200lo 12-06 20:46:52] waiting for SM207 DONE / STOP as the last line of C:/Users/jonat/workspace/wt/sm207/artifacts/small-model/sm207/gpu/launch-sm207-gpu.log (polling every 5 min)
+[sm200lo 12-07 21:29:38] launch (DRYRUN=0, pid 583, b77c13d4 export-instant-lo: Tiny ensemble weight fit for (sm197tth, sm204tio): w 0.70 on the 100 tra; models sm204tio sm205sio; budget 360 GPU min; GPU minutes so far 0)
+[sm200lo 12-07 21:29:38] waiting for SM207 DONE / STOP as the last line of C:/Users/jonat/workspace/wt/sm207/artifacts/small-model/sm207/gpu/launch-sm207-gpu.log (polling every 5 min)
+[sm200lo 12-08 10:29:46] SM207 ended: [sm207 12-08 10:27:54] SM207 DONE
+[sm200lo 12-08 10:29:48] factory idle: IDLE 12-08 10:29: queue empty, GPU 0% 633 MiB, no launcher or scorer alive
+[sm135-block] selftest {"no_daily_break_at_20h": true, "inside_all_window": true, "timing_scope_ignored": true, "no_sunday_break": true, "gpu_scope_counts": true, "malformed_read_as_all": true, "no_hardcoded_hours": true} -> OK
+[sm200lo 12-08 10:29:48] CPU proof: PASS 18 checks, 111.0 s (check-cpu-sm200lo.json)
+[sm200lo 12-08 10:29:49] ticket: GPU smoke R: the committed REF rows of the two frozen models (SM204 / SM205) reproduced on 3 users (session inputs, cap 0.8) (expected 12 min; GPU minutes so far 0)
+[sm200lo 12-08 10:30:13] exit 0: GPU smoke R: the committed REF rows of the two frozen models (SM204 / SM205) reproduced on 3 users (session inputs, cap 0.8)
+[sm200lo 12-08 10:30:13] GPU smoke R: [queue] 002352-export-instant-lo finished with exit code 0 after 0:00:24; released gpu
+[sm200lo 12-08 10:30:14] ticket: the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I): smoke (head training on 4 users: 3 small + the longest cut at 400k, peak GPU memory; time scoring of 3 users; grade check of 2 users) (expected 12 min; GPU minutes so far 0)
+[sm200lo 12-08 10:31:01] exit 0: the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I): smoke (head training on 4 users: 3 small + the longest cut at 400k, peak GPU memory; time scoring of 3 users; grade check of 2 users)
+[sm200lo 12-08 10:31:02] sm204tio smoke head training: skipped / peak GiB / seconds: 0 8.0 15.1 []
+[sm200lo 12-08 10:31:02] sm204tio smoke: [sm117-train] step 1: time loss 2.7726 / ablation 2.7726 nats over 1,024 rows (zero output layers: ln 16 = 2.7726); [sm117-grade] sm204tio 2 users: released vs the trunk after head training bitwise True; vs the recorded show-time scores None
+[sm200lo 12-08 10:31:03] ticket: the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I): head training (1,991 users, first 400k reviews each, show-time + session inputs, same-day reviews included, head + explicit-only ablation) (expected 90 min; GPU minutes so far 1)
+[sm200lo 12-08 11:09:08] exit 0: the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I): head training (1,991 users, first 400k reviews each, show-time + session inputs, same-day reviews included, head + explicit-only ablation)
+[sm200lo 12-08 11:09:08] sm204tio head training: [sm117-train] complete: 1991/1991 users, 14,314 steps, 117,252,648 rows (35,682,727 same-day), mean time loss 1.8474 / ablation 1.9987, skipped 1, trunk unchanged True, 38.0 min -> C:\Users\jonat\workspace\wt\export-instant-lo\artifacts\small-model\sm200lo-sm204tio-head
+[sm200lo 12-08 11:09:08] ticket: the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I): grade check (the release vs the trunk after head training, 5 users, show-time scorer rows and dumps bitwise) (expected 10 min; GPU minutes so far 39)
+[sm200lo 12-08 11:09:41] exit 0: the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I): grade check (the release vs the trunk after head training, 5 users, show-time scorer rows and dumps bitwise)
+[sm200lo 12-08 11:09:41] [sm117-grade] sm204tio 5 users: released vs the trunk after head training bitwise True; vs the recorded show-time scores None
+[sm200lo 12-08 11:09:42] ticket: scoring the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I): answer time and P(recall within S seconds) on the 732 set (723 users, pass 1, cap 0.8) (expected 30 min; GPU minutes so far 40)
+[sm200lo 12-08 11:22:20] exit 0: scoring the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I): answer time and P(recall within S seconds) on the 732 set (723 users, pass 1, cap 0.8)
+[sm200lo 12-08 11:22:20] sm204tio scored users: 723 of 723
+[sm200lo 12-08 11:22:25] decide sm204tio exit 0 (0 pass, 3 gate fail): [sm117-rule] sm204tio: 722 users (0 missing): grade unchanged True; time LogLoss 1.9039 vs card's last 2.4751 / user median 2.3849; R under 10 s LogLoss 0.4641 ECE 0.0044; reliable at every S False: PASS
+[sm200lo 12-08 11:22:25] head report exit 0: [sm117-report] 1 models: gate [('sm204tio', True)]; reliable [('sm204tio', False)] -> C:\Users\jonat\workspace\wt\export-instant-lo\artifacts\small-model\sm200lo\sm200lo-result.md
+[sm200lo 12-08 11:22:26] ticket: SM120 scoring of the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I): P(Good or Easy), P(Easy), P(set and answered within S s) on the 732 set (723 users, pass 1, cap 0.8; the baselines of the recalibration) (expected 30 min; GPU minutes so far 52)
+[sm200lo 12-08 11:36:33] exit 0: SM120 scoring of the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I): P(Good or Easy), P(Easy), P(set and answered within S s) on the 732 set (723 users, pass 1, cap 0.8; the baselines of the recalibration)
+[sm200lo 12-08 11:36:34] sm204tio SM120 sums scored users: 723 of 723
+[sm200lo 12-08 11:36:34] ticket: GPU smoke: dump of sm204tio on 3 users vs its SM120 sums (cap 0.8) (expected 12 min; GPU minutes so far 67)
+[sm200lo 12-08 11:36:44] exit 0: GPU smoke: dump of sm204tio on 3 users vs its SM120 sums (cap 0.8)
+[sm200lo 12-08 11:36:44] dump smoke passed: smoke [(True, 0.0), (True, 0.0), (True, 0.0)]
+[sm200lo 12-08 11:36:45] ticket: per-review dump of the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I) on the 732 set (723 users, pass 1, cap 0.8) (expected 30 min; GPU minutes so far 67)
+[sm200lo 12-08 11:48:44] exit 0: per-review dump of the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher (SM204 arm I) on the 732 set (723 users, pass 1, cap 0.8)
+[sm200lo 12-08 11:48:47] sm204tio dumped users: 723 of 723 (4.1G)
+[sm200lo 12-08 11:48:47] background CPU recalibration of sm204tio (until 02-15 22:23)
+[sm200lo 12-08 11:48:48] ticket: the Small Instant-Only model with session inputs cooled down without the teacher (SM205): smoke (head training on 4 users: 3 small + the longest cut at 400k, peak GPU memory; time scoring of 3 users; grade check of 2 users) (expected 12 min; GPU minutes so far 79)
+[sm200lo 12-08 11:49:47] exit 0: the Small Instant-Only model with session inputs cooled down without the teacher (SM205): smoke (head training on 4 users: 3 small + the longest cut at 400k, peak GPU memory; time scoring of 3 users; grade check of 2 users)
+[sm200lo 12-08 11:49:47] sm205sio smoke head training: skipped / peak GiB / seconds: 0 8.36 18.5 []
+[sm200lo 12-08 11:49:47] sm205sio smoke: [sm117-train] step 1: time loss 2.7726 / ablation 2.7726 nats over 1,024 rows (zero output layers: ln 16 = 2.7726); [sm117-grade] sm205sio 2 users: released vs the trunk after head training bitwise True; vs the recorded show-time scores None
+[sm200lo 12-08 11:49:48] ticket: the Small Instant-Only model with session inputs cooled down without the teacher (SM205): head training (1,991 users, first 400k reviews each, show-time + session inputs, same-day reviews included, head + explicit-only ablation) (expected 90 min; GPU minutes so far 80)
+[sm200lo 12-08 12:37:00] exit 0: the Small Instant-Only model with session inputs cooled down without the teacher (SM205): head training (1,991 users, first 400k reviews each, show-time + session inputs, same-day reviews included, head + explicit-only ablation)
+[sm200lo 12-08 12:37:00] sm205sio head training: [sm117-train] complete: 1991/1991 users, 14,314 steps, 117,252,648 rows (35,682,727 same-day), mean time loss 1.8218 / ablation 1.9984, skipped 1, trunk unchanged True, 47.1 min -> C:\Users\jonat\workspace\wt\export-instant-lo\artifacts\small-model\sm200lo-sm205sio-head
+[sm200lo 12-08 12:37:01] ticket: the Small Instant-Only model with session inputs cooled down without the teacher (SM205): grade check (the release vs the trunk after head training, 5 users, show-time scorer rows and dumps bitwise) (expected 10 min; GPU minutes so far 127)
+[sm200lo 12-08 12:37:41] exit 0: the Small Instant-Only model with session inputs cooled down without the teacher (SM205): grade check (the release vs the trunk after head training, 5 users, show-time scorer rows and dumps bitwise)
+[sm200lo 12-08 12:37:41] [sm117-grade] sm205sio 5 users: released vs the trunk after head training bitwise True; vs the recorded show-time scores None
+[sm200lo 12-08 12:37:42] ticket: scoring the Small Instant-Only model with session inputs cooled down without the teacher (SM205): answer time and P(recall within S seconds) on the 732 set (723 users, pass 1, cap 0.8) (expected 30 min; GPU minutes so far 128)
+[sm200lo 12-08 12:53:30] exit 0: scoring the Small Instant-Only model with session inputs cooled down without the teacher (SM205): answer time and P(recall within S seconds) on the 732 set (723 users, pass 1, cap 0.8)
+[sm200lo 12-08 12:53:30] sm205sio scored users: 723 of 723
+[sm200lo 12-08 12:53:36] decide sm205sio exit 0 (0 pass, 3 gate fail): [sm117-rule] sm205sio: 722 users (0 missing): grade unchanged True; time LogLoss 1.8739 vs card's last 2.4751 / user median 2.3849; R under 10 s LogLoss 0.4574 ECE 0.0049; reliable at every S False: PASS
+[sm200lo 12-08 12:53:36] head report exit 0: [sm117-report] 2 models: gate [('sm204tio', True), ('sm205sio', True)]; reliable [('sm204tio', False), ('sm205sio', False)] -> C:\Users\jonat\workspace\wt\export-instant-lo\artifacts\small-model\sm200lo\sm200lo-result.md
+[sm200lo 12-08 12:53:37] ticket: SM120 scoring of the Small Instant-Only model with session inputs cooled down without the teacher (SM205): P(Good or Easy), P(Easy), P(set and answered within S s) on the 732 set (723 users, pass 1, cap 0.8; the baselines of the recalibration) (expected 30 min; GPU minutes so far 144)
+[sm200lo 12-08 13:09:52] exit 0: SM120 scoring of the Small Instant-Only model with session inputs cooled down without the teacher (SM205): P(Good or Easy), P(Easy), P(set and answered within S s) on the 732 set (723 users, pass 1, cap 0.8; the baselines of the recalibration)
+[sm200lo 12-08 13:09:52] sm205sio SM120 sums scored users: 723 of 723
+[sm200lo 12-08 13:09:53] ticket: per-review dump of the Small Instant-Only model with session inputs cooled down without the teacher (SM205) on the 732 set (723 users, pass 1, cap 0.8) (expected 30 min; GPU minutes so far 160)
+[sm200lo 12-08 13:23:41] exit 0: per-review dump of the Small Instant-Only model with session inputs cooled down without the teacher (SM205) on the 732 set (723 users, pass 1, cap 0.8)
+[sm200lo 12-08 13:23:44] sm205sio dumped users: 723 of 723 (4.1G)
+[sm200lo 12-08 13:23:44] background CPU recalibration of sm205sio (until 02-15 23:58)
+[sm200lo 12-08 13:23:45] ticket: Tiny instant ensemble (sm197tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 1, cap 0.8) (expected 40 min; GPU minutes so far 174)
+[sm200lo 12-08 13:46:59] exit 0: Tiny instant ensemble (sm197tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 1, cap 0.8)
+[sm200lo 12-08 13:46:59] ensemble 732 pass 1: 721 of 723 users
+[sm200lo 12-08 13:46:59] ticket: Tiny instant ensemble (sm197tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 2, cap 0.8) (expected 40 min; GPU minutes so far 197)
+[sm200lo 12-08 13:47:39] exit 0: Tiny instant ensemble (sm197tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 2, cap 0.8)
+[sm200lo 12-08 13:47:39] ensemble 732 pass 2: 722 of 723 users
+[sm200lo 12-08 13:47:40] ticket: Tiny instant ensemble (sm197tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 3, cap 0.8) (expected 40 min; GPU minutes so far 198)
+[sm200lo 12-08 13:48:15] exit 0: Tiny instant ensemble (sm197tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 3, cap 0.8)
+[sm200lo 12-08 13:48:15] ensemble 732 pass 3: 723 of 723 users
+[sm200lo 12-08 13:51:35] ensemble report exit 0 (0 valid, 3 not valid): [ens] Tiny next pair (sm197tth + sm204tio): w_fit 0.7 (oracle 0.7), D vs Instant-Only alone -0.0794% CI [-0.08903063268458578, -0.06928402857516475] on 723 users; go=True; valid=True
+[sm200lo 12-08 13:51:35] waiting for the background recalibrations
+[sm200lo 12-08 14:20:29] sm204tio recalibrated: [sm125-recal] done 722 users in 3444 s -> C:\Users\jonat\workspace\wt\export-instant-lo\artifacts\small-model\sm200lo-recal\rows\sm200lo-recal-sm204tio-recal.js
+[sm200lo 12-08 14:20:29] sm205sio recalibrated: [sm125-recal] done 722 users in 3405 s -> C:\Users\jonat\workspace\wt\export-instant-lo\artifacts\small-model\sm200lo-recal\rows\sm200lo-recal-sm205sio-recal.js
+[sm200lo 12-08 14:20:30] head report exit 0: [sm117-report] 2 models: gate [('sm204tio', True), ('sm205sio', True)]; reliable [('sm204tio', False), ('sm205sio', False)] -> C:\Users\jonat\workspace\wt\export-instant-lo\artifacts\small-model\sm200lo\sm200lo-result.md
+[sm200lo 12-08 14:51:53] recalibration report exit 0: [sm125-report] 2 models: go [('sm204tio', True), ('sm205sio', True)]; Good or Easy within 4 s reliable raw/recalibrated [('sm204tio', False, True), ('sm205sio', False, True)]
+[sm200lo 12-08 14:51:53] GPU minutes used: 198
+[sm200lo 12-08 14:51:53] SM200LO DONE
