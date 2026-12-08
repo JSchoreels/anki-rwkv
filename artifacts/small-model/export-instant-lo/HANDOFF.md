@@ -1,5 +1,11 @@
 # Handoff: export of the labels-only Instant-Only models (branch `export-instant-lo`)
 
+**Status Tue 2026-12-08 ~16:30: steps 1-6 of "After `SM200LO DONE`" done.** Read-out `sm200lo/RESULT.md` (both heads
+pass, both recalibrations go, Tiny ensemble w 0.70 go); heads packaged (`sm200lo/export-<key>.json`); fork change set
+merged with fork main `eeb33543b` and pushed as `4a7997c87` to `instant-labels-only`, `main` and `next-family` (Rust
+`rwkv::` 481 passed in both feature sets); `rc-next-family` holds the two new packages. Left: the kuma3 port (below)
+and the Mac Python suites. Earlier status (Sun 2026-12-06 ~21:00) follows.
+
 Status Sun 2026-12-06 ~21:00. Decisions D-1206-01 / D-1206-02: the six-layer Tiny Instant-Only model with session
 inputs cooled down without the teacher (SM204 arm I) replaces `sm189tio`, the Small Instant-Only model with session
 inputs cooled down without the teacher (SM205) replaces `sm197sio`, in the fork in ONE change set, then rc-next-family,

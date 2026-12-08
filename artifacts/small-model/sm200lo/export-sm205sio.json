@@ -1,0 +1,82 @@
+{
+ "key": "sm205sio",
+ "model": "the Small Instant-Only model with session inputs cooled down without the teacher (SM205)",
+ "head_dir": "artifacts/small-model/sm200lo-sm205sio-head",
+ "master": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm205-io-lo-p2\\expertium\\E89-F65e-F77a\\master.pth",
+ "master_sha256": "27311904cfaf1418a7d024848c8ae6c51036b72ead9544661691f0e0d9b19487",
+ "trunk_equals_fork": "sm205sio/weights.f32.bin: 420 tensors, names and values bit for bit",
+ "fork_weights_sha256": "0980d80fc5df4b29c60fe03c15bca6b99f0f234b89b2c399cff679313e1dfd0a",
+ "head_shapes": {
+  "time_mlps.0.hidden.weight": [
+   128,
+   474
+  ],
+  "time_mlps.0.hidden.bias": [
+   128
+  ],
+  "time_mlps.0.out.weight": [
+   64,
+   128
+  ],
+  "time_mlps.0.out.bias": [
+   64
+  ],
+  "time_head.format_version": [
+   1
+  ]
+ },
+ "head_files": {
+  "time_head.f32.bin": {
+   "bytes": 276402,
+   "sha256": "eab84676589ac13fd973628d31dfdb8ef0ed688fc5f31d37a72d16ea4567a944"
+  },
+  "time_head.int8.bin": {
+   "bytes": 70586,
+   "sha256": "e4d47d2b6f5a7cce097dcd3cfe3ea4f3137a69a9e2236a4f7acbd9a8f2736f38"
+  },
+  "time_head.json": {
+   "bytes": 4959,
+   "sha256": "d0b2d0b4aaa4110e83440ba2c982b9bcaa12b1c08a2f9d04d09d84b1fe853ced"
+  }
+ },
+ "users": {
+  "900001": {
+   "time_rows": 1588,
+   "same_day": 329,
+   "later_day": 1259,
+   "first_500_rows": {
+    "time_rows": 233,
+    "same_day": 73,
+    "later_day": 160
+   }
+  },
+  "900002": {
+   "time_rows": 1406,
+   "same_day": 414,
+   "later_day": 992,
+   "first_500_rows": {
+    "time_rows": 228,
+    "same_day": 113,
+    "later_day": 115
+   }
+  }
+ },
+ "numpy_logit_selfcheck_max_abs": 3.954454967036725e-06,
+ "fixture": {
+  "path": "rslib/src/rwkv/testdata/sm205sio-time-vectors.json.gz",
+  "bytes": 557938,
+  "sha256": "deb162553bbc6639796c47dfa4f684637f074c34a205a6a576e53ac52d58003b",
+  "rows": "those of sm205sio-vectors.json.gz (first 500 per user, with the session raw values)"
+ },
+ "int8_meaning": "int8 trunk + int8 head",
+ "rc": {
+  "folder": "rc-instant-lo/models/sm205sio",
+  "files": [
+   "time_head.f32.bin",
+   "time_head.int8.bin",
+   "time_head.json",
+   "testvectors/time_user_900001.npz",
+   "testvectors/time_user_900002.npz"
+  ]
+ }
+}
