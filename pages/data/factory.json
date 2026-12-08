@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-08T10:30:54+01:00",
- "updated": "2026-12-08 10:30",
- "material": "439d88b566908841",
- "summary": "idle, finished 002351",
+ "generated_at": "2026-12-08T15:11:58+01:00",
+ "updated": "2026-12-08 15:11",
+ "material": "16bb6008473ce78e",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -4415,6 +4415,56 @@
   }
  ],
  "results": [
+  {
+   "date": "12-08",
+   "kind": "gpu",
+   "id": "SM200LO",
+   "track": "small model",
+   "name": "Answer-time heads and Tiny ensemble weight for the new Instant-Only models (SM200LO): heads refit on the no-teacher Tiny and Small Instant-Only models (SM204 arm I, SM205), per-user recalibration, and the Tiny instant ensemble weight refit for the pair Tiny two-head (SM197) + new Tiny Instant-Only",
+   "eval": "GPU, 198 minutes; 732 set (722 to 723 users), show-time inputs; paired user bootstrap 95%",
+   "fork": "Exported 12-08: both models, heads, fixtures and the 0.70 ensemble weight on fork main and next-family (4a7997c87); Rust tests 481 passed in both feature sets",
+   "takeaway": "<strong>All pass; both new Instant-Only models are now in the fork.</strong> Grade predictions are unchanged bit for bit. The heads are slightly better than the ones they replace (Tiny answer-time LogLoss &minus;0.09%, Small &minus;0.17%) and about 20% better than the user median. Recalibration makes &ldquo;Good or Easy within 4 s&rdquo; reliable (calibration error 0.015 to 0.002). The Tiny instant ensemble with the new pair is 0.079% better than the Instant-Only model alone at weight 0.70.",
+   "inputs": "show-time",
+   "started_at": "2026-12-08T10:33+01:00",
+   "ended_at": "2026-12-08T14:51+01:00",
+   "gpu_minutes": 198,
+   "detail": {
+    "verdict": "Go; exported. Branch export-instant-lo (RESULT.md ab42c6fc, 26f9ab7c).",
+    "table": {
+     "head": [
+      "Check",
+      "Tiny (SM204 arm I)",
+      "Small (SM205)"
+     ],
+     "rows": [
+      [
+       "Answer-time LogLoss vs the head it replaces",
+       "1.9039 vs 1.9056 (&minus;0.09%)",
+       "1.8739 vs 1.8770 (&minus;0.17%)"
+      ],
+      [
+       "vs the user median",
+       "&minus;20.2%",
+       "&minus;21.4%"
+      ],
+      [
+       "Calibration error at 4 s, raw to recalibrated",
+       "0.0146 to 0.0016",
+       "0.0108 to 0.0011"
+      ],
+      [
+       "Instant ensemble with the two-head (SM197), weight 0.70",
+       "&minus;0.079% [&minus;0.089, &minus;0.069] vs Instant-Only alone",
+       "&ndash;"
+      ]
+     ]
+    },
+    "notes": [
+     "The ensemble weight fit and the oracle agree (0.70); the old pair keeps 0.72.",
+     "The Mac still has to run the fork's Python tests."
+    ]
+   }
+  },
   {
    "date": "12-08",
    "kind": "gpu",

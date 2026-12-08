@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-08
 
+- **Agent** - The no-teacher Tiny and Small Instant-Only models (SM204 arm I `sm204tio`, SM205 `sm205sio`) with their
+  refit answer-time heads and the Tiny ensemble weight 0.70 are on fork main and next-family (4a7997c87).
+
 - **Agent** - A teacher with session inputs (SM207, from issue #2): no go on both arms. The Tiny two-head distilled
   from Big with session inputs gains 0.22% on instant vs SM183, but its curve is +0.021% on the decisive users, just
   over the +0.02% limit (the second seed failed it). The Tiny Instant-Only gains only 0.01-0.02% over no teacher

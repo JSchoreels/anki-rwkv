@@ -13,6 +13,20 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1208-02 - New Instant-Only models exported to fork main (Agent)
+
+- **What:** per D-1206-01/02, `sm204tio` and `sm205sio` replace `sm189tio` / `sm197sio` as the next family's Tiny and
+  Small Instant-Only models (the old keys stay in the fork). Answer-time heads refit (SM200LO, 198 GPU min): grades
+  unchanged bit for bit; answer-time LogLoss -0.09% (Tiny) / -0.17% (Small) vs the heads they replace; recalibration go
+  for both. Tiny instant ensemble (sm197tth + sm204tio): weight 0.70 (fit = oracle), -0.079% [-0.089, -0.069] vs the
+  Instant-Only alone on 723 users; the old pair keeps 0.72.
+- **Where:** fork `instant-labels-only` 17d26594f, merged with fork main eeb33543b as 4a7997c87, pushed to main and
+  next-family (fast-forward). Fork main's new wheel rule ships `aqt/rwkv_inference/` directly, so the per-model copy
+  list edit was dropped in the merge. Rust tests 481 passed in both feature sets after the merge. rc-next-family
+  updated locally (packages, fixtures, SHA256SUMS, notes). anki-rwkv branch export-instant-lo ab42c6fc, 26f9ab7c.
+- **Still open:** the Mac Python suites; the kuma3 port (one PR after the phone test and the user's OK); no release.
+- **Undo:** point the next-family mappings back to `sm189tio` / `sm197sio` in the fork.
+
 ### D-1208-01 - SM207: a session-aware teacher is a no go on both arms (Agent)
 
 - **Finding (two seeds pooled, paired user bootstrap 95%):**
