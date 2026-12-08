@@ -127,11 +127,12 @@
   <section class="panel" id="sec-history" hidden>
     <div class="panel-head"><h2>Progress over time (unique reviews &middot; donors)</h2></div>
     <p class="muted">Plotted by upload time: each review counts from the first file that brought it. The one-off shares of LMSherlock and Expertium are counted from the first day, so the slope shows the ongoing rate of new submissions. Each point adds at least 5 donors (15-minute steps, merged until 5 new donors arrived), so no single donation can be read from the chart.</p>
-    <div class="hist-bar"><span id="hist-zoom" class="legend"><button class="chip" data-span="0">All</button><button class="chip" data-span="604800000">7 days</button><button class="chip" data-span="259200000">3 days</button><button class="chip" data-span="86400000">24 h</button></span><span class="muted hist-hint">Drag across the chart to zoom &middot; double-click to reset</span></div>
+    <div class="hist-bar"><span id="hist-zoom" class="legend"><button class="chip" data-span="0">All</button><button class="chip" data-span="604800000">7 days</button><button class="chip" data-span="259200000">3 days</button><button class="chip" data-span="86400000">24 h</button><button class="chip" data-ahead="3">+3 months</button><button class="chip" data-ahead="6">+6 months</button><button class="chip" data-ahead="12">+12 months</button></span><span class="muted hist-hint">Drag across the chart to zoom &middot; double-click to reset</span></div>
     <div id="history"></div>
     <p class="muted" id="hist-read" aria-live="polite"></p>
     <p class="src-legend hist-legend"><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="var(--accent)" stroke-width="2.5"/></svg>Unique reviews</span><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="2" x2="25" y1="5" y2="5" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/></svg>Log projection</span><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/></svg>Levelling-off projection</span></p>
-    <p class="muted">Projection (All view, until the levelling-off curve is within 1% of its plateau, at least 14 days ahead): both curves are fitted to every point since the FSRS Helper update on 30 Nov, which made donating much faster, and are refitted whenever new data arrives. The log curve keeps growing, more slowly each day; the levelling-off curve assumes the wave of new donors fades towards a ceiling (the plateau, dotted guide line). Both start from the latest point. Both fit the days since the update well; which one holds will only show over the next week or two.</p>
+    <p class="muted">Projection (All view, until the levelling-off curve is within 1% of its plateau, at least 14 days ahead): both curves are fitted to every point since the FSRS Helper update on 30 Nov, which made donating much faster, and are refitted whenever new data arrives. The log curve keeps growing, more slowly each day; the levelling-off curve assumes the wave of new donors fades towards a ceiling (the plateau, dotted guide line). Both start from the latest point. The +3, +6 and +12 months buttons extend both curves further: that far ahead they are extrapolations, not forecasts, and the truth likely lies between them.</p>
+    <p id="hist-check" class="muted"></p>
   </section>
 
   <section class="panel" id="sec-sources" hidden>
@@ -378,7 +379,8 @@
   // are fitted by least squares to every point since then (grid over the time constant, exact fit of the rest):
   // log a + b ln(1 + t/tau) keeps growing more slowly forever; levelling off a + c (1 - e^(-t/tau)) tends to a ceiling.
   const REL = Date.parse('2026-11-30T03:00:00Z'), DAY = 86400000, AHEAD = 14 * DAY, MAX_AHEAD = 90 * DAY;
-  let PROJ = null;
+  let PROJ = null, HORIZON = 0, CHECK = null;  // HORIZON: months shown ahead by the +N months chips (0 = default)
+  const plusMonths = (t, m) => { const d = new Date(t); d.setMonth(d.getMonth() + m); return d.getTime(); };
   function fitBasis(xs, ys, g) {
     const n = xs.length, gs = xs.map(g);
     const mg = gs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
@@ -414,6 +416,13 @@
     const end = Math.min(tl + MAX_AHEAD, Math.max(tl + AHEAD, near));
     return { from: tl, end, near, cap, log: { f: (t) => fl(t) + ol }, lev: { f: (t) => fv(t) + ov } };
   }
+  // Backtest: both curves fitted only to the points up to 2 days before the latest one, then compared with the latest total
+  function checkProjection(h) {
+    const tl = Date.parse(h[h.length - 1].t), yl = h[h.length - 1].reviews;
+    const old = h.filter((p) => Date.parse(p.t) <= tl - 2 * DAY), p = fitProjection(old);
+    if (!p) return null;
+    return { log: (p.log.f(tl) - yl) / yl, lev: (p.lev.f(tl) - yl) / yl };
+  }
   function renderHistory() {
     const h = HIST;
     if (!Array.isArray(h) || h.length < 2) return;
@@ -422,9 +431,9 @@
     HW = Math.max(300, Math.min(720, $('history').clientWidth || 720)); HH = HW < 520 ? 200 : 220;
     const ts = h.map((p) => new Date(p.t).getTime());
     const a0 = ts[0], a1 = ts[ts.length - 1];
-    if (!PROJ) PROJ = fitProjection(h);
+    if (!PROJ) { PROJ = fitProjection(h); CHECK = PROJ && checkProjection(h); }
     const proj = !VIEW && PROJ;
-    const [t0, t1] = VIEW || [a0, proj ? PROJ.end : a1];
+    const [t0, t1] = VIEW || [a0, proj ? (HORIZON ? plusMonths(PROJ.from, HORIZON) : PROJ.end) : a1];
     // keep the last point before the window (the step line holds its value) and the first one after it
     let i0 = 0; while (i0 + 1 < h.length && ts[i0 + 1] <= t0) i0++;
     let i1 = h.length - 1; while (i1 > 0 && ts[i1 - 1] >= t1) i1--;
@@ -465,7 +474,8 @@
       + `<text x="${HL - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--muted)">${ylab(v)}</text>`).join('');
     const tspan = t1 - t0, withTime = tspan <= 3 * 86400000;
     const xl = (t) => new Date(t).toLocaleString('en-US', withTime
-      ? { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false } : { month: 'short', day: 'numeric' });
+      ? { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }
+      : tspan > 120 * DAY ? { month: 'short', year: 'numeric' } : { month: 'short', day: 'numeric' });
     const nx = window.innerWidth < 520 ? 3 : 5;
     const xticks = Array.from({ length: nx }, (_, k) => t0 + (k / (nx - 1)) * tspan).map((t, k) =>
       `<text x="${x(t).toFixed(1)}" y="${HH - 10}" font-size="12" fill="var(--muted)" text-anchor="${k === 0 ? 'start' : k === nx - 1 ? 'end' : 'middle'}">${xl(t)}</text>`).join('');
@@ -480,11 +490,18 @@
     const last = h[h.length - 1];
     const dayStr = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     const idle = `${VIEW ? `${xl(t0)} → ${xl(t1)} · ` : ''}latest ${mill(last.reviews)} reviews · ${last.donors} donors`
-      + (proj ? ` · levelling off: plateau ~${mill(PROJ.cap)}, within 1% by ${dayStr(PROJ.near)} · log by then: ${mill(PROJ.log.f(t1))}` : '');
+      + (proj ? (HORIZON
+        ? ` · by ${dayStr(t1)}, ${new Date(t1).getFullYear()}: log ${mill(PROJ.log.f(t1))}, levelling off ${mill(PROJ.lev.f(t1))} (plateau ~${mill(PROJ.cap)})`
+        : ` · levelling off: plateau ~${mill(PROJ.cap)}, within 1% by ${dayStr(PROJ.near)} · log by then: ${mill(PROJ.log.f(t1))}`) : '');
     $('hist-read').textContent = idle;
+    const pct = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v * 100).toFixed(1)}%`;
+    $('hist-check').textContent = CHECK
+      ? `Check: fitted only on the data up to 2 days ago, the log curve would have missed the latest total by ${pct(CHECK.log)} and the levelling-off curve by ${pct(CHECK.lev)}.`
+      : '';
     document.querySelectorAll('#hist-zoom .chip').forEach((b) => {
-      const s = +b.dataset.span;
-      b.classList.toggle('on', s ? !!VIEW && Math.abs(VIEW[1] - VIEW[0] - s) < 60000 && VIEW[1] === a1 : !VIEW);
+      const s = +b.dataset.span, m = +b.dataset.ahead;
+      b.classList.toggle('on', m ? !VIEW && HORIZON === m
+        : s ? !!VIEW && Math.abs(VIEW[1] - VIEW[0] - s) < 60000 && VIEW[1] === a1 : !VIEW && !HORIZON);
     });
     const svg = $('hist-svg'), hit = $('hist-hit'), cross = $('hist-cross'), hot = $('hist-hot'), brush = $('hist-brush');
     const sx = (ev) => { const b = svg.getBoundingClientRect(); return Math.min(HW - HR, Math.max(HL, ((ev.clientX - b.left) / b.width) * HW)); };
@@ -523,13 +540,14 @@
       if (drag !== null) return;
       cross.setAttribute('visibility', 'hidden'); hot.setAttribute('visibility', 'hidden'); $('hist-read').textContent = idle;
     });
-    hit.addEventListener('dblclick', () => { VIEW = null; renderHistory(); });
+    hit.addEventListener('dblclick', () => { VIEW = null; HORIZON = 0; renderHistory(); });
     $('sec-history').hidden = false;
   }
   document.querySelectorAll('#hist-zoom .chip').forEach((b) => b.addEventListener('click', () => {
     if (!HIST || HIST.length < 2) return;
     const s = +b.dataset.span, a0 = new Date(HIST[0].t).getTime(), a1 = new Date(HIST[HIST.length - 1].t).getTime();
-    VIEW = s && a1 - s > a0 ? [a1 - s, a1] : null;
+    HORIZON = +b.dataset.ahead || 0;
+    VIEW = !HORIZON && s && a1 - s > a0 ? [a1 - s, a1] : null;
     renderHistory();
   }));
   window.addEventListener('resize', () => { if (HIST) renderHistory(); });
