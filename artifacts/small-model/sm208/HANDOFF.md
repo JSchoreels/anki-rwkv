@@ -8,7 +8,9 @@ Run trees (do not edit `scripts/`, `expertium/` or `rwkv/` of either while the l
 
 ## Status
 
-- **RUNNING** since Tue 12-08 (launch time and PID: see the first log lines). Nothing else was in the GPU queue at launch.
+- **RUNNING** since Tue 12-08 15:47:56 (WMI-launched bash PID 10920, commit `3c427bc5`). Nothing else was in the GPU queue at launch.
+  - 15:48:10 trainer smoke of `sm208-big-z22` ok (2 updates, 1,024 reviews, 11.2 s).
+  - 15:48:10 G1 training of `sm208-big-ctlcheck` started (queue ticket 002370); its first update equals SM187's (same loss 1.0368626117706299, gradient norm, labels, learning rate). The scorer smoke follows G1 (about 16:30).
 - **CPU proofs:** `check-cpu-sm208.json` ALL OK (P0-P5).
 - **Arm:** Big two-head with session inputs (SM187)'s epoch repeated with input 22 (the review type) zeroed in training and at scoring (`z22`), against the committed Big two-head with session inputs (SM187). Big Instant-Only (SM188) is not run (budget; design.md).
 - **Control:** SM187 itself if G1 passes (its epoch reproduced bit for bit to 400 users); otherwise the launcher trains the matched control arm `ctl` (pre-approved, about +530 min).
