@@ -123,7 +123,7 @@ score() {  # score MODEL: block-1 checkpoints of every finished arm, fp32, 150 u
       n=$([ "$DRYRUN" = 1 ] && echo 0 || users_for "$rows" "$m-$arm/fp32@e2s-query")
       [ "$n" -ge "$HO_USERS" ] && continue
       need=$((need + 1))
-      models="$models --model $m-$arm=expertium:$(arch $m):$("$PY" -X utf8 "$S/speed_run.py" case --model $m --arm $arm --block 1 | tr -d '')/master.pth"
+      models="$models --model $m-$arm=expertium:$(arch $m):$("$PY" -X utf8 "$S/speed_run.py" case --model $m --arm $arm --block 1 | tr -d '\r')/master.pth"
       only="$only --only $m-$arm/fp32"
     done
     [ "$need" = 0 ] && break
