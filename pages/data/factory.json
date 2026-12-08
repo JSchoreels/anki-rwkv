@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-08T15:49:13+01:00",
+ "generated_at": "2026-12-08T15:49:28+01:00",
  "updated": "2026-12-08 15:49",
- "material": "19697072f71d7e71",
- "summary": "running 002370, finished 002369",
+ "material": "23c02fe64da09f0d",
+ "summary": "running 002370",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,14 +505,14 @@
  },
  "now": [
   {
-   "what": "Big cool-down without the review type (SM208): train sm208-big-ctlcheck",
-   "id": "002370-sm208",
-   "kind": "gpu-train",
-   "decides": "",
+   "what": "Big without the review type (SM208), after SM206: Small and Tiny ignore the review-type input (learning, review, relearning, filtered), Big still reads it. The cool-down of Big with session inputs (SM187) repeated with that input zeroed during training and scoring, vs the committed SM187 model (proven matched on its first 400 users, else retrained as a control)",
+   "id": "SM208, ticket 002370",
+   "kind": "gpu",
+   "decides": "Go if both heads are no more than 0.02% worse (CI upper bound at most +0.05%) on the 732 set at REF, T24 and F6 and on the decisive users: then Big ignores the review type like Small and Tiny, so all sizes behave the same in every app. Otherwise Big keeps reading it",
    "why": "",
    "job": "Big cool-down without the review type (SM208): train sm208-big-ctlcheck",
-   "linked": false,
-   "track": "small model",
+   "linked": true,
+   "track": "big model",
    "ticket": "002370-sm208",
    "started": "15:48",
    "elapsed": "0:01",
@@ -691,7 +691,7 @@
  "recent": [
   {
    "ticket": "002369-sm208",
-   "id": "",
+   "id": "SM208",
    "what": "Big cool-down without the review type (SM208): trainer smoke of sm208-big-z22 (2 users x 512 reviews, scratch copy)",
    "ended": "15:48",
    "date": "12-08",
@@ -768,8 +768,11 @@
    "what": "Big without the review type (SM208), after SM206: Small and Tiny ignore the review-type input (learning, review, relearning, filtered), Big still reads it. The cool-down of Big with session inputs (SM187) repeated with that input zeroed during training and scoring, vs the committed SM187 model (proven matched on its first 400 users, else retrained as a control)",
    "when": "Proven on CPU; started 15:47 Tue 12-08; done about 03:00 Wed 12-09 (about 12:00 with a second seed; cap 1,200 GPU minutes)",
    "decides": "Go if both heads are no more than 0.02% worse (CI upper bound at most +0.05%) on the 732 set at REF, T24 and F6 and on the decisive users: then Big ignores the review type like Small and Tiny, so all sizes behave the same in every app. Otherwise Big keeps reading it",
-   "state": "planned",
-   "started_at": "2026-12-08T15:47+01:00"
+   "state": "running",
+   "started_at": "2026-12-08T15:47:57+01:00",
+   "started": "15:48",
+   "ticket": "002370-sm208",
+   "ends_at": "2026-12-09T02:07:57+01:00"
   },
   {
    "id": "SM207",
