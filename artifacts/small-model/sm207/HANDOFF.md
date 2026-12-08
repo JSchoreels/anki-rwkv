@@ -9,7 +9,7 @@ Run trees (do not edit `scripts/`, `expertium/` or `rwkv/` of any of them while 
 
 ## Status
 
-- **WAITING** since Sun 12-06 about 12:15. The launcher is detached and waits for:
+- **DONE (read out)** 12-08: both arms NO GO, see `RESULT.md`. (Earlier: WAITING since Sun 12-06 about 12:15.) The launcher is detached and waits for:
   - `SM205 DONE|STOP` (`wt/sm205/.../gpu/launch-sm205-gpu.log`);
   - `SM206 DONE|STOP` (`wt/sm206/.../gpu/launch-sm206-gpu.log`);
   - `sm207_wait.py idle` = IDLE.
