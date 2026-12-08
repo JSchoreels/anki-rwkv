@@ -1,0 +1,337 @@
+{
+ "checks": {
+  "P0": {
+   "trees": {
+    "sm179-run": {
+     "head": "cd220759",
+     "want": "cd220759",
+     "dirty": ""
+    },
+    "sm206-run": {
+     "head": "b4522fe9",
+     "want": "b4522fe9",
+     "dirty": ""
+    }
+   },
+   "sm187_resumed_markers": [],
+   "sha256": {
+    "start": "90b0fe838da046d3e174a9b8d023f700b090a80058847300ed4db4f6555b3009",
+    "final": "88d288300a873cfd0efdcbdf780615e1a55d15abeece4d112c99a7e530ea828e",
+    "users_decisive_big": "d57b43f166ed95bd5337dbabf32e68f2780085dbd90ff377530d1dce483beca8"
+   },
+   "sha256_want": {
+    "start": "90b0fe838da046d3e174a9b8d023f700b090a80058847300ed4db4f6555b3009",
+    "final": "88d288300a873cfd0efdcbdf780615e1a55d15abeece4d112c99a7e530ea828e",
+    "users_decisive_big": "d57b43f166ed95bd5337dbabf32e68f2780085dbd90ff377530d1dce483beca8"
+   },
+   "pair": {
+    "pair_ok": true,
+    "folders": {
+     "sm208-big-ctlcheck": {
+      "ok": true,
+      "problems": [],
+      "users": 5001,
+      "reviews": 370292439,
+      "changed_options": [],
+      "rows_order_equal": true
+     },
+     "sm208-big-z22": {
+      "ok": true,
+      "problems": [],
+      "users": 5001,
+      "reviews": 370292439,
+      "changed_options": [
+       "architecture"
+      ],
+      "rows_order_equal": true
+     }
+    }
+   },
+   "sm206_cpu_proofs_all_ok": true,
+   "sm187_result_status": "complete",
+   "ok": true
+  },
+  "P1": {
+   "ok": true,
+   "a_pair": {
+    "ok": true,
+    "problems": [],
+    "users": 5001,
+    "reviews": 370292439,
+    "changed_options": [],
+    "rows_order_equal": true
+   },
+   "b_updates_equal": true,
+   "updates": 9,
+   "fields": [
+    "user",
+    "offset",
+    "reviews",
+    "seed",
+    "start_sha256",
+    "labels_sha256",
+    "loss_hex",
+    "lr",
+    "grad_sha256"
+   ],
+   "first_loss_hex": "0x1.b5e82e0000000p-1",
+   "first_grad_sha256": "c6c5f479b9cfc065",
+   "losses": [
+    0.855287,
+    1.323132,
+    1.025106,
+    0.741215,
+    0.152734,
+    0.482746,
+    1.456804,
+    1.232671,
+    1.007612
+   ],
+   "seconds": 396
+  },
+  "P2": {
+   "ok": true,
+   "a_arm_equals_control_fed_col22_zero": true,
+   "b_arm_ignores_col22_values": true,
+   "c_grad_col22_zero": true,
+   "d_same_batches_change_bites": true,
+   "updates": 9,
+   "arm_losses": [
+    1.051579,
+    1.323332,
+    1.068272,
+    0.857342,
+    0.248602,
+    0.535081,
+    1.498667,
+    1.276407,
+    1.071498
+   ],
+   "sm187_losses": [
+    0.855287,
+    1.323132,
+    1.025106,
+    0.741215,
+    0.152734,
+    0.482746,
+    1.456804,
+    1.232671,
+    1.007612
+   ],
+   "col22_nonzero_rows_per_update": [
+    943,
+    342,
+    202,
+    1022,
+    1024,
+    746,
+    616,
+    571,
+    425
+   ],
+   "rows_per_update": [
+    1754,
+    1981,
+    1120,
+    1180,
+    1442,
+    1188,
+    1819,
+    1857,
+    1855
+   ],
+   "col22_values_max_abs": 2.0,
+   "arm_grad_col22_abs_sum": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sm187_grad_col22_abs_sum": [
+    0.1855800896883011,
+    0.04850590229034424,
+    0.13606953620910645,
+    0.1033092811703682,
+    0.021478943526744843,
+    0.05602563917636871,
+    0.06567493826150894,
+    0.25894102454185486,
+    0.05927754193544388
+   ],
+   "seconds": 396
+  },
+  "P3": {
+   "ok": true,
+   "pair": {
+    "ok": true,
+    "problems": [],
+    "users": 5001,
+    "reviews": 370292439,
+    "changed_options": [
+     "architecture"
+    ],
+    "rows_order_equal": true
+   },
+   "variant_fields_differing": [
+    "name",
+    "zero_features"
+   ],
+   "arm_variant": {
+    "name": "fork+zero_features=(22,)",
+    "gru_head": 0,
+    "no_ahead_residual": false,
+    "zero_features": [
+     22
+    ],
+    "interleave": false,
+    "strip_l0_vlora": false,
+    "strip_cmix": [],
+    "stream_major": true,
+    "key_extras": false,
+    "init_state": [],
+    "state_value_lanes": 0,
+    "state_key_lanes": 0
+   },
+   "state_dict_equal": true,
+   "teacher": [
+    null,
+    null
+   ],
+   "describe_without_architecture_equal": true,
+   "describe_arm": {
+    "keys": [
+     "architecture"
+    ],
+    "architecture": {
+     "name": "fork+zero_features=(22,)",
+     "parameters": 2765956
+    },
+    "lr_schedule": {
+     "peak": 0.00035,
+     "warmup_updates": 200,
+     "decay_start": 0.0,
+     "decay_end": 1.0,
+     "shape": "one_minus_sin",
+     "final": 0.0,
+     "total_reviews": 370292439
+    },
+    "deleted_cards": "neighbour",
+    "state_carry": {
+     "precision": "deploy",
+     "carry": true,
+     "lanes": "strided",
+     "table_gpu_mib": 768,
+     "mode": "strided lanes (v2): update u holds window u of every lane; lane starts from zero"
+    }
+   },
+   "parameters": [
+    2765956,
+    2765956
+   ],
+   "seconds": 396
+  },
+  "P4": {
+   "training_users": 5001,
+   "training_range": [
+    5000,
+    10000
+   ],
+   "arm_training_users_equal": true,
+   "set_732": 723,
+   "decisive_big": 765,
+   "max_eval_id": 4995,
+   "train_and_732": 0,
+   "train_and_decisive": 0,
+   "732_and_decisive": 0,
+   "732_and_sealed": 0,
+   "decisive_and_sealed": 0,
+   "proof_smoke_users_and_sealed": 0,
+   "report_only_big_training_users_sealed": 202,
+   "ok": true
+  },
+  "P5": {
+   "ok": true,
+   "selftest_ok": true,
+   "cases": {
+    "sm187-big-ses vs sm91s2-big-release (732 REF)": {
+     "ok": true,
+     "got": {
+      "curve": -0.018476991546056976,
+      "instant": -0.6097353308557651,
+      "ci_instant": [
+       -0.7386006031232689,
+       -0.495756068433717
+      ],
+      "users": 716
+     },
+     "want": {
+      "curve": -0.018476991546056976,
+      "instant": -0.6097353308557651,
+      "ci_instant": [
+       -0.7386006031232689,
+       -0.495756068433717
+      ],
+      "users": 716
+     }
+    },
+    "sm187-big-ses vs sm91s2-big-release (decisive REF)": {
+     "ok": true,
+     "got": {
+      "curve": -0.03196675306094132,
+      "instant": -0.4489834781256308,
+      "ci_instant": [
+       -0.5168686361234694,
+       -0.3828852013868165
+      ],
+      "users": 765
+     },
+     "want": {
+      "curve": -0.03196675306094132,
+      "instant": -0.4489834781256308,
+      "ci_instant": [
+       -0.5168686361234694,
+       -0.3828852013868165
+      ],
+      "users": 765
+     }
+    },
+    "sm187z22 vs sm187-big-ses (732 REF)": {
+     "ok": true,
+     "got": {
+      "curve": 6.903596226180797,
+      "instant": 3.028521461917011,
+      "ci_instant": [
+       2.8558045949001643,
+       3.2106316882539976
+      ],
+      "users": 716
+     },
+     "want": {
+      "curve": 6.9036,
+      "instant": 3.0285,
+      "ci_instant": [
+       2.8558,
+       3.2106
+      ],
+      "users": 716
+     }
+    }
+   }
+  }
+ },
+ "all_ok": true,
+ "seconds": 397,
+ "summary": {
+  "P0": true,
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ }
+}
