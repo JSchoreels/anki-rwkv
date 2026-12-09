@@ -5,6 +5,11 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-09
 
+- **Agent** - Outside PR #4 and issue #5 tested (your OK to test and comment): the interp() clamp (SM212) is
+  bit-identical with 0% score effect, merge is yours. Issue #5 review (SM211): for Big only, the app's curve is
+  0.15-0.24% worse than the curve we publish, because the runtime drops Big's trained residual. Proposed fix: apply the
+  residual in the runtime with a running minimum from 1 day (no GPU); yours to decide. GPU replication on hold.
+
 - **You** - F22 is the default training mode: PyTorch's deterministic mode is off in the trainer
   (`scripts/expertium_decay.py`) unless a run sets `"nondeterministic": false`. Bit-identical weights, 7-11% faster
   (SPEED0093, SPEED0094). Scorers stay in deterministic mode. Runs already in progress (SM210) keep their tree.

@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09T21:38:48+01:00",
- "updated": "2026-12-09 21:38",
- "material": "9863e750237b01e9",
- "summary": "running 002445",
+ "generated_at": "2026-12-09T22:27:08+01:00",
+ "updated": "2026-12-09 22:27",
+ "material": "238bbd256b4bfef2",
+ "summary": "running 002446, finished 002445",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Small session-teacher cool-down + curve-weighted extra pass (SM210), the Small version of the SM209 go: the Small two-head with session inputs cooled down as SM185 but with Big with session inputs (SM187) as the teacher, then the next family&rsquo;s extra pass with the curve loss weighted twice; one seed, against the next-family Small two-head (SM185 + the extra pass); sets 732 REF, 732 F6 (Small&rsquo;s shipped format) and decisive REF",
-   "id": "SM210, ticket 002445",
+   "id": "SM210, ticket 002446",
    "kind": "gpu",
    "decides": "Whether the Small two-head gets the same instant gain as Tiny (SM209); if so Tiny and Small go to the fork together",
    "why": "",
-   "job": "Small session-teacher + curve-weighted extra pass (SM210): train sm210-th-t187-p1",
+   "job": "Small session-teacher + curve-weighted extra pass (SM210): train sm210-th-t187-p2",
    "linked": true,
    "track": "accuracy",
-   "ticket": "002445-sm210",
-   "started": "16:35",
-   "elapsed": "5:03",
+   "ticket": "002446-sm210",
+   "started": "22:14",
+   "elapsed": "0:12",
    "progress": null,
-   "eta": "~22:35"
+   "eta": "~04:14"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002445-sm210",
+   "id": "SM210",
+   "what": "Small session-teacher + curve-weighted extra pass (SM210): train sm210-th-t187-p1",
+   "ended": "22:14",
+   "date": "12-09",
+   "exit": 0,
+   "ran": "5:39"
+  },
+  {
    "ticket": "002444-sm210",
    "id": "SM210",
    "what": "Small session-teacher + curve-weighted extra pass (SM210): G1: SM195 th-ctl&#x27;s extra pass rerun on its first 1000 users (stock path, seed 2025)",
@@ -733,15 +742,6 @@
    "date": "12-09",
    "exit": 0,
    "ran": "0:00"
-  },
-  {
-   "ticket": "002439-sm209",
-   "id": "SM209",
-   "what": "Curve-weighted extra pass (SM209): scoring c2 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
-   "ended": "15:50",
-   "date": "12-09",
-   "exit": 0,
-   "ran": "0:14"
   }
  ],
  "plan": [
@@ -778,10 +778,11 @@
    "kind": "cpu",
    "minutes": 90,
    "what": "Non-increasing learned curve (SM211), for outside issue #5: step 1 reviews which curve each model trains, scores and ships, the float32 cancellation in the base-curve logit, and the size of the &ldquo;dropped adjustment&rdquo; gap; step 2 (GPU, after SM210, only if step 1 shows it matters) replicates the constrained curve head against a matched control",
-   "when": "Step 1 started about 21:00 Wed 12-09 (CPU); step 2 not before Thursday morning",
+   "when": "Step 1 ran about 21:00 to 22:05 Wed 12-09 (CPU); step 2 (GPU) on hold: a runtime fix looks better",
    "decides": "Whether a non-increasing learned curve improves the shipped curve by at least 0.05% (costed) without hurting instant",
-   "state": "planned",
-   "started_at": "2026-12-09T21:00+01:00"
+   "state": "done",
+   "started_at": "2026-12-09T21:00+01:00",
+   "ended_at": "2026-12-09T22:05+01:00"
   },
   {
    "id": "SM210",
@@ -793,8 +794,8 @@
    "decides": "Whether the Small two-head gets the same instant gain as Tiny (SM209); if so Tiny and Small go to the fork together",
    "state": "running",
    "started_at": "2026-12-09T16:25:01+01:00",
-   "started": "16:35",
-   "ticket": "002445-sm210",
+   "started": "22:14",
+   "ticket": "002446-sm210",
    "ends_at": "2026-12-10T05:55:01+01:00"
   },
   {
@@ -4519,6 +4520,56 @@
   }
  ],
  "results": [
+  {
+   "date": "12-09",
+   "kind": "cpu",
+   "id": "SM211",
+   "track": "accuracy",
+   "name": "Non-increasing learned curve, step 1 (SM211), for outside issue #5: which curve each model trains, scores and ships; float32 kinks in the base-curve logit; size of the Big curve gap",
+   "eval": "CPU; committed scorer rows on the 732 set and 765 held-out users; 220,486 real Big curves on 30 users for kinks and no-retraining fixes",
+   "fork": "Nothing changed (runtime fix proposed, the user decides)",
+   "takeaway": "<strong>For Big only, the app&rsquo;s curve is 0.15 to 0.24% worse than the curve we score and publish.</strong> Big trains a residual correction on its curve and our scorer includes it, but the Anki runtime uses only the base mixture. Small and Tiny have no residual, so what we score is what ships. The float32 kinks the issue reports did not reproduce on CPU (0 rises in 220,486 curves). Using the existing residual with a running minimum from 1 day recovers the gap without retraining (&minus;0.11% on 30 small users), better than the issue&rsquo;s retrain by its own numbers, so the GPU replication is on hold.",
+   "inputs": "show-time",
+   "started_at": "2026-12-09T21:00+01:00",
+   "ended_at": "2026-12-09T22:05+01:00",
+   "detail": {
+    "verdict": "Gap confirmed for Big; runtime fix proposed; GPU step on hold. Branch sm211 (REVIEW.md 5b9ecbb9). Results posted on issue #5.",
+    "table": {
+     "head": [
+      "Model",
+      "Users",
+      "App curve vs scored curve"
+     ],
+     "rows": [
+      [
+       "Show-time big model (SM91s2)",
+       "732 set",
+       "+0.241% [+0.159, +0.350]"
+      ],
+      [
+       "Big with session inputs (SM187)",
+       "732 set",
+       "+0.245% [+0.161, +0.355]"
+      ],
+      [
+       "Show-time big model (SM91s2)",
+       "765 held-out",
+       "+0.147% [+0.089, +0.207]"
+      ],
+      [
+       "Big with session inputs (SM187)",
+       "765 held-out",
+       "+0.151% [+0.091, +0.214]"
+      ]
+     ]
+    },
+    "notes": [
+     "No-retraining options on 30 small users vs the app curve: residual as scored &minus;0.113%, residual with a running minimum from 1 day &minus;0.111%, running minimum from 1 s +0.393%.",
+     "The residual bends upward on 53% of rows (at most 0.11 logits); 1.1% cross 90% more than once.",
+     "In the app, Big&rsquo;s published 0.22% curve lead over Small is roughly gone (fork measurement: Small vs Big app curve +0.057% [&minus;0.093, +0.199])."
+    ]
+   }
+  },
   {
    "date": "12-09",
    "kind": "cpu",

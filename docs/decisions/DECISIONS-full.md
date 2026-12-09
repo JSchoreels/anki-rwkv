@@ -13,6 +13,29 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1209-05 - Outside PR #4 (SM212) and issue #5 (SM211) tested; Big app-curve gap found (Agent, fix pending)
+
+- **Authority:** Jonathan 12-09 evening: run experiments for the issues where useful, comment the experiment IDs, then
+  results and tentative conclusions to validate later. Issue #3 needs card text (none in our data or donations): no
+  experiment, no comment.
+- **SM212 (PR #4, interp() upper clamp):** ported by hand; bit-identical on about 22,000 intervals per class, four
+  classes, eager and TorchScript; the old code raised above the top knot (41.79 years). Longest real interval 12.5 years
+  (732 set), 19.6 years (all 10,000 users): 0% effect. Merging needs `upstream.json` hash pins updated; the packaged
+  NumPy reference has the same unguarded lookup. Branch sm212 b7a2d9a3. Merge: Jonathan.
+- **SM211 step 1 (issue #5):** Big trains a 128-knot residual (`ahead_linear`) with a 50/50 curve loss and our scorer
+  reports the residual curve (`rwkv/model/srs_model.py` curve_probs), but the fork's `predict_curve` ignores it (fork
+  test `predict_curve_ignores_ahead_logits_and_is_monotonic`). App vs scored Big curve: +0.241% [+0.159, +0.350]
+  (SM91s2, 732), +0.245% (SM187, 732), +0.147% / +0.151% (765 held-out). Small and Tiny have no residual (power mixture,
+  dummy `ahead_linear`): no gap. Float32 kinks: 0 rises in 220,486 real curves (CPU). No-retraining fix on 30 small
+  users: residual + running minimum from 1 day -0.111% [-0.211, -0.013] vs the app curve; from 1 s +0.393%.
+  The fork side had measured +0.234% on 12-04 (fork HANDOFF-next-family.md open question 4); it was not in this log.
+- **Proposal (needs Jonathan):** apply Big's residual in the fork runtime with a running minimum from 1 day (about 30
+  lines + parity tests against the existing reference vectors); show Big's app curve next to the scored curve in
+  published tables. The GPU replication of the issue's recipe (about 8 GPU h) is on hold: expected about +0.05-0.08%
+  above the free fix.
+- **Evidence:** branch sm211 `artifacts/diagnostics/sm211/REVIEW.md` (5b9ecbb9). Comments posted on PR #4 and issue #5.
+- **Undo:** none needed (nothing changed).
+
 ### D-1209-04 - F22 becomes the default training mode (You)
 
 - **Decision:** Jonathan, 12-09 evening: "F22 ok". `scripts/expertium_decay.py` now calls
