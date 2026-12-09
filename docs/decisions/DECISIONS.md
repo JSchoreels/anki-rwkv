@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-09
 
+- **Agent** - Next screen: curve-weighted extra pass on the session-teacher Tiny (SM209). SM207's Tiny two-head beat the
+  next family on instant but missed the curve limit by 0.002%; SM209 gives it the next family's extra pass with the
+  curve loss weighted twice or normally (free change, 0.02% bar). Running since 07:42, done about 18:00.
+
 - **Agent** - Speed checks 0094: the longer exactness check passed. With deterministic mode off (F22), training stays
   bit-identical on Big (400 users, 1,958 updates), Tiny (1,200 users, 3,199 updates) and Small (400 users, 954 updates),
   and runs 7 to 11% faster. Making F22 the default training mode is proposed; yours to confirm.

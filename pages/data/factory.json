@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09T07:05:41+01:00",
- "updated": "2026-12-09 07:05",
- "material": "4bf8d18d9b9b6e47",
- "summary": "idle",
+ "generated_at": "2026-12-09T07:45:54+01:00",
+ "updated": "2026-12-09 07:45",
+ "material": "2af088f3014f05b3",
+ "summary": "running 002412, finished 002411",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Curve-weighted extra pass on the session-teacher Tiny (SM209): the six-layer Tiny two-head distilled from Big with session inputs (SM207 arm T, which beat the next-family Tiny two-head by 0.08 to 0.10% on instant but missed the curve limit by 0.002%) gets the next family&rsquo;s extra training pass (SM197 recipe), with the curve loss weighted twice (arm X2) or normally (arm X1); arm C2 gives the doubled curve weight to the next family&rsquo;s own path. Matched control first (G1: SM197&rsquo;s extra pass rerun bit for bit)",
+   "id": "SM209, ticket 002412",
+   "kind": "gpu",
+   "decides": "Whether a Tiny two-head with the session-aware teacher can beat the next-family Tiny two-head (sm197tth) on one head without the other getting worse (0.02% bar); a go of 0.05% or more resets the stopping rule",
+   "why": "",
+   "job": "Curve-weighted extra pass (SM209): train sm209-c1 (extra pass: SM197 tth&#x27;s recipe, loss both, curve weight stock, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)",
+   "linked": true,
+   "track": "accuracy",
+   "ticket": "002412-sm209",
+   "started": "07:43",
+   "elapsed": "0:02",
+   "progress": null,
+   "eta": "~08:43"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -674,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002411-sm209",
+   "id": "SM209",
+   "what": "Curve-weighted extra pass (SM209): GPU smoke (curve weight 2 extra pass on the longest gate user; committed rows of SM197 tth and SM207 arm T reproduced)",
+   "ended": "07:43",
+   "date": "12-09",
+   "exit": 0,
+   "ran": "0:01"
+  },
+  {
    "ticket": "002380-sm208",
    "id": "SM208",
    "what": "Big cool-down without the review type (SM208): scoring sm187-big-ses at w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 read, session inputs) on the 732 set, pass 3, cap 0.92",
@@ -717,15 +742,6 @@
    "date": "12-09",
    "exit": 0,
    "ran": "0:02"
-  },
-  {
-   "ticket": "002375-sm208",
-   "id": "SM208",
-   "what": "Big cool-down without the review type (SM208): scoring z22 at w8+s8hx8 w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 zeroed, session inputs) on the 732 set, pass 2, cap 0.92",
-   "ended": "00:09",
-   "date": "12-09",
-   "exit": 0,
-   "ran": "0:04"
   }
  ],
  "plan": [
@@ -743,6 +759,20 @@
    "exit": 0,
    "started": "20:27",
    "ended_at": "2026-12-06T21:05:11+01:00"
+  },
+  {
+   "id": "SM209",
+   "track": "accuracy",
+   "kind": "gpu",
+   "minutes": 560,
+   "what": "Curve-weighted extra pass on the session-teacher Tiny (SM209): the six-layer Tiny two-head distilled from Big with session inputs (SM207 arm T, which beat the next-family Tiny two-head by 0.08 to 0.10% on instant but missed the curve limit by 0.002%) gets the next family&rsquo;s extra training pass (SM197 recipe), with the curve loss weighted twice (arm X2) or normally (arm X1); arm C2 gives the doubled curve weight to the next family&rsquo;s own path. Matched control first (G1: SM197&rsquo;s extra pass rerun bit for bit)",
+   "when": "Started 07:42 Wed 12-09; done about 17:30 to 18:30 (cap 12 hours)",
+   "decides": "Whether a Tiny two-head with the session-aware teacher can beat the next-family Tiny two-head (sm197tth) on one head without the other getting worse (0.02% bar); a go of 0.05% or more resets the stopping rule",
+   "state": "running",
+   "started_at": "2026-12-09T07:42:46+01:00",
+   "started": "07:43",
+   "ticket": "002412-sm209",
+   "ends_at": "2026-12-09T17:02:46+01:00"
   },
   {
    "id": "SPEED0094",
