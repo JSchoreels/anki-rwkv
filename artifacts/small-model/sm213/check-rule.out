@@ -1,0 +1,13 @@
+30 users, 220,486 curve labels (122,993 above 1 day); full curve vs SM211's code: max |logit diff| 1.77e-06 (float32 vs float64 knots)
+full             vs base             -0.113% [-0.227, -0.009]
+sm211_runmin_1d  vs base             -0.111% [-0.211, -0.013]
+app              vs base             -0.116% [-0.226, -0.007]
+base             vs sm211_runmin_1d  +0.111% [+0.013, +0.212]
+full             vs sm211_runmin_1d  -0.002% [-0.048, +0.038]
+app              vs sm211_runmin_1d  -0.005% [-0.031, +0.012]
+base             LogLoss 0.270403
+full             LogLoss 0.270097
+sm211_runmin_1d  LogLoss 0.270102
+app              LogLoss 0.270089
+monotone check: 5,000 rows x 2,740 times (1 day to 100 years): app rule rows with a rise 0 (largest step +2.665e-15 logits); SM211 rule rows with a rise 1163 (23.3%, largest 8.764e-04 logits); app - full max +0.00e+00; below 1 day max |app - full| 0.0e+00
+ALL OK
