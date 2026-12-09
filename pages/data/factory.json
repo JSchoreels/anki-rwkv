@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09T22:27:08+01:00",
- "updated": "2026-12-09 22:27",
- "material": "238bbd256b4bfef2",
- "summary": "running 002446, finished 002445",
+ "generated_at": "2026-12-09T23:11:00+01:00",
+ "updated": "2026-12-09 23:11",
+ "material": "23435df07d8fbd71",
+ "summary": "running 002446",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -515,7 +515,7 @@
    "track": "accuracy",
    "ticket": "002446-sm210",
    "started": "22:14",
-   "elapsed": "0:12",
+   "elapsed": "0:56",
    "progress": null,
    "eta": "~04:14"
   }
@@ -759,6 +759,17 @@
    "exit": 0,
    "started": "20:27",
    "ended_at": "2026-12-06T21:05:11+01:00"
+  },
+  {
+   "id": "SM213",
+   "track": "accuracy",
+   "kind": "gpu",
+   "minutes": 80,
+   "what": "Big app curve scoring (SM213), after the issue #5 review (SM211): the curve of the show-time big model (SM91s2) and Big with session inputs (SM187) scored three ways on the 732 set and the decisive users: as published (with the trained residual), as the app computed it until today (base mixture only), and as the app computes it after the fork fix (residual, never rising after 1 day)",
+   "when": "Waits for SM210; about 07:00 to 08:00 Thu 12-10 (cap 150 GPU minutes)",
+   "decides": "The numbers shown for Big&rsquo;s app curve in the results tables and the integration notes",
+   "state": "planned",
+   "started_at": "2026-12-09T23:07+01:00"
   },
   {
    "id": "SM212",

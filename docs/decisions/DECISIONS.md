@@ -5,6 +5,11 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-09
 
+- **You** - "ok to all": PR #4 merged with its provenance pins and the same guard in the packaged reference (7f79b0d2,
+  CI vectors pass). Big's trained curve residual is now applied in the fork runtime, never rising after 1 day (fork
+  main 55b007114; Small and Tiny bit-identical; 30-user CPU check -0.116% vs the old app curve). Big's app curve gets
+  its own numbers in our tables after the full scoring (SM213, Thu morning).
+
 - **Agent** - Outside PR #4 and issue #5 tested (your OK to test and comment): the interp() clamp (SM212) is
   bit-identical with 0% score effect, merge is yours. Issue #5 review (SM211): for Big only, the app's curve is
   0.15-0.24% worse than the curve we publish, because the runtime drops Big's trained residual. Proposed fix: apply the

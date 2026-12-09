@@ -13,6 +13,24 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1209-06 - PR #4 merged; Big's curve residual applied in the fork runtime (You)
+
+- **Decision:** Jonathan 12-09 ~22:40, "yep ok to all", on the three proposals of D-1209-05.
+- **PR #4:** squash-merged (98a39e97). Follow-up 7f79b0d2: `upstream.json` moves `rwkv/model/srs_model.py` and
+  `srs_model_rnn.py` to the adapted list, `expertium/upstream.json` gets the new adapted hashes, and the packaged NumPy
+  reference (big, w64) gets the same top-knot guard. `scripts/check.py` passes; package test vectors pass in CI.
+- **Fork runtime (fork main 55b007114, branch big-app-curve):** `predict_curve` adds Big's interpolated residual and a
+  rule that keeps the curve from rising after 1 day (a floor over 68 grid points: 1 day and the 67 residual knots
+  above it; exact in float32, continuous at 1 day, never above the scored curve). Reference: anki-rwkv
+  `release/package/big/reference/app_curve.py` (branch big-app-curve 7d8ef2f6). Rust vs Python max error 3.0e-7;
+  `cargo test -p anki --lib` 1,835 passed. Small and Tiny bit-identical (test). SM211's own running-minimum still rose
+  between knots on 23% of curves; the shipped rule is exactly monotone and scores the same (-0.116% vs -0.111%, 30
+  users).
+- **Pending:** SM213 scores the three Big curves on the 732 set and the decisive users (after SM210); then the results
+  tables and the integration notes show Big's app curve next to the published one. The Mac pulls fork main and runs
+  `just build`. The kuma3 port follows later with the rest.
+- **Undo:** revert fork 55b007114 (the old test asserted the residual was ignored).
+
 ### D-1209-05 - Outside PR #4 (SM212) and issue #5 (SM211) tested; Big app-curve gap found (Agent, fix pending)
 
 - **Authority:** Jonathan 12-09 evening: run experiments for the issues where useful, comment the experiment IDs, then
