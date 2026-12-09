@@ -1,0 +1,151 @@
+{
+ "S1_x2_extra_pass_81920": {
+  "exit": 0,
+  "seconds": 29,
+  "lines": [
+   {
+    "phase": "A",
+    "users": 1,
+    "steps": 0,
+    "reviews_per_second": 6962,
+    "ce": 0.65062,
+    "curve": 0.31442,
+    "peak_allocated_mib": 909,
+    "lr": [
+     0.0015,
+     0.00025,
+     0.0
+    ]
+   },
+   {
+    "phase": "B",
+    "users": 2,
+    "steps": 1,
+    "reviews_per_second": 7122,
+    "ce": 0.65052,
+    "curve": 0.31449,
+    "peak_allocated_mib": 6571,
+    "lr": [
+     0.00075,
+     0.0001875,
+     0.00014
+    ]
+   }
+  ],
+  "status": "smoke",
+  "users": 2,
+  "reviews": 163840,
+  "training_seconds": 23.2,
+  "reviews_per_second": 7050,
+  "peak_allocated_mib": 6571,
+  "curve_loss_weight": 2.0,
+  "ok": true
+ },
+ "S2_sm197_ref": {
+  "run_tree": {
+   "2388": {
+    "instant": 0.074728,
+    "curve": 0.131339
+   },
+   "4676": {
+    "instant": 0.038928,
+    "curve": 0.049994
+   },
+   "1712": {
+    "instant": 0.29966,
+    "curve": 0.335524
+   }
+  },
+  "committed": {
+   "2388": {
+    "instant": 0.074728,
+    "curve": 0.131339
+   },
+   "4676": {
+    "instant": 0.038928,
+    "curve": 0.049994
+   },
+   "1712": {
+    "instant": 0.29966,
+    "curve": 0.335524
+   }
+  },
+  "source": "origin/sm197:artifacts/small-model/sm197/gpu/sm197-rows-732.jsonl tth-ctl/w8+s8hx8@e2s-query",
+  "max_abs": 0.0,
+  "tolerance": 2e-05,
+  "seconds": 13,
+  "ok": true
+ },
+ "S2_sm197_t24": {
+  "run_tree": {
+   "2388": {
+    "instant": 0.074619,
+    "curve": 0.131383
+   },
+   "4676": {
+    "instant": 0.038882,
+    "curve": 0.050117
+   },
+   "1712": {
+    "instant": 0.300276,
+    "curve": 0.336013
+   }
+  },
+  "committed": {
+   "2388": {
+    "instant": 0.074619,
+    "curve": 0.131383
+   },
+   "4676": {
+    "instant": 0.038882,
+    "curve": 0.050117
+   },
+   "1712": {
+    "instant": 0.300276,
+    "curve": 0.336013
+   }
+  },
+  "source": "origin/sm197:artifacts/small-model/sm197/gpu/sm197-rows-732.jsonl tth-ctl/w8+lr2.16.4q8x8@e2s-query",
+  "max_abs": 0.0,
+  "tolerance": 0.0002,
+  "seconds": 12,
+  "ok": true
+ },
+ "S2_sm207t_ref": {
+  "run_tree": {
+   "2388": {
+    "instant": 0.074308,
+    "curve": 0.131223
+   },
+   "4676": {
+    "instant": 0.038911,
+    "curve": 0.050211
+   },
+   "1712": {
+    "instant": 0.300789,
+    "curve": 0.336094
+   }
+  },
+  "committed": {
+   "2388": {
+    "instant": 0.074308,
+    "curve": 0.131223
+   },
+   "4676": {
+    "instant": 0.038911,
+    "curve": 0.050211
+   },
+   "1712": {
+    "instant": 0.300789,
+    "curve": 0.336094
+   }
+  },
+  "source": "sm207-local th-t187/w8+s8hx8@e2s-query",
+  "max_abs": 0.0,
+  "tolerance": 2e-05,
+  "seconds": 12,
+  "ok": true
+ },
+ "ok": true,
+ "seconds": 66
+}
