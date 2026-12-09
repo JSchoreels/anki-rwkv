@@ -129,6 +129,18 @@ class VariantSrsRWKV(SrsRWKV):
         self.zero_features_on = len(variant.zero_features) > 0
         self.zero_features: List[int] = [int(i) for i in variant.zero_features] or [-1]
         self.interleave_on = bool(variant.interleave)
+        # Opt-in non-increasing learned knot curve (track option "monotone_curve"): evaluates
+        # z = logit(m(tau_k)) + a_k on the 128 knots (using direct 1 - m in float64 to avoid
+        # float32 cancellation near m = 1), removes positive step rises cumulatively with a
+        # float32 cummin guard, interpolates linearly in ln(t), and adds reentry_lambda times
+        # the mean sum of squared rises. False (default) leaves the existing path bit-identical.
+        self.monotone_curve = False
+        self.reentry_lambda = 0.0
+        # Opt-in per-term curve loss weights (track option "curve_terms"). Defaults match the
+        # existing constants (0.5 / 0.5 / 1.0) bit for bit.
+        self.ahead_weight = 0.5
+        self.ahead_raw_weight = 0.5
+        self.residual_reg_weight = 1.0
         self.stream_depths: List[int] = [config.n_layers for _, config in anki_rwkv_config.modules]
         # (stream, layer) execution order, round-major; check_expertium_catch_up.py swaps in stream-major order to
         # prove the canonical gather/scatter path reproduces the sequential forward.
@@ -204,6 +216,47 @@ class VariantSrsRWKV(SrsRWKV):
             self.p_linear = torch.nn.Linear(self.p_head_dim, 4)
             torch.nn.init.zeros_(self.p_linear.weight)
             self.p_linear.bias.copy_(torch.tensor([-0.3512, -0.0802, 0.4297, -0.2041]))
+
+    # ---- Non-increasing learned knot curve (track option "monotone_curve") ----
+    @FunctionType
+    def _monotone_knot_curve(
+        self,
+        out_w: torch.Tensor,
+        out_ahead_logits: torch.Tensor,
+        label_elapsed_seconds: torch.Tensor,
+    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Return (curve_logits, per_row_sum_sq_rises) for the non-increasing total knot curve.
+
+        Base exponential-mixture logits are evaluated on the knots in float64 with 1 - m computed
+        directly via expm1 (avoiding float32 cancellation near m = 1), guarded with cummin, then
+        combined with out_ahead_logits in float32. Cumulative rise subtraction plus a float32
+        cummin guard yields non-increasing knot logits; linear interpolation in ln(t) preserves
+        non-increasingness across all continuous delays.
+        """
+        dev = out_w.device
+        xs = torch.linspace(0.0, self.s_point_spread, self.num_curves, dtype=torch.float64, device=dev)
+        s_space = 0.1 + (torch.exp(xs) - 1.0) * math.exp(self.s_max - self.s_point_spread)
+        xk = torch.linspace(0.0, self.point_spread, self.num_points, dtype=torch.float64, device=dev)
+        tau = 0.5 + (torch.exp(xk) - 1.0) * math.exp(self.max_e - self.point_spread)
+        ratio = torch.clamp(tau, min=1.0).unsqueeze(-1) / s_space.unsqueeze(0) * math.log(0.9)
+        w64 = out_w.double()
+        m = 1e-5 + (1.0 - 2e-5) * torch.matmul(w64, torch.exp(ratio).t())
+        om = 1e-5 + (1.0 - 2e-5) * torch.matmul(w64, (-torch.expm1(ratio)).t())
+        zk = torch.cummin(torch.log(m) - torch.log(om), dim=-1).values.float()
+        z = zk + out_ahead_logits.float()
+        rises = torch.relu(z[..., 1:] - z[..., :-1])
+        z_mono = z - torch.cat([torch.zeros_like(z[..., :1]), torch.cumsum(rises, dim=-1)], dim=-1)
+        z_mono = torch.cummin(z_mono, dim=-1).values
+        log_tau = torch.log(tau).float()
+        lt = torch.log(torch.clamp(label_elapsed_seconds.float(), min=1e-6))
+        lt = torch.minimum(torch.maximum(lt, log_tau[0]), log_tau[-1]).contiguous()
+        right = torch.clamp(torch.searchsorted(log_tau, lt), min=1, max=self.num_points - 1)
+        left = right - 1
+        xl = log_tau[left]
+        frac = torch.clamp((lt - xl) / (log_tau[right] - xl), min=0.0, max=1.0)
+        zl = torch.gather(z_mono, -1, left)
+        zr = torch.gather(z_mono, -1, right)
+        return (zl + (zr - zl) * frac).squeeze(-1), rises.square().sum(-1)
 
     # ---- GRU curve head (RWKV_GRU_HEAD) ----
     @torch.jit.ignore
@@ -414,6 +467,11 @@ class VariantSrsRWKV(SrsRWKV):
         )  # inverse sigmoid
         ahead_logit_residual = self.interp(out_ahead_logits, label_elapsed_seconds)
         curve_logits = curve_logits_raw + ahead_logit_residual
+        mono_rises = torch.zeros(1, dtype=torch.float32, device=out_w.device)
+        if self.monotone_curve:
+            curve_logits, mono_rises = self._monotone_knot_curve(
+                out_w, out_ahead_logits, label_elapsed_seconds
+            )
         curve_probs = torch.sigmoid(curve_logits)
 
         out_p_probs = torch.softmax(out_p_logits, dim=-1)
@@ -458,9 +516,9 @@ class VariantSrsRWKV(SrsRWKV):
             out_p_binary, hard_y, reduction="none"
         )
         ahead_avg = (curve_loss * ahead_mask).sum() / (1e-8 + ahead_mask.sum())
-        AHEAD_SCALE = 0.5
+        AHEAD_SCALE = self.ahead_weight
         ahead_raw_avg = (curve_raw_loss * ahead_mask).sum() / (1e-8 + ahead_mask.sum())
-        AHEAD_RAW_SCALE = 0.5
+        AHEAD_RAW_SCALE = self.ahead_raw_weight
         immediate_avg = (p_loss * immediate_mask).sum() / (1e-8 + immediate_mask.sum())
         IMMEDIATE_SCALE = 1.0
         w_avg = (w_loss * ahead_mask).sum() / (1e-8 + ahead_mask.sum())
@@ -471,14 +529,14 @@ class VariantSrsRWKV(SrsRWKV):
         ahead_logits_mag_avg = (ahead_logits_mag_loss * ahead_mask).sum() / (
             1e-8 + ahead_mask.sum()
         )
-        AHEAD_LOGITS_MAG_LOSS_SCALE = 1e-4
+        AHEAD_LOGITS_MAG_LOSS_SCALE = 1e-4 * self.residual_reg_weight
         ahead_logits_diff_loss = torch.sqrt(
             1e-16 + out_ahead_logits.diff().square().mean(dim=-1)
         )
         ahead_logits_diff_avg = (ahead_logits_diff_loss * ahead_mask).sum() / (
             1e-8 + ahead_mask.sum()
         )
-        AHEAD_LOGITS_DIFF_LOSS_SCALE = 1e-3
+        AHEAD_LOGITS_DIFF_LOSS_SCALE = 1e-3 * self.residual_reg_weight
         loss_avg = (
             AHEAD_SCALE * ahead_avg
             + IMMEDIATE_SCALE * immediate_avg
@@ -487,6 +545,10 @@ class VariantSrsRWKV(SrsRWKV):
             + AHEAD_LOGITS_MAG_LOSS_SCALE * ahead_logits_mag_avg
             + AHEAD_LOGITS_DIFF_LOSS_SCALE * ahead_logits_diff_avg
         )
+        if self.monotone_curve:
+            loss_avg = loss_avg + self.reentry_lambda * (mono_rises * ahead_mask).sum() / (
+                1e-8 + ahead_mask.sum()
+            )
         loss_tensor = (
             AHEAD_SCALE * curve_loss.detach()
             + p_loss.detach()

@@ -377,6 +377,17 @@ def run_case(args):
             if not options.get("deferred_reads") or not hasattr(base, "sync_free_loss"):
                 raise ValueError("F37 sync-free loss needs F33 deferred reads and the Expertium loss")
             base.sync_free_loss = True
+        if options.get("monotone_curve") is not None:
+            # Opt-in non-increasing learned knot curve; absent = unchanged.
+            if not hasattr(base, "monotone_curve") or getattr(base, "gru_on", False):
+                raise ValueError("monotone_curve needs the Expertium variant loss without gru_head")
+            base.monotone_curve = True
+            base.reentry_lambda = float(options["monotone_curve"].get("reentry_lambda", 1e-3))
+            report["monotone_curve"] = {"reentry_lambda": base.reentry_lambda}
+        if options.get("curve_terms") is not None:
+            # Opt-in per-term curve weights; absent = unchanged.
+            from scripts.curve_terms import apply
+            report["curve_terms"] = apply(base, options["curve_terms"])
         if options.get("wddm_flush_streams"):
             # F77b: identity flush points between hierarchy streams in forward and backward.
             if not hasattr(base, "wddm_flush_streams"):
