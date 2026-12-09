@@ -1,0 +1,287 @@
+{
+ "k0": {
+  "sm195-run": {
+   "head": "7b7a86c7",
+   "clean": true,
+   "ok": true
+  },
+  "sm179-run": {
+   "head": "cd220759",
+   "clean": true,
+   "ok": true
+  },
+  "sm183": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm183-th-ses-p2\\expertium\\E89-F65e-F77a\\master.pth",
+   "sha256": "39e59bb35ac528187c902b426da6ae7045e7efd8b192bcddb01bd5a1f83f1326",
+   "ok": true
+  },
+  "sm207t": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm207-th-t187-p2\\expertium\\E89-F65e-F77a\\master.pth",
+   "sha256": "b3146611b6b7b257d9ebf1018fd933210dbb60f627acf9f5962d9c565b5cc893",
+   "ok": true
+  },
+  "sm207t-s2": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm207-th-t187-s2-p2\\expertium\\E89-F65e-F77a\\master.pth",
+   "sha256": "052c00dca5ab27368fb4517a830d5cb18818a7b2000260660790e418ba30c396",
+   "ok": true
+  },
+  "sm197tth": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm197\\work\\sm197-train\\sm197-tth-ctl\\master.pth",
+   "sha256": "aac37db7f65039f4acc3e1ac716ce81d86e1e71479db8f850bd350a0214b248f",
+   "ok": true
+  },
+  "sm207-rows-732.jsonl": {
+   "sha256": "41304fd534989af9076098c67fd4fd536dc3034c9e94f85d422fa66b5868b293",
+   "ok": true
+  },
+  "sm207-rows-decisive.jsonl": {
+   "sha256": "62207de3724ab53b6494d5aa90ee9e9d29517cd7af738fd5456dbbd2b5e9e72d",
+   "ok": true
+  },
+  "sm197_log_lines": 55,
+  "ok": true
+ },
+ "k4": {
+  "gate": 5000,
+  "set_732": 723,
+  "decisive": 765,
+  "sealed": 500,
+  "gate_in_final_train": true,
+  "gate_and_732": 0,
+  "gate_and_decisive": 0,
+  "gate_and_sealed": 0,
+  "732_and_sealed": 0,
+  "decisive_and_sealed": 0,
+  "smoke_and_sealed": 0,
+  "decisive_sha256": "3edad607634df5a54c89224ae50fca3687437a0a3018df7c22dd7f7b79ee7c5f",
+  "ok": true
+ },
+ "k3": {
+  "ok": true,
+  "sm207t_vs_sm197tth_732_ref": {
+   "users": 723,
+   "seeds": 2,
+   "instant": [
+    -0.0823,
+    [
+     -0.1114,
+     -0.057
+    ]
+   ],
+   "curve": [
+    0.0225,
+    [
+     -0.0033,
+     0.0531
+    ]
+   ]
+  },
+  "sm207t_vs_sm197tth_decisive_ref": {
+   "users": 761,
+   "seeds": 2,
+   "instant": [
+    -0.0951,
+    [
+     -0.1526,
+     -0.0562
+    ]
+   ],
+   "curve": [
+    0.0222,
+    [
+     0.0024,
+     0.0462
+    ]
+   ]
+  },
+  "sm197tth_vs_sm183th_732_ref": {
+   "users": 723,
+   "seeds": 1,
+   "instant": [
+    -0.135,
+    [
+     -0.171,
+     -0.1023
+    ]
+   ],
+   "curve": [
+    -0.0101,
+    [
+     -0.0397,
+     0.0189
+    ]
+   ]
+  },
+  "sm207t_vs_sm197tth_verdict": "NO GO (instant gains, curve worse than the limit)",
+  "expected": "SM207 RESULT.md: arm T vs sm197tth 732 REF instant -0.0823% [-0.1114, -0.0570], curve +0.0225% [-0.0033, +0.0531]; decisive curve +0.0222% [+0.0024, +0.0462]; SM197: -0.135% [-0.171, -0.102] instant, -0.010% curve; verdict under this rule: NO GO (instant gains, curve worse than the limit)"
+ },
+ "k2": {
+  "user": 2388,
+  "reviews": 600,
+  "by_weight": {
+   "0.0": {
+    "loss": 0.4595034718513489,
+    "imm_avg": 0.4595034718513489,
+    "ahead_avg": 0.2526632845401764
+   },
+   "1.0": {
+    "loss": 0.7121688723564148,
+    "imm_avg": 0.4595034718513489,
+    "ahead_avg": 0.2526632845401764
+   },
+   "2.0": {
+    "loss": 0.9648343920707703,
+    "imm_avg": 0.4595034718513489,
+    "ahead_avg": 0.2526632845401764
+   }
+  },
+  "linearity_rel": 1.673890760717232e-07,
+  "curve_share_at_w1": 0.3547829880138541,
+  "imm_same": true,
+  "ahead_same": true,
+  "ok": true
+ },
+ "k1": {
+  "K1a": {
+   "exits": [
+    0,
+    0
+   ],
+   "lines": [
+    4,
+    4
+   ],
+   "lines_equal": true,
+   "tensors_equal": true,
+   "result_weight": 1.0,
+   "ok": true
+  },
+  "K1b": {
+   "exit": 0,
+   "lines": [
+    {
+     "phase": "A",
+     "users": 1,
+     "steps": 0,
+     "ce": 0.46155,
+     "curve": 0.25768,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.0015,
+      0.00025,
+      0.0
+     ]
+    },
+    {
+     "phase": "A",
+     "users": 2,
+     "steps": 1,
+     "ce": 0.73421,
+     "curve": 0.22857,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.00075,
+      0.000125,
+      0.0
+     ]
+    },
+    {
+     "phase": "B",
+     "users": 3,
+     "steps": 1,
+     "ce": 0.45939,
+     "curve": 0.25219,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.00075,
+      0.0001875,
+      0.00014
+     ]
+    },
+    {
+     "phase": "B",
+     "users": 4,
+     "steps": 2,
+     "ce": 0.735,
+     "curve": 0.22915,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "stock_lines": [
+    {
+     "phase": "A",
+     "users": 1,
+     "steps": 0,
+     "ce": 0.46155,
+     "curve": 0.25768,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.0015,
+      0.00025,
+      0.0
+     ]
+    },
+    {
+     "phase": "A",
+     "users": 2,
+     "steps": 1,
+     "ce": 0.73421,
+     "curve": 0.22857,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.00075,
+      0.000125,
+      0.0
+     ]
+    },
+    {
+     "phase": "B",
+     "users": 3,
+     "steps": 1,
+     "ce": 0.45935,
+     "curve": 0.25223,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.00075,
+      0.0001875,
+      0.00014
+     ]
+    },
+    {
+     "phase": "B",
+     "users": 4,
+     "steps": 2,
+     "ce": 0.73499,
+     "curve": 0.2292,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "finite": true,
+   "master_differs": true,
+   "result_weight": 2.0,
+   "status": "smoke",
+   "ok": true
+  },
+  "ok": true
+ },
+ "checks": {
+  "K0": true,
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "K4": true
+ },
+ "all_ok": true,
+ "seconds": 39,
+ "wrapper_sha256": "d50af1ab5469c2401c1266d2e507cf8de6c07487f88fe8491df118a141236af1"
+}
