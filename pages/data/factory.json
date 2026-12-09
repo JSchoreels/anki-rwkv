@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-09T05:24:12+01:00",
- "updated": "2026-12-09 05:24",
- "material": "edd0ba277b534b0c",
+ "generated_at": "2026-12-09T07:05:08+01:00",
+ "updated": "2026-12-09 07:05",
+ "material": "516c72478145d095",
  "summary": "idle",
  "headline": [
   {
@@ -750,10 +750,11 @@
    "kind": "gpu",
    "minutes": 115,
    "what": "Speed checks 0094 (F22 longer exactness check, production cool-down path), after SPEED0093: training with PyTorch&rsquo;s deterministic mode off (F22) compared update by update with the exact path over longer stretches: Big two-head with session inputs (SM187) to 400 users, six-layer Tiny (SM183) to 1,200 users, Small (SM185) to 400 users",
-   "when": "Started 05:21 Wed 12-09; done about 07:20 (cap 3 hours)",
+   "when": "Ran 05:21 to 07:03 Wed 12-09 (101 GPU minutes): all three identical, F22 7 to 11% faster",
    "decides": "If every update and the final weights are identical, F22 can become the default training mode (about 9 to 11% faster); the user confirms",
-   "state": "planned",
-   "started_at": "2026-12-09T05:21+01:00"
+   "state": "done",
+   "started_at": "2026-12-09T05:21+01:00",
+   "ended_at": "2026-12-09T07:03+01:00"
   },
   {
    "id": "SPEED0093",
@@ -4453,6 +4454,65 @@
   }
  ],
  "results": [
+  {
+   "date": "12-09",
+   "kind": "gpu",
+   "id": "SPEED0094",
+   "track": "speed",
+   "name": "Speed checks 0094 (F22 longer exactness check, production cool-down path): training with PyTorch&rsquo;s deterministic mode off (F22) compared update by update and tensor by tensor with the exact path on Big two-head with session inputs (SM187) to 400 users, six-layer Tiny (SM183) to 1,200 users and Small (SM185) to 400 users",
+   "eval": "GPU, 101 minutes; every update (loss, gradient norm, labels, learning rate, user, offset, seed) and every weight and optimizer tensor at the end compared with the exact reference",
+   "fork": "Nothing changed (report only; the default needs the user&rsquo;s OK)",
+   "takeaway": "<strong>F22 is bit-identical on all three models over these longer stretches, and 7 to 11% faster.</strong> Big matched both its SM187 run and its SM208 reproduction over 1,958 updates; Tiny matched over 3,199 updates and Small over 954, each also against an exact arm of the same session. With F22 the 8k 10-epoch time drops from 25.1 to 22.6 h on Tiny and from 57.4 to 52.6 h on Small. Next: the user decides whether F22 becomes the default training mode.",
+   "inputs": "show-time",
+   "started_at": "2026-12-09T05:21+01:00",
+   "ended_at": "2026-12-09T07:03+01:00",
+   "gpu_minutes": 101,
+   "detail": {
+    "verdict": "F22 PASS on Big, Tiny and Small; ready to propose as the default. Branch speed-0094.",
+    "table": {
+     "head": [
+      "Model",
+      "Stretch",
+      "Weights vs exact",
+      "F22 reviews/s",
+      "Reference reviews/s",
+      "Change"
+     ],
+     "rows": [
+      [
+       "Big two-head with session inputs (SM187)",
+       "400 users, 1,958 updates",
+       "identical",
+       "16,263",
+       "15,237 (run of 12-08, indicative)",
+       "+6.73%"
+      ],
+      [
+       "Six-layer Tiny with session inputs (SM183)",
+       "1,200 users, 3,199 updates",
+       "identical",
+       "71,393",
+       "64,362 (same session)",
+       "+10.92%"
+      ],
+      [
+       "Small with session inputs (SM185)",
+       "400 users, 954 updates",
+       "identical",
+       "30,718",
+       "28,175 (same session)",
+       "+9.03%"
+      ]
+     ]
+    },
+    "notes": [
+     "One epoch with F22: Big 6.3 h instead of 6.8 h; Tiny 2.3 h instead of 2.5 h; Small 5.3 h instead of 5.7 h.",
+     "8k 10-epoch time: Tiny 25.1 h to 22.6 h, Small 57.4 h to 52.6 h, Big 67.5 h to 63.2 h.",
+     "Big&rsquo;s speed is compared with a run from another day, so its +6.73% is indicative only.",
+     "A pass covers these stretches, not every possible user."
+    ]
+   }
+  },
   {
    "date": "12-09",
    "kind": "gpu",

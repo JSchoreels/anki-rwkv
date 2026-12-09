@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-09
 
+- **Agent** - Speed checks 0094: the longer exactness check passed. With deterministic mode off (F22), training stays
+  bit-identical on Big (400 users, 1,958 updates), Tiny (1,200 users, 3,199 updates) and Small (400 users, 954 updates),
+  and runs 7 to 11% faster. Making F22 the default training mode is proposed; yours to confirm.
+
 - **Agent** - Speed checks 0093 (asked by you 12-08): turning off PyTorch's deterministic mode (F22) is 9-11% faster
   with bit-identical weights on Tiny and Small; TF32 no gain; BF16 autocast not runnable; CUDA Graphs (F05) not
   runnable as built. F22 becomes the default only after a longer exactness check (proposed, yours to confirm).

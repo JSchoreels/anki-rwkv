@@ -13,6 +13,23 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1209-02 - Speed checks 0094: F22 is exact on the cool-down path (Agent, default pending)
+
+- **Finding:** training with `"nondeterministic": true` (`torch.use_deterministic_algorithms(False)`, F22) on run tree
+  speed-run cd220759 matched the exact path in every update (loss, gradient norm, labels, learning rate, user, offset,
+  seed) and in every weight and optimizer tensor at the end:
+  - Big two-head with session inputs (SM187 recipe): 400 users, 1,958 updates, identical to both the SM187 run and its
+    SM208 reproduction; 16,263 vs 15,237 reviews/s (+6.73%, reference from 12-08, indicative only).
+  - six-layer Tiny with session inputs (SM183 recipe): 1,200 users, 3,199 updates, identical to the recorded run and to
+    an exact arm of the same session; 71,393 vs 64,362 reviews/s (+10.92%).
+  - Small with session inputs (SM185 recipe): 400 users, 954 updates, identical to the recorded run and to an exact
+    arm of the same session; 30,718 vs 28,175 reviews/s (+9.03%).
+  - 8k 10-epoch time: Tiny 25.1 h to 22.6 h, Small 57.4 h to 52.6 h; Big 10 epochs 67.5 h to 63.2 h. 101 GPU minutes.
+- **Decision:** none taken. F22 is ready to be proposed as the default training mode; the change waits for Jonathan's OK.
+- **Limits:** one run per model; a pass covers these stretches, not every user (longest users, other recipes).
+- **Evidence:** branch speed-0094 (RESULT.md), `speed0094-result.json`; SPEED0093 on branch speed-0093 (8507ead0).
+- **Undo:** none needed (nothing changed).
+
 ### D-1209-01 - SM208: Big keeps reading the review type (Agent)
 
 - **Finding (one seed; G1 reproduced SM187 bit for bit on its first 400 users, so the committed SM187 is the control):**
