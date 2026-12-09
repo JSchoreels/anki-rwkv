@@ -1,0 +1,528 @@
+{
+ "models": {
+  "tiny": {
+   "name": "six-layer Tiny two-head with session inputs (SM183 recipe)",
+   "source": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm183-th-ses-p2",
+   "arms": {
+    "C": {
+     "runs": 6,
+     "failed": false,
+     "reviews_per_second": [
+      60152.77510215814,
+      59762.997078349435,
+      59457.680216276174,
+      59825.62108560739,
+      59788.57240521663,
+      60041.03668948348
+     ],
+     "geo_mean_reviews_per_second": 59837.70522312064,
+     "peak_allocated_mib": 3509.68505859375,
+     "peak_reserved_mib": 6568.0,
+     "power_block1": {
+      "mean_power_watts": 91.66640776699029,
+      "busy_median_watts": 94.38,
+      "busy_median_utilization": 96.0
+     },
+     "float32_matmul_precision": "highest",
+     "cuda_matmul_allow_tf32": false,
+     "trained_hashes": [
+      "39282aaea7ba1c7c12bf193a4ad1490417fc6f7396b4fce1ecdd0b82c66306dd"
+     ],
+     "train_loss": {
+      "label_weighted_mean": 0.9095600180714492,
+      "last_fifth_label_weighted_mean": 0.9072668813267407,
+      "final_update_loss": 0.7703081965446472
+     },
+     "vs_control_updates": {
+      "compared": 251,
+      "lengths": [
+       251,
+       251
+      ],
+      "identical": true,
+      "first_difference_step": null
+     },
+     "max_abs_loss_difference": 0.0,
+     "eta_hours_8k_10_epochs": 27.014865637629196,
+     "train_loss_change_percent": 0.0,
+     "same_weights_as_control": true
+    },
+    "T": {
+     "runs": 6,
+     "failed": false,
+     "reviews_per_second": [
+      59859.80420233933,
+      60301.930060541614,
+      59551.5257652391,
+      59618.75473957036,
+      59802.088566221275,
+      59655.43710435968
+     ],
+     "geo_mean_reviews_per_second": 59797.741354643964,
+     "peak_allocated_mib": 3509.68505859375,
+     "peak_reserved_mib": 6568.0,
+     "power_block1": {
+      "mean_power_watts": 94.29145631067962,
+      "busy_median_watts": 97.67,
+      "busy_median_utilization": 97.0
+     },
+     "float32_matmul_precision": "high",
+     "cuda_matmul_allow_tf32": true,
+     "trained_hashes": [
+      "3aac2fc1a3ef1c6a93c7806517d6159195871e4762c3e72613e8e4886a311f3a"
+     ],
+     "train_loss": {
+      "label_weighted_mean": 0.9095594242291828,
+      "last_fifth_label_weighted_mean": 0.9072655072291871,
+      "final_update_loss": 0.7702968716621399
+     },
+     "vs_control_updates": {
+      "compared": 251,
+      "lengths": [
+       251,
+       251
+      ],
+      "identical": false,
+      "first_difference_step": 1
+     },
+     "max_abs_loss_difference": 0.00034290552139282227,
+     "eta_hours_8k_10_epochs": 27.032920141240865,
+     "train_loss_change_percent": -6.528895889479358e-05,
+     "same_weights_as_control": false,
+     "blocks": {
+      "n": 6,
+      "estimator": "trimmed 5 MAD per-update",
+      "effects_percent": [
+       -0.2656934425961932,
+       0.7318161660283096,
+       0.2079851560925272,
+       -0.6485018210941385,
+       0.19073285064059586,
+       -0.31885532116350257
+      ],
+      "mean_gain_percent": -0.018090659146174914,
+      "t_ci95_percent": [
+       -0.5319120827309232,
+       0.4983850072300289
+      ],
+      "exact_parity_across_arms": false,
+      "sd_used_percent": 1.0099999999999998,
+      "one_sided_95_lower_percent": -0.6905188090269299,
+      "proposed_decision": "reject"
+     }
+    },
+    "A": {
+     "runs": 0,
+     "failed": true
+    },
+    "N": {
+     "runs": 6,
+     "failed": false,
+     "reviews_per_second": [
+      66448.2540706718,
+      65689.05199509999,
+      65566.46438944577,
+      65793.30284478293,
+      65714.79684445457,
+      65226.61885190802
+     ],
+     "geo_mean_reviews_per_second": 65738.73505831024,
+     "peak_allocated_mib": 3509.68505859375,
+     "peak_reserved_mib": 6570.0,
+     "power_block1": {
+      "mean_power_watts": 88.5083870967742,
+      "busy_median_watts": 91.86500000000001,
+      "busy_median_utilization": 96.0
+     },
+     "float32_matmul_precision": "highest",
+     "cuda_matmul_allow_tf32": false,
+     "trained_hashes": [
+      "39282aaea7ba1c7c12bf193a4ad1490417fc6f7396b4fce1ecdd0b82c66306dd"
+     ],
+     "train_loss": {
+      "label_weighted_mean": 0.9095600180714492,
+      "last_fifth_label_weighted_mean": 0.9072668813267407,
+      "final_update_loss": 0.7703081965446472
+     },
+     "vs_control_updates": {
+      "compared": 251,
+      "lengths": [
+       251,
+       251
+      ],
+      "identical": true,
+      "first_difference_step": null
+     },
+     "max_abs_loss_difference": 0.0,
+     "eta_hours_8k_10_epochs": 24.58987939504502,
+     "train_loss_change_percent": 0.0,
+     "same_weights_as_control": true,
+     "blocks": {
+      "n": 6,
+      "estimator": "trimmed 5 MAD per-update",
+      "effects_percent": [
+       11.060332596509891,
+       10.652695515487798,
+       10.876882649830687,
+       10.538195877038149,
+       10.969923427269833,
+       9.932611301164606
+      ],
+      "mean_gain_percent": 10.671134733572597,
+      "t_ci95_percent": [
+       10.239452224192958,
+       11.104507652194506
+      ],
+      "exact_parity_across_arms": true,
+      "sd_used_percent": 1.0099999999999998,
+      "one_sided_95_lower_percent": 9.926816217705925,
+      "proposed_decision": "promote"
+     }
+    }
+   },
+   "control_exactness": {
+    "control_runs": 6,
+    "distinct_trained_hashes": 1,
+    "replicas_identical_updates": true,
+    "anchor_vs_source_first_updates": {
+     "compared": 251,
+     "lengths": [
+      251,
+      251
+     ],
+     "identical": true,
+     "first_difference_step": null
+    }
+   },
+   "heldout_150_users": {
+    "users_control": 150,
+    "C": {
+     "users": 150,
+     "curve": {
+      "control_logloss": 0.2964162540696669,
+      "arm_logloss": 0.2964162540696669,
+      "change_percent": 0.0,
+      "bootstrap_ci95_percent": [
+       0.0,
+       0.0
+      ]
+     },
+     "instant": {
+      "control_logloss": 0.27040455510573097,
+      "arm_logloss": 0.27040455510573097,
+      "change_percent": 0.0,
+      "bootstrap_ci95_percent": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "T": {
+     "users": 150,
+     "curve": {
+      "control_logloss": 0.2964162540696669,
+      "arm_logloss": 0.2964167107672239,
+      "change_percent": 0.00015407304787551368,
+      "bootstrap_ci95_percent": [
+       -0.0008023478507035442,
+       0.0012086890084805901
+      ]
+     },
+     "instant": {
+      "control_logloss": 0.27040455510573097,
+      "arm_logloss": 0.27040285944073633,
+      "change_percent": -0.0006270844786548935,
+      "bootstrap_ci95_percent": [
+       -0.0011465879609096064,
+       -9.771656939161488e-05
+      ]
+     }
+    },
+    "N": {
+     "users": 150,
+     "curve": {
+      "control_logloss": 0.2964162540696669,
+      "arm_logloss": 0.2964162540696669,
+      "change_percent": 0.0,
+      "bootstrap_ci95_percent": [
+       0.0,
+       0.0
+      ]
+     },
+     "instant": {
+      "control_logloss": 0.27040455510573097,
+      "arm_logloss": 0.27040455510573097,
+      "change_percent": 0.0,
+      "bootstrap_ci95_percent": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "small": {
+   "name": "Small two-head with session inputs (SM185 recipe)",
+   "source": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm185-th-ses-p2",
+   "arms": {
+    "C": {
+     "runs": 4,
+     "failed": false,
+     "reviews_per_second": [
+      27749.168364251356,
+      27629.05943750182,
+      27708.885297956484,
+      27847.838401637262
+     ],
+     "geo_mean_reviews_per_second": 27733.625987518153,
+     "peak_allocated_mib": 6573.4609375,
+     "peak_reserved_mib": 10176.0,
+     "power_block1": {
+      "mean_power_watts": 89.92675675675676,
+      "busy_median_watts": 90.94,
+      "busy_median_utilization": 98.0
+     },
+     "float32_matmul_precision": "highest",
+     "cuda_matmul_allow_tf32": false,
+     "trained_hashes": [
+      "ecba10350cb01668096a6327648d6479783efc0d818a158a54753adc07704560"
+     ],
+     "train_loss": {
+      "label_weighted_mean": 0.9043544990689344,
+      "last_fifth_label_weighted_mean": 0.9013236739087273,
+      "final_update_loss": 0.7668782472610474
+     },
+     "vs_control_updates": {
+      "compared": 251,
+      "lengths": [
+       251,
+       251
+      ],
+      "identical": true,
+      "first_difference_step": null
+     },
+     "max_abs_loss_difference": 0.0,
+     "eta_hours_8k_10_epochs": 58.28691738304234,
+     "train_loss_change_percent": 0.0,
+     "same_weights_as_control": true
+    },
+    "T": {
+     "runs": 4,
+     "failed": false,
+     "reviews_per_second": [
+      27766.27808739746,
+      27798.760904294606,
+      27816.647908201412,
+      27800.521993751958
+     ],
+     "geo_mean_reviews_per_second": 27795.546209092678,
+     "peak_allocated_mib": 6573.4609375,
+     "peak_reserved_mib": 10176.0,
+     "power_block1": {
+      "mean_power_watts": 88.3131981981982,
+      "busy_median_watts": 88.66,
+      "busy_median_utilization": 98.0
+     },
+     "float32_matmul_precision": "high",
+     "cuda_matmul_allow_tf32": true,
+     "trained_hashes": [
+      "23a1ee11814dcd4223bb3601039d83160f88fe15b9763e34a69f8c6c5d013fb3"
+     ],
+     "train_loss": {
+      "label_weighted_mean": 0.9043545719199728,
+      "last_fifth_label_weighted_mean": 0.9013169890485225,
+      "final_update_loss": 0.76688551902771
+     },
+     "vs_control_updates": {
+      "compared": 251,
+      "lengths": [
+       251,
+       251
+      ],
+      "identical": false,
+      "first_difference_step": 1
+     },
+     "max_abs_loss_difference": 0.000639796257019043,
+     "eta_hours_8k_10_epochs": 58.15707144254151,
+     "train_loss_change_percent": 8.055584221899892e-06,
+     "same_weights_as_control": false,
+     "blocks": {
+      "n": 4,
+      "estimator": "trimmed 5 MAD per-update",
+      "effects_percent": [
+       0.09544316609304548,
+       0.4173649037057414,
+       0.3311269970169395,
+       -0.10254243438430066
+      ],
+      "mean_gain_percent": 0.18514090803283256,
+      "t_ci95_percent": [
+       -0.18861867670636467,
+       0.5603000949550019
+      ],
+      "exact_parity_across_arms": false,
+      "sd_used_percent": 1.0099999999999998,
+      "one_sided_95_lower_percent": -0.6394612810630917,
+      "proposed_decision": "stack candidate"
+     }
+    },
+    "A": {
+     "runs": 0,
+     "failed": true
+    },
+    "N": {
+     "runs": 4,
+     "failed": false,
+     "reviews_per_second": [
+      30148.76685212607,
+      29894.28706361461,
+      29975.094779877967,
+      30140.361238814312
+     ],
+     "geo_mean_reviews_per_second": 30039.430369811187,
+     "peak_allocated_mib": 6573.4609375,
+     "peak_reserved_mib": 10176.0,
+     "power_block1": {
+      "mean_power_watts": 85.91446078431372,
+      "busy_median_watts": 87.07499999999999,
+      "busy_median_utilization": 98.0
+     },
+     "float32_matmul_precision": "highest",
+     "cuda_matmul_allow_tf32": false,
+     "trained_hashes": [
+      "ecba10350cb01668096a6327648d6479783efc0d818a158a54753adc07704560"
+     ],
+     "train_loss": {
+      "label_weighted_mean": 0.9043544990689344,
+      "last_fifth_label_weighted_mean": 0.9013236739087273,
+      "final_update_loss": 0.7668782472610474
+     },
+     "vs_control_updates": {
+      "compared": 251,
+      "lengths": [
+       251,
+       251
+      ],
+      "identical": true,
+      "first_difference_step": null
+     },
+     "max_abs_loss_difference": 0.0,
+     "eta_hours_8k_10_epochs": 53.81285686066847,
+     "train_loss_change_percent": 0.0,
+     "same_weights_as_control": true,
+     "blocks": {
+      "n": 4,
+      "estimator": "trimmed 5 MAD per-update",
+      "effects_percent": [
+       8.925827498000128,
+       8.470476079729327,
+       8.449529502216159,
+       8.593772617028828
+      ],
+      "mean_gain_percent": 8.609734454216644,
+      "t_ci95_percent": [
+       8.260468192930336,
+       8.960127506503479
+      ],
+      "exact_parity_across_arms": true,
+      "sd_used_percent": 1.0099999999999998,
+      "one_sided_95_lower_percent": 7.715791260881355,
+      "proposed_decision": "promote"
+     }
+    }
+   },
+   "control_exactness": {
+    "control_runs": 4,
+    "distinct_trained_hashes": 1,
+    "replicas_identical_updates": true,
+    "anchor_vs_source_first_updates": {
+     "compared": 251,
+     "lengths": [
+      251,
+      251
+     ],
+     "identical": true,
+     "first_difference_step": null
+    }
+   },
+   "heldout_150_users": {
+    "users_control": 150,
+    "C": {
+     "users": 150,
+     "curve": {
+      "control_logloss": 0.2950095008656905,
+      "arm_logloss": 0.2950095008656905,
+      "change_percent": 0.0,
+      "bootstrap_ci95_percent": [
+       0.0,
+       0.0
+      ]
+     },
+     "instant": {
+      "control_logloss": 0.2688541656371554,
+      "arm_logloss": 0.2688541656371554,
+      "change_percent": 0.0,
+      "bootstrap_ci95_percent": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "T": {
+     "users": 150,
+     "curve": {
+      "control_logloss": 0.2950095008656905,
+      "arm_logloss": 0.2950106224483632,
+      "change_percent": 0.0003801852717977283,
+      "bootstrap_ci95_percent": [
+       -0.0009785731889366822,
+       0.001568419147468525
+      ]
+     },
+     "instant": {
+      "control_logloss": 0.2688541656371554,
+      "arm_logloss": 0.26885439761661223,
+      "change_percent": 8.628449414960215e-05,
+      "bootstrap_ci95_percent": [
+       -0.00042273227761624455,
+       0.0005266368861223114
+      ]
+     }
+    },
+    "N": {
+     "users": 150,
+     "curve": {
+      "control_logloss": 0.2950095008656905,
+      "arm_logloss": 0.2950095008656905,
+      "change_percent": 0.0,
+      "bootstrap_ci95_percent": [
+       0.0,
+       0.0
+      ]
+     },
+     "instant": {
+      "control_logloss": 0.2688541656371554,
+      "arm_logloss": 0.2688541656371554,
+      "change_percent": 0.0,
+      "bootstrap_ci95_percent": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "missing": [
+  "tiny-A-b1",
+  "tiny-A-b2",
+  "tiny-A-b3",
+  "tiny-A-b4",
+  "tiny-A-b5",
+  "tiny-A-b6",
+  "small-A-b1",
+  "small-A-b2",
+  "small-A-b3",
+  "small-A-b4"
+ ]
+}

@@ -1,0 +1,62 @@
+[speed0093 12-09 02:02:11] ticket: trainer smoke small arm A (2 users x 512 reviews, scratch copy) (expected 6 min)
+[queue] 002394-speed0093 registered for gpu: Speed checks 0093 (precision screen + F22, production cool-down path): trainer smoke small arm A (2 users x 512 reviews, scratch copy)
+[queue] 002394-speed0093 started after 0:00:00; holds gpu
+{"speed0093": "smoke", "model": "small", "arm": "A", "block": 1, "folder": "C:/Users/jonat/workspace/wt/speed-run/artifacts/small-model/speed0093-small-A-b1", "applied": {"allow_tf32": false, "cudnn_allow_tf32": true, "float32_matmul_precision": "highest", "bf16_autocast": true}}
+expertium/E89-F65e-F77a-BF16AC: 2 users, 1,024 reviews
+Monitoring GPU power; leaving the 400 W cap unchanged
+Traceback (most recent call last):
+  File "C:\Users\jonat\workspace\wt\speed-run\scripts\gpu_r01_training.py", line 758, in run_case
+    catch_up.loss(active, batch, report["review_presentations"],
+  File "C:\Users\jonat\workspace\wt\speed-0093\artifacts\diagnostics\speed-0093\speed_run.py", line 118, in loss
+    return plain(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jonat\workspace\wt\speed-run\scripts\expertium_options.py", line 437, in loss
+    return self.loss(model, batch, reviews_done, key, labels)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jonat\workspace\wt\speed-0093\artifacts\diagnostics\speed-0093\speed_run.py", line 118, in loss
+    return plain(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jonat\workspace\wt\speed-run\scripts\expertium_options.py", line 441, in loss
+    return model.get_loss(batch, kd_mix=self.teacher.targets(batch, decaying, key, labels))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jonat\workspace\wt\speed-run\expertium\model\variant_model.py", line 676, in get_loss
+    return self._get_loss_variant(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The following operation failed in the TorchScript interpreter.
+Traceback of TorchScript (most recent call last):
+  File "C:\Users\jonat\workspace\wt\speed-run\expertium\model\variant_model.py", line 504, in _get_loss_variant
+        kd_mix: Optional[Tuple[torch.Tensor, torch.Tensor, float]] = None,
+    ):
+        out_ahead_logits, out_w, out_w_log_p, out_p_logits, out_s_raw, out_d_raw = self.forward_batch_variant(
+                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+            batch_start,
+            batch_sub_gather,
+  File "C:\Users\jonat\workspace\wt\speed-run\expertium\model\variant_model.py", line 448, in forward_batch_variant
+        assert len(batch_sub_gather) == len(self.rwkv_modules)
+        if self.interleave_on:
+            x = self._interleaved_streams(x, batch_sub_gather, batch_sub_gather_lens, batch_time_shift_selects,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+                                          batch_skips)
+        else:
+RuntimeError: RuntimeError: expected dtype float for `weight` but got dtype struct c10::BFloat16
+
+At:
+  C:\Users\jonat\workspace\wt\speed-run\scripts\state_carry_train.py(457): carry_layer
+  C:\Users\jonat\workspace\wt\speed-run\scripts\state_carry_train.py(719): streams
+  C:\Users\jonat\workspace\wt\speed-run\expertium\model\variant_model.py(362): _interleaved_streams
+  C:\Users\jonat\workspace\anki-rwkv\.venv\Lib\site-packages\torch\jit\_recursive.py(1056): lazy_binding_method
+  C:\Users\jonat\workspace\wt\speed-run\expertium\model\variant_model.py(676): get_loss
+  C:\Users\jonat\workspace\wt\speed-run\scripts\expertium_options.py(441): loss
+  C:\Users\jonat\workspace\wt\speed-0093\artifacts\diagnostics\speed-0093\speed_run.py(118): loss
+  C:\Users\jonat\workspace\wt\speed-run\scripts\expertium_options.py(437): loss
+  C:\Users\jonat\workspace\wt\speed-0093\artifacts\diagnostics\speed-0093\speed_run.py(118): loss
+  C:\Users\jonat\workspace\wt\speed-run\scripts\gpu_r01_training.py(758): run_case
+  C:\Users\jonat\workspace\wt\speed-run\scripts\expertium_decay.py(262): run
+  C:\Users\jonat\workspace\wt\speed-run\scripts\expertium_decay.py(155): smoke
+  C:\Users\jonat\workspace\wt\speed-0093\artifacts\diagnostics\speed-0093\speed_run.py(150): main
+  C:\Users\jonat\workspace\wt\speed-0093\artifacts\diagnostics\speed-0093\speed_run.py(156): <module>
+
+
+{"smoke": "speed0093-small-A-b1", "exit": 1, "status": "failed", "updates": 0, "reviews": 0, "error": "The following operation failed in the TorchScript interpreter.\nTraceback of TorchScript (most recent call last):\n  File \"C:\\Users\\jonat\\workspace\\wt\\speed-run\\expertium\\model\\variant_model.py\", line 504, in _get_loss_variant\n        kd_mix: Optional[Tuple[torch.Tensor, torch.Tensor, float]] = None,\n    ):\n        out_ahead_logits, out_w, out_w_log_p, out_p_logits, out_s_raw, out_d_raw = self.forward_batch_variant(\n                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE\n            batch_start,\n            batch_sub_gather,\n  File \"C:\\Users\\jonat\\workspace\\wt\\speed-run\\expertium\\model\\variant_model.py\", line 448, in forward_batch_variant\n        assert len(batch_sub_gather) == len(self.rwkv_modules)\n        if self.interleave_on:\n            x = self._interleaved_streams(x, batch_sub_gather, batch_sub_gather_lens, batch_time_shift_selects,\n                ~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE\n                                          batch_skips)\n        else:\nRuntimeError: RuntimeError: expected dtype float for `weight` but got dtype struct c10::BFloat16\n\nAt:\n  C:\\Users\\jonat\\workspace\\wt\\speed-run\\scripts\\state_carry_train.py(457): carry_layer\n  C:\\Users\\jonat\\workspace\\wt\\speed-run\\scripts\\state_carry_train.py(719): streams\n  C:\\Users\\jonat\\workspace\\wt\\speed-run\\expertium\\model\\variant_model.py(362): _interleaved_streams\n  C:\\Users\\jonat\\workspace\\anki-rwkv\\.venv\\Lib\\site-packages\\torch\\jit\\_recursive.py(1056): lazy_binding_method\n  C:\\Users\\jonat\\workspace\\wt\\speed-run\\expertium\\model\\variant_model.py(676): get_loss\n  C:\\Users\\jonat\\workspace\\wt\\speed-run\\scripts\\expertium_options.py(441): loss\n  C:\\Users\\jonat\\workspace\\wt\\speed-0093\\artifacts\\diagnostics\\speed-0093\\speed_run.py(118): loss\n  C:\\Users\\jonat\\workspace\\wt\\speed-run\\scripts\\expertium_options.py(437): loss\n  C:\\Users\\jonat\\workspace\\wt\\speed-0093\\artifacts\\diagnostics\\speed-0093\\speed_run.py(118): loss\n  C:\\Users\\jonat\\workspace\\wt\\speed-run\\scripts\\gpu_r01_training.py(758): run_case\n  C:\\Users\\jonat\\workspace\\wt\\speed-run\\scripts\\expertium_decay.py(262): run\n  C:\\Users\\jonat\\workspace\\wt\\speed-run\\scripts\\expertium_decay.py(155): smoke\n  C:\\Users\\jonat\\workspace\\wt\\speed-0093\\artifacts\\diagnostics\\speed-0093\\speed_run.py(150): main\n  C:\\Users\\jonat\\workspace\\wt\\speed-0093\\artifacts\\diagnostics\\speed-0093\\speed_run.py(156): <module>\n\n", "seconds": 15.5}
+[queue] 002394-speed0093 finished with exit code 1 after 0:00:17; released gpu
+[speed0093 12-09 02:02:29] exit 1: trainer smoke small arm A (2 users x 512 reviews, scratch copy)

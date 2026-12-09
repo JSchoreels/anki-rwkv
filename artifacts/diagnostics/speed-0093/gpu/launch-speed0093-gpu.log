@@ -1,0 +1,126 @@
+[speed0093 12-08 19:40:36] launcher start (pid 5695, DRYRUN=0, budget 360 GPU min, 0 used)
+[speed0093 12-08 19:40:36] SPEED0093 gate passed: SM208 running: [sm208 12-08 16:21:40] train: sm208-big-z22 in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~455 min); queue busy: [queue] running: | 002372-sm208 running 3:18:56 (sm208: Big cool-down without the review type (SM208): train sm208-big-z22); holds gpu; wrapper pid 33444, command pid 22172 | [queue] waiting: none
+[speed0093 12-08 19:40:39] ticket: trainer smoke tiny arm C (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0093 12-08 19:41:39] launcher (pid 5695, WMI bash 20772) killed by the agent at 19:41: the gate read the exit status of '| tr' (always 0) and passed while SM208 was still training; its only ticket (002373, trainer smoke tiny C) was still waiting behind SM208 and never ran (removed as stale). Fixed (no pipe on the gate / CPU checks); relaunching.
+[speed0093 12-08 19:41:47] launcher start (pid 6065, DRYRUN=0, budget 360 GPU min, 0 used)
+[speed0093 12-08 19:41:47] waiting: SM208 running: [sm208 12-08 16:21:40] train: sm208-big-z22 in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~455 min); queue busy: [queue] running: | 002372-sm208 running 3:20:07 (sm208: Big cool-down without the review type (SM208): train sm208-big-z22); holds gpu; wrapper pid 33444, command pid 22172 | [queue] waiting: none
+[speed0093 12-08 20:41:51] waiting: SM208 running: [sm208 12-08 16:21:40] train: sm208-big-z22 in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~455 min); queue busy: [queue] running: | 002372-sm208 running 4:20:11 (sm208: Big cool-down without the review type (SM208): train sm208-big-z22); holds gpu; wrapper pid 33444, command pid 22172 | [queue] waiting: none
+[speed0093 12-08 21:41:55] waiting: SM208 running: [sm208 12-08 16:21:40] train: sm208-big-z22 in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~455 min); queue busy: [queue] running: | 002372-sm208 running 5:20:15 (sm208: Big cool-down without the review type (SM208): train sm208-big-z22); holds gpu; wrapper pid 33444, command pid 22172 | [queue] waiting: none
+[speed0093 12-08 22:41:59] waiting: SM208 running: [sm208 12-08 16:21:40] train: sm208-big-z22 in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~455 min); queue busy: [queue] running: | 002372-sm208 running 6:20:19 (sm208: Big cool-down without the review type (SM208): train sm208-big-z22); holds gpu; wrapper pid 33444, command pid 22172 | [queue] waiting: none
+[speed0093 12-08 23:42:03] waiting: SM208 running: [sm208 12-08 23:08:00] ticket: scoring z22 at w8+s8hx8 w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 zeroed, session inputs) on the 732 set, pass 1, cap 0.8 (expect; queue busy: [queue] running: | 002374-sm208 running 0:34:03 (sm208: Big cool-down without the review type (SM208): scoring z22 at w8+s8hx8 w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 zeroed, session inputs) on the 732 set, pass 1, cap 0.8); holds gpu; wrapper pid 11076, command pid 26188 | [queue] waiting: none
+[speed0093 12-09 00:42:08] waiting: SM208 running: [sm208 12-09 00:25:49] ticket: scoring sm187-big-ses at w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 read, session inputs) on the 732 set, pass 1, cap 0.8 (expecte; queue busy: [queue] running: | 002378-sm208 running 0:16:19 (sm208: Big cool-down without the review type (SM208): scoring sm187-big-ses at w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 read, session inputs) on the 732 set, pass 1, cap 0.8); holds gpu; wrapper pid 27240, command pid 32388 | [queue] waiting: none
+[speed0093 12-09 01:22:11] SPEED0093 gate passed: SM208 ended: [sm208 12-09 01:18:53] SM208 STOP; queue empty
+[speed0093 12-09 01:22:14] ticket: trainer smoke tiny arm C (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0093 12-09 01:22:36] exit 0: trainer smoke tiny arm C (2 users x 512 reviews, scratch copy)
+[speed0093 12-09 01:22:36] smoke tiny C: {"smoke": "speed0093-tiny-C-b1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 19.5}
+[speed0093 12-09 01:22:36] ticket: trainer smoke tiny arm T (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0093 12-09 01:22:53] exit 0: trainer smoke tiny arm T (2 users x 512 reviews, scratch copy)
+[speed0093 12-09 01:22:53] smoke tiny T: {"smoke": "speed0093-tiny-T-b1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 15.2}
+[speed0093 12-09 01:22:54] ticket: trainer smoke tiny arm A (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0093 12-09 01:23:11] exit 1: trainer smoke tiny arm A (2 users x 512 reviews, scratch copy)
+[speed0093 12-09 01:23:11] smoke tiny A FAILED (exit 1); arm skipped: {"smoke": "speed0093-tiny-A-b1", "exit": 1, "status": "failed", "updates": 0, "reviews": 0, "error": "The following operation failed in the TorchScript interpreter.\nTraceback of TorchScript (most recent call last):\n  F
+[speed0093 12-09 01:23:11] ticket: trainer smoke tiny arm N (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0093 12-09 01:23:28] exit 0: trainer smoke tiny arm N (2 users x 512 reviews, scratch copy)
+[speed0093 12-09 01:23:28] smoke tiny N: {"smoke": "speed0093-tiny-N-b1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 15.2}
+[speed0093 12-09 01:23:34] ticket: timing block tiny b1 (C/T/A/N, 6 blocks) (expected 14 min, timing)
+[speed0093 12-09 01:23:39] block tiny b1 start (order C T A N), system CPU 2.5%
+[speed0093 12-09 01:25:38] tiny-C-b1 complete: 6,331,405 reviews, 105.3 s, 60,153 reviews/s, peak allocated 3,510 MiB, weights 39282aaea7ba
+[speed0093 12-09 01:27:36] tiny-T-b1 complete: 6,331,405 reviews, 105.8 s, 59,860 reviews/s, peak allocated 3,510 MiB, weights 3aac2fc1a3ef
+[speed0093 12-09 01:27:36] tiny-A-b1 skipped (arm marked failed)
+[speed0093 12-09 01:29:24] tiny-N-b1 complete: 6,331,405 reviews, 95.3 s, 66,448 reviews/s, peak allocated 3,510 MiB, weights 39282aaea7ba
+[speed0093 12-09 01:29:24] block tiny b1 done
+[speed0093 12-09 01:29:24] exit 0: timing block tiny b1 (C/T/A/N, 6 blocks)
+[speed0093 12-09 01:29:30] ticket: timing block tiny b2 (C/T/A/N, 6 blocks) (expected 14 min, timing)
+[speed0093 12-09 01:29:35] block tiny b2 start (order T A N C), system CPU 1.8%
+[speed0093 12-09 01:31:33] tiny-T-b2 complete: 6,331,405 reviews, 105.0 s, 60,302 reviews/s, peak allocated 3,510 MiB, weights 3aac2fc1a3ef
+[speed0093 12-09 01:31:33] tiny-A-b2 skipped (arm marked failed)
+[speed0093 12-09 01:33:23] tiny-N-b2 complete: 6,331,405 reviews, 96.4 s, 65,689 reviews/s, peak allocated 3,510 MiB, weights 39282aaea7ba
+[speed0093 12-09 01:35:22] tiny-C-b2 complete: 6,331,405 reviews, 105.9 s, 59,763 reviews/s, peak allocated 3,510 MiB, weights 39282aaea7ba
+[speed0093 12-09 01:35:22] block tiny b2 done
+[speed0093 12-09 01:35:22] exit 0: timing block tiny b2 (C/T/A/N, 6 blocks)
+[speed0093 12-09 01:35:28] ticket: timing block tiny b3 (C/T/A/N, 6 blocks) (expected 14 min, timing)
+[speed0093 12-09 01:35:33] block tiny b3 start (order A N C T), system CPU 7.6%
+[speed0093 12-09 01:35:33] tiny-A-b3 skipped (arm marked failed)
+[speed0093 12-09 01:37:23] tiny-N-b3 complete: 6,331,405 reviews, 96.6 s, 65,566 reviews/s, peak allocated 3,510 MiB, weights 39282aaea7ba
+[speed0093 12-09 01:39:23] tiny-C-b3 complete: 6,331,405 reviews, 106.5 s, 59,458 reviews/s, peak allocated 3,510 MiB, weights 39282aaea7ba
+[speed0093 12-09 01:41:24] tiny-T-b3 complete: 6,331,405 reviews, 106.3 s, 59,552 reviews/s, peak allocated 3,510 MiB, weights 3aac2fc1a3ef
+[speed0093 12-09 01:41:24] block tiny b3 done
+[speed0093 12-09 01:41:24] exit 0: timing block tiny b3 (C/T/A/N, 6 blocks)
+[speed0093 12-09 01:41:29] ticket: timing block tiny b4 (C/T/A/N, 6 blocks) (expected 14 min, timing)
+[speed0093 12-09 01:41:35] block tiny b4 start (order N C T A), system CPU 2.4%
+[speed0093 12-09 01:43:25] tiny-N-b4 complete: 6,331,405 reviews, 96.2 s, 65,793 reviews/s, peak allocated 3,510 MiB, weights 39282aaea7ba
+[speed0093 12-09 01:45:24] tiny-C-b4 complete: 6,331,405 reviews, 105.8 s, 59,826 reviews/s, peak allocated 3,510 MiB, weights 39282aaea7ba
+[speed0093 12-09 01:47:23] tiny-T-b4 complete: 6,331,405 reviews, 106.2 s, 59,619 reviews/s, peak allocated 3,510 MiB, weights 3aac2fc1a3ef
+[speed0093 12-09 01:47:23] tiny-A-b4 skipped (arm marked failed)
+[speed0093 12-09 01:47:23] block tiny b4 done
+[speed0093 12-09 01:47:24] exit 0: timing block tiny b4 (C/T/A/N, 6 blocks)
+[speed0093 12-09 01:47:29] ticket: timing block tiny b5 (C/T/A/N, 6 blocks) (expected 14 min, timing)
+[speed0093 12-09 01:47:35] block tiny b5 start (order C T A N), system CPU 2.1%
+[speed0093 12-09 01:49:33] tiny-C-b5 complete: 6,331,405 reviews, 105.9 s, 59,789 reviews/s, peak allocated 3,510 MiB, weights 39282aaea7ba
+[speed0093 12-09 01:51:33] tiny-T-b5 complete: 6,331,405 reviews, 105.9 s, 59,802 reviews/s, peak allocated 3,510 MiB, weights 3aac2fc1a3ef
+[speed0093 12-09 01:51:33] tiny-A-b5 skipped (arm marked failed)
+[speed0093 12-09 01:53:22] tiny-N-b5 complete: 6,331,405 reviews, 96.3 s, 65,715 reviews/s, peak allocated 3,510 MiB, weights 39282aaea7ba
+[speed0093 12-09 01:53:23] block tiny b5 done
+[speed0093 12-09 01:53:23] exit 0: timing block tiny b5 (C/T/A/N, 6 blocks)
+[speed0093 12-09 01:53:28] ticket: timing block tiny b6 (C/T/A/N, 6 blocks) (expected 14 min, timing)
+[speed0093 12-09 01:53:34] block tiny b6 start (order T A N C), system CPU 6.7%
+[speed0093 12-09 01:55:33] tiny-T-b6 complete: 6,331,405 reviews, 106.1 s, 59,655 reviews/s, peak allocated 3,510 MiB, weights 3aac2fc1a3ef
+[speed0093 12-09 01:55:33] tiny-A-b6 skipped (arm marked failed)
+[speed0093 12-09 01:57:25] tiny-N-b6 complete: 6,331,405 reviews, 97.1 s, 65,227 reviews/s, peak allocated 3,510 MiB, weights 39282aaea7ba
+[speed0093 12-09 01:59:24] tiny-C-b6 complete: 6,331,405 reviews, 105.5 s, 60,041 reviews/s, peak allocated 3,510 MiB, weights 39282aaea7ba
+[speed0093 12-09 01:59:24] block tiny b6 done
+[speed0093 12-09 01:59:24] exit 0: timing block tiny b6 (C/T/A/N, 6 blocks)
+[speed0093 12-09 01:59:26] ticket: quick held-out tiny (150 users of the 732 set, fp32, show-time inputs), pass 1, cap 0.8 (expected 20 min)
+[speed0093 12-09 02:01:28] exit 0: quick held-out tiny (150 users of the 732 set, fp32, show-time inputs), pass 1, cap 0.8
+[speed0093 12-09 02:01:29] held-out tiny: C 150 T 150 A 0 N 150 users scored (target 150)
+[speed0093 12-09 02:01:32] SPEED0093 tiny read: | exact control (C) | 6 | 59,838 | (reference) | — | yes | — | +0.0000% | 3,510 / 6,568 | 92 / 94 | | TF32 allowed (T) | 6 | 59,798 | -0.02% [-0.53%, +0.50%] | -0.69% | no | 1 | -0.0001% | 3,510 / 6,568 | 94 / 98 | | BF16 autocast (A) | 0 (failed, see gpu/fail-tiny-A) | — | — | — | — | — | — | — | — | | ordinary execution (F22) (N) | 6 | 65,739 | +10.67% [+10.24%, +11.10%] | +9.93% | yes | — | +0.0000% | 3,510 / 6,570 | 89 / 92 | 
+[speed0093 12-09 02:01:34] ticket: trainer smoke small arm C (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0093 12-09 02:01:53] exit 0: trainer smoke small arm C (2 users x 512 reviews, scratch copy)
+[speed0093 12-09 02:01:53] smoke small C: {"smoke": "speed0093-small-C-b1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 16.0}
+[speed0093 12-09 02:01:53] ticket: trainer smoke small arm T (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0093 12-09 02:02:11] exit 0: trainer smoke small arm T (2 users x 512 reviews, scratch copy)
+[speed0093 12-09 02:02:11] smoke small T: {"smoke": "speed0093-small-T-b1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 15.9}
+[speed0093 12-09 02:02:11] ticket: trainer smoke small arm A (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0093 12-09 02:02:29] exit 1: trainer smoke small arm A (2 users x 512 reviews, scratch copy)
+[speed0093 12-09 02:02:29] smoke small A FAILED (exit 1); arm skipped: {"smoke": "speed0093-small-A-b1", "exit": 1, "status": "failed", "updates": 0, "reviews": 0, "error": "The following operation failed in the TorchScript interpreter.\nTraceback of TorchScript (most recent call last):\n  
+[speed0093 12-09 02:02:29] ticket: trainer smoke small arm N (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0093 12-09 02:02:48] exit 0: trainer smoke small arm N (2 users x 512 reviews, scratch copy)
+[speed0093 12-09 02:02:48] smoke small N: {"smoke": "speed0093-small-N-b1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 16.3}
+[speed0093 12-09 02:02:54] ticket: timing block small b1 (C/T/A/N, 4 blocks) (expected 24 min, timing)
+[speed0093 12-09 02:02:59] block small b1 start (order C T A N), system CPU 6.9%
+[speed0093 12-09 02:07:01] small-C-b1 complete: 6,331,405 reviews, 228.2 s, 27,749 reviews/s, peak allocated 6,573 MiB, weights ecba10350cb0
+[speed0093 12-09 02:11:02] small-T-b1 complete: 6,331,405 reviews, 228.0 s, 27,766 reviews/s, peak allocated 6,573 MiB, weights 23a1ee11814d
+[speed0093 12-09 02:11:03] small-A-b1 skipped (arm marked failed)
+[speed0093 12-09 02:14:46] small-N-b1 complete: 6,331,405 reviews, 210.0 s, 30,149 reviews/s, peak allocated 6,573 MiB, weights ecba10350cb0
+[speed0093 12-09 02:14:46] block small b1 done
+[speed0093 12-09 02:14:46] exit 0: timing block small b1 (C/T/A/N, 4 blocks)
+[speed0093 12-09 02:14:52] ticket: timing block small b2 (C/T/A/N, 4 blocks) (expected 24 min, timing)
+[speed0093 12-09 02:14:57] block small b2 start (order T A N C), system CPU 1.1%
+[speed0093 12-09 02:18:58] small-T-b2 complete: 6,331,405 reviews, 227.8 s, 27,799 reviews/s, peak allocated 6,573 MiB, weights 23a1ee11814d
+[speed0093 12-09 02:18:59] small-A-b2 skipped (arm marked failed)
+[speed0093 12-09 02:22:45] small-N-b2 complete: 6,331,405 reviews, 211.8 s, 29,894 reviews/s, peak allocated 6,573 MiB, weights ecba10350cb0
+[speed0093 12-09 02:26:49] small-C-b2 complete: 6,331,405 reviews, 229.2 s, 27,629 reviews/s, peak allocated 6,573 MiB, weights ecba10350cb0
+[speed0093 12-09 02:26:49] block small b2 done
+[speed0093 12-09 02:26:49] exit 0: timing block small b2 (C/T/A/N, 4 blocks)
+[speed0093 12-09 02:26:55] ticket: timing block small b3 (C/T/A/N, 4 blocks) (expected 24 min, timing)
+[speed0093 12-09 02:27:00] block small b3 start (order A N C T), system CPU 8.5%
+[speed0093 12-09 02:27:00] small-A-b3 skipped (arm marked failed)
+[speed0093 12-09 02:30:46] small-N-b3 complete: 6,331,405 reviews, 211.2 s, 29,975 reviews/s, peak allocated 6,573 MiB, weights ecba10350cb0
+[speed0093 12-09 02:34:48] small-C-b3 complete: 6,331,405 reviews, 228.5 s, 27,709 reviews/s, peak allocated 6,573 MiB, weights ecba10350cb0
+[speed0093 12-09 02:38:51] small-T-b3 complete: 6,331,405 reviews, 227.6 s, 27,817 reviews/s, peak allocated 6,573 MiB, weights 23a1ee11814d
+[speed0093 12-09 02:38:51] block small b3 done
+[speed0093 12-09 02:38:51] exit 0: timing block small b3 (C/T/A/N, 4 blocks)
+[speed0093 12-09 02:38:57] ticket: timing block small b4 (C/T/A/N, 4 blocks) (expected 24 min, timing)
+[speed0093 12-09 02:39:02] block small b4 start (order N C T A), system CPU 4.4%
+[speed0093 12-09 02:42:46] small-N-b4 complete: 6,331,405 reviews, 210.1 s, 30,140 reviews/s, peak allocated 6,573 MiB, weights ecba10350cb0
+[speed0093 12-09 02:46:47] small-C-b4 complete: 6,331,405 reviews, 227.4 s, 27,848 reviews/s, peak allocated 6,573 MiB, weights ecba10350cb0
+[speed0093 12-09 02:50:48] small-T-b4 complete: 6,331,405 reviews, 227.7 s, 27,801 reviews/s, peak allocated 6,573 MiB, weights 23a1ee11814d
+[speed0093 12-09 02:50:48] small-A-b4 skipped (arm marked failed)
+[speed0093 12-09 02:50:48] block small b4 done
+[speed0093 12-09 02:50:48] exit 0: timing block small b4 (C/T/A/N, 4 blocks)
+[speed0093 12-09 02:50:50] ticket: quick held-out small (150 users of the 732 set, fp32, show-time inputs), pass 1, cap 0.8 (expected 35 min)
+[speed0093 12-09 02:54:22] exit 0: quick held-out small (150 users of the 732 set, fp32, show-time inputs), pass 1, cap 0.8
+[speed0093 12-09 02:54:22] held-out small: C 150 T 150 A 0 N 150 users scored (target 150)
+[speed0093 12-09 02:54:30] report exit 2 (0 = every run present, 2 = some missing): C:/Users/jonat/workspace/wt/speed-0093/artifacts/diagnostics/speed-0093/speed0093-result.md
+[speed0093 12-09 02:54:30] GPU minutes used: 91 of 360
+[speed0093 12-09 02:54:30] SPEED0093 DONE
