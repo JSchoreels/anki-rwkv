@@ -48,13 +48,17 @@
     "utils.py",
     "rwkv/data_processing.py",
     "rwkv/model/rwkv_model.py",
-    "rwkv/prepare_batch.py"
+    "rwkv/prepare_batch.py",
+    "rwkv/model/srs_model.py",
+    "rwkv/model/srs_model_rnn.py"
   ],
   "baseline_reason": "RWKV revision before runtime tensor-shape annotation changes; preserves conventional PyTorch imports.",
   "adaptations": {
     "rwkv/data_processing.py": "Read existing cards/decks user partitions directly; preserve filtered-root reads for absent partitions. Use group indices instead of copying per-group DataFrames when preparing module locations, preserving group order and exact feature tensors. Expertium catch-up: get_rwkv_data applies expertium.intervals.end_to_start_published only when EXPERTIUM_END_TO_START=1 (docs/EXPERTIUM_CATCH_UP.md item 4); unset is unchanged.",
     "rwkv/model/rwkv_model.py": "Add an explicit option to use the existing reference recurrence on CUDA and an opt-in fused shift/lerp path; R01 exact shift/lerp forward and explicit/fused rounded backward candidates (dab8fee, a9ed123). Both are disabled by default; the default architecture and upstream CUDA kernels are unchanged.",
-    "rwkv/prepare_batch.py": "Expose padding_factor and allowed_excess_in_one_step as optional preparation arguments; retain the original 0.9 and 20000 defaults."
+    "rwkv/prepare_batch.py": "Expose padding_factor and allowed_excess_in_one_step as optional preparation arguments; retain the original 0.9 and 20000 defaults.",
+    "rwkv/model/srs_model.py": "Interp upper clamp. PR #4 (mcgrizzz, merged 12-09, checked in SM212): interp() clamps the elapsed time at the top knot (~41.8 years) and right_idx at num_points - 1; bit-identical below the top knot, where the old code raised.",
+    "rwkv/model/srs_model_rnn.py": "Interp upper clamp. PR #4 (mcgrizzz, merged 12-09, checked in SM212): interp() clamps the elapsed time at the top knot (~41.8 years) and right_idx at num_points - 1; bit-identical below the top knot, where the old code raised."
   },
   "adapted_sha256": {
     "features/__init__.py": "8dceaec3b13a4da6f12cd6de4d0d6cad71c17d382af2a68809d7f6aa0d05fce6",
@@ -62,6 +66,8 @@
     "utils.py": "ab5c4fb4a486eb484503304b08ba25a63bfdf32cd93ed5933534c1fc1c0c0205",
     "rwkv/data_processing.py": "3da4058dd7cff55765cb6c19362fadffb82fa48dab5838492ecabcc595d84c70",
     "rwkv/model/rwkv_model.py": "d17682902d73ae04622f46a34da6151f3d8b3b2d861701b72885c3e928df56b7",
-    "rwkv/prepare_batch.py": "f17fa5766bdd6de7450386b2b288b757db5f8987a11a436d770c473aa9bfd9cf"
+    "rwkv/prepare_batch.py": "f17fa5766bdd6de7450386b2b288b757db5f8987a11a436d770c473aa9bfd9cf",
+    "rwkv/model/srs_model.py": "2f21790aae26faea00ccfb540baf02eab292a032966c497acf727b35c8207251",
+    "rwkv/model/srs_model_rnn.py": "0edbf7e84fcb37f0b559cfeca3baa37edb06de0c5b18579e641da5232f58d98f"
   }
 }

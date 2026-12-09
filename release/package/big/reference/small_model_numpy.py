@@ -215,8 +215,8 @@ class NumpyModel:
             ahead = self.linear(np.maximum(self.linear(x, "head_ahead_logits.0"), 0), "ahead_linear")
             raw = np.exp(np.linspace(0, c["point_spread"], spec["num_points"], dtype=np.float32)).astype(self.dt)
             points = c["point_min"] + (raw - 1) * self.dt.type(np.e ** (c["max_e"] - c["point_spread"]))
-            tq = t1[..., 0]
-            right = np.searchsorted(points, tq.ravel(), side="left").reshape(tq.shape)
+            tq = np.minimum(t1[..., 0], points[-1])  # clamp at the top knot (~41.8 years), as interp() since PR #4
+            right = np.minimum(np.searchsorted(points, tq.ravel(), side="left").reshape(tq.shape), len(points) - 1)
             left = np.maximum(right - 1, 0)
             xl, xr = points[left], points[right]
             yl = np.take_along_axis(ahead, left[..., None], axis=-1)[..., 0]

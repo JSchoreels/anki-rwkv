@@ -209,10 +209,11 @@ class RecurrentModel:
         if spec["ahead_residual"]:
             raw = np.exp(np.linspace(0, c["point_spread"], spec["num_points"], dtype=np.float32))
             points = f32(c["point_min"]) + (raw - 1) * f32(np.e ** (c["max_e"] - c["point_spread"]))
-            right = int(np.searchsorted(points, t, side="left"))
+            tq = min(t, points[-1])  # clamp at the top knot (~41.8 years), as interp() since PR #4
+            right = min(int(np.searchsorted(points, tq, side="left")), len(points) - 1)
             left = max(right - 1, 0)
             yl, yr = heads["ahead"][left], heads["ahead"][right]
-            residual = eps + (1 - 2 * eps) * (yl + (yr - yl) * (t - points[left]) / (points[right] - points[left]))
+            residual = eps + (1 - 2 * eps) * (yl + (yr - yl) * (tq - points[left]) / (points[right] - points[left]))
         else:
             residual = eps  # no ahead residual in this model: the residual logit is the constant eps
         return float(_sigmoid(np.log(raw_curve / (1 - raw_curve)) + residual))

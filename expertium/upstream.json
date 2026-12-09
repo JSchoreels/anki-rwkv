@@ -12,8 +12,8 @@
     "expertium/model/srs_model.py": {
       "source": "rwkv/model/srs_model.py",
       "original_sha256": "1022957b01a9edf1dfca952ed939c063a400ea82e80ef7e85fe73a6abdcb0f8c",
-      "adapted_sha256": "5d8563b74bbc03eaf92f4b43244c8ea073c1bf18492e7c87ca9519f780df7218",
-      "adaptation": "Import namespace adaptation plus optional ExactIndexSelect row-selection backward; exact_index defaults to false."
+      "adapted_sha256": "ed6fe0fc1d8e8cf5f0b706c33859d125124987fd5d54e0816b367af5f8f119ec",
+      "adaptation": "Import namespace adaptation plus optional ExactIndexSelect row-selection backward; exact_index defaults to false. PR #4 (mcgrizzz, merged 12-09, checked in SM212): interp() clamps the elapsed time at the top knot (~41.8 years) and right_idx at num_points - 1; bit-identical below the top knot, where the old code raised."
     },
     "expertium/model/rwkv_model.py": {
       "source": "rwkv/model/rwkv_model.py",
@@ -29,7 +29,8 @@
     "expertium/model/srs_model_rnn.py": {
       "source": "rwkv/model/srs_model_rnn.py",
       "original_sha256": "40e5ba0848e56187a2c216ff2450ff954f0ef27d17ae7f8785c9165f55700486",
-      "adapted_sha256": "2192b9afab7c6ca659329cbbdd5f7f19580411f5d8e1cbbb267039ae183f1747"
+      "adapted_sha256": "e895427c0a54e47ec0cf9a6f0bca91f6766746b5a2e805d36e42fa63a00a05f3",
+      "adaptation": "Import namespace adaptation. PR #4 (mcgrizzz, merged 12-09, checked in SM212): interp() clamps the elapsed time at the top knot (~41.8 years) and right_idx at num_points - 1; bit-identical below the top knot, where the old code raised."
     },
     "expertium/model/rwkv_rnn_model.py": {
       "source": "rwkv/model/rwkv_rnn_model.py",
