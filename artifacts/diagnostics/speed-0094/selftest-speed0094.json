@@ -1,0 +1,75 @@
+{
+ "big_g1_reproduces": {
+  "weights": {
+   "users-00050": true,
+   "users-00100": true,
+   "users-00150": true,
+   "users-00200": true,
+   "users-00250": true,
+   "users-00300": true,
+   "users-00350": true,
+   "users-00400": true
+  },
+  "counters": {
+   "users-00050": true,
+   "users-00100": true,
+   "users-00150": true,
+   "users-00200": true,
+   "users-00250": true,
+   "users-00300": true,
+   "users-00350": true,
+   "users-00400": true
+  },
+  "updates": true,
+  "ok": true
+ },
+ "prefix_runs_vs_recorded": {
+  "N": {
+   "updates": 251,
+   "identical": true,
+   "first_difference": null,
+   "ok": true
+  },
+  "C": {
+   "updates": 251,
+   "identical": true,
+   "first_difference": null,
+   "ok": true
+  },
+  "T": {
+   "updates": 251,
+   "identical": false,
+   "first_difference": {
+    "index": 1,
+    "step": 1,
+    "user_id": 6822,
+    "fields": [
+     "loss",
+     "gradient_norm"
+    ],
+    "values": {
+     "loss": [
+      0.26319411396980286,
+      0.2631933391094208
+     ],
+     "gradient_norm": [
+      0.03802502900362015,
+      0.03794456645846367
+     ]
+    }
+   },
+   "ok": true
+  }
+ },
+ "different_snapshots_differ": {
+  "master_differing": 174,
+  "ok": true
+ },
+ "log_rate": {
+  "tiny_recorded_3199": 64483.69326477498,
+  "small_recorded_954": 28367.01311993463,
+  "big_g1_1958": 15237.457212492971,
+  "big_sm187_1958": 15199.235622629307
+ },
+ "all_ok": true
+}
