@@ -192,7 +192,11 @@ class SrsRWKV(ModuleType):
         point_space = 0.5 + (point_space_raw - 1) * (
             np.e ** (self.max_e - self.point_spread)
         )
-        right_idx = torch.searchsorted(point_space, label_elapsed_seconds)
+        label_elapsed_seconds = torch.minimum(label_elapsed_seconds, point_space[-1])
+        right_idx = torch.clamp(
+            torch.searchsorted(point_space, label_elapsed_seconds),
+            max=self.num_points - 1,
+        )
         left_idx = torch.clamp(right_idx - 1, min=0)
         xl, xr = point_space[left_idx], point_space[right_idx]
         yl = torch.gather(out_ahead_logits, dim=-1, index=left_idx)
