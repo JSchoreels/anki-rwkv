@@ -3,6 +3,12 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-09
+
+- **Agent** - Big without the review type (SM208): no go. Big pays about +0.05% instant (CI clear of the +0.02% bar on
+  every set) and +0.03 to +0.08% curve for ignoring it, so Big keeps reading it. Not rerun for the one missing user:
+  the decided cells already fail. Whether app consistency is worth +0.05% on Big is yours to decide.
+
 ## 2026-12-08
 
 - **Agent** - The no-teacher Tiny and Small Instant-Only models (SM204 arm I `sm204tio`, SM205 `sm205sio`) with their

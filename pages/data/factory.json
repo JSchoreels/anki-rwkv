@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-08T19:42:55+01:00",
- "updated": "2026-12-08 19:42",
- "material": "94b75c10b3cd958e",
- "summary": "running 002372, finished 002371",
+ "generated_at": "2026-12-09T01:20:29+01:00",
+ "updated": "2026-12-09 01:20",
+ "material": "23910c5995fafeae",
+ "summary": "idle, finished 002380",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,23 +503,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Big without the review type (SM208), after SM206: Small and Tiny ignore the review-type input (learning, review, relearning, filtered), Big still reads it. The cool-down of Big with session inputs (SM187) repeated with that input zeroed during training and scoring, vs the committed SM187 model (proven matched on its first 400 users, else retrained as a control)",
-   "id": "SM208, ticket 002372",
-   "kind": "gpu",
-   "decides": "Go if both heads are no more than 0.02% worse (CI upper bound at most +0.05%) on the 732 set at REF, T24 and F6 and on the decisive users: then Big ignores the review type like Small and Tiny, so all sizes behave the same in every app. Otherwise Big keeps reading it",
-   "why": "",
-   "job": "Big cool-down without the review type (SM208): train sm208-big-z22",
-   "linked": true,
-   "track": "big model",
-   "ticket": "002372-sm208",
-   "started": "16:21",
-   "elapsed": "3:21",
-   "progress": null,
-   "eta": "~23:56"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -690,58 +674,58 @@
  "waiting": [],
  "recent": [
   {
-   "ticket": "002371-sm208",
+   "ticket": "002380-sm208",
    "id": "SM208",
-   "what": "Big cool-down without the review type (SM208): GPU smoke (the scorer reproduces SM187&#x27;s committed REF rows and SM206&#x27;s zeroed rows)",
-   "ended": "16:21",
-   "date": "12-08",
+   "what": "Big cool-down without the review type (SM208): scoring sm187-big-ses at w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 read, session inputs) on the 732 set, pass 3, cap 0.92",
+   "ended": "01:18",
+   "date": "12-09",
    "exit": 0,
-   "ran": "0:00"
+   "ran": "0:02"
   },
   {
-   "ticket": "002370-sm208",
+   "ticket": "002379-sm208",
    "id": "SM208",
-   "what": "Big cool-down without the review type (SM208): train sm208-big-ctlcheck",
-   "ended": "16:20",
-   "date": "12-08",
-   "exit": 1,
-   "ran": "0:32"
+   "what": "Big cool-down without the review type (SM208): scoring sm187-big-ses at w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 read, session inputs) on the 732 set, pass 2, cap 0.92",
+   "ended": "01:16",
+   "date": "12-09",
+   "exit": 0,
+   "ran": "0:03"
   },
   {
-   "ticket": "002369-sm208",
+   "ticket": "002378-sm208",
    "id": "SM208",
-   "what": "Big cool-down without the review type (SM208): trainer smoke of sm208-big-z22 (2 users x 512 reviews, scratch copy)",
-   "ended": "15:48",
-   "date": "12-08",
+   "what": "Big cool-down without the review type (SM208): scoring sm187-big-ses at w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 read, session inputs) on the 732 set, pass 1, cap 0.8",
+   "ended": "01:13",
+   "date": "12-09",
    "exit": 0,
-   "ran": "0:00"
+   "ran": "0:47"
   },
   {
-   "ticket": "002351-sm207",
-   "id": "SM207",
-   "what": "A teacher with session inputs (SM207): scoring io-t188-s2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8",
-   "ended": "10:27",
-   "date": "12-08",
-   "exit": 0,
-   "ran": "0:12"
-  },
-  {
-   "ticket": "002350-sm207",
-   "id": "SM207",
-   "what": "A teacher with session inputs (SM207): scoring io-t188-s2 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
-   "ended": "10:14",
-   "date": "12-08",
-   "exit": 0,
-   "ran": "0:00"
-  },
-  {
-   "ticket": "002349-sm207",
-   "id": "SM207",
-   "what": "A teacher with session inputs (SM207): scoring io-t188-s2 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
-   "ended": "10:14",
-   "date": "12-08",
+   "ticket": "002377-sm208",
+   "id": "SM208",
+   "what": "Big cool-down without the review type (SM208): scoring z22 at w8+s8hx8 (input 22 zeroed, session inputs) on the decisive set, pass 1, cap 0.8",
+   "ended": "00:25",
+   "date": "12-09",
    "exit": 0,
    "ran": "0:14"
+  },
+  {
+   "ticket": "002376-sm208",
+   "id": "SM208",
+   "what": "Big cool-down without the review type (SM208): scoring z22 at w8+s8hx8 w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 zeroed, session inputs) on the 732 set, pass 3, cap 0.92",
+   "ended": "00:11",
+   "date": "12-09",
+   "exit": 0,
+   "ran": "0:02"
+  },
+  {
+   "ticket": "002375-sm208",
+   "id": "SM208",
+   "what": "Big cool-down without the review type (SM208): scoring z22 at w8+s8hx8 w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 zeroed, session inputs) on the 732 set, pass 2, cap 0.92",
+   "ended": "00:09",
+   "date": "12-09",
+   "exit": 0,
+   "ran": "0:04"
   }
  ],
  "plan": [
@@ -776,13 +760,14 @@
    "kind": "gpu",
    "minutes": 620,
    "what": "Big without the review type (SM208), after SM206: Small and Tiny ignore the review-type input (learning, review, relearning, filtered), Big still reads it. The cool-down of Big with session inputs (SM187) repeated with that input zeroed during training and scoring, vs the committed SM187 model (proven matched on its first 400 users, else retrained as a control)",
-   "when": "Proven on CPU; started 15:47 Tue 12-08; done about 03:00 Wed 12-09 (about 12:00 with a second seed; cap 1,200 GPU minutes)",
+   "when": "Ran 15:47 Tue 12-08 to 01:18 Wed 12-09 (571 GPU minutes): no go",
    "decides": "Go if both heads are no more than 0.02% worse (CI upper bound at most +0.05%) on the 732 set at REF, T24 and F6 and on the decisive users: then Big ignores the review type like Small and Tiny, so all sizes behave the same in every app. Otherwise Big keeps reading it",
-   "state": "running",
+   "state": "done",
    "started_at": "2026-12-08T15:47:57+01:00",
-   "started": "16:21",
-   "ticket": "002372-sm208",
-   "ends_at": "2026-12-09T02:07:57+01:00"
+   "ended": "01:18",
+   "exit": 0,
+   "started": "15:47",
+   "ended_at": "2026-12-09T01:18:51+01:00"
   },
   {
    "id": "SM207",
@@ -4455,6 +4440,62 @@
   }
  ],
  "results": [
+  {
+   "date": "12-09",
+   "kind": "gpu",
+   "id": "SM208",
+   "track": "big model",
+   "name": "Big without the review type (SM208), after SM206: the cool-down of Big with session inputs (SM187) repeated with the review-type input (learning, review, relearning, filtered) zeroed in training and scoring, vs the committed SM187 model",
+   "eval": "GPU, 9.5 hours; 732 set (713 to 715 users Big fits at the 0.8 cap) at REF, T24 and F6, decisive users (765) at REF; paired user bootstrap 95%; rule: both heads no more than 0.02% worse, CI upper bound at most +0.05%",
+   "fork": "Nothing changed: Big keeps reading the review type",
+   "takeaway": "<strong>No go: Big really uses the review type, but only a little.</strong> Without it, instant is 0.05% worse (CI +0.04 to +0.07 on the 732 set, +0.035 to +0.055 on the decisive users), with about two thirds of users worse; the curve is 0.03% to 0.08% worse with wide CIs. That is about 60 times less than the evaluation-only check suggested (SM206: +3.0%), so the information is mostly recoverable from intervals and grades, as Small and Tiny show. The control reproduced SM187 bit for bit on its first 400 users.",
+   "inputs": "show-time",
+   "started_at": "2026-12-08T15:47+01:00",
+   "ended_at": "2026-12-09T01:18+01:00",
+   "gpu_minutes": 571,
+   "detail": {
+    "verdict": "No go (two cells decided and failing; T24 and F6 one user short of the minimum, report only, same direction). Branch sm208.",
+    "table": {
+     "head": [
+      "Set / format",
+      "Instant [95% CI]",
+      "Curve [95% CI]",
+      "Users (better / worse on instant)"
+     ],
+     "rows": [
+      [
+       "732 set, REF",
+       "+0.054% [+0.043, +0.066]",
+       "+0.072% [&minus;0.072, +0.284]",
+       "225 / 488"
+      ],
+      [
+       "732 set, T24 (report only)",
+       "+0.057% [+0.046, +0.069]",
+       "+0.073% [&minus;0.071, +0.294]",
+       "222 / 491"
+      ],
+      [
+       "732 set, F6 (report only)",
+       "+0.056% [+0.045, +0.068]",
+       "+0.078% [&minus;0.066, +0.305]",
+       "233 / 479"
+      ],
+      [
+       "Decisive users, REF",
+       "+0.045% [+0.035, +0.055]",
+       "+0.027% [&minus;0.036, +0.100]",
+       "262 / 499"
+      ]
+     ]
+    },
+    "notes": [
+     "Training speed 1.02 times SM187 (15,216 vs 14,855 reviews/s), peak 11,080 MiB.",
+     "No second seed: the instant CIs lie entirely above the +0.02% bar.",
+     "Scaled review type: &minus;2 first answer, &minus;1 learning, 0 review, +1 relearning, +2 and up filtered."
+    ]
+   }
+  },
   {
    "date": "12-08",
    "kind": "gpu",

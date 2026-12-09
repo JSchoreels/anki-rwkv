@@ -13,6 +13,22 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1209-01 - SM208: Big keeps reading the review type (Agent)
+
+- **Finding (one seed; G1 reproduced SM187 bit for bit on its first 400 users, so the committed SM187 is the control):**
+  instant +0.054% [+0.043, +0.066] (732 REF, 713 users), +0.057% (T24), +0.056% (F6), +0.045% [+0.035, +0.055]
+  (decisive, 765 users); curve +0.072% [-0.072, +0.284] (732 REF), +0.027% [-0.036, +0.100] (decisive). About two
+  thirds of users worse on instant. 571 GPU min; training 1.02x SM187's reviews/s.
+- **Decision:** no go under the pre-registered rule (every cell, both heads, <= +0.02% and CI upper <= +0.05%). The
+  launcher stopped on a pending check (T24 and F6 one user short of the 715 minimum: Big's longest users never fit at
+  the 0.8 cap); not rerun, because the decided cells (732 REF, decisive REF) already fail and the pending ones point the
+  same way.
+- **Reading:** the evaluation-only check (SM206, +3.0% instant) overstated the cost about 60-fold; most of the
+  information is recoverable from intervals and grades. The remaining trade-off (Big ignoring the review type for the
+  same behaviour as Small and Tiny in every app, at +0.05% instant) is the user's to make.
+- **Evidence:** branch sm208 (3c427bc5 design, RESULT.md pending), `sm208-result.json`.
+- **Undo:** none needed (nothing shipped).
+
 ### D-1208-02 - New Instant-Only models exported to fork main (Agent)
 
 - **What:** per D-1206-01/02, `sm204tio` and `sm205sio` replace `sm189tio` / `sm197sio` as the next family's Tiny and
