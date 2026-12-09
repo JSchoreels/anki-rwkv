@@ -1,0 +1,956 @@
+{
+ "control": "c1",
+ "control_name": "next-family Tiny two-head retrained in this run (SM183 + SM197's extra pass, seed 2025; SM209 G1)",
+ "gain_bar": -0.02,
+ "other_head_limit": [
+  0.02,
+  0.05
+ ],
+ "stop_rule_bar": -0.05,
+ "rule": {
+  "x2": {
+   "arm": "SM207 arm T + SM197's extra pass with curve weight 2 (SM209 arm X2, two seeds)",
+   "control": "next-family Tiny two-head retrained in this run (SM183 + SM197's extra pass, seed 2025; SM209 G1)",
+   "verdict": "GO (instant)",
+   "detail": {
+    "gain": {
+     "instant": {
+      "732_ref": true,
+      "732_t24": true,
+      "decisive_ref": true
+     },
+     "curve": {
+      "732_ref": false,
+      "732_t24": false,
+      "decisive_ref": false
+     }
+    },
+    "no_worse": {
+     "instant": {
+      "732_ref": true,
+      "732_t24": true,
+      "decisive_ref": true
+     },
+     "curve": {
+      "732_ref": true,
+      "732_t24": true,
+      "decisive_ref": true
+     }
+    }
+   },
+   "sets": {
+    "732_ref": {
+     "seeds": 2,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.0897,
+      "ci": [
+       -0.1222,
+       -0.062
+      ],
+      "arm_logloss": 0.278049,
+      "control_logloss": 0.278298,
+      "users_better": 434,
+      "users_worse": 289,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.0028,
+      "ci": [
+       -0.0221,
+       0.0148
+      ],
+      "arm_logloss": 0.303264,
+      "control_logloss": 0.303273,
+      "users_better": 351,
+      "users_worse": 371,
+      "answers_128_plus": null
+     }
+    },
+    "732_t24": {
+     "seeds": 2,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.0886,
+      "ci": [
+       -0.1208,
+       -0.061
+      ],
+      "arm_logloss": 0.278272,
+      "control_logloss": 0.278519,
+      "users_better": 427,
+      "users_worse": 296,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.003,
+      "ci": [
+       -0.0223,
+       0.0138
+      ],
+      "arm_logloss": 0.303397,
+      "control_logloss": 0.303406,
+      "users_better": 350,
+      "users_worse": 371,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 2,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.1014,
+      "ci": [
+       -0.1638,
+       -0.059
+      ],
+      "arm_logloss": 0.279198,
+      "control_logloss": 0.279481,
+      "users_better": 472,
+      "users_worse": 289,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0052,
+      "ci": [
+       -0.0067,
+       0.0192
+      ],
+      "arm_logloss": 0.303479,
+      "control_logloss": 0.303464,
+      "users_better": 358,
+      "users_worse": 402,
+      "answers_128_plus": null
+     }
+    }
+   },
+   "counts_for_stopping_rule": true,
+   "seed_alone": {
+    "a": {
+     "732_ref": {
+      "seeds": 1,
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "instant": {
+       "pct": -0.0937,
+       "ci": [
+        -0.1259,
+        -0.0659
+       ],
+       "arm_logloss": 0.278037,
+       "control_logloss": 0.278298,
+       "users_better": 442,
+       "users_worse": 281,
+       "answers_128_plus": null
+      },
+      "curve": {
+       "pct": -0.0083,
+       "ci": [
+        -0.0245,
+        0.0073
+       ],
+       "arm_logloss": 0.303248,
+       "control_logloss": 0.303273,
+       "users_better": 360,
+       "users_worse": 363,
+       "answers_128_plus": null
+      }
+     },
+     "732_t24": {
+      "seeds": 1,
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "instant": {
+       "pct": -0.0961,
+       "ci": [
+        -0.1283,
+        -0.0684
+       ],
+       "arm_logloss": 0.278252,
+       "control_logloss": 0.278519,
+       "users_better": 446,
+       "users_worse": 275,
+       "answers_128_plus": null
+      },
+      "curve": {
+       "pct": -0.0097,
+       "ci": [
+        -0.0257,
+        0.0052
+       ],
+       "arm_logloss": 0.303377,
+       "control_logloss": 0.303406,
+       "users_better": 355,
+       "users_worse": 367,
+       "answers_128_plus": null
+      }
+     },
+     "decisive_ref": {
+      "seeds": 1,
+      "rule_users": 761,
+      "nonfinite_users": [],
+      "pending": false,
+      "instant": {
+       "pct": -0.1039,
+       "ci": [
+        -0.1661,
+        -0.0612
+       ],
+       "arm_logloss": 0.27919,
+       "control_logloss": 0.279481,
+       "users_better": 476,
+       "users_worse": 281,
+       "answers_128_plus": null
+      },
+      "curve": {
+       "pct": 0.0052,
+       "ci": [
+        -0.0057,
+        0.0144
+       ],
+       "arm_logloss": 0.303479,
+       "control_logloss": 0.303464,
+       "users_better": 351,
+       "users_worse": 410,
+       "answers_128_plus": null
+      }
+     }
+    },
+    "b": {
+     "732_ref": {
+      "seeds": 1,
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "instant": {
+       "pct": -0.0856,
+       "ci": [
+        -0.1188,
+        -0.0569
+       ],
+       "arm_logloss": 0.27806,
+       "control_logloss": 0.278298,
+       "users_better": 421,
+       "users_worse": 302,
+       "answers_128_plus": null
+      },
+      "curve": {
+       "pct": 0.0026,
+       "ci": [
+        -0.0259,
+        0.0325
+       ],
+       "arm_logloss": 0.303281,
+       "control_logloss": 0.303273,
+       "users_better": 360,
+       "users_worse": 361,
+       "answers_128_plus": null
+      }
+     },
+     "732_t24": {
+      "seeds": 1,
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "instant": {
+       "pct": -0.081,
+       "ci": [
+        -0.1137,
+        -0.0525
+       ],
+       "arm_logloss": 0.278293,
+       "control_logloss": 0.278519,
+       "users_better": 412,
+       "users_worse": 311,
+       "answers_128_plus": null
+      },
+      "curve": {
+       "pct": 0.0037,
+       "ci": [
+        -0.0237,
+        0.0309
+       ],
+       "arm_logloss": 0.303417,
+       "control_logloss": 0.303406,
+       "users_better": 367,
+       "users_worse": 355,
+       "answers_128_plus": null
+      }
+     },
+     "decisive_ref": {
+      "seeds": 1,
+      "rule_users": 761,
+      "nonfinite_users": [],
+      "pending": false,
+      "instant": {
+       "pct": -0.0989,
+       "ci": [
+        -0.1609,
+        -0.0565
+       ],
+       "arm_logloss": 0.279205,
+       "control_logloss": 0.279481,
+       "users_better": 474,
+       "users_worse": 287,
+       "answers_128_plus": null
+      },
+      "curve": {
+       "pct": 0.0052,
+       "ci": [
+        -0.0191,
+        0.035
+       ],
+       "arm_logloss": 0.303479,
+       "control_logloss": 0.303464,
+       "users_better": 351,
+       "users_worse": 407,
+       "answers_128_plus": null
+      }
+     }
+    }
+   }
+  }
+ },
+ "report_only": {
+  "x1_vs_sm207t": {
+   "arm": "SM207 arm T + SM197's extra pass (SM209 arm X1, two seeds)",
+   "control": "Tiny two-head cooled down with the session-aware teacher Big with session inputs (SM187) (SM207 arm T, two seeds)",
+   "sets": {
+    "732_ref": {
+     "seeds": 2,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    },
+    "732_t24": {
+     "seeds": 2,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    },
+    "decisive_ref": {
+     "seeds": 2,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    }
+   }
+  },
+  "x2_vs_sm207t": {
+   "arm": "SM207 arm T + SM197's extra pass with curve weight 2 (SM209 arm X2, two seeds)",
+   "control": "Tiny two-head cooled down with the session-aware teacher Big with session inputs (SM187) (SM207 arm T, two seeds)",
+   "sets": {
+    "732_ref": {
+     "seeds": 2,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.0073,
+      "ci": [
+       -0.014,
+       -0.001
+      ],
+      "arm_logloss": 0.278049,
+      "control_logloss": 0.278069,
+      "users_better": 424,
+      "users_worse": 298,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.025,
+      "ci": [
+       -0.0533,
+       0.005
+      ],
+      "arm_logloss": 0.303264,
+      "control_logloss": 0.30334,
+      "users_better": 431,
+      "users_worse": 292,
+      "answers_128_plus": null
+     }
+    },
+    "732_t24": {
+     "seeds": 2,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.0033,
+      "ci": [
+       -0.01,
+       0.0031
+      ],
+      "arm_logloss": 0.278272,
+      "control_logloss": 0.278282,
+      "users_better": 393,
+      "users_worse": 329,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.022,
+      "ci": [
+       -0.0507,
+       0.0077
+      ],
+      "arm_logloss": 0.303397,
+      "control_logloss": 0.303464,
+      "users_better": 424,
+      "users_worse": 298,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 2,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.0065,
+      "ci": [
+       -0.0138,
+       -0.0003
+      ],
+      "arm_logloss": 0.279198,
+      "control_logloss": 0.279216,
+      "users_better": 457,
+      "users_worse": 304,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.0167,
+      "ci": [
+       -0.0336,
+       -0.0019
+      ],
+      "arm_logloss": 0.303479,
+      "control_logloss": 0.30353,
+      "users_better": 433,
+      "users_worse": 328,
+      "answers_128_plus": null
+     }
+    }
+   }
+  },
+  "x2_vs_x1": {
+   "arm": "SM207 arm T + SM197's extra pass with curve weight 2 (SM209 arm X2, two seeds)",
+   "control": "SM207 arm T + SM197's extra pass (SM209 arm X1, two seeds)",
+   "sets": {
+    "732_ref": {
+     "seeds": 2,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    },
+    "732_t24": {
+     "seeds": 2,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    },
+    "decisive_ref": {
+     "seeds": 2,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    }
+   }
+  },
+  "x1_vs_sm183th": {
+   "arm": "SM207 arm T + SM197's extra pass (SM209 arm X1, two seeds)",
+   "control": "six-layer Tiny two-head with session inputs (SM183), teacher the show-time big model (SM91s2)",
+   "sets": {
+    "732_ref": {
+     "seeds": 2,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    },
+    "732_t24": {
+     "seeds": 2,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    },
+    "decisive_ref": {
+     "seeds": 2,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    }
+   }
+  },
+  "x2_vs_sm183th": {
+   "arm": "SM207 arm T + SM197's extra pass with curve weight 2 (SM209 arm X2, two seeds)",
+   "control": "six-layer Tiny two-head with session inputs (SM183), teacher the show-time big model (SM91s2)",
+   "sets": {
+    "732_ref": {
+     "seeds": 2,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.2244,
+      "ci": [
+       -0.2879,
+       -0.167
+      ],
+      "arm_logloss": 0.278049,
+      "control_logloss": 0.278674,
+      "users_better": 516,
+      "users_worse": 206,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.0126,
+      "ci": [
+       -0.0504,
+       0.0282
+      ],
+      "arm_logloss": 0.303264,
+      "control_logloss": 0.303303,
+      "users_better": 386,
+      "users_worse": 337,
+      "answers_128_plus": null
+     }
+    },
+    "732_t24": {
+     "seeds": 2,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.2208,
+      "ci": [
+       -0.2845,
+       -0.1634
+      ],
+      "arm_logloss": 0.278272,
+      "control_logloss": 0.278888,
+      "users_better": 509,
+      "users_worse": 214,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.0096,
+      "ci": [
+       -0.0466,
+       0.0292
+      ],
+      "arm_logloss": 0.303397,
+      "control_logloss": 0.303426,
+      "users_better": 374,
+      "users_worse": 349,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 2,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.2226,
+      "ci": [
+       -0.3237,
+       -0.1509
+      ],
+      "arm_logloss": 0.279198,
+      "control_logloss": 0.27982,
+      "users_better": 551,
+      "users_worse": 210,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0043,
+      "ci": [
+       -0.0138,
+       0.0217
+      ],
+      "arm_logloss": 0.303479,
+      "control_logloss": 0.303466,
+      "users_better": 381,
+      "users_worse": 380,
+      "answers_128_plus": null
+     }
+    }
+   }
+  },
+  "c2_vs_sm183th": {
+   "arm": "SM183 + SM197's extra pass with curve weight 2 (SM209 arm C2, one seed)",
+   "control": "six-layer Tiny two-head with session inputs (SM183), teacher the show-time big model (SM91s2)",
+   "sets": {
+    "732_ref": {
+     "seeds": 1,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    },
+    "732_t24": {
+     "seeds": 1,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    },
+    "decisive_ref": {
+     "seeds": 1,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    }
+   }
+  },
+  "c1_vs_sm197tth": {
+   "arm": "next-family Tiny two-head retrained in this run (SM183 + SM197's extra pass, seed 2025; SM209 G1)",
+   "control": "next-family Tiny two-head: SM183 + one extra pass (SM197, sm197tth)",
+   "sets": {
+    "732_ref": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": 0.0001,
+      "ci": [
+       -0.0005,
+       0.0006
+      ],
+      "arm_logloss": 0.278298,
+      "control_logloss": 0.278298,
+      "users_better": 346,
+      "users_worse": 354,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0003,
+      "ci": [
+       -0.0005,
+       0.0012
+      ],
+      "arm_logloss": 0.303273,
+      "control_logloss": 0.303272,
+      "users_better": 383,
+      "users_worse": 325,
+      "answers_128_plus": null
+     }
+    },
+    "732_t24": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": 0.0002,
+      "ci": [
+       -0.0004,
+       0.0008
+      ],
+      "arm_logloss": 0.278519,
+      "control_logloss": 0.278519,
+      "users_better": 331,
+      "users_worse": 363,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0,
+      "ci": [
+       -0.0008,
+       0.0009
+      ],
+      "arm_logloss": 0.303406,
+      "control_logloss": 0.303406,
+      "users_better": 373,
+      "users_worse": 335,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 1,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.0002,
+      "ci": [
+       -0.0007,
+       0.0003
+      ],
+      "arm_logloss": 0.279481,
+      "control_logloss": 0.279481,
+      "users_better": 385,
+      "users_worse": 351,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0002,
+      "ci": [
+       -0.0005,
+       0.001
+      ],
+      "arm_logloss": 0.303464,
+      "control_logloss": 0.303463,
+      "users_better": 374,
+      "users_worse": 363,
+      "answers_128_plus": null
+     }
+    }
+   }
+  },
+  "x1_vs_sm197tth": {
+   "arm": "SM207 arm T + SM197's extra pass (SM209 arm X1, two seeds)",
+   "control": "next-family Tiny two-head: SM183 + one extra pass (SM197, sm197tth)",
+   "sets": {
+    "732_ref": {
+     "seeds": 2,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    },
+    "732_t24": {
+     "seeds": 2,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    },
+    "decisive_ref": {
+     "seeds": 2,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    }
+   }
+  },
+  "x2_vs_sm197tth": {
+   "arm": "SM207 arm T + SM197's extra pass with curve weight 2 (SM209 arm X2, two seeds)",
+   "control": "next-family Tiny two-head: SM183 + one extra pass (SM197, sm197tth)",
+   "sets": {
+    "732_ref": {
+     "seeds": 2,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.0896,
+      "ci": [
+       -0.1222,
+       -0.0622
+      ],
+      "arm_logloss": 0.278049,
+      "control_logloss": 0.278298,
+      "users_better": 432,
+      "users_worse": 290,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.0025,
+      "ci": [
+       -0.0219,
+       0.0155
+      ],
+      "arm_logloss": 0.303264,
+      "control_logloss": 0.303272,
+      "users_better": 358,
+      "users_worse": 365,
+      "answers_128_plus": null
+     }
+    },
+    "732_t24": {
+     "seeds": 2,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.0884,
+      "ci": [
+       -0.1209,
+       -0.0609
+      ],
+      "arm_logloss": 0.278272,
+      "control_logloss": 0.278519,
+      "users_better": 425,
+      "users_worse": 297,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.003,
+      "ci": [
+       -0.0219,
+       0.0141
+      ],
+      "arm_logloss": 0.303397,
+      "control_logloss": 0.303406,
+      "users_better": 355,
+      "users_worse": 368,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 2,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.1016,
+      "ci": [
+       -0.1643,
+       -0.0589
+      ],
+      "arm_logloss": 0.279198,
+      "control_logloss": 0.279481,
+      "users_better": 475,
+      "users_worse": 286,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0054,
+      "ci": [
+       -0.0067,
+       0.0194
+      ],
+      "arm_logloss": 0.303479,
+      "control_logloss": 0.303463,
+      "users_better": 359,
+      "users_worse": 402,
+      "answers_128_plus": null
+     }
+    }
+   }
+  },
+  "c2_vs_sm197tth": {
+   "arm": "SM183 + SM197's extra pass with curve weight 2 (SM209 arm C2, one seed)",
+   "control": "next-family Tiny two-head: SM183 + one extra pass (SM197, sm197tth)",
+   "sets": {
+    "732_ref": {
+     "seeds": 1,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    },
+    "732_t24": {
+     "seeds": 1,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    },
+    "decisive_ref": {
+     "seeds": 1,
+     "rule_users": 0,
+     "nonfinite_users": [],
+     "pending": true
+    }
+   }
+  }
+ },
+ "candidate": "x2",
+ "format_cost_t24_vs_ref": {
+  "x1": {},
+  "x2": {
+   "instant": {
+    "pct": 0.0805,
+    "ci": [
+     0.0733,
+     0.0879
+    ],
+    "arm_logloss": 0.278272,
+    "control_logloss": 0.278049,
+    "users_better": 141,
+    "users_worse": 582,
+    "answers_128_plus": null
+   },
+   "curve": {
+    "pct": 0.0437,
+    "ci": [
+     0.0335,
+     0.0532
+    ],
+    "arm_logloss": 0.303397,
+    "control_logloss": 0.303264,
+    "users_better": 202,
+    "users_worse": 520,
+    "answers_128_plus": null
+   }
+  },
+  "c2": {},
+  "sm197tth": {
+   "instant": {
+    "pct": 0.0792,
+    "ci": [
+     0.0724,
+     0.0865
+    ],
+    "arm_logloss": 0.278519,
+    "control_logloss": 0.278298,
+    "users_better": 138,
+    "users_worse": 585,
+    "answers_128_plus": null
+   },
+   "curve": {
+    "pct": 0.0442,
+    "ci": [
+     0.0355,
+     0.0524
+    ],
+    "arm_logloss": 0.303406,
+    "control_logloss": 0.303272,
+    "users_better": 212,
+    "users_worse": 509,
+    "answers_128_plus": null
+   }
+  }
+ },
+ "training": {
+  "c1": {
+   "status": "complete",
+   "users": 5500,
+   "steps": 2750,
+   "reviews": 222527100,
+   "training_seconds": 2721.8,
+   "reviews_per_second": 81758,
+   "peak_allocated_mib": 8066,
+   "master_sha256": "2ec7f479198fa85fac1a33edb6617cd480851aa60df52015da8252559f25b30d",
+   "base_sha256": "39e59bb35ac528187c902b426da6ae7045e7efd8b192bcddb01bd5a1f83f1326",
+   "curve_loss_weight": null,
+   "speed_ratio_vs_sm197tth": 1.0021
+  },
+  "x2": {
+   "status": "complete",
+   "users": 5500,
+   "steps": 2750,
+   "reviews": 222527100,
+   "training_seconds": 2725.5,
+   "reviews_per_second": 81645,
+   "peak_allocated_mib": 8066,
+   "master_sha256": "ec767ed658ed2a50ea134c85e36481c08291452569309e80e3f2985411f2bc33",
+   "base_sha256": "b3146611b6b7b257d9ebf1018fd933210dbb60f627acf9f5962d9c565b5cc893",
+   "curve_loss_weight": 2.0,
+   "speed_ratio_vs_sm197tth": 1.0007
+  },
+  "x2-s2": {
+   "status": "complete",
+   "users": 5500,
+   "steps": 2750,
+   "reviews": 222527100,
+   "training_seconds": 2711.5,
+   "reviews_per_second": 82069,
+   "peak_allocated_mib": 8066,
+   "master_sha256": "f30f3dde569faf73a5605a8bbffe006a323e39e2474cebb4b7fbf820be55be5b",
+   "base_sha256": "052c00dca5ab27368fb4517a830d5cb18818a7b2000260660790e418ba30c396",
+   "curve_loss_weight": 2.0,
+   "speed_ratio_vs_sm197tth": 1.0059
+  },
+  "sm197tth_reference": {
+   "training_seconds": 2727.4,
+   "reviews_per_second": 81589,
+   "peak_allocated_mib": 8066
+  }
+ },
+ "gpu_minutes": 250.1
+}

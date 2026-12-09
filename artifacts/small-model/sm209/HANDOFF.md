@@ -8,6 +8,11 @@ Run trees (do not edit `scripts/`, `expertium/` or `rwkv/` of either while the l
 
 ## Status
 
+- **DONE** Wed 12-09 16:04:31 (501 GPU minutes). Read-out in `RESULT.md`: X2 GO (instant, counts for the stopping rule), X1 GO (instant, counts), C2 NO GO; candidate X2. Control `c1` (G1 near). 761 of 765 decisive users (4 OOM in every model).
+- The notes below are from before the read-out.
+
+## Run notes
+
 - **RUNNING** since Wed 12-09 07:42:45 (WMI-launched bash PID 16796, commit `5ba1e887`). The GPU queue was empty at launch.
   - 07:43:53 the GPU smoke passed (ticket 002411, 66 s), `gpu/check-gpu-sm209.json`:
     - S1: the curve-weight-2 extra pass on user 6810 at 81,920 reviews peaked at 6,571 MiB, with finite losses and weight 2.0 recorded;
