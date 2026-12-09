@@ -27,7 +27,7 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
   - 8k 10-epoch time: Tiny 25.1 h to 22.6 h, Small 57.4 h to 52.6 h; Big 10 epochs 67.5 h to 63.2 h. 101 GPU minutes.
 - **Decision:** none taken. F22 is ready to be proposed as the default training mode; the change waits for Jonathan's OK.
 - **Limits:** one run per model; a pass covers these stretches, not every user (longest users, other recipes).
-- **Evidence:** branch speed-0094 (RESULT.md), `speed0094-result.json`; SPEED0093 on branch speed-0093 (8507ead0).
+- **Evidence:** branch speed-0094 (RESULT.md db07a71c), `speed0094-result.json`; SPEED0093 on branch speed-0093 (8507ead0).
 - **Undo:** none needed (nothing changed).
 
 ### D-1209-01 - SM208: Big keeps reading the review type (Agent)
