@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-09T16:36:32+01:00",
- "updated": "2026-12-09 16:36",
- "material": "3495bf09d0323d3f",
+ "generated_at": "2026-12-09T21:25:29+01:00",
+ "updated": "2026-12-09 21:25",
+ "material": "5ffd9a05f669c41e",
  "summary": "running 002445",
  "headline": [
   {
@@ -515,7 +515,7 @@
    "track": "accuracy",
    "ticket": "002445-sm210",
    "started": "16:35",
-   "elapsed": "0:01",
+   "elapsed": "4:50",
    "progress": null,
    "eta": "~22:35"
   }
@@ -759,6 +759,28 @@
    "exit": 0,
    "started": "20:27",
    "ended_at": "2026-12-06T21:05:11+01:00"
+  },
+  {
+   "id": "SM212",
+   "track": "accuracy",
+   "kind": "cpu",
+   "minutes": 60,
+   "what": "interp() upper clamp check (SM212), for outside PR #4: the curve lookup clamped at its top knot (about 41.8 years), ported by hand and compared with today&rsquo;s code on a dense grid of intervals for all four model classes; real-data exposure and other shipped copies of the same lookup",
+   "when": "Started about 21:00 Wed 12-09 (CPU)",
+   "decides": "Whether the guard is bit-identical and worth merging (the user decides on the PR)",
+   "state": "planned",
+   "started_at": "2026-12-09T21:00+01:00"
+  },
+  {
+   "id": "SM211",
+   "track": "accuracy",
+   "kind": "cpu",
+   "minutes": 90,
+   "what": "Non-increasing learned curve (SM211), for outside issue #5: step 1 reviews which curve each model trains, scores and ships, the float32 cancellation in the base-curve logit, and the size of the &ldquo;dropped adjustment&rdquo; gap; step 2 (GPU, after SM210, only if step 1 shows it matters) replicates the constrained curve head against a matched control",
+   "when": "Step 1 started about 21:00 Wed 12-09 (CPU); step 2 not before Thursday morning",
+   "decides": "Whether a non-increasing learned curve improves the shipped curve by at least 0.05% (costed) without hurting instant",
+   "state": "planned",
+   "started_at": "2026-12-09T21:00+01:00"
   },
   {
    "id": "SM210",
