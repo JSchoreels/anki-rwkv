@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09T07:45:54+01:00",
- "updated": "2026-12-09 07:45",
- "material": "2af088f3014f05b3",
- "summary": "running 002412, finished 002411",
+ "generated_at": "2026-12-09T16:09:14+01:00",
+ "updated": "2026-12-09 16:09",
+ "material": "0075d224df387e67",
+ "summary": "idle, finished 002441",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,23 +503,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Curve-weighted extra pass on the session-teacher Tiny (SM209): the six-layer Tiny two-head distilled from Big with session inputs (SM207 arm T, which beat the next-family Tiny two-head by 0.08 to 0.10% on instant but missed the curve limit by 0.002%) gets the next family&rsquo;s extra training pass (SM197 recipe), with the curve loss weighted twice (arm X2) or normally (arm X1); arm C2 gives the doubled curve weight to the next family&rsquo;s own path. Matched control first (G1: SM197&rsquo;s extra pass rerun bit for bit)",
-   "id": "SM209, ticket 002412",
-   "kind": "gpu",
-   "decides": "Whether a Tiny two-head with the session-aware teacher can beat the next-family Tiny two-head (sm197tth) on one head without the other getting worse (0.02% bar); a go of 0.05% or more resets the stopping rule",
-   "why": "",
-   "job": "Curve-weighted extra pass (SM209): train sm209-c1 (extra pass: SM197 tth&#x27;s recipe, loss both, curve weight stock, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)",
-   "linked": true,
-   "track": "accuracy",
-   "ticket": "002412-sm209",
-   "started": "07:43",
-   "elapsed": "0:02",
-   "progress": null,
-   "eta": "~08:43"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -690,58 +674,58 @@
  "waiting": [],
  "recent": [
   {
-   "ticket": "002411-sm209",
+   "ticket": "002441-sm209",
    "id": "SM209",
-   "what": "Curve-weighted extra pass (SM209): GPU smoke (curve weight 2 extra pass on the longest gate user; committed rows of SM197 tth and SM207 arm T reproduced)",
-   "ended": "07:43",
+   "what": "Curve-weighted extra pass (SM209): scoring c2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8",
+   "ended": "16:04",
    "date": "12-09",
    "exit": 0,
-   "ran": "0:01"
+   "ran": "0:13"
   },
   {
-   "ticket": "002380-sm208",
-   "id": "SM208",
-   "what": "Big cool-down without the review type (SM208): scoring sm187-big-ses at w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 read, session inputs) on the 732 set, pass 3, cap 0.92",
-   "ended": "01:18",
+   "ticket": "002440-sm209",
+   "id": "SM209",
+   "what": "Curve-weighted extra pass (SM209): scoring c2 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
+   "ended": "15:50",
    "date": "12-09",
    "exit": 0,
-   "ran": "0:02"
+   "ran": "0:00"
   },
   {
-   "ticket": "002379-sm208",
-   "id": "SM208",
-   "what": "Big cool-down without the review type (SM208): scoring sm187-big-ses at w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 read, session inputs) on the 732 set, pass 2, cap 0.92",
-   "ended": "01:16",
-   "date": "12-09",
-   "exit": 0,
-   "ran": "0:03"
-  },
-  {
-   "ticket": "002378-sm208",
-   "id": "SM208",
-   "what": "Big cool-down without the review type (SM208): scoring sm187-big-ses at w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 read, session inputs) on the 732 set, pass 1, cap 0.8",
-   "ended": "01:13",
-   "date": "12-09",
-   "exit": 0,
-   "ran": "0:47"
-  },
-  {
-   "ticket": "002377-sm208",
-   "id": "SM208",
-   "what": "Big cool-down without the review type (SM208): scoring z22 at w8+s8hx8 (input 22 zeroed, session inputs) on the decisive set, pass 1, cap 0.8",
-   "ended": "00:25",
+   "ticket": "002439-sm209",
+   "id": "SM209",
+   "what": "Curve-weighted extra pass (SM209): scoring c2 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
+   "ended": "15:50",
    "date": "12-09",
    "exit": 0,
    "ran": "0:14"
   },
   {
-   "ticket": "002376-sm208",
-   "id": "SM208",
-   "what": "Big cool-down without the review type (SM208): scoring z22 at w8+s8hx8 w8+lr2.16.4q8x8 w8+lr2.16.4q6x8 (input 22 zeroed, session inputs) on the 732 set, pass 3, cap 0.92",
-   "ended": "00:11",
+   "ticket": "002438-sm209",
+   "id": "SM209",
+   "what": "Curve-weighted extra pass (SM209): scoring c2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
+   "ended": "15:35",
    "date": "12-09",
    "exit": 0,
-   "ran": "0:02"
+   "ran": "0:10"
+  },
+  {
+   "ticket": "002437-sm209",
+   "id": "SM209",
+   "what": "Curve-weighted extra pass (SM209): train sm209-c2 (extra pass: SM197 tth&#x27;s recipe, loss both, curve weight 2, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)",
+   "ended": "15:25",
+   "date": "12-09",
+   "exit": 0,
+   "ran": "0:45"
+  },
+  {
+   "ticket": "002436-sm209",
+   "id": "SM209",
+   "what": "Curve-weighted extra pass (SM209): scoring x1-s2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8",
+   "ended": "14:40",
+   "date": "12-09",
+   "exit": 0,
+   "ran": "0:13"
   }
  ],
  "plan": [
@@ -766,13 +750,11 @@
    "kind": "gpu",
    "minutes": 560,
    "what": "Curve-weighted extra pass on the session-teacher Tiny (SM209): the six-layer Tiny two-head distilled from Big with session inputs (SM207 arm T, which beat the next-family Tiny two-head by 0.08 to 0.10% on instant but missed the curve limit by 0.002%) gets the next family&rsquo;s extra training pass (SM197 recipe), with the curve loss weighted twice (arm X2) or normally (arm X1); arm C2 gives the doubled curve weight to the next family&rsquo;s own path. Matched control first (G1: SM197&rsquo;s extra pass rerun bit for bit)",
-   "when": "Started 07:42 Wed 12-09; done about 17:30 to 18:30 (cap 12 hours)",
+   "when": "Ran 07:42 to 16:04 Wed 12-09 (501 GPU minutes): go, instant &minus;0.09% with the curve unchanged",
    "decides": "Whether a Tiny two-head with the session-aware teacher can beat the next-family Tiny two-head (sm197tth) on one head without the other getting worse (0.02% bar); a go of 0.05% or more resets the stopping rule",
-   "state": "running",
-   "started_at": "2026-12-09T07:42:46+01:00",
-   "started": "07:43",
-   "ticket": "002412-sm209",
-   "ends_at": "2026-12-09T17:02:46+01:00"
+   "state": "done",
+   "started_at": "2026-12-09T07:42+01:00",
+   "ended_at": "2026-12-09T16:04+01:00"
   },
   {
    "id": "SPEED0094",
@@ -4484,6 +4466,74 @@
   }
  ],
  "results": [
+  {
+   "date": "12-09",
+   "kind": "gpu",
+   "id": "SM209",
+   "track": "accuracy",
+   "name": "Curve-weighted extra pass (SM209): the six-layer Tiny two-head distilled from Big with session inputs (SM207 arm T) given the next family&rsquo;s extra training pass with the curve loss weighted twice (arm X2) or normally (arm X1), and the next family&rsquo;s own path with the curve weighted twice (arm C2), against the next-family Tiny two-head (sm197tth) retrained in the same run",
+   "eval": "GPU, 501 minutes; X arms are the mean of two seeds; 732 set at full precision (REF) and T24 (723 users), decisive users at REF (761 users; the same 4 longest users do not fit in memory for any model)",
+   "fork": "Not yet: candidate X2 replaces sm197tth as the next family&rsquo;s Tiny two-head after the Small version (SM210) and an answer-time head refit",
+   "takeaway": "<strong>Go: the session-teacher Tiny with the extra pass and a doubled curve weight (SM209 arm X2) gains 0.09% on instant (0.10% on the decisive users) with the curve unchanged.</strong> Both seeds pass on their own. The normal curve weight (arm X1) also passes but its decisive curve is +0.014%; the doubled curve weight on the next family&rsquo;s own path (arm C2) is a no go (+0.01% instant for &minus;0.01% curve). This is week 50&rsquo;s first go of at least 0.05%, so the stopping rule resets. Training speed is unchanged (about 81,600 reviews/s, 0.99 to 1.01 of SM197).",
+   "inputs": "show-time",
+   "started_at": "2026-12-09T07:42+01:00",
+   "ended_at": "2026-12-09T16:04+01:00",
+   "gpu_minutes": 501,
+   "detail": {
+    "verdict": "GO (instant) for X2 (candidate) and X1; NO GO for C2. Branch sm209 (RESULT.md 17b91ad8).",
+    "table": {
+     "head": [
+      "Arm",
+      "Set",
+      "Instant change [95% CI]",
+      "Curve change [95% CI]"
+     ],
+     "rows": [
+      [
+       "X2 (curve weight 2)",
+       "732 REF",
+       "&minus;0.090% [&minus;0.122, &minus;0.062]",
+       "&minus;0.003% [&minus;0.022, +0.015]"
+      ],
+      [
+       "X2 (curve weight 2)",
+       "732 T24",
+       "&minus;0.089% [&minus;0.121, &minus;0.061]",
+       "&minus;0.003% [&minus;0.022, +0.014]"
+      ],
+      [
+       "X2 (curve weight 2)",
+       "decisive REF",
+       "&minus;0.101% [&minus;0.164, &minus;0.059]",
+       "+0.005% [&minus;0.007, +0.019]"
+      ],
+      [
+       "X1 (curve weight 1)",
+       "732 REF",
+       "&minus;0.096% [&minus;0.131, &minus;0.068]",
+       "+0.007% [&minus;0.014, +0.026]"
+      ],
+      [
+       "X1 (curve weight 1)",
+       "decisive REF",
+       "&minus;0.108% [&minus;0.171, &minus;0.065]",
+       "+0.014% [+0.002, +0.028]"
+      ],
+      [
+       "C2 (next family, curve weight 2)",
+       "732 REF",
+       "+0.012% [+0.008, +0.016]",
+       "&minus;0.012% [&minus;0.016, &minus;0.009]"
+      ]
+     ]
+    },
+    "notes": [
+     "Control: the next-family Tiny two-head retrained in this run matched closely but not bit for bit (first difference at 600 users); its scores are within &plusmn;0.0003% of sm197tth.",
+     "Against the six-layer Tiny with session inputs (SM183): X2 instant &minus;0.22%, curve &minus;0.01%.",
+     "8k 10-epoch ETA unchanged (the epoch trainer is untouched)."
+    ]
+   }
+  },
   {
    "date": "12-09",
    "kind": "gpu",

@@ -5,6 +5,11 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-09
 
+- **Agent** - Curve-weighted extra pass (SM209): go. The session-teacher Tiny two-head with the extra pass and the curve
+  loss weighted twice (SM209 arm X2) gains 0.09% instant (0.10% decisive) vs the next-family Tiny two-head, curve
+  unchanged; both seeds pass alone. It becomes the next family's Tiny two-head candidate. Week 50 has its first go of
+  at least 0.05%, so the stopping rule resets. Next: the same recipe for Small (SM210), then one export of both.
+
 - **Agent** - Next screen: curve-weighted extra pass on the session-teacher Tiny (SM209). SM207's Tiny two-head beat the
   next family on instant but missed the curve limit by 0.002%; SM209 gives it the next family's extra pass with the
   curve loss weighted twice or normally (free change, 0.02% bar). Running since 07:42, done about 18:00.

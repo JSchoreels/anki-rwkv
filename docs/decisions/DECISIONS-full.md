@@ -13,6 +13,24 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1209-03 - SM209: the session-teacher Tiny two-head with a curve-weighted extra pass is a go (Agent)
+
+- **Finding (two seeds, mean; control = SM197's extra pass retrained in this run, G1 near: first difference at 600
+  users, scores within 0.0003% of `sm197tth`):** arm X2 (SM207 arm T + SM197's extra pass, curve loss weight 2)
+  instant -0.0897% [-0.1222, -0.0620] (732 REF, 723 users), -0.0886% (732 T24), -0.1014% [-0.1638, -0.0590]
+  (decisive REF, 761 users); curve -0.0028% [-0.0221, +0.0148], -0.0030%, +0.0052% [-0.0067, +0.0192]. Each seed
+  passes alone. Arm X1 (curve weight 1) also passes (instant -0.096%, decisive curve +0.0142% [+0.0020, +0.0283]).
+  Arm C2 (SM183 + extra pass, curve weight 2): no go (+0.012% instant, -0.012% curve). Training 0.99-1.01x SM197's
+  81,589 reviews/s; 501 GPU min. The same 4 longest decisive users do not fit in memory for any model.
+- **Decision:** go (free change, 0.02% bar). X2 (pre-registered lowest instant + curve sum) replaces `sm197tth` as
+  the next family's Tiny two-head candidate. Counts for the stopping rule D-1207-01 (instant >= 0.05% on 732 REF):
+  week 50 has a go.
+- **Next (agent's call, as D-1206-01 waited for SM205):** run the same recipe for Small (SM210: a Small two-head
+  cool-down with the SM187 teacher, then the curve-weighted extra pass), then export Tiny and Small together (one
+  seed each, answer-time head refit, new Tiny instant ensemble weight) so the fork changes once.
+- **Evidence:** branch sm209, RESULT.md 17b91ad8, `sm209-result.json`.
+- **Undo:** keep `sm197tth` (nothing exported yet).
+
 ### D-1209-02 - Speed checks 0094: F22 is exact on the cool-down path (Agent, default pending)
 
 - **Finding:** training with `"nondeterministic": true` (`torch.use_deterministic_algorithms(False)`, F22) on run tree
