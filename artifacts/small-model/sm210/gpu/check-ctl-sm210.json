@@ -1,0 +1,51 @@
+{
+ "verdict": "near",
+ "users_compared": 1000,
+ "log_lines": [
+  10,
+  10
+ ],
+ "lines_identical": 8,
+ "structure_equal": true,
+ "max_abs_dev": {
+  "A": 0.0,
+  "B": 1.0000000000010001e-05
+ },
+ "tolerance": {
+  "A": 0.001,
+  "B": 0.005
+ },
+ "partial": true,
+ "reference": "C:\\Users\\jonat\\workspace\\wt\\sm195\\artifacts\\small-model\\sm195\\gpu\\train-sm195-th-ctl.out",
+ "first_diff": {
+  "got": {
+   "phase": "B",
+   "users": 700,
+   "steps": 350,
+   "reviews_per_second": 67075,
+   "ce": 0.49906,
+   "curve": 0.29358,
+   "peak_allocated_mib": 7338,
+   "lr": [
+    0.0007470430129929293,
+    0.00018676075324823232,
+    0.00013944802909201344
+   ]
+  },
+  "ref": {
+   "phase": "B",
+   "users": 700,
+   "steps": 350,
+   "reviews_per_second": 64564,
+   "ce": 0.49907,
+   "curve": 0.29358,
+   "peak_allocated_mib": 7338,
+   "lr": [
+    0.0007470430129929293,
+    0.00018676075324823232,
+    0.00013944802909201344
+   ]
+  }
+ },
+ "control_rows": "sth (SM195 th-ctl committed rows) either way: a partial rerun is not scored"
+}
