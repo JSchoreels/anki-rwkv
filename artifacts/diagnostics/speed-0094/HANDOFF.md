@@ -7,6 +7,9 @@ Branch `speed-0094` (from `speed-0093`), worktree `C:/Users/jonat/workspace/wt/s
 
 ## Status
 
+- **FINISHED 12-09 07:03 (`SPEED0094 DONE`), read-out done:** all three PASS (Big +6.73%, Tiny +10.92%, Small +9.03% reviews/s), 101 of 180 GPU minutes, no aborted runs. See `RESULT.md`. Nothing left to do.
+(Older status below, kept for history.)
+
 - **RUNNING** since Wed 12-09 05:21:16: WMI-launched bash PID 23260 (launcher shell pid 944 in its log), commit `30a11b01`. Queue was empty at launch.
 - 05:21-05:22: comparator selftest ok; trainer smokes ok for big N, tiny N, small C, small N (16-17 s each).
 - 05:22:37: Big F22 training started (timing ticket); its first 26 updates equal SM208's G1 / SM187's bit for bit.

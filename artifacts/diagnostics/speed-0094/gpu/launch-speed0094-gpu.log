@@ -1,0 +1,44 @@
+[speed0094 12-09 05:21:16] launcher start (pid 944, DRYRUN=0, budget 180 GPU min, 0 used)
+{"all_ok": true, "big_g1": true, "prefix": {"N": true, "C": true, "T": true}, "negative": true, "log_rate": {"tiny_recorded_3199": 64484, "small_recorded_954": 28367, "big_g1_1958": 15237, "big_sm187_1958": 15199}}
+[speed0094 12-09 05:21:19] commit 30a11b01, run tree cd220759, comparator selftest ok
+[speed0094 12-09 05:21:19] ticket: trainer smoke big arm N (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0094 12-09 05:21:37] exit 0: trainer smoke big arm N (2 users x 512 reviews, scratch copy)
+[speed0094 12-09 05:21:37] smoke big N: {"smoke": "speed0094-big-N", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 16.1}
+[speed0094 12-09 05:21:37] ticket: trainer smoke tiny arm N (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0094 12-09 05:21:55] exit 0: trainer smoke tiny arm N (2 users x 512 reviews, scratch copy)
+[speed0094 12-09 05:21:55] smoke tiny N: {"smoke": "speed0094-tiny-N", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 16.9}
+[speed0094 12-09 05:21:55] ticket: trainer smoke small arm C (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0094 12-09 05:22:13] exit 0: trainer smoke small arm C (2 users x 512 reviews, scratch copy)
+[speed0094 12-09 05:22:14] smoke small C: {"smoke": "speed0094-small-C", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 17.1}
+[speed0094 12-09 05:22:14] ticket: trainer smoke small arm N (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0094 12-09 05:22:32] exit 0: trainer smoke small arm N (2 users x 512 reviews, scratch copy)
+[speed0094 12-09 05:22:32] smoke small N: {"smoke": "speed0094-small-N", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 16.9}
+[speed0094 12-09 05:22:37] ticket: train big arm N (F22, system CPU 2.8% before) (expected 40 min, timing)
+[speed0094 12-09 05:52:30] exit 0: train big arm N (F22, system CPU 2.8% before)
+[speed0094 12-09 05:52:31] big-N complete: status stopped, 1,962 updates, 28,976,768 reviews, (stopped after the target snapshot) peak allocated 0 MiB
+[speed0094 12-09 05:52:35] SPEED0094 big: PASS, F22 16,263 vs 15,237 reviews/s (+6.73%, reference run of 2026-12-08, update log)
+[speed0094 12-09 05:52:40] ticket: train tiny arm N (F22, system CPU 3.3% before) (expected 28 min, timing)
+[speed0094 12-09 06:12:27] exit 0: train tiny arm N (F22, system CPU 3.3% before)
+[speed0094 12-09 06:12:28] tiny-N complete: status complete, 3,199 updates, 83,607,615 reviews, 1171.1 s, 71,393 reviews/s, peak allocated 3,881 MiB
+[speed0094 12-09 06:12:32] SPEED0094 tiny: PASS, F22 71,736 vs 64,484 reviews/s (+11.25%, reference run of 2026-11-28, update log)
+[speed0094 12-09 06:12:38] ticket: train small arm C (exact, system CPU 7.8% before) (expected 20 min, timing)
+[speed0094 12-09 06:27:15] exit 0: train small arm C (exact, system CPU 7.8% before)
+[speed0094 12-09 06:27:15] small-C complete: status complete, 954 updates, 24,230,201 reviews, 860.0 s, 28,175 reviews/s, peak allocated 7,100 MiB
+[speed0094 12-09 06:27:20] SPEED0094 small: NOT RUN
+[speed0094 12-09 06:27:25] ticket: train small arm N (F22, system CPU 3.1% before) (expected 20 min, timing)
+[speed0094 12-09 06:40:48] exit 0: train small arm N (F22, system CPU 3.1% before)
+[speed0094 12-09 06:40:49] small-N complete: status complete, 954 updates, 24,230,201 reviews, 788.8 s, 30,718 reviews/s, peak allocated 7,100 MiB
+[speed0094 12-09 06:40:53] SPEED0094 small: PASS, F22 30,718 vs 28,175 reviews/s (+9.03%, exact arm, same session)
+[speed0094 12-09 06:40:53] ticket: trainer smoke tiny arm C (2 users x 512 reviews, scratch copy) (expected 6 min)
+[speed0094 12-09 06:41:11] exit 0: trainer smoke tiny arm C (2 users x 512 reviews, scratch copy)
+[speed0094 12-09 06:41:11] smoke tiny C: {"smoke": "speed0094-tiny-C", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 17.0}
+[speed0094 12-09 06:41:17] ticket: train tiny arm C (exact, system CPU 8.9% before) (expected 28 min, timing)
+[speed0094 12-09 07:03:09] exit 0: train tiny arm C (exact, system CPU 8.9% before)
+[speed0094 12-09 07:03:09] tiny-C complete: status complete, 3,199 updates, 83,607,615 reviews, 1299.0 s, 64,362 reviews/s, peak allocated 3,881 MiB
+[speed0094 12-09 07:03:14] SPEED0094 tiny: PASS, F22 71,393 vs 64,362 reviews/s (+10.92%, exact arm, same session)
+[speed0094 12-09 07:03:18] report exit 0 (0 = every F22 run present, 2 = some missing): C:/Users/jonat/workspace/wt/speed-0094/artifacts/diagnostics/speed-0094/speed0094-result.md
+[speed0094 12-09 07:03:18] final: SPEED0094 big: PASS, F22 16,263 vs 15,237 reviews/s (+6.73%, reference run of 2026-12-08, update log)
+[speed0094 12-09 07:03:18] final: SPEED0094 tiny: PASS, F22 71,393 vs 64,362 reviews/s (+10.92%, exact arm, same session)
+[speed0094 12-09 07:03:18] final: SPEED0094 small: PASS, F22 30,718 vs 28,175 reviews/s (+9.03%, exact arm, same session)
+[speed0094 12-09 07:03:18] GPU minutes used: 101 of 180
+[speed0094 12-09 07:03:18] SPEED0094 DONE
