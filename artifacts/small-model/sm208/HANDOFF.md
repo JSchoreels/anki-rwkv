@@ -8,6 +8,8 @@ Run trees (do not edit `scripts/`, `expertium/` or `rwkv/` of either while the l
 
 ## Status
 
+- **DONE (read out; STOP was the pending min-users check, not rerun by decision).** Verdict NO GO; see `RESULT.md`.
+
 - **RUNNING** since Tue 12-08 15:47:56 (WMI-launched bash PID 10920, commit `3c427bc5`). Nothing else was in the GPU queue at launch.
   - 15:48:10 trainer smoke of `sm208-big-z22` ok (2 updates, 1,024 reviews, 11.2 s).
   - 15:48:10 G1 training of `sm208-big-ctlcheck` started (queue ticket 002370); its first update equals SM187's (same loss 1.0368626117706299, gradient norm, labels, learning rate). The scorer smoke follows G1 (about 16:30).
