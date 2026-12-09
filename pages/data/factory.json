@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09T16:09:14+01:00",
- "updated": "2026-12-09 16:09",
- "material": "0075d224df387e67",
- "summary": "idle, finished 002441",
+ "generated_at": "2026-12-09T16:36:18+01:00",
+ "updated": "2026-12-09 16:36",
+ "material": "9cb3aa704c4578e9",
+ "summary": "running 002445, finished 002444",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Small session-teacher + curve-weighted extra pass (SM210): train sm210-th-t187-p1",
+   "id": "002445-sm210",
+   "kind": "gpu-train",
+   "decides": "",
+   "why": "",
+   "job": "Small session-teacher + curve-weighted extra pass (SM210): train sm210-th-t187-p1",
+   "linked": false,
+   "track": "small model",
+   "ticket": "002445-sm210",
+   "started": "16:35",
+   "elapsed": "0:01",
+   "progress": null,
+   "eta": "~22:35"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -674,6 +690,33 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002444-sm210",
+   "id": "",
+   "what": "Small session-teacher + curve-weighted extra pass (SM210): G1: SM195 th-ctl&#x27;s extra pass rerun on its first 1000 users (stock path, seed 2025)",
+   "ended": "16:35",
+   "date": "12-09",
+   "exit": 0,
+   "ran": "0:08"
+  },
+  {
+   "ticket": "002443-sm210",
+   "id": "",
+   "what": "Small session-teacher + curve-weighted extra pass (SM210): GPU smoke (curve weight 2 extra pass on the longest gate user; committed rows of SM195 th-ctl and SM185 reproduced)",
+   "ended": "16:26",
+   "date": "12-09",
+   "exit": 0,
+   "ran": "0:01"
+  },
+  {
+   "ticket": "002442-sm210",
+   "id": "",
+   "what": "Small session-teacher + curve-weighted extra pass (SM210): trainer smoke of sm210-th-t187-p1 (2 users x 512 reviews, scratch copy)",
+   "ended": "16:25",
+   "date": "12-09",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
    "ticket": "002441-sm209",
    "id": "SM209",
    "what": "Curve-weighted extra pass (SM209): scoring c2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8",
@@ -699,33 +742,6 @@
    "date": "12-09",
    "exit": 0,
    "ran": "0:14"
-  },
-  {
-   "ticket": "002438-sm209",
-   "id": "SM209",
-   "what": "Curve-weighted extra pass (SM209): scoring c2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
-   "ended": "15:35",
-   "date": "12-09",
-   "exit": 0,
-   "ran": "0:10"
-  },
-  {
-   "ticket": "002437-sm209",
-   "id": "SM209",
-   "what": "Curve-weighted extra pass (SM209): train sm209-c2 (extra pass: SM197 tth&#x27;s recipe, loss both, curve weight 2, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)",
-   "ended": "15:25",
-   "date": "12-09",
-   "exit": 0,
-   "ran": "0:45"
-  },
-  {
-   "ticket": "002436-sm209",
-   "id": "SM209",
-   "what": "Curve-weighted extra pass (SM209): scoring x1-s2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8",
-   "ended": "14:40",
-   "date": "12-09",
-   "exit": 0,
-   "ran": "0:13"
   }
  ],
  "plan": [
@@ -743,6 +759,17 @@
    "exit": 0,
    "started": "20:27",
    "ended_at": "2026-12-06T21:05:11+01:00"
+  },
+  {
+   "id": "SM210",
+   "track": "accuracy",
+   "kind": "gpu",
+   "minutes": 810,
+   "what": "Small session-teacher cool-down + curve-weighted extra pass (SM210), the Small version of the SM209 go: the Small two-head with session inputs cooled down as SM185 but with Big with session inputs (SM187) as the teacher, then the next family&rsquo;s extra pass with the curve loss weighted twice; one seed, against the next-family Small two-head (SM185 + the extra pass); sets 732 REF, 732 F6 (Small&rsquo;s shipped format) and decisive REF",
+   "when": "Started 16:25 Wed 12-09; done about 05:45 to 06:30 Thu 12-10 (cap 14 hours)",
+   "decides": "Whether the Small two-head gets the same instant gain as Tiny (SM209); if so Tiny and Small go to the fork together",
+   "state": "planned",
+   "started_at": "2026-12-09T16:25+01:00"
   },
   {
    "id": "SM209",
