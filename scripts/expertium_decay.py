@@ -111,7 +111,9 @@ def run(out):
     get_result.get_benchmark_info = readonly_benchmark_info
     case = decay["options"]
     torch._C._set_graph_executor_optimize(bool(case.get("jit_optimize", False)))
-    torch.use_deterministic_algorithms(not case.get("nondeterministic", False), warn_only=False)
+    # F22 default since 12-09 (D-1209-04): PyTorch's deterministic mode is off unless the options set
+    # "nondeterministic": false. SPEED0093/SPEED0094 showed bit-identical weights and 7-11% faster training.
+    torch.use_deterministic_algorithms(not case.get("nondeterministic", True), warn_only=False)
     torch.utils.deterministic.fill_uninitialized_memory = not case.get("skip_uninitialized_fill", False)
     gpu_batch1.TRACKS = {decay["track"]: case}
     gpu_r01_training.SourceWatch = R01SourceWatch

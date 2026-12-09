@@ -13,6 +13,21 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1209-04 - F22 becomes the default training mode (You)
+
+- **Decision:** Jonathan, 12-09 evening: "F22 ok". `scripts/expertium_decay.py` now calls
+  `torch.use_deterministic_algorithms(not case.get("nondeterministic", True))`, so training runs without PyTorch's
+  deterministic mode unless the options set `"nondeterministic": false`.
+- **Evidence:** SPEED0093 (D-1209 short log) and SPEED0094 (D-1209-02): bit-identical updates and weights on Big
+  (400 users), Tiny (1,200) and Small (400); Tiny +10.9%, Small +9.0%, Big +6.7% reviews/s. 8k 10-epoch: Tiny 25.1 h to
+  22.6 h, Small 57.4 h to 52.6 h.
+- **Scope:** the cool-down / epoch trainer only. Scorers (`scripts/accuracy_eval.py`) and GPU check scripts keep
+  deterministic mode. Run trees pick the change up only when they merge main between tickets; SM210 (running in
+  `wt/sm179-run`) is unchanged.
+- **Not covered:** one run per model on this GPU and PyTorch 2.9.1; a future G1 matched-control check that fails
+  bit-for-bit should first be rerun with `"nondeterministic": false`.
+- **Undo:** set the default back to `False` in that line.
+
 ### D-1209-03 - SM209: the session-teacher Tiny two-head with a curve-weighted extra pass is a go (Agent)
 
 - **Finding (two seeds, mean; control = SM197's extra pass retrained in this run, G1 near: first difference at 600
