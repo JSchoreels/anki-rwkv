@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-09T21:25:29+01:00",
- "updated": "2026-12-09 21:25",
- "material": "5ffd9a05f669c41e",
+ "generated_at": "2026-12-09T21:38:48+01:00",
+ "updated": "2026-12-09 21:38",
+ "material": "9863e750237b01e9",
  "summary": "running 002445",
  "headline": [
   {
@@ -515,7 +515,7 @@
    "track": "accuracy",
    "ticket": "002445-sm210",
    "started": "16:35",
-   "elapsed": "4:50",
+   "elapsed": "5:03",
    "progress": null,
    "eta": "~22:35"
   }
@@ -766,10 +766,11 @@
    "kind": "cpu",
    "minutes": 60,
    "what": "interp() upper clamp check (SM212), for outside PR #4: the curve lookup clamped at its top knot (about 41.8 years), ported by hand and compared with today&rsquo;s code on a dense grid of intervals for all four model classes; real-data exposure and other shipped copies of the same lookup",
-   "when": "Started about 21:00 Wed 12-09 (CPU)",
+   "when": "Ran about 21:00 to 21:45 Wed 12-09 (CPU): bit-identical, 0% effect on scores",
    "decides": "Whether the guard is bit-identical and worth merging (the user decides on the PR)",
-   "state": "planned",
-   "started_at": "2026-12-09T21:00+01:00"
+   "state": "done",
+   "started_at": "2026-12-09T21:00+01:00",
+   "ended_at": "2026-12-09T21:45+01:00"
   },
   {
    "id": "SM211",
@@ -4518,6 +4519,26 @@
   }
  ],
  "results": [
+  {
+   "date": "12-09",
+   "kind": "cpu",
+   "id": "SM212",
+   "track": "accuracy",
+   "name": "interp() upper clamp check (SM212), for outside PR #4: the curve lookup clamped at its top knot (41.79 years), ported by hand and compared with today&rsquo;s code",
+   "eval": "CPU; about 22,000 intervals per class, four model classes, eager and TorchScript; longest real interval in the dataset",
+   "fork": "Nothing changed (PR not merged; the user decides)",
+   "takeaway": "<strong>A safe crash guard with no accuracy effect.</strong> Bit-identical on every in-range interval for all four classes; above the top knot, +inf and NaN the old code raised and the new one returns the top-knot value (NaN for NaN). The longest real interval is 12.5 years on the 732 pool and 19.6 years over all 10,000 users, so 0% effect on every score. Merging needs the provenance hash pins updated; the packaged NumPy reference has the same unguarded lookup; the Anki runtime has none.",
+   "inputs": "show-time",
+   "started_at": "2026-12-09T21:00+01:00",
+   "ended_at": "2026-12-09T21:45+01:00",
+   "detail": {
+    "verdict": "Bit-identical; robustness only. Branch sm212 (b7a2d9a3). Results posted on PR #4.",
+    "notes": [
+     "Old code: IndexError (eager) or RuntimeError (TorchScript) above the top knot; on CUDA a device-side assert.",
+     "Same unguarded lookup in release/package/*/reference/small_model_numpy.py and small_model_recurrent.py."
+    ]
+   }
+  },
   {
    "date": "12-09",
    "kind": "gpu",
