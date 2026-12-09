@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-09
 
+- **Agent** - Speed checks 0093 (asked by you 12-08): turning off PyTorch's deterministic mode (F22) is 9-11% faster
+  with bit-identical weights on Tiny and Small; TF32 no gain; BF16 autocast not runnable; CUDA Graphs (F05) not
+  runnable as built. F22 becomes the default only after a longer exactness check (proposed, yours to confirm).
+
 - **Agent** - Big without the review type (SM208): no go. Big pays about +0.05% instant (CI clear of the +0.02% bar on
   every set) and +0.03 to +0.08% curve for ignoring it, so Big keeps reading it. Not rerun for the one missing user:
   the decided cells already fail. Whether app consistency is worth +0.05% on Big is yours to decide.

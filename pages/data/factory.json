@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09T01:20:29+01:00",
- "updated": "2026-12-09 01:20",
- "material": "23910c5995fafeae",
- "summary": "idle, finished 002380",
+ "generated_at": "2026-12-09T03:00:06+01:00",
+ "updated": "2026-12-09 03:00",
+ "material": "75ff5d2a297c6bef",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -750,9 +750,10 @@
    "kind": "gpu",
    "minutes": 200,
    "what": "Speed checks 0093 (precision screen + F22, production cool-down path), asked by the user 12-08: on the training we run now (six-layer Tiny with session inputs, then Small), 100-user cool-downs timed against the exact path: TF32 matmuls, BF16 autocast for the output heads and loss (the trunk already runs in BF16), and the non-deterministic mode (F22, +46% on the older speed path). Report only: speed, power, memory and loss in %; nothing changes by default. CUDA Graphs (F05) cannot be validated as implemented: today&rsquo;s trainer refuses it, and history shapes never repeat (717 distinct shapes in 717 updates)",
-   "when": "Prepared on CPU 12-08; waits for SM208, then about 3.5 hours (cap 6 hours): about 03:00 to 06:30 Wed 12-09 (later if SM208 runs a second seed)",
+   "when": "Ran 01:20 to 02:54 Wed 12-09 (91 GPU minutes): F22 about 10% faster with identical weights; TF32 no gain; autocast not runnable",
    "decides": "Whether a tolerance-based (not bit-exact) training track would buy enough speed to be worth its cost in proofs; the user decides",
-   "state": "planned"
+   "state": "done",
+   "started_at": "2026-12-09T01:20+01:00"
   },
   {
    "id": "SM208",
@@ -4440,6 +4441,61 @@
   }
  ],
  "results": [
+  {
+   "date": "12-09",
+   "kind": "gpu",
+   "id": "SPEED0093",
+   "track": "speed",
+   "name": "Speed checks 0093 (precision screen + F22, production cool-down path): 100-user cool-downs of the six-layer Tiny and the Small with session inputs, timed against the exact path: TF32 matmuls, BF16 autocast, and the ordinary (non-deterministic) execution mode (F22)",
+   "eval": "GPU, 91 minutes; R01 replicated timing blocks (6 Tiny, 4 Small), same start weights, optimizer state and teacher targets; quick held-out on 150 users of the 732 set",
+   "fork": "Nothing changed (report only)",
+   "takeaway": "<strong>One free speed-up: turning off PyTorch&rsquo;s deterministic mode (F22) trains 10.7% faster on Tiny and 8.6% faster on Small, with bit-identical weights.</strong> Our own kernels are already exact, so the mode only added overhead. TF32 gives nothing (the trunk already runs in BF16; only the heads and loss were FP32), and BF16 autocast fails with the compiled carried-state layer. CUDA Graphs (F05) cannot work as implemented: no two batches share a shape (717 shapes in 717 updates). Power stays about 90 W in every arm. Next: a longer exactness check before F22 becomes the default.",
+   "inputs": "show-time",
+   "started_at": "2026-12-09T01:20+01:00",
+   "ended_at": "2026-12-09T02:54+01:00",
+   "gpu_minutes": 91,
+   "detail": {
+    "verdict": "F22 candidate default; TF32 and autocast no. Branch speed-0093 (RESULT.md 8507ead0).",
+    "table": {
+     "head": [
+      "Arm",
+      "Tiny reviews/s (change [95% CI])",
+      "Small reviews/s (change [95% CI])",
+      "Weights vs exact"
+     ],
+     "rows": [
+      [
+       "Exact control",
+       "59,838",
+       "27,734",
+       "&ndash;"
+      ],
+      [
+       "TF32 allowed",
+       "59,798 (&minus;0.02% [&minus;0.53, +0.50])",
+       "27,796 (+0.19% [&minus;0.19, +0.56])",
+       "differ from update 1; held-out &plusmn;0.001%"
+      ],
+      [
+       "BF16 autocast",
+       "failed at smoke",
+       "failed at smoke",
+       "&ndash;"
+      ],
+      [
+       "Deterministic mode off (F22)",
+       "65,739 (+10.67% [+10.24, +11.10])",
+       "30,039 (+8.61% [+8.26, +8.96])",
+       "identical"
+      ]
+     ]
+    },
+    "notes": [
+     "8k 10-epoch ETA with F22: Tiny 27.0 h to 24.6 h, Small 58.3 h to 53.8 h.",
+     "Control runs reproduced the recorded run&rsquo;s first 251 updates exactly; every replica had one weight hash."
+    ]
+   }
+  },
   {
    "date": "12-09",
    "kind": "gpu",
