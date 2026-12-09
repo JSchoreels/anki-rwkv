@@ -1,0 +1,15 @@
+rows 220,486, users 30
+[knots] cur32    : rows with an upward step 0 (0.000%), upward steps 0, largest rise 0.0000 logits
+[knots] expm1_32 : rows with an upward step 0 (0.000%), upward steps 0, largest rise 0.0000 logits
+[knots] f64      : rows with an upward step 0 (0.000%), upward steps 0, largest rise 0.0000 logits
+[fork grid, 3,000 rows] fork f32 p: rows with an upward step 0, steps 0, largest rise 0.00e+00
+   target 0.7: intervals differing f32 fork vs f64 0 / 3000
+   target 0.8: intervals differing f32 fork vs f64 2 / 3000
+   target 0.85: intervals differing f32 fork vs f64 1 / 3000
+   target 0.9: intervals differing f32 fork vs f64 1 / 3000
+   target 0.95: intervals differing f32 fork vs f64 0 / 3000
+   target 0.97: intervals differing f32 fork vs f64 1 / 3000
+[full curve, dense grid 1 s .. 100 y, 3,000 rows] rows that bend upward 1,602 (53.4%); largest rise 0.111 logits
+   target 0.8: rows crossing it more than once (ambiguous interval) 40 (1.3%); interval full / base-only: median 1.000, 10th 0.780, 90th 1.140
+   target 0.9: rows crossing it more than once (ambiguous interval) 32 (1.1%); interval full / base-only: median 1.000, 10th 0.792, 90th 1.157
+residual (ahead logits) RMS 0.11787977069616318 max |a| 3.7909553050994873
