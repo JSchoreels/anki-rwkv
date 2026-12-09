@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09T16:36:18+01:00",
+ "generated_at": "2026-12-09T16:36:32+01:00",
  "updated": "2026-12-09 16:36",
- "material": "9cb3aa704c4578e9",
- "summary": "running 002445, finished 002444",
+ "material": "3495bf09d0323d3f",
+ "summary": "running 002445",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,14 +505,14 @@
  },
  "now": [
   {
-   "what": "Small session-teacher + curve-weighted extra pass (SM210): train sm210-th-t187-p1",
-   "id": "002445-sm210",
-   "kind": "gpu-train",
-   "decides": "",
+   "what": "Small session-teacher cool-down + curve-weighted extra pass (SM210), the Small version of the SM209 go: the Small two-head with session inputs cooled down as SM185 but with Big with session inputs (SM187) as the teacher, then the next family&rsquo;s extra pass with the curve loss weighted twice; one seed, against the next-family Small two-head (SM185 + the extra pass); sets 732 REF, 732 F6 (Small&rsquo;s shipped format) and decisive REF",
+   "id": "SM210, ticket 002445",
+   "kind": "gpu",
+   "decides": "Whether the Small two-head gets the same instant gain as Tiny (SM209); if so Tiny and Small go to the fork together",
    "why": "",
    "job": "Small session-teacher + curve-weighted extra pass (SM210): train sm210-th-t187-p1",
-   "linked": false,
-   "track": "small model",
+   "linked": true,
+   "track": "accuracy",
    "ticket": "002445-sm210",
    "started": "16:35",
    "elapsed": "0:01",
@@ -691,7 +691,7 @@
  "recent": [
   {
    "ticket": "002444-sm210",
-   "id": "",
+   "id": "SM210",
    "what": "Small session-teacher + curve-weighted extra pass (SM210): G1: SM195 th-ctl&#x27;s extra pass rerun on its first 1000 users (stock path, seed 2025)",
    "ended": "16:35",
    "date": "12-09",
@@ -700,7 +700,7 @@
   },
   {
    "ticket": "002443-sm210",
-   "id": "",
+   "id": "SM210",
    "what": "Small session-teacher + curve-weighted extra pass (SM210): GPU smoke (curve weight 2 extra pass on the longest gate user; committed rows of SM195 th-ctl and SM185 reproduced)",
    "ended": "16:26",
    "date": "12-09",
@@ -709,7 +709,7 @@
   },
   {
    "ticket": "002442-sm210",
-   "id": "",
+   "id": "SM210",
    "what": "Small session-teacher + curve-weighted extra pass (SM210): trainer smoke of sm210-th-t187-p1 (2 users x 512 reviews, scratch copy)",
    "ended": "16:25",
    "date": "12-09",
@@ -768,8 +768,11 @@
    "what": "Small session-teacher cool-down + curve-weighted extra pass (SM210), the Small version of the SM209 go: the Small two-head with session inputs cooled down as SM185 but with Big with session inputs (SM187) as the teacher, then the next family&rsquo;s extra pass with the curve loss weighted twice; one seed, against the next-family Small two-head (SM185 + the extra pass); sets 732 REF, 732 F6 (Small&rsquo;s shipped format) and decisive REF",
    "when": "Started 16:25 Wed 12-09; done about 05:45 to 06:30 Thu 12-10 (cap 14 hours)",
    "decides": "Whether the Small two-head gets the same instant gain as Tiny (SM209); if so Tiny and Small go to the fork together",
-   "state": "planned",
-   "started_at": "2026-12-09T16:25+01:00"
+   "state": "running",
+   "started_at": "2026-12-09T16:25:01+01:00",
+   "started": "16:35",
+   "ticket": "002445-sm210",
+   "ends_at": "2026-12-10T05:55:01+01:00"
   },
   {
    "id": "SM209",
