@@ -1,0 +1,518 @@
+{
+ "control": "sth",
+ "control_name": "next-family Small two-head: Small two-head with session inputs (SM185) + SM197's extra pass (SM195 th-ctl, SM197 key sth)",
+ "gain_bar": -0.02,
+ "other_head_limit": [
+  0.02,
+  0.05
+ ],
+ "stop_rule_bar": -0.05,
+ "rule_sets": [
+  "732_ref",
+  "732_f6",
+  "decisive_ref"
+ ],
+ "g1": {
+  "verdict": "near",
+  "users_compared": 1000,
+  "log_lines": [
+   10,
+   10
+  ],
+  "lines_identical": 8,
+  "structure_equal": true,
+  "max_abs_dev": {
+   "A": 0.0,
+   "B": 1.0000000000010001e-05
+  },
+  "tolerance": {
+   "A": 0.001,
+   "B": 0.005
+  },
+  "partial": true,
+  "reference": "C:\\Users\\jonat\\workspace\\wt\\sm195\\artifacts\\small-model\\sm195\\gpu\\train-sm195-th-ctl.out",
+  "first_diff": {
+   "got": {
+    "phase": "B",
+    "users": 700,
+    "steps": 350,
+    "reviews_per_second": 67075,
+    "ce": 0.49906,
+    "curve": 0.29358,
+    "peak_allocated_mib": 7338,
+    "lr": [
+     0.0007470430129929293,
+     0.00018676075324823232,
+     0.00013944802909201344
+    ]
+   },
+   "ref": {
+    "phase": "B",
+    "users": 700,
+    "steps": 350,
+    "reviews_per_second": 64564,
+    "ce": 0.49907,
+    "curve": 0.29358,
+    "peak_allocated_mib": 7338,
+    "lr": [
+     0.0007470430129929293,
+     0.00018676075324823232,
+     0.00013944802909201344
+    ]
+   }
+  },
+  "control_rows": "sth (SM195 th-ctl committed rows) either way: a partial rerun is not scored"
+ },
+ "rule": {
+  "x2": {
+   "arm": "Small two-head cooled down with the session-aware teacher Big with session inputs (SM187) + SM197's extra pass with curve weight 2 (SM210 arm X2, one seed)",
+   "control": "next-family Small two-head: Small two-head with session inputs (SM185) + SM197's extra pass (SM195 th-ctl, SM197 key sth)",
+   "verdict": "NO GO (instant gains, curve worse than the limit)",
+   "detail": {
+    "gain": {
+     "instant": {
+      "732_ref": true,
+      "732_f6": true,
+      "decisive_ref": true
+     },
+     "curve": {
+      "732_ref": false,
+      "732_f6": false,
+      "decisive_ref": true
+     }
+    },
+    "no_worse": {
+     "instant": {
+      "732_ref": true,
+      "732_f6": true,
+      "decisive_ref": true
+     },
+     "curve": {
+      "732_ref": false,
+      "732_f6": false,
+      "decisive_ref": true
+     }
+    }
+   },
+   "sets": {
+    "732_ref": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.0374,
+      "ci": [
+       -0.055,
+       -0.0212
+      ],
+      "arm_logloss": 0.276528,
+      "control_logloss": 0.276632,
+      "users_better": 361,
+      "users_worse": 361,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0235,
+      "ci": [
+       -0.0062,
+       0.0646
+      ],
+      "arm_logloss": 0.301895,
+      "control_logloss": 0.301824,
+      "users_better": 351,
+      "users_worse": 369,
+      "answers_128_plus": null
+     }
+    },
+    "732_f6": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.0388,
+      "ci": [
+       -0.0567,
+       -0.0225
+      ],
+      "arm_logloss": 0.276684,
+      "control_logloss": 0.276792,
+      "users_better": 376,
+      "users_worse": 346,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0224,
+      "ci": [
+       -0.0099,
+       0.067
+      ],
+      "arm_logloss": 0.301994,
+      "control_logloss": 0.301926,
+      "users_better": 357,
+      "users_worse": 362,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 1,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.0366,
+      "ci": [
+       -0.0706,
+       -0.013
+      ],
+      "arm_logloss": 0.277702,
+      "control_logloss": 0.277803,
+      "users_better": 376,
+      "users_worse": 385,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.02,
+      "ci": [
+       -0.0378,
+       -0.005
+      ],
+      "arm_logloss": 0.301995,
+      "control_logloss": 0.302056,
+      "users_better": 364,
+      "users_worse": 396,
+      "answers_128_plus": null
+     }
+    }
+   }
+  }
+ },
+ "report_only": {
+  "x2_vs_sm185th": {
+   "arm": "Small two-head cooled down with the session-aware teacher Big with session inputs (SM187) + SM197's extra pass with curve weight 2 (SM210 arm X2, one seed)",
+   "control": "Small two-head with session inputs (SM185), teacher the show-time big model (SM91s2)",
+   "sets": {
+    "732_ref": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.2044,
+      "ci": [
+       -0.2596,
+       -0.1563
+      ],
+      "arm_logloss": 0.276528,
+      "control_logloss": 0.277095,
+      "users_better": 508,
+      "users_worse": 214,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0053,
+      "ci": [
+       -0.046,
+       0.087
+      ],
+      "arm_logloss": 0.301895,
+      "control_logloss": 0.301879,
+      "users_better": 392,
+      "users_worse": 331,
+      "answers_128_plus": null
+     }
+    },
+    "732_f6": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.2032,
+      "ci": [
+       -0.2581,
+       -0.1558
+      ],
+      "arm_logloss": 0.276684,
+      "control_logloss": 0.277248,
+      "users_better": 524,
+      "users_worse": 197,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": 0.0027,
+      "ci": [
+       -0.0503,
+       0.0851
+      ],
+      "arm_logloss": 0.301994,
+      "control_logloss": 0.301986,
+      "users_better": 394,
+      "users_worse": 329,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 1,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.1921,
+      "ci": [
+       -0.2658,
+       -0.1397
+      ],
+      "arm_logloss": 0.277702,
+      "control_logloss": 0.278236,
+      "users_better": 555,
+      "users_worse": 205,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.0275,
+      "ci": [
+       -0.0536,
+       -0.0047
+      ],
+      "arm_logloss": 0.301995,
+      "control_logloss": 0.302078,
+      "users_better": 418,
+      "users_worse": 343,
+      "answers_128_plus": null
+     }
+    }
+   }
+  },
+  "sth_vs_sm185th": {
+   "arm": "next-family Small two-head: Small two-head with session inputs (SM185) + SM197's extra pass (SM195 th-ctl, SM197 key sth)",
+   "control": "Small two-head with session inputs (SM185), teacher the show-time big model (SM91s2)",
+   "sets": {
+    "732_ref": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.1671,
+      "ci": [
+       -0.2064,
+       -0.1329
+      ],
+      "arm_logloss": 0.276632,
+      "control_logloss": 0.277095,
+      "users_better": 555,
+      "users_worse": 166,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.0183,
+      "ci": [
+       -0.0597,
+       0.0299
+      ],
+      "arm_logloss": 0.301824,
+      "control_logloss": 0.301879,
+      "users_better": 408,
+      "users_worse": 315,
+      "answers_128_plus": null
+     }
+    },
+    "732_f6": {
+     "seeds": 1,
+     "rule_users": 723,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.1645,
+      "ci": [
+       -0.2037,
+       -0.1299
+      ],
+      "arm_logloss": 0.276792,
+      "control_logloss": 0.277248,
+      "users_better": 550,
+      "users_worse": 173,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.0197,
+      "ci": [
+       -0.0609,
+       0.0263
+      ],
+      "arm_logloss": 0.301926,
+      "control_logloss": 0.301986,
+      "users_better": 420,
+      "users_worse": 302,
+      "answers_128_plus": null
+     }
+    },
+    "decisive_ref": {
+     "seeds": 1,
+     "rule_users": 761,
+     "nonfinite_users": [],
+     "pending": false,
+     "instant": {
+      "pct": -0.1555,
+      "ci": [
+       -0.1971,
+       -0.1232
+      ],
+      "arm_logloss": 0.277803,
+      "control_logloss": 0.278236,
+      "users_better": 618,
+      "users_worse": 140,
+      "answers_128_plus": null
+     },
+     "curve": {
+      "pct": -0.0076,
+      "ci": [
+       -0.025,
+       0.0098
+      ],
+      "arm_logloss": 0.302056,
+      "control_logloss": 0.302078,
+      "users_better": 411,
+      "users_worse": 350,
+      "answers_128_plus": null
+     }
+    }
+   }
+  }
+ },
+ "format_cost_f6_vs_ref": {
+  "x2": {
+   "instant": {
+    "pct": 0.0565,
+    "ci": [
+     0.0511,
+     0.062
+    ],
+    "arm_logloss": 0.276684,
+    "control_logloss": 0.276528,
+    "users_better": 139,
+    "users_worse": 582,
+    "answers_128_plus": null
+   },
+   "curve": {
+    "pct": 0.0327,
+    "ci": [
+     0.0241,
+     0.0404
+    ],
+    "arm_logloss": 0.301994,
+    "control_logloss": 0.301895,
+    "users_better": 252,
+    "users_worse": 470,
+    "answers_128_plus": null
+   }
+  },
+  "sth": {
+   "instant": {
+    "pct": 0.0579,
+    "ci": [
+     0.0524,
+     0.0635
+    ],
+    "arm_logloss": 0.276792,
+    "control_logloss": 0.276632,
+    "users_better": 137,
+    "users_worse": 584,
+    "answers_128_plus": null
+   },
+   "curve": {
+    "pct": 0.0338,
+    "ci": [
+     0.0253,
+     0.0414
+    ],
+    "arm_logloss": 0.301926,
+    "control_logloss": 0.301824,
+    "users_better": 240,
+    "users_worse": 479,
+    "answers_128_plus": null
+   }
+  },
+  "sm185th": {
+   "instant": {
+    "pct": 0.0552,
+    "ci": [
+     0.05,
+     0.0605
+    ],
+    "arm_logloss": 0.277248,
+    "control_logloss": 0.277095,
+    "users_better": 138,
+    "users_worse": 583,
+    "answers_128_plus": null
+   },
+   "curve": {
+    "pct": 0.0353,
+    "ci": [
+     0.0273,
+     0.0427
+    ],
+    "arm_logloss": 0.301986,
+    "control_logloss": 0.301879,
+    "users_better": 216,
+    "users_worse": 506,
+    "answers_128_plus": null
+   }
+  }
+ },
+ "training": {
+  "cool-down p1": {
+   "status": "complete",
+   "reviews": 581942724,
+   "minutes": 339.3,
+   "reviews_per_second": 28583,
+   "peak_allocated_mib": 7442,
+   "teacher_sha256": "88d288300a873cfd0efdcbdf780615e1a55d15abeece4d112c99a7e530ea828e",
+   "replay": "C:\\Users\\jonat\\workspace\\anki-rwkv\\artifacts\\cache\\kd-replay\\sm187-big-ses-showtime-final8k-neighbour-e2s",
+   "speed_ratio_vs_sm185": 0.9933
+  },
+  "cool-down p2": {
+   "status": "complete",
+   "reviews": 581942724,
+   "minutes": 338.8,
+   "reviews_per_second": 28631,
+   "peak_allocated_mib": 7454,
+   "teacher_sha256": "88d288300a873cfd0efdcbdf780615e1a55d15abeece4d112c99a7e530ea828e",
+   "replay": "C:\\Users\\jonat\\workspace\\anki-rwkv\\artifacts\\cache\\kd-replay\\sm187-big-ses-showtime-final8k-neighbour-e2s",
+   "speed_ratio_vs_sm185": 0.9982
+  },
+  "extra pass x2": {
+   "status": "complete",
+   "users": 5500,
+   "steps": 2750,
+   "reviews": 150546886,
+   "training_seconds": 3900.6,
+   "reviews_per_second": 38596,
+   "peak_allocated_mib": 8119,
+   "master_sha256": "1fc63ac4cecda5bd9584b4a169ab82e4381cfc9ff4f2077513af591354473b43",
+   "base_sha256": "07ff1335aa9c690494d1829fef5e55ffdf1f5989cfc205375074f209aca554d3",
+   "curve_loss_weight": 2.0,
+   "speed_ratio_vs_sm195_th_ctl": 1.0461
+  },
+  "sm195_th_ctl_reference": {
+   "training_seconds": 4080.5,
+   "reviews_per_second": 36894,
+   "peak_allocated_mib": 8119
+  },
+  "sm185_reference": {
+   "p1": {
+    "minutes": 337.0,
+    "reviews_per_second": 28777,
+    "peak_allocated_mib": 7442
+   },
+   "p2": {
+    "minutes": 338.1,
+    "reviews_per_second": 28684,
+    "peak_allocated_mib": 7454
+   }
+  }
+ },
+ "gpu_minutes": 800.2
+}

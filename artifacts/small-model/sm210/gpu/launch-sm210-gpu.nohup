@@ -1,0 +1,24 @@
+[sm210 12-09 16:24:59] launch (DRYRUN=0, BUDGET_TOTAL=840)
+[sm210 12-09 16:25:00] commit 255c454a, run trees cd220759 / 7b7a86c7, GPU minutes so far 0, budget 840
+[sm210 12-09 16:25:20] trainer smoke sm210-th-t187-p1: {"smoke": "sm210-th-t187-p1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 17.7}
+[sm210 12-09 16:26:25] smoke: [sm210 12-09 16:26:25] exit 0: GPU smoke (curve weight 2 extra pass on the longest gate user; committed rows of SM195 th-ctl and SM185 reproduced)
+[sm210 12-09 16:35:11] G1 control reproduction: near (G1=near {"lines_identical": 8, "log_lines": [10, 10], "max_abs_dev": {"A": 0.0, "B": 1.0000000000010001e-05}})
+[sm210 12-09 16:35:11] rule control: sth (committed SM195 th-ctl rows)
+[sm210 12-09 16:35:11] train: sm210-th-t187-p1 in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~360 min)
+[sm210 12-09 22:14:44] exit 0: train sm210-th-t187-p1
+[sm210 12-09 22:14:44] sm210-th-t187-p1 complete: 581,942,724 reviews, 339.3 min, 28,583 reviews/s, peak allocated 7,442 MiB, update offset end 596106, teacher sha256 88d288300a87, replay C:\Users\jonat\workspace\anki-rwkv\artifacts\cache\kd-replay\sm187-big-ses-showtime-final8k-neighbour-e2s
+[sm210 12-09 22:14:45] train: sm210-th-t187-p2 in C:/Users/jonat/workspace/wt/sm179-run (session inputs, expected ~360 min)
+[sm210 12-10 03:54:20] exit 0: train sm210-th-t187-p2
+[sm210 12-10 03:54:20] sm210-th-t187-p2 complete: 581,942,724 reviews, 338.8 min, 28,631 reviews/s, peak allocated 7,454 MiB, update offset end 618184, teacher sha256 88d288300a87, replay C:\Users\jonat\workspace\anki-rwkv\artifacts\cache\kd-replay\sm187-big-ses-showtime-final8k-neighbour-e2s
+[sm210 12-10 03:54:20] SM210 cool-down done; GPU minutes so far 689
+[sm210 12-10 04:59:29] sm210-x2 complete: {"status": "complete", "users": 5500, "steps": 2750, "reviews": 150546886, "training_seconds": 3900.6, "reviews_per_second": 38596, "peak_allocated_mib": 8119}
+[sm210 12-10 05:11:08] x2 w8+s8hx8 (732): 722 users scored (target 723)
+[sm210 12-10 05:11:41] x2 w8+s8hx8 (732): 723 users scored (target 723)
+[sm210 12-10 05:27:54] x2 w8+s8hx8 (decisive): 760 users scored (target 765)
+[sm210 12-10 05:28:33] x2 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm210 12-10 05:29:04] x2 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm210 12-10 05:44:52] x2 w8+lr2.16.4q6x8 (732): 722 users scored (target 723)
+[sm210 12-10 05:45:25] x2 w8+lr2.16.4q6x8 (732): 723 users scored (target 723)
+[sm210 12-10 05:45:27] report exit 0 (0 decided, 2 pending): **x2: Small two-head cooled down with the session-aware teacher Big with session inputs (SM187) + SM197's extra pass with curve weight 2 (SM210 arm X2, one seed) vs next-family Small two-head: Small two-head with session inputs (SM185) + SM197's extra pass (SM195 th-ctl, SM197 key sth): NO GO (instant gains, curve worse than the limit)** 
+[sm210 12-10 05:45:27] GPU minutes used: 800
+[sm210 12-10 05:45:27] SM210 DONE

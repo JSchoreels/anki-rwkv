@@ -8,15 +8,7 @@ Run trees (do not edit `scripts/`, `expertium/` or `rwkv/` of either while the l
 
 ## Status
 
-- **RUNNING** since Wed 12-09 16:24:59 (WMI-launched bash PID 4308, commit `255c454a`). The GPU queue was empty at launch.
-  - 16:25:20 trainer smoke of `sm210-th-t187-p1` passed (2 updates, reading the real SM187 targets).
-  - 16:26:25 GPU smoke passed (`gpu/check-gpu-sm210.json`):
-    - S1: the curve-weight-2 extra pass on user 6810 at 40,960 reviews peaked at 5,894 MiB, finite losses, weight 2.0 recorded;
-    - S2: the scorer reproduced the committed rows of SM195 th-ctl (REF and F6) and of SM185 (REF) exactly (max difference 0.0).
-  - 16:26:25-16:35:11 G1 (ticket 002444, 8.8 GPU minutes): SM195 th-ctl's extra pass rerun on its first 1,000 users. Verdict **near** (`gpu/check-ctl-sm210.json`): all 10 logged lines have the same phase, users, steps and learning rates; 8 of 10 are identical; phase A is identical; the first difference is at 700 users (loss 0.49906 vs 0.49907), max deviation 1e-5. Rule control: SM195 th-ctl's committed rows (`gpu/control` = `sth`). Speed at 1,000 users 53,575 reviews/s vs SM195's 51,963 (1.03x).
-  - 16:35:11 cool-down pass 1 `sm210-th-t187-p1` started (ticket 002445, expected about 338 min).
-- **CPU proofs:** `check-cpu-sm210.json` ALL OK (K0, K1, U1, K2, K3, K4, K5; 147 s).
-- **The arm:** X2 = Small two-head with session inputs, cooled down with the teacher Big with session inputs (SM187) on SM185's recipe (SM207 arm T for Small), then SM195 th-ctl's extra pass at curve weight 2. One seed. Control: the next-family Small two-head (SM195 th-ctl, SM197 key `sth`), committed rows.
+- **DONE** (`SM210 DONE`, Thu 12-10 05:45:27, 800.2 GPU minutes). Verdict **NO GO** (decided): instant gains about -0.037% on all three sets, curve +0.0235% [-0.0062, +0.0646] on 732 REF and +0.0224% on 732 F6 (over the +0.02% limit); decisive curve -0.0200%. G1 near; control `sth` (committed rows). See `RESULT.md`. Read-out committed and pushed on branch `sm210`.
 
 ## Log and outputs
 
