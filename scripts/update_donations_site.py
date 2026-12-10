@@ -1,6 +1,6 @@
 """Refresh the data campaign page from the donation folders and push it (run by scripts/donations_watcher.py).
 
-Steps: fast-forward main, refresh incrementally (publish_donations_page.py: reads only new files, adds history points
+Steps: fast-forward main, refresh the consents copy (scripts/refresh_consents.py, at most hourly), refresh incrementally (publish_donations_page.py: reads only new files, adds history points
 when 5+ new donors arrived), then commit ONLY pages/data/donations.json and donations-history.json if they changed,
 merge origin/main and push. A stats commit left unpushed by an earlier failure is pushed too. Prints one line.
 
@@ -65,7 +65,14 @@ def _main():
         git("fetch", "-q")
         git("merge", "-q", "--ff-only", "origin/main", check=False)
         force = [a for a in sys.argv[1:] if a in ("--force", "--rebuild-history")]
-        pub = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "publish_donations_page.py"), *force], cwd=REPO,
+        # the Worker's consents (read-only SELECT, at most hourly; a failure keeps the last file): the page's dataset
+        # milestones follow them without waiting for a new history point
+        try:
+            subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "refresh_consents.py")], cwd=REPO,
+                           capture_output=True, text=True, encoding="utf-8", timeout=300)
+        except Exception:  # noqa: BLE001 - never blocks the refresh
+            pass
+        pub =subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "publish_donations_page.py"), *force], cwd=REPO,
                              capture_output=True, text=True, encoding="utf-8")
         if pub.returncode:
             print("FAIL: publish_donations_page.py: " + (pub.stderr or pub.stdout).strip()[-300:])
