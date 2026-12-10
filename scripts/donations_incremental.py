@@ -20,8 +20,9 @@ A file that cannot be read is retried; after ERROR_AFTER_S (15 min) it is counte
 run counts it. A file changed in place (a Fushi donor's newer export) keeps its old review ids as a "ghost" so the
 reviews it already had keep their first upload time; a file that disappears (withdrawn) is purged from the cache.
 
-History by upload time: each file has an arrival time: the local creation time for the campaign folder (Dropbox
-creates the file when the upload lands), the upload time from the Fushi feed state (_fushi_batches.json, version
+History by upload time: each file has an arrival time: for the campaign folder, the upload time in the Worker's
+canonical file name (anki-<donor ID>-<YYYY-MM-DDTHH-MM-SS.mmmZ>.<ext>; Dropbox can sync a file to this PC hours
+later, e.g. while the PC is off), else the local creation time; the upload time from the Fushi feed state (_fushi_batches.json, version
 "<ms epoch>-<size>") for Fushi, and the first day for the one-off LMSherlock and Expertium shares. A review belongs to
 the earliest-arriving file holding it (a later duplicate adds only what is new), a donor counts from its first file
 with reviews. Privacy: the page only ever shows points on a BIN_MS grid (15 minutes) that each add at least
@@ -159,6 +160,21 @@ def fushi_upload_ms(folder):
     return out
 
 
+WORKER_NAME_TIME = re.compile(r"^anki-.+-(\d{4}-\d{2}-\d{2})T(\d{2})-(\d{2})-(\d{2})\.(\d{3})Z\.[A-Za-z0-9]+$")
+
+
+def worker_upload_ms(name):
+    """Upload time (ms, UTC) from the Worker's canonical file name, or None (renamed or other files)."""
+    m = WORKER_NAME_TIME.match(name)
+    if not m:
+        return None
+    try:
+        t = datetime.strptime(f"{m[1]} {m[2]}:{m[3]}:{m[4]}", "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    return int(t.timestamp() * 1000) + int(m[5])
+
+
 def scan(folders, labels=SOURCES, settle=SETTLE_S, now=None):
     """Donation files in the full run's order (donor_inventory.donation_entries per folder, folders in order)."""
     now = time.time() if now is None else now
@@ -170,7 +186,7 @@ def scan(folders, labels=SOURCES, settle=SETTLE_S, now=None):
         for e in inv.donation_entries(folder):
             st = e.stat()
             birth = getattr(st, "st_birthtime", st.st_ctime)
-            arrival = fushi.get(e.stem, int(birth * 1000))
+            arrival = fushi.get(e.stem) or worker_upload_ms(e.name) or int(birth * 1000)
             items.append({
                 "si": si, "source": source, "folder": folder.name, "name": e.name, "path": str(e),
                 "size": st.st_size, "mtime_ns": st.st_mtime_ns, "arrival": None if source in ONE_OFF else arrival,
