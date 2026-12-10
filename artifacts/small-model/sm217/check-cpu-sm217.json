@@ -1,0 +1,355 @@
+{
+ "p0": {
+  "sm195-run": {
+   "head": "7b7a86c7",
+   "clean": true,
+   "ok": true
+  },
+  "sm179-run": {
+   "head": "cd220759",
+   "clean": true,
+   "ok": true
+  },
+  "sm204tio": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm204-io-lo-p2\\expertium\\E89-F65e-F77a\\master.pth",
+   "sha256": "2e2d8b16d2c2b60b478714d0bbeb78dca5556c916bec90adb8a4d7da6b8ce080",
+   "ok": true
+  },
+  "sm205sio": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm205-io-lo-p2\\expertium\\E89-F65e-F77a\\master.pth",
+   "sha256": "27311904cfaf1418a7d024848c8ae6c51036b72ead9544661691f0e0d9b19487",
+   "ok": true
+  },
+  "sm209tth": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm209\\work\\sm209-train\\sm209-x2\\master.pth",
+   "sha256": "ec767ed658ed2a50ea134c85e36481c08291452569309e80e3f2985411f2bc33",
+   "ok": true
+  },
+  "sm216-tk2": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm216\\work\\sm216-train\\sm216-tk2\\master.pth",
+   "sha256": "224010cabd2ffb2a662bfc7b1a1fefbf7d3b9972e87c683c7e9feea9dc7c7c85",
+   "ok": true
+  },
+  "sm216-tc": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm216\\work\\sm216-train\\sm216-tc\\master.pth",
+   "sha256": "b26c561b69b5c4e34b0d8e1ac8bbe69d68a196815c96b488cd2dbee425f37cba",
+   "ok": true
+  },
+  "sm216_wrapper": {
+   "here": "2c2a39878e5899f5cf87f1183e0fa5cd6002332fdafe869a1a2ee80b41edfae8",
+   "origin_sm216": "2c2a39878e5899f5cf87f1183e0fa5cd6002332fdafe869a1a2ee80b41edfae8",
+   "ok": true
+  },
+  "sm216_g1": {
+   "verdict": "bitwise",
+   "ok": true
+  },
+  "sm209_wrapper": {
+   "local": "d50af1ab5469c2401c1266d2e507cf8de6c07487f88fe8491df118a141236af1",
+   "origin_sm209": "d50af1ab5469c2401c1266d2e507cf8de6c07487f88fe8491df118a141236af1",
+   "ok": true
+  },
+  "ok": true
+ },
+ "p5": {
+  "gate": 5000,
+  "set_732": 723,
+  "decisive": 765,
+  "gate_and_732": 0,
+  "gate_and_decisive": 0,
+  "gate_and_sealed": 0,
+  "732_and_sealed": 0,
+  "decisive_and_sealed": 0,
+  "smoke_and_sealed": 0,
+  "decisive_sha256": "3edad607634df5a54c89224ae50fca3687437a0a3018df7c22dd7f7b79ee7c5f",
+  "ok": true
+ },
+ "p4": {
+  "ok": true,
+  "sm214_ensemble_vs_sm204tio": {
+   "pct": -0.0909,
+   "ci": [
+    -0.1004,
+    -0.0813
+   ],
+   "users": 723
+  },
+  "sm216_tk2_vs_sm204tio_732_ref": {
+   "pct": -0.0355,
+   "ci": [
+    -0.0431,
+    -0.0281
+   ],
+   "rule_users": 723
+  },
+  "grade_given_pass": {
+   "pct": 0.061,
+   "ci": [
+    0.0525,
+    0.069
+   ]
+  },
+  "curve_rows_read": 723
+ },
+ "p2": {
+  "P2a": {
+   "max_abs": {
+    "0.0": 0.0,
+    "0.2": 0.0,
+    "0.5": 0.0,
+    "1.0": 0.0
+   },
+   "ok": true
+  },
+  "P2b": {
+   "user": 2388,
+   "reviews": 600,
+   "query_rows": 318,
+   "imm_avg_by_kappa": {
+    "1.0": 0.4598698019981384,
+    "0.2": 0.2029949426651001,
+    "0.0": 0.13877619802951813
+   },
+   "stock_binary_logloss": 0.13877619802951813,
+   "k0_vs_binary_abs": 0.0,
+   "linearity_abs": 2.3841857904605135e-08,
+   "curve_terms_identical": true,
+   "grade_given_pass_share_of_ce4": 0.6982271994670355,
+   "ok": true
+  },
+  "ok": true
+ },
+ "p3": {
+  "exits": [
+   0,
+   0
+  ],
+  "lines": [
+   {
+    "phase": "A",
+    "users": 1,
+    "steps": 0,
+    "ce": 0.13726,
+    "peak_allocated_mib": 0,
+    "lr": [
+     0.0015,
+     0.00025,
+     0.0
+    ]
+   },
+   {
+    "phase": "A",
+    "users": 2,
+    "steps": 1,
+    "ce": 0.19433,
+    "peak_allocated_mib": 0,
+    "lr": [
+     0.00075,
+     0.000125,
+     0.0
+    ]
+   },
+   {
+    "phase": "B",
+    "users": 3,
+    "steps": 1,
+    "ce": 0.13335,
+    "peak_allocated_mib": 0,
+    "lr": [
+     0.00075,
+     0.0001875,
+     0.00014
+    ]
+   },
+   {
+    "phase": "B",
+    "users": 4,
+    "steps": 2,
+    "ce": 0.19129,
+    "peak_allocated_mib": 0,
+    "lr": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "finite": true,
+  "master_differs": true,
+  "result_kappa": 0.0,
+  "ce4_bce_logged": [
+   0.6121372053288286,
+   0.16737924187712278
+  ],
+  "ok": true
+ },
+ "p1": {
+  "P1a": {
+   "exits": [
+    0,
+    0
+   ],
+   "lines": [
+    4,
+    4
+   ],
+   "lines_equal": true,
+   "tensors_equal": true,
+   "result": {
+    "kappa": 1.0,
+    "curve_loss_weight": 2.0,
+    "patched_calls": 0
+   },
+   "ok": true
+  },
+  "P1b": {
+   "exit": 0,
+   "lines": [
+    {
+     "phase": "A",
+     "users": 1,
+     "steps": 0,
+     "ce": 0.20513,
+     "curve": 0.26378,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.0015,
+      0.00025,
+      0.0
+     ]
+    },
+    {
+     "phase": "A",
+     "users": 2,
+     "steps": 1,
+     "ce": 0.29912,
+     "curve": 0.22905,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.00075,
+      0.000125,
+      0.0
+     ]
+    },
+    {
+     "phase": "B",
+     "users": 3,
+     "steps": 1,
+     "ce": 0.20368,
+     "curve": 0.2576,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.00075,
+      0.0001875,
+      0.00014
+     ]
+    },
+    {
+     "phase": "B",
+     "users": 4,
+     "steps": 2,
+     "ce": 0.30316,
+     "curve": 0.22892,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "finite": true,
+   "master_differs": true,
+   "result": {
+    "kappa": 0.2,
+    "curve_loss_weight": 2.0,
+    "patched_calls": 4,
+    "get_loss_calls": 4,
+    "status": "smoke"
+   },
+   "ok": true
+  },
+  "P1c": {
+   "exit": 0,
+   "lines": [
+    {
+     "phase": "A",
+     "users": 1,
+     "steps": 0,
+     "ce": 0.14066,
+     "curve": 0.26378,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.0015,
+      0.00025,
+      0.0
+     ]
+    },
+    {
+     "phase": "A",
+     "users": 2,
+     "steps": 1,
+     "ce": 0.19043,
+     "curve": 0.22905,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.00075,
+      0.000125,
+      0.0
+     ]
+    },
+    {
+     "phase": "B",
+     "users": 3,
+     "steps": 1,
+     "ce": 0.1396,
+     "curve": 0.25758,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.00075,
+      0.0001875,
+      0.00014
+     ]
+    },
+    {
+     "phase": "B",
+     "users": 4,
+     "steps": 2,
+     "ce": 0.19504,
+     "curve": 0.22891,
+     "peak_allocated_mib": 0,
+     "lr": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "finite": true,
+   "master_differs": true,
+   "result": {
+    "kappa": 0.0,
+    "curve_loss_weight": 2.0,
+    "patched_calls": 4,
+    "get_loss_calls": 4,
+    "status": "smoke"
+   },
+   "ok": true
+  },
+  "ok": true
+ },
+ "checks": {
+  "P0": true,
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "all_ok": true,
+ "seconds": 86,
+ "wrapper_sha256": {
+  "sm217_train.py": "9ddede69e6a10e2d5696d1f34ebd7c79adf8f9095e58435c01e4825dc2f45a7d",
+  "sm216_train.py": "2c2a39878e5899f5cf87f1183e0fa5cd6002332fdafe869a1a2ee80b41edfae8"
+ }
+}
