@@ -1,0 +1,82 @@
+{
+ "key": "sm209tth",
+ "model": "the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2)",
+ "head_dir": "artifacts/small-model/sm214-sm209tth-head",
+ "master": "C:\\Users\\jonat\\workspace\\wt\\sm209\\work\\sm209-train\\sm209-x2\\master.pth",
+ "master_sha256": "ec767ed658ed2a50ea134c85e36481c08291452569309e80e3f2985411f2bc33",
+ "trunk_equals_fork": "sm209tth/weights.f32.bin: 210 tensors, names and values bit for bit",
+ "fork_weights_sha256": "f84efb927009e52d0fc24ec3567fd7661151c0d8332cd7fb91e44682accf7b2c",
+ "head_shapes": {
+  "time_mlps.0.hidden.weight": [
+   128,
+   346
+  ],
+  "time_mlps.0.hidden.bias": [
+   128
+  ],
+  "time_mlps.0.out.weight": [
+   64,
+   128
+  ],
+  "time_mlps.0.out.bias": [
+   64
+  ],
+  "time_head.format_version": [
+   1
+  ]
+ },
+ "head_files": {
+  "time_head.f32.bin": {
+   "bytes": 210866,
+   "sha256": "dead0cb93b616cf2952fdd96f53a9462f70e16cfbd71d3d9c6b07c81d3d06eb6"
+  },
+  "time_head.int8.bin": {
+   "bytes": 54202,
+   "sha256": "39afede15742f826ba054d6a69549b8f7e65dbb6973b0de259a80705805ba75f"
+  },
+  "time_head.json": {
+   "bytes": 4851,
+   "sha256": "d13672e17fcbfce25bcef9574692f99c822d03304bd57d25a76763d160ebf70c"
+  }
+ },
+ "users": {
+  "900001": {
+   "time_rows": 1588,
+   "same_day": 329,
+   "later_day": 1259,
+   "first_500_rows": {
+    "time_rows": 233,
+    "same_day": 73,
+    "later_day": 160
+   }
+  },
+  "900002": {
+   "time_rows": 1406,
+   "same_day": 414,
+   "later_day": 992,
+   "first_500_rows": {
+    "time_rows": 228,
+    "same_day": 113,
+    "later_day": 115
+   }
+  }
+ },
+ "numpy_logit_selfcheck_max_abs": 3.5446783916981417e-06,
+ "fixture": {
+  "path": "rslib/src/rwkv/testdata/sm209tth-time-vectors.json.gz",
+  "bytes": 557696,
+  "sha256": "fcb301c53516d02d754926c8bbf3b52e3e320f257a3c539d4a6df9dc31fddb2e",
+  "rows": "those of sm209tth-vectors.json.gz (first 500 per user, with the session raw values)"
+ },
+ "int8_meaning": "int8 trunk + int8 head",
+ "rc": {
+  "folder": "rc-sm214/models/sm209tth",
+  "files": [
+   "time_head.f32.bin",
+   "time_head.int8.bin",
+   "time_head.json",
+   "testvectors/time_user_900001.npz",
+   "testvectors/time_user_900002.npz"
+  ]
+ }
+}

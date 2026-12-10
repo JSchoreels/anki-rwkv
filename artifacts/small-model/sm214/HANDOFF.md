@@ -2,7 +2,13 @@
 
 **Status Thu 2026-12-10 09:24: `SM214 DONE`, verdict READY (read-out in `RESULT.md`): H1 pass, H2 -0.142% [-0.224, -0.073] vs the
 `sm197tth` head, R1 go, E1 valid, E2 go, fork ensemble weight 0.66 (-0.0909% [-0.1004, -0.0813] vs `sm204tio` alone).
-106 GPU minutes. Next: the Export section below (Opus agent).** Launch status (06:04): launched, waiting for SM213.
+106 GPU minutes.** **Export done Thu 12-10 ~10:20:** fork commit `aa68c49c6` (branch `sm209tth-export`, from fork
+main `d65682a00`) pushed to fork `main` and `next-family` (fast-forward); Rust `rwkv::` 489 passed / 0 failed in both
+feature sets; package parity f32 <= 1.4e-6, int8 <= 1.6e-6; head trunk = fork weights bit for bit; ensemble constant
+`NEXT_TINY_SM209_INSTANT_ENSEMBLE_WEIGHT` = 0.66; rc-next-family updated (72 SHA256SUMS). Scripts:
+`export/run_cpu_export.sh`, `export/tools/finish_package.py`, `export/time_heads_package.py` (copy of the one run in
+`sm214-run`), report `export-sm209tth.json`. Left: Mac Python suites, decision log + factory page (main session),
+kuma3 port later. Launch status (06:04): launched, waiting for SM213.
 ticket). Decisions D-1209-03 / D-1210-01: SM209 arm X2 replaces `sm197tth` as the next-family Tiny two-head; Small keeps
 `sth` (SM210 no go). This job prepares the Tiny export exactly as D-1208-02 / SM200LO did for the Instant-Only models.
 
