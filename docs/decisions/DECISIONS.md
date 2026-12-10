@@ -5,6 +5,11 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-10
 
+- **Agent** - Next screen: recall-weighted loss on both Tiny instant models (SM217). A CPU pre-check showed about a
+  third of SM216's Tiny gain is lost inside the shipped ensemble, so the two-head member (`sm209tth` recipe) gets the
+  same loss change (K 0.2 / 0) and pairs are judged on the ensemble, with a second seed. New guard on the grade split
+  (+1.0%), since the app shows grade probabilities and uses them for answer times.
+
 - **Agent** - Recall-weighted instant loss (SM216): Tiny K 0.2 GO at the free bar (instant -0.0355% vs `sm204tio`, 732
   REF; -0.035% at T24, -0.026% decisive), single seed; Small no go (-0.018%). Not a stopping-rule go. No export until a
   second seed confirms it; the next screen follows the K trend with seeds.

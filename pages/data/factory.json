@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-10T20:07:01+01:00",
- "updated": "2026-12-10 20:07",
- "material": "69ae4153cec4794f",
- "summary": "idle, finished 002515",
+ "generated_at": "2026-12-10T20:25:41+01:00",
+ "updated": "2026-12-10 20:25",
+ "material": "cfc6a2645ea37465",
+ "summary": "running 002517, finished 002516",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Recall-weighted Tiny ensemble (SM217): scoring tk2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8",
+   "id": "002517-sm217",
+   "kind": "gpu-train",
+   "decides": "",
+   "why": "",
+   "job": "Recall-weighted Tiny ensemble (SM217): scoring tk2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8",
+   "linked": false,
+   "track": "small model",
+   "ticket": "002517-sm217",
+   "started": "20:24",
+   "elapsed": "0:01",
+   "progress": null,
+   "eta": "~20:44"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -674,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002516-sm217",
+   "id": "",
+   "what": "Recall-weighted Tiny ensemble (SM217): GPU smoke (K 0 extra passes on the longest gate user, two-head and Instant-Only; scorer + dump reproduce the shipped Tiny T24 rows and SM214&#x27;s dumps)",
+   "ended": "20:24",
+   "date": "12-10",
+   "exit": 0,
+   "ran": "0:01"
+  },
+  {
    "ticket": "002515-sm216",
    "id": "SM216",
    "what": "Recall-weighted instant loss (SM216): scoring sk2 at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92",
@@ -717,15 +742,6 @@
    "date": "12-10",
    "exit": 0,
    "ran": "0:16"
-  },
-  {
-   "ticket": "002510-sm216",
-   "id": "SM216",
-   "what": "Recall-weighted instant loss (SM216): scoring sk2 at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92",
-   "ended": "19:29",
-   "date": "12-10",
-   "exit": 0,
-   "ran": "0:00"
   }
  ],
  "plan": [
@@ -743,6 +759,14 @@
    "exit": 0,
    "started": "20:27",
    "ended_at": "2026-12-06T21:05:11+01:00"
+  },
+  {
+   "id": "SM217",
+   "what": "Recall-weighted loss on both Tiny instant models (SM217): SM216&rsquo;s Tiny gain shrinks by about a third inside the shipped Tiny instant ensemble, so the same loss change (grade-choice weight K 0.2 or 0) also goes into the Tiny two-head (sm209tth recipe), every pair judged on the ensemble, with a second seed for the picked pair; Small Instant-Only K 0 last if it fits",
+   "when": "Started 20:22 Thu 12-10; about 03:50 Fri 12-11 if no pair is a go, 05:30 to 07:45 with the seed check (cap 720 GPU minutes)",
+   "decides": "Whether the Tiny instant ensemble gains at least 0.02% (free) or 0.05% (stopping rule) from the recall-weighted loss",
+   "state": "planned",
+   "started_at": "2026-12-10T20:22+01:00"
   },
   {
    "id": "SM216",
