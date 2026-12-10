@@ -256,7 +256,8 @@ class VariantSrsRWKV(SrsRWKV):
         frac = torch.clamp((lt - xl) / (log_tau[right] - xl), min=0.0, max=1.0)
         zl = torch.gather(z_mono, -1, left)
         zr = torch.gather(z_mono, -1, right)
-        return (zl + (zr - zl) * frac).squeeze(-1), rises.square().sum(-1)
+        # Floor at zr to prevent 1-ULP float32 rounding rises when frac is near 1.
+        return torch.maximum(zl + (zr - zl) * frac, zr).squeeze(-1), rises.square().sum(-1)
 
     # ---- GRU curve head (RWKV_GRU_HEAD) ----
     @torch.jit.ignore

@@ -70,7 +70,7 @@ def eval_monotone_curve(
     frac = np.clip((lt - xl) / (log_tau[right] - xl), np.float32(0.0), np.float32(1.0))
     zl = np.take_along_axis(z_mono, left, axis=-1)
     zr = np.take_along_axis(z_mono, right, axis=-1)
-    z_out = zl + (zr - zl) * frac
+    z_out = np.maximum(zl + (zr - zl) * frac, zr)
     if squeeze:
         z_out = z_out[..., 0]
     p_out = (1.0 / (1.0 + np.exp(-z_out.astype(np.float64)))).astype(np.float32)
@@ -79,7 +79,7 @@ def eval_monotone_curve(
 
 def main():
     from expertium.variants import build
-    from scripts.curve_terms import apply
+    from scripts.expertium_options import apply_curve_terms, apply_monotone_curve
 
     torch.manual_seed(0)
     model = build("iter36").eval()
@@ -125,13 +125,55 @@ def main():
     assert torch.isfinite(w_req.grad).all() and w_req.grad.abs().sum() > 0
     assert torch.isfinite(a_req.grad).all() and a_req.grad.abs().sum() > 0
 
-    applied = apply(model, {"ahead": 1.0, "ahead_raw": 0.0, "residual_reg": 1.0})
+    # 3. Large-residual float32 stress test (including knots and knot-adjacent points)
+    xk = np.linspace(0.0, model.point_spread, num_points, dtype=np.float64)
+    tau = 0.5 + (np.exp(xk) - 1.0) * math.exp(model.max_e - model.point_spread)
+    stress_grid = np.unique(np.concatenate([
+        np.geomspace(0.1, 3.15e9, 1024, dtype=np.float32),
+        tau.astype(np.float32),
+        np.nextafter(tau.astype(np.float32), np.float32(0.0)),
+        np.array([86399.0, 86400.0, 86401.0], dtype=np.float32),
+    ]))
+    stress_grid = stress_grid[stress_grid > 0]
+    w_s = torch.softmax(torch.randn(1, 64, num_curves) * 2.0, dim=-1)
+    a_s = torch.randn(1, 64, num_points) * 5.0
+    p_s_np, _ = eval_monotone_curve(
+        w_s.numpy(), a_s.numpy(), np.broadcast_to(stress_grid, (1, 64, len(stress_grid))),
+        s_point_spread=model.s_point_spread, s_max=model.s_max,
+        point_spread=model.point_spread, max_e=model.max_e,
+    )
+    assert int(np.sum(np.diff(p_s_np, axis=-1) > 0.0)) == 0, "NumPy stress test had upward steps"
+    z_s_t = torch.stack([
+        model._monotone_knot_curve(w_s, a_s, torch.full((1, 64, 1), float(t_val)))[0]
+        for t_val in stress_grid[::16]
+    ], dim=-1)
+    assert int((torch.diff(z_s_t, dim=-1) > 0.0).sum().item()) == 0, "Torch stress test had upward steps"
+
+    # 4. Option validation checks (monotone_curve + curve_terms)
+    assert apply_monotone_curve(model, False) is None and not model.monotone_curve
+    assert apply_monotone_curve(model, True) == {"reentry_lambda": 1e-3}
+    assert model.monotone_curve and model.reentry_lambda == 1e-3
+    assert apply_monotone_curve(model, {"reentry_lambda": 0.0}) == {"reentry_lambda": 0.0}
+    for bad in ({"bogus": 1}, {"reentry_lambda": -0.1}, {"reentry_lambda": True}, 1, "true"):
+        try:
+            apply_monotone_curve(model, bad)
+            raise AssertionError(f"Expected ValueError for monotone_curve={bad!r}")
+        except ValueError:
+            pass
+    applied = apply_curve_terms(model, {"ahead": 1.0, "ahead_raw": 0.0, "residual_reg": 1.0})
     assert applied == {"ahead": 1.0, "ahead_raw": 0.0, "residual_reg": 1.0}
     assert model.ahead_weight == 1.0 and model.ahead_raw_weight == 0.0 and model.residual_reg_weight == 1.0
+    for bad in ({"bogus": 1.0}, {"ahead": True}, True):
+        try:
+            apply_curve_terms(model, bad)
+            raise AssertionError(f"Expected ValueError for curve_terms={bad!r}")
+        except ValueError:
+            pass
 
     print(
         f"PASS (JIT={bool(torch.jit._state._enabled)}): ref max|dp|={max_diff:.2e}, "
-        f"grid_violations={violations}, knot_violations={knot_violations}, grads finite & non-zero"
+        f"grid_violations={violations}, knot_violations={knot_violations}, "
+        f"stress_pts={len(stress_grid)}, option validation & grads OK"
     )
 
 
