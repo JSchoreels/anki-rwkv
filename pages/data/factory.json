@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-10T09:42:46+01:00",
- "updated": "2026-12-10 09:42",
- "material": "2ef335cae35d45fb",
- "summary": "idle, finished 002474",
+ "generated_at": "2026-12-10T10:19:10+01:00",
+ "updated": "2026-12-10 10:19",
+ "material": "0a7393837f1ee8e1",
+ "summary": "running 002477, finished 002476",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Recall-weighted instant loss (SM216): train sm216-tc (extra pass: SM197&#x27;s Instant-Only recipe, w64-c1-d2p1u1, loss instant, kappa 1, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)",
+   "id": "002477-sm216",
+   "kind": "gpu-train",
+   "decides": "",
+   "why": "",
+   "job": "Recall-weighted instant loss (SM216): train sm216-tc (extra pass: SM197&#x27;s Instant-Only recipe, w64-c1-d2p1u1, loss instant, kappa 1, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)",
+   "linked": false,
+   "track": "small model",
+   "ticket": "002477-sm216",
+   "started": "10:17",
+   "elapsed": "0:01",
+   "progress": null,
+   "eta": "~11:17"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -674,6 +690,24 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002476-sm216",
+   "id": "",
+   "what": "Recall-weighted instant loss (SM216): G1: SM197&#x27;s Small Instant-Only extra pass (SM185 base) rerun on its first 1000 users, kappa 1",
+   "ended": "10:17",
+   "date": "12-10",
+   "exit": 0,
+   "ran": "0:08"
+  },
+  {
+   "ticket": "002475-sm216",
+   "id": "",
+   "what": "Recall-weighted instant loss (SM216): GPU smoke (kappa 0.2 extra pass on the longest gate user, Tiny and Small; committed rows of sm204tio and sm205sio reproduced)",
+   "ended": "10:08",
+   "date": "12-10",
+   "exit": 0,
+   "ran": "0:01"
+  },
+  {
    "ticket": "002474-sm214",
    "id": "SM214",
    "what": "Tiny export prep (SM214): Tiny instant ensemble (sm209tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 3, cap 0.8)",
@@ -708,24 +742,6 @@
    "date": "12-10",
    "exit": 0,
    "ran": "0:11"
-  },
-  {
-   "ticket": "002470-sm214",
-   "id": "SM214",
-   "what": "Tiny export prep (SM214): GPU smoke: dump of sm209tth on 3 users vs its SM120 sums (cap 0.8)",
-   "ended": "07:58",
-   "date": "12-10",
-   "exit": 0,
-   "ran": "0:00"
-  },
-  {
-   "ticket": "002469-sm214",
-   "id": "SM214",
-   "what": "Tiny export prep (SM214): SM120 scoring of the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): P(Good or Easy), P(Easy), P(set and answered within S s) on the 732 set (723 users, pass 1, cap 0.8; the baselines of the recalibration)",
-   "ended": "07:58",
-   "date": "12-10",
-   "exit": 0,
-   "ran": "0:14"
   }
  ],
  "plan": [
@@ -743,6 +759,14 @@
    "exit": 0,
    "started": "20:27",
    "ended_at": "2026-12-06T21:05:11+01:00"
+  },
+  {
+   "id": "SM216",
+   "what": "Recall-weighted instant loss (SM216): the instant head&rsquo;s 4-grade training loss splits into the scored pass/fail part and an unscored &ldquo;which grade, given a pass&rdquo; part (about half the loss on the Tiny Instant-Only, SM204); an Instant-Only extra pass gives that part weight K = 1 (matched control), 0.5 or 0.2. Tiny first (sm204tio); Small (sm205sio) only if a Tiny arm reaches &minus;0.01%",
+   "when": "Started 10:07 Thu 12-10; Tiny part about 15:00, Small part (if run) about 20:30 to 21:30 (cap 720 GPU minutes)",
+   "decides": "Whether the Instant-Only models get a recall-weighted loss for free (go bar 0.02%: no change in size or speed)",
+   "state": "running",
+   "started_at": "2026-12-10T10:07+01:00"
   },
   {
    "id": "SM214",
