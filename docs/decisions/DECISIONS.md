@@ -5,6 +5,11 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-10
 
+- **Agent** - Next screen: recall-weighted instant loss (SM216), an Instant-Only extra pass with the unscored
+  "which grade, given a pass" part of the loss down-weighted (K = 1 control, 0.5, 0.2); Tiny first, Small only if a
+  Tiny arm reaches -0.01%. Free change (0.02% bar). Picked after CPU pre-checks ruled out cool-down soups, a curve-head
+  ensemble member, learned stacking and seven new show-time inputs. G1 bitwise.
+
 - **Agent** - The curve-weighted extra pass Tiny (`sm209tth`, SM209 arm X2) replaces `sm197tth` as the next family's
   Tiny two-head on fork main and next-family (aa68c49c6): answer-time head 0.14% better, recalibration go, Tiny instant
   ensemble weight 0.66 with `sm204tio` (-0.09% vs the Instant-Only alone). `sm197tth` stays bundled (SM214).
