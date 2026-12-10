@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-10T07:49:06+01:00",
- "updated": "2026-12-10 07:49",
- "material": "b0f42cd054b1bd22",
- "summary": "running 002469, finished 002468",
+ "generated_at": "2026-12-10T09:42:46+01:00",
+ "updated": "2026-12-10 09:42",
+ "material": "2ef335cae35d45fb",
+ "summary": "idle, finished 002474",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,23 +503,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Tiny export prep (SM214): the curve-weighted extra pass Tiny (SM209 arm X2, seed a, fork key sm209tth) gets its answer-time head refit (grades must stay bit-identical), the recalibration check, and a new Tiny instant ensemble weight with the Tiny Instant-Only (sm204tio), as for the Instant-Only export (D-1208-02)",
-   "id": "SM214, ticket 002469",
-   "kind": "gpu",
-   "decides": "Whether sm209tth is ready to replace sm197tth in the fork",
-   "why": "",
-   "job": "Tiny export prep (SM214): SM120 scoring of the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): P(Good or Easy), P(Easy), P(set and answered within S s) on the 732 set (723 users, pass 1, cap 0.8; the baselines of the recalibration)",
-   "linked": true,
-   "track": "accuracy",
-   "ticket": "002469-sm214",
-   "started": "07:43",
-   "elapsed": "0:05",
-   "progress": null,
-   "eta": "~08:13"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -690,55 +674,55 @@
  "waiting": [],
  "recent": [
   {
-   "ticket": "002468-sm214",
+   "ticket": "002474-sm214",
    "id": "SM214",
-   "what": "Tiny export prep (SM214): scoring the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): answer time and P(recall within S seconds) on the 732 set (723 users, pass 1, cap 0.8)",
-   "ended": "07:43",
-   "date": "12-10",
-   "exit": 0,
-   "ran": "0:14"
-  },
-  {
-   "ticket": "002467-sm214",
-   "id": "SM214",
-   "what": "Tiny export prep (SM214): the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): grade check (the release vs the trunk after head training, 5 users, show-time scorer rows and dumps bitwise)",
-   "ended": "07:28",
+   "what": "Tiny export prep (SM214): Tiny instant ensemble (sm209tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 3, cap 0.8)",
+   "ended": "08:35",
    "date": "12-10",
    "exit": 0,
    "ran": "0:00"
   },
   {
-   "ticket": "002466-sm214",
+   "ticket": "002473-sm214",
    "id": "SM214",
-   "what": "Tiny export prep (SM214): the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): head training (1,991 users, first 400k reviews each, show-time + session inputs, same-day reviews included, head + explicit-only ablation)",
-   "ended": "07:28",
-   "date": "12-10",
-   "exit": 0,
-   "ran": "0:38"
-  },
-  {
-   "ticket": "002465-sm214",
-   "id": "SM214",
-   "what": "Tiny export prep (SM214): the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): smoke (head training on 4 users: 3 small + the longest cut at 400k, peak GPU memory; time scoring of 3 users; grade check of 2 users)",
-   "ended": "06:50",
+   "what": "Tiny export prep (SM214): Tiny instant ensemble (sm209tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 2, cap 0.8)",
+   "ended": "08:34",
    "date": "12-10",
    "exit": 0,
    "ran": "0:00"
   },
   {
-   "ticket": "002464-sm214",
+   "ticket": "002472-sm214",
    "id": "SM214",
-   "what": "Tiny export prep (SM214): GPU smoke R: SM209&#x27;s committed x2 REF rows of the frozen model reproduced on 3 users (session inputs, cap 0.8)",
-   "ended": "06:49",
+   "what": "Tiny export prep (SM214): Tiny instant ensemble (sm209tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 1, cap 0.8)",
+   "ended": "08:33",
+   "date": "12-10",
+   "exit": 0,
+   "ran": "0:23"
+  },
+  {
+   "ticket": "002471-sm214",
+   "id": "SM214",
+   "what": "Tiny export prep (SM214): per-review dump of the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2) on the 732 set (723 users, pass 1, cap 0.8)",
+   "ended": "08:10",
+   "date": "12-10",
+   "exit": 0,
+   "ran": "0:11"
+  },
+  {
+   "ticket": "002470-sm214",
+   "id": "SM214",
+   "what": "Tiny export prep (SM214): GPU smoke: dump of sm209tth on 3 users vs its SM120 sums (cap 0.8)",
+   "ended": "07:58",
    "date": "12-10",
    "exit": 0,
    "ran": "0:00"
   },
   {
-   "ticket": "002463-sm213",
-   "id": "SM213",
-   "what": "Big app curve scoring (SM213): scoring sm187-big-ses (REF, fork::, inputs session, three curves) on the decisive set, pass 1, cap 0.8",
-   "ended": "06:48",
+   "ticket": "002469-sm214",
+   "id": "SM214",
+   "what": "Tiny export prep (SM214): SM120 scoring of the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): P(Good or Easy), P(Easy), P(set and answered within S s) on the 732 set (723 users, pass 1, cap 0.8; the baselines of the recalibration)",
+   "ended": "07:58",
    "date": "12-10",
    "exit": 0,
    "ran": "0:14"
@@ -766,13 +750,11 @@
    "kind": "gpu",
    "minutes": 105,
    "what": "Tiny export prep (SM214): the curve-weighted extra pass Tiny (SM209 arm X2, seed a, fork key sm209tth) gets its answer-time head refit (grades must stay bit-identical), the recalibration check, and a new Tiny instant ensemble weight with the Tiny Instant-Only (sm204tio), as for the Instant-Only export (D-1208-02)",
-   "when": "Waits for SM213; about 10:00 to 11:30 Thu 12-10 (cap 160 GPU minutes)",
+   "when": "Ran 06:50 to 09:24 Thu 12-10 (106 GPU minutes): READY; exported to fork main",
    "decides": "Whether sm209tth is ready to replace sm197tth in the fork",
-   "state": "running",
-   "started_at": "2026-12-10T06:49:02+01:00",
-   "started": "07:43",
-   "ticket": "002469-sm214",
-   "ends_at": "2026-12-10T08:34:02+01:00"
+   "state": "done",
+   "started_at": "2026-12-10T06:50+01:00",
+   "ended_at": "2026-12-10T09:24+01:00"
   },
   {
    "id": "SM213",
@@ -4544,6 +4526,51 @@
   }
  ],
  "results": [
+  {
+   "date": "12-10",
+   "kind": "gpu",
+   "id": "SM214",
+   "track": "accuracy",
+   "name": "Tiny export prep (SM214): the curve-weighted extra pass Tiny (SM209 arm X2 seed a, fork key sm209tth) with a refit answer-time head, the recalibration check and a new Tiny instant ensemble weight with the Tiny Instant-Only (sm204tio)",
+   "eval": "GPU, 106 minutes; answer-time head on 722 users of the 732 set; ensemble on 723 users (T24), weight fitted on 100 training users",
+   "fork": "Exported: fork main and next-family aa68c49c6 (sm209tth replaces sm197tth as the next family&rsquo;s Tiny two-head; sm197tth stays bundled)",
+   "takeaway": "<strong>Ready and exported: the new Tiny two-head&rsquo;s answer-time head is 0.14% better than the one it replaces, and its instant ensemble beats the Instant-Only model alone by 0.09%.</strong> Grades are unchanged bit for bit by the head; recalibration go (21 of 21 reliable cells, as before). The ensemble weight is 0.66 (fit = oracle); against the current pair at 0.70 the new pair is 0.012% better. Package parity with PyTorch within 1.6e-6; fork Rust tests pass (489 rwkv tests in both feature sets).",
+   "inputs": "show-time",
+   "started_at": "2026-12-10T06:50+01:00",
+   "ended_at": "2026-12-10T09:24+01:00",
+   "gpu_minutes": 106,
+   "detail": {
+    "verdict": "READY (H1, H2 &minus;0.142% [&minus;0.224, &minus;0.073], R1, E1, E2). Branches sm214 (7d8c2f61, e428739e) and sm214-run (e08776c9, e84daa46); fork aa68c49c6.",
+    "table": {
+     "head": [
+      "Check",
+      "Result"
+     ],
+     "rows": [
+      [
+       "Answer-time head vs the sm197tth head",
+       "&minus;0.142% [&minus;0.224, &minus;0.073], 722 users"
+      ],
+      [
+       "Head vs the user&rsquo;s median time",
+       "&minus;19.9%"
+      ],
+      [
+       "Ensemble vs Instant-Only alone (w 0.66)",
+       "&minus;0.091% [&minus;0.100, &minus;0.081], 723 users"
+      ],
+      [
+       "Ensemble vs current pair (sm197tth + sm204tio at 0.70)",
+       "&minus;0.012% [&minus;0.016, &minus;0.008]"
+      ]
+     ]
+    },
+    "notes": [
+     "The Mac pulls fork main, runs just build and the Python RWKV tests; the next-family Tiny state is rebuilt once (new model key).",
+     "The kuma3 port later needs the new pair&rsquo;s weight 0.66."
+    ]
+   }
+  },
   {
    "date": "12-10",
    "kind": "cpu",

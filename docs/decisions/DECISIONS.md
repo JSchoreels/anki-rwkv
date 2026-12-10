@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-10
 
+- **Agent** - The curve-weighted extra pass Tiny (`sm209tth`, SM209 arm X2) replaces `sm197tth` as the next family's
+  Tiny two-head on fork main and next-family (aa68c49c6): answer-time head 0.14% better, recalibration go, Tiny instant
+  ensemble weight 0.66 with `sm204tio` (-0.09% vs the Instant-Only alone). `sm197tth` stays bundled (SM214).
+
 - **Agent** - Outside draft PR #6 (mcgrizzz, opt-in non-increasing curve) reviewed (SM215): default off is
   bit-identical, opt-in claims hold (one float32 floor to add). Review posted; merge with a follow-up once the author
   marks it ready (your "if we can merge something" of 12-10). Using it for a Big needs a separate port.

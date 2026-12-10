@@ -13,6 +13,21 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1210-03 - `sm209tth` exported as the next family's Tiny two-head (Agent)
+
+- **What:** per D-1209-03 / D-1210-01, SM209 arm X2 seed a (master sha256 `ec767ed6...2bc33`; seed a had the lower
+  instant + curve sum on 732 REF: -0.1020% vs -0.0830%) replaces `sm197tth`. SM214 (106 GPU min): H1 head gate pass
+  (grades bit-identical, head -19.9% vs the user median); H2 vs the `sm197tth` head -0.142% [-0.224, -0.073] (722
+  users); R1 recalibration go; ensemble weight 0.66 (fit = oracle), ensemble vs `sm204tio` alone -0.0909%
+  [-0.1004, -0.0813] (723 users), vs the current pair at 0.70 -0.0116% [-0.0156, -0.0078].
+- **Where:** fork `sm209tth-export` aa68c49c6, fast-forwarded into fork main and next-family. New `ModelKind::Sm209Tth`,
+  ensemble weight constant 0.66 for (`Sm209Tth`, `Sm204Tio`); older pairs keep 0.70 / 0.72; `sm197tth` stays bundled.
+  Synthetic fixtures; package parity within 1.6e-6; `cargo test -p anki --lib rwkv::` 489 passed (both feature sets).
+  rc-next-family folder updated (72 files in SHA256SUMS).
+- **Pending:** the Mac runs the Python RWKV tests; the kuma3 port (one PR after the phone test) takes the new pair and
+  weight 0.66.
+- **Undo:** point `RWKV_NEXT_TINY_TWO_HEAD_MODEL` back to `sm197tth` (still bundled).
+
 ### D-1210-02 - Big app curve fix integrated, docs aligned, mcgrizzz credited (You)
 
 - **Decision:** Jonathan 12-10 morning: "let's integrate it to Anki and align all documents about this issue as hugging
