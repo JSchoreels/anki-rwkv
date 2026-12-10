@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1210-01 - SM210: the Small session-teacher recipe is a no go; Tiny's SM209 ships alone (Agent)
+
+- **Finding (one seed; control = committed SM195 th-ctl rows `sth`, G1 near: first difference at 700 users, 1e-5):**
+  instant -0.0374% [-0.0550, -0.0212] (732 REF), -0.0388% (732 F6), -0.0366% (decisive REF); curve +0.0235%
+  [-0.0062, +0.0646] (732 REF), +0.0224% [-0.0099, +0.0670] (732 F6), -0.0200% [-0.0378, -0.0050] (decisive REF).
+  Training 0.99-1.05x of the references; 800 GPU min. The same 4 longest decisive users are missing for both models.
+- **Decision:** no go (curve over +0.02% and CI upper over +0.05% on both 732 sets). No second seed (about 12 GPU h):
+  even a pass would gain about 0.04% instant, under the 0.05% stopping-rule bar.
+- **Consequence:** D-1209-03's joint export becomes Tiny only: SM209 arm X2 (one seed, both passed alone) replaces
+  `sm197tth`, after an answer-time head refit and a new Tiny instant ensemble weight (as D-1208-02). Small keeps `sth`.
+- **Evidence:** branch sm210, RESULT.md cdc47d0c.
+
 ### D-1209-06 - PR #4 merged; Big's curve residual applied in the fork runtime (You)
 
 - **Decision:** Jonathan 12-09 ~22:40, "yep ok to all", on the three proposals of D-1209-05.

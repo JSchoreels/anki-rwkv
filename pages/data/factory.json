@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09T23:11:00+01:00",
- "updated": "2026-12-09 23:11",
- "material": "23435df07d8fbd71",
- "summary": "running 002446",
+ "generated_at": "2026-12-10T05:48:50+01:00",
+ "updated": "2026-12-10 05:48",
+ "material": "320717b3ed9d9c64",
+ "summary": "running 002456, finished 002455",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,19 +505,19 @@
  },
  "now": [
   {
-   "what": "Small session-teacher cool-down + curve-weighted extra pass (SM210), the Small version of the SM209 go: the Small two-head with session inputs cooled down as SM185 but with Big with session inputs (SM187) as the teacher, then the next family&rsquo;s extra pass with the curve loss weighted twice; one seed, against the next-family Small two-head (SM185 + the extra pass); sets 732 REF, 732 F6 (Small&rsquo;s shipped format) and decisive REF",
-   "id": "SM210, ticket 002446",
+   "what": "Big app curve scoring (SM213), after the issue #5 review (SM211): the curve of the show-time big model (SM91s2) and Big with session inputs (SM187) scored three ways on the 732 set and the decisive users: as published (with the trained residual), as the app computed it until today (base mixture only), and as the app computes it after the fork fix (residual, never rising after 1 day)",
+   "id": "SM213, ticket 002456",
    "kind": "gpu",
-   "decides": "Whether the Small two-head gets the same instant gain as Tiny (SM209); if so Tiny and Small go to the fork together",
+   "decides": "The numbers shown for Big&rsquo;s app curve in the results tables and the integration notes",
    "why": "",
-   "job": "Small session-teacher + curve-weighted extra pass (SM210): train sm210-th-t187-p2",
+   "job": "Big app curve scoring (SM213): scoring sm91s2-big-release (REF, fork::, inputs none, three curves) on the 732 set, pass 1, cap 0.8",
    "linked": true,
    "track": "accuracy",
-   "ticket": "002446-sm210",
-   "started": "22:14",
-   "elapsed": "0:56",
+   "ticket": "002456-sm213",
+   "started": "05:47",
+   "elapsed": "0:01",
    "progress": null,
-   "eta": "~04:14"
+   "eta": "~06:05"
   }
  ],
  "charts": [
@@ -690,58 +690,58 @@
  "waiting": [],
  "recent": [
   {
-   "ticket": "002445-sm210",
-   "id": "SM210",
-   "what": "Small session-teacher + curve-weighted extra pass (SM210): train sm210-th-t187-p1",
-   "ended": "22:14",
-   "date": "12-09",
-   "exit": 0,
-   "ran": "5:39"
-  },
-  {
-   "ticket": "002444-sm210",
-   "id": "SM210",
-   "what": "Small session-teacher + curve-weighted extra pass (SM210): G1: SM195 th-ctl&#x27;s extra pass rerun on its first 1000 users (stock path, seed 2025)",
-   "ended": "16:35",
-   "date": "12-09",
-   "exit": 0,
-   "ran": "0:08"
-  },
-  {
-   "ticket": "002443-sm210",
-   "id": "SM210",
-   "what": "Small session-teacher + curve-weighted extra pass (SM210): GPU smoke (curve weight 2 extra pass on the longest gate user; committed rows of SM195 th-ctl and SM185 reproduced)",
-   "ended": "16:26",
-   "date": "12-09",
-   "exit": 0,
-   "ran": "0:01"
-  },
-  {
-   "ticket": "002442-sm210",
-   "id": "SM210",
-   "what": "Small session-teacher + curve-weighted extra pass (SM210): trainer smoke of sm210-th-t187-p1 (2 users x 512 reviews, scratch copy)",
-   "ended": "16:25",
-   "date": "12-09",
+   "ticket": "002455-sm213",
+   "id": "SM213",
+   "what": "Big app curve scoring (SM213): GPU smoke (sm91s2-big-release, 3 small 732-set users; published fields vs SM187&#x27;s rows)",
+   "ended": "05:47",
+   "date": "12-10",
    "exit": 0,
    "ran": "0:00"
   },
   {
-   "ticket": "002441-sm209",
-   "id": "SM209",
-   "what": "Curve-weighted extra pass (SM209): scoring c2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set, pass 1, cap 0.8",
-   "ended": "16:04",
-   "date": "12-09",
-   "exit": 0,
-   "ran": "0:13"
-  },
-  {
-   "ticket": "002440-sm209",
-   "id": "SM209",
-   "what": "Curve-weighted extra pass (SM209): scoring c2 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
-   "ended": "15:50",
-   "date": "12-09",
+   "ticket": "002454-sm210",
+   "id": "SM210",
+   "what": "Small session-teacher + curve-weighted extra pass (SM210): scoring x2 at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92",
+   "ended": "05:45",
+   "date": "12-10",
    "exit": 0,
    "ran": "0:00"
+  },
+  {
+   "ticket": "002453-sm210",
+   "id": "SM210",
+   "what": "Small session-teacher + curve-weighted extra pass (SM210): scoring x2 at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8",
+   "ended": "05:44",
+   "date": "12-10",
+   "exit": 0,
+   "ran": "0:15"
+  },
+  {
+   "ticket": "002452-sm210",
+   "id": "SM210",
+   "what": "Small session-teacher + curve-weighted extra pass (SM210): scoring x2 at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92",
+   "ended": "05:29",
+   "date": "12-10",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
+   "ticket": "002451-sm210",
+   "id": "SM210",
+   "what": "Small session-teacher + curve-weighted extra pass (SM210): scoring x2 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
+   "ended": "05:28",
+   "date": "12-10",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
+   "ticket": "002450-sm210",
+   "id": "SM210",
+   "what": "Small session-teacher + curve-weighted extra pass (SM210): scoring x2 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
+   "ended": "05:27",
+   "date": "12-10",
+   "exit": 0,
+   "ran": "0:16"
   }
  ],
  "plan": [
@@ -768,8 +768,11 @@
    "what": "Big app curve scoring (SM213), after the issue #5 review (SM211): the curve of the show-time big model (SM91s2) and Big with session inputs (SM187) scored three ways on the 732 set and the decisive users: as published (with the trained residual), as the app computed it until today (base mixture only), and as the app computes it after the fork fix (residual, never rising after 1 day)",
    "when": "Waits for SM210; about 07:00 to 08:00 Thu 12-10 (cap 150 GPU minutes)",
    "decides": "The numbers shown for Big&rsquo;s app curve in the results tables and the integration notes",
-   "state": "planned",
-   "started_at": "2026-12-09T23:07+01:00"
+   "state": "running",
+   "started_at": "2026-12-10T05:47:24+01:00",
+   "started": "05:47",
+   "ticket": "002456-sm213",
+   "ends_at": "2026-12-10T07:07:24+01:00"
   },
   {
    "id": "SM212",
@@ -801,13 +804,11 @@
    "kind": "gpu",
    "minutes": 810,
    "what": "Small session-teacher cool-down + curve-weighted extra pass (SM210), the Small version of the SM209 go: the Small two-head with session inputs cooled down as SM185 but with Big with session inputs (SM187) as the teacher, then the next family&rsquo;s extra pass with the curve loss weighted twice; one seed, against the next-family Small two-head (SM185 + the extra pass); sets 732 REF, 732 F6 (Small&rsquo;s shipped format) and decisive REF",
-   "when": "Started 16:25 Wed 12-09; done about 05:45 to 06:30 Thu 12-10 (cap 14 hours)",
+   "when": "Ran 16:25 Wed 12-09 to 05:45 Thu 12-10 (800 GPU minutes): no go, curve +0.024% on the 732 set",
    "decides": "Whether the Small two-head gets the same instant gain as Tiny (SM209); if so Tiny and Small go to the fork together",
-   "state": "running",
-   "started_at": "2026-12-09T16:25:01+01:00",
-   "started": "22:14",
-   "ticket": "002446-sm210",
-   "ends_at": "2026-12-10T05:55:01+01:00"
+   "state": "done",
+   "started_at": "2026-12-09T16:25+01:00",
+   "ended_at": "2026-12-10T05:45+01:00"
   },
   {
    "id": "SM209",
@@ -4531,6 +4532,51 @@
   }
  ],
  "results": [
+  {
+   "date": "12-10",
+   "kind": "gpu",
+   "id": "SM210",
+   "track": "accuracy",
+   "name": "Small session-teacher cool-down + curve-weighted extra pass (SM210): the Small two-head with session inputs cooled down with Big with session inputs (SM187) as the teacher, then the next family&rsquo;s extra pass with the curve loss weighted twice; one seed, against the next-family Small two-head (SM185 + the extra pass)",
+   "eval": "GPU, 800 minutes; 732 set at full precision (REF) and F6 (723 users), decisive users at REF (761 users, the same 4 longest users missing for both models)",
+   "fork": "Nothing changed: the next family keeps its Small two-head; Tiny&rsquo;s SM209 goes alone",
+   "takeaway": "<strong>No go: Small gains 0.04% on instant but its curve is 0.024% worse on the 732 set, just over the 0.02% limit.</strong> On the decisive users the curve is 0.02% better, so the miss is marginal and rests on one seed. Tiny passed the same recipe (SM209) because its instant gain was larger (0.09%) and its curve flat. No second seed: even a pass would gain under 0.05%. Training speed 0.99 to 1.05 of the references.",
+   "inputs": "show-time",
+   "started_at": "2026-12-09T16:25+01:00",
+   "ended_at": "2026-12-10T05:45+01:00",
+   "gpu_minutes": 800,
+   "detail": {
+    "verdict": "NO GO (curve over the limit on both 732 sets). Branch sm210 (RESULT.md cdc47d0c).",
+    "table": {
+     "head": [
+      "Set",
+      "Instant change [95% CI]",
+      "Curve change [95% CI]"
+     ],
+     "rows": [
+      [
+       "732 REF",
+       "&minus;0.037% [&minus;0.055, &minus;0.021]",
+       "+0.024% [&minus;0.006, +0.065]"
+      ],
+      [
+       "732 F6",
+       "&minus;0.039% [&minus;0.057, &minus;0.023]",
+       "+0.022% [&minus;0.010, +0.067]"
+      ],
+      [
+       "decisive REF",
+       "&minus;0.037% [&minus;0.071, &minus;0.013]",
+       "&minus;0.020% [&minus;0.038, &minus;0.005]"
+      ]
+     ]
+    },
+    "notes": [
+     "Against the Small two-head with session inputs (SM185): instant &minus;0.20%, curve +0.005% (732 REF).",
+     "Control: SM195&rsquo;s extra pass rerun on its first 1,000 users matched closely, not bit for bit (first difference at 700 users, 1e-5); the committed rows are the control."
+    ]
+   }
+  },
   {
    "date": "12-09",
    "kind": "cpu",

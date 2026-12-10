@@ -3,6 +3,12 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-10
+
+- **Agent** - Small session-teacher cool-down + curve-weighted extra pass (SM210): no go. Instant -0.04% but curve
+  +0.024% on the 732 set (limit +0.02%); one seed. No second seed: even a pass would gain under 0.05%. The next family
+  keeps its Small two-head; Tiny's SM209 arm X2 is exported alone (answer-time head refit and ensemble weight first).
+
 ## 2026-12-09
 
 - **You** - "ok to all": PR #4 merged with its provenance pins and the same guard in the packaged reference (7f79b0d2,
