@@ -2,7 +2,8 @@
 
 usage: refresh_consents.py [--out FILE] [--min-interval-s 3600] [--force]
 
-Runs, from donation-worker/, the read-only SELECT of donation-worker/README.md:
+Runs, from donation-worker/, the read-only SELECT of donation-worker/README.md with the wrangler 4 already in npm's
+npx cache (node directly; else npx --no, which never installs or prompts):
   npx wrangler@4 d1 execute anki-rwkv-donations-log --remote --json --command "select collection_id, public_sharing,
   recorded_at, text_version, destination from consents"
 writes stdout to a temp file next to --out (default %LOCALAPPDATA%/anki-rwkv-donations/consents.json, outside the
@@ -57,9 +58,9 @@ def main():
         return code
 
     done("STARTED", 0)  # the attempt counts for the throttle even if this process is killed
-    npx = shutil.which("npx")
-    if not npx:
-        return done("FAIL: npx not found; the last consents file is kept", 1)
+    cmd = wrangler_cmd()
+    if not cmd:
+        return done("FAIL: neither a cached wrangler 4 nor npx found; the last consents file is kept", 1)
     tmp = out.with_name(f"{out.name}.tmp{os.getpid()}")
     err = out.with_name(f"{out.name}.err{os.getpid()}")
 
@@ -69,14 +70,13 @@ def main():
             text = " ".join(err.read_text(encoding="utf-8", errors="replace").split())
         except OSError:
             return ""
-        return re.sub(r"\S+@\S+", "<email>", text)[-300:]
+        return re.sub(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}", "<email>", text)[-300:]
 
     try:
-        # --no: never install or prompt (a prompt would wait forever); --prefer-offline: the cached wrangler 4.
-        # stdin closed and stdout/stderr to files, so no grandchild can hold a pipe of ours; a timeout kills the whole tree.
+        # stdin closed and stdout/stderr to files, so no grandchild can hold a pipe of ours; a timeout kills the
+        # whole tree
         with open(tmp, "wb") as f, open(err, "wb") as e:
-            proc = subprocess.Popen([npx, "--no", "--prefer-offline", *CMD], cwd=WORKER, stdin=subprocess.DEVNULL,
-                                    stdout=f, stderr=e)
+            proc = subprocess.Popen(cmd, cwd=WORKER, stdin=subprocess.DEVNULL, stdout=f, stderr=e)
             try:
                 code = proc.wait(timeout=args.timeout_s)
             except subprocess.TimeoutExpired:
@@ -106,8 +106,32 @@ def main():
                 time.sleep(0.5)
 
 
+def wrangler_cmd():
+    """The newest wrangler 4 already in npm's npx cache, run with node directly: npx's own resolution differed
+    between the watcher's environment and a shell (on 12-10 the watcher's npx asked to install the very version in
+    its cache). Else npx --no --prefer-offline (never installs or prompts: a prompt would wait forever). None when
+    neither exists. Nothing is ever installed here."""
+    cache = Path(os.environ.get("npm_config_cache")
+                 or Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "npm-cache")
+    found = []
+    for pj in cache.glob("_npx/*/node_modules/wrangler/package.json"):
+        try:
+            version = json.loads(pj.read_text(encoding="utf-8"))["version"]
+            key = tuple(int(x) for x in version.split("-")[0].split("."))
+        except (OSError, ValueError, KeyError):
+            continue
+        entry = pj.parent / "bin" / "wrangler.js"
+        if key[:1] == (4,) and entry.exists():
+            found.append((key, entry))
+    node = shutil.which("node")
+    if found and node:
+        return [node, str(max(found)[1]), *CMD[1:]]
+    npx = shutil.which("npx")
+    return [npx, "--no", "--prefer-offline", *CMD] if npx else None
+
+
 def kill_tree(proc):
-    """npx.cmd -> node: killing the cmd alone would leave node running (Windows)."""
+    """npx.cmd -> node -> workerd: killing the parent alone would leave children running (Windows)."""
     if os.name == "nt":
         subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], stdin=subprocess.DEVNULL,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
