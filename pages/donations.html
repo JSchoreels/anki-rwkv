@@ -119,9 +119,19 @@
   </section>
 
   <section class="panel" id="sec-goals">
-    <div class="panel-head"><h2>Milestones</h2></div>
+    <div class="panel-head"><h2>Milestones: MIT models</h2></div>
+    <p>Every donation counts here: all donated review histories may be used to train the models we publish under the MIT License.</p>
     <div id="goals"></div>
     <p class="muted">A milestone is reached when both bars are full. *LogLoss relative to a model trained with today&rsquo;s recipe, measured by training the Tiny model from scratch without a teacher on matching numbers of users of the 10k dataset. The gap comes from the missing teacher, so it applies to the Small and Tiny models; the Big model never learned from a teacher, so it does not pay it.</p>
+  </section>
+
+  <section class="panel" id="sec-dgoals" hidden>
+    <div class="panel-head"><h2>Milestones: MIT training dataset</h2></div>
+    <p>Only donations that may go into a public dataset count here: uploads whose donor ticked the public dataset box when uploading (each upload carries its own answer). Uploads without that yes, the research shares, the Fushi feed and withdrawn uploads are left out. A donor counts with the reviews of their public uploads only, with duplicates removed as above.</p>
+    <p id="dgoals-status"></p>
+    <div id="dgoals"></div>
+    <p class="muted">Targets: 1,000 users for a first public release, more than our 732-user evaluation set; 5,000 users, the size of the srs-benchmark training set; 10,000 users, the size of the anki-revlogs-10k dataset. Each target&rsquo;s reviews are its users &times; the 10k dataset&rsquo;s mean of 72,774 reviews per user, as above, and the lower bar decides.</p>
+    <p class="muted">To keep each donor&rsquo;s choice private, donors are rounded down to a multiple of 5, reviews are rounded to 2 significant figures and shown from 5 donors on, and both numbers change only when the donor count moves by a step of 5.</p>
   </section>
 
   <section class="panel" id="sec-history" hidden>
@@ -168,6 +178,43 @@
   const mill = (n) => (n >= 1e9 ? (n / 1e9).toFixed(2) + ' billion' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 1 : 2) + ' million' : n >= 1e3 ? Math.round(n / 1e3).toLocaleString('en-US') + 'k' : fmt(n));
   const day = (s) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
+  // MIT training dataset milestones: coarse figures only (donors floored to a multiple of 5, reviews to 2 significant
+  // figures), published by scripts/publish_donations_page.py from the releasable uploads
+  const sig2 = (n) => {  // a figure published with 2 significant figures, shown without false precision
+    const [d, u] = n >= 1e9 ? [1e9, ' billion'] : n >= 1e6 ? [1e6, ' million'] : n >= 1e3 ? [1e3, 'k'] : [1, ''];
+    return Number((n / d).toPrecision(2)).toLocaleString('en-US') + u;
+  };
+  function renderDatasetGoals(dg) {
+    if (!dg || !Array.isArray(dg.goals)) { $('sec-dgoals').hidden = true; return; }
+    $('sec-dgoals').hidden = false;
+    const ok = dg.status === 'ok' && dg.donors != null;
+    const step = dg.donor_step || 5;
+    const who = ok ? (dg.donors >= step ? `at least ${fmt(dg.donors)} donors` : `fewer than ${step} donors`) : '';
+    $('dgoals-status').innerHTML = ok
+      ? `<b>${who[0].toUpperCase()}${who.slice(1)}</b>${dg.reviews != null ? `, about <b>${sig2(dg.reviews)}</b> reviews` : ''} so far <span class="muted">(consents as of ${day(dg.consents_as_of)})</span>.`
+      : '<b>Consent figures not updated yet.</b> <span class="muted">The targets are below; progress appears once the consent records have been read.</span>';
+    $('dgoals').replaceChildren(...dg.goals.map((x) => {
+      const el = document.createElement('div');
+      el.className = 'goal';
+      const target = `${fmt(x.users_target)} users &middot; ${mill(x.reviews_target)} reviews`;
+      if (!ok || x.users_pct == null) {
+        el.innerHTML = `<div class="l1"><span class="t">${x.name}</span></div><p class="sub">${x.unlocks} &middot; ${target}</p>`;
+        return el;
+      }
+      const done = x.progress_pct >= 100;
+      el.innerHTML = `<div class="l1"><span class="t">${x.name}</span><span class="p">${pct(x.users_pct)} users &middot; ${pct(x.reviews_pct)} reviews</span></div>`
+        + `<p class="sub">${x.unlocks} &middot; ${target}</p>`
+        + ['users', 'reviews'].map((k) => {
+          const v = Math.max(0, Math.min(100, x[`${k}_pct`]));
+          return `<div class="bar2"><span class="bl">${k === 'users' ? 'Users' : 'Reviews'}</span>`
+            + `<div class="meter ${k}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v.toFixed(2)}" aria-label="${x.name}, ${k}"><i style="width:${v}%"></i></div></div>`;
+        }).join('')
+        + (done ? '<p class="sub">Reached.</p>'
+          : `<p class="sub">users ${dg.donors >= step ? fmt(dg.donors) + '+' : `under ${step}`} / ${fmt(x.users_target)} &middot; reviews ${dg.reviews != null ? '~' + sig2(dg.reviews) : 'not shown below 5 donors'} / ${mill(x.reviews_target)}</p>`);
+      return el;
+    }));
+  }
+
   function render(d) {
     const a = d.donations, ds = d.dataset, g = d.goals;
     const donors = a.donors_with_reviews, uniq = a.reviews_unique;
@@ -208,6 +255,7 @@
       return el;
     }));
     fillEta();
+    renderDatasetGoals(d.dataset_goals);
 
     SIZES = a.donors_by_reviews_hist ? a : null;
     renderSizes();

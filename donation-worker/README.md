@@ -30,7 +30,7 @@ Because `uploads` is pruned, the durable record of consent is the `consents` tab
 
 Release policy (decision D-1202-02, per file since review fsrs4anki-helper#665): consent binds one exact file. A file is releasable only when all of these hold:
 
-- a `consents` row whose `destination` basename is exactly the file's Worker name, `anki-<collection-id>-<UTC-timestamp>.<format>` with the extension, says `yes` with a text version in `dx-consent-v1`, `dx-consent-v2` or `dx-consent-v4` (the list `RELEASABLE_TEXT_VERSIONS` in `scripts/dx_export.py`). A yes for a `.revlog` never covers a `.colpkg` with the same ID and time;
+- a `consents` row whose `destination` basename is exactly the file's Worker name, `anki-<collection-id>-<UTC-timestamp>.<format>` with the extension, says `yes` with a text version in `dx-consent-v1`, `dx-consent-v2` or `dx-consent-v4` (the list `RELEASABLE_TEXT_VERSIONS` in `scripts/dx_consent.py`, used by `scripts/dx_export.py`). A yes for a `.revlog` never covers a `.colpkg` with the same ID and time;
 - no row with the same destination says anything else (several rows for one destination only come from a same-millisecond collision; if any of them is not a releasable yes, the file is not releasable);
 - the local withdrawal ledger of `scripts/dx_export.py` withdraws neither its collection ID nor its file hash.
 
@@ -47,6 +47,14 @@ Example queries, run with `wrangler d1 execute anki-rwkv-donations-log --remote 
 - releasable files, the same rule as `scripts/dx_export.py` apart from its local ledger and its file name check: `select c.destination, c.text_version from consents c where c.public_sharing = 1 and c.text_version in ('dx-consent-v1', 'dx-consent-v2', 'dx-consent-v4') and c.destination is not null and not exists (select 1 from consents o where o.destination = c.destination and (o.public_sharing <> 1 or o.text_version is null or o.text_version not in ('dx-consent-v1', 'dx-consent-v2', 'dx-consent-v4'))) order by c.recorded_at`. A logged request does not prove the upload finished, so check each file exists in Dropbox.
 
 To export the consents for `scripts/dx_export.py --consents`, write the JSON to a file outside the repository (the default path is `%LOCALAPPDATA%/anki-rwkv-donations/consents.json`, or `~/anki-rwkv-donations/consents.json` without `LOCALAPPDATA`): `cd ~/workspace/anki-rwkv/donation-worker && nvm use 22.22.3 && npx wrangler@4 d1 execute anki-rwkv-donations-log --remote --json --command "select collection_id, public_sharing, recorded_at, text_version, destination from consents" > ~/anki-rwkv-donations/consents.json`.
+
+The selected columns are exactly `CONSENT_COLUMNS` in `scripts/dx_consent.py` (`collection_id, public_sharing, recorded_at, text_version, destination`); a row without one of them stops the reader. The same file feeds the "Milestones: MIT training dataset" block of the data campaign page (`pages/donations.html`, written by `scripts/publish_donations_page.py`). On the Windows PC that runs the donations watcher, put it at `%LOCALAPPDATA%\anki-rwkv-donations\consents.json` (next to `refresh-state.json`; never in the repository). Wrangler is not signed in on the PC: run the command on the Mac and copy the file over, or, once signed in on the PC, run from `donation-worker` in `cmd.exe` (Windows PowerShell's `>` writes UTF-16, which the reader refuses):
+
+```
+npx wrangler@4 d1 execute anki-rwkv-donations-log --remote --json --command "select collection_id, public_sharing, recorded_at, text_version, destination from consents" > %LOCALAPPDATA%\anki-rwkv-donations\consents.json
+```
+
+The page's next refresh (about every 5 minutes) reads it without waiting for new donations. A file older than 14 days (`ANKI_RWKV_CONSENTS_MAX_AGE_DAYS`, or `--consents-max-age-days`) is not used: the page keeps its last published dataset figures with their date, or shows "Consent figures not updated yet" when there are none, and the rest of the page refreshes as before.
 
 ## Setup and deployment
 

@@ -20,6 +20,15 @@ donations.json are those of the last point (the files that arrived before it) an
 added. Points already published are kept as they are (a late file counts in the next point); --rebuild-history
 recomputes all of them from the first day.
 
+MIT training dataset milestones (dataset_goals, user 12-10): the same inventory steps on the releasable campaign files
+only (scripts/dx_consent.py, the consent rules of scripts/dx_export.py), from the Worker's consents export
+(--consents, default %LOCALAPPDATA%/anki-rwkv-donations/consents.json; how to make it: donation-worker/README.md) and
+the withdrawal ledger. Published coarsely: donors floored to a multiple of 5, reviews to 2 significant figures (none
+below 5 donors), both changing only when the floored donor count changes. A missing, unreadable or stale consents file
+(older than --consents-max-age-days, 14) keeps the last published figures with their date, or "not updated yet";
+the totals and the history publish as before. A new consents export or ledger updates the block at the last point
+without waiting for a new history point.
+
 --force    recompute donations.json at the last point even when no new point is due (after a rules change).
 --check    writes nothing; exits 1 when the json is missing or the json or the history fail the privacy check.
 """
@@ -32,7 +41,7 @@ import os
 import re
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -292,7 +301,7 @@ def goals_block(agg):
     }
 
 
-def build(agg, fp, inventory_run):
+def build(agg, fp, inventory_run, dataset_goals=None):
     pub = {k: agg[k] for k in AGG_KEYS if k in agg}
     if "donors_by_reviews_log" in agg:
         pub["donors_by_reviews_hist"] = donor_size_hist(agg["donors_by_reviews_log"], agg.get("reviews_per_donor_median"))
@@ -303,13 +312,193 @@ def build(agg, fp, inventory_run):
         "donations": pub,
         "dataset": DATASET,
         "goals": goals_block(pub),
+        "dataset_goals": dataset_goals or dataset_goals_pending(None),
     }
+
+
+# ------------------------------------------------------------------------------------- MIT training dataset milestones
+# Counts only what a public dataset may hold (user 12-10): the campaign files that are releasable under the consent
+# rules of scripts/dx_consent.py (the same functions as scripts/dx_export.py's staging and user selection). The
+# releasable collections go through the same inventory steps as the page's totals (donor grouping, unions,
+# cross-donor copies, review-level dedup), on their own, as a release build stages only releasable files: a donor
+# with some releasable files counts with the reviews of those files only.
+# Privacy: the public-sharing donors are few and their count moves often, so the page gets donors floored to a
+# multiple of DATASET_DONOR_STEP, reviews rounded to DATASET_REVIEW_SIG significant figures and shown only from
+# DATASET_DONOR_STEP donors, and both figures change only when the floored donor count changes (a step of 5 donors,
+# as the history chart): no page change can be traced to one donor's consent.
+DATASET_DONOR_STEP = 5
+DATASET_REVIEW_SIG = 2
+# consents.json older than this keeps the last published figures (with their date); env var for the watcher's runs
+CONSENTS_MAX_AGE_DAYS = float(os.environ.get("ANKI_RWKV_CONSENTS_MAX_AGE_DAYS") or 14)
+DATASET_SCOPE = "-dataset"  # the dataset subset's own range edges and caches in the inventory cache
+# Targets (users; reviews = users x the 10k dataset's mean per user, as the model milestones):
+DATASET_GOAL_SPECS = (
+    ("d1", "Milestone 1 (First public release)", 1_000,
+     "A first public dataset of donated review logs, larger than our 732-user evaluation set"),
+    ("d2", "Milestone 2 (srs-benchmark size)", 5_000,
+     "As many users as the srs-benchmark training set (5,000)"),
+    ("d3", "Milestone 3 (anki-revlogs-10k size)", 10_000,
+     "As many users as the anki-revlogs-10k dataset (10,000)"),
+)
+DATASET_BLOCK_KEYS = {"status", "consents_as_of", "donors", "reviews", "donor_step", "review_sig_figs", "goals"}
+DATASET_GOAL_KEYS = {"id", "name", "unlocks", "users_target", "reviews_target", "users_pct", "reviews_pct",
+                     "progress_pct"}
+DATASET_STATUS = ("ok", "not_updated")
+
+
+def dataset_goal_rows(donors, reviews):
+    """Goal rows for published (already rounded) figures; None figures give empty bars (pct None)."""
+    out = []
+    for gid, name, users, unlocks in DATASET_GOAL_SPECS:
+        target = users * DATASET["reviews_per_user_mean"]
+        row = {"id": gid, "name": name, "unlocks": unlocks, "users_target": users, "reviews_target": target,
+               "users_pct": None, "reviews_pct": None, "progress_pct": None}
+        if donors is not None:
+            u = 100 * min(donors, users) / users
+            r = 100 * min(reviews or 0, target) / target
+            row.update(users_pct=round(u, 3), reviews_pct=round(r, 3), progress_pct=round(min(u, r), 3))
+        out.append(row)
+    return out
+
+
+def dataset_goals_pending(old):
+    """No new figures (consents.json missing, stale or unreadable): the last published figures with their date, or
+    the "not updated yet" block when none were ever published."""
+    if isinstance(old, dict) and old.get("status") == "ok" and not dataset_problems(old):
+        return old
+    return {"status": "not_updated", "consents_as_of": None, "donors": None, "reviews": None,
+            "donor_step": DATASET_DONOR_STEP, "review_sig_figs": DATASET_REVIEW_SIG, "goals": dataset_goal_rows(None, None)}
+
+
+def dataset_goals_block(donors_raw, reviews_raw, as_of, old=None):
+    """The published block from exact figures: donors floored to a multiple of 5, reviews rounded to 2 significant
+    figures and null below 5 donors; while the floored donor count equals the last published one, the last
+    published review figure is kept (figures move only in steps of 5 donors)."""
+    step = DATASET_DONOR_STEP
+    donors = int(donors_raw) // step * step
+    reviews = round_sig(int(reviews_raw), DATASET_REVIEW_SIG) if donors >= step else None
+    if isinstance(old, dict) and old.get("status") == "ok" and old.get("donors") == donors \
+            and not dataset_problems(old):
+        reviews = old.get("reviews")
+    return {"status": "ok", "consents_as_of": as_of, "donors": donors, "reviews": reviews, "donor_step": step,
+            "review_sig_figs": DATASET_REVIEW_SIG, "goals": dataset_goal_rows(donors, reviews)}
+
+
+def dataset_problems(block):
+    """Privacy rules of the dataset block: fixed keys, a donor count on the 5-donor grid, a review total of 2
+    significant figures and none below 5 donors, a date (day only), goal rows that follow from those figures."""
+    if not isinstance(block, dict) or set(block) != DATASET_BLOCK_KEYS:
+        return ["dataset milestones: unexpected keys"]
+    probs = []
+    d, r, step = block["donors"], block["reviews"], DATASET_DONOR_STEP
+    if block["status"] not in DATASET_STATUS:
+        probs.append("dataset milestones: unknown status")
+    if block["donor_step"] != step or block["review_sig_figs"] != DATASET_REVIEW_SIG:
+        probs.append("dataset milestones: unexpected rounding")
+    if block["status"] == "not_updated":
+        if d is not None or r is not None or block["consents_as_of"] is not None:
+            probs.append("dataset milestones: figures without consents")
+    else:
+        if not isinstance(d, int) or isinstance(d, bool) or d < 0 or d % step:
+            probs.append("dataset milestones: donors not a multiple of 5")
+        elif d < step and r is not None:
+            probs.append("dataset milestones: reviews published below 5 donors")
+        if r is not None and (not isinstance(r, int) or r < 0 or round_sig(r, DATASET_REVIEW_SIG) != r):
+            probs.append("dataset milestones: reviews not rounded to 2 significant figures")
+        if not isinstance(block["consents_as_of"], str) or not re.fullmatch(r"\d{4}-\d\d-\d\d", block["consents_as_of"]):
+            probs.append("dataset milestones: consents date missing or not a day")
+    goals = block["goals"]
+    if not isinstance(goals, list) or any(not isinstance(g, dict) or set(g) != DATASET_GOAL_KEYS for g in goals):
+        probs.append("dataset milestones: unexpected goal keys")
+    elif not probs and goals != dataset_goal_rows(d, r):
+        probs.append("dataset milestones: goal rows do not follow from the published figures")
+    return probs
+
+
+def consents_status(path, max_age_days=CONSENTS_MAX_AGE_DAYS, now=None):
+    """("missing" | "stale" | "fresh", the file's UTC day or None) of the consents export."""
+    try:
+        mtime = Path(path).stat().st_mtime
+    except (OSError, TypeError):
+        return "missing", None
+    now = time.time() if now is None else now
+    day = datetime.fromtimestamp(mtime, timezone.utc).strftime("%Y-%m-%d")
+    return ("stale" if now - mtime > max_age_days * 86400 else "fresh"), day
+
+
+def consents_fingerprint(consents, ledger, max_age_days=CONSENTS_MAX_AGE_DAYS, now=None):
+    """What the dataset figures depend on besides the files: the consents export, the ledger and the freshness. Kept
+    in the local refresh state only (never published)."""
+    h = hashlib.sha256(consents_status(consents, max_age_days, now)[0].encode())
+    for p in (consents, ledger):
+        try:
+            h.update(Path(p).read_bytes())
+        except (OSError, TypeError):
+            h.update(b"-")
+    return h.hexdigest()
+
+
+def releasable_cols(cols, folders, releasable, withdrawn_hashes, index):
+    """The inventory collections a release build would stage and export (scripts/dx_export.py stage + select_users,
+    through dx_consent's functions): a file of an eligible source whose consent key is releasable, a conformed copy
+    with the bytes its conform record names (the inventory's file hash), no withdrawn hash, and the converter's
+    upload name of the staged file (a whole file, never a collection inside a zip) covered by a yes."""
+    import dx_consent as dc
+    by_name = {Path(f).name: Path(f) for f in _folders(folders)}
+    out = []
+    for c in cols:
+        if c["source"] not in dc.ELIGIBLE_SOURCES or c["folder"] not in by_name:
+            continue
+        source_name, rec = dc.consent_source(by_name[c["folder"]] / c["name"], index)
+        if source_name is None or not dc.staged_file_releasable(source_name, rec, c["sha"], releasable,
+                                                                withdrawn_hashes):
+            continue
+        # staged under the source's name: the converter labels it so ("<name>::<inner>" for a zip's collections)
+        staged_label = source_name + c["label"][len(c["name"]):] if c["label"].startswith(c["name"]) else None
+        entry = {"upload_name": dc.campaign_upload(staged_label) if staged_label else None, "sha256": c["sha"]}
+        if dc.file_consent(entry, releasable, withdrawn_hashes):
+            out.append(c)
+    return out
+
+
+def dataset_figures(inc, cache, cols, folders, pairs, consents, ledger, conform_state):
+    """(donors with reviews, reviews) of the releasable collections, counted as the page counts its totals."""
+    import dx_consent as dc
+    led = dc.load_ledger(ledger)
+    releasable = dc.releasable_uploads(dc.load_consents(consents), led)
+    _, withdrawn_hashes = dc.ledger_withdrawn(led)
+    index = dc.conform_index(conform_state) if conform_state else None
+    rel = releasable_cols(cols, folders, releasable, withdrawn_hashes, index) if releasable else []
+    if not any(c["n"] for c in rel):
+        return 0, 0
+    agg = inc.compute(cache, rel, history=False, pairs=pairs, scope=DATASET_SCOPE, gc=False)["agg"]
+    return int(agg["donors_with_reviews"]), milestone_reviews(agg)
+
+
+def refresh_dataset_goals(old_block, inc, cache, cols, folders, pairs, opts):
+    """The dataset block for these collections; never raises (the page's totals must publish regardless)."""
+    status, day = consents_status(opts.consents, opts.consents_max_age_days)
+    if status != "fresh":
+        return dataset_goals_pending(old_block)
+    try:
+        donors, reviews = dataset_figures(inc, cache, cols, folders, pairs, opts.consents, opts.ledger,
+                                          opts.conform_state)
+    except SystemExit as exc:  # malformed consents or ledger (dx_consent fails closed): keep the last figures
+        print(f"dataset milestones not updated: {str(exc)[:200]}", file=sys.stderr)
+        return dataset_goals_pending(old_block)
+    except Exception as exc:  # noqa: BLE001
+        print(f"dataset milestones not updated: {type(exc).__name__}", file=sys.stderr)
+        return dataset_goals_pending(old_block)
+    return dataset_goals_block(donors, reviews, day, old_block)
 
 
 def privacy_problems(doc, folder):
     probs = []
-    if set(doc) - {"generated", "inventory_run", "source_fingerprint", "donations", "dataset", "goals"}:
+    if set(doc) - {"generated", "inventory_run", "source_fingerprint", "donations", "dataset", "goals",
+                   "dataset_goals"}:
         probs.append("unexpected top-level keys")
+    if "dataset_goals" in doc:
+        probs += dataset_problems(doc["dataset_goals"])
     if set(doc.get("donations", {})) - set(AGG_KEYS):
         probs.append("unexpected aggregate keys")
     for key in ("reviews_by_source", "donors_by_source"):
@@ -353,7 +542,20 @@ def main():
     ap.add_argument("--cache", help="inventory cache directory (default: %%LOCALAPPDATA%%/anki-rwkv-donations/...)")
     ap.add_argument("--workers", type=int, default=4, help="processes reading new files when there are many")
     ap.add_argument("--out-dir", help="write donations.json / donations-history.json here (tests); default pages/data")
+    import dx_consent as dc
+    ap.add_argument("--consents", default=str(dc.DEFAULT_CONSENTS),
+                    help="the Worker's consents table, wrangler d1 execute --json output (donation-worker/README.md); "
+                         "missing = the dataset milestones keep their last figures")
+    ap.add_argument("--ledger", default=str(dc.DEFAULT_LEDGER), help="withdrawal ledger (missing = empty)")
+    ap.add_argument("--conform-state", default=str(dc.DEFAULT_CONFORM_STATE),
+                    help="scripts/conform_revlog_only.py's state dir (the folders are revlog-only copies); 'none' "
+                         "when the folders hold original uploads (tests)")
+    ap.add_argument("--consents-max-age-days", type=float, default=CONSENTS_MAX_AGE_DAYS,
+                    help="an older consents file keeps the last published dataset figures "
+                         "(env ANKI_RWKV_CONSENTS_MAX_AGE_DAYS)")
     args = ap.parse_args()
+    if str(args.conform_state).lower() == "none":
+        args.conform_state = None
     out, history = OUT, HISTORY
     if args.out_dir:
         out, history = Path(args.out_dir) / OUT.name, Path(args.out_dir) / HISTORY.name
@@ -379,13 +581,32 @@ def main():
                                             settle=inc.SETTLE_S if args.settle is None else args.settle)
     frozen = [] if args.rebuild_history or not history_is_current(hist) else hist
     times, horizon, pairs = inc.plan(cache, cols, pending, t_first, frozen)
+    consents_fp = consents_fingerprint(args.consents, args.ledger, args.consents_max_age_days)
     state = {"folders_fp": fp_scan, "processed_collections": len(cols), "files_waiting": len(pending),
-             "horizon": inc.iso(horizon), "last_point": frozen[-1]["t"] if frozen else None}
+             "horizon": inc.iso(horizon), "last_point": frozen[-1]["t"] if frozen else None,
+             "consents_fp": read_state().get("consents_fp")}
+    old_dataset = (old or {}).get("dataset_goals")
     if times:
         cutoff = times[-1]
     elif frozen and (args.force or not old):
         cutoff = inc.parse_iso(frozen[-1]["t"])
     else:
+        # no new point: the dataset milestones still follow a new consents export or ledger (at the last point)
+        if old and frozen and (old_dataset is None or state["consents_fp"] != consents_fp):
+            subset = [c for c in cols if c["arrival"] < inc.parse_iso(frozen[-1]["t"])]
+            block = refresh_dataset_goals(old_dataset, inc, cache, subset, folder, pairs, args)
+            state["consents_fp"] = consents_fp
+            if block != old_dataset:
+                doc = dict(old, generated=datetime.now().isoformat(timespec="minutes"), dataset_goals=block)
+                probs = privacy_problems(doc, folder) + history_problems(hist, doc)
+                if probs:
+                    write_state(**state, result="refused", seconds=round(time.time() - t0, 1))
+                    sys.exit("refusing to write: " + "; ".join(probs))
+                out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+                write_state(**state, result="dataset milestones written", seconds=round(time.time() - t0, 1))
+                print(f"wrote {out.name}: dataset milestones {block['status']} ({block['donors']} donors, step "
+                      f"{DATASET_DONOR_STEP}) at {old.get('inventory_run')}; {time.time() - t0:.0f} s")
+                return 0
         write_state(**state, result="waiting", seconds=round(time.time() - t0, 1))
         print(f"no new point yet: fewer than {MIN_DONORS_PER_POINT} new donors since {state['last_point']} "
               f"({len(pending)} files waiting to settle); {time.time() - t0:.0f} s")
@@ -399,7 +620,9 @@ def main():
               f"new donors; {time.time() - t0:.0f} s")
         return 0
     new_hist = frozen + points
-    doc = build(res["agg"], inc.subset_fingerprint(subset), inc.iso(cutoff))
+    dataset_goals = refresh_dataset_goals(old_dataset, inc, cache, subset, folder, pairs, args)
+    state["consents_fp"] = consents_fp
+    doc = build(res["agg"], inc.subset_fingerprint(subset), inc.iso(cutoff), dataset_goals)
     probs = privacy_problems(doc, folder) + history_problems(new_hist, doc)
     if probs:
         write_state(**state, result="refused", seconds=round(time.time() - t0, 1))

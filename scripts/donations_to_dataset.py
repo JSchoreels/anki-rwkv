@@ -59,6 +59,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 import donor_inventory as inv  # noqa: E402
 import review_dedup as rd  # noqa: E402
+from dx_consent import CAMPAIGN_UPLOAD, campaign_upload  # noqa: E402,F401
 
 # the revlog-only copies of the four donation folders (publish_donations_page.DEFAULT_FOLDERS; conformed by
 # scripts/conform_revlog_only.py: same names and review data as the originals, no card text)
@@ -315,18 +316,8 @@ def donor_uuid(label):
     return match[1].lower() if match else None
 
 
-# The exact name the donation Worker gives a campaign upload: anki-<donor ID>-<UTC time>.<format>. Anything else
-# (a Dropbox autorename such as "... (1).colpkg", a file inside a zip, a hand-named file) has no canonical name, so
-# scripts/dx_export.py never finds a per-file consent for it (fail closed).
-CAMPAIGN_UPLOAD = re.compile(r"anki-((?i:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}))"
-                             r"(-[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}-[0-9]{2}\.[0-9]{3}Z\.[A-Za-z0-9]+)")
-
-
-def campaign_upload(name):
-    """The canonical Worker name of a campaign upload (anki-<donor ID lowercased>-<UTC time>.<ext>, the rest as is),
-    from its file name or its Dropbox path (the basename must match whole), else None."""
-    match = CAMPAIGN_UPLOAD.fullmatch((name or "").replace("\\", "/").rsplit("/", 1)[-1])
-    return f"anki-{match[1].lower()}{match[2]}" if match else None
+# campaign_upload (the canonical Worker name of a campaign upload, else None) lives in scripts/dx_consent.py: one parser
+# for file names and Worker paths, shared with scripts/dx_export.py and the campaign page.
 
 
 def file_entry(row):

@@ -657,33 +657,35 @@ def _bounds(values_sample, parts, dtype):
     return np.unique(q.astype(dtype))
 
 
-def id_ranges(cache, cols):
+def id_ranges(cache, cols, scope=""):
     """Review-id range edges of the range passes (kept in the index while the total stays within 30%, so each file's
-    cut positions are computed once) and the cut positions of each collection."""
+    cut positions are computed once) and the cut positions of each collection. scope names a separate set of edges
+    and cuts for a subset of the collections (the page's dataset milestones), so a subset run never resets the full
+    run's edges."""
     total = sum(c["n"] for c in cols)
-    e = cache.index.get("id_edges")
+    e = cache.index.get("id_edges" + scope)
     if not e or not (0.7 * e["total"] <= total <= 1.3 * e["total"]):
         sample = np.concatenate([npy_sample(cache.path(c["fkey"], c["k"], "ids"), c["n"]) for c in cols if c["n"]]
                                 or [np.zeros(0, np.int64)])
         edges = _bounds(np.sort(sample), math.ceil(total / CHUNK_REVIEWS), np.int64)
         e = {"total": total, "edges": edges.tolist(), "v": (e or {}).get("v", 0) + 1}
-        cache.index["id_edges"] = e
+        cache.index["id_edges" + scope] = e
     edges = np.array(e["edges"], np.int64)
     cuts = []
     for c in cols:
         sub = cache.index["files"][c["fkey"]]["subs"][c["k"]]
-        if sub.get("cuts_v") != e["v"]:
-            sub["cuts"] = npy_bounds(cache.path(c["fkey"], c["k"], "ids"), c["n"], edges).tolist()
-            sub["cuts_v"] = e["v"]
-        cuts.append(sub["cuts"])
+        if sub.get("cuts_v" + scope) != e["v"]:
+            sub["cuts" + scope] = npy_bounds(cache.path(c["fkey"], c["k"], "ids"), c["n"], edges).tolist()
+            sub["cuts_v" + scope] = e["v"]
+        cuts.append(sub["cuts" + scope])
     return edges, cuts
 
 
-def copies_and_arrivals(cache, cols, groups, history=True):
+def copies_and_arrivals(cache, cols, groups, history=True, scope=""):
     """cross_donor_copies over review-id ranges, plus (history) the arrival of every counted review: a review of a
     donor arrives with the earliest of the donor's files (or ghosts of them) holding it, and a review held by several
     donors as the same row with the earliest of those. Returns (copies, {arrival ms: reviews})."""
-    edges, cuts = id_ranges(cache, cols)
+    edges, cuts = id_ranges(cache, cols, scope)
     # arrival times as codes in time order (bincount per range instead of sorting them)
     times = sorted({c["arrival"] for c in cols} | {g["arrival"] for c in cols for g in c["ghosts"]
                                                    if g.get("arrival") is not None})
@@ -792,7 +794,7 @@ class _Lazy:
         return (self[d] for d in range(len(self)))
 
 
-def review_dedup(cache, cols, groups, used):
+def review_dedup(cache, cols, groups, used, scope=""):
     """donor_inventory.review_dedup_total from the cache: per donor (cached by its collections in priority order)
     the exact-id union minus whole-second copies and near-duplicates, then the cross-donor dedup with candidate pairs
     built over hash ranges. Returns (total, stats) as review_dedup_total."""
@@ -836,18 +838,18 @@ def review_dedup(cache, cols, groups, used):
     live = [d for d, s in enumerate(sizes) if s]
     candidates = None
     if len(live) >= 2:
-        hp = cache.index.get("hash_parts")
+        hp = cache.index.get("hash_parts" + scope)
         total = sum(sizes)
         if not hp or not (0.7 * hp["total"] <= total <= 1.3 * hp["total"]):
             hp = {"total": total, "parts": max(1, math.ceil(total / CHUNK_REVIEWS))}
-            cache.index["hash_parts"] = hp
+            cache.index["hash_parts" + scope] = hp
         parts = hp["parts"]
         edges = np.array([(k << 64) // parts for k in range(1, parts)], dtype=np.uint64)
         hs = {d: cache.groups / f"{hpaths[d]}.h.npy" for d in live}
         rows = {d: cache.groups / f"{hpaths[d]}.hrow.npy" for d in live}
         cut = {}
         for d in live:
-            meta_path = cache.groups / f"{hpaths[d]}.cuts.json"
+            meta_path = cache.groups / f"{hpaths[d]}.cuts{scope}.json"
             got = None
             if meta_path.exists():
                 try:
@@ -869,7 +871,7 @@ def review_dedup(cache, cols, groups, used):
         candidates = rd.orient_pairs(*found)
         del hs, rows, found
     # strict blocks of donor pairs, keyed by the two donors' contents (reused while neither donor changes)
-    spath = cache.root / "strict-blocks.json"
+    spath = cache.root / f"strict-blocks{scope}.json"
     try:
         sc = {tuple(k.split("|")): v for k, v in json.loads(spath.read_text(encoding="utf-8")).items()}
     except Exception:  # noqa: BLE001
@@ -1004,8 +1006,11 @@ def donor_arrivals(cols, groups):
     return out
 
 
-def compute(cache, cols, history=True, annotate=False, pairs=None):
-    """Everything the page needs for these collections: the aggregate (as a full run) and the arrival data."""
+def compute(cache, cols, history=True, annotate=False, pairs=None, scope="", gc=True):
+    """Everything the page needs for these collections: the aggregate (as a full run) and the arrival data.
+    For a subset of the collections (the page's dataset milestones) pass a scope (its own range edges, cuts and
+    strict-block cache, so the full run's stay valid) and gc=False (its per-donor caches are never collected here:
+    the full run's would be, when no full compute touched them for hours)."""
     t0 = time.time()
     pairs = update_pairs(cache, cols) if pairs is None else pairs
     groups, n_dup, n_contained, rows = group_cols(cols, pairs, annotate=annotate)
@@ -1013,11 +1018,12 @@ def compute(cache, cols, history=True, annotate=False, pairs=None):
     used = set()
     merged = merge_groups(cache, cols, groups, used)
     t2 = time.time()
-    copies, arrivals = copies_and_arrivals(cache, cols, groups, history=history)
+    copies, arrivals = copies_and_arrivals(cache, cols, groups, history=history, scope=scope)
     t3 = time.time()
-    dedup_total, dedup_stats = review_dedup(cache, cols, groups, used)
+    dedup_total, dedup_stats = review_dedup(cache, cols, groups, used, scope=scope)
     t4 = time.time()
-    gc_groups(cache, used)
+    if gc:
+        gc_groups(cache, used)
     agg = aggregate(cols, groups, n_dup, n_contained, merged, copies, dedup_total, dedup_stats,
                     rows=rows if annotate else None)
     log(f"compute {len(cols)} collections: grouping {t1 - t0:.1f} s, unions {t2 - t1:.1f} s, "
