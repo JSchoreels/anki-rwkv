@@ -22,6 +22,13 @@ only if the pre-registered interim gate passes, Small Instant-Only (`sm205sio`) 
   610 with it.
 - **ETA:** `SM216 Tiny scored` about 15:00 Thu 12-10; `SM216 DONE` about 15:00 (Small skipped) or 20:30-21:30.
 - **Queue:** owner `sm216`, claim gpu, cap 0.8 (scorer retries 0.92). Quiet windows respected (`sm135_block.py`).
+- **Checked at launch:**
+  - GPU smoke OK in 1.6 min (`gpu/check-gpu-sm216.json`). The K 0.2 extra pass on the longest gate user peaked at
+    6,223 MiB (Tiny) and 5,725 MiB (Small), with finite losses. The scorer reproduces the committed rows of
+    `sm204tio` (REF, T24) and `sm205sio` (REF, F6) exactly (max abs 0.0).
+  - G1 **bitwise** in 8.7 min: SM197's Small Instant-Only extra pass rerun through the wrapper at K 1 gives 10 of
+    10 logged lines identical (`gpu/check-ctl-sm216.json`).
+  - Tiny control tc started 10:17.
 
 ## Wait (no agent should stay alive for this)
 
