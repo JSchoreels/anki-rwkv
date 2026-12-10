@@ -53,7 +53,7 @@ def main():
 
     def done(result, code):
         stamp.write_text(json.dumps({"unix": time.time(), "time": time.strftime("%Y-%m-%dT%H:%M:%S"),
-                                     "result": result}), encoding="utf-8")
+                                     "result": result, "runner": runner()}), encoding="utf-8")
         print(result)
         return code
 
@@ -128,6 +128,17 @@ def wrangler_cmd():
         return [node, str(max(found)[1]), *CMD[1:]]
     npx = shutil.which("npx")
     return [npx, "--no", "--prefer-offline", *CMD] if npx else None
+
+
+def runner():
+    """Local diagnostics for the stamp: how wrangler is started here (no secrets: npm_* names only, a few values)."""
+    cache = Path(os.environ.get("npm_config_cache")
+                 or Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "npm-cache")
+    return {"node": shutil.which("node"), "npx": shutil.which("npx"), "npm_cache": str(cache),
+            "cached_wrangler": [str(p.parent.parent.parent.name) for p in
+                                cache.glob("_npx/*/node_modules/wrangler/package.json")],
+            "npm_env": sorted(k for k in os.environ if k.lower().startswith("npm_")),
+            "registry": os.environ.get("npm_config_registry") or os.environ.get("NPM_CONFIG_REGISTRY")}
 
 
 def kill_tree(proc):
