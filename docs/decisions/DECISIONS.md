@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-10
 
+- **You** - Big app curve fix integrated and documented everywhere, crediting mcgrizzz (issue #5): the fork's PyTorch
+  developer runners follow the same 1-day rule, fork and repository docs and the Hugging Face staging copies no longer
+  say the app ignores the residual. Hugging Face upload blocked: no valid write credential on the PC.
+
 - **Agent** - Big app curve scored (SM213): with the fork fix, Big's app curve is within 0.01% of the published curve
   (-0.21% vs the app curve before 12-09 on the 732 set, -0.12% on the decisive users). The package reference and
   integration notes are on main; the small-vs-big page says which curve the app uses. Results posted on issue #5.

@@ -9,7 +9,8 @@ The Big two-head models output a mixture curve (128 fixed forgetting curves, wei
 that the benchmark adds to it. There are three curves, and the app uses the third:
 
 - **Published**: the mixture plus the residual everywhere, `z(t) = L(t) + r(t)` in logits. This is the curve every published Big curve LogLoss measures.
-- **App before 2026-12-09**: the mixture alone, `L(t)`. The Anki fork ignored the residual.
+- **App before 2026-12-09**: the mixture alone, `L(t)`. The Anki fork ignored the residual. The gap was reported by mcgrizzz in
+  [anki-rwkv issue #5](https://github.com/JSchoreels/anki-rwkv/issues/5); thank you.
 - **App since 2026-12-09 (fork main `55b007114`)**: the residual curve up to 1 day, and from 1 day on the residual curve with a monotone
   rule, so the predicted recall never rises with time. The Small and Tiny sizes are unchanged.
 

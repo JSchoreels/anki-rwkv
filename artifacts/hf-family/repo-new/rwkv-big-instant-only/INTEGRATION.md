@@ -83,9 +83,10 @@ state. Then `prehead_norm` and the heads:
   `p_j = 0.5 + (exp(x_j) - 1) * e^(21 - 18.5)`, linearly interpolated at `t`: `res = 1e-5 + (1 - 2e-5) * interp(t)`.
 - `p_curve(t) = sigmoid(logit(raw) + res)` (the training code's output, stored in the test vectors).
 
-**The Anki fork schedules with the raw forgetting curve `raw` and ignores the ahead residual** (its big engine, since the
-first big model). The fork's own parity tests compare against the raw curve; the test vectors here hold the training code's
-`p_curve` with the residual, which is what `check_testvectors.py` checks.
+This model's curve head is untrained (section 1): never use `p_curve`, `raw` or `res` from it. For the Big two-head
+model the Anki fork schedules on `p_curve` with the residual since 2026-12-09, kept from rising after 1 day (before, it used
+`raw` and ignored the residual; reported by mcgrizzz in [anki-rwkv issue #5](https://github.com/JSchoreels/anki-rwkv/issues/5)); see that model's `INTEGRATION.md`. The test vectors
+here hold the training code's `p_curve` with the residual, which is what `check_testvectors.py` checks.
 
 No input feature is zeroed by the architecture (the small models zero feature 22; this model uses it).
 

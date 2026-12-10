@@ -13,6 +13,26 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1210-02 - Big app curve fix integrated, docs aligned, mcgrizzz credited (You)
+
+- **Decision:** Jonathan 12-10 morning: "let's integrate it to Anki and align all documents about this issue as hugging
+  face. Push on Anki main ... communicate we're proceeding with the fix and credit them." The fix is D-1209-06 (Big's
+  trained ahead residual in the app, never rising after 1 day), reported by mcgrizzz in issue #5; SM213 scored it.
+- **Done (fork, branch `curve-fix-align` merged into fork main):** `qt/aqt/rwkv_inference/app_curve.py` implements the
+  rule in PyTorch; `RwkvInferenceProcess.predict_func` and the optional srs-benchmark bridge use it (before, they added
+  the residual without the rule; neither ships in the app). New Python test on the synthetic vectors
+  `big-app-curve-vectors.json.gz` (within 2.7e-6, never rising after 1 day). Docs: `RELEASE.md` Unreleased entry with
+  the credit, `docs/rwkv.MD`, `RWKV_FAQ.md`, the next-family report (SM213 table), `HANDOFF-next-family.md`.
+- **Done (this repository, branch `curve-fix-docs`):** credit in `release/package/big/INTEGRATION.md` and the
+  small-vs-big page; `docs/SMALL_MODEL_INTEGRATION.md` and the Hugging Face staging copies
+  (`artifacts/hf-family/repo-new/`: README, top-level and per-model `INTEGRATION.md`) describe the app curve (Big:
+  residual + 1-day rule, with SM213's numbers; Small and Tiny: the full formula with the constant 1e-5 residual).
+- **Blocked:** the Hugging Face upload. The only HF credential on the PC (`artifacts/cache/huggingface/token`, OAuth
+  login of 10-11 for the dataset download) has expired, `huggingface_hub` is not installed, and no public model repo
+  of the account was found; no token was created. Needs Jonathan: a write token or upload from the Mac, and the
+  mirror's repo id.
+- **Undo:** revert the fork merge commit and this repository's merge commit.
+
 ### D-1210-01 - SM210: the Small session-teacher recipe is a no go; Tiny's SM209 ships alone (Agent)
 
 - **Finding (one seed; control = committed SM195 th-ctl rows `sth`, G1 near: first difference at 700 users, 1e-5):**

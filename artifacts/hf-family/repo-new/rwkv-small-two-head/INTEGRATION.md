@@ -679,8 +679,9 @@ p_curve  = sigmoid( ln(raw / (1 - raw)) + 1e-5 )
 ```
 
 The last line is the full formula of the training code with a zero ahead residual: the residual logit is the constant 1e-5, so
-`p_curve` differs from `raw` by about 2.5e-6. The fork's `predict_curve` (`mod.rs:5432`) uses `raw` directly and ignores the ahead
-logits; that is accurate enough for this model (difference below 3e-6) and you may keep that shape.
+`p_curve` differs from `raw` by about 2.5e-6. The fork's `predict_curve` (`rslib/src/rwkv/engine.rs`) applies this full formula;
+using `raw` directly is accurate enough for this model (difference below 3e-6) and you may keep that shape. (The Big two-head
+models are different: they have a trained ahead residual, which the app uses since 2026-12-09; see their `INTEGRATION.md`.)
 
 Properties: `R(t)` is non-increasing in `t` (every term is), starts near 1 at `t = 1`, and has no lower floor except 1e-5. This is what lets a
 scheduler solve for the interval with bisection or the fork's grid search.
