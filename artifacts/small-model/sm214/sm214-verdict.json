@@ -1,0 +1,167 @@
+{
+ "H1_gate_pass": true,
+ "H1_detail": {
+  "grade_unchanged": true,
+  "beats_both_time_baselines": true,
+  "pass": true
+ },
+ "H2": "pass",
+ "H2_vs_replaced_head": {
+  "users": 722,
+  "review_set_mismatch": [],
+  "time_logloss": {
+   "new": 1.9096397530535292,
+   "old": 1.9123465339689703,
+   "pct": -0.14154238613978132,
+   "ci": [
+    -0.2238373459672663,
+    -0.07265787657292642
+   ],
+   "users_better": 405
+  },
+  "mae_ln_s": {
+   "new": 0.4851803667395113,
+   "old": 0.48625102396425185,
+   "pct": -0.22018611210560257,
+   "ci": [
+    -0.3085598723773414,
+    -0.1329303325001147
+   ],
+   "users_better": 405
+  }
+ },
+ "R1_recal_go": true,
+ "R1_detail": {
+  "G1_all_2_10s_cells_reliable_after_recalibration": true,
+  "G2_GE4_recalibrated_better_than_raw": true,
+  "G3_no_2_10s_cell_worse_than_raw": true,
+  "G4_grade_only_GE_E_reliable": true,
+  "go": true,
+  "cells_reliable_raw": 12,
+  "cells_reliable_cal": 21,
+  "cells_reliable_cal5k": 21,
+  "cells": 21,
+  "GE4_reliable_raw": false,
+  "GE4_reliable_cal": true
+ },
+ "E1_ensemble_valid": true,
+ "E2_ensemble_go": true,
+ "ensemble": {
+  "w_fit": 0.66,
+  "w_oracle": 0.66,
+  "w_prob_fit": 0.67,
+  "users": 723,
+  "D_fit_vs_io_alone": {
+   "value": -0.09091556177727167,
+   "ci": [
+    -0.10036846717273923,
+    -0.081293982853482
+   ],
+   "users": 723
+  },
+  "D_oracle": {
+   "value": -0.09091556177727167,
+   "ci": [
+    -0.10036846717273923,
+    -0.081293982853482
+   ],
+   "users": 723
+  },
+  "D_old_w_070": {
+   "value": -0.089534286605919,
+   "ci": [
+    -0.09810917807358155,
+    -0.0809404079371498
+   ],
+   "users": 723
+  },
+  "TH_vs_IO": {
+   "value": 0.24926791551462824,
+   "ci": [
+    0.2173774714072474,
+    0.2844627653372178
+   ],
+   "users": 723
+  },
+  "report_only_vs_current": {
+   "available": true,
+   "users": 723,
+   "same_io_dumps": true,
+   "current_max_dump_vs_row": 4.996976926685548e-07,
+   "new_ensemble_vs_current_ensemble": {
+    "value": -0.011565100625454683,
+    "ci": [
+     -0.01561239894718014,
+     -0.007815774720318362
+    ],
+    "users": 723
+   },
+   "new_th_vs_current_th": {
+    "value": -0.09588501612269873,
+    "ci": [
+     -0.12812622240223975,
+     -0.06837429037953537
+    ],
+    "users": 723
+   }
+  },
+  "repro": {
+   "x2": {
+    "users_compared": 723,
+    "max_abs_diff": 0.0,
+    "ok": true
+   },
+   "io-lo": {
+    "users_compared": 723,
+    "max_abs_diff": 0.0,
+    "ok": true
+   }
+  },
+  "train_fit": {
+   "w_logit": 0.66,
+   "w_prob": 0.67,
+   "users": 100,
+   "reviews": 4050530,
+   "train_pct_vs_io": {
+    "logit_fit": -0.10547995397323096,
+    "prob_fit": -0.10306129285855281,
+    "logit_half": -0.08380241160933499,
+    "th_alone": 0.28472490669153583
+   },
+   "train_curve_logit_pct_vs_io": [
+    0.28472,
+    0.17393,
+    0.08188,
+    0.00836,
+    -0.04682,
+    -0.0838,
+    -0.10274,
+    -0.10373,
+    -0.08689,
+    -0.0523,
+    0.0
+   ],
+   "missing_dump": [],
+   "nonfinite": [],
+   "max_dump_vs_row": 4.964716463495833e-07
+  }
+ },
+ "replaced": {
+  "gate_time_logloss": 1.91235,
+  "recal": {
+   "G1_all_2_10s_cells_reliable_after_recalibration": true,
+   "G2_GE4_recalibrated_better_than_raw": true,
+   "G3_no_2_10s_cell_worse_than_raw": true,
+   "G4_grade_only_GE_E_reliable": true,
+   "go": true,
+   "cells_reliable_raw": 12,
+   "cells_reliable_cal": 21,
+   "cells_reliable_cal5k": 21,
+   "cells": 21,
+   "GE4_reliable_raw": false,
+   "GE4_reliable_cal": true
+  }
+ },
+ "verdict": "READY",
+ "fork_ensemble_weight": 0.66
+}

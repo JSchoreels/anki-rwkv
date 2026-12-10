@@ -1,6 +1,8 @@
 # Handoff: Tiny export prep (SM214)
 
-**Status Thu 2026-12-10 06:04: launched, waiting for SM213.** Design `design.md` (pre-registered 06:00, before any GPU
+**Status Thu 2026-12-10 09:24: `SM214 DONE`, verdict READY (read-out in `RESULT.md`): H1 pass, H2 -0.142% [-0.224, -0.073] vs the
+`sm197tth` head, R1 go, E1 valid, E2 go, fork ensemble weight 0.66 (-0.0909% [-0.1004, -0.0813] vs `sm204tio` alone).
+106 GPU minutes. Next: the Export section below (Opus agent).** Launch status (06:04): launched, waiting for SM213.
 ticket). Decisions D-1209-03 / D-1210-01: SM209 arm X2 replaces `sm197tth` as the next-family Tiny two-head; Small keeps
 `sth` (SM210 no go). This job prepares the Tiny export exactly as D-1208-02 / SM200LO did for the Instant-Only models.
 

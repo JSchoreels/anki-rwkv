@@ -1,0 +1,55 @@
+[sm214 12-10 06:03:59] launch (DRYRUN=0, pid 15141, run tree 92cb9586 SM214 run tree: answer-time head entry for the SM209 arm X2 Tiny two-he, branch 230dc67d Tiny export prep (SM214): design (pre-registered), launcher, GPU smoke ; models sm209tth; budget 160 GPU min; GPU minutes so far 0)
+[sm135-block] selftest {"no_daily_break_at_20h": true, "inside_all_window": true, "timing_scope_ignored": true, "no_sunday_break": true, "gpu_scope_counts": true, "malformed_read_as_all": true, "no_hardcoded_hours": true} -> OK
+[sm214 12-10 06:03:59] CPU proof: PASS 12 checks, 51.1 s (check-cpu-sm214.json)
+[sm214 12-10 06:04:00] CPU weight fit started in the background: bash C:/Users/jonat/workspace/wt/sm214/artifacts/small-model/sm214/ens/run_wfit_cpu.sh (100 training users, 2 Tiny models, T24, 3 x 3 threads; data C:/Users/jonat/workspace/wt/sm214/work/ens)
+[sm214 12-10 06:04:00] waiting for SM213 DONE / STOP as the last line of C:/Users/jonat/workspace/wt/big-app-curve/artifacts/small-model/sm213/gpu/launch-sm213-gpu.log (polling every 5 min)
+[sm214 12-10 06:49:00] SM213 ended: [sm213 12-10 06:48:07] SM213 DONE
+[sm135-block] selftest {"no_daily_break_at_20h": true, "inside_all_window": true, "timing_scope_ignored": true, "no_sunday_break": true, "gpu_scope_counts": true, "malformed_read_as_all": true, "no_hardcoded_hours": true} -> OK
+[sm214 12-10 06:49:01] CPU proof: PASS 12 checks, 51.1 s (check-cpu-sm214.json)
+[sm214 12-10 06:49:02] ticket: GPU smoke R: SM209's committed x2 REF rows of the frozen model reproduced on 3 users (session inputs, cap 0.8) (expected 12 min; GPU minutes so far 0)
+[sm214 12-10 06:49:17] exit 0: GPU smoke R: SM209's committed x2 REF rows of the frozen model reproduced on 3 users (session inputs, cap 0.8)
+[sm214 12-10 06:49:17] GPU smoke R: [queue] 002464-sm214 finished with exit code 0 after 0:00:15; released gpu
+[sm214 12-10 06:49:17] ticket: the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): smoke (head training on 4 users: 3 small + the longest cut at 400k, peak GPU memory; time scoring of 3 users; grade check of 2 users) (expected 12 min; GPU minutes so far 0)
+[sm214 12-10 06:50:05] exit 0: the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): smoke (head training on 4 users: 3 small + the longest cut at 400k, peak GPU memory; time scoring of 3 users; grade check of 2 users)
+[sm214 12-10 06:50:05] sm209tth smoke head training: skipped / peak GiB / seconds: 0 8.0 15.4 []
+[sm214 12-10 06:50:05] sm209tth smoke: [sm117-train] step 1: time loss 2.7726 / ablation 2.7726 nats over 1,024 rows (zero output layers: ln 16 = 2.7726); [sm117-grade] sm209tth 2 users: released vs the trunk after head training bitwise True; vs the recorded show-time scores None
+[sm214 12-10 06:50:06] ticket: the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): head training (1,991 users, first 400k reviews each, show-time + session inputs, same-day reviews included, head + explicit-only ablation) (expected 90 min; GPU minutes so far 1)
+[sm214 12-10 07:28:10] exit 0: the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): head training (1,991 users, first 400k reviews each, show-time + session inputs, same-day reviews included, head + explicit-only ablation)
+[sm214 12-10 07:28:10] sm209tth head training: [sm117-train] complete: 1991/1991 users, 14,314 steps, 117,252,648 rows (35,682,727 same-day), mean time loss 1.8508 / ablation 1.9987, skipped 1, trunk unchanged True, 38.0 min -> C:\Users\jonat\workspace\wt\sm214-run\artifacts\small-model\sm214-sm209tth-head
+[sm214 12-10 07:28:11] ticket: the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): grade check (the release vs the trunk after head training, 5 users, show-time scorer rows and dumps bitwise) (expected 10 min; GPU minutes so far 39)
+[sm214 12-10 07:28:44] exit 0: the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): grade check (the release vs the trunk after head training, 5 users, show-time scorer rows and dumps bitwise)
+[sm214 12-10 07:28:45] [sm117-grade] sm209tth 5 users: released vs the trunk after head training bitwise True; vs the recorded show-time scores None
+[sm214 12-10 07:28:45] ticket: scoring the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): answer time and P(recall within S seconds) on the 732 set (723 users, pass 1, cap 0.8) (expected 30 min; GPU minutes so far 40)
+[sm214 12-10 07:43:28] exit 0: scoring the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): answer time and P(recall within S seconds) on the 732 set (723 users, pass 1, cap 0.8)
+[sm214 12-10 07:43:29] sm209tth scored users: 723 of 723
+[sm214 12-10 07:43:34] decide sm209tth exit 0 (0 pass, 3 gate fail): [sm117-rule] sm209tth: 722 users (0 missing): grade unchanged True; time LogLoss 1.9096 vs card's last 2.4751 / user median 2.3849; R under 10 s LogLoss 0.4664 ECE 0.0059; reliable at every S False: PASS
+[sm214 12-10 07:43:34] head report exit 0: [sm117-report] 1 models: gate [('sm209tth', True)]; reliable [('sm209tth', False)] -> C:\Users\jonat\workspace\wt\sm214-run\artifacts\small-model\sm214\sm214-result.md
+[sm214 12-10 07:43:35] ticket: SM120 scoring of the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): P(Good or Easy), P(Easy), P(set and answered within S s) on the 732 set (723 users, pass 1, cap 0.8; the baselines of the recalibration) (expected 30 min; GPU minutes so far 54)
+[sm214 12-10 07:58:21] exit 0: SM120 scoring of the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2): P(Good or Easy), P(Easy), P(set and answered within S s) on the 732 set (723 users, pass 1, cap 0.8; the baselines of the recalibration)
+[sm214 12-10 07:58:21] sm209tth SM120 sums scored users: 723 of 723
+[sm214 12-10 07:58:22] ticket: GPU smoke: dump of sm209tth on 3 users vs its SM120 sums (cap 0.8) (expected 12 min; GPU minutes so far 69)
+[sm214 12-10 07:58:31] exit 0: GPU smoke: dump of sm209tth on 3 users vs its SM120 sums (cap 0.8)
+[sm214 12-10 07:58:32] dump smoke passed: smoke [(True, 0.0), (True, 0.0), (True, 0.0)]
+[sm214 12-10 07:58:33] ticket: per-review dump of the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2) on the 732 set (723 users, pass 1, cap 0.8) (expected 30 min; GPU minutes so far 70)
+[sm214 12-10 08:10:22] exit 0: per-review dump of the six-layer Tiny two-head model with session inputs, session-aware teacher and a curve-weighted extra pass (SM207 arm T, SM209 arm X2) on the 732 set (723 users, pass 1, cap 0.8)
+[sm214 12-10 08:10:25] sm209tth dumped users: 723 of 723 (4.1G)
+[sm214 12-10 08:10:25] background CPU recalibration of sm209tth (until 02-17 18:45)
+[sm214 12-10 08:10:25] waiting for the CPU weight fit (pid 15172)
+[sm214 12-10 08:10:25] ensemble weight fit: [sm160] w fit T24: Tiny w 0.66 (probability average 0.67, 100 users)
+[sm214 12-10 08:10:25] ticket: Tiny instant ensemble (sm209tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 1, cap 0.8) (expected 40 min; GPU minutes so far 81)
+[sm214 12-10 08:33:50] exit 0: Tiny instant ensemble (sm209tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 1, cap 0.8)
+[sm214 12-10 08:33:50] ensemble 732 pass 1: 721 of 723 users
+[sm214 12-10 08:33:51] ticket: Tiny instant ensemble (sm209tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 2, cap 0.8) (expected 40 min; GPU minutes so far 105)
+[sm214 12-10 08:34:30] exit 0: Tiny instant ensemble (sm209tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 2, cap 0.8)
+[sm214 12-10 08:34:30] ensemble 732 pass 2: 722 of 723 users
+[sm214 12-10 08:34:30] ticket: Tiny instant ensemble (sm209tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 3, cap 0.8) (expected 40 min; GPU minutes so far 105)
+[sm214 12-10 08:35:06] exit 0: Tiny instant ensemble (sm209tth + sm204tio): 732 set, 2 Tiny models, T24, per-review dump (pass 3, cap 0.8)
+[sm214 12-10 08:35:06] ensemble 732 pass 3: 723 of 723 users
+[sm214 12-10 08:40:04] ensemble report exit 0 (0 valid, 3 not valid): [ens] Tiny new pair (sm209tth + sm204tio): w_fit 0.66 (oracle 0.66), D vs Instant-Only alone -0.0909% CI [-0.10036846717273923, -0.081293982853482] on 723 users; go=True; valid=True; vs current ensemble -0.0116% CI [-0.01561239894718014, -0.007815774720318362]
+[sm214 12-10 08:40:05] waiting for the background recalibrations
+[sm214 12-10 09:08:25] sm209tth recalibrated: [sm125-recal] done 722 users in 3479 s -> C:\Users\jonat\workspace\wt\sm214-run\artifacts\small-model\sm214-recal\rows\sm214-recal-sm209tth-recal.jsonl
+[sm214 12-10 09:08:25] head report exit 0: [sm117-report] 1 models: gate [('sm209tth', True)]; reliable [('sm209tth', False)] -> C:\Users\jonat\workspace\wt\sm214-run\artifacts\small-model\sm214\sm214-result.md
+[sm214 12-10 09:24:18] recalibration report exit 0: [sm125-report] 1 models: go [('sm209tth', True)]; Good or Easy within 4 s reliable raw/recalibrated [('sm209tth', False, True)]
+[sm214 12-10 09:24:19] verdict exit 0 (0 READY, 4 NEAR, 3 NOT READY, 2 inputs missing): [sm214-verdict] READY: H1 True, H2 pass (-0.142%), R1 True, E1 True, E2 True (w_fit 0.66, D -0.0909% [-0.1004, -0.0813]); vs current ensemble -0.0116% [-0.0156, -0.0078]
+[sm214 12-10 09:24:19] GPU minutes used: 106
+[sm214 12-10 09:24:19] SM214 DONE
