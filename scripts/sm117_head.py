@@ -171,7 +171,21 @@ for _k, _name, _short, _arch, _label, _master, _sha in (
     MODELS[_k] = {"name": _name, "short": _short, "kind": "expertium", "arch": _arch, "package": None, "two_head": False,
                   "label": _label, "master": Path(WTS + _master), "sha256": _sha, "existing": None, "extra_inputs": "session"}
 LABELS_ONLY = ("sm204tio", "sm205sio")
-ORDER = ("sm106", "sm98", "sm101", "sm99", "sm91s2", "sm92", "sm113", "sm115", "sm118", "sm130th", "sm130io") + NEXT_FAMILY     + LABELS_ONLY
+# SM214 (Tiny export prep, D-1209-03 / D-1210-01): the SM200 recipe re-fitted on the curve-weighted extra-pass Tiny
+# two-head that replaces sm197tth: SM207 arm T (six-layer Tiny two-head with session inputs, distilled from Big with
+# session inputs SM187), seed 2025, plus SM197's extra pass with curve loss weight 2 (SM209 arm X2, seed a). Same entry
+# shape as sm197tth (session inputs, existing None: its recorded rows are SM209's REF rows, tag x2, reproduced by the
+# GPU smoke R of wt/sm214 artifacts/small-model/sm214/sm214_gpu_check.py). Master read only (wt/sm209 work tree),
+# sha256 pinned (read 12-10 from the file; = train-sm209-x2-result.json master_sha256).
+MODELS["sm209tth"] = {"name": "the six-layer Tiny two-head model with session inputs, session-aware teacher and a "
+                              "curve-weighted extra pass (SM207 arm T, SM209 arm X2)",
+                      "short": "Tiny two-head (session, SM209 X2)", "kind": "expertium", "arch": "w64-c1-d2p1u1",
+                      "package": None, "two_head": True, "label": "x2",
+                      "master": Path(WTS + "sm209/work/sm209-train/sm209-x2/master.pth"),
+                      "sha256": "ec767ed658ed2a50ea134c85e36481c08291452569309e80e3f2985411f2bc33",
+                      "existing": None, "extra_inputs": "session"}
+SM214 = ("sm209tth",)
+ORDER = ("sm106", "sm98", "sm101", "sm99", "sm91s2", "sm92", "sm113", "sm115", "sm118", "sm130th", "sm130io") + NEXT_FAMILY     + LABELS_ONLY + SM214
 # SM200 outputs (gate / result files); inputs (plan, priors, baselines) stay in HERE (SM117's). export-instant-lo runs
 # with SM117_RUN=sm200lo (artifacts/small-model/sm200lo/).
 RUN = os.environ.get("SM117_RUN", "sm200")
