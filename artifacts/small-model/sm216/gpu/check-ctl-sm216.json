@@ -1,0 +1,23 @@
+{
+ "verdict": "bitwise",
+ "compared_lines": [
+  10,
+  10
+ ],
+ "lines_identical": 10,
+ "structure_equal": true,
+ "max_abs_ce_dev": 0.0,
+ "tolerance": 0.001,
+ "result": {
+  "status": "stopped-after-users",
+  "kappa": 1.0,
+  "stop_after_users": 1000,
+  "users_trained": 1000,
+  "instant_ce4_mean": 0.5216354708281253,
+  "instant_bce_mean": 0.27006434636098725,
+  "instant_labels": 23048270,
+  "sm216_wrapper_sha256": "2c2a39878e5899f5cf87f1183e0fa5cd6002332fdafe869a1a2ee80b41edfae8"
+ },
+ "first_diff": null,
+ "note": "bitwise = every logged field except reviews/s identical (no checkpoint is written at a partial run, so lines are the comparison); near = same structure, ce within the tolerance"
+}
