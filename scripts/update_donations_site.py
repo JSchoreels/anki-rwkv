@@ -69,7 +69,7 @@ def _main():
         # milestones follow them without waiting for a new history point
         try:
             subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "refresh_consents.py")], cwd=REPO,
-                           capture_output=True, text=True, encoding="utf-8", timeout=300)
+                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
         except Exception:  # noqa: BLE001 - never blocks the refresh
             pass
         pub =subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "publish_donations_page.py"), *force], cwd=REPO,

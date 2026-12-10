@@ -55,15 +55,24 @@ def main():
         print(result)
         return code
 
+    done("STARTED", 0)  # the attempt counts for the throttle even if this process is killed
     npx = shutil.which("npx")
     if not npx:
         return done("FAIL: npx not found; the last consents file is kept", 1)
     tmp = out.with_name(f"{out.name}.tmp{os.getpid()}")
     try:
+        # --no: never install or prompt (a prompt would wait forever); --prefer-offline: the cached wrangler 4.
+        # stdin and stderr are closed, so no grandchild can hold a pipe of ours; a timeout kills the whole tree.
         with open(tmp, "wb") as f:
-            r = subprocess.run([npx, *CMD], cwd=WORKER, stdout=f, stderr=subprocess.PIPE, timeout=args.timeout_s)
-        if r.returncode:
-            return done(f"FAIL: wrangler exit {r.returncode}; the last consents file is kept", 1)
+            proc = subprocess.Popen([npx, "--no", "--prefer-offline", *CMD], cwd=WORKER, stdin=subprocess.DEVNULL,
+                                    stdout=f, stderr=subprocess.DEVNULL)
+            try:
+                code = proc.wait(timeout=args.timeout_s)
+            except subprocess.TimeoutExpired:
+                kill_tree(proc)
+                return done("FAIL: wrangler timed out; the last consents file is kept", 1)
+        if code:
+            return done(f"FAIL: wrangler exit {code}; the last consents file is kept", 1)
         try:
             rows = dc.load_consents(tmp)
         except SystemExit as exc:
@@ -74,12 +83,28 @@ def main():
             return done("FAIL: no rows; the last consents file is kept", 1)
         os.replace(tmp, out)
         return done(f"REFRESHED: {len(rows)} consents rows", 0)
-    except subprocess.TimeoutExpired:
-        return done("FAIL: wrangler timed out; the last consents file is kept", 1)
     except OSError as exc:
         return done(f"FAIL: {type(exc).__name__}; the last consents file is kept", 1)
     finally:
-        tmp.unlink(missing_ok=True)
+        for _ in range(10):  # a killed child may hold the file for a moment
+            try:
+                tmp.unlink(missing_ok=True)
+                break
+            except OSError:
+                time.sleep(0.5)
+
+
+def kill_tree(proc):
+    """npx.cmd -> node: killing the cmd alone would leave node running (Windows)."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], stdin=subprocess.DEVNULL,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    else:
+        proc.kill()
+    try:
+        proc.wait(timeout=30)
+    except subprocess.TimeoutExpired:
+        pass
 
 
 if __name__ == "__main__":
