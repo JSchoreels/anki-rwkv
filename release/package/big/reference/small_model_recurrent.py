@@ -13,7 +13,8 @@ Use:
     store = model.new_store()                       # per-entity states, one dict per stream
     heads = model.step(features92, ids, skip, store)   # ids = {"card_id": int, "deck_id": ..., ...}
     p_imm, p_rating = model.instant(heads)
-    p = model.p_curve(heads, elapsed_seconds)
+    p = model.p_curve(heads, elapsed_seconds)      # the curve the scorer reports
+    p_app = model.p_curve_app(heads, elapsed_seconds)   # the curve the Anki fork schedules on (Big: app_curve.py)
 
 `skip` = True for a query row: the heads are computed but no state is committed (the row only asks a question).
 `state_bits=8` stores the card and note streams like the fork's int8 state (rows of 16 int8 + f32 scale for the
@@ -217,6 +218,36 @@ class RecurrentModel:
         else:
             residual = eps  # no ahead residual in this model: the residual logit is the constant eps
         return float(_sigmoid(np.log(raw_curve / (1 - raw_curve)) + residual))
+
+    def p_curve_app(self, heads, elapsed_seconds):
+        """The curve the Anki fork schedules on (app_curve.py in this folder): p_curve for models without the ahead
+        residual; for "ahead_residual" models (Big), p_curve at or below 1 day and above it the monotone rule from
+        1 day (running minimum over 1 day and the residual knots above it, the residual held at its cell's left value
+        while it rises), so the curve never rises after 1 day."""
+        if not self.spec["ahead_residual"]:
+            return self.p_curve(heads, elapsed_seconds)
+        try:
+            from . import app_curve as ac
+        except ImportError:
+            import app_curve as ac
+        c, spec = self.c, self.spec
+        f32 = np.float32
+        weights = _softmax(heads["w_logits"])
+        raw = np.exp(np.linspace(0, c["s_point_spread"], spec["num_curves"], dtype=np.float32))
+        s_space = f32(c["s_min"]) + (raw - 1) * f32(np.e ** (c["s_max"] - c["s_point_spread"]))
+        eps = f32(c["prob_clamp"])
+
+        def base_logit(t):
+            m = eps + (1 - 2 * eps) * (weights * f32(c["curve_base"]) ** (f32(t) / s_space)).sum()
+            return np.log(m / (1 - m))
+
+        t = f32(max(float(elapsed_seconds), c["min_elapsed_seconds"]))
+        ahead = np.asarray(heads["ahead"], dtype=np.float32)[None, :]
+        tt = np.array([t], dtype=np.float32)
+        grid = ac.app_grid()[0]
+        z = ac.app_logit(tt, np.array([base_logit(t)], dtype=np.float32), ac.residual_logit(ahead, tt).astype(f32),
+                         ahead, np.array([[base_logit(g) for g in grid]], dtype=np.float32))
+        return float(_sigmoid(z[0]))
 
     def instant(self, heads):
         """(p_imm, p_rating[4]): p_imm = 1 - P(again), clamped to [1e-5, 1 - 1e-5]."""
