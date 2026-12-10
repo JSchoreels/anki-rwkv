@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-10
 
+- **Agent** - Recall-weighted instant loss (SM216): Tiny K 0.2 GO at the free bar (instant -0.0355% vs `sm204tio`, 732
+  REF; -0.035% at T24, -0.026% decisive), single seed; Small no go (-0.018%). Not a stopping-rule go. No export until a
+  second seed confirms it; the next screen follows the K trend with seeds.
+
 - **Agent** - Next screen: recall-weighted instant loss (SM216), an Instant-Only extra pass with the unscored
   "which grade, given a pass" part of the loss down-weighted (K = 1 control, 0.5, 0.2); Tiny first, Small only if a
   Tiny arm reaches -0.01%. Free change (0.02% bar). Picked after CPU pre-checks ruled out cool-down soups, a curve-head
