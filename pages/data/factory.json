@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-10T10:19:10+01:00",
+ "generated_at": "2026-12-10T10:19:26+01:00",
  "updated": "2026-12-10 10:19",
- "material": "0a7393837f1ee8e1",
- "summary": "running 002477, finished 002476",
+ "material": "66c97f1bfa272aec",
+ "summary": "running 002477",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,13 +505,13 @@
  },
  "now": [
   {
-   "what": "Recall-weighted instant loss (SM216): train sm216-tc (extra pass: SM197&#x27;s Instant-Only recipe, w64-c1-d2p1u1, loss instant, kappa 1, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)",
-   "id": "002477-sm216",
+   "what": "Recall-weighted instant loss (SM216): the instant head&rsquo;s 4-grade training loss splits into the scored pass/fail part and an unscored &ldquo;which grade, given a pass&rdquo; part (about half the loss on the Tiny Instant-Only, SM204); an Instant-Only extra pass gives that part weight K = 1 (matched control), 0.5 or 0.2. Tiny first (sm204tio); Small (sm205sio) only if a Tiny arm reaches &minus;0.01%",
+   "id": "SM216, ticket 002477",
    "kind": "gpu-train",
-   "decides": "",
+   "decides": "Whether the Instant-Only models get a recall-weighted loss for free (go bar 0.02%: no change in size or speed)",
    "why": "",
    "job": "Recall-weighted instant loss (SM216): train sm216-tc (extra pass: SM197&#x27;s Instant-Only recipe, w64-c1-d2p1u1, loss instant, kappa 1, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)",
-   "linked": false,
+   "linked": true,
    "track": "small model",
    "ticket": "002477-sm216",
    "started": "10:17",
@@ -691,7 +691,7 @@
  "recent": [
   {
    "ticket": "002476-sm216",
-   "id": "",
+   "id": "SM216",
    "what": "Recall-weighted instant loss (SM216): G1: SM197&#x27;s Small Instant-Only extra pass (SM185 base) rerun on its first 1000 users, kappa 1",
    "ended": "10:17",
    "date": "12-10",
@@ -700,7 +700,7 @@
   },
   {
    "ticket": "002475-sm216",
-   "id": "",
+   "id": "SM216",
    "what": "Recall-weighted instant loss (SM216): GPU smoke (kappa 0.2 extra pass on the longest gate user, Tiny and Small; committed rows of sm204tio and sm205sio reproduced)",
    "ended": "10:08",
    "date": "12-10",
@@ -766,7 +766,10 @@
    "when": "Started 10:07 Thu 12-10; Tiny part about 15:00, Small part (if run) about 20:30 to 21:30 (cap 720 GPU minutes)",
    "decides": "Whether the Instant-Only models get a recall-weighted loss for free (go bar 0.02%: no change in size or speed)",
    "state": "running",
-   "started_at": "2026-12-10T10:07+01:00"
+   "started_at": "2026-12-10T10:07:09+01:00",
+   "started": "10:17",
+   "ticket": "002477-sm216",
+   "ends_at": "2026-12-10T11:07:09+01:00"
   },
   {
    "id": "SM214",
