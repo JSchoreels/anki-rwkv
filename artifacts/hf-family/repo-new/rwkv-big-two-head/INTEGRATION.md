@@ -81,9 +81,19 @@ state. Then `prehead_norm` and the heads:
   `p_j = 0.5 + (exp(x_j) - 1) * e^(21 - 18.5)`, linearly interpolated at `t`: `res = 1e-5 + (1 - 2e-5) * interp(t)`.
 - `p_curve(t) = sigmoid(logit(raw) + res)` (the training code's output, stored in the test vectors).
 
-**The Anki fork schedules with the raw forgetting curve `raw` and ignores the ahead residual** (its big engine, since the
-first big model). The fork's own parity tests compare against the raw curve; the test vectors here hold the training code's
-`p_curve` with the residual, which is what `check_testvectors.py` checks.
+**Curve used by the Anki app (since 2026-12-09).** The Anki fork schedules this model on `p_curve`, the curve with the
+residual, up to 1 day, and above 1 day on the same curve with a monotone rule so that the predicted recall never rises with
+time. With `L(t)` = logit(raw), `r(t)` = `res` (its time clamped at the top time point, about 41.8 years), the grid
+`g_0` = 1 day then the time points above 1 day (68 points), cell `i` = `(g_i, g_(i+1)]` (the last cell is everything above
+the top point) and `left_i` = the residual at the left end of cell `i`: `V_0 = L(1 day) + r(1 day)`,
+`V_(i+1) = min(V_i, L(g_(i+1)) + min(left_i, r(g_(i+1))))`, and for `t` in cell `i` the app curve is
+`sigmoid(min(V_i, L(t) + min(left_i, r(t))))`. The exact definition is
+[`app_curve.py`](https://github.com/JSchoreels/anki-rwkv/blob/23ec5797/release/package/big/reference/app_curve.py) in the GitHub repository (the fork's `predict_curve` is tested against vectors made with it).
+Before 2026-12-09 the fork scheduled with the raw forgetting curve `raw` and ignored the ahead residual: on the benchmark
+reviews that curve was +0.220% curve LogLoss above the published one (732-user set, 716 users; +0.157% on 765 decisive
+users). With the rule the app curve is +0.011% (+0.037%) from the published one, inside the noise. The gap was reported by
+mcgrizzz in [anki-rwkv issue #5](https://github.com/JSchoreels/anki-rwkv/issues/5). The test vectors here hold the training code's `p_curve` with the residual and without the rule,
+which is what `check_testvectors.py` checks.
 
 No input feature is zeroed by the architecture (the small models zero feature 22; this model uses it).
 
