@@ -138,7 +138,15 @@ def runner():
             "cached_wrangler": [str(p.parent.parent.parent.name) for p in
                                 cache.glob("_npx/*/node_modules/wrangler/package.json")],
             "npm_env": sorted(k for k in os.environ if k.lower().startswith("npm_")),
+            "npx_dirs": _listing(cache / "_npx"), "user": os.environ.get("USERNAME"),
             "registry": os.environ.get("npm_config_registry") or os.environ.get("NPM_CONFIG_REGISTRY")}
+
+
+def _listing(path):
+    try:
+        return sorted(os.listdir(path))[:10]
+    except OSError as exc:
+        return f"{type(exc).__name__}: {exc.strerror}"
 
 
 def kill_tree(proc):
