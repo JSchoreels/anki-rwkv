@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-10T05:48:50+01:00",
- "updated": "2026-12-10 05:48",
- "material": "320717b3ed9d9c64",
- "summary": "running 002456, finished 002455",
+ "generated_at": "2026-12-10T06:06:02+01:00",
+ "updated": "2026-12-10 06:06",
+ "material": "ba561c737fd6c974",
+ "summary": "running 002459, finished 002458",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Big app curve scoring (SM213), after the issue #5 review (SM211): the curve of the show-time big model (SM91s2) and Big with session inputs (SM187) scored three ways on the 732 set and the decisive users: as published (with the trained residual), as the app computed it until today (base mixture only), and as the app computes it after the fork fix (residual, never rising after 1 day)",
-   "id": "SM213, ticket 002456",
+   "id": "SM213, ticket 002459",
    "kind": "gpu",
    "decides": "The numbers shown for Big&rsquo;s app curve in the results tables and the integration notes",
    "why": "",
-   "job": "Big app curve scoring (SM213): scoring sm91s2-big-release (REF, fork::, inputs none, three curves) on the 732 set, pass 1, cap 0.8",
+   "job": "Big app curve scoring (SM213): scoring sm187-big-ses (REF, fork::, inputs session, three curves) on the 732 set, pass 1, cap 0.8",
    "linked": true,
    "track": "accuracy",
-   "ticket": "002456-sm213",
-   "started": "05:47",
-   "elapsed": "0:01",
+   "ticket": "002459-sm213",
+   "started": "06:02",
+   "elapsed": "0:03",
    "progress": null,
-   "eta": "~06:05"
+   "eta": "~06:20"
   }
  ],
  "charts": [
@@ -690,6 +690,33 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002458-sm213",
+   "id": "SM213",
+   "what": "Big app curve scoring (SM213): scoring sm91s2-big-release (REF, fork::, inputs none, three curves) on the 732 set, pass 3, cap 0.92",
+   "ended": "06:02",
+   "date": "12-10",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
+   "ticket": "002457-sm213",
+   "id": "SM213",
+   "what": "Big app curve scoring (SM213): scoring sm91s2-big-release (REF, fork::, inputs none, three curves) on the 732 set, pass 2, cap 0.92",
+   "ended": "06:01",
+   "date": "12-10",
+   "exit": 0,
+   "ran": "0:01"
+  },
+  {
+   "ticket": "002456-sm213",
+   "id": "SM213",
+   "what": "Big app curve scoring (SM213): scoring sm91s2-big-release (REF, fork::, inputs none, three curves) on the 732 set, pass 1, cap 0.8",
+   "ended": "06:00",
+   "date": "12-10",
+   "exit": 0,
+   "ran": "0:12"
+  },
+  {
    "ticket": "002455-sm213",
    "id": "SM213",
    "what": "Big app curve scoring (SM213): GPU smoke (sm91s2-big-release, 3 small 732-set users; published fields vs SM187&#x27;s rows)",
@@ -715,33 +742,6 @@
    "date": "12-10",
    "exit": 0,
    "ran": "0:15"
-  },
-  {
-   "ticket": "002452-sm210",
-   "id": "SM210",
-   "what": "Small session-teacher + curve-weighted extra pass (SM210): scoring x2 at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92",
-   "ended": "05:29",
-   "date": "12-10",
-   "exit": 0,
-   "ran": "0:00"
-  },
-  {
-   "ticket": "002451-sm210",
-   "id": "SM210",
-   "what": "Small session-teacher + curve-weighted extra pass (SM210): scoring x2 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
-   "ended": "05:28",
-   "date": "12-10",
-   "exit": 0,
-   "ran": "0:00"
-  },
-  {
-   "ticket": "002450-sm210",
-   "id": "SM210",
-   "what": "Small session-teacher + curve-weighted extra pass (SM210): scoring x2 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
-   "ended": "05:27",
-   "date": "12-10",
-   "exit": 0,
-   "ran": "0:16"
   }
  ],
  "plan": [
@@ -761,17 +761,28 @@
    "ended_at": "2026-12-06T21:05:11+01:00"
   },
   {
+   "id": "SM214",
+   "track": "accuracy",
+   "kind": "gpu",
+   "minutes": 105,
+   "what": "Tiny export prep (SM214): the curve-weighted extra pass Tiny (SM209 arm X2, seed a, fork key sm209tth) gets its answer-time head refit (grades must stay bit-identical), the recalibration check, and a new Tiny instant ensemble weight with the Tiny Instant-Only (sm204tio), as for the Instant-Only export (D-1208-02)",
+   "when": "Waits for SM213; about 10:00 to 11:30 Thu 12-10 (cap 160 GPU minutes)",
+   "decides": "Whether sm209tth is ready to replace sm197tth in the fork",
+   "state": "planned",
+   "started_at": "2026-12-10T06:04+01:00"
+  },
+  {
    "id": "SM213",
    "track": "accuracy",
    "kind": "gpu",
    "minutes": 80,
    "what": "Big app curve scoring (SM213), after the issue #5 review (SM211): the curve of the show-time big model (SM91s2) and Big with session inputs (SM187) scored three ways on the 732 set and the decisive users: as published (with the trained residual), as the app computed it until today (base mixture only), and as the app computes it after the fork fix (residual, never rising after 1 day)",
-   "when": "Waits for SM210; about 07:00 to 08:00 Thu 12-10 (cap 150 GPU minutes)",
+   "when": "Started 05:50 Thu 12-10; done about 07:00 to 08:00 (cap 150 GPU minutes)",
    "decides": "The numbers shown for Big&rsquo;s app curve in the results tables and the integration notes",
    "state": "running",
    "started_at": "2026-12-10T05:47:24+01:00",
-   "started": "05:47",
-   "ticket": "002456-sm213",
+   "started": "06:02",
+   "ticket": "002459-sm213",
    "ends_at": "2026-12-10T07:07:24+01:00"
   },
   {
