@@ -16,6 +16,7 @@ refresh. Prints one line (counts only).
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -60,19 +61,29 @@ def main():
     if not npx:
         return done("FAIL: npx not found; the last consents file is kept", 1)
     tmp = out.with_name(f"{out.name}.tmp{os.getpid()}")
+    err = out.with_name(f"{out.name}.err{os.getpid()}")
+
+    def why():
+        """The end of wrangler's stderr for the stamp (local diagnostics; e-mail addresses removed)."""
+        try:
+            text = " ".join(err.read_text(encoding="utf-8", errors="replace").split())
+        except OSError:
+            return ""
+        return re.sub(r"\S+@\S+", "<email>", text)[-300:]
+
     try:
         # --no: never install or prompt (a prompt would wait forever); --prefer-offline: the cached wrangler 4.
-        # stdin and stderr are closed, so no grandchild can hold a pipe of ours; a timeout kills the whole tree.
-        with open(tmp, "wb") as f:
+        # stdin closed and stdout/stderr to files, so no grandchild can hold a pipe of ours; a timeout kills the whole tree.
+        with open(tmp, "wb") as f, open(err, "wb") as e:
             proc = subprocess.Popen([npx, "--no", "--prefer-offline", *CMD], cwd=WORKER, stdin=subprocess.DEVNULL,
-                                    stdout=f, stderr=subprocess.DEVNULL)
+                                    stdout=f, stderr=e)
             try:
                 code = proc.wait(timeout=args.timeout_s)
             except subprocess.TimeoutExpired:
                 kill_tree(proc)
                 return done("FAIL: wrangler timed out; the last consents file is kept", 1)
         if code:
-            return done(f"FAIL: wrangler exit {code}; the last consents file is kept", 1)
+            return done(f"FAIL: wrangler exit {code}; the last consents file is kept. stderr: {why()}", 1)
         try:
             rows = dc.load_consents(tmp)
         except SystemExit as exc:
@@ -89,6 +100,7 @@ def main():
         for _ in range(10):  # a killed child may hold the file for a moment
             try:
                 tmp.unlink(missing_ok=True)
+                err.unlink(missing_ok=True)
                 break
             except OSError:
                 time.sleep(0.5)
