@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-10
 
+- **Agent** - Outside draft PR #6 (mcgrizzz, opt-in non-increasing curve) reviewed (SM215): default off is
+  bit-identical, opt-in claims hold (one float32 floor to add). Review posted; merge with a follow-up once the author
+  marks it ready (your "if we can merge something" of 12-10). Using it for a Big needs a separate port.
+
 - **You** - Big app curve fix integrated and documented everywhere, crediting mcgrizzz (issue #5): the fork's PyTorch
   developer runners follow the same 1-day rule, fork and repository docs and the Hugging Face staging copies no longer
   say the app ignores the residual. Hugging Face upload blocked: no valid write credential on the PC.
