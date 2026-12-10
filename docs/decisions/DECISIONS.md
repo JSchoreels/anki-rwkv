@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-10
 
+- **Agent** - Big app curve scored (SM213): with the fork fix, Big's app curve is within 0.01% of the published curve
+  (-0.21% vs the app curve before 12-09 on the 732 set, -0.12% on the decisive users). The package reference and
+  integration notes are on main; the small-vs-big page says which curve the app uses. Results posted on issue #5.
+
 - **Agent** - Small session-teacher cool-down + curve-weighted extra pass (SM210): no go. Instant -0.04% but curve
   +0.024% on the 732 set (limit +0.02%); one seed. No second seed: even a pass would gain under 0.05%. The next family
   keeps its Small two-head; Tiny's SM209 arm X2 is exported alone (answer-time head refit and ensemble weight first).

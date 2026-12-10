@@ -146,6 +146,7 @@ dl { margin: 0; }
       <div><dt>Big model</dt><dd>The current, larger memory model. It is used as the reference here.</dd></div>
       <div><dt>Small model</dt><dd>A compact version trained to copy the big one, so it runs faster and uses less space.</dd></div>
       <div><dt>Curve vs instant</dt><dd>The models make two kinds of prediction. The gaps are similar for both; use the buttons to switch.</dd></div>
+      <div><dt>Big&rsquo;s curve in the app</dt><dd>The big model&rsquo;s curve here is the one we score: its 128 fixed curves plus a learned correction. Until 9 December 2026 the Anki app left the correction out, so the curve it scheduled with was 0.22% worse (LogLoss, 732 test users) and 0.16% worse on a second group of 765 users. Since then the app uses the correction and keeps the curve from rising after one day: it is within 0.01% of the scored curve (0.04% on the second group), inside the noise. Small and tiny models have no such correction, so their app curve is the one shown.</dd></div>
     </dl>
   </section>
 
