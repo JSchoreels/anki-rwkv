@@ -1,0 +1,1107 @@
+{
+ "rule": {
+  "gain": -0.02,
+  "guard_rating_ce4_pct": 0.5,
+  "stop_rule": -0.05,
+  "interim": -0.01
+ },
+ "tiny": {
+  "shipped": "sm204tio",
+  "control": "tc",
+  "models": {
+   "tc": {
+    "name": "sm204tio + SM197's extra pass, stock loss (SM216 Tiny control)",
+    "kappa": 1.0,
+    "verdict": "NO GO",
+    "counts_for_stopping_rule": null,
+    "vs_shipped": {
+     "732_ref": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": 0.0024,
+      "ci": [
+       -0.003,
+       0.0077
+      ],
+      "arm_logloss": 0.277322,
+      "control_logloss": 0.277315,
+      "users_better": 432,
+      "users_worse": 290,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": -0.0052,
+       "ci": [
+        -0.0097,
+        -0.0007
+       ]
+      },
+      "grade_given_pass": {
+       "pct": -0.0086,
+       "ci": [
+        -0.0147,
+        -0.0023
+       ]
+      }
+     },
+     "732_t24": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": 0.002,
+      "ci": [
+       -0.0036,
+       0.0074
+      ],
+      "arm_logloss": 0.277565,
+      "control_logloss": 0.27756,
+      "users_better": 439,
+      "users_worse": 280,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": -0.0048,
+       "ci": [
+        -0.0093,
+        -0.0002
+       ]
+      },
+      "grade_given_pass": {
+       "pct": -0.0071,
+       "ci": [
+        -0.0131,
+        -0.0009
+       ]
+      }
+     },
+     "decisive_ref": {
+      "rule_users": 761,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": 0.008,
+      "ci": [
+       0.0037,
+       0.0117
+      ],
+      "arm_logloss": 0.278484,
+      "control_logloss": 0.278462,
+      "users_better": 438,
+      "users_worse": 319,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": -0.0007,
+       "ci": [
+        -0.0047,
+        0.0029
+       ]
+      },
+      "grade_given_pass": {
+       "pct": -0.0052,
+       "ci": [
+        -0.0115,
+        0.0009
+       ]
+      }
+     }
+    },
+    "vs_control": null,
+    "training": {
+     "status": "complete",
+     "kappa": 1.0,
+     "users": 5500,
+     "steps": 2750,
+     "reviews": 222527100,
+     "training_seconds": 2697.1,
+     "reviews_per_second": 82507,
+     "peak_allocated_mib": 7715,
+     "instant_ce4_mean": 0.52848476971259,
+     "instant_bce_mean": 0.27531069273772596,
+     "master_sha256": "b26c561b69b5c4e34b0d8e1ac8bbe69d68a196815c96b488cd2dbee425f37cba",
+     "commit": "7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090",
+     "dirty": false,
+     "speed_vs_control": 1.0
+    }
+   },
+   "tk5": {
+    "name": "sm204tio + SM197's extra pass, recall-weighted loss kappa 0.5 (SM216 arm Tiny k5)",
+    "kappa": 0.5,
+    "verdict": "NO GO",
+    "counts_for_stopping_rule": null,
+    "vs_shipped": {
+     "732_ref": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0203,
+      "ci": [
+       -0.0266,
+       -0.0146
+      ],
+      "arm_logloss": 0.277258,
+      "control_logloss": 0.277315,
+      "users_better": 522,
+      "users_worse": 201,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": -0.0028,
+       "ci": [
+        -0.0073,
+        0.0018
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0212,
+       "ci": [
+        0.0147,
+        0.0273
+       ]
+      }
+     },
+     "732_t24": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.021,
+      "ci": [
+       -0.0273,
+       -0.0152
+      ],
+      "arm_logloss": 0.277501,
+      "control_logloss": 0.27756,
+      "users_better": 522,
+      "users_worse": 198,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": -0.0021,
+       "ci": [
+        -0.0067,
+        0.0025
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0234,
+       "ci": [
+        0.0168,
+        0.0298
+       ]
+      }
+     },
+     "decisive_ref": {
+      "rule_users": 761,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0107,
+      "ci": [
+       -0.0162,
+       -0.0062
+      ],
+      "arm_logloss": 0.278432,
+      "control_logloss": 0.278462,
+      "users_better": 530,
+      "users_worse": 229,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.002,
+       "ci": [
+        -0.0022,
+        0.006
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0227,
+       "ci": [
+        0.0157,
+        0.0294
+       ]
+      }
+     }
+    },
+    "vs_control": {
+     "732_ref": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0228,
+      "ci": [
+       -0.0251,
+       -0.0205
+      ],
+      "arm_logloss": 0.277258,
+      "control_logloss": 0.277322,
+      "users_better": 574,
+      "users_worse": 146,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0024,
+       "ci": [
+        0.0005,
+        0.0044
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0298,
+       "ci": [
+        0.0257,
+        0.0338
+       ]
+      }
+     },
+     "732_t24": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.023,
+      "ci": [
+       -0.0253,
+       -0.0206
+      ],
+      "arm_logloss": 0.277501,
+      "control_logloss": 0.277565,
+      "users_better": 567,
+      "users_worse": 154,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0027,
+       "ci": [
+        0.0007,
+        0.0046
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0306,
+       "ci": [
+        0.0266,
+        0.0346
+       ]
+      }
+     },
+     "decisive_ref": {
+      "rule_users": 761,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0187,
+      "ci": [
+       -0.021,
+       -0.0165
+      ],
+      "arm_logloss": 0.278432,
+      "control_logloss": 0.278484,
+      "users_better": 604,
+      "users_worse": 153,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0028,
+       "ci": [
+        0.001,
+        0.0045
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0279,
+       "ci": [
+        0.0247,
+        0.0313
+       ]
+      }
+     }
+    },
+    "training": {
+     "status": "complete",
+     "kappa": 0.5,
+     "users": 5500,
+     "steps": 2750,
+     "reviews": 222527100,
+     "training_seconds": 2759.1,
+     "reviews_per_second": 80652,
+     "peak_allocated_mib": 7718,
+     "instant_ce4_mean": 0.5284971140186434,
+     "instant_bce_mean": 0.27526969339884355,
+     "master_sha256": "4e6a33df259932f6fc73c7cea4bf1d1f25a99143759b4dc90345434782736732",
+     "commit": "7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090",
+     "dirty": false,
+     "speed_vs_control": 0.9775
+    }
+   },
+   "tk2": {
+    "name": "sm204tio + SM197's extra pass, recall-weighted loss kappa 0.2 (SM216 arm Tiny k2)",
+    "kappa": 0.2,
+    "verdict": "GO",
+    "counts_for_stopping_rule": false,
+    "vs_shipped": {
+     "732_ref": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0355,
+      "ci": [
+       -0.0431,
+       -0.0281
+      ],
+      "arm_logloss": 0.277216,
+      "control_logloss": 0.277315,
+      "users_better": 563,
+      "users_worse": 159,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0084,
+       "ci": [
+        0.0032,
+        0.0137
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.061,
+       "ci": [
+        0.0525,
+        0.069
+       ]
+      }
+     },
+     "732_t24": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.035,
+      "ci": [
+       -0.0427,
+       -0.0276
+      ],
+      "arm_logloss": 0.277463,
+      "control_logloss": 0.27756,
+      "users_better": 557,
+      "users_worse": 166,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0092,
+       "ci": [
+        0.004,
+        0.0146
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0622,
+       "ci": [
+        0.0536,
+        0.0705
+       ]
+      }
+     },
+     "decisive_ref": {
+      "rule_users": 761,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0257,
+      "ci": [
+       -0.0329,
+       -0.0199
+      ],
+      "arm_logloss": 0.27839,
+      "control_logloss": 0.278462,
+      "users_better": 580,
+      "users_worse": 178,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0131,
+       "ci": [
+        0.0082,
+        0.018
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0636,
+       "ci": [
+        0.0545,
+        0.0725
+       ]
+      }
+     }
+    },
+    "vs_control": {
+     "732_ref": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0379,
+      "ci": [
+       -0.0421,
+       -0.0339
+      ],
+      "arm_logloss": 0.277216,
+      "control_logloss": 0.277322,
+      "users_better": 593,
+      "users_worse": 128,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0136,
+       "ci": [
+        0.0099,
+        0.0174
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0696,
+       "ci": [
+        0.0625,
+        0.0772
+       ]
+      }
+     },
+     "732_t24": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.037,
+      "ci": [
+       -0.0411,
+       -0.033
+      ],
+      "arm_logloss": 0.277463,
+      "control_logloss": 0.277565,
+      "users_better": 591,
+      "users_worse": 131,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.014,
+       "ci": [
+        0.0105,
+        0.0177
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0694,
+       "ci": [
+        0.0623,
+        0.0766
+       ]
+      }
+     },
+     "decisive_ref": {
+      "rule_users": 761,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0337,
+      "ci": [
+       -0.038,
+       -0.0299
+      ],
+      "arm_logloss": 0.27839,
+      "control_logloss": 0.278484,
+      "users_better": 630,
+      "users_worse": 126,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0139,
+       "ci": [
+        0.0108,
+        0.0171
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0688,
+       "ci": [
+        0.0619,
+        0.0763
+       ]
+      }
+     }
+    },
+    "training": {
+     "status": "complete",
+     "kappa": 0.2,
+     "users": 5500,
+     "steps": 2750,
+     "reviews": 222527100,
+     "training_seconds": 2746.2,
+     "reviews_per_second": 81032,
+     "peak_allocated_mib": 7718,
+     "instant_ce4_mean": 0.5285462179715239,
+     "instant_bce_mean": 0.27523588869614524,
+     "master_sha256": "224010cabd2ffb2a662bfc7b1a1fefbf7d3b9972e87c683c7e9feea9dc7c7c85",
+     "commit": "7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090",
+     "dirty": false,
+     "speed_vs_control": 0.9821
+    }
+   }
+  },
+  "pick": "tk2",
+  "format_cost": {
+   "sm204tio": {
+    "pct": 0.0883,
+    "ci": [
+     0.0801,
+     0.0972
+    ]
+   },
+   "tc": {
+    "pct": 0.0879,
+    "ci": [
+     0.08,
+     0.0966
+    ]
+   },
+   "tk5": {
+    "pct": 0.0876,
+    "ci": [
+     0.0799,
+     0.0962
+    ]
+   },
+   "tk2": {
+    "pct": 0.0888,
+    "ci": [
+     0.0809,
+     0.0977
+    ]
+   }
+  }
+ },
+ "small": {
+  "shipped": "sm205sio",
+  "control": "sc",
+  "models": {
+   "sc": {
+    "name": "sm205sio + SM197's extra pass, stock loss (SM216 Small control)",
+    "kappa": 1.0,
+    "verdict": "NO GO",
+    "counts_for_stopping_rule": null,
+    "vs_shipped": {
+     "732_ref": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": 0.0046,
+      "ci": [
+       -0.0001,
+       0.0089
+      ],
+      "arm_logloss": 0.275546,
+      "control_logloss": 0.275533,
+      "users_better": 415,
+      "users_worse": 303,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0003,
+       "ci": [
+        -0.0034,
+        0.0039
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0003,
+       "ci": [
+        -0.0051,
+        0.0051
+       ]
+      }
+     },
+     "732_f6": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": 0.0058,
+      "ci": [
+       0.0009,
+       0.0104
+      ],
+      "arm_logloss": 0.275728,
+      "control_logloss": 0.275712,
+      "users_better": 397,
+      "users_worse": 324,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0017,
+       "ci": [
+        -0.0021,
+        0.0054
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0017,
+       "ci": [
+        -0.0037,
+        0.0065
+       ]
+      }
+     },
+     "decisive_ref": {
+      "rule_users": 761,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": 0.0085,
+      "ci": [
+       0.0044,
+       0.0123
+      ],
+      "arm_logloss": 0.276774,
+      "control_logloss": 0.276751,
+      "users_better": 434,
+      "users_worse": 324,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0038,
+       "ci": [
+        0.0001,
+        0.0072
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0043,
+       "ci": [
+        -0.0011,
+        0.0096
+       ]
+      }
+     }
+    },
+    "vs_control": null,
+    "training": {
+     "status": "complete",
+     "kappa": 1.0,
+     "users": 5500,
+     "steps": 2750,
+     "reviews": 150546886,
+     "training_seconds": 3889.4,
+     "reviews_per_second": 38707,
+     "peak_allocated_mib": 7938,
+     "instant_ce4_mean": 0.5289280730477045,
+     "instant_bce_mean": 0.2713561054412539,
+     "master_sha256": "231c2dcd2a7958ad46c2b8e41c404d3ebdb60236c28c23160696c3aff7855827",
+     "commit": "7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090",
+     "dirty": false,
+     "speed_vs_control": 1.0
+    }
+   },
+   "sk5": {
+    "name": "sm205sio + SM197's extra pass, recall-weighted loss kappa 0.5 (SM216 arm Small k5)",
+    "kappa": 0.5,
+    "verdict": "NO GO",
+    "counts_for_stopping_rule": null,
+    "vs_shipped": {
+     "732_ref": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.008,
+      "ci": [
+       -0.0132,
+       -0.0033
+      ],
+      "arm_logloss": 0.275511,
+      "control_logloss": 0.275533,
+      "users_better": 478,
+      "users_worse": 243,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0022,
+       "ci": [
+        -0.0014,
+        0.0058
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0185,
+       "ci": [
+        0.0135,
+        0.0232
+       ]
+      }
+     },
+     "732_f6": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.007,
+      "ci": [
+       -0.0121,
+       -0.0021
+      ],
+      "arm_logloss": 0.275692,
+      "control_logloss": 0.275712,
+      "users_better": 471,
+      "users_worse": 249,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0031,
+       "ci": [
+        -0.0006,
+        0.0067
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0189,
+       "ci": [
+        0.0139,
+        0.0238
+       ]
+      }
+     },
+     "decisive_ref": {
+      "rule_users": 761,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0027,
+      "ci": [
+       -0.0073,
+       0.0015
+      ],
+      "arm_logloss": 0.276743,
+      "control_logloss": 0.276751,
+      "users_better": 495,
+      "users_worse": 263,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.006,
+       "ci": [
+        0.0024,
+        0.0093
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0221,
+       "ci": [
+        0.0167,
+        0.0274
+       ]
+      }
+     }
+    },
+    "vs_control": {
+     "732_ref": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0127,
+      "ci": [
+       -0.0144,
+       -0.0111
+      ],
+      "arm_logloss": 0.275511,
+      "control_logloss": 0.275546,
+      "users_better": 528,
+      "users_worse": 191,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0019,
+       "ci": [
+        0.0008,
+        0.003
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0181,
+       "ci": [
+        0.016,
+        0.0206
+       ]
+      }
+     },
+     "732_f6": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0128,
+      "ci": [
+       -0.0149,
+       -0.0109
+      ],
+      "arm_logloss": 0.275692,
+      "control_logloss": 0.275728,
+      "users_better": 496,
+      "users_worse": 221,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0014,
+       "ci": [
+        0.0002,
+        0.0027
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0172,
+       "ci": [
+        0.0149,
+        0.0198
+       ]
+      }
+     },
+     "decisive_ref": {
+      "rule_users": 761,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0111,
+      "ci": [
+       -0.0126,
+       -0.0097
+      ],
+      "arm_logloss": 0.276743,
+      "control_logloss": 0.276774,
+      "users_better": 551,
+      "users_worse": 205,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0021,
+       "ci": [
+        0.0009,
+        0.0034
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0178,
+       "ci": [
+        0.0154,
+        0.0204
+       ]
+      }
+     }
+    },
+    "training": {
+     "status": "complete",
+     "kappa": 0.5,
+     "users": 5500,
+     "steps": 2750,
+     "reviews": 150546886,
+     "training_seconds": 3891.3,
+     "reviews_per_second": 38688,
+     "peak_allocated_mib": 7942,
+     "instant_ce4_mean": 0.5289371968727195,
+     "instant_bce_mean": 0.271331958606793,
+     "master_sha256": "101054637937e2258017d1f1714832515bf41e9d3e4fe38e00d326bfcd21ca9b",
+     "commit": "7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090",
+     "dirty": false,
+     "speed_vs_control": 0.9995
+    }
+   },
+   "sk2": {
+    "name": "sm205sio + SM197's extra pass, recall-weighted loss kappa 0.2 (SM216 arm Small k2)",
+    "kappa": 0.2,
+    "verdict": "NO GO",
+    "counts_for_stopping_rule": null,
+    "vs_shipped": {
+     "732_ref": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0183,
+      "ci": [
+       -0.0242,
+       -0.0127
+      ],
+      "arm_logloss": 0.275483,
+      "control_logloss": 0.275533,
+      "users_better": 524,
+      "users_worse": 196,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0079,
+       "ci": [
+        0.0041,
+        0.0118
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0419,
+       "ci": [
+        0.0363,
+        0.0478
+       ]
+      }
+     },
+     "732_f6": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0171,
+      "ci": [
+       -0.0229,
+       -0.0115
+      ],
+      "arm_logloss": 0.275665,
+      "control_logloss": 0.275712,
+      "users_better": 518,
+      "users_worse": 202,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0096,
+       "ci": [
+        0.0058,
+        0.0134
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0434,
+       "ci": [
+        0.0377,
+        0.0491
+       ]
+      }
+     },
+     "decisive_ref": {
+      "rule_users": 761,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0125,
+      "ci": [
+       -0.0177,
+       -0.0076
+      ],
+      "arm_logloss": 0.276716,
+      "control_logloss": 0.276751,
+      "users_better": 530,
+      "users_worse": 228,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0115,
+       "ci": [
+        0.0074,
+        0.0153
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0451,
+       "ci": [
+        0.0384,
+        0.052
+       ]
+      }
+     }
+    },
+    "vs_control": {
+     "732_ref": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0229,
+      "ci": [
+       -0.0261,
+       -0.02
+      ],
+      "arm_logloss": 0.275483,
+      "control_logloss": 0.275546,
+      "users_better": 575,
+      "users_worse": 147,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0076,
+       "ci": [
+        0.0053,
+        0.0099
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0416,
+       "ci": [
+        0.0366,
+        0.0467
+       ]
+      }
+     },
+     "732_f6": {
+      "rule_users": 723,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0229,
+      "ci": [
+       -0.0265,
+       -0.0195
+      ],
+      "arm_logloss": 0.275665,
+      "control_logloss": 0.275728,
+      "users_better": 531,
+      "users_worse": 190,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0079,
+       "ci": [
+        0.0055,
+        0.0104
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0416,
+       "ci": [
+        0.0367,
+        0.0467
+       ]
+      }
+     },
+     "decisive_ref": {
+      "rule_users": 761,
+      "nonfinite_users": [],
+      "pending": false,
+      "pct": -0.0209,
+      "ci": [
+       -0.0238,
+       -0.0183
+      ],
+      "arm_logloss": 0.276716,
+      "control_logloss": 0.276774,
+      "users_better": 579,
+      "users_worse": 177,
+      "answers_128_plus": null,
+      "rating_ce4": {
+       "pct": 0.0076,
+       "ci": [
+        0.0051,
+        0.0103
+       ]
+      },
+      "grade_given_pass": {
+       "pct": 0.0408,
+       "ci": [
+        0.0351,
+        0.0467
+       ]
+      }
+     }
+    },
+    "training": {
+     "status": "complete",
+     "kappa": 0.2,
+     "users": 5500,
+     "steps": 2750,
+     "reviews": 150546886,
+     "training_seconds": 3895.2,
+     "reviews_per_second": 38649,
+     "peak_allocated_mib": 7942,
+     "instant_ce4_mean": 0.5289714995106019,
+     "instant_bce_mean": 0.2713135966541543,
+     "master_sha256": "3d65e5f304309b36284a68c9cab509c8b6808ed5cadb0a93ca6d17299a16e3de",
+     "commit": "7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090",
+     "dirty": false,
+     "speed_vs_control": 0.9985
+    }
+   }
+  },
+  "pick": null,
+  "format_cost": {
+   "sm205sio": {
+    "pct": 0.0647,
+    "ci": [
+     0.059,
+     0.0704
+    ]
+   },
+   "sc": {
+    "pct": 0.0659,
+    "ci": [
+     0.0601,
+     0.0717
+    ]
+   },
+   "sk5": {
+    "pct": 0.0657,
+    "ci": [
+     0.0601,
+     0.0714
+    ]
+   },
+   "sk2": {
+    "pct": 0.0659,
+    "ci": [
+     0.0602,
+     0.0714
+    ]
+   }
+  }
+ },
+ "small_skipped_by_interim_gate": false
+}
