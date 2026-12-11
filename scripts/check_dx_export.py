@@ -14,12 +14,17 @@ withdrawal ledger, runs scripts/dx_export.py and checks:
     destination wins; v3 is not releasable, v4 is; Dropbox renames never parse; a user with a covered and an
     uncovered file is partial;
   - staging with dummy files: exact names, a later `no` for another file, ledger withdrawals by donor ID and file
-    hash; conformed copies (--conform-state) staged under their source's name only from a valid state record (current
+    hash (a file hash withdraws every file of its donor ID); conformed copies (--conform-state) staged under their
+    source's name only from a valid state record (current
     rules, status ok, output_sha256), never by their own name, never when their bytes differ from the record's
     output_sha256 (replaced after the record was written), and withdrawn by the source's or the copy's hash;
   - the cross-client case (fsrs4anki-helper#666): a Helper upload without the header never becomes releasable through
     a later yes; --stage-to copies only the releasable files, the export of the staged build holds only them, a later
     `no` for another file leaves them, and a ledger withdrawal leaves nothing;
+  - filter before merge on full snapshots (issue #9): an upload without the header, a later `no` and a later yes of
+    the same history: the unstaged build's user is left out (stage first), the staged build exports the yes snapshot
+    whole (the earlier uploads' reviews included); a withdrawal by donor ID or by the hash of any of the donor's
+    files (even the never-consented one) leaves nothing, at staging and in the unstaged build;
   - migration 0003 on the old schema: the backfill gives each consents row its file and adds the deduplicated
     answers, the result matches schema.sql, and dx_export's rule applies to it;
   - migration 0004: the unique uploads destination index fails and changes nothing when two requests already share a
@@ -242,7 +247,8 @@ class TierA(unittest.TestCase):
         manifest, report = dx.export(self.build, self.map, out, ledger, k=1, seed=2,
                                      consents_path=self.consents(rows))
         self.assertEqual(report["eligible"], 4)  # donors 0, 2 (v1), 4 (v2) and 7 (v4)
-        self.assertEqual(report["excluded_no_consent"], 4)  # 1, 3 (ledger), 5 (v9), 6 (no version)
+        self.assertEqual(report["excluded_withdrawn"], 2)  # 1 (donor ID) and 3 (file hash) in the ledger
+        self.assertEqual(report["excluded_no_consent"], 2)  # 5 (v9), 6 (no version)
         self.assertEqual(report["excluded_research_source"], 1)
         self.assertEqual(manifest["users"], 4)
         self.assertEqual(manifest["consent"]["ledger_entries_used"], 4)
@@ -293,7 +299,7 @@ class TierA(unittest.TestCase):
         donor_map = {"users": {"1": [entry("revlog"), entry("colpkg")], "2": [entry("revlog")]}}
         keep, counts = dx.select_users(donor_map, releasable, {"entries": []}, pretend=False)
         self.assertEqual(sorted(keep), [2])
-        self.assertEqual(counts["excluded_withdrawn_or_partial"], 1)
+        self.assertEqual(counts["excluded_partial_stage_first"], 1)
 
     def test_stage_exact_files_and_conformed_copies(self):
         """Staging with dummy file contents (staging never parses files): original uploads, then conformed copies
@@ -336,10 +342,21 @@ class TierA(unittest.TestCase):
                                   "no_conform_record": 0, "conformed_hash_mismatch": 0})
         counts, names = stage([src], ledger([{"entry_id": "w1", "withdrawn_utc": "2026-12-02", "donor_uuids": [x]}]))
         self.assertEqual(names, [])
+        # a file hash withdrawal withdraws the donor ID as a whole (its other uploads are snapshots holding the same
+        # reviews, issue #9): neither A nor C is staged, whichever of the donor's files the hash names
         sha_a = dx.sha256_file(src / files["a_revlog"])
-        counts, names = stage([src], ledger([{"entry_id": "w2", "withdrawn_utc": "2026-12-02",
-                                              "file_sha256": [sha_a]}]))
-        self.assertEqual((names, counts["withdrawn_by_file_hash"]), ([files["c"]], 1))
+        for sha in (sha_a, dx.sha256_file(src / files["b"])):
+            counts, names = stage([src], ledger([{"entry_id": "w2", "withdrawn_utc": "2026-12-02",
+                                                  "file_sha256": [sha]}]))
+            self.assertEqual((names, counts["withdrawn_by_file_hash"]), ([], 2))
+        # a hash of another donor's file withdraws nothing here
+        other = tmp / "other"
+        other.mkdir()
+        (other / upload_name(self.uuids[1], ta)).write_bytes(b"other donor")
+        counts, names = stage([src, other], ledger([{"entry_id": "w2b", "withdrawn_utc": "2026-12-02",
+                                                     "file_sha256": [dx.sha256_file(other / upload_name(
+                                                         self.uuids[1], ta))]}]))
+        self.assertEqual((names, counts["withdrawn_by_file_hash"]), (sorted([files["a_revlog"], files["c"]]), 0))
 
         # conformed copies: the conformer names its outputs; consent comes only from each record's input
         conf, state = tmp / "conformed" / "Anki Data", tmp / "state"
@@ -362,11 +379,12 @@ class TierA(unittest.TestCase):
         self.assertEqual((runs[-1] / files["a_revlog"]).read_bytes(), b"conformed X")
         self.assertEqual(counts, {"files_seen": 7, "staged": 2, "not_releasable": 2, "withdrawn_by_file_hash": 0,
                                   "no_conform_record": 3, "conformed_hash_mismatch": 0})
-        # a file hash withdrawal matches the source's hash and the conformed copy's own hash
+        # a file hash withdrawal matches the source's hash and the conformed copy's own hash, and withdraws the
+        # donor ID as a whole: the copy of C (from the same donor) is not staged either
         for sha in (sha_a, dx.sha256_file(conf / "x-conformed.colpkg")):
             counts, names = stage([conf], ledger([{"entry_id": "w3", "withdrawn_utc": "2026-12-02",
                                                    "file_sha256": [sha]}]), state)
-            self.assertEqual((names, counts["withdrawn_by_file_hash"]), ([files["c"]], 1))
+            self.assertEqual((names, counts["withdrawn_by_file_hash"]), ([], 2))
 
         # the conformed bytes must match the record's output_sha256: a copy replaced after its record was written,
         # or a record without output_sha256, never inherits consent; the valid copy still does
@@ -513,7 +531,7 @@ class TierA(unittest.TestCase):
         manifest, report = dx.export(tmp / "build-full", tmp / "map-full.json", tmp / "export-full", no_ledger,
                                      k=1, seed=7, consents_path=consents)
         self.assertEqual(manifest["users"], 0)
-        self.assertEqual(report["excluded_withdrawn_or_partial"], 1)  # A is not releasable: the user is partial
+        self.assertEqual(report["excluded_partial_stage_first"], 1)  # A is not releasable: stage first
 
         staged = dx.stage([src], tmp / "stage-b", consents, no_ledger)
         self.assertEqual(sorted(p.name for p in (tmp / "stage-b").iterdir()), [file_b.name])
@@ -550,6 +568,72 @@ class TierA(unittest.TestCase):
         manifest, _ = dx.export(tmp / "build-b", tmp / "map-b.json", tmp / "export-ledger", ledger, k=1, seed=9,
                                 consents_path=later_no)
         self.assertEqual(manifest["users"], 0)
+
+    def test_snapshots_filter_before_merge(self):
+        """Issue #9: uploads are full snapshots. An early upload without the header (FSRS Helper 26.11.30), a later
+        one with an unticked box (`no`) and a later one with a yes: the yes snapshot is exported whole, including the
+        reviews the earlier uploads also held; withdrawals still remove the donor."""
+        tmp = Path(tempfile.mkdtemp(prefix="dx-issue9-"))
+        try:
+            self.snapshots(tmp)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def snapshots(self, tmp):
+        x = str(uuid.UUID(int=0x1559 << 64 | 9, version=4))
+        ta, tb, tc = "2026-11-30T10-00-00.000Z", "2026-12-03T10-00-00.000Z", "2026-12-05T10-00-00.000Z"
+        src = tmp / "campaign"
+        src.mkdir()
+        file_c = src / upload_name(x, tc, "anki21")
+        write_collection(file_c, np.random.default_rng(9), hour=7, n_cards=30, days=120,
+                         card_base=1_660_000_000_000)
+        cut = {ta: 60, tb: 90}
+        for t, days in cut.items():  # earlier snapshots of the same history
+            shutil.copy(file_c, src / upload_name(x, t, "anki21"))
+            with sqlite3.connect(src / upload_name(x, t, "anki21")) as con:
+                con.execute("delete from revlog where id >= ?", (T0 + days * DAY,))
+            con.close()
+        ids = {}
+        for t in (ta, tb, tc):
+            with sqlite3.connect(src / upload_name(x, t, "anki21")) as con:
+                ids[t] = {r[0] for r in con.execute("select id from revlog")}
+            con.close()
+        self.assertTrue(ids[ta] < ids[tb] < ids[tc])  # snapshots: each holds the earlier ones
+        rows = [consent_row(x, tb, sharing=0, text="dx-consent-v4", ext="anki21"),  # A: no header, no row
+                consent_row(x, tc, text="dx-consent-v4", ext="anki21")]
+        consents = write_consents(tmp / "consents.json", rows)
+        no_ledger = tmp / "no-ledger.json"
+        # an unstaged build merges A, B and C into one user: it cannot be split, so it is left out (stage first)
+        convert(src, tmp / "build-full", tmp / "map-full.json")
+        manifest, report = dx.export(tmp / "build-full", tmp / "map-full.json", tmp / "export-full", no_ledger,
+                                     k=1, seed=11, consents_path=consents)
+        self.assertEqual((manifest["users"], report["excluded_partial_stage_first"]), (0, 1))
+        # filter before merge: staging keeps only C; the export holds all of C's reviews, A's and B's included
+        counts = dx.stage([src], tmp / "stage", consents, no_ledger)
+        self.assertEqual((counts["staged"], counts["not_releasable"]), (1, 2))
+        convert(tmp / "stage", tmp / "build", tmp / "map.json")
+        manifest, report = dx.export(tmp / "build", tmp / "map.json", tmp / "export", no_ledger, k=1, seed=12,
+                                     consents_path=consents)
+        self.assertEqual((manifest["users"], manifest["reviews"]), (1, len(ids[tc])))
+        self.assertEqual(manifest["consent"]["text_versions"], ["dx-consent-v4"])
+        self.assertEqual(dx_scan.scan(tmp / "export", k=1, source_dataset=tmp / "build"), [])
+        # the per-file no stays: a later no (D) does not withdraw C, and a yes never covers the no file B
+        later_no = write_consents(tmp / "consents-d.json", rows + [
+            consent_row(x, "2026-12-07T10-00-00.000Z", sharing=0, text="dx-consent-v4", ext="anki21")])
+        self.assertEqual(set(dx.releasable_uploads(dx.load_consents(later_no), {"entries": []})),
+                         {upload_name(x, tc, "anki21")})
+        # withdrawals: by donor ID, or by the hash of ANY of the donor's files (even the never-consented A), remove
+        # the donor at staging and in an unstaged build
+        for entry in ({"donor_uuids": [x]}, {"file_sha256": [dx.sha256_file(src / upload_name(x, ta, "anki21"))]}):
+            ledger = tmp / f"ledger-{len(entry)}-{next(iter(entry))}.json"
+            ledger.write_text(json.dumps({"schema": dx.LEDGER_SCHEMA, "entries": [
+                {"entry_id": "w9", "withdrawn_utc": "2026-12-06", **entry}]}), encoding="utf-8")
+            out = tmp / f"stage-{next(iter(entry))}"
+            self.assertEqual(dx.stage([src], out, consents, ledger)["staged"], 0)
+            self.assertEqual(list(out.iterdir()), [])
+            manifest, report = dx.export(tmp / "build-full", tmp / "map-full.json", tmp / f"export-{next(iter(entry))}",
+                                         ledger, k=1, seed=13, consents_path=consents)
+            self.assertEqual((manifest["users"], report["excluded_withdrawn"]), (0, 1))
 
     def test_migration_0003_backfill(self):
         """0003 on the schema before it: each consents row gets its file, the answers the old deduplication skipped

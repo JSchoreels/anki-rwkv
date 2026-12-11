@@ -7,15 +7,21 @@ Pipeline:
             --donor-map file (user -> files: sha256, folder label, campaign donor ID, canonical Worker name); both
             stay local
   stage     (release builds) dx_export.py --stage-to DIR first copies only the releasable files into a new folder; the
-            converter then runs on that folder, so a donor's non-releasable files never merge into the user. With
+            converter then runs on that folder, so a donor's non-releasable files never merge into the user: consent
+            is filtered per file BEFORE the merge (issue #9). Every upload is a full snapshot of the review history, so
+            a donor whose early upload had no consent and whose later upload says yes is exported with the reviews of
+            the later upload, which include the earlier ones. With
             --conform-state the folders hold revlog-only conformed copies (scripts/conform_revlog_only.py): each copy
             inherits consent only from its own source (the input of its valid state record) and is staged under the
             source's name, only when the staged bytes match the record's output_sha256
-  consent   a user is exported only when EVERY file of it comes from an eligible folder (campaign) and is releasable
-            (releasable_uploads, D-1202-02): consent binds one exact file, its canonical Worker name
+  consent   per file (releasable_uploads, D-1202-02): consent binds one exact file, its canonical Worker name
             anki-<donor ID>-<UTC time>.<ext>, extension included. Every consents row for that file must be a yes with a
-            text version in RELEASABLE_TEXT_VERSIONS, and the local ledger must not withdraw its donor ID or file
-            hash. A `no` covers only its own file; earlier uploads are withdrawn only by DM, through the ledger.
+            text version in RELEASABLE_TEXT_VERSIONS, and the local ledger must not withdraw its donor ID or the hash
+            of any file of that donor ID (a file hash withdrawal withdraws the donor ID as a whole: its other uploads
+            are snapshots that hold the same reviews). A `no` covers only its own file; earlier uploads are withdrawn
+            only by DM, through the ledger. The export step cannot split a merged user, so on a build that was not
+            staged a user is exported only when every file of it is releasable; a user with some releasable files is
+            counted as excluded_partial_stage_first (staging first exports its releasable files).
             Consents come from the Worker's D1 consents table (--consents, wrangler --json output; missing = none).
             Files without a canonical name (Dropbox renames) are never releasable. The research shares (LMSherlock,
             Expertium) and the anki-revlogs-10k rows are never eligible. The withdrawal ledger lives outside the
@@ -70,7 +76,7 @@ from dx_consent import (  # noqa: E402,F401
     CAMPAIGN_UPLOAD, CONSENT_COLUMNS, DEFAULT_CONFORM_STATE, DEFAULT_CONSENTS, DEFAULT_LEDGER, ELIGIBLE_SOURCES,
     LEDGER_KEYS, LEDGER_SCHEMA, LOCAL_DIR, NEVER_SOURCES, RELEASABLE_TEXT_VERSIONS, RULES_VERSION, campaign_upload,
     conform_index, consent_source, file_consent, ledger_withdrawn, load_consents, load_ledger, norm_path,
-    releasable_uploads, staged_file_releasable)
+    releasable_uploads, staged_file_releasable, withdrawn_donors)
 DONATION_ROOTS = ("D:/Dropbox",)  # read-only donation folders: never write there
 SCOPE_TIER_A = "publish-review-logs"
 SCHEMA = {
@@ -88,11 +94,16 @@ LICENSES = ("undecided", "CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "ODC-BY-1.0")
 
 def select_users(donor_map, releasable, ledger, pretend):
     """Users to export ({user: the yes rows of its files}) and the aggregate reasons for the others. A user is
-    exported only when every file comes from an eligible source and is releasable."""
+    exported only when every file comes from an eligible source and is releasable: the export cannot split a merged
+    user, so consent is filtered per file before the merge, by staging (stage). A user with a file of a withdrawn
+    donor ID (by ID, or by the hash of any of that donor's files) is excluded_withdrawn; a user with some releasable
+    files is excluded_partial_stage_first (a build made from --stage-to holds only its releasable files)."""
     keep = {}
     _, withdrawn_hashes = ledger_withdrawn(ledger)
+    withdrawn = withdrawn_donors(ledger, ((f.get("upload_name"), [f.get("sha256")])
+                                          for files in donor_map["users"].values() for f in files))
     counts = {"users_in_build": 0, "excluded_research_source": 0, "excluded_ineligible_source": 0,
-              "excluded_no_consent": 0, "excluded_withdrawn_or_partial": 0, "eligible": 0}
+              "excluded_no_consent": 0, "excluded_withdrawn": 0, "excluded_partial_stage_first": 0, "eligible": 0}
     for user, files in donor_map["users"].items():
         counts["users_in_build"] += 1
         sources = {f["source"] for f in files}
@@ -106,12 +117,17 @@ def select_users(donor_map, releasable, ledger, pretend):
             keep[int(user)] = []
             counts["eligible"] += 1
             continue
+        donors = {(f.get("donor_uuid") or "").lower() for f in files} | {
+            f["upload_name"][len("anki-"):len("anki-") + 36] for f in files if campaign_upload(f.get("upload_name"))}
+        if donors & withdrawn:
+            counts["excluded_withdrawn"] += 1
+            continue
         rows = [file_consent(f, releasable, withdrawn_hashes) for f in files]
         if all(rows):
             keep[int(user)] = rows
             counts["eligible"] += 1
         elif any(rows):
-            counts["excluded_withdrawn_or_partial"] += 1
+            counts["excluded_partial_stage_first"] += 1
         else:
             counts["excluded_no_consent"] += 1
     return keep, counts
@@ -124,7 +140,12 @@ def stage(folders, out, consents_path, ledger_path, conform_state=None):
     consent only from its own source, the `input` of the valid state record whose `output` is that file, and is
     staged under the source's name. A conformed copy is staged only when the hash of the STAGED bytes equals the
     record's output_sha256 (a file replaced after its record was written never inherits consent); the source hash and
-    that verified hash are both checked against the ledger. Prints and returns aggregate counts only."""
+    that verified hash are both checked against the ledger. Consent is filtered here, per file, before the converter
+    merges a donor's files (issue #9): a donor's releasable files are staged even when other uploads of it are not.
+    A file hash withdrawal withdraws its donor ID as a whole (withdrawn_donors): when the ledger lists hashes, every
+    file of a donor ID with a candidate is hashed (original uploads; a conformed copy also matches its source's hash
+    from its state record) and no file of a donor with a withdrawn hash is staged. Prints and returns aggregate
+    counts only."""
     out = check_output_path(out)
     sources = [Path(f).resolve() for f in folders]
     if any(out == f or f in out.parents for f in sources):
@@ -136,31 +157,41 @@ def stage(folders, out, consents_path, ledger_path, conform_state=None):
     counts = {"files_seen": 0, "staged": 0, "not_releasable": 0, "withdrawn_by_file_hash": 0, "no_conform_record": 0,
               "conformed_hash_mismatch": 0}
     out.mkdir(parents=True, exist_ok=True)
-    for folder in sources:
-        for path in sorted(p for p in folder.iterdir() if p.is_file()):
-            counts["files_seen"] += 1
-            source_name, rec = consent_source(path, index)
-            if source_name is None:
-                counts["no_conform_record"] += 1
-                continue
-            if campaign_upload(source_name) not in releasable:
-                counts["not_releasable"] += 1
-                continue
-            staged = out / source_name
-            if staged.exists():
-                sys.exit("two staged files would get the same name")
-            # copy first, then hash the staged copy: the bytes checked are the bytes the converter reads
-            shutil.copy2(path, staged)
-            if rec is None and not withdrawn_hashes:
-                counts["staged"] += 1
-                continue
-            digest = sha256_file(staged)
-            if not staged_file_releasable(source_name, rec, digest, releasable, withdrawn_hashes):
-                staged.unlink()
-                mismatch = rec is not None and digest != rec["output_sha256"]
-                counts["conformed_hash_mismatch" if mismatch else "withdrawn_by_file_hash"] += 1
-                continue
+    entries = [(path, *consent_source(path, index)) for folder in sources
+               for path in sorted(p for p in folder.iterdir() if p.is_file())]
+    hash_withdrawn = set()
+    if withdrawn_hashes:  # the donor ID of a withdrawn hash: hash every file of the donors with a candidate
+        donor_of = lambda name: name[len("anki-"):len("anki-") + 36] if name else None  # noqa: E731
+        candidates = {donor_of(campaign_upload(s)) for _, s, _ in entries if s and campaign_upload(s) in releasable}
+        files = [(campaign_upload(s), [sha256_file(path), (rec or {}).get("sha256"), (rec or {}).get("output_sha256")])
+                 for path, s, rec in entries if s and donor_of(campaign_upload(s)) in candidates]
+        hash_withdrawn = withdrawn_donors(ledger, files)
+    for path, source_name, rec in entries:
+        counts["files_seen"] += 1
+        if source_name is None:
+            counts["no_conform_record"] += 1
+            continue
+        if campaign_upload(source_name) not in releasable:
+            counts["not_releasable"] += 1
+            continue
+        if campaign_upload(source_name)[len("anki-"):len("anki-") + 36] in hash_withdrawn:
+            counts["withdrawn_by_file_hash"] += 1
+            continue
+        staged = out / source_name
+        if staged.exists():
+            sys.exit("two staged files would get the same name")
+        # copy first, then hash the staged copy: the bytes checked are the bytes the converter reads
+        shutil.copy2(path, staged)
+        if rec is None and not withdrawn_hashes:
             counts["staged"] += 1
+            continue
+        digest = sha256_file(staged)
+        if not staged_file_releasable(source_name, rec, digest, releasable, withdrawn_hashes):
+            staged.unlink()
+            mismatch = rec is not None and digest != rec["output_sha256"]
+            counts["conformed_hash_mismatch" if mismatch else "withdrawn_by_file_hash"] += 1
+            continue
+        counts["staged"] += 1
     print(json.dumps(counts, indent=1))
     return counts
 

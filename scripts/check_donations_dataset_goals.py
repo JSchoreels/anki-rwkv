@@ -196,6 +196,19 @@ class Inventory(unittest.TestCase):
         self.assertEqual(block["reviews"], pub.round_sig(reviews))
         self.assertEqual(pub.dataset_problems(block), [])
 
+    def test_file_hash_withdraws_the_donor(self):
+        """Issue #9: a file hash withdrawal withdraws its donor ID as a whole, even when the hash names an upload that
+        was never releasable: the donor's other uploads are snapshots that hold the same reviews."""
+        ledger = self.tmp / "ledger-partial2.json"
+        entries = json.loads(self.ledger.read_text(encoding="utf-8"))["entries"]
+        ledger.write_text(json.dumps({"schema": dc.LEDGER_SCHEMA, "entries": entries + [
+            {"entry_id": "t3", "withdrawn_utc": "2026-12-06", "file_sha256": [dc_sha(self.files["partial2"])]}]}),
+            encoding="utf-8")
+        donors, reviews = pub.dataset_figures(inc, self.cache, self.cols, self.folders, self.pairs, self.consents,
+                                              ledger, None)
+        public = [r for r in self.public if r != "partial"]
+        self.assertEqual((donors, reviews), (len(public), sum(revlog_count(self.files[r]) for r in public)))
+
     def test_no_consents_and_unreadable_consents(self):
         opts = SimpleNamespace(consents=self.tmp / "absent.json", ledger=self.ledger, conform_state=None,
                                consents_max_age_days=14)

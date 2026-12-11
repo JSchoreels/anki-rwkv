@@ -4,7 +4,14 @@ Light on purpose (standard library only): the campaign page imports it without n
 model: docs/DATA_EXPORT.md, section 5 step 1 and section 7. In short: consent binds one exact campaign file, its
 canonical Worker name anki-<donor ID>-<UTC time>.<ext>; a file is releasable when every consents row for that name is
 a yes with a text version in RELEASABLE_TEXT_VERSIONS, the row's collection ID is the name's donor ID, and the local
-withdrawal ledger withdraws neither the donor ID nor the file's hash. Only campaign files are eligible.
+withdrawal ledger withdraws neither the donor ID nor the hash of ANY file of that donor ID. Only campaign files are
+eligible.
+
+Filter before merge (issue #9): files that are not releasable are dropped before a donor's files are merged (the
+release build stages only releasable files), so an early upload without consent never keeps a later upload with a yes
+out of the dataset. Each upload is a full snapshot of the review history, so a later yes covers the reviews that an
+earlier upload also held. For the same reason a file hash withdrawal withdraws the whole donor ID
+(withdrawn_donors): the donor's other uploads hold the withdrawn file's reviews too.
 
 Malformed consents or ledger files stop the caller with SystemExit (fail closed: a dropped `no` row would publish a
 withdrawn file); the page catches it and keeps its last published figures.
@@ -113,7 +120,27 @@ def load_consents(path):
     return rows
 
 
-def releasable_uploads(consent_rows, ledger):
+def donors_with_hashes(hashes, files):
+    """Donor IDs of the files that carry one of these (lowercased) hashes. files: (canonical Worker name or None,
+    iterable of that file's hashes) pairs, e.g. a donation file's own hash and, for a revlog-only copy, its source's
+    hash."""
+    out = set()
+    if hashes:
+        for name, file_hashes in files:
+            if name and {str(h or "").lower() for h in file_hashes} & hashes:
+                out.add(name[len("anki-"):len("anki-") + 36])
+    return out
+
+
+def withdrawn_donors(ledger, files=()):
+    """Donor IDs (lowercased) the ledger withdraws: its donor_uuids, plus the donor ID of every file (see
+    donors_with_hashes) whose hash it lists. A file hash entry withdraws the donor ID as a whole because every upload
+    is a full snapshot: the withdrawn file's reviews are also in the donor's other uploads (issue #9)."""
+    uuids, hashes = ledger_withdrawn(ledger)
+    return set(uuids) | donors_with_hashes(hashes, files)
+
+
+def releasable_uploads(consent_rows, ledger, also_withdrawn=()):
     """The releasable campaign files: {canonical Worker name: the yes row that covers it}. Consent binds one exact
     file, extension included: a file is releasable only when a consents row whose destination basename is its
     canonical name says yes with a text version in RELEASABLE_TEXT_VERSIONS, EVERY row with that destination is such
@@ -121,8 +148,9 @@ def releasable_uploads(consent_rows, ledger):
     the name's donor ID, and the ledger does not withdraw that donor ID. A `no` (or a missing header) covers only the
     file of its own request and never withdraws other files: withdrawing earlier uploads is a DM, recorded in the
     ledger. Rows without a parsable destination cover nothing. File hash withdrawals are applied per file by the
-    callers, which know the hashes."""
-    withdrawn_uuids, _ = ledger_withdrawn(ledger)
+    callers, which know the hashes; a caller that knows the donor IDs of the withdrawn hashes (withdrawn_donors)
+    passes them in also_withdrawn, so that every file of those donors is left out."""
+    withdrawn_uuids = ledger_withdrawn(ledger)[0] | {str(u).lower() for u in also_withdrawn}
     by_name = {}
     for row in consent_rows:
         name = campaign_upload(row["destination"]) if row["destination"] else None

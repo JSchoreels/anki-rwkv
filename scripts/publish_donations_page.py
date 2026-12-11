@@ -442,16 +442,21 @@ def releasable_cols(cols, folders, releasable, withdrawn_hashes, index):
     """The inventory collections a release build would stage and export (scripts/dx_export.py stage + select_users,
     through dx_consent's functions): a file of an eligible source whose consent key is releasable, a conformed copy
     with the bytes its conform record names (the inventory's file hash), no withdrawn hash, and the converter's
-    upload name of the staged file (a whole file, never a collection inside a zip) covered by a yes."""
+    upload name of the staged file (a whole file, never a collection inside a zip) covered by a yes. No file of a
+    donor ID with a withdrawn file hash counts (scripts/dx_export.py stage does the same)."""
     import dx_consent as dc
     by_name = {Path(f).name: Path(f) for f in _folders(folders)}
+    keyed = [(c, *dc.consent_source(by_name[c["folder"]] / c["name"], index)) for c in cols
+             if c["source"] in dc.ELIGIBLE_SOURCES and c["folder"] in by_name]
+    # a file hash withdrawal withdraws its donor ID as a whole (dx_consent.withdrawn_donors, issue #9)
+    withdrawn = dc.donors_with_hashes(withdrawn_hashes, (
+        (dc.campaign_upload(s), [c["sha"], (rec or {}).get("sha256")]) for c, s, rec in keyed if s))
     out = []
-    for c in cols:
-        if c["source"] not in dc.ELIGIBLE_SOURCES or c["folder"] not in by_name:
-            continue
-        source_name, rec = dc.consent_source(by_name[c["folder"]] / c["name"], index)
+    for c, source_name, rec in keyed:
         if source_name is None or not dc.staged_file_releasable(source_name, rec, c["sha"], releasable,
                                                                 withdrawn_hashes):
+            continue
+        if dc.campaign_upload(source_name)[len("anki-"):len("anki-") + 36] in withdrawn:
             continue
         # staged under the source's name: the converter labels it so ("<name>::<inner>" for a zip's collections)
         staged_label = source_name + c["label"][len(c["name"]):] if c["label"].startswith(c["name"]) else None
