@@ -1,0 +1,108 @@
+[eager] [ok] real batches: {'users': 3, 'rows': [820, 812, 1024]}
+[eager] [ok] 1 iter36 state_dict keys/shapes/init values equal: 444
+[eager] [ok] 1 iter36 defaults: {'monotone_curve': False, 'ahead': 0.5, 'ahead_raw': 0.5, 'residual_reg': 1.0}
+[eager] [ok] 1 iter36 perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[eager] [ok] 1 iter36 trained checkpoint loads strictly (E89 trained): 192800
+[eager] [ok] 1 iter36 E89 trained: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[eager] [ok] 1 iter36 KD path bit-identical: []
+[eager] [ok] 1 iter36 explicit default curve_terms bit-identical: []
+[eager] [ok] 1 w64-sequential state_dict keys/shapes/init values equal: 420
+[eager] [ok] 1 w64-sequential defaults: {'monotone_curve': False, 'ahead': 0.5, 'ahead_raw': 0.5, 'residual_reg': 1.0}
+[eager] [ok] 1 w64-sequential perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[eager] [ok] 1 w80 state_dict keys/shapes/init values equal: 420
+[eager] [ok] 1 w80 defaults: {'monotone_curve': False, 'ahead': 0.5, 'ahead_raw': 0.5, 'residual_reg': 1.0}
+[eager] [ok] 1 w80 perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[eager] [ok] 2 knot range: {'tau_0_s': np.float64(0.5), 'tau_1_s': np.float64(4.658073116073877), 'tau_127_years': np.float64(41.7907484346313), 'first_knot_above_1_day': 31}
+[eager] [ok] 2 non-increasing on 4292-point grid, PR as-is (random): {'curves': 256, 'upward_steps_z': 0, 'upward_steps_p': 0, 'upward_steps_>=1d': 0, 'upward_steps_<1d': 0, 'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0, 'max_rise_in_float32_ulps_of_z': 0.0, 'curves_with_knot_rises_removed': 256}
+[eager] [ok] 2 PR as-is: any upward step sits at a knot and is below 1e-6 logit (random): {'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0}
+[eager] [ok] 2 PR head equals SM215's floor max(interp, z_right) bit for bit (random): {'upward_steps_z_or_p': 0, 'values_changed_vs_SM215_floor': 0, 'max_abs_change': 0.0}
+[eager] [ok] 2 clamp: constant below tau_0 and above tau_127 (random): {'points_below': 793, 'points_above': 552, 'max|z(top)-z(knot127)|': 0.0}
+[eager] [ok] 2 non-increasing on 4292-point grid, PR as-is (random, zero residual): {'curves': 256, 'upward_steps_z': 0, 'upward_steps_p': 0, 'upward_steps_>=1d': 0, 'upward_steps_<1d': 0, 'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0, 'max_rise_in_float32_ulps_of_z': 0.0, 'curves_with_knot_rises_removed': 0}
+[eager] [ok] 2 PR as-is: any upward step sits at a knot and is below 1e-6 logit (random, zero residual): {'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0}
+[eager] [ok] 2 PR head equals SM215's floor max(interp, z_right) bit for bit (random, zero residual): {'upward_steps_z_or_p': 0, 'values_changed_vs_SM215_floor': 0, 'max_abs_change': 0.0}
+[eager] [ok] 2 clamp: constant below tau_0 and above tau_127 (random, zero residual): {'points_below': 793, 'points_above': 552, 'max|z(top)-z(knot127)|': 0.0}
+[eager] [ok] 2 non-increasing on 4292-point grid, PR as-is (random, residual x5): {'curves': 256, 'upward_steps_z': 0, 'upward_steps_p': 0, 'upward_steps_>=1d': 0, 'upward_steps_<1d': 0, 'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0, 'max_rise_in_float32_ulps_of_z': 0.0, 'curves_with_knot_rises_removed': 256}
+[eager] [ok] 2 PR as-is: any upward step sits at a knot and is below 1e-6 logit (random, residual x5): {'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0}
+[eager] [ok] 2 PR head equals SM215's floor max(interp, z_right) bit for bit (random, residual x5): {'upward_steps_z_or_p': 0, 'values_changed_vs_SM215_floor': 0, 'max_abs_change': 0.0}
+[eager] [ok] 2 clamp: constant below tau_0 and above tau_127 (random, residual x5): {'points_below': 793, 'points_above': 552, 'max|z(top)-z(knot127)|': 0.0}
+[eager] [ok] 2 non-increasing on 4292-point grid, PR as-is (E89 real heads): {'curves': 820, 'upward_steps_z': 0, 'upward_steps_p': 0, 'upward_steps_>=1d': 0, 'upward_steps_<1d': 0, 'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0, 'max_rise_in_float32_ulps_of_z': 0.0, 'curves_with_knot_rises_removed': 374}
+[eager] [ok] 2 PR as-is: any upward step sits at a knot and is below 1e-6 logit (E89 real heads): {'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0}
+[eager] [ok] 2 PR head equals SM215's floor max(interp, z_right) bit for bit (E89 real heads): {'upward_steps_z_or_p': 0, 'values_changed_vs_SM215_floor': 0, 'max_abs_change': 0.0}
+[eager] [ok] 2 clamp: constant below tau_0 and above tau_127 (E89 real heads): {'points_below': 793, 'points_above': 552, 'max|z(top)-z(knot127)|': 0.0}
+[eager] [ok] 2 expm1 knot logit vs float64 reference (random): {'max_abs_err_PR': 5.110462828472606e-06, 'max_err_in_float32_ulps_PR': 23.78784267770693, 'max_abs_err_current_float32': 0.018331682769204605, 'max_sum_w_minus_1_float32': 2.1793168136774455e-07, 'vs_unnormalized_weights_max_abs_dlogit_PR': 0.015654984060045507, 'vs_unnormalized_weights_max_abs_dp_PR': 5.634075663230043e-07, 'upward_knot_steps_current_float32': 0, 'flat_knot_steps_current_float32': 1105, 'upward_knot_steps_float64_ref': 0}
+[eager] [ok] 2 expm1 knot logit vs float64 reference (E89 real heads): {'max_abs_err_PR': 1.211223143116058e-06, 'max_err_in_float32_ulps_PR': 4.985510689744296, 'max_abs_err_current_float32': 0.0001705131311533492, 'max_sum_w_minus_1_float32': 2.3120082914829254e-07, 'vs_unnormalized_weights_max_abs_dlogit_PR': 0.00018307838358033734, 'vs_unnormalized_weights_max_abs_dp_PR': 2.46511560275664e-07, 'upward_knot_steps_current_float32': 0, 'flat_knot_steps_current_float32': 0, 'upward_knot_steps_float64_ref': 0}
+[eager] [ok] 2 PR NumPy reference non-increasing on the dense grid (random): {'upward_steps_p': 0}
+[eager] [ok] 2 PR NumPy reference vs torch path (random): {'max_abs_dp_dense_grid': 2.682209014892578e-06, 'max_abs_dz_knots': 2.47955322265625e-05, 'max_rel_dz_knots': 5.9604644775390625e-06}
+[eager] [ok] 2 PR NumPy reference non-increasing on the dense grid (random, zero residual): {'upward_steps_p': 0}
+[eager] [ok] 2 PR NumPy reference vs torch path (random, zero residual): {'max_abs_dp_dense_grid': 5.066394805908203e-07, 'max_abs_dz_knots': 1.9073486328125e-06, 'max_rel_dz_knots': 1.5795230865478516e-06}
+[eager] [ok] 2 PR NumPy reference non-increasing on the dense grid (random, residual x5): {'upward_steps_p': 0}
+[eager] [ok] 2 PR NumPy reference vs torch path (random, residual x5): {'max_abs_dp_dense_grid': 2.592802047729492e-06, 'max_abs_dz_knots': 0.0001220703125, 'max_rel_dz_knots': 9.5367431640625e-07}
+[eager] [ok] 2 PR NumPy reference non-increasing on the dense grid (E89 real heads): {'upward_steps_p': 0}
+[eager] [ok] 2 PR NumPy reference vs torch path (E89 real heads): {'max_abs_dp_dense_grid': 3.5762786865234375e-07, 'max_abs_dz_knots': 7.152557373046875e-07, 'max_rel_dz_knots': 4.76837158203125e-07}
+[eager] [ok] 2 knot interpolation in ln(t) vs continuous mixture (zero residual, random mixtures): {'max_abs_dlogit': 0.4767011667257659, 'mean_abs_dlogit': 0.007241258376804274, 'max_abs_dp': 0.05626687171282552, 'mean_abs_dp': 8.577473198200076e-05, 'max_abs_dp_<1d': 0.05626687171282552, 'max_abs_dp_>=1d': 0.0020386653854365666, 'mean_abs_dp_>=1d': 8.89080252662053e-05}
+[eager] [ok] 2 knot interpolation vs continuous mixture (E89 real mixtures): {'max_abs_dp': 0.021128342755321272, 'mean_abs_dp': 9.342350742121558e-05, 'max_abs_dp_<1d': 0.021128342755321272, 'max_abs_dp_>=1d': 0.0006795461108379808, 'mean_abs_dp_>=1d': 6.493087900098747e-05}
+[eager] [ok] 2 get_loss with monotone_curve on (E89 weights, train mode): {'loss_off': 1.1542707681655884, 'loss_on': 1.158064603805542, 'p_curve == sigmoid(direct knot curve)': True, 'rows_with_rises': 433, 'rows': 820, 'grad_abs_sum': {'w_linear.weight': 1.1061007976531982, 'ahead_linear.weight': 0.172029510140419}, 'all_finite': True}
+C:\Users\jonat\workspace\wt\sm215b\artifacts\diagnostics\sm215b\check_sm215b.py:401: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  {"max_sq_rise": float(rises0.max()), "loss": float(st.average_loss)},
+[eager] [ok] 2 fresh model (ahead_linear zero init): no knot rises, penalty 0, finite: {'max_sq_rise': 0.0, 'loss': 2.0600078105926514}
+[eager] [ok] 2 curve_terms decomposition: {'ahead=1,ahead_raw=0: loss - expected': -4.470348358154297e-08, 'residual_reg=3: loss - expected': 1.1221468443345373e-07, 'unknown key rejected': True}
+[eager] [ok] 2 option validation (monotone_curve, curve_terms): {'false -> None, flag stays off': True, 'None -> None, flag stays off': True, 'true -> lambda 1e-3': True, '{} -> lambda 1e-3': True, '{reentry_lambda: 0} accepted': True, 'rejected': {"{'reentry_lamda': 0.001}": True, "{'reentry_lambda': -0.001}": True, "{'reentry_lambda': nan}": True, "{'reentry_lambda': inf}": True, "{'reentry_lambda': True}": True, "{'reentry_lambda': 'x'}": True, '1': True, "'true'": True, '[1]': True, 'GRU head (w80)': True, "curve_terms {'ahed': 1.0}": True, "curve_terms {'ahead': True}": True, "curve_terms {'ahead': nan}": True, "curve_terms {'ahead': 'x'}": True, 'curve_terms True': True, 'curve_terms [1.0]': True}}
+[eager] [ok] 3 indicative CPU forward+backward timing (3 batches, 2 threads): {'base': {'median_s': 3.211408199989819, 'min_s': 2.732247899999493}, 'pr_off': {'median_s': 3.355312999992748, 'min_s': 2.7470971000002464}, 'pr_on': {'median_s': 3.30240749999939, 'min_s': 2.6380383999930928}, 'pr_off_vs_base': 1.0448104977758308, 'pr_on_vs_base': 1.0283362607126243}
+[script] [ok] real batches: {'users': 3, 'rows': [820, 812, 1024]}
+[script] [ok] 1 iter36 state_dict keys/shapes/init values equal: 444
+[script] [ok] 1 iter36 defaults: {'monotone_curve': False, 'ahead': 0.5, 'ahead_raw': 0.5, 'residual_reg': 1.0}
+[script] [ok] 1 iter36 perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[script] [ok] 1 iter36 trained checkpoint loads strictly (E89 trained): 192800
+[script] [ok] 1 iter36 E89 trained: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[script] [ok] 1 iter36 KD path bit-identical: []
+[script] [ok] 1 iter36 explicit default curve_terms bit-identical: []
+[script] [ok] 1 w64-sequential state_dict keys/shapes/init values equal: 420
+[script] [ok] 1 w64-sequential defaults: {'monotone_curve': False, 'ahead': 0.5, 'ahead_raw': 0.5, 'residual_reg': 1.0}
+[script] [ok] 1 w64-sequential perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[script] [ok] 1 w80 state_dict keys/shapes/init values equal: 420
+[script] [ok] 1 w80 defaults: {'monotone_curve': False, 'ahead': 0.5, 'ahead_raw': 0.5, 'residual_reg': 1.0}
+[script] [ok] 1 w80 perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[script] [ok] 2 knot range: {'tau_0_s': np.float64(0.5), 'tau_1_s': np.float64(4.658073116073877), 'tau_127_years': np.float64(41.7907484346313), 'first_knot_above_1_day': 31}
+[script] [ok] 2 non-increasing on 4292-point grid, PR as-is (random): {'curves': 256, 'upward_steps_z': 0, 'upward_steps_p': 0, 'upward_steps_>=1d': 0, 'upward_steps_<1d': 0, 'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0, 'max_rise_in_float32_ulps_of_z': 0.0, 'curves_with_knot_rises_removed': 256}
+[script] [ok] 2 PR as-is: any upward step sits at a knot and is below 1e-6 logit (random): {'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0}
+[script] [ok] 2 PR head equals SM215's floor max(interp, z_right) bit for bit (random): {'upward_steps_z_or_p': 0, 'values_changed_vs_SM215_floor': 0, 'max_abs_change': 0.0}
+[script] [ok] 2 clamp: constant below tau_0 and above tau_127 (random): {'points_below': 793, 'points_above': 552, 'max|z(top)-z(knot127)|': 0.0}
+[script] [ok] 2 non-increasing on 4292-point grid, PR as-is (random, zero residual): {'curves': 256, 'upward_steps_z': 0, 'upward_steps_p': 0, 'upward_steps_>=1d': 0, 'upward_steps_<1d': 0, 'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0, 'max_rise_in_float32_ulps_of_z': 0.0, 'curves_with_knot_rises_removed': 0}
+[script] [ok] 2 PR as-is: any upward step sits at a knot and is below 1e-6 logit (random, zero residual): {'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0}
+[script] [ok] 2 PR head equals SM215's floor max(interp, z_right) bit for bit (random, zero residual): {'upward_steps_z_or_p': 0, 'values_changed_vs_SM215_floor': 0, 'max_abs_change': 0.0}
+[script] [ok] 2 clamp: constant below tau_0 and above tau_127 (random, zero residual): {'points_below': 793, 'points_above': 552, 'max|z(top)-z(knot127)|': 0.0}
+[script] [ok] 2 non-increasing on 4292-point grid, PR as-is (random, residual x5): {'curves': 256, 'upward_steps_z': 0, 'upward_steps_p': 0, 'upward_steps_>=1d': 0, 'upward_steps_<1d': 0, 'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0, 'max_rise_in_float32_ulps_of_z': 0.0, 'curves_with_knot_rises_removed': 256}
+[script] [ok] 2 PR as-is: any upward step sits at a knot and is below 1e-6 logit (random, residual x5): {'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0}
+[script] [ok] 2 PR head equals SM215's floor max(interp, z_right) bit for bit (random, residual x5): {'upward_steps_z_or_p': 0, 'values_changed_vs_SM215_floor': 0, 'max_abs_change': 0.0}
+[script] [ok] 2 clamp: constant below tau_0 and above tau_127 (random, residual x5): {'points_below': 793, 'points_above': 552, 'max|z(top)-z(knot127)|': 0.0}
+[script] [ok] 2 non-increasing on 4292-point grid, PR as-is (E89 real heads): {'curves': 820, 'upward_steps_z': 0, 'upward_steps_p': 0, 'upward_steps_>=1d': 0, 'upward_steps_<1d': 0, 'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0, 'max_rise_in_float32_ulps_of_z': 0.0, 'curves_with_knot_rises_removed': 374}
+[script] [ok] 2 PR as-is: any upward step sits at a knot and is below 1e-6 logit (E89 real heads): {'upward_steps_not_at_a_knot': 0, 'max_rise_dz': 0.0}
+[script] [ok] 2 PR head equals SM215's floor max(interp, z_right) bit for bit (E89 real heads): {'upward_steps_z_or_p': 0, 'values_changed_vs_SM215_floor': 0, 'max_abs_change': 0.0}
+[script] [ok] 2 clamp: constant below tau_0 and above tau_127 (E89 real heads): {'points_below': 793, 'points_above': 552, 'max|z(top)-z(knot127)|': 0.0}
+[script] [ok] 2 expm1 knot logit vs float64 reference (random): {'max_abs_err_PR': 5.110462828472606e-06, 'max_err_in_float32_ulps_PR': 23.78784267770693, 'max_abs_err_current_float32': 0.018331682769204605, 'max_sum_w_minus_1_float32': 2.1793168136774455e-07, 'vs_unnormalized_weights_max_abs_dlogit_PR': 0.015654984060045507, 'vs_unnormalized_weights_max_abs_dp_PR': 5.634075663230043e-07, 'upward_knot_steps_current_float32': 0, 'flat_knot_steps_current_float32': 1105, 'upward_knot_steps_float64_ref': 0}
+[script] [ok] 2 expm1 knot logit vs float64 reference (E89 real heads): {'max_abs_err_PR': 1.211223143116058e-06, 'max_err_in_float32_ulps_PR': 4.985510689744296, 'max_abs_err_current_float32': 0.0001705131311533492, 'max_sum_w_minus_1_float32': 2.3120082914829254e-07, 'vs_unnormalized_weights_max_abs_dlogit_PR': 0.00018307838358033734, 'vs_unnormalized_weights_max_abs_dp_PR': 2.46511560275664e-07, 'upward_knot_steps_current_float32': 0, 'flat_knot_steps_current_float32': 0, 'upward_knot_steps_float64_ref': 0}
+[script] [ok] 2 PR NumPy reference non-increasing on the dense grid (random): {'upward_steps_p': 0}
+[script] [ok] 2 PR NumPy reference vs torch path (random): {'max_abs_dp_dense_grid': 2.682209014892578e-06, 'max_abs_dz_knots': 2.47955322265625e-05, 'max_rel_dz_knots': 5.9604644775390625e-06}
+[script] [ok] 2 PR NumPy reference non-increasing on the dense grid (random, zero residual): {'upward_steps_p': 0}
+[script] [ok] 2 PR NumPy reference vs torch path (random, zero residual): {'max_abs_dp_dense_grid': 5.066394805908203e-07, 'max_abs_dz_knots': 1.9073486328125e-06, 'max_rel_dz_knots': 1.5795230865478516e-06}
+[script] [ok] 2 PR NumPy reference non-increasing on the dense grid (random, residual x5): {'upward_steps_p': 0}
+[script] [ok] 2 PR NumPy reference vs torch path (random, residual x5): {'max_abs_dp_dense_grid': 2.592802047729492e-06, 'max_abs_dz_knots': 0.0001220703125, 'max_rel_dz_knots': 9.5367431640625e-07}
+[script] [ok] 2 PR NumPy reference non-increasing on the dense grid (E89 real heads): {'upward_steps_p': 0}
+[script] [ok] 2 PR NumPy reference vs torch path (E89 real heads): {'max_abs_dp_dense_grid': 3.5762786865234375e-07, 'max_abs_dz_knots': 7.152557373046875e-07, 'max_rel_dz_knots': 4.76837158203125e-07}
+[script] [ok] 2 knot interpolation in ln(t) vs continuous mixture (zero residual, random mixtures): {'max_abs_dlogit': 0.4767011667257659, 'mean_abs_dlogit': 0.007241258376804274, 'max_abs_dp': 0.05626687171282552, 'mean_abs_dp': 8.577473198200076e-05, 'max_abs_dp_<1d': 0.05626687171282552, 'max_abs_dp_>=1d': 0.0020386653854365666, 'mean_abs_dp_>=1d': 8.89080252662053e-05}
+[script] [ok] 2 knot interpolation vs continuous mixture (E89 real mixtures): {'max_abs_dp': 0.021128342755321272, 'mean_abs_dp': 9.342350742121558e-05, 'max_abs_dp_<1d': 0.021128342755321272, 'max_abs_dp_>=1d': 0.0006795461108379808, 'mean_abs_dp_>=1d': 6.493087900098747e-05}
+[script] [ok] 2 get_loss with monotone_curve on (E89 weights, train mode): {'loss_off': 1.1542707681655884, 'loss_on': 1.158064603805542, 'p_curve == sigmoid(direct knot curve)': True, 'rows_with_rises': 433, 'rows': 820, 'grad_abs_sum': {'w_linear.weight': 1.1061007976531982, 'ahead_linear.weight': 0.172029510140419}, 'all_finite': True}
+C:\Users\jonat\workspace\wt\sm215b\artifacts\diagnostics\sm215b\check_sm215b.py:401: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  {"max_sq_rise": float(rises0.max()), "loss": float(st.average_loss)},
+[script] [ok] 2 fresh model (ahead_linear zero init): no knot rises, penalty 0, finite: {'max_sq_rise': 0.0, 'loss': 2.0600078105926514}
+[script] [ok] 2 curve_terms decomposition: {'ahead=1,ahead_raw=0: loss - expected': -4.470348358154297e-08, 'residual_reg=3: loss - expected': 1.1221468443345373e-07, 'unknown key rejected': True}
+[script] [ok] 2 option validation (monotone_curve, curve_terms): {'false -> None, flag stays off': True, 'None -> None, flag stays off': True, 'true -> lambda 1e-3': True, '{} -> lambda 1e-3': True, '{reentry_lambda: 0} accepted': True, 'rejected': {"{'reentry_lamda': 0.001}": True, "{'reentry_lambda': -0.001}": True, "{'reentry_lambda': nan}": True, "{'reentry_lambda': inf}": True, "{'reentry_lambda': True}": True, "{'reentry_lambda': 'x'}": True, '1': True, "'true'": True, '[1]': True, 'GRU head (w80)': True, "curve_terms {'ahed': 1.0}": True, "curve_terms {'ahead': True}": True, "curve_terms {'ahead': nan}": True, "curve_terms {'ahead': 'x'}": True, 'curve_terms True': True, 'curve_terms [1.0]': True}}
+[script] [ok] 3 indicative CPU forward+backward timing (3 batches, 2 threads): {'base': {'median_s': 3.4244184999988647, 'min_s': 2.69104539998807}, 'pr_off': {'median_s': 3.288092199989478, 'min_s': 2.49444150000636}, 'pr_on': {'median_s': 3.2212429999926826, 'min_s': 2.620540500007337}, 'pr_off_vs_base': 0.9601899417347991, 'pr_on_vs_base': 0.9406686127860104}
+SM215b checks: PASS
+
+real	10m1.431s
+user	0m0.015s
+sys	0m0.000s
+exit=0

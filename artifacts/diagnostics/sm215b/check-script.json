@@ -1,0 +1,485 @@
+{
+ "mode": "script",
+ "torch": "2.9.1+cu128",
+ "checks": {
+  "real batches": {
+   "value": {
+    "users": 3,
+    "rows": [
+     820,
+     812,
+     1024
+    ]
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 state_dict keys/shapes/init values equal": {
+   "value": 444,
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 defaults": {
+   "value": {
+    "monotone_curve": false,
+    "ahead": 0.5,
+    "ahead_raw": 0.5,
+    "residual_reg": 1.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 perturbed: stats + every gradient torch.equal (3 users x train/eval)": {
+   "value": {
+    "cases": 6,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 trained checkpoint loads strictly (E89 trained)": {
+   "value": 192800,
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 E89 trained: stats + every gradient torch.equal (3 users x train/eval)": {
+   "value": {
+    "cases": 6,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 KD path bit-identical": {
+   "value": [],
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 explicit default curve_terms bit-identical": {
+   "value": [],
+   "ok": true,
+   "finding": false
+  },
+  "1 w64-sequential state_dict keys/shapes/init values equal": {
+   "value": 420,
+   "ok": true,
+   "finding": false
+  },
+  "1 w64-sequential defaults": {
+   "value": {
+    "monotone_curve": false,
+    "ahead": 0.5,
+    "ahead_raw": 0.5,
+    "residual_reg": 1.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w64-sequential perturbed: stats + every gradient torch.equal (3 users x train/eval)": {
+   "value": {
+    "cases": 6,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w80 state_dict keys/shapes/init values equal": {
+   "value": 420,
+   "ok": true,
+   "finding": false
+  },
+  "1 w80 defaults": {
+   "value": {
+    "monotone_curve": false,
+    "ahead": 0.5,
+    "ahead_raw": 0.5,
+    "residual_reg": 1.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w80 perturbed: stats + every gradient torch.equal (3 users x train/eval)": {
+   "value": {
+    "cases": 6,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 knot range": {
+   "value": {
+    "tau_0_s": 0.5,
+    "tau_1_s": 4.658073116073877,
+    "tau_127_years": 41.7907484346313,
+    "first_knot_above_1_day": 31
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 non-increasing on 4292-point grid, PR as-is (random)": {
+   "value": {
+    "curves": 256,
+    "upward_steps_z": 0,
+    "upward_steps_p": 0,
+    "upward_steps_>=1d": 0,
+    "upward_steps_<1d": 0,
+    "upward_steps_not_at_a_knot": 0,
+    "max_rise_dz": 0.0,
+    "max_rise_in_float32_ulps_of_z": 0.0,
+    "curves_with_knot_rises_removed": 256
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR as-is: any upward step sits at a knot and is below 1e-6 logit (random)": {
+   "value": {
+    "upward_steps_not_at_a_knot": 0,
+    "max_rise_dz": 0.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR head equals SM215's floor max(interp, z_right) bit for bit (random)": {
+   "value": {
+    "upward_steps_z_or_p": 0,
+    "values_changed_vs_SM215_floor": 0,
+    "max_abs_change": 0.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 clamp: constant below tau_0 and above tau_127 (random)": {
+   "value": {
+    "points_below": 793,
+    "points_above": 552,
+    "max|z(top)-z(knot127)|": 0.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 non-increasing on 4292-point grid, PR as-is (random, zero residual)": {
+   "value": {
+    "curves": 256,
+    "upward_steps_z": 0,
+    "upward_steps_p": 0,
+    "upward_steps_>=1d": 0,
+    "upward_steps_<1d": 0,
+    "upward_steps_not_at_a_knot": 0,
+    "max_rise_dz": 0.0,
+    "max_rise_in_float32_ulps_of_z": 0.0,
+    "curves_with_knot_rises_removed": 0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR as-is: any upward step sits at a knot and is below 1e-6 logit (random, zero residual)": {
+   "value": {
+    "upward_steps_not_at_a_knot": 0,
+    "max_rise_dz": 0.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR head equals SM215's floor max(interp, z_right) bit for bit (random, zero residual)": {
+   "value": {
+    "upward_steps_z_or_p": 0,
+    "values_changed_vs_SM215_floor": 0,
+    "max_abs_change": 0.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 clamp: constant below tau_0 and above tau_127 (random, zero residual)": {
+   "value": {
+    "points_below": 793,
+    "points_above": 552,
+    "max|z(top)-z(knot127)|": 0.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 non-increasing on 4292-point grid, PR as-is (random, residual x5)": {
+   "value": {
+    "curves": 256,
+    "upward_steps_z": 0,
+    "upward_steps_p": 0,
+    "upward_steps_>=1d": 0,
+    "upward_steps_<1d": 0,
+    "upward_steps_not_at_a_knot": 0,
+    "max_rise_dz": 0.0,
+    "max_rise_in_float32_ulps_of_z": 0.0,
+    "curves_with_knot_rises_removed": 256
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR as-is: any upward step sits at a knot and is below 1e-6 logit (random, residual x5)": {
+   "value": {
+    "upward_steps_not_at_a_knot": 0,
+    "max_rise_dz": 0.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR head equals SM215's floor max(interp, z_right) bit for bit (random, residual x5)": {
+   "value": {
+    "upward_steps_z_or_p": 0,
+    "values_changed_vs_SM215_floor": 0,
+    "max_abs_change": 0.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 clamp: constant below tau_0 and above tau_127 (random, residual x5)": {
+   "value": {
+    "points_below": 793,
+    "points_above": 552,
+    "max|z(top)-z(knot127)|": 0.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 non-increasing on 4292-point grid, PR as-is (E89 real heads)": {
+   "value": {
+    "curves": 820,
+    "upward_steps_z": 0,
+    "upward_steps_p": 0,
+    "upward_steps_>=1d": 0,
+    "upward_steps_<1d": 0,
+    "upward_steps_not_at_a_knot": 0,
+    "max_rise_dz": 0.0,
+    "max_rise_in_float32_ulps_of_z": 0.0,
+    "curves_with_knot_rises_removed": 374
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR as-is: any upward step sits at a knot and is below 1e-6 logit (E89 real heads)": {
+   "value": {
+    "upward_steps_not_at_a_knot": 0,
+    "max_rise_dz": 0.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR head equals SM215's floor max(interp, z_right) bit for bit (E89 real heads)": {
+   "value": {
+    "upward_steps_z_or_p": 0,
+    "values_changed_vs_SM215_floor": 0,
+    "max_abs_change": 0.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 clamp: constant below tau_0 and above tau_127 (E89 real heads)": {
+   "value": {
+    "points_below": 793,
+    "points_above": 552,
+    "max|z(top)-z(knot127)|": 0.0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 expm1 knot logit vs float64 reference (random)": {
+   "value": {
+    "max_abs_err_PR": 5.110462828472606e-06,
+    "max_err_in_float32_ulps_PR": 23.78784267770693,
+    "max_abs_err_current_float32": 0.018331682769204605,
+    "max_sum_w_minus_1_float32": 2.1793168136774455e-07,
+    "vs_unnormalized_weights_max_abs_dlogit_PR": 0.015654984060045507,
+    "vs_unnormalized_weights_max_abs_dp_PR": 5.634075663230043e-07,
+    "upward_knot_steps_current_float32": 0,
+    "flat_knot_steps_current_float32": 1105,
+    "upward_knot_steps_float64_ref": 0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 expm1 knot logit vs float64 reference (E89 real heads)": {
+   "value": {
+    "max_abs_err_PR": 1.211223143116058e-06,
+    "max_err_in_float32_ulps_PR": 4.985510689744296,
+    "max_abs_err_current_float32": 0.0001705131311533492,
+    "max_sum_w_minus_1_float32": 2.3120082914829254e-07,
+    "vs_unnormalized_weights_max_abs_dlogit_PR": 0.00018307838358033734,
+    "vs_unnormalized_weights_max_abs_dp_PR": 2.46511560275664e-07,
+    "upward_knot_steps_current_float32": 0,
+    "flat_knot_steps_current_float32": 0,
+    "upward_knot_steps_float64_ref": 0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR NumPy reference non-increasing on the dense grid (random)": {
+   "value": {
+    "upward_steps_p": 0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR NumPy reference vs torch path (random)": {
+   "value": {
+    "max_abs_dp_dense_grid": 2.682209014892578e-06,
+    "max_abs_dz_knots": 2.47955322265625e-05,
+    "max_rel_dz_knots": 5.9604644775390625e-06
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR NumPy reference non-increasing on the dense grid (random, zero residual)": {
+   "value": {
+    "upward_steps_p": 0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR NumPy reference vs torch path (random, zero residual)": {
+   "value": {
+    "max_abs_dp_dense_grid": 5.066394805908203e-07,
+    "max_abs_dz_knots": 1.9073486328125e-06,
+    "max_rel_dz_knots": 1.5795230865478516e-06
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR NumPy reference non-increasing on the dense grid (random, residual x5)": {
+   "value": {
+    "upward_steps_p": 0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR NumPy reference vs torch path (random, residual x5)": {
+   "value": {
+    "max_abs_dp_dense_grid": 2.592802047729492e-06,
+    "max_abs_dz_knots": 0.0001220703125,
+    "max_rel_dz_knots": 9.5367431640625e-07
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR NumPy reference non-increasing on the dense grid (E89 real heads)": {
+   "value": {
+    "upward_steps_p": 0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 PR NumPy reference vs torch path (E89 real heads)": {
+   "value": {
+    "max_abs_dp_dense_grid": 3.5762786865234375e-07,
+    "max_abs_dz_knots": 7.152557373046875e-07,
+    "max_rel_dz_knots": 4.76837158203125e-07
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 knot interpolation in ln(t) vs continuous mixture (zero residual, random mixtures)": {
+   "value": {
+    "max_abs_dlogit": 0.4767011667257659,
+    "mean_abs_dlogit": 0.007241258376804274,
+    "max_abs_dp": 0.05626687171282552,
+    "mean_abs_dp": 8.577473198200076e-05,
+    "max_abs_dp_<1d": 0.05626687171282552,
+    "max_abs_dp_>=1d": 0.0020386653854365666,
+    "mean_abs_dp_>=1d": 8.89080252662053e-05
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 knot interpolation vs continuous mixture (E89 real mixtures)": {
+   "value": {
+    "max_abs_dp": 0.021128342755321272,
+    "mean_abs_dp": 9.342350742121558e-05,
+    "max_abs_dp_<1d": 0.021128342755321272,
+    "max_abs_dp_>=1d": 0.0006795461108379808,
+    "mean_abs_dp_>=1d": 6.493087900098747e-05
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 get_loss with monotone_curve on (E89 weights, train mode)": {
+   "value": {
+    "loss_off": 1.1542707681655884,
+    "loss_on": 1.158064603805542,
+    "p_curve == sigmoid(direct knot curve)": true,
+    "rows_with_rises": 433,
+    "rows": 820,
+    "grad_abs_sum": {
+     "w_linear.weight": 1.1061007976531982,
+     "ahead_linear.weight": 0.172029510140419
+    },
+    "all_finite": true
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 fresh model (ahead_linear zero init): no knot rises, penalty 0, finite": {
+   "value": {
+    "max_sq_rise": 0.0,
+    "loss": 2.0600078105926514
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 curve_terms decomposition": {
+   "value": {
+    "ahead=1,ahead_raw=0: loss - expected": -4.470348358154297e-08,
+    "residual_reg=3: loss - expected": 1.1221468443345373e-07,
+    "unknown key rejected": true
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 option validation (monotone_curve, curve_terms)": {
+   "value": {
+    "false -> None, flag stays off": true,
+    "None -> None, flag stays off": true,
+    "true -> lambda 1e-3": true,
+    "{} -> lambda 1e-3": true,
+    "{reentry_lambda: 0} accepted": true,
+    "rejected": {
+     "{'reentry_lamda': 0.001}": true,
+     "{'reentry_lambda': -0.001}": true,
+     "{'reentry_lambda': nan}": true,
+     "{'reentry_lambda': inf}": true,
+     "{'reentry_lambda': True}": true,
+     "{'reentry_lambda': 'x'}": true,
+     "1": true,
+     "'true'": true,
+     "[1]": true,
+     "GRU head (w80)": true,
+     "curve_terms {'ahed': 1.0}": true,
+     "curve_terms {'ahead': True}": true,
+     "curve_terms {'ahead': nan}": true,
+     "curve_terms {'ahead': 'x'}": true,
+     "curve_terms True": true,
+     "curve_terms [1.0]": true
+    }
+   },
+   "ok": true,
+   "finding": false
+  },
+  "3 indicative CPU forward+backward timing (3 batches, 2 threads)": {
+   "value": {
+    "base": {
+     "median_s": 3.4244184999988647,
+     "min_s": 2.69104539998807
+    },
+    "pr_off": {
+     "median_s": 3.288092199989478,
+     "min_s": 2.49444150000636
+    },
+    "pr_on": {
+     "median_s": 3.2212429999926826,
+     "min_s": 2.620540500007337
+    },
+    "pr_off_vs_base": 0.9601899417347991,
+    "pr_on_vs_base": 0.9406686127860104
+   },
+   "ok": true,
+   "finding": false
+  }
+ },
+ "fails": []
+}
