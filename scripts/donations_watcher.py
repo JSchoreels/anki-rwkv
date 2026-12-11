@@ -12,6 +12,8 @@ the refresh reads only the new or changed files that have not changed for 2 minu
 for the next cycle; scripts/donations_incremental.py), adds history points when 5+ new donors arrived, commits only
 the aggregate json files and pushes.
 On failure (e.g. a git lock while another commit runs) it retries on a later cycle with a growing back-off.
+The refresh first renews the consents copy (scripts/refresh_consents.py, at most hourly); each attempt that failed is
+logged as "consents: stale since <time of the last good copy>: <reason>", and the first success after a failure too.
 Every 30 minutes it syncs the Fushi donation feed (scripts/fetch_fushi_batch.py; private URL kept outside the repo).
 Every 10 minutes it also runs scripts/donations_health.py, which compares the LIVE page with the folders and fixes
 what is stale: a failed deploy (fresh deploy of main), stats written but not pushed, or stats older than the folders.
@@ -22,6 +24,7 @@ the pid in watcher.pid.
 """
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -42,6 +45,29 @@ def log(msg):
     HOME.mkdir(parents=True, exist_ok=True)
     with open(LOG, "a", encoding="utf-8") as f:
         f.write(f"{datetime.now():%Y-%m-%d %H:%M:%S} {msg}\n")
+
+
+def consents_note(seen):
+    """One log line per new attempt of scripts/refresh_consents.py (its stamp consents-refresh.json, written by the
+    refresh at most hourly): every failure as "consents stale since <time of consents.json>", and the first success
+    after a start or a failure. Returns the stamp's time, to pass back as `seen` next cycle."""
+    try:
+        stamp = json.loads((HOME / "consents-refresh.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return seen
+    unix, result = stamp.get("unix"), str(stamp.get("result", ""))
+    if unix == seen.get("unix") or result in ("STARTED", "") or result.startswith("SKIPPED"):
+        return seen
+    if result.startswith("FAIL"):
+        try:
+            since = datetime.fromtimestamp((HOME / "consents.json").stat().st_mtime)
+            age = f"{since:%Y-%m-%d %H:%M} ({(time.time() - since.timestamp()) / 3600:.0f} h ago)"
+        except OSError:
+            age = "ever (no consents.json)"
+        log(f"consents: stale since {age}: {result[:300]}")
+    elif seen.get("failed", True):
+        log(f"consents: {result[:200]}")
+    return {"unix": unix, "failed": result.startswith("FAIL")}
 
 
 def pid_alive(pid):
@@ -75,6 +101,7 @@ def main():
     last_ok_fp, next_refresh, backoff_until, fails = None, 0.0, 0.0, 0
     next_deploy_check = 0.0
     next_fushi_sync = 0.0
+    consents_seen = {}
     try:
         while not STOP.exists():
             try:
@@ -117,6 +144,7 @@ def main():
                 r = subprocess.run([str(PY), "-X", "utf8", str(REPO / "scripts" / "update_donations_site.py")],
                                    cwd=REPO, capture_output=True, text=True, encoding="utf-8")
                 line = (r.stdout.strip().splitlines() or ["(no output)"])[-1]
+                consents_seen = consents_note(consents_seen)
                 waiting = read_state().get("files_waiting", 0)
                 next_refresh = time.time() + (120 if waiting else args.period)
                 if not line.startswith("UNCHANGED") or time.time() - t0 > 60:

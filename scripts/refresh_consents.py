@@ -2,9 +2,10 @@
 
 usage: refresh_consents.py [--out FILE] [--min-interval-s 3600] [--force]
 
-Runs, from donation-worker/, the read-only SELECT of donation-worker/README.md with the wrangler 4 already in npm's
-npx cache (node directly; else npx --no, which never installs or prompts):
-  npx wrangler@4 d1 execute anki-rwkv-donations-log --remote --json --command "select collection_id, public_sharing,
+Runs, from donation-worker/, the read-only SELECT of donation-worker/README.md with donation-worker's pinned wrangler
+(node node_modules/wrangler/bin/wrangler.js; `npm ci` there installs it) and, on Windows, XDG_CONFIG_HOME=%USERPROFILE%
+/.config (ANKI_RWKV_WRANGLER_XDG), the one wrangler login shared by the watcher, shells and agents:
+  wrangler d1 execute anki-rwkv-donations-log --remote --json --command "select collection_id, public_sharing,
   recorded_at, text_version, destination from consents"
 writes stdout to a temp file next to --out (default %LOCALAPPDATA%/anki-rwkv-donations/consents.json, outside the
 repository), checks it with scripts/dx_consent.py's reader (every row with CONSENT_COLUMNS, wrangler success) and
@@ -30,7 +31,10 @@ import dx_consent as dc  # noqa: E402
 
 WORKER = HERE.parent / "donation-worker"
 QUERY = "select " + ", ".join(dc.CONSENT_COLUMNS) + " from consents"  # SELECT only: never writes to D1
-CMD = ["wrangler@4", "d1", "execute", "anki-rwkv-donations-log", "--remote", "--json", "--command", QUERY]
+WRANGLER_JS = WORKER / "node_modules" / "wrangler" / "bin" / "wrangler.js"
+# one wrangler login for every process on this PC, outside AppData (see wrangler_cmd); env var to move it
+WRANGLER_XDG = Path(os.environ.get("ANKI_RWKV_WRANGLER_XDG") or Path.home() / ".config")
+CMD = ["wrangler", "d1", "execute", "anki-rwkv-donations-log", "--remote", "--json", "--command", QUERY]
 
 
 def main():
@@ -60,7 +64,12 @@ def main():
     done("STARTED", 0)  # the attempt counts for the throttle even if this process is killed
     cmd = wrangler_cmd()
     if not cmd:
-        return done("FAIL: neither a cached wrangler 4 nor npx found; the last consents file is kept", 1)
+        return done("FAIL: wrangler not installed (run `npm ci` in donation-worker) or node not on PATH; the last "
+                    "consents file is kept", 1)
+    login = login_file(wrangler_env())
+    if login and not login.exists():
+        return done(f"FAIL: wrangler not signed in (no {login}): run `node node_modules/wrangler/bin/wrangler.js login` "
+                    f"from donation-worker with XDG_CONFIG_HOME={login.parents[2]}; the last consents file is kept", 1)
     tmp = out.with_name(f"{out.name}.tmp{os.getpid()}")
     err = out.with_name(f"{out.name}.err{os.getpid()}")
 
@@ -76,7 +85,8 @@ def main():
         # stdin closed and stdout/stderr to files, so no grandchild can hold a pipe of ours; a timeout kills the
         # whole tree
         with open(tmp, "wb") as f, open(err, "wb") as e:
-            proc = subprocess.Popen(cmd, cwd=WORKER, stdin=subprocess.DEVNULL, stdout=f, stderr=e)
+            proc = subprocess.Popen(cmd, cwd=WORKER, env=wrangler_env(), stdin=subprocess.DEVNULL, stdout=f,
+                                    stderr=e)
             try:
                 code = proc.wait(timeout=args.timeout_s)
             except subprocess.TimeoutExpired:
@@ -107,50 +117,50 @@ def main():
 
 
 def wrangler_cmd():
-    """The newest wrangler 4 already in npm's npx cache, run with node directly: npx's own resolution differed
-    between the watcher's environment and a shell (on 12-10 the watcher's npx asked to install the very version in
-    its cache). Else npx --no --prefer-offline (never installs or prompts: a prompt would wait forever). None when
-    neither exists. Nothing is ever installed here."""
-    cache = Path(os.environ.get("npm_config_cache")
-                 or Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "npm-cache")
-    found = []
-    for pj in cache.glob("_npx/*/node_modules/wrangler/package.json"):
-        try:
-            version = json.loads(pj.read_text(encoding="utf-8"))["version"]
-            key = tuple(int(x) for x in version.split("-")[0].split("."))
-        except (OSError, ValueError, KeyError):
-            continue
-        entry = pj.parent / "bin" / "wrangler.js"
-        if key[:1] == (4,) and entry.exists():
-            found.append((key, entry))
+    """donation-worker's pinned wrangler (package.json devDependency, `npm ci` in donation-worker/), run with node
+    directly: no npx, so nothing is resolved, downloaded or prompted for. None when node or the install is missing.
+
+    Why not npx (12-12): the Claude and Codex desktop apps are MSIX packages, and Windows redirects what their
+    processes write under AppData to a private per-package copy (%LOCALAPPDATA%/Packages/<app>/LocalCache). A wrangler
+    that an agent put in npm's npx cache, and its `wrangler login`, therefore existed only inside the app; the
+    watcher, started outside it through WMI, saw an empty npx folder ("npx canceled due to missing packages") and no
+    login. The pinned install lives in the repository and the login in WRANGLER_XDG, both outside AppData."""
     node = shutil.which("node")
-    if found and node:
-        return [node, str(max(found)[1]), *CMD[1:]]
-    npx = shutil.which("npx")
-    return [npx, "--no", "--prefer-offline", *CMD] if npx else None
+    return [node, str(WRANGLER_JS), *CMD[1:]] if node and WRANGLER_JS.exists() else None
+
+
+def wrangler_env():
+    """The environment for wrangler: on Windows XDG_CONFIG_HOME = WRANGLER_XDG (unless already set), so the watcher,
+    shells and agents share ONE login (WRANGLER_XDG/.wrangler/config/default.toml); wrangler refreshes the expired
+    access token there with the refresh token and writes it back to the same file. Other systems keep wrangler's
+    default."""
+    env = dict(os.environ)
+    if os.name == "nt":
+        env.setdefault("XDG_CONFIG_HOME", str(WRANGLER_XDG))
+    return env
+
+
+def login_file(env):
+    """Where wrangler keeps its OAuth login for this env (the path only; the file is never read here)."""
+    xdg = env.get("XDG_CONFIG_HOME")
+    if xdg:
+        return Path(xdg) / ".wrangler" / "config" / "default.toml"
+    if os.name == "nt":
+        return Path(env.get("APPDATA") or Path.home()) / "xdg.config" / ".wrangler" / "config" / "default.toml"
+    return None
 
 
 def runner():
-    """Local diagnostics for the stamp: how wrangler is started here (no secrets: npm_* names only, a few values)."""
-    cache = Path(os.environ.get("npm_config_cache")
-                 or Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "npm-cache")
-    return {"node": shutil.which("node"), "npx": shutil.which("npx"), "npm_cache": str(cache),
-            "cached_wrangler": [str(p.parent.parent.parent.name) for p in
-                                cache.glob("_npx/*/node_modules/wrangler/package.json")],
-            "npm_env": sorted(k for k in os.environ if k.lower().startswith("npm_")),
-            "npx_dirs": _listing(cache / "_npx"), "user": os.environ.get("USERNAME"),
-            "registry": os.environ.get("npm_config_registry") or os.environ.get("NPM_CONFIG_REGISTRY")}
-
-
-def _listing(path):
-    try:
-        return sorted(os.listdir(path))[:10]
-    except OSError as exc:
-        return f"{type(exc).__name__}: {exc.strerror}"
+    """Local diagnostics for the stamp: how wrangler is started here (paths and flags only, no secrets)."""
+    env = wrangler_env()
+    login = login_file(env)
+    return {"node": shutil.which("node"), "wrangler": str(WRANGLER_JS), "wrangler_installed": WRANGLER_JS.exists(),
+            "xdg_config_home": env.get("XDG_CONFIG_HOME"), "login_file": str(login) if login else None,
+            "login_present": bool(login and login.exists()), "user": os.environ.get("USERNAME")}
 
 
 def kill_tree(proc):
-    """npx.cmd -> node -> workerd: killing the parent alone would leave children running (Windows)."""
+    """node -> wrangler's children: killing the parent alone would leave children running (Windows)."""
     if os.name == "nt":
         subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], stdin=subprocess.DEVNULL,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
