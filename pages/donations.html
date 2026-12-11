@@ -57,6 +57,12 @@
   #hist-svg { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   #hist-svg #hist-hit { cursor: crosshair; }
   #hist-read { font-variant-numeric: tabular-nums; min-height: 1.4em; }
+  /* progress chart, two series: all donations and the MIT training dataset (dataviz palette validator, all checks
+     pass: light #0b6bcb + #e2621f on #ffffff, dark #3f93ee + #e76624 on #161b22; the dark accent #5aa7ff sits above
+     the dark lightness band, so the chart uses one step deeper, as the donor-size chart) */
+  #sec-history { --c-total: var(--accent); --c-data: #e2621f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #sec-history { --c-total: #3f93ee; --c-data: #e76624; } }
+  :root[data-theme="dark"] #sec-history { --c-total: #3f93ee; --c-data: #e76624; }
   /* donor-size histogram: one series in the page's accent; dark mode one step deeper (OKLCH L inside the dark band) */
   #sec-sizes { --c-hist: var(--accent); --c-hist-on: #3a85d6; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #sec-sizes { --c-hist: #3f93ee; --c-hist-on: #5aa7ff; } }
@@ -137,10 +143,11 @@
   <section class="panel" id="sec-history" hidden>
     <div class="panel-head"><h2>Progress over time (unique reviews &middot; donors)</h2></div>
     <p class="muted">Plotted by upload time: each review counts from the first file that brought it. The one-off shares of LMSherlock and Expertium are counted from the first day, so the slope shows the ongoing rate of new submissions. Each point adds at least 5 donors (15-minute steps, merged until 5 new donors arrived), so no single donation can be read from the chart.</p>
+    <p class="muted">The orange line is the MIT training dataset of the milestones above: only uploads whose donor ticked the public dataset box, each review counted from the upload that carries that yes. To keep each donor&rsquo;s choice private it is coarsened like those milestones: donors rounded down to a multiple of 5, reviews rounded to 2 significant figures, nothing below 5 donors, and a new point only when the rounded donor count moves by a step of 5. The projections are for all donations only.</p>
     <div class="hist-bar"><span id="hist-zoom" class="legend"><button class="chip" data-span="0">All</button><button class="chip" data-span="604800000">7 days</button><button class="chip" data-span="259200000">3 days</button><button class="chip" data-span="86400000">24 h</button><button class="chip" data-ahead="3">+3 months</button><button class="chip" data-ahead="6">+6 months</button><button class="chip" data-ahead="12">+12 months</button></span><span class="muted hist-hint">Drag across the chart to zoom &middot; double-click to reset</span></div>
     <div id="history"></div>
     <p class="muted" id="hist-read" aria-live="polite"></p>
-    <p class="src-legend hist-legend"><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="var(--accent)" stroke-width="2.5"/></svg>Unique reviews</span><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="2" x2="25" y1="5" y2="5" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/></svg>Log projection</span><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/></svg>Levelling-off projection</span></p>
+    <p class="src-legend hist-legend"><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="var(--c-total)" stroke-width="2.5"/></svg>Unique reviews, all donations</span><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="var(--c-data)" stroke-width="2.5"/></svg>MIT training dataset (rounded)</span><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="2" x2="25" y1="5" y2="5" stroke="var(--c-total)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/></svg>Log projection</span><span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/></svg>Levelling-off projection</span></p>
     <p class="muted">Projection (All view, until the levelling-off curve is within 1% of its plateau, at least 14 days ahead): both curves are fitted to every point since the FSRS Helper update on 30 Nov, which made donating much faster, and are refitted whenever new data arrives. The log curve keeps growing, more slowly each day; the levelling-off curve assumes the wave of new donors fades towards a ceiling (the plateau, dotted guide line). Both start from the latest point. The +3, +6 and +12 months buttons extend both curves further: that far ahead they are extrapolations, not forecasts, and the truth likely lies between them.</p>
     <p id="hist-check" class="muted"></p>
   </section>
@@ -256,6 +263,8 @@
     }));
     fillEta();
     renderDatasetGoals(d.dataset_goals);
+    DSH = Array.isArray(d.dataset_history) ? d.dataset_history : [];
+    if (HIST) renderHistory();
 
     SIZES = a.donors_by_reviews_hist ? a : null;
     renderSizes();
@@ -419,7 +428,7 @@
   const short = (n) => (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(Math.round(n)));
   // progress chart with zoom: preset ranges, drag across the plot to zoom into a window, double-click (or All) to reset;
   // hovering shows the nearest point. Zoomed views fit the y axis to the visible data so the slope is readable.
-  let HIST = null, VIEW = null;
+  let HIST = null, VIEW = null, DSH = [];  // DSH: the MIT training dataset series (donations.json dataset_history)
   let HW = 720, HH = 220;
   const HL = 60, HR = 16, HT = 12, HB = 34, MIN_SPAN = 30 * 60000;
   const when = (t) => new Date(t).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
@@ -500,7 +509,29 @@
     });
     const inView = vis.map((p, i) => [p, vts[i]]).filter(([, t]) => t >= t0 && t <= t1);
     const r = inView.length > 80 ? 2.2 : 3.5;
-    const dots = inView.map(([p, t]) => `<circle cx="${x(t).toFixed(1)}" cy="${y(p.reviews).toFixed(1)}" r="${r}" fill="var(--accent)"/>`).join('');
+    const dots = inView.map(([p, t]) => `<circle cx="${x(t).toFixed(1)}" cy="${y(p.reviews).toFixed(1)}" r="${r}" fill="var(--c-total)"/>`).join('');
+    // the MIT training dataset: a step line like the total, held up to the latest total point (its figures are those
+    // of the latest point until the rounded donor count moves)
+    const dsh = DSH.filter((p) => Date.parse(p.t) <= a1), dts = dsh.map((p) => Date.parse(p.t));
+    const dAt = (t) => { let k = -1; while (k + 1 < dts.length && dts[k + 1] <= t) k++; return k < 0 ? null : dsh[k]; };
+    let dPath = '', dDots = '', dLabel = '';
+    if (dsh.length) {
+      let j0 = 0; while (j0 + 1 < dsh.length && dts[j0 + 1] <= t0) j0++;
+      const dEnd = Math.min(a1, t1);
+      dsh.forEach((p, j) => {
+        if (j < j0 || dts[j] > t1) return;
+        const px = x(dts[j]).toFixed(1), py = y(p.reviews).toFixed(1);
+        dPath += dPath ? `H${px}V${py}` : `M${px},${py}`;
+      });
+      const dl = dAt(dEnd);
+      if (dPath && dl && dts[dts.length - 1] < dEnd) dPath += `H${x(dEnd).toFixed(1)}`;
+      const dIn = dsh.map((p, j) => [p, dts[j]]).filter(([, t]) => t >= t0 && t <= t1);
+      dDots = dIn.map(([p, t]) => `<circle cx="${x(t).toFixed(1)}" cy="${y(p.reviews).toFixed(1)}" r="${dIn.length > 80 ? 2.2 : 3}" fill="var(--c-data)"/>`).join('');
+      const ly = dl ? y(dl.reviews) : -1;
+      if (dl && ly > HT + 12 && ly < HH - HB) {  // direct label at the line's end, in text ink
+        dLabel = `<text x="${(x(dEnd) - 4).toFixed(1)}" y="${(ly - 8).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--ink)">MIT dataset ~${short(dl.reviews)}</text>`;
+      }
+    }
     let projSvg = '';
     if (proj) {
       const curve = (f) => Array.from({ length: 81 }, (_, k) => PROJ.from + (k / 80) * (t1 - PROJ.from))
@@ -509,7 +540,7 @@
       const above = PROJ.log.f(t1) >= PROJ.lev.f(t1);
       projSvg = `<line x1="${x(REL).toFixed(1)}" x2="${x(REL).toFixed(1)}" y1="${HT}" y2="${HH - HB}" stroke="var(--line)" stroke-dasharray="2 3"/>`
         + `<text x="${(x(REL) + 4).toFixed(1)}" y="${HT + 10}" text-anchor="start" font-size="12" fill="var(--muted)">${HW < 520 ? 'Helper update' : 'FSRS Helper update'}</text>`
-        + `<path d="${curve(PROJ.log.f)}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>`
+        + `<path d="${curve(PROJ.log.f)}" fill="none" stroke="var(--c-total)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>`
         + `<path d="${curve(PROJ.lev.f)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/>`
         + end(PROJ.log.f, `log ${short(PROJ.log.f(t1))}`, above ? -8 : 16)
         + `<line x1="${x(PROJ.from).toFixed(1)}" x2="${x(t1).toFixed(1)}" y1="${y(PROJ.cap).toFixed(1)}" y2="${y(PROJ.cap).toFixed(1)}" stroke="var(--muted)" stroke-opacity="0.45" stroke-dasharray="1 4"/>`
@@ -527,20 +558,24 @@
     const nx = window.innerWidth < 520 ? 3 : 5;
     const xticks = Array.from({ length: nx }, (_, k) => t0 + (k / (nx - 1)) * tspan).map((t, k) =>
       `<text x="${x(t).toFixed(1)}" y="${HH - 10}" font-size="12" fill="var(--muted)" text-anchor="${k === 0 ? 'start' : k === nx - 1 ? 'end' : 'middle'}">${xl(t)}</text>`).join('');
-    $('history').innerHTML = `<svg id="hist-svg" viewBox="0 0 ${HW} ${HH}" width="100%" role="img" aria-label="Unique donated reviews over time">`
+    $('history').innerHTML = `<svg id="hist-svg" viewBox="0 0 ${HW} ${HH}" width="100%" role="img" aria-label="Unique donated reviews over time: all donations and the MIT training dataset">`
       + `<defs><clipPath id="hist-clip"><rect x="${HL}" y="0" width="${HW - HL - HR}" height="${HH - HB + 4}"/></clipPath></defs>`
       + `${yticks}<line x1="${HL}" x2="${HW - HR}" y1="${HH - HB}" y2="${HH - HB}" stroke="var(--line)"/>${xticks}`
-      + `<g clip-path="url(#hist-clip)">${projSvg}<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>${dots}</g>`
+      + `<g clip-path="url(#hist-clip)">${projSvg}${dPath ? `<path d="${dPath}" fill="none" stroke="var(--c-data)" stroke-width="2.5"/>` : ''}${dDots}<path d="${path}" fill="none" stroke="var(--c-total)" stroke-width="2.5"/>${dots}${dLabel}</g>`
       + `<line id="hist-cross" y1="${HT}" y2="${HH - HB}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>`
       + `<circle id="hist-hot" r="5.5" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>`
+      + `<circle id="hist-hot2" r="5.5" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>`
       + `<rect id="hist-brush" y="${HT}" height="${HH - HT - HB}" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" visibility="hidden"/>`
       + `<rect id="hist-hit" x="${HL}" y="0" width="${HW - HL - HR}" height="${HH - HB}" fill="transparent"/></svg>`;
     const last = h[h.length - 1];
     const dayStr = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const dsText = (p) => (p ? `MIT dataset ~${sig2(p.reviews)} reviews · ${fmt(p.donors)}+ donors` : 'MIT dataset: fewer than 5 donors');
+    const dLast = dAt(a1);
     const idle = `${VIEW ? `${xl(t0)} → ${xl(t1)} · ` : ''}latest ${mill(last.reviews)} reviews · ${last.donors} donors`
+      + (dsh.length ? ` · ${dsText(dLast)}` : '')
       + (proj ? (HORIZON
-        ? ` · by ${dayStr(t1)}, ${new Date(t1).getFullYear()}: log ${mill(PROJ.log.f(t1))}, levelling off ${mill(PROJ.lev.f(t1))} (plateau ~${mill(PROJ.cap)})`
-        : ` · levelling off: plateau ~${mill(PROJ.cap)}, within 1% by ${dayStr(PROJ.near)} · log by then: ${mill(PROJ.log.f(t1))}`) : '');
+        ? ` · all donations by ${dayStr(t1)}, ${new Date(t1).getFullYear()}: log ${mill(PROJ.log.f(t1))}, levelling off ${mill(PROJ.lev.f(t1))} (plateau ~${mill(PROJ.cap)})`
+        : ` · all donations levelling off: plateau ~${mill(PROJ.cap)}, within 1% by ${dayStr(PROJ.near)} · log by then: ${mill(PROJ.log.f(t1))}`) : '');
     $('hist-read').textContent = idle;
     const pct = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v * 100).toFixed(1)}%`;
     $('hist-check').textContent = CHECK
@@ -551,7 +586,7 @@
       b.classList.toggle('on', m ? !VIEW && HORIZON === m
         : s ? !!VIEW && Math.abs(VIEW[1] - VIEW[0] - s) < 60000 && VIEW[1] === a1 : !VIEW && !HORIZON);
     });
-    const svg = $('hist-svg'), hit = $('hist-hit'), cross = $('hist-cross'), hot = $('hist-hot'), brush = $('hist-brush');
+    const svg = $('hist-svg'), hit = $('hist-hit'), cross = $('hist-cross'), hot = $('hist-hot'), hot2 = $('hist-hot2'), brush = $('hist-brush');
     const sx = (ev) => { const b = svg.getBoundingClientRect(); return Math.min(HW - HR, Math.max(HL, ((ev.clientX - b.left) / b.width) * HW)); };
     const tx = (px) => t0 + ((px - HL) / (HW - HL - HR)) * tspan;
     let drag = null;
@@ -568,13 +603,17 @@
       if (proj && t > a1) {
         cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.setAttribute('visibility', 'visible');
         hot.setAttribute('cx', px); hot.setAttribute('cy', y(PROJ.log.f(t))); hot.setAttribute('visibility', 'visible');
-        $('hist-read').textContent = `${when(t)} · projected: log ${mill(PROJ.log.f(t))}, levelling off ${mill(PROJ.lev.f(t))}`;
+        hot2.setAttribute('visibility', 'hidden');
+        $('hist-read').textContent = `${when(t)} · projected, all donations: log ${mill(PROJ.log.f(t))}, levelling off ${mill(PROJ.lev.f(t))}`;
         return;
       }
       const [p, pt] = inView.reduce((b, c) => (Math.abs(c[1] - t) < Math.abs(b[1] - t) ? c : b));
       cross.setAttribute('x1', x(pt)); cross.setAttribute('x2', x(pt)); cross.setAttribute('visibility', 'visible');
       hot.setAttribute('cx', x(pt)); hot.setAttribute('cy', y(p.reviews)); hot.setAttribute('visibility', 'visible');
-      $('hist-read').textContent = `${when(pt)} · ${mill(p.reviews)} reviews · ${p.donors} donors`;
+      const dp = dAt(pt);
+      if (dp) { hot2.setAttribute('cx', x(pt)); hot2.setAttribute('cy', y(dp.reviews)); }
+      hot2.setAttribute('visibility', dp ? 'visible' : 'hidden');
+      $('hist-read').textContent = `${when(pt)} · ${mill(p.reviews)} reviews · ${p.donors} donors${dsh.length ? ` · ${dsText(dp)}` : ''}`;
     });
     hit.addEventListener('pointerup', (ev) => {
       if (drag === null) return;
@@ -586,7 +625,7 @@
     hit.addEventListener('pointercancel', () => { drag = null; brush.setAttribute('visibility', 'hidden'); });
     hit.addEventListener('pointerleave', () => {
       if (drag !== null) return;
-      cross.setAttribute('visibility', 'hidden'); hot.setAttribute('visibility', 'hidden'); $('hist-read').textContent = idle;
+      cross.setAttribute('visibility', 'hidden'); hot.setAttribute('visibility', 'hidden'); hot2.setAttribute('visibility', 'hidden'); $('hist-read').textContent = idle;
     });
     hit.addEventListener('dblclick', () => { VIEW = null; HORIZON = 0; renderHistory(); });
     $('sec-history').hidden = false;

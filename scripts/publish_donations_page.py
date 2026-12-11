@@ -27,7 +27,9 @@ the withdrawal ledger. Published coarsely: donors floored to a multiple of 5, re
 below 5 donors), both changing only when the floored donor count changes. A missing, unreadable or stale consents file
 (older than --consents-max-age-days, 14) keeps the last published figures with their date, or "not updated yet";
 the totals and the history publish as before. A new consents export or ledger updates the block at the last point
-without waiting for a new history point.
+without waiting for a new history point. The same subset over time (dataset_history in donations.json, the second
+series of the page's progress chart): points {t, donors, reviews} by upload time, coarsened as the block (a point
+only where the floored donor count moves by a step of 5), frozen once published like the history.
 
 --force    recompute donations.json at the last point even when no new point is due (after a rules change).
 --check    writes nothing; exits 1 when the json is missing or the json or the history fail the privacy check.
@@ -301,7 +303,7 @@ def goals_block(agg):
     }
 
 
-def build(agg, fp, inventory_run, dataset_goals=None):
+def build(agg, fp, inventory_run, dataset_goals=None, dataset_history=None):
     pub = {k: agg[k] for k in AGG_KEYS if k in agg}
     if "donors_by_reviews_log" in agg:
         pub["donors_by_reviews_hist"] = donor_size_hist(agg["donors_by_reviews_log"], agg.get("reviews_per_donor_median"))
@@ -313,6 +315,7 @@ def build(agg, fp, inventory_run, dataset_goals=None):
         "dataset": DATASET,
         "goals": goals_block(pub),
         "dataset_goals": dataset_goals or dataset_goals_pending(None),
+        "dataset_history": dataset_history or [],
     }
 
 
@@ -415,6 +418,57 @@ def dataset_problems(block):
     return probs
 
 
+# The dataset's progress over time (dataset_history in donations.json, user 12-12): the same releasable collections
+# by upload time (a review counts from the earliest releasable file holding it, so a donor's releasable reviews count
+# from the upload that carries the consent), coarsened exactly as the block: a point {t, donors, reviews} only at a
+# 15-minute grid end where the donor count floored to a multiple of 5 differs from the last published point, with
+# reviews rounded to 2 significant figures and no point below 5 donors. Published points stay frozen (a file or a
+# consent that arrives late counts in the next point); --rebuild-history recomputes them from the first day.
+DATASET_POINT_KEYS = {"t", "donors", "reviews"}
+
+
+def dataset_points(reviews_at, donors_at, ends, frozen):
+    """New dataset points at the grid ends after the last frozen one (callables give exact counts before t)."""
+    step = DATASET_DONOR_STEP
+    last_t = frozen[-1]["t"] if frozen else ""
+    last_d = frozen[-1]["donors"] if frozen else 0
+    out = []
+    for t in ends:
+        stamp = datetime.fromtimestamp(t / 1000, timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        if stamp <= last_t:
+            continue
+        d = int(donors_at(t)) // step * step
+        if d >= step and d != last_d:
+            out.append({"t": stamp, "donors": d, "reviews": round_sig(int(reviews_at(t)), DATASET_REVIEW_SIG)})
+            last_d = d
+    return out
+
+
+def dataset_history_problems(points):
+    """Privacy rules of the dataset series: fixed keys, grid times in increasing order, donors on the 5-donor grid
+    (5 or more) that change at every point, reviews of 2 significant figures."""
+    if not isinstance(points, list):
+        return ["dataset history: not a list"]
+    probs, prev = [], None
+    for k, p in enumerate(points):
+        if not isinstance(p, dict) or set(p) != DATASET_POINT_KEYS:
+            probs.append(f"dataset history point {k}: unexpected keys")
+            continue
+        d, r = p["donors"], p["reviews"]
+        if not isinstance(p["t"], str) or not POINT_TIME.match(p["t"]):
+            probs.append(f"dataset history point {k}: time not on the 15-minute grid")
+        elif prev is not None and p["t"] <= prev["t"]:
+            probs.append(f"dataset history point {k}: time not after the previous point")
+        if not isinstance(d, int) or isinstance(d, bool) or d < DATASET_DONOR_STEP or d % DATASET_DONOR_STEP:
+            probs.append(f"dataset history point {k}: donors not a multiple of 5 (5 or more)")
+        elif prev is not None and d == prev["donors"]:
+            probs.append(f"dataset history point {k}: the floored donor count did not move")
+        if not isinstance(r, int) or isinstance(r, bool) or r < 0 or round_sig(r, DATASET_REVIEW_SIG) != r:
+            probs.append(f"dataset history point {k}: reviews not rounded to 2 significant figures")
+        prev = p
+    return probs
+
+
 def consents_status(path, max_age_days=CONSENTS_MAX_AGE_DAYS, now=None):
     """("missing" | "stale" | "fresh", the file's UTC day or None) of the consents export."""
     try:
@@ -463,6 +517,12 @@ def releasable_cols(cols, folders, releasable, withdrawn_hashes, index):
 
 def dataset_figures(inc, cache, cols, folders, pairs, consents, ledger, conform_state):
     """(donors with reviews, reviews) of the releasable collections, counted as the page counts its totals."""
+    res = dataset_compute(inc, cache, cols, folders, pairs, consents, ledger, conform_state, history=False)
+    return (0, 0) if res is None else (int(res["agg"]["donors_with_reviews"]), milestone_reviews(res["agg"]))
+
+
+def dataset_compute(inc, cache, cols, folders, pairs, consents, ledger, conform_state, history=True):
+    """compute() on the releasable collections (with their arrival data when history), None when there are none."""
     import dx_consent as dc
     led = dc.load_ledger(ledger)
     releasable = dc.releasable_uploads(dc.load_consents(consents), led)
@@ -470,35 +530,57 @@ def dataset_figures(inc, cache, cols, folders, pairs, consents, ledger, conform_
     index = dc.conform_index(conform_state) if conform_state else None
     rel = releasable_cols(cols, folders, releasable, withdrawn_hashes, index) if releasable else []
     if not any(c["n"] for c in rel):
-        return 0, 0
-    agg = inc.compute(cache, rel, history=False, pairs=pairs, scope=DATASET_SCOPE, gc=False)["agg"]
-    return int(agg["donors_with_reviews"]), milestone_reviews(agg)
+        return None
+    return inc.compute(cache, rel, history=history, pairs=pairs, scope=DATASET_SCOPE, gc=False)
 
 
 def refresh_dataset_goals(old_block, inc, cache, cols, folders, pairs, opts):
     """The dataset block for these collections; never raises (the page's totals must publish regardless)."""
+    return refresh_dataset(old_block, None, inc, cache, cols, folders, pairs, opts)[0]
+
+
+def refresh_dataset(old_block, old_points, inc, cache, cols, folders, pairs, opts, t_first=None, until=None):
+    """(the dataset block, the dataset series) for these collections; never raises. The series gets new points up
+    to `until` (grid ends from t_first) after old_points, which are kept as published; the series is None (not
+    updated: the caller keeps the published one) without t_first/until, or when the consents are missing, stale or
+    unreadable."""
     status, day = consents_status(opts.consents, opts.consents_max_age_days)
     if status != "fresh":
-        return dataset_goals_pending(old_block)
+        return dataset_goals_pending(old_block), None
+    series = t_first is not None and until is not None
     try:
-        donors, reviews = dataset_figures(inc, cache, cols, folders, pairs, opts.consents, opts.ledger,
-                                          opts.conform_state)
+        res = dataset_compute(inc, cache, cols, folders, pairs, opts.consents, opts.ledger, opts.conform_state,
+                              history=series)
     except SystemExit as exc:  # malformed consents or ledger (dx_consent fails closed): keep the last figures
         print(f"dataset milestones not updated: {str(exc)[:200]}", file=sys.stderr)
-        return dataset_goals_pending(old_block)
+        return dataset_goals_pending(old_block), None
     except Exception as exc:  # noqa: BLE001
         print(f"dataset milestones not updated: {type(exc).__name__}", file=sys.stderr)
-        return dataset_goals_pending(old_block)
-    return dataset_goals_block(donors, reviews, day, old_block)
+        return dataset_goals_pending(old_block), None
+    donors, reviews = (0, 0) if res is None else (int(res["agg"]["donors_with_reviews"]), milestone_reviews(res["agg"]))
+    block = dataset_goals_block(donors, reviews, day, old_block)
+    if not series:
+        return block, None
+    frozen = list(old_points or [])
+    if res is None:
+        return block, frozen
+    rev_at, don_at, _ = inc.series(res)
+    return block, frozen + dataset_points(rev_at, don_at, inc.bin_ends(t_first, until), frozen)
 
 
 def privacy_problems(doc, folder):
     probs = []
     if set(doc) - {"generated", "inventory_run", "source_fingerprint", "donations", "dataset", "goals",
-                   "dataset_goals"}:
+                   "dataset_goals", "dataset_history"}:
         probs.append("unexpected top-level keys")
     if "dataset_goals" in doc:
         probs += dataset_problems(doc["dataset_goals"])
+    if "dataset_history" in doc:
+        probs += dataset_history_problems(doc["dataset_history"])
+        dh, inv_run = doc["dataset_history"], doc.get("inventory_run")
+        if isinstance(dh, list) and dh and isinstance(dh[-1], dict) and isinstance(inv_run, str) \
+                and str(dh[-1].get("t")) > inv_run:
+            probs.append("dataset history: a point after the published totals")
     if set(doc.get("donations", {})) - set(AGG_KEYS):
         probs.append("unexpected aggregate keys")
     for key in ("reviews_by_source", "donors_by_source"):
@@ -586,18 +668,28 @@ def main():
              "horizon": inc.iso(horizon), "last_point": frozen[-1]["t"] if frozen else None,
              "consents_fp": read_state().get("consents_fp")}
     old_dataset = (old or {}).get("dataset_goals")
+    # the dataset series stays frozen like the history; rebuilt with it (or when the published one is unsafe)
+    published_dpoints = (old or {}).get("dataset_history") or []
+    if dataset_history_problems(published_dpoints):
+        published_dpoints = []
+    old_dpoints = published_dpoints if frozen else []
     if times:
         cutoff = times[-1]
     elif frozen and (args.force or not old):
         cutoff = inc.parse_iso(frozen[-1]["t"])
     else:
         # no new point: the dataset milestones still follow a new consents export or ledger (at the last point)
-        if old and frozen and (old_dataset is None or state["consents_fp"] != consents_fp):
-            subset = [c for c in cols if c["arrival"] < inc.parse_iso(frozen[-1]["t"])]
-            block = refresh_dataset_goals(old_dataset, inc, cache, subset, folder, pairs, args)
+        if old and frozen and (old_dataset is None or state["consents_fp"] != consents_fp
+                               or "dataset_history" not in old):
+            last = inc.parse_iso(frozen[-1]["t"])
+            subset = [c for c in cols if c["arrival"] < last]
+            block, dpoints = refresh_dataset(old_dataset, old_dpoints, inc, cache, subset, folder, pairs, args,
+                                             t_first, last)
+            dpoints = published_dpoints if dpoints is None else dpoints
             state["consents_fp"] = consents_fp
-            if block != old_dataset:
-                doc = dict(old, generated=datetime.now().isoformat(timespec="minutes"), dataset_goals=block)
+            if block != old_dataset or dpoints != old.get("dataset_history"):
+                doc = dict(old, generated=datetime.now().isoformat(timespec="minutes"), dataset_goals=block,
+                           dataset_history=dpoints)
                 probs = privacy_problems(doc, folder) + history_problems(hist, doc)
                 if probs:
                     write_state(**state, result="refused", seconds=round(time.time() - t0, 1))
@@ -620,9 +712,11 @@ def main():
               f"new donors; {time.time() - t0:.0f} s")
         return 0
     new_hist = frozen + points
-    dataset_goals = refresh_dataset_goals(old_dataset, inc, cache, subset, folder, pairs, args)
+    dataset_goals, dpoints = refresh_dataset(old_dataset, old_dpoints, inc, cache, subset, folder, pairs, args,
+                                             t_first, cutoff)
+    dpoints = published_dpoints if dpoints is None else dpoints
     state["consents_fp"] = consents_fp
-    doc = build(res["agg"], inc.subset_fingerprint(subset), inc.iso(cutoff), dataset_goals)
+    doc = build(res["agg"], inc.subset_fingerprint(subset), inc.iso(cutoff), dataset_goals, dpoints)
     probs = privacy_problems(doc, folder) + history_problems(new_hist, doc)
     if probs:
         write_state(**state, result="refused", seconds=round(time.time() - t0, 1))

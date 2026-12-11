@@ -8,7 +8,9 @@ conformed copy without a valid record or with other bytes than its record do not
 file counts with the public file's reviews only; the figures equal the page's own inventory steps on the releasable
 files; rounding (donors floored to a multiple of 5, reviews to 2 significant figures, none below 5 donors, figures
 frozen until the floored donor count moves); the privacy check; a missing, stale or malformed consents file keeps the
-last published figures or "not updated yet"; and publish_donations_page.py itself (a subprocess with its own
+last published figures or "not updated yet"; the dataset series of the progress chart (points only where the
+floored donor count moves, frozen once published, a donor's reviews counted from the upload carrying the consent, the
+privacy check); and publish_donations_page.py itself (a subprocess with its own
 LOCALAPPDATA) writing the block at the last point when only the consents changed, leaving it as is when the consents
 file is then removed, and passing --check.
 """
@@ -226,7 +228,7 @@ class Inventory(unittest.TestCase):
         hist = [{"t": "2030-01-01T00:00Z", "donors": 10, "reviews": 1_000, "collections": 12}]
         doc = pub.build({"donors_with_reviews": 10, "reviews_unique": 1_000, "collections": 12}, "fp",
                         "2030-01-01T00:00Z")
-        del doc["dataset_goals"]  # a page written before the dataset milestones
+        del doc["dataset_goals"], doc["dataset_history"]  # a page written before the dataset milestones
         (out / "donations.json").write_text(json.dumps(doc), encoding="utf-8")
         (out / "donations-history.json").write_text(json.dumps(hist), encoding="utf-8")
         consents = self.tmp / "consents-pub.json"
@@ -247,14 +249,115 @@ class Inventory(unittest.TestCase):
         block = got["dataset_goals"]
         self.assertEqual((block["status"], block["donors"]), ("ok", 5))
         self.assertEqual(block["reviews"], pub.round_sig(sum(revlog_count(self.files[r]) for r in self.public)))
-        self.assertEqual({k: v for k, v in got.items() if k not in ("generated", "dataset_goals")},
+        self.assertEqual({k: v for k, v in got.items() if k not in ("generated", "dataset_goals", "dataset_history")},
                          {k: v for k, v in doc.items() if k != "generated"})  # the totals are left as they were
+        # the dataset series: the six public donors' files arrived on 12-01, floored to one point of 5 donors
+        self.assertEqual(got["dataset_history"], [{"t": "2026-12-01T00:15Z", "donors": 5,
+                                                   "reviews": got["dataset_history"][0]["reviews"]}])
+        self.assertEqual(pub.dataset_history_problems(got["dataset_history"]), [])
         self.assertIn("no new point yet", run())  # nothing changed since
         consents.unlink()
         self.assertIn("no new point yet", run())  # no consents file: the last figures stay
         self.assertEqual(json.loads((out / "donations.json").read_text(encoding="utf-8"))["dataset_goals"], block)
         self.assertTrue((local / "anki-rwkv-donations" / "refresh-state.json").exists())  # never the real state
         self.assertEqual(pub.privacy_problems(got, self.folders) + pub.history_problems(hist, got), [])
+
+
+class DatasetSeries(unittest.TestCase):
+    """The dataset series of the progress chart (dataset_history): coarsening, frozen points, privacy check."""
+    GRID = 15 * 60_000
+
+    def ends(self, n, start="2026-12-01T00:00Z"):
+        return [inc.parse_iso(start) + k * self.GRID for k in range(1, n + 1)]
+
+    def test_points_only_when_the_floored_donor_count_moves(self):
+        ends = self.ends(8)
+        donors = dict(zip(ends, [3, 5, 7, 9, 10, 12, 14, 15]))
+        reviews = dict(zip(ends, [9_000, 12_345, 20_000, 33_333, 41_234, 50_000, 60_000, 77_777]))
+        pts = pub.dataset_points(reviews.get, donors.get, ends, [])
+        self.assertEqual(pts, [{"t": "2026-12-01T00:30Z", "donors": 5, "reviews": 12_000},  # none below 5 donors
+                               {"t": "2026-12-01T01:15Z", "donors": 10, "reviews": 41_000},  # 7 and 9 floor to 5
+                               {"t": "2026-12-01T02:00Z", "donors": 15, "reviews": 78_000}])
+        self.assertEqual(pub.dataset_history_problems(pts), [])
+
+    def test_frozen_points_stay_and_a_withdrawal_steps_down(self):
+        ends = self.ends(6)
+        frozen = [{"t": "2026-12-01T00:30Z", "donors": 10, "reviews": 100_000}]
+        donors = dict(zip(ends, [12, 13, 11, 9, 9, 16]))  # a late file before 00:30 counts in the next point
+        reviews = dict(zip(ends, [120_000, 130_000, 110_000, 95_000, 95_000, 160_000]))
+        pts = pub.dataset_points(reviews.get, donors.get, ends, frozen)
+        self.assertEqual(pts, [{"t": "2026-12-01T01:00Z", "donors": 5, "reviews": 95_000},
+                               {"t": "2026-12-01T01:30Z", "donors": 15, "reviews": 160_000}])
+        self.assertEqual(pub.dataset_history_problems(frozen + pts), [])
+
+    def test_privacy_check(self):
+        good = [{"t": "2026-12-01T00:15Z", "donors": 5, "reviews": 12_000},
+                {"t": "2026-12-01T01:00Z", "donors": 10, "reviews": 41_000}]
+        self.assertEqual(pub.dataset_history_problems(good), [])
+        self.assertEqual(pub.dataset_history_problems([]), [])
+        bad = [[dict(good[0], donors=6)], [dict(good[0], donors=0, reviews=0)], [dict(good[0], reviews=12_345)],
+               [dict(good[0], t="2026-12-01T00:07Z")], [dict(good[0], collections=3)], [good[1], good[0]],
+               [good[0], dict(good[1], donors=5)], [dict(good[0], donors=True)], {"t": good}]
+        for b in bad:
+            self.assertTrue(pub.dataset_history_problems(b), b)
+        doc = pub.build({"donors_with_reviews": 20, "reviews_unique": 50_000, "collections": 22}, "fp",
+                        "2026-12-01T01:00Z", pub.dataset_goals_block(10, 41_000, "2026-12-01"), good)
+        self.assertEqual(pub.privacy_problems(doc, None), [])
+        self.assertTrue(pub.privacy_problems(dict(doc, inventory_run="2026-12-01T00:45Z"), None))  # after the totals
+        self.assertTrue(pub.privacy_problems(dict(doc, dataset_history=[dict(good[0], donors=7)]), None))
+
+
+class DatasetSeriesInventory(unittest.TestCase):
+    """The series on the real inventory cache: synthetic donors, the reviews of a donor counted from the upload that
+    carries the consent (an earlier private upload of the same reviews does not count)."""
+
+    def test_reviews_count_from_the_consenting_upload(self):
+        tmp = Path(tempfile.mkdtemp(prefix="dsg-series-"))
+        try:
+            rng = np.random.default_rng(11)
+            camp = tmp / "Anki Data"
+            camp.mkdir()
+            day1 = [f"2026-12-01T00-00-{i:02d}.000Z" for i in range(10)]
+            day2 = "2026-12-02T00-00-05.000Z"
+            u = [str(uuid.UUID(int=int(rng.integers(1, 2**62)) << 64 | 5, version=4)) for _ in range(10)]
+            files, rows = [], []
+            for i in range(10):  # donors 0-8 say yes on day 1; donor 9 uploads privately on day 1
+                path = camp / upload_name(u[i], day1[i])
+                write_collection(path, rng, hour=i * 2 + 1, n_cards=15, days=60,
+                                 card_base=1_600_000_000_000 + i * 10_000_000)
+                files.append(path)
+                rows.append(consent_row(u[i], day1[i], sharing=0 if i == 9 else 1, text="dx-consent-v4"))
+            late = camp / upload_name(u[9], day2)  # donor 9 again on day 2, same reviews and more, with a yes
+            shutil.copyfile(files[9], late)
+            with sqlite3.connect(late) as con:
+                top = con.execute("select max(id) from revlog").fetchone()[0]
+                con.executemany("insert into revlog values (?,?,0,3,1,0,2500,5000,1)",
+                                [(top + 86_400_000 * (k + 1), 1_600_000_000_000 + 9 * 10_000_000 + 1000)
+                                 for k in range(25)])
+            rows.append(consent_row(u[9], day2, text="dx-consent-v4"))
+            consents = write_consents(tmp / "consents.json", rows)
+            cache = inc.Cache(tmp / "cache")
+            cols, pending, t_first, _ = inc.refresh([camp], cache, labels=("campaign",), settle=0, workers=1)
+            self.assertEqual(pending, [])
+            pairs = inc.update_pairs(cache, cols)
+            opts = SimpleNamespace(consents=consents, ledger=tmp / "absent-ledger.json", conform_state=None,
+                                   consents_max_age_days=10_000)
+            until = inc.parse_iso("2026-12-03T00:00Z")
+            block, pts = pub.refresh_dataset(None, [], inc, cache, cols, [camp], pairs, opts, t_first, until)
+            first9 = sum(revlog_count(f) for f in files[:9])
+            self.assertEqual(pts, [{"t": "2026-12-01T00:15Z", "donors": 5, "reviews": pub.round_sig(first9)},
+                                   {"t": "2026-12-02T00:15Z", "donors": 10,
+                                    "reviews": pub.round_sig(first9 + revlog_count(late))}])
+            self.assertEqual(pub.dataset_history_problems(pts), [])
+            self.assertEqual((block["donors"], block["reviews"]), (10, pts[-1]["reviews"]))
+            # frozen: a second run adds nothing; consents missing: the series is not updated (None)
+            self.assertEqual(pub.refresh_dataset(block, pts, inc, cache, cols, [camp], pairs, opts, t_first,
+                                                 until)[1], pts)
+            opts.consents = tmp / "absent.json"
+            self.assertIsNone(pub.refresh_dataset(block, pts, inc, cache, cols, [camp], pairs, opts, t_first,
+                                                  until)[1])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":
