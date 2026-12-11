@@ -1,0 +1,108 @@
+[eager] [ok] real batches: {'users': 3, 'rows': [820, 812, 1024]}
+[eager] [ok] 1 iter36 state_dict keys/shapes/init values equal (PR vs main class): {'tensors': 444, 'parameters': 192800}
+[eager] [ok] 1 iter36 defaults: {'contractive_scale': 0.0, 'layers_with_contractive_on': 0}
+[eager] [ok] 1 iter36 perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[eager] [ok] 1 iter36 E89 trained: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[eager] [ok] 1 iter36 contractive=False bit-identical: {'applied': None, 'mismatches': []}
+[eager] [ok] 1 iter36 contractive=None bit-identical: {'applied': None, 'mismatches': []}
+[eager] [ok] 1 iter36 contractive={'scale': 0.0} bit-identical: {'applied': {'scale': 0.0, 'streams': ['deck_id', 'preset_id', 'user_id']}, 'mismatches': []}
+[eager] [ok] 1 iter36 KD path bit-identical: []
+[eager] [ok] 1 w64-sequential state_dict keys/shapes/init values equal (PR vs main class): {'tensors': 420, 'parameters': 331511}
+[eager] [ok] 1 w64-sequential defaults: {'contractive_scale': 0.0, 'layers_with_contractive_on': 0}
+[eager] [ok] 1 w64-sequential perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[eager] [ok] 1 w64-sequential contractive=False bit-identical: {'applied': None, 'mismatches': []}
+[eager] [ok] 1 w64-sequential contractive=None bit-identical: {'applied': None, 'mismatches': []}
+[eager] [ok] 1 w64-sequential contractive={'scale': 0.0} bit-identical: {'applied': {'scale': 0.0, 'streams': ['deck_id', 'preset_id', 'user_id']}, 'mismatches': []}
+[eager] [ok] 1 w80 state_dict keys/shapes/init values equal (PR vs main class): {'tensors': 420, 'parameters': 558209}
+[eager] [ok] 1 w80 defaults: {'contractive_scale': 0.0, 'layers_with_contractive_on': 0}
+[eager] [ok] 1 w80 perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[eager] [ok] 1 w80 contractive=False bit-identical: {'applied': None, 'mismatches': []}
+[eager] [ok] 1 w80 contractive=None bit-identical: {'applied': None, 'mismatches': []}
+[eager] [ok] 1 w80 contractive={'scale': 0.0} bit-identical: {'applied': {'scale': 0.0, 'streams': ['deck_id', 'preset_id', 'user_id']}, 'mismatches': []}
+[eager] [ok] 1 fork state_dict keys/shapes/init values equal (PR vs main class): {'tensors': 504, 'parameters': 2762884}
+[eager] [ok] 1 fork defaults: {'contractive_scale': 0.0, 'layers_with_contractive_on': 0}
+[eager] [ok] 1 fork perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[eager] [ok] 1 fork sm99: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[eager] [ok] 1 fork contractive=False bit-identical: {'applied': None, 'mismatches': []}
+[eager] [ok] 1 fork contractive=None bit-identical: {'applied': None, 'mismatches': []}
+[eager] [ok] 1 fork contractive={'scale': 0.0} bit-identical: {'applied': {'scale': 0.0, 'streams': ['deck_id', 'preset_id', 'user_id']}, 'mismatches': []}
+[eager] [ok] 1 fork-interleaved state_dict keys/shapes/init values equal (PR vs main class): {'tensors': 504, 'parameters': 2762884}
+[eager] [ok] 1 fork-interleaved defaults: {'contractive_scale': 0.0, 'layers_with_contractive_on': 0}
+[eager] [ok] 1 fork-interleaved perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[eager] [ok] 1 fork-interleaved sm99: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[eager] [ok] 1 fork-interleaved contractive=False bit-identical: {'applied': None, 'mismatches': []}
+[eager] [ok] 1 fork-interleaved contractive=None bit-identical: {'applied': None, 'mismatches': []}
+[eager] [ok] 1 fork-interleaved contractive={'scale': 0.0} bit-identical: {'applied': {'scale': 0.0, 'streams': ['deck_id', 'preset_id', 'user_id']}, 'mismatches': []}
+[eager] [ok] 2 presets: parameters, layer steps: {'fork': 2762884, 'fork-interleaved': 2762884, 'fork layer_steps': [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [0, 2], [1, 2], [3, 2], [4, 2], [1, 3], [4, 3]], 'fork-interleaved layer_steps': [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [0, 2], [1, 2], [3, 2], [4, 2], [1, 3], [4, 3]], 'fork interleave_on': False, 'fork-interleaved interleave_on': True, 'stream depths': [3, 4, 2, 3, 4], 'd_model': 128}
+[eager] [finding] 2 recurrent class builds for the new presets (variants.build(..., rnn=True)): {'fork': 2762884, 'fork-interleaved': 2762884}
+[eager] [ok] 2 fork vs SM99 (Big, 92 inputs): keys and shapes: {'keys': 504, 'missing_in_ckpt': [], 'extra_in_ckpt': [], 'shape_differences': {}, 'loads_strictly': True}
+[eager] [ok] 2 fork-interleaved vs SM99 (Big, 92 inputs): keys and shapes: {'keys': 504, 'missing_in_ckpt': [], 'extra_in_ckpt': [], 'shape_differences': {}, 'loads_strictly': True}
+[eager] [ok] 2 fork vs SM187 (Big with session inputs, 98 inputs): keys and shapes: {'keys': 504, 'missing_in_ckpt': [], 'extra_in_ckpt': [], 'shape_differences': {'features2card.0.weight': [[512, 92], [512, 98]]}, 'loads_strictly': False}
+[eager] [ok] 2 fork-interleaved vs SM187 (Big with session inputs, 98 inputs): keys and shapes: {'keys': 504, 'missing_in_ckpt': [], 'extra_in_ckpt': [], 'shape_differences': {'features2card.0.weight': [[512, 92], [512, 98]]}, 'loads_strictly': False}
+[eager] [ok] 2 SM99: fork vs training tree fork (stream-major): {'average_loss_bit_identical': True, 'labelled_rows': 2227, 'p_imm_p_curve_row_loss_bit_identical_on_labelled_rows': True, 'max_abs_diff_raw_outputs_incl_padding_rows': 7.873802185058594}
+[eager] [ok] 2 SM99: fork-interleaved vs training tree fork + interleave: {'average_loss_bit_identical': True, 'labelled_rows': 2227, 'p_imm_p_curve_row_loss_bit_identical_on_labelled_rows': True, 'max_abs_diff_raw_outputs_incl_padding_rows': 0.0}
+[eager] [finding] 2 SM99 weights: fork vs fork-interleaved (a different function, so it needs its own training): {'max_abs_diff_p_imm_labelled': 0.2886393666267395, 'max_abs_diff_p_curve_labelled': 0.13642454147338867, 'average_loss_fork': 1.1010664701461792, 'average_loss_fork_interleaved': 1.1460342407226562}
+[eager] [ok] 3 contractive=true: {'applied': {'scale': 0.1, 'streams': ['deck_id', 'preset_id', 'user_id']}, 'penalised layers': [(1, 0), (3, 0), (4, 0), (1, 1), (3, 1), (4, 1), (1, 2), (3, 2), (4, 2), (1, 3), (4, 3)]}
+[eager] [ok] 3 recomputed (w, a, kd) equal the time mixer's own WKV inputs (SM99 weights, eager): {'recompute_calls': 11, 'paired_with_their_wkv_call': 11, 'wkv_calls': 21, 'penalised_steps': [(1, 0), (1, 1), (1, 2), (1, 3), (3, 0), (3, 1), (3, 2), (4, 0), (4, 1), (4, 2), (4, 3)], 'bit_identical': True, 'max_abs_diff': 0.0}
+[eager] [ok] 3 bound >= true spectral norm of M_t on every active real transition (SM99, all 16 layers): {'holds': True, 'max(norm - bound)': 0.0}
+[eager] [finding] 3 SM99 real transitions (one user, 1,024 rows, all heads): spectral norm and bound vs 1, per stream: {'card_id': {'transitions': 6144, 'norm>1': 4984, 'bound>1': 5882, 'max_norm': 1.1322783360026885, 'max_bound': 1.6728828499096293}, 'deck_id': {'transitions': 8192, 'norm>1': 7476, 'bound>1': 8177, 'max_norm': 1.1348897876307424, 'max_bound': 1.5303660277396947}, 'note_id': {'transitions': 4096, 'norm>1': 2573, 'bound>1': 4003, 'max_norm': 1.0840299820797008, 'max_bound': 1.4461661842550575}, 'preset_id': {'transitions': 6144, 'norm>1': 5352, 'bound>1': 6144, 'max_norm': 1.114643030682428, 'max_bound': 1.4501278555359574}, 'user_id': {'transitions': 8192, 'norm>1': 7212, 'bound>1': 8185, 'max_norm': 1.1179932202561498, 'max_bound': 1.5443894084845033}}
+[eager] [ok] 3 contractive_excess vs float64 NumPy (first penalised layer): {'torch': 93.6324462890625, 'numpy': 93.63245328799384, 'active': 2048, 'numpy_active': 2048}
+[eager] [ok] 3 uniform a and w = 0.99999 -> zero excess: 0.0
+[eager] [ok] 3 penalty on (SM99 weights, fork-interleaved, train mode): loss delta and gradients: {'loss_off': 0.21764659881591797, 'loss_on': 0.2220735102891922, 'delta': 0.004426911473274231, 'delta_relative_%': 2.0339906515233177, 'all_grads_finite': True, 'modules_with_changed_grads': ['features2card', 'rwkv_modules.0.blocks.0', 'rwkv_modules.0.blocks.1', 'rwkv_modules.0.blocks.2', 'rwkv_modules.1.blocks.0', 'rwkv_modules.1.blocks.1', 'rwkv_modules.1.blocks.2', 'rwkv_modules.1.blocks.3', 'rwkv_modules.2.blocks.0', 'rwkv_modules.2.blocks.1', 'rwkv_modules.3.blocks.0', 'rwkv_modules.3.blocks.1', 'rwkv_modules.3.blocks.2', 'rwkv_modules.4.blocks.0', 'rwkv_modules.4.blocks.1', 'rwkv_modules.4.blocks.2', 'rwkv_modules.4.blocks.3'], 'other_stat_fields_changed': []}
+[eager] [ok] 3 penalty never enters the per-row loss or the evaluation statistics: {'fields_changed_besides_average_loss': []}
+[eager] [finding] 3 penalty at random init (fork-interleaved, seed 0): {'delta': 0.0}
+[eager] [finding] 3 side effects: records outside get_loss, deepcopy key sharing, `false` after `true`: {'records_left_by_one_plain_forward': 11, 'deepcopy_shares_record_keys': True, 'apply(false) after apply(true) returns': None, 'contractive_scale_after_false': 0.1, 'layers_still_on_after_false': 11}
+[eager] [ok] 4 indicative CPU forward+backward timing (3 batches, 4 threads, 6 timed repeats): {'main fork': {'median_s': 5.955171599998721, 'min_s': 5.756092199997511}, 'PR fork (off)': {'median_s': 5.798830999992788, 'min_s': 5.713261700002477}, 'main fork-interleaved': {'median_s': 6.1141578999959165, 'min_s': 5.814388800004963}, 'PR fork-interleaved (off)': {'median_s': 6.08953310000652, 'min_s': 5.795553599993582}, 'PR fork-interleaved (contractive on)': {'median_s': 6.352010000002338, 'min_s': 5.845891800010577}, 'PR fork off / main fork': 0.9737470873205456, 'PR fork-interleaved off / main': 0.9959724952491964, 'contractive on / off': 1.043102959731927, 'fork-interleaved / fork (main)': 1.026697181991738}
+[script] [ok] real batches: {'users': 3, 'rows': [820, 812, 1024]}
+[script] [ok] 1 iter36 state_dict keys/shapes/init values equal (PR vs main class): {'tensors': 444, 'parameters': 192800}
+[script] [ok] 1 iter36 defaults: {'contractive_scale': 0.0, 'layers_with_contractive_on': 0}
+[script] [ok] 1 iter36 perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[script] [ok] 1 iter36 E89 trained: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[script] [ok] 1 iter36 contractive=False bit-identical: {'applied': None, 'mismatches': []}
+[script] [ok] 1 iter36 contractive=None bit-identical: {'applied': None, 'mismatches': []}
+[script] [ok] 1 iter36 contractive={'scale': 0.0} bit-identical: {'applied': {'scale': 0.0, 'streams': ['deck_id', 'preset_id', 'user_id']}, 'mismatches': []}
+[script] [ok] 1 iter36 KD path bit-identical: []
+[script] [ok] 1 w64-sequential state_dict keys/shapes/init values equal (PR vs main class): {'tensors': 420, 'parameters': 331511}
+[script] [ok] 1 w64-sequential defaults: {'contractive_scale': 0.0, 'layers_with_contractive_on': 0}
+[script] [ok] 1 w64-sequential perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[script] [ok] 1 w64-sequential contractive=False bit-identical: {'applied': None, 'mismatches': []}
+[script] [ok] 1 w64-sequential contractive=None bit-identical: {'applied': None, 'mismatches': []}
+[script] [ok] 1 w64-sequential contractive={'scale': 0.0} bit-identical: {'applied': {'scale': 0.0, 'streams': ['deck_id', 'preset_id', 'user_id']}, 'mismatches': []}
+[script] [ok] 1 w80 state_dict keys/shapes/init values equal (PR vs main class): {'tensors': 420, 'parameters': 558209}
+[script] [ok] 1 w80 defaults: {'contractive_scale': 0.0, 'layers_with_contractive_on': 0}
+[script] [ok] 1 w80 perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[script] [ok] 1 w80 contractive=False bit-identical: {'applied': None, 'mismatches': []}
+[script] [ok] 1 w80 contractive=None bit-identical: {'applied': None, 'mismatches': []}
+[script] [ok] 1 w80 contractive={'scale': 0.0} bit-identical: {'applied': {'scale': 0.0, 'streams': ['deck_id', 'preset_id', 'user_id']}, 'mismatches': []}
+[script] [ok] 1 fork state_dict keys/shapes/init values equal (PR vs main class): {'tensors': 504, 'parameters': 2762884}
+[script] [ok] 1 fork defaults: {'contractive_scale': 0.0, 'layers_with_contractive_on': 0}
+[script] [ok] 1 fork perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[script] [ok] 1 fork sm99: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[script] [ok] 1 fork contractive=False bit-identical: {'applied': None, 'mismatches': []}
+[script] [ok] 1 fork contractive=None bit-identical: {'applied': None, 'mismatches': []}
+[script] [ok] 1 fork contractive={'scale': 0.0} bit-identical: {'applied': {'scale': 0.0, 'streams': ['deck_id', 'preset_id', 'user_id']}, 'mismatches': []}
+[script] [ok] 1 fork-interleaved state_dict keys/shapes/init values equal (PR vs main class): {'tensors': 504, 'parameters': 2762884}
+[script] [ok] 1 fork-interleaved defaults: {'contractive_scale': 0.0, 'layers_with_contractive_on': 0}
+[script] [ok] 1 fork-interleaved perturbed: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[script] [ok] 1 fork-interleaved sm99: stats + every gradient torch.equal (3 users x train/eval): {'cases': 6, 'mismatches': []}
+[script] [ok] 1 fork-interleaved contractive=False bit-identical: {'applied': None, 'mismatches': []}
+[script] [ok] 1 fork-interleaved contractive=None bit-identical: {'applied': None, 'mismatches': []}
+[script] [ok] 1 fork-interleaved contractive={'scale': 0.0} bit-identical: {'applied': {'scale': 0.0, 'streams': ['deck_id', 'preset_id', 'user_id']}, 'mismatches': []}
+[script] [ok] 2 presets: parameters, layer steps: {'fork': 2762884, 'fork-interleaved': 2762884, 'fork layer_steps': [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [0, 2], [1, 2], [3, 2], [4, 2], [1, 3], [4, 3]], 'fork-interleaved layer_steps': [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [0, 2], [1, 2], [3, 2], [4, 2], [1, 3], [4, 3]], 'fork interleave_on': False, 'fork-interleaved interleave_on': True, 'stream depths': [3, 4, 2, 3, 4], 'd_model': 128}
+[script] [finding] 2 recurrent class builds for the new presets (variants.build(..., rnn=True)): {'fork': 2762884, 'fork-interleaved': 2762884}
+[script] [ok] 2 fork vs SM99 (Big, 92 inputs): keys and shapes: {'keys': 504, 'missing_in_ckpt': [], 'extra_in_ckpt': [], 'shape_differences': {}, 'loads_strictly': True}
+[script] [ok] 2 fork-interleaved vs SM99 (Big, 92 inputs): keys and shapes: {'keys': 504, 'missing_in_ckpt': [], 'extra_in_ckpt': [], 'shape_differences': {}, 'loads_strictly': True}
+[script] [ok] 2 fork vs SM187 (Big with session inputs, 98 inputs): keys and shapes: {'keys': 504, 'missing_in_ckpt': [], 'extra_in_ckpt': [], 'shape_differences': {'features2card.0.weight': [[512, 92], [512, 98]]}, 'loads_strictly': False}
+[script] [ok] 2 fork-interleaved vs SM187 (Big with session inputs, 98 inputs): keys and shapes: {'keys': 504, 'missing_in_ckpt': [], 'extra_in_ckpt': [], 'shape_differences': {'features2card.0.weight': [[512, 92], [512, 98]]}, 'loads_strictly': False}
+[script] [ok] 3 contractive=true: {'applied': {'scale': 0.1, 'streams': ['deck_id', 'preset_id', 'user_id']}, 'penalised layers': [(1, 0), (3, 0), (4, 0), (1, 1), (3, 1), (4, 1), (1, 2), (3, 2), (4, 2), (1, 3), (4, 3)]}
+[script] [ok] 3 penalty on (SM99 weights, fork-interleaved, train mode): loss delta and gradients: {'loss_off': 0.21764659881591797, 'loss_on': 0.2220735102891922, 'delta': 0.004426911473274231, 'delta_relative_%': 2.0339906515233177, 'all_grads_finite': True, 'modules_with_changed_grads': ['features2card', 'rwkv_modules.0.blocks.0', 'rwkv_modules.0.blocks.1', 'rwkv_modules.0.blocks.2', 'rwkv_modules.1.blocks.0', 'rwkv_modules.1.blocks.1', 'rwkv_modules.1.blocks.2', 'rwkv_modules.1.blocks.3', 'rwkv_modules.2.blocks.0', 'rwkv_modules.2.blocks.1', 'rwkv_modules.3.blocks.0', 'rwkv_modules.3.blocks.1', 'rwkv_modules.3.blocks.2', 'rwkv_modules.4.blocks.0', 'rwkv_modules.4.blocks.1', 'rwkv_modules.4.blocks.2', 'rwkv_modules.4.blocks.3'], 'other_stat_fields_changed': []}
+[script] [ok] 3 penalty never enters the per-row loss or the evaluation statistics: {'fields_changed_besides_average_loss': []}
+[script] [finding] 3 penalty at random init (fork-interleaved, seed 0): {'delta': 0.0}
+[script] [finding] 3 side effects: records outside get_loss, deepcopy key sharing, `false` after `true`: {'records_left_by_one_plain_forward': 11, 'deepcopy_shares_record_keys': True, 'apply(false) after apply(true) returns': None, 'contractive_scale_after_false': 0.1, 'layers_still_on_after_false': 11}
+[script] [ok] 4 indicative CPU forward+backward timing (3 batches, 4 threads, 6 timed repeats): {'main fork': {'median_s': 5.365260499995202, 'min_s': 5.291341699994518}, 'PR fork (off)': {'median_s': 5.406096699996851, 'min_s': 5.255434500009869}, 'main fork-interleaved': {'median_s': 5.509750199998962, 'min_s': 5.346400800000993}, 'PR fork-interleaved (off)': {'median_s': 5.549036799988244, 'min_s': 5.381399899997632}, 'PR fork-interleaved (contractive on)': {'median_s': 5.699546099989675, 'min_s': 5.62877870000375}, 'PR fork off / main fork': 1.007611224096516, 'PR fork-interleaved off / main': 1.007130377705561, 'contractive on / off': 1.0271235000643264, 'fork-interleaved / fork (main)': 1.026930602904349}
+SM218 checks: PASS
+
+real	16m30.368s
+user	0m0.015s
+sys	0m0.000s
+exit=0
