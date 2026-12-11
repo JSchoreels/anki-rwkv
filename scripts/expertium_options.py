@@ -250,3 +250,54 @@ class CatchUp:
         if self.teacher is not None:
             out["distillation"] = self.teacher.describe()
         return out
+
+
+CURVE_TERM_KEYS = {
+    "ahead": "ahead_weight",
+    "ahead_raw": "ahead_raw_weight",
+    "residual_reg": "residual_reg_weight",
+}
+
+
+def apply_monotone_curve(model, spec):
+    """Validate and apply the opt-in `monotone_curve` track option (`true` or `{"reentry_lambda": ...}`)."""
+    if spec is None or spec is False:
+        return None
+    if spec is True:
+        reentry_lambda = 1e-3
+    elif isinstance(spec, dict):
+        unknown = set(spec) - {"reentry_lambda"}
+        if unknown:
+            raise ValueError(f"Unknown monotone_curve keys {sorted(unknown)}")
+        raw = spec.get("reentry_lambda", 1e-3)
+        if isinstance(raw, bool):
+            raise ValueError(f"monotone_curve.reentry_lambda must be a non-negative float, got {raw!r}")
+        reentry_lambda = float(raw)
+        if not math.isfinite(reentry_lambda) or reentry_lambda < 0.0:
+            raise ValueError(f"monotone_curve.reentry_lambda must be finite and >= 0, got {reentry_lambda!r}")
+    else:
+        raise ValueError(f"monotone_curve must be a bool or dict, got {type(spec).__name__}")
+    if not hasattr(model, "monotone_curve") or getattr(model, "gru_on", False):
+        raise ValueError("monotone_curve needs the Expertium variant loss without gru_head")
+    model.monotone_curve = True
+    model.reentry_lambda = reentry_lambda
+    return {"reentry_lambda": reentry_lambda}
+
+
+def apply_curve_terms(model, spec):
+    """Validate and apply the opt-in `curve_terms` track option (`ahead`, `ahead_raw`, `residual_reg`)."""
+    if not isinstance(spec, dict):
+        raise ValueError(f"curve_terms must be a dict, got {type(spec).__name__}")
+    unknown = set(spec) - set(CURVE_TERM_KEYS)
+    if unknown or not all(hasattr(model, attr) for attr in CURVE_TERM_KEYS.values()):
+        raise ValueError(f"curve_terms needs the Expertium variant loss; unknown keys {sorted(unknown)}")
+    for key, attr in CURVE_TERM_KEYS.items():
+        if key in spec:
+            raw = spec[key]
+            if isinstance(raw, bool):
+                raise ValueError(f"curve_terms.{key} must be a finite float, got {raw!r}")
+            val = float(raw)
+            if not math.isfinite(val):
+                raise ValueError(f"curve_terms.{key} must be finite, got {val!r}")
+            setattr(model, attr, val)
+    return {key: getattr(model, attr) for key, attr in CURVE_TERM_KEYS.items()}
