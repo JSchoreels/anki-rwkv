@@ -1,0 +1,18 @@
+Thanks a lot @mcgrizzz for the careful read of the consent rules and the page. Both points were worth checking. Here is what we found. All figures are aggregates, rounded like the campaign page (donors floored to a multiple of 5, reviews to 2 significant figures), from the consents export of 2026-12-10. The conclusions are tentative: they are to be validated by Jonathan, who decides the consent rules.
+
+**2. Re-uploading with consent.** The release pipeline already filters before the merge. The documented release build first runs `dx_export.py --stage-to`, which copies only the releasable files. The converter then builds from that folder, so a donor's uploads without consent never merge into its user and never keep a later yes upload out. Because each upload is a full snapshot, the yes upload brings the earlier reviews with it. The self-test already covered your exact case (a FSRS Helper upload without the header, then a later yes). The "every merged file" check in section 5 step 1 of `DATA_EXPORT.md` only applies to a build that skips staging, and the doc did not say that clearly. The page's "MIT training dataset" block counts the same way. Its current figure, about 955 donors and 96M reviews, already includes partial donors with their releasable uploads. Under the stricter reading you were worried about, the figure would be about 850 donors and 81M reviews.
+
+On the wording: the current `dx-consent-v4` text covers "the review history and scheduling structure of your uploads", and the choice "applies to each upload". So a yes on a later full snapshot covers the reviews in that snapshot, including reviews an earlier upload also held. The earlier file itself is never published, as promised at the time. Reviews that exist only in an earlier upload without consent (cards deleted since, decks no longer selected) are never exported.
+
+Your point did surface one real gap. A withdrawal recorded by file hash removed only that one file, while a later snapshot of the same donor still held its reviews. A proposed fix is on branch `issue9-consent`: a file-hash withdrawal then withdraws the whole donor ID. It also includes the doc fix and new synthetic tests. It is not merged; that is Jonathan's call.
+
+**1. Early donors and the opt-in.** You are right that some early donors may never see the checkbox. It is not quite all of them:
+- FSRS Helper moves the reminder a month ahead after each upload, and it pauses automatic uploads until the donor has seen the new wording. Most of the 30 November wave should therefore see the v4 invitation from about 30 December.
+- Donors who clicked "Don't remind me" never see it again, in either client.
+- Monthly automatic donors of the Anki-RWKV build only see it in Preferences > Syncing.
+
+About 2,900 donor IDs uploaded before the checkbox existed and have not uploaded since, with roughly 300M reviews between them. About 20 have already uploaded again with a yes, and about 60 uploaded again with the box unticked.
+
+We drafted a client spec change for `donations-integration.html`. A client would compare the wording version the donor last saw (`donationCampaignConsentText`, which FSRS Helper already keeps) with its current version, and show a one-time notice to anyone who uploaded before that version. Only a new upload with the box ticked would count; nothing changes for the earlier files. Whether to do this, and whether it should also reach donors who chose "Don't remind me", is a decision for Jonathan. An earlier decision (12-02) was not to contact existing donors, though that decision was about publishing their earlier files.
+
+Thanks again. We'll follow up here once Jonathan has decided on both points.
