@@ -185,7 +185,29 @@ MODELS["sm209tth"] = {"name": "the six-layer Tiny two-head model with session in
                       "sha256": "ec767ed658ed2a50ea134c85e36481c08291452569309e80e3f2985411f2bc33",
                       "existing": None, "extra_inputs": "session"}
 SM214 = ("sm209tth",)
-ORDER = ("sm106", "sm98", "sm101", "sm99", "sm91s2", "sm92", "sm113", "sm115", "sm118", "sm130th", "sm130io") + NEXT_FAMILY     + LABELS_ONLY + SM214
+# SM219 (Tiny recall-weighted export prep, after SM217's seed-checked GO; main-session pick 12-12: seed 2026): the SM200
+# recipe re-fitted on the two Tiny instant models trained with SM216's recall-weighted instant loss
+# BCE(recall) + K x CE(grade | pass): sm217tth = sm209tth + the two-head extra pass at K 0.2, curve weight 2 (SM217 seed b
+# of arm thk2, seed 2026); sm217tio = sm204tio + the Instant-Only extra pass at K 0 (SM217 seed b of arm tk0, seed 2026).
+# Same entry shapes as sm209tth / sm204tio (session inputs, existing None: their recorded rows are SM217's REF rows, tags
+# thk2b / tk0b, reproduced by the GPU smoke R of wt/sm219 artifacts/small-model/sm219/sm219_gpu_check.py). Masters read
+# only (wt/sm217 work tree), sha256 pinned (read 12-12 from the files; = train-sm217-<tag>-result.json master_sha256).
+MODELS["sm217tth"] = {"name": "the six-layer Tiny two-head model with session inputs, session-aware teacher, a curve-weighted "
+                              "extra pass and a recall-weighted extra pass at K 0.2 (SM209 arm X2, SM217 thk2 seed 2026)",
+                      "short": "Tiny two-head (session, SM217 K 0.2)", "kind": "expertium", "arch": "w64-c1-d2p1u1",
+                      "package": None, "two_head": True, "label": "thk2b",
+                      "master": Path(WTS + "sm217/work/sm217-train/sm217-thk2b/master.pth"),
+                      "sha256": "33f946e2c2b4982826d941223ca5706f7577de57f5550e8b11ffff780343c4d6",
+                      "existing": None, "extra_inputs": "session"}
+MODELS["sm217tio"] = {"name": "the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher "
+                              "and a binary-recall-loss extra pass, K 0 (SM204 arm I, SM217 tk0 seed 2026)",
+                      "short": "Tiny Instant-Only (session, SM217 K 0)", "kind": "expertium", "arch": "w64-c1-d2p1u1",
+                      "package": None, "two_head": False, "label": "tk0b",
+                      "master": Path(WTS + "sm217/work/sm217-train/sm217-tk0b/master.pth"),
+                      "sha256": "fb453127053689ce4dce00df5c7fcb1ab14ea84f2848b1746377eebe8e2d8beb",
+                      "existing": None, "extra_inputs": "session"}
+SM219 = ("sm217tth", "sm217tio")
+ORDER = ("sm106", "sm98", "sm101", "sm99", "sm91s2", "sm92", "sm113", "sm115", "sm118", "sm130th", "sm130io") + NEXT_FAMILY     + LABELS_ONLY + SM214 + SM219
 # SM200 outputs (gate / result files); inputs (plan, priors, baselines) stay in HERE (SM117's). export-instant-lo runs
 # with SM117_RUN=sm200lo (artifacts/small-model/sm200lo/).
 RUN = os.environ.get("SM117_RUN", "sm200")

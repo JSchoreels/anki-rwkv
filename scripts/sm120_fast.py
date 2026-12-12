@@ -64,6 +64,8 @@ HEAD_DIRS.update({k: Path(f"C:/Users/jonat/workspace/wt/sm200/artifacts/small-mo
 HEAD_DIRS.update({k: Path(f"C:/Users/jonat/workspace/wt/export-instant-lo/artifacts/small-model/sm200lo-{k}-head") for k in h117.LABELS_ONLY})
 # SM214 (the SM200 recipe re-fitted on the SM209 arm X2 Tiny two-head): artifacts/small-model/sm214-<key>-head of wt/sm214-run
 HEAD_DIRS.update({k: Path(f"C:/Users/jonat/workspace/wt/sm214-run/artifacts/small-model/sm214-{k}-head") for k in h117.SM214})
+# SM219 (the SM200 recipe re-fitted on the SM217 recall-weighted Tiny pair): artifacts/small-model/sm219-<key>-head of wt/sm219-run
+HEAD_DIRS.update({k: Path(f"C:/Users/jonat/workspace/wt/sm219-run/artifacts/small-model/sm219-{k}-head") for k in h117.SM219})
 SM117_ROWS = Path("C:/Users/jonat/workspace/wt/sm117/artifacts/small-model/sm117/gpu")
 
 
