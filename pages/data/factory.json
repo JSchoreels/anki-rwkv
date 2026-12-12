@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-12T08:40:44+01:00",
- "updated": "2026-12-12 08:40",
- "material": "d620d7bca27ce8dc",
- "summary": "idle, finished 002583",
+ "generated_at": "2026-12-12T08:49:12+01:00",
+ "updated": "2026-12-12 08:49",
+ "material": "d185187b97249f9c",
+ "summary": "running 002585, finished 002584",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Small recall-weighted seed check (SM220): the Small Instant-Only (sm205sio) retrained with the remembered-or-forgot loss only (K 0) on a second seed, to confirm the 0.026% gain SM217 saw on one seed",
+   "id": "SM220, ticket 002585",
+   "kind": "gpu-train",
+   "decides": "Whether the Small Instant-Only trained on recall only goes to export prep, like the Tiny pair (SM219)",
+   "why": "",
+   "job": "Small recall-weighted seed check (SM220): train sm220-sk0b (extra pass: SM197&#x27;s Instant-Only recipe, loss instant, kappa 0, w64, session inputs, 5,000 gate users, max 40960 reviews, seed 2026)",
+   "linked": true,
+   "track": "small model",
+   "ticket": "002585-sm220",
+   "started": "08:48",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~10:08"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -674,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002584-sm220",
+   "id": "SM220",
+   "what": "Small recall-weighted seed check (SM220): GPU smoke (Small K 0 seed 2026 extra pass on the longest gate user; scorer reproduces SM217 sk0&#x27;s REF and F6 rows)",
+   "ended": "08:48",
+   "date": "12-12",
+   "exit": 0,
+   "ran": "0:01"
+  },
+  {
    "ticket": "002583-sm219",
    "id": "SM219",
    "what": "Tiny recall-weighted export prep (SM219): member re-check decisive: head-training trunks on the decisive set (thk2b/w8+s8hx8@e2s-query), pass 3, cap 0.92",
@@ -717,15 +742,6 @@
    "date": "12-12",
    "exit": 0,
    "ran": "0:00"
-  },
-  {
-   "ticket": "002578-sm219",
-   "id": "SM219",
-   "what": "Tiny recall-weighted export prep (SM219): member re-check t24: head-training trunks on the 732 set (thk2b/w8+lr2.16.4q8x8@e2s-query tk0b/w8+lr2.16.4q8x8@e2s-query), pass 1, cap 0.8",
-   "ended": "07:21",
-   "date": "12-12",
-   "exit": 0,
-   "ran": "0:23"
   }
  ],
  "plan": [
@@ -743,6 +759,17 @@
    "exit": 0,
    "started": "20:27",
    "ended_at": "2026-12-06T21:05:11+01:00"
+  },
+  {
+   "id": "SM220",
+   "what": "Small recall-weighted seed check (SM220): the Small Instant-Only (sm205sio) retrained with the remembered-or-forgot loss only (K 0) on a second seed, to confirm the 0.026% gain SM217 saw on one seed",
+   "when": "Started 08:47 Sat 12-12; about 10:45 (cap 240 GPU minutes)",
+   "decides": "Whether the Small Instant-Only trained on recall only goes to export prep, like the Tiny pair (SM219)",
+   "state": "running",
+   "started_at": "2026-12-12T08:47:04+01:00",
+   "started": "08:48",
+   "ticket": "002585-sm220",
+   "ends_at": "2026-12-12T10:07:04+01:00"
   },
   {
    "id": "SM219",
