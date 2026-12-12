@@ -1,0 +1,82 @@
+{
+ "key": "sm217tio",
+ "model": "the six-layer Tiny Instant-Only model with session inputs cooled down without the teacher and a binary-recall-loss extra pass, K 0 (SM204 arm I, SM217 tk0 seed 2026)",
+ "head_dir": "artifacts/small-model/sm219-sm217tio-head",
+ "master": "C:\\Users\\jonat\\workspace\\wt\\sm217\\work\\sm217-train\\sm217-tk0b\\master.pth",
+ "master_sha256": "fb453127053689ce4dce00df5c7fcb1ab14ea84f2848b1746377eebe8e2d8beb",
+ "trunk_equals_fork": "sm217tio/weights.f32.bin: 210 tensors, names and values bit for bit",
+ "fork_weights_sha256": "d1ca58b1c1fc8d50c48d2f024f9863b0712d41d8ea957bb1d8fbfee78a0907d1",
+ "head_shapes": {
+  "time_mlps.0.hidden.weight": [
+   128,
+   346
+  ],
+  "time_mlps.0.hidden.bias": [
+   128
+  ],
+  "time_mlps.0.out.weight": [
+   64,
+   128
+  ],
+  "time_mlps.0.out.bias": [
+   64
+  ],
+  "time_head.format_version": [
+   1
+  ]
+ },
+ "head_files": {
+  "time_head.f32.bin": {
+   "bytes": 210866,
+   "sha256": "ba05dc7940c886e031220957090cbf6291f2e4c8e88753e51f9c7c5821509666"
+  },
+  "time_head.int8.bin": {
+   "bytes": 54202,
+   "sha256": "9872574ad645762e98017c18714223ad5c462687f522e993c5702a7c47bdfad5"
+  },
+  "time_head.json": {
+   "bytes": 4880,
+   "sha256": "1b75b91b7d899d8f3c682cd160f9e88f072b37e166ff98688e4a3393212fe911"
+  }
+ },
+ "users": {
+  "900001": {
+   "time_rows": 1588,
+   "same_day": 329,
+   "later_day": 1259,
+   "first_500_rows": {
+    "time_rows": 233,
+    "same_day": 73,
+    "later_day": 160
+   }
+  },
+  "900002": {
+   "time_rows": 1406,
+   "same_day": 414,
+   "later_day": 992,
+   "first_500_rows": {
+    "time_rows": 228,
+    "same_day": 113,
+    "later_day": 115
+   }
+  }
+ },
+ "numpy_logit_selfcheck_max_abs": 3.2553547866243093e-06,
+ "fixture": {
+  "path": "rslib/src/rwkv/testdata/sm217tio-time-vectors.json.gz",
+  "bytes": 558042,
+  "sha256": "082803374236c899240ef16045423e520a97eff1f49fb90e20614842650e86a7",
+  "rows": "those of sm217tio-vectors.json.gz (first 500 per user, with the session raw values)"
+ },
+ "int8_meaning": "int8 trunk + int8 head",
+ "rc": {
+  "folder": "rc-sm219/models/sm217tio",
+  "files": [
+   "time_head.f32.bin",
+   "time_head.int8.bin",
+   "time_head.json",
+   "testvectors/time_user_900001.npz",
+   "testvectors/time_user_900002.npz"
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 # Handoff: Tiny recall-weighted export prep (SM219)
 
-**Status Sat 2026-12-12 08:36: SM219 DONE, verdict READY (read-out in RESULT.md). (Earlier: launched 04:12.)** GPU smoke R passed 04:13 (SM217's committed REF
+**Status Sat 2026-12-12 08:36: SM219 DONE, verdict READY (read-out in RESULT.md). (Earlier: launched 04:12.)** **Export done Sat 12-12 ~09:30:** fork commit `fa5418b45` (branch `sm217-export`, from fork main `602c8d2a1`) pushed to fork `main` and `next-family` (fast-forward); Rust `rwkv::` 489 passed / 0 failed in both feature sets; package parity sm217tth f32 <= 1.3e-6 / int8 <= 1.6e-6, sm217tio f32 <= 3.5e-6 / int8 <= 1.5e-6; both head trunks = fork weights bit for bit; ensemble constant `NEXT_TINY_SM217_INSTANT_ENSEMBLE_WEIGHT` = 0.68; rc-next-family updated (88 SHA256SUMS). Scripts: `export/run_cpu_export.sh`, `export/tools/finish_package.py`, `export/time_heads_package.py` (copy of the one run in `sm219-run` 32dd779e), reports `export-sm217tth.json`, `export-sm217tio.json`. Left: Mac Python suites + `just build`, decision log + factory page (main session), kuma3 port later. GPU smoke R passed 04:13 (SM217's committed REF
 rows of thk2b and tk0b reproduced exactly, max |d| 0.0 on 3 users). Weight fit done 04:16 on SM160's 100 training users
 (100 of 100 scored): **w_fit 0.68** (probability average 0.69). `sm217tth` head smoke 04:17: grade bitwise True, 0
 skipped users, peak 8.0 GiB; head training started 04:17 (5 GPU minutes used so far). Design and the pre-registered criteria:
