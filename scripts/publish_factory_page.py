@@ -233,7 +233,7 @@ def plan_state(row, running, waiting, finished):
     """State of a plan row from the queue, with actual times (ISO) for the browser to lay out the timetable.
 
     done: started_at / ended_at (first start, last end). running: started_at and ends_at (row start + the row's
-    `minutes`, else the ticket's expected minutes). Nothing here changes every cycle except through a state change.
+    `minutes`, else active ticket start + its expected minutes). Nothing here changes every cycle except through a state change.
     All ticket history counts (a done row stays done), except tickets finished before the row's `since` date, for a
     new row whose match text an older ticket also contains. A curated `state` in CLOSED (with its own started_at /
     ended_at) wins over the history; only a running or waiting ticket overrides it.
@@ -258,7 +258,8 @@ def plan_state(row, running, waiting, finished):
             minutes = row.get("minutes") or r.get("expected_minutes")
             out = {"state": "running", "started": clock(r["started"]), "ticket": r["ticket"], "started_at": iso(start)}
             if minutes:
-                out["ends_at"] = iso(start + timedelta(minutes=minutes))
+                estimate_start = start if row.get("minutes") else r["started"]
+                out["ends_at"] = iso(estimate_start + timedelta(minutes=minutes))
             return out
     w = next((t for m in matches for t in waiting if m in t["purpose"]), None)
     if w:
