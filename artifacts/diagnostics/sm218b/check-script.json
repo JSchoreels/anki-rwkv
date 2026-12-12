@@ -1,0 +1,885 @@
+{
+ "mode": "script",
+ "torch": "2.9.1+cu128",
+ "checks": {
+  "real batches": {
+   "value": {
+    "users": 3,
+    "rows": [
+     820,
+     812,
+     1024
+    ]
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 state_dict keys/shapes/init values equal (PR vs main class)": {
+   "value": {
+    "tensors": 444,
+    "parameters": 192800
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 defaults": {
+   "value": {
+    "contractive_scale": 0.0,
+    "layers_with_contractive_on": 0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 perturbed: stats + every gradient torch.equal (3 users x train/eval)": {
+   "value": {
+    "cases": 6,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 E89 trained: stats + every gradient torch.equal (3 users x train/eval)": {
+   "value": {
+    "cases": 6,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 contractive=False bit-identical": {
+   "value": {
+    "applied": null,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 contractive=None bit-identical": {
+   "value": {
+    "applied": null,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 contractive={'scale': 0.0} bit-identical": {
+   "value": {
+    "applied": {
+     "scale": 0.0,
+     "streams": [
+      "deck_id",
+      "preset_id",
+      "user_id"
+     ]
+    },
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 iter36 KD path bit-identical": {
+   "value": [],
+   "ok": true,
+   "finding": false
+  },
+  "1 w64-sequential state_dict keys/shapes/init values equal (PR vs main class)": {
+   "value": {
+    "tensors": 420,
+    "parameters": 331511
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w64-sequential defaults": {
+   "value": {
+    "contractive_scale": 0.0,
+    "layers_with_contractive_on": 0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w64-sequential perturbed: stats + every gradient torch.equal (3 users x train/eval)": {
+   "value": {
+    "cases": 6,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w64-sequential contractive=False bit-identical": {
+   "value": {
+    "applied": null,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w64-sequential contractive=None bit-identical": {
+   "value": {
+    "applied": null,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w64-sequential contractive={'scale': 0.0} bit-identical": {
+   "value": {
+    "applied": {
+     "scale": 0.0,
+     "streams": [
+      "deck_id",
+      "preset_id",
+      "user_id"
+     ]
+    },
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w80 state_dict keys/shapes/init values equal (PR vs main class)": {
+   "value": {
+    "tensors": 420,
+    "parameters": 558209
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w80 defaults": {
+   "value": {
+    "contractive_scale": 0.0,
+    "layers_with_contractive_on": 0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w80 perturbed: stats + every gradient torch.equal (3 users x train/eval)": {
+   "value": {
+    "cases": 6,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w80 contractive=False bit-identical": {
+   "value": {
+    "applied": null,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w80 contractive=None bit-identical": {
+   "value": {
+    "applied": null,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 w80 contractive={'scale': 0.0} bit-identical": {
+   "value": {
+    "applied": {
+     "scale": 0.0,
+     "streams": [
+      "deck_id",
+      "preset_id",
+      "user_id"
+     ]
+    },
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork state_dict keys/shapes/init values equal (PR vs main class)": {
+   "value": {
+    "tensors": 504,
+    "parameters": 2762884
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork defaults": {
+   "value": {
+    "contractive_scale": 0.0,
+    "layers_with_contractive_on": 0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork perturbed: stats + every gradient torch.equal (3 users x train/eval)": {
+   "value": {
+    "cases": 6,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork sm99: stats + every gradient torch.equal (3 users x train/eval)": {
+   "value": {
+    "cases": 6,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork contractive=False bit-identical": {
+   "value": {
+    "applied": null,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork contractive=None bit-identical": {
+   "value": {
+    "applied": null,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork contractive={'scale': 0.0} bit-identical": {
+   "value": {
+    "applied": {
+     "scale": 0.0,
+     "streams": [
+      "deck_id",
+      "preset_id",
+      "user_id"
+     ]
+    },
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork-interleaved state_dict keys/shapes/init values equal (PR vs main class)": {
+   "value": {
+    "tensors": 504,
+    "parameters": 2762884
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork-interleaved defaults": {
+   "value": {
+    "contractive_scale": 0.0,
+    "layers_with_contractive_on": 0
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork-interleaved perturbed: stats + every gradient torch.equal (3 users x train/eval)": {
+   "value": {
+    "cases": 6,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork-interleaved sm99: stats + every gradient torch.equal (3 users x train/eval)": {
+   "value": {
+    "cases": 6,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork-interleaved contractive=False bit-identical": {
+   "value": {
+    "applied": null,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork-interleaved contractive=None bit-identical": {
+   "value": {
+    "applied": null,
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "1 fork-interleaved contractive={'scale': 0.0} bit-identical": {
+   "value": {
+    "applied": {
+     "scale": 0.0,
+     "streams": [
+      "deck_id",
+      "preset_id",
+      "user_id"
+     ]
+    },
+    "mismatches": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 presets: parameters, layer steps": {
+   "value": {
+    "fork": 2762884,
+    "fork-interleaved": 2762884,
+    "fork layer_steps": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "fork-interleaved layer_steps": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "fork interleave_on": false,
+    "fork-interleaved interleave_on": true,
+    "stream depths": [
+     3,
+     4,
+     2,
+     3,
+     4
+    ],
+    "d_model": 128
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 recurrent class builds for the new presets (variants.build(..., rnn=True))": {
+   "value": {
+    "fork": 2762884,
+    "fork-interleaved": 2762884
+   },
+   "ok": true,
+   "finding": true
+  },
+  "2 fork vs SM99 (Big, 92 inputs): keys and shapes": {
+   "value": {
+    "keys": 504,
+    "missing_in_ckpt": [],
+    "extra_in_ckpt": [],
+    "shape_differences": {},
+    "loads_strictly": true
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 fork-interleaved vs SM99 (Big, 92 inputs): keys and shapes": {
+   "value": {
+    "keys": 504,
+    "missing_in_ckpt": [],
+    "extra_in_ckpt": [],
+    "shape_differences": {},
+    "loads_strictly": true
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 fork vs SM187 (Big with session inputs, 98 inputs): keys and shapes": {
+   "value": {
+    "keys": 504,
+    "missing_in_ckpt": [],
+    "extra_in_ckpt": [],
+    "shape_differences": {
+     "features2card.0.weight": [
+      [
+       512,
+       92
+      ],
+      [
+       512,
+       98
+      ]
+     ]
+    },
+    "loads_strictly": false
+   },
+   "ok": true,
+   "finding": false
+  },
+  "2 fork-interleaved vs SM187 (Big with session inputs, 98 inputs): keys and shapes": {
+   "value": {
+    "keys": 504,
+    "missing_in_ckpt": [],
+    "extra_in_ckpt": [],
+    "shape_differences": {
+     "features2card.0.weight": [
+      [
+       512,
+       92
+      ],
+      [
+       512,
+       98
+      ]
+     ]
+    },
+    "loads_strictly": false
+   },
+   "ok": true,
+   "finding": false
+  },
+  "3 contractive=true": {
+   "value": {
+    "applied": {
+     "scale": 0.1,
+     "streams": [
+      "deck_id",
+      "preset_id",
+      "user_id"
+     ]
+    },
+    "penalised layers": [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      4,
+      3
+     ]
+    ]
+   },
+   "ok": true,
+   "finding": false
+  },
+  "3 penalty on (SM99 weights, fork-interleaved, train mode): loss delta and gradients": {
+   "value": {
+    "loss_off": 0.21764659881591797,
+    "loss_on": 0.2220735102891922,
+    "delta": 0.004426911473274231,
+    "delta_relative_%": 2.0339906515233177,
+    "all_grads_finite": true,
+    "modules_with_changed_grads": [
+     "features2card",
+     "rwkv_modules.0.blocks.0",
+     "rwkv_modules.0.blocks.1",
+     "rwkv_modules.0.blocks.2",
+     "rwkv_modules.1.blocks.0",
+     "rwkv_modules.1.blocks.1",
+     "rwkv_modules.1.blocks.2",
+     "rwkv_modules.1.blocks.3",
+     "rwkv_modules.2.blocks.0",
+     "rwkv_modules.2.blocks.1",
+     "rwkv_modules.3.blocks.0",
+     "rwkv_modules.3.blocks.1",
+     "rwkv_modules.3.blocks.2",
+     "rwkv_modules.4.blocks.0",
+     "rwkv_modules.4.blocks.1",
+     "rwkv_modules.4.blocks.2",
+     "rwkv_modules.4.blocks.3"
+    ],
+    "other_stat_fields_changed": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "3 penalty never enters the per-row loss or the evaluation statistics": {
+   "value": {
+    "fields_changed_besides_average_loss": []
+   },
+   "ok": true,
+   "finding": false
+  },
+  "3 penalty values unchanged vs SM218 (same weights, batch, seed)": {
+   "value": {
+    "loss_off": 0.21764659881591797,
+    "SM218 loss_off": 0.21764659881591797,
+    "loss_on": 0.2220735102891922,
+    "SM218 loss_on": 0.2220735102891922
+   },
+   "ok": true,
+   "finding": false
+  },
+  "3 penalty on: updated PR vs first PR version (d19844ed): every statistic and every gradient torch.equal": {
+   "value": {
+    "loss_first_version": 0.2220735102891922,
+    "loss_updated": 0.2220735102891922,
+    "mismatches": [],
+    "gradients_compared": 504
+   },
+   "ok": true,
+   "finding": false
+  },
+  "3 penalty at random init (fork-interleaved, seed 0)": {
+   "value": {
+    "delta": 0.0
+   },
+   "ok": true,
+   "finding": true
+  },
+  "5a request 2: no records or active flags left after get_loss or a bare forward; bare forwards never recompute": {
+   "value": {
+    "after get_loss (train, penalty on)": {
+     "sq_records": 0,
+     "n_records": 0,
+     "active_flags": 0,
+     "layers_on": 11,
+     "scale": 0.1
+    },
+    "bare forward_batch_variant (train mode)": {
+     "sq_records": 0,
+     "n_records": 0,
+     "active_flags": 0,
+     "layers_on": 11,
+     "scale": 0.1,
+     "recompute_calls": 0
+    },
+    "bare forward_batch_variant (eval mode)": {
+     "sq_records": 0,
+     "n_records": 0,
+     "active_flags": 0,
+     "layers_on": 11,
+     "scale": 0.1,
+     "recompute_calls": 0
+    },
+    "get_loss (train) recompute calls": 11,
+    "get_loss (train) loss": 0.2220735102891922,
+    "after that get_loss": {
+     "sq_records": 0,
+     "n_records": 0,
+     "active_flags": 0,
+     "layers_on": 11,
+     "scale": 0.1
+    }
+   },
+   "ok": true,
+   "finding": false
+  },
+  "5b request 2: copy.deepcopy isolation (TorchScript: not applicable)": {
+   "value": {
+    "deepcopy of main's class": "RecursiveScriptModule",
+    "main copy has get_loss": false
+   },
+   "ok": true,
+   "finding": true
+  },
+  "5c request 3: true then false / null / {scale: 0} is fully off (no recompute; stats + every gradient = main, train and eval)": {
+   "value": {
+    "False": {
+     "sq_records": 0,
+     "n_records": 0,
+     "active_flags": 0,
+     "layers_on": 0,
+     "scale": 0.0,
+     "returned": null,
+     "recompute_calls": 0,
+     "mismatches_vs_main_train_and_eval": [],
+     "after": {
+      "sq_records": 0,
+      "n_records": 0,
+      "active_flags": 0,
+      "layers_on": 0,
+      "scale": 0.0
+     }
+    },
+    "None": {
+     "sq_records": 0,
+     "n_records": 0,
+     "active_flags": 0,
+     "layers_on": 0,
+     "scale": 0.0,
+     "returned": null,
+     "recompute_calls": 0,
+     "mismatches_vs_main_train_and_eval": [],
+     "after": {
+      "sq_records": 0,
+      "n_records": 0,
+      "active_flags": 0,
+      "layers_on": 0,
+      "scale": 0.0
+     }
+    },
+    "{'scale': 0.0}": {
+     "sq_records": 0,
+     "n_records": 0,
+     "active_flags": 0,
+     "layers_on": 0,
+     "scale": 0.0,
+     "returned": {
+      "scale": 0.0,
+      "streams": [
+       "deck_id",
+       "preset_id",
+       "user_id"
+      ]
+     },
+     "recompute_calls": 0,
+     "mismatches_vs_main_train_and_eval": [],
+     "after": {
+      "sq_records": 0,
+      "n_records": 0,
+      "active_flags": 0,
+      "layers_on": 0,
+      "scale": 0.0
+     }
+    },
+    "true then {'streams': ['user_id']}": {
+     "returned": {
+      "scale": 0.1,
+      "streams": [
+       "user_id"
+      ]
+     },
+     "layers_on": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ]
+     ]
+    }
+   },
+   "ok": true,
+   "finding": false
+  },
+  "5d request 4: eval mode with the penalty on: no recompute, every statistic (and gradient) = main's class": {
+   "value": {
+    "recompute_calls": 0,
+    "fields_compared": 20,
+    "mismatches": [],
+    "state_after": {
+     "sq_records": 0,
+     "n_records": 0,
+     "active_flags": 0,
+     "layers_on": 11,
+     "scale": 0.1
+    }
+   },
+   "ok": true,
+   "finding": false
+  },
+  "5e probe: an exception inside get_loss's forward, then a bare train forward, then a normal get_loss": {
+   "value": {
+    "raised": "RuntimeError",
+    "state_after_exception": {
+     "sq_records": 0,
+     "n_records": 0,
+     "active_flags": 11,
+     "layers_on": 11,
+     "scale": 0.1
+    },
+    "after_bare_train_forward": {
+     "sq_records": 11,
+     "n_records": 11,
+     "active_flags": 11,
+     "layers_on": 11,
+     "scale": 0.1,
+     "recompute_calls": 11
+    },
+    "next_get_loss_loss": 0.2220735102891922,
+    "next_equals_SM218": true,
+    "state_after_next_get_loss": {
+     "sq_records": 0,
+     "n_records": 0,
+     "active_flags": 0,
+     "layers_on": 11,
+     "scale": 0.1
+    }
+   },
+   "ok": true,
+   "finding": true
+  },
+  "4 indicative CPU forward+backward timing (3 batches, 4 threads, 6 timed repeats)": {
+   "value": {
+    "main fork": {
+     "median_s": 5.479127500002505,
+     "min_s": 5.322938299999805
+    },
+    "PR fork (off)": {
+     "median_s": 5.446866600002977,
+     "min_s": 5.302682699999423
+    },
+    "main fork-interleaved": {
+     "median_s": 5.510561500006588,
+     "min_s": 5.373480800000834
+    },
+    "PR fork-interleaved (off)": {
+     "median_s": 5.485809500009054,
+     "min_s": 5.419730399997206
+    },
+    "PR fork-interleaved (contractive on)": {
+     "median_s": 5.825387800010503,
+     "min_s": 5.570390599998063
+    },
+    "PR fork off / main fork": 0.9941120369986802,
+    "PR fork-interleaved off / main": 0.9955082617265946,
+    "contractive on / off": 1.0619012198657078,
+    "fork-interleaved / fork (main)": 1.005737044813078
+   },
+   "ok": true,
+   "finding": false
+  }
+ },
+ "fails": []
+}

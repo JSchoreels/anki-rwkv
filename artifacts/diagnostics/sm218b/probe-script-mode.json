@@ -1,0 +1,68 @@
+{
+ "jit": true,
+ "updated vs first version, same call count": [
+  {
+   "call": 1,
+   "loss_new": 0.2220735102891922,
+   "loss_old": 0.2220735102891922,
+   "grads": {
+    "mismatched_tensors": 0,
+    "of": 489,
+    "max_abs_diff": 0.0
+   }
+  },
+  {
+   "call": 2,
+   "loss_new": 0.2220735102891922,
+   "loss_old": 0.2220735102891922,
+   "grads": {
+    "mismatched_tensors": 0,
+    "of": 489,
+    "max_abs_diff": 0.0
+   }
+  },
+  {
+   "call": 3,
+   "loss_new": 0.2220735102891922,
+   "loss_old": 0.2220735102891922,
+   "grads": {
+    "mismatched_tensors": 0,
+    "of": 489,
+    "max_abs_diff": 0.0
+   }
+  },
+  {
+   "call": 4,
+   "loss_new": 0.2220735102891922,
+   "loss_old": 0.2220735102891922,
+   "grads": {
+    "mismatched_tensors": 0,
+    "of": 489,
+    "max_abs_diff": 0.0
+   }
+  }
+ ],
+ "updated PR: call 1 vs call 4 (same instance, same inputs)": {
+  "mismatched_tensors": 485,
+  "of": 489,
+  "max_abs_diff": 6.984919309616089e-09
+ },
+ "updated PR: a fresh instance's call 1 vs the warmed instance's call 4": {
+  "mismatched_tensors": 0,
+  "of": 489,
+  "max_abs_diff": 0.0
+ },
+ "main's class, penalty absent: call 1 vs call 4": {
+  "mismatched_tensors": 485,
+  "of": 489,
+  "max_abs_diff": 1.0477378964424133e-08
+ },
+ "deepcopy (main's class)": {
+  "type": "RecursiveScriptModule",
+  "has_get_loss": false
+ },
+ "deepcopy (updated PR)": {
+  "type": "RecursiveScriptModule",
+  "has_get_loss": false
+ }
+}

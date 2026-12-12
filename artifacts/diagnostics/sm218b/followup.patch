@@ -1,0 +1,28 @@
+diff --git a/docs/EXPERTIUM_CATCH_UP.md b/docs/EXPERTIUM_CATCH_UP.md
+index 45b005f8..c9a39703 100644
+--- a/docs/EXPERTIUM_CATCH_UP.md
++++ b/docs/EXPERTIUM_CATCH_UP.md
+@@ -50,6 +50,8 @@ All five items are R01 track options. Each lives in one key; `scripts/gpu_r01_tr
+ | 5. Distillation | `"distillation"` | `{"teacher": "<.pth>", "alpha": 0.9, "decay_alpha": 0.5, "teacher_architecture": "baseline", "teacher_dtype": "bfloat16"}` | `RWKV_KD_MIX`, `RWKV_KD_ALPHA` (iters 32, 39, 45) |
+ | 6a. Non-increasing curve (outside contribution) | `"monotone_curve"` | `true` (= `{"reentry_lambda": 1e-3}`) or `{"reentry_lambda": <float >= 0>}`; not with a GRU head | Not upstream: PR #6 by mcgrizzz (issue #5), reviewed in SM215 and SM215b. The curve is the knot curve (base mixture on the knots in float64 with expm1, rises removed, linear in ln(t), floored at the right knot); scorers and the fork runtime do not read it yet, and the flag is not saved with the checkpoint |
+ | 6b. Curve loss weights (outside contribution) | `"curve_terms"` | `{"ahead": 0.5, "ahead_raw": 0.5, "residual_reg": 1.0}` (defaults = today's constants) | Not upstream: PR #6 by mcgrizzz; issue #5's recipe uses `ahead` 1.0, `ahead_raw` 0.0 |
++| 6c. Big presets (outside contribution) | `"architecture"` | `"fork"` (the 2,762,884-parameter Big, `rwkv.architecture`, sequential stream order) or `"fork-interleaved"` (same parameters on the round-robin layer schedule of Small and Tiny) | Not upstream: PR #8 by mcgrizzz, reviewed in SM218 and SM218b. Same config as our Big training tree (Big SM99 loads strictly into both). `fork-interleaved` is a different function: a sequentially trained Big must not be run interleaved, it needs its own training. Big with session inputs (98 inputs) is not on main |
++| 6d. Contraction penalty (outside contribution) | `"contractive"` | `true` (= `{"scale": 0.1, "streams": ["deck_id", "preset_id", "user_id"]}`) or `{"scale": <float >= 0>, "streams": [<distinct stream names>]}`; needs a variant; `false` / `null` switch it off | Not upstream: PR #8 by mcgrizzz. Training only: adds `scale` x the mean over penalised layers of the mean squared excess above 1 of an upper bound on the spectral norm of each WKV transition `diag(w) - kd (a * kd)^T`; skipped in evaluation mode, never enters the per-row loss or the scores. On a trained Big it is not small (+2.0% of the loss at 0.1, SM218): screen its scale. Not ported to the Big training tree (state carry, session inputs) |
+ 
+ Full runs take the same options: `scripts/run_full_training.py prepare ... --extra-options '<json>' --final-lr-schedule '<json>'`. A non-width-32 architecture cannot use the width-32 kernels; `scripts.expertium_options.compatible_options(options)` removes them (`row_tiles_exact`, `native_wkv`, `wkv_tile`, `exact_index`, `skip_padding_sources`, `native_index`, `prefetch_rows`, `native_glue`, `exact_group_norm`, `native_group_norm` from the accepted track) and `run_full_training`/`expertium_decay` apply it automatically. `CatchUp` refuses those keys, and `dynamic_graphs`, `reduced_sync` and `group_adam`, with a variant or distillation.
+ 
+diff --git a/expertium/upstream.json b/expertium/upstream.json
+index a9ba8292..895fc698 100644
+--- a/expertium/upstream.json
++++ b/expertium/upstream.json
+@@ -72,8 +72,8 @@
+       "reference_s64h/ref_metrics.json": "9a4d412c258d1b2c5f7f4781972b6a3ce0150a1dec6ca6b8b57acc6a851a9ff5"
+     },
+     "ported_files": {
+-      "expertium/variants.py": "bbd069052f2e750855d5978df22fdb0d2c70a94b561390971140888f13613ff8",
+-      "expertium/model/variant_model.py": "1af761fe50642ef5d0fb54b5f177b4c15df233c463eb9f881c318e04cb596102",
++      "expertium/variants.py": "cbe4be00fb41ea42ddef5f8eb6cd134a21e9a82d6f85fa253cecc8f2f7395b10",
++      "expertium/model/variant_model.py": "ba5b833960e151d0407b5a24a0f165052d438199259723ebe1570116bfef7276",
+       "expertium/model/variant_rnn.py": "57ecffcef42cd69f7e34f922875851163fb76183807418d2f58632192d61334d",
+       "expertium/intervals.py": "57c2c535052296d677a8a14f7d189f6b8276093b25c84bfe092da407d07f09ed"
+     }

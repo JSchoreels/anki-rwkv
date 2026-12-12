@@ -1,0 +1,13 @@
+Thanks a lot @mcgrizzz for the quick and careful update! We re-reviewed it as **SM218b**, the same way as before: the new diff was read line by line, applied as text onto our current main, and checked with our own scripts (your updated `check_big_interleaved.py` was read but not run).
+
+**All four requests check out:**
+1. **Rebase:** merges into main without conflict.
+2. **Records on the model:** a `forward_batch_variant` outside `get_loss` (training or evaluation mode) leaves no records and no active flags on any layer and makes no recompute call; a training `get_loss` makes its 11 calls and leaves everything clean. `copy.deepcopy` is isolated: switching the copy off leaves the original on, the copy records nothing while the original is mid-`get_loss`, and copy-on / original-on / copy-off give exactly the expected losses and gradients. (In TorchScript, `deepcopy` of a scripted model drops `get_loss` for our main class too, so that test is eager only.)
+3. **`false` / `null` / `{"scale": 0}` after `true`:** fully off. No recompute, and every statistic and every gradient matches main's class exactly, in training and evaluation mode, eager and TorchScript. Re-applying with `{"streams": ["user_id"]}` narrows correctly.
+4. **Evaluation mode:** no recompute call, and all statistics and gradients are identical to main's class.
+
+**Nothing else moved.** Default off is still bit-identical to main (`torch.equal` on every statistic and gradient) for iter36, w64-sequential, w80, `fork` and `fork-interleaved`, including our trained Big, eager and TorchScript. Both presets still match our Big training tree bit for bit. With the penalty on, the loss and all 504 gradients are identical to your first version (same weights, batch and seed, eager and TorchScript), so the rework changed no value. `scripts/check.py` and our catch-up check pass. Indicative CPU cost of the penalty is about +3% to +6% in TorchScript.
+
+One tiny optional point, not a blocker: if the forward raises inside `get_loss`, the layers' `_contractive_active` flags stay on until the next `get_loss` (which resets them correctly). A `try/finally` around the forward would close that, but our trainer never catches mid-step exceptions, so it is fine as is.
+
+Tentative conclusion (to be validated by Jonathan): this looks ready to merge. We will merge after Jonathan's OK, then add a small follow-up on our side with the provenance hashes (`expertium/upstream.json`) and options-doc rows crediting you. For a real Big run we would still port it into our Big training tree and screen the penalty's scale on our own pipeline, so your `fp16_state_fp32` / carried-shift `contractive` patches would be very welcome when you have a moment. Thanks again!
