@@ -2,5 +2,8 @@
 docs/data-quality/implementations/*.py -text
 scripts/review_relations.py -text
 
+# The detached dashboard publisher runs under Git Bash on Windows.
+scripts/publish_factory_loop.sh text eol=lf
+
 # Release package sources: exact bytes (some shipped files have CRLF line ends); see release/package/sources.py.
 release/package/** -text

@@ -13,6 +13,13 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1212-01 - Factory supervision and audits transferred to Codex (You)
+
+- **Decision** — Keep one active orchestrator. Claude confirmed it stopped its hourly check and SM221 completion waiter. Codex follows the same detached run, with a five-minute check for completions and an hourly service check. The queue, run budget, experiment gates and donation watcher are unchanged.
+- **Coverage** — The new flow audit starts at 002592, the first SM221 ticket. Post-push review starts with the SM221 run branch. The previous flow log ends at 000419 and the previous post-push marker is dated November 8. No retrospective clearance is implied. The shared pre-push checks remain in force.
+- **Publisher** — The last automatic cycle was December 7. A restart exposed a risk of pushing unrelated commits from main. The publisher now retries only its own recorded page commit and leaves divergence for review. A disposable local remote verified that staged files, local dashboard edits and unrelated commits stay untouched.
+- **Hand back** — Pause Codex supervision before rearming another orchestrator. Leave detached work intact and reconcile the live queue, handoff and audit records first.
+
 ### D-1210-03 - `sm209tth` exported as the next family's Tiny two-head (Agent)
 
 - **What:** per D-1209-03 / D-1210-01, SM209 arm X2 seed a (master sha256 `ec767ed6...2bc33`; seed a had the lower

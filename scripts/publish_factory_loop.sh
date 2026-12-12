@@ -28,28 +28,42 @@ cycle() {
   [ -e .git/index.lock ] && { log "skip: .git/index.lock exists"; return; }
   [ -n "$(git diff --cached --name-only)" ] && { log "skip: staged changes from someone else"; return; }
   [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || { log "skip: not on main"; return; }
-  # a commit left by an earlier failed push: retry it first (otherwise "no material change" returns before any push)
-  ahead=$(git rev-list --count '@{u}..HEAD' 2>/dev/null || echo 0)
-  if [ "${ahead:-0}" -gt 0 ]; then
-    if git push -q >> "$LOG" 2>&1; then log "pushed $ahead waiting commit(s)"
-    elif git pull -q --rebase --autostash >> "$LOG" 2>&1 && git push -q >> "$LOG" 2>&1; then log "pushed $ahead waiting commit(s) after rebase"
-    else log "push of $ahead waiting commit(s) failed (will retry next cycle)"; git rebase --abort >> "$LOG" 2>&1; fi
+  # Never push somebody else's pending work or rebase a shared checkout.
+  local base tip
+  base=$(git rev-parse --verify '@{u}') || return
+  tip=$(git rev-parse --verify HEAD) || return
+  if [ "$base" != "$tip" ]; then
+    if [ "$(cat "$LOGDIR/pending" 2>/dev/null)" = "$tip" ] && [ "$(git rev-parse "$tip^")" = "$base" ]; then
+      push_page "$tip"
+    else
+      log "skip: main and upstream differ, review needed"
+    fi
+    return
   fi
+  git diff --quiet -- "$FILE" || { log "skip: local edits to $FILE"; return; }
   out=$("$PY" scripts/publish_factory_page.py 2>&1); rc=$?
   if [ $rc -eq 3 ]; then log "no material change"; return; fi
   if [ $rc -ne 0 ]; then log "publisher failed (rc $rc): $(echo "$out" | tail -n 3 | tr '\n' ' ')"; return; fi
   summary=$(echo "$out" | sed -n 's/^SUMMARY //p' | tail -n 1)
-  [ -e .git/index.lock ] && { log "skip commit: .git/index.lock appeared"; return; }
-  git add "$FILE" || { log "git add failed"; return; }
-  msg=$(printf 'Pages: factory status %s\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n' "$summary")
+  [ -e .git/index.lock ] && { log "skip commit: .git/index.lock appeared, review generated file"; return; }
+  msg=$(printf 'Pages: factory status %s\n\nCo-Authored-By: Codex <noreply@openai.com>\n' "$summary")
   if git -c user.name="Jonathan Schoreels" -c user.email="jonathan.schoreels@gmail.com" commit -q -m "$msg" -- "$FILE" >> "$LOG" 2>&1; then
     log "committed: $summary"
   else
-    log "commit failed or nothing to commit"; git reset -q -- "$FILE"; return
+    log "commit failed or nothing to commit, review generated file"; return
   fi
-  if git push -q >> "$LOG" 2>&1; then log "pushed"
-  elif git pull -q --rebase --autostash >> "$LOG" 2>&1 && git push -q >> "$LOG" 2>&1; then log "pushed after rebase"
-  else log "push failed (will retry next cycle)"; git rebase --abort >> "$LOG" 2>&1; fi
+  tip=$(git rev-parse --verify HEAD) || return
+  if [ "$(git rev-parse "$tip^")" != "$base" ] || [ "$(git diff --name-only "$base" "$tip")" != "$FILE" ]; then
+    log "skip push: main changed during cycle, review needed"
+    return
+  fi
+  echo "$tip" > "$LOGDIR/pending"
+  push_page "$tip"
+}
+
+push_page() {
+  if git push -q origin "$1:refs/heads/main" >> "$LOG" 2>&1; then log "pushed $1"
+  else log "push failed (will retry next cycle)"; fi
 }
 
 # Sleep until INTERVAL has passed or the queue marker is newer than the start of the last cycle.

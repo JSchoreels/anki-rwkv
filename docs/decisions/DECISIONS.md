@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-12
 
+- **You** - Codex took over factory supervision and audits during SM221. Claude paused its hourly check and completion waiter. Training and donation processing continued. The dashboard publisher now leaves unrelated local commits alone.
+
 - **Agent** - Small recall-weighted seed check (SM220): NO GO by the pre-registered rule (seed 2026 decisive -0.0176%,
   short of -0.02%; 732 set -0.026% on both seeds). Real but small gain; kept the rule, no export. Not a stopping-rule go.
 
