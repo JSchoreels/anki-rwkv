@@ -1,0 +1,40 @@
+[sm221 12-12 11:04:29] launch (DRYRUN=0, BUDGET_TOTAL=570)
+{"folders": {"sm221-ctlcheck": {"arm": "ctlcheck", "pass": 1, "kappa": null, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm221-ctlcheck/start/master.pth"}, "sm221-rk0-p1": {"arm": "rk0", "pass": 1, "kappa": 0.0, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm221-rk0-p1/start/master.pth"}}, "ok": true, "problems": [], "warnings": []}
+[sm221 12-12 11:04:30] commit 5efb745c, run trees cd220759 / 5bacb654 / 7b7a86c7, GPU minutes so far 0, budget 570
+[sm221 12-12 11:04:31] ticket: trainer smoke of sm221-rk0-p1 (2 users, scratch copy, checks instant_recall_kappa in result.json) (expected 8 min)
+[sm221 12-12 11:04:41] exit 0: trainer smoke of sm221-rk0-p1 (2 users, scratch copy, checks instant_recall_kappa in result.json)
+[sm221 12-12 11:04:41] trainer smoke sm221-rk0-p1: {"smoke": "sm221-rk0-p1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "instant_recall_kappa_recorded": 0.0, "instant_recall_kappa_option": 0.0, "curve_loss_weight": 0.0, "error": null, "seconds": 9.3, "ok": true}
+[sm221 12-12 11:04:42] train: sm221-ctlcheck in C:/Users/jonat/workspace/wt/sm221-run (session inputs, expected ~15 min, until users-00400)
+[sm221 12-12 11:13:14] snapshot stop of sm221-ctlcheck (reached users-00400)
+[sm221 12-12 11:13:44] exit 1: train sm221-ctlcheck
+{"g1_ok": true, "problems": []}
+[sm221 12-12 11:13:46] control reproduction (G1, wt/sm221-run default path vs SM204 arm I pass 1 at 400 users): pass
+[sm221 12-12 11:13:46] ticket: GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps) (expected 20 min)
+[sm221 12-12 11:14:22] exit 0: GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps)
+[sm221 12-12 11:14:22] smoke: [sm221 12-12 11:14:22] exit 0: GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps)
+[sm221 12-12 11:14:23] train: sm221-rk0-p1 in C:/Users/jonat/workspace/wt/sm221-run (session inputs, expected ~165 min)
+[sm221 12-12 13:48:34] exit 0: train sm221-rk0-p1
+[sm221 12-12 13:48:35] sm221-rk0-p1 complete: 581,942,724 reviews, 153.9 min, 63,035 reviews/s, peak allocated 4,223 MiB, update offset end 927276, instant_recall_kappa 0.0
+[sm221-prepare] p2 C:\Users\jonat\workspace\wt\sm221-run\artifacts\small-model\sm221-rk0-p2: 8,000 users, 581,942,724 reviews, from sm221-rk0-p1 master 2930f7142a8b, update offset 927276, lr_resume {"total_reviews": 1163885448, "reviews_offset": 581942724}
+{"folders": {"sm221-ctlcheck": {"arm": "ctlcheck", "pass": 1, "kappa": null, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm221-ctlcheck/start/master.pth"}, "sm221-rk0-p1": {"arm": "rk0", "pass": 1, "kappa": 0.0, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm221-rk0-p1/start/master.pth"}, "sm221-rk0-p2": {"arm": "rk0", "pass": 2, "kappa": 0.0, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm221-rk0-p1/expertium/E89-F65e-F77a/master.pth"}}, "ok": true, "problems": [], "warnings": []}
+[sm221 12-12 13:48:36] train: sm221-rk0-p2 in C:/Users/jonat/workspace/wt/sm221-run (session inputs, expected ~165 min)
+[sm221 12-12 16:18:16] exit 0: train sm221-rk0-p2
+[sm221 12-12 16:18:16] sm221-rk0-p2 complete: 581,942,724 reviews, 149.3 min, 64,978 reviews/s, peak allocated 4,225 MiB, update offset end 949354, instant_recall_kappa 0.0
+[sm221 12-12 16:18:16] ticket: train sm221-rk0x (extra pass: SM197's Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026) (expected 60 min)
+[sm221 12-12 17:04:18] exit 0: train sm221-rk0x (extra pass: SM197's Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026)
+[sm221 12-12 17:04:18] sm221-rk0x complete: {"status": "complete", "users": 5500, "steps": 2750, "reviews": 222996818, "training_seconds": 2753.9, "reviews_per_second": 80976, "peak_allocated_mib": 7755}
+[sm221 12-12 17:04:19] ticket: scoring rk0x at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min)
+[sm221 12-12 17:14:40] exit 0: scoring rk0x at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm221 12-12 17:14:41] rk0x w8+s8hx8 (732): 723 users scored (target 723)
+[sm221 12-12 17:14:41] ticket: scoring rk0x at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm221 12-12 17:29:13] exit 0: scoring rk0x at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm221 12-12 17:29:13] rk0x w8+s8hx8 (decisive): 761 users scored (target 761)
+[sm221 12-12 17:29:13] ticket: scoring rk0x at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8 (expected 20 min)
+[sm221 12-12 17:43:02] exit 0: scoring rk0x at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8
+[sm221 12-12 17:43:02] rk0x w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm221 12-12 17:43:03] ticket: scoring rk0 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min)
+[sm221 12-12 17:53:07] exit 0: scoring rk0 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm221 12-12 17:53:08] rk0 w8+s8hx8 (732): 723 users scored (target 723)
+[sm221 12-12 17:53:39] report exit 0 (0 decided, 2 pending): verdict NO GO (grade distribution worse than the guard vs sm204tio); ensemble -0.1490% [-0.1628, -0.1366]; counts None
+[sm221 12-12 17:53:39] GPU minutes used: 408
+[sm221 12-12 17:53:39] SM221 DONE
