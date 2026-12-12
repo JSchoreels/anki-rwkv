@@ -1,0 +1,165 @@
+[sm217 12-10 20:22:53] launch (DRYRUN=0, BUDGET_TOTAL=720)
+[sm217 12-10 20:22:54] commit ff969c1d, run trees cd220759 / 7b7a86c7, GPU minutes so far 0, budget 720
+[sm217 12-10 20:22:54] ticket: GPU smoke (K 0 extra passes on the longest gate user, two-head and Instant-Only; scorer + dump reproduce the shipped Tiny T24 rows and SM214's dumps) (expected 20 min)
+[sm217 12-10 20:24:01] exit 0: GPU smoke (K 0 extra passes on the longest gate user, two-head and Instant-Only; scorer + dump reproduce the shipped Tiny T24 rows and SM214's dumps)
+[sm217 12-10 20:24:01] smoke: [sm217 12-10 20:24:01] exit 0: GPU smoke (K 0 extra passes on the longest gate user, two-head and Instant-Only; scorer + dump reproduce the shipped Tiny T24 rows and SM214's dumps)
+[sm217 12-10 20:24:01] ticket: scoring tk2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8 (expected 20 min)
+[sm217 12-10 20:37:47] exit 0: scoring tk2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8
+[sm217 12-10 20:37:48] tk2 w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm217 12-10 20:37:48] ticket: train sm217-tk0 (extra pass: SM197's Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2025) (expected 60 min)
+[sm217 12-10 21:23:26] exit 0: train sm217-tk0 (extra pass: SM197's Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)
+[sm217 12-10 21:23:27] sm217-tk0 complete: {"status": "complete", "users": 5500, "steps": 2750, "reviews": 222527100, "training_seconds": 2733.2, "reviews_per_second": 81415, "peak_allocated_mib": 7718}
+[sm217 12-10 21:23:27] ticket: scoring tk0 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min)
+[sm217 12-10 21:33:49] exit 0: scoring tk0 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm217 12-10 21:33:49] tk0 w8+s8hx8 (732): 723 users scored (target 723)
+[sm217 12-10 21:33:49] ticket: scoring tk0 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm217 12-10 21:48:25] exit 0: scoring tk0 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm217 12-10 21:48:25] tk0 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-10 21:48:25] ticket: scoring tk0 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 22 min)
+[sm217 12-10 21:48:59] exit 0: scoring tk0 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm217 12-10 21:48:59] tk0 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-10 21:48:59] tk0 w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm217 12-10 21:48:59] ticket: scoring tk0 at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8 (expected 20 min)
+[sm217 12-10 22:02:26] exit 0: scoring tk0 at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8
+[sm217 12-10 22:02:26] tk0 w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm217 12-10 22:02:27] ticket: train sm217-thc (extra pass: SM209 X2's recipe, loss both, curve weight 2, kappa 1, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2025) (expected 60 min)
+[sm217 12-10 22:48:26] exit 0: train sm217-thc (extra pass: SM209 X2's recipe, loss both, curve weight 2, kappa 1, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)
+[sm217 12-10 22:48:26] sm217-thc complete: {"status": "complete", "users": 5500, "steps": 2750, "reviews": 222527100, "training_seconds": 2754.3, "reviews_per_second": 80791, "peak_allocated_mib": 8066}
+[sm217 12-10 22:48:26] ticket: scoring thc at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min)
+[sm217 12-10 22:58:45] exit 0: scoring thc at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm217 12-10 22:58:45] thc w8+s8hx8 (732): 723 users scored (target 723)
+[sm217 12-10 22:58:46] ticket: scoring thc at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm217 12-10 23:12:45] exit 0: scoring thc at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm217 12-10 23:12:45] thc w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-10 23:12:45] ticket: scoring thc at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 22 min)
+[sm217 12-10 23:13:16] exit 0: scoring thc at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm217 12-10 23:13:16] thc w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-10 23:13:16] thc w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm217 12-10 23:13:17] ticket: scoring thc at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8 (expected 20 min)
+[sm217 12-10 23:27:02] exit 0: scoring thc at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8
+[sm217 12-10 23:27:02] thc w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm217 12-10 23:27:03] ticket: train sm217-thk2 (extra pass: SM209 X2's recipe, loss both, curve weight 2, kappa 0.2, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2025) (expected 60 min)
+[sm217 12-11 00:12:32] exit 0: train sm217-thk2 (extra pass: SM209 X2's recipe, loss both, curve weight 2, kappa 0.2, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)
+[sm217 12-11 00:12:32] sm217-thk2 complete: {"status": "complete", "users": 5500, "steps": 2750, "reviews": 222527100, "training_seconds": 2724.6, "reviews_per_second": 81673, "peak_allocated_mib": 8071}
+[sm217 12-11 00:12:33] ticket: scoring thk2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min)
+[sm217 12-11 00:22:27] exit 0: scoring thk2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm217 12-11 00:22:27] thk2 w8+s8hx8 (732): 723 users scored (target 723)
+[sm217 12-11 00:22:27] ticket: scoring thk2 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm217 12-11 00:36:33] exit 0: scoring thk2 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm217 12-11 00:36:33] thk2 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-11 00:36:34] ticket: scoring thk2 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 22 min)
+[sm217 12-11 00:37:08] exit 0: scoring thk2 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm217 12-11 00:37:08] thk2 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-11 00:37:08] thk2 w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm217 12-11 00:37:09] ticket: scoring thk2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8 (expected 20 min)
+[sm217 12-11 00:50:49] exit 0: scoring thk2 at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8
+[sm217 12-11 00:50:50] thk2 w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm217 12-11 00:50:50] ticket: train sm217-thk0 (extra pass: SM209 X2's recipe, loss both, curve weight 2, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2025) (expected 60 min)
+[sm217 12-11 01:36:49] exit 0: train sm217-thk0 (extra pass: SM209 X2's recipe, loss both, curve weight 2, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2025)
+[sm217 12-11 01:36:49] sm217-thk0 complete: {"status": "complete", "users": 5500, "steps": 2750, "reviews": 222527100, "training_seconds": 2750.1, "reviews_per_second": 80915, "peak_allocated_mib": 8071}
+[sm217 12-11 01:36:50] ticket: scoring thk0 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min)
+[sm217 12-11 01:46:45] exit 0: scoring thk0 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm217 12-11 01:46:46] thk0 w8+s8hx8 (732): 723 users scored (target 723)
+[sm217 12-11 01:46:46] ticket: scoring thk0 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm217 12-11 02:01:11] exit 0: scoring thk0 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm217 12-11 02:01:11] thk0 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-11 02:01:11] ticket: scoring thk0 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 22 min)
+[sm217 12-11 02:01:44] exit 0: scoring thk0 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm217 12-11 02:01:44] thk0 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-11 02:01:44] thk0 w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm217 12-11 02:01:45] ticket: scoring thk0 at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8 (expected 20 min)
+[sm217 12-11 02:15:23] exit 0: scoring thk0 at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8
+[sm217 12-11 02:15:23] thk0 w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm217 12-11 02:17:27] SM217 seed a scored: PICK=tk0,thk2 (PICK=tk0,thk2 {"sm204tio + sm209tth": 0.0, "sm204tio + thk2": -0.0039, "sm204tio + thk0": -0.0062, "tk2 + sm209tth": -0.0237, "tk2 + thk2": -0.0256, "tk2 + thk0": -0.0273, "tk0 + sm209tth": -0.0299, "tk0 + thk2": -0.0339, "tk0 + thk0": -0.0312})
+[sm217 12-11 02:17:27] ticket: train sm217-tk0b (extra pass: SM197's Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026) (expected 60 min)
+[sm217 12-11 03:02:52] exit 0: train sm217-tk0b (extra pass: SM197's Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026)
+[sm217 12-11 03:02:53] sm217-tk0b complete: {"status": "complete", "users": 5500, "steps": 2750, "reviews": 222996818, "training_seconds": 2720.4, "reviews_per_second": 81972, "peak_allocated_mib": 7755}
+[sm217 12-11 03:02:53] ticket: scoring tk0b at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min)
+[sm217 12-11 03:13:03] exit 0: scoring tk0b at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm217 12-11 03:13:04] tk0b w8+s8hx8 (732): 723 users scored (target 723)
+[sm217 12-11 03:13:04] ticket: scoring tk0b at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm217 12-11 03:26:56] exit 0: scoring tk0b at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm217 12-11 03:26:56] tk0b w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-11 03:26:56] ticket: scoring tk0b at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 22 min)
+[sm217 12-11 03:27:26] exit 0: scoring tk0b at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm217 12-11 03:27:26] tk0b w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-11 03:27:26] tk0b w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm217 12-11 03:27:26] ticket: scoring tk0b at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8 (expected 20 min)
+[sm217 12-12 00:08:59] launch (DRYRUN=0, BUDGET_TOTAL=720)
+[sm217 12-12 00:09:00] commit 22e7577f, run trees cd220759 / 7b7a86c7, GPU minutes so far 422, budget 720
+[sm217 12-12 00:09:00] sm217-tk0 already complete
+[sm217 12-12 00:09:01] ticket: scoring tk0 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm217 12-12 00:09:41] exit 0: scoring tk0 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm217 12-12 00:09:41] tk0 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-12 00:09:42] tk0 w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm217 12-12 00:09:42] sm217-thc already complete
+[sm217 12-12 00:09:43] ticket: scoring thc at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm217 12-12 00:10:16] exit 0: scoring thc at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm217 12-12 00:10:17] thc w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-12 00:10:17] thc w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm217 12-12 00:10:17] sm217-thk2 already complete
+[sm217 12-12 00:10:18] ticket: scoring thk2 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm217 12-12 00:10:51] exit 0: scoring thk2 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm217 12-12 00:10:51] thk2 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-12 00:10:51] thk2 w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm217 12-12 00:10:52] sm217-thk0 already complete
+[sm217 12-12 00:10:52] ticket: scoring thk0 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm217 12-12 00:11:23] exit 0: scoring thk0 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm217 12-12 00:11:23] thk0 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-12 00:11:24] thk0 w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm217 12-12 00:13:35] SM217 seed a scored: PICK=tk0,thk2 (PICK=tk0,thk2 {"sm204tio + sm209tth": 0.0, "sm204tio + thk2": -0.0039, "sm204tio + thk0": -0.0062, "tk2 + sm209tth": -0.0237, "tk2 + thk2": -0.0256, "tk2 + thk0": -0.0273, "tk0 + sm209tth": -0.0299, "tk0 + thk2": -0.0339, "tk0 + thk0": -0.0312})
+[sm217 12-12 00:13:35] sm217-tk0b already complete
+[sm217 12-12 00:13:36] ticket: scoring tk0b at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm217 12-12 00:14:14] exit 0: scoring tk0b at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm217 12-12 00:14:14] tk0b w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-12 00:14:14] tk0b w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm217 12-12 00:14:14] ticket: scoring tk0b at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8 (expected 20 min)
+[sm217 12-12 00:30:53] exit 0: scoring tk0b at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8
+[sm217 12-12 00:30:54] tk0b w8+lr2.16.4q8x8 (732): 722 users scored (target 723)
+[sm217 12-12 00:30:55] ticket: scoring tk0b at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 2, cap 0.92 (expected 20 min)
+[sm217 12-12 00:31:30] exit 0: scoring tk0b at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 2, cap 0.92
+[sm217 12-12 00:31:30] tk0b w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm217 12-12 00:31:31] ticket: train sm217-thk2b (extra pass: SM209 X2's recipe, loss both, curve weight 2, kappa 0.2, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026) (expected 60 min)
+[sm217 12-12 01:18:40] exit 0: train sm217-thk2b (extra pass: SM209 X2's recipe, loss both, curve weight 2, kappa 0.2, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026)
+[sm217 12-12 01:18:40] sm217-thk2b complete: {"status": "complete", "users": 5500, "steps": 2750, "reviews": 222996818, "training_seconds": 2825.0, "reviews_per_second": 78937, "peak_allocated_mib": 8103}
+[sm217 12-12 01:18:40] ticket: scoring thk2b at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min)
+[sm217 12-12 01:28:56] exit 0: scoring thk2b at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm217 12-12 01:28:56] thk2b w8+s8hx8 (732): 723 users scored (target 723)
+[sm217 12-12 01:28:57] ticket: scoring thk2b at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm217 12-12 01:44:23] exit 0: scoring thk2b at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm217 12-12 01:44:23] thk2b w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-12 01:44:24] ticket: scoring thk2b at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 22 min)
+[sm217 12-12 01:44:59] exit 0: scoring thk2b at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm217 12-12 01:44:59] thk2b w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-12 01:44:59] thk2b w8+s8hx8 (decisive): no progress in the last pass, 761 users; moving on
+[sm217 12-12 01:45:00] ticket: scoring thk2b at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8 (expected 20 min)
+[sm217 12-12 01:59:50] exit 0: scoring thk2b at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8
+[sm217 12-12 01:59:50] thk2b w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm217 12-12 01:59:50] Small part: run (GPU minutes used 531)
+[sm217 12-12 01:59:51] ticket: train sm217-sk0 (extra pass: SM197's Instant-Only recipe, loss instant, kappa 0, w64, session inputs, 5,000 gate users, max 40960 reviews, seed 2025) (expected 80 min)
+[sm217 12-12 03:05:01] exit 0: train sm217-sk0 (extra pass: SM197's Instant-Only recipe, loss instant, kappa 0, w64, session inputs, 5,000 gate users, max 40960 reviews, seed 2025)
+[sm217 12-12 03:05:01] sm217-sk0 complete: {"status": "complete", "users": 5500, "steps": 2750, "reviews": 150546886, "training_seconds": 3905.2, "reviews_per_second": 38550, "peak_allocated_mib": 7942}
+[sm217 12-12 03:05:01] ticket: scoring sk0 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 20 min)
+[sm217 12-12 03:16:28] exit 0: scoring sk0 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm217 12-12 03:16:28] sk0 w8+s8hx8 (732): 722 users scored (target 723)
+[sm217 12-12 03:16:28] ticket: scoring sk0 at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 20 min)
+[sm217 12-12 03:16:58] exit 0: scoring sk0 at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92
+[sm217 12-12 03:16:58] sk0 w8+s8hx8 (732): 723 users scored (target 723)
+[sm217 12-12 03:16:59] ticket: scoring sk0 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 25 min)
+[sm217 12-12 03:33:06] exit 0: scoring sk0 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm217 12-12 03:33:06] sk0 w8+s8hx8 (decisive): 760 users scored (target 765)
+[sm217 12-12 03:33:07] ticket: scoring sk0 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 25 min)
+[sm217 12-12 03:33:47] exit 0: scoring sk0 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm217 12-12 03:33:47] sk0 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-12 03:33:48] ticket: scoring sk0 at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92 (expected 25 min)
+[sm217 12-12 03:34:18] exit 0: scoring sk0 at w8+s8hx8 (session inputs) on the decisive set, pass 3, cap 0.92
+[sm217 12-12 03:34:18] sk0 w8+s8hx8 (decisive): 761 users scored (target 765)
+[sm217 12-12 03:34:19] ticket: scoring sk0 at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 25 min)
+[sm217 12-12 03:50:09] exit 0: scoring sk0 at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm217 12-12 03:50:09] sk0 w8+lr2.16.4q6x8 (732): 722 users scored (target 723)
+[sm217 12-12 03:50:10] ticket: scoring sk0 at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 25 min)
+[sm217 12-12 03:50:43] exit 0: scoring sk0 at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92
+[sm217 12-12 03:50:43] sk0 w8+lr2.16.4q6x8 (732): 723 users scored (target 723)
+[sm217 12-12 03:53:31] report exit 0 (0 decided, 2 pending): verdict GO (seed-checked); pick tk0 + thk2; counts False 
+[sm217 12-12 03:53:31] GPU minutes used: 642
+[sm217 12-12 03:53:31] SM217 DONE
