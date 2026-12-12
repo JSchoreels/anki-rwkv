@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-12
 
+- **Agent** - Recall-only Tiny cool-down (SM221) is a NO GO. The ensemble reduced Instant LogLoss by 0.1490%, but both grade losses exceeded their limits. Keep the SM217 pair at 0.68, skip a second seed and export, and exclude this result from the stopping-rule count.
+
 - **You** - Codex took over factory supervision and audits during SM221. Claude paused its hourly check and completion waiter. Training and donation processing continued. The dashboard publisher now leaves unrelated local commits alone.
 
 - **Agent** - Small recall-weighted seed check (SM220): NO GO by the pre-registered rule (seed 2026 decisive -0.0176%,

@@ -13,6 +13,13 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1212-03 - Close the recall-only Tiny cool-down (SM221, Agent)
+
+- **Decision** — NO GO under the [registered rule](https://github.com/JSchoreels/anki-rwkv/blob/014d2727355a19ea7c69f68ac87aab9100ced08d/artifacts/small-model/sm221/design.md). Keep the Tiny pair from SM217 with Instant-Only weight 0.68 for the next family. No second seed, export, fork change or qualifying GO for D-1207-01.
+- **Evidence** — The [SM221 report](https://github.com/JSchoreels/anki-rwkv/blob/9a8357abcce3fe89ecb0017e41f9dc8457fa2ea8/artifacts/small-model/sm221/sm221-result.md) covers all eligible users. Instant LogLoss vs sm217tio fell by 0.1796% on 732 REF, 0.1860% on decisive REF and 0.1762% on 732 T24. The T24 pair with sm217tth gained 0.1490% (change −0.1628% to −0.1366% at 95% confidence, 723 users). Curve was outside this Instant-Only test.
+- **Reason** — On 732 REF vs sm204tio, four-grade cross-entropy rose 64.0993% (limit 0.5%) and its grade-given-recall component rose 133.5361% (limit 1%). This component was already up 135.5544% before the extra pass. The pass changed recall LogLoss by +0.0019% [−0.0031%, +0.0067%] vs the same model before the pass. It did not resolve the trade-off.
+- **Scope** — Close this full recall-only recipe. Reopening requires a new approved design. Keep the original thresholds and the current Anki defaults.
+
 ### D-1212-01 - Factory supervision and audits transferred to Codex (You)
 
 - **Decision** — Keep one active orchestrator. Claude confirmed it stopped its hourly check and SM221 completion waiter. Codex follows the same detached run, with a five-minute check for completions and an hourly service check. The queue, run budget, experiment gates and donation watcher are unchanged.

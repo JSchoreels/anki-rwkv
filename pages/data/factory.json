@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-12T17:53:36+01:00",
- "updated": "2026-12-12 17:53",
- "material": "3ebab00074518cf7",
- "summary": "idle, finished 002601",
+ "generated_at": "2026-12-12T17:59:54+01:00",
+ "updated": "2026-12-12 17:59",
+ "material": "7c06dbbb735c053d",
+ "summary": "idle",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -747,12 +747,11 @@
   {
    "id": "SM221",
    "what": "Recall-only cool-down for the Tiny Instant-Only (SM221): the whole Tiny Instant-Only cool-down (1.16 billion reviews) trained on the remembered-or-forgot loss only, then the shipped extra pass on top, judged against sm217tio and in the shipped Tiny ensemble",
-   "when": "Started 11:04 Sat 12-12; about 19:30 to 20:00 (cap 570 GPU minutes)",
+   "when": "Ran 11:04 to 17:53 Sat 12-12 (408.5 GPU minutes). NO GO on grade prediction.",
    "decides": "Whether training the whole cool-down on recall only adds to the gain the extra pass already gave (SM217); a go needs a second seed before export",
-   "state": "partial",
+   "state": "done",
    "started_at": "2026-12-12T11:04+01:00",
-   "ended": "17:53",
-   "ended_at": "2026-12-12T17:53:07+01:00"
+   "ended_at": "2026-12-12T17:53+01:00"
   },
   {
    "id": "SM220",
@@ -4572,6 +4571,68 @@
   }
  ],
  "results": [
+  {
+   "date": "12-12",
+   "kind": "gpu",
+   "id": "SM221",
+   "track": "accuracy",
+   "name": "Recall-only cool-down for the Tiny Instant-Only (SM221)",
+   "eval": "732 set at REF and T24 (723 users), decisive REF (761 users), paired user bootstrap with 2,000 draws",
+   "fork": "Keep the SM217 Tiny pair at weight 0.68 in the next family. No export.",
+   "takeaway": "<strong>NO GO.</strong> The Tiny ensemble reduced recall LogLoss by 0.1490%, but both grade losses exceeded their limits before and after the extra pass. Skip the second seed.",
+   "inputs": "show-time",
+   "started_at": "2026-12-12T11:04+01:00",
+   "ended_at": "2026-12-12T17:53+01:00",
+   "gpu_minutes": 408.5,
+   "detail": {
+    "verdict": "The recall-only cool-down fails both grade checks. It does not count towards the exploration stopping rule. Branch sm221, report 9a8357ab.",
+    "table": {
+     "head": [
+      "Instant comparison",
+      "Users",
+      "LogLoss change",
+      "95% CI"
+     ],
+     "rows": [
+      [
+       "Tiny vs sm217tio on 732 REF",
+       "723",
+       "-0.1796%",
+       "[-0.1978%, -0.1638%]"
+      ],
+      [
+       "Tiny vs sm217tio on decisive REF",
+       "761",
+       "-0.1860%",
+       "[-0.2044%, -0.1686%]"
+      ],
+      [
+       "Tiny vs sm217tio on 732 T24",
+       "723",
+       "-0.1762%",
+       "[-0.1947%, -0.1594%]"
+      ],
+      [
+       "T24 pair vs SM217 at 0.68",
+       "723",
+       "-0.1490%",
+       "[-0.1628%, -0.1366%]"
+      ],
+      [
+       "Extra pass vs no extra pass on 732 REF",
+       "723",
+       "+0.0019%",
+       "[-0.0031%, +0.0067%]"
+      ]
+     ]
+    },
+    "notes": [
+     "Against sm204tio on 732 REF, four-grade cross-entropy rose 64.0993% (limit 0.5%) and the grade loss given successful recall rose 133.5361% (limit 1%).",
+     "The extra pass had no clear effect on recall. The best grid weights were 0.75 for the new pair and 0.70 for SM217. The comparison used the fixed 0.68 weight.",
+     "The two cool-down passes ran at 63,035 and 64,978 reviews/s. The extra pass ran at 80,976 reviews/s. Curve was outside this Instant-Only experiment."
+    ]
+   }
+  },
   {
    "date": "12-12",
    "kind": "gpu",

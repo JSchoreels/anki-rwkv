@@ -47,6 +47,12 @@ Start with the current reports below. This file keeps the track list and decisio
 - B01 keeps the existing absolute 0.001 quality and repeated-control stability gates. R01 uses a ≤1% measured regression ceiling versus the previous accepted run, with ≤2% versus the fixed original baseline preferred; speed gates are 2% for exact update/weight/input/score parity and 5% otherwise, with timing spread descriptive under the exact gate; uncertainty is reported separately, and faster quality-regressing options remain separate opt-in fastmode.
 - Preserve raw results, failed/inconclusive attempts and process-start source provenance. A completed run is not automatically validated.
 
+## Tiny recall-only cool-down (SM221, 2026-12-12)
+
+- **SM221 / SM221-REPEAT** — NO GO. The [measured comparison](https://github.com/JSchoreels/anki-rwkv/blob/9a8357abcce3fe89ecb0017e41f9dc8457fa2ea8/artifacts/small-model/sm221/sm221-result.md) passed all three recall tests against sm217tio. With sm217tth fixed, the T24 ensemble at 0.68 reduced Instant LogLoss by 0.1490% on 723 users. Curve — (Instant-Only). Both grade guards failed against sm204tio (D-1212-03). Close this recipe and omit the conditional second seed. No export.
+- **Training** — Two passes with K = 0 on the same 8,000 users as the SM204 control, seed 2025, float32 masters, one 32,768-review chunk per batch. Each pass had 581,942,724 review presentations, 505,739,554 Instant labels and 22,078 updates. Passes took 9,232.1 and 8,956.0 training seconds at 63,035 and 64,978 reviews/s (0.9672× and 0.9970× the matched SM204 rates). Both started on clean revision `5bacb65424d4a5b2c7995c5e2138ad1836fb797c`.
+- **Extra pass** — The [matched SM217 recipe](https://github.com/JSchoreels/anki-rwkv/blob/9a8357abcce3fe89ecb0017e41f9dc8457fa2ea8/artifacts/small-model/sm221/gpu/train-sm221-rk0x-result.json) used revision `7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090`, seed 2026, 5,500 users and 2,750 updates. It took 2,753.9 training seconds at 80,976 reviews/s (0.9878× the SM217 rate), with a peak of 7,755 MiB. The [GPU ledger](https://github.com/JSchoreels/anki-rwkv/blob/9a8357abcce3fe89ecb0017e41f9dc8457fa2ea8/artifacts/small-model/sm221/gpu/gpu-minutes.jsonl) totals 408.5 minutes including checks and scoring. These accuracy jobs provide descriptive rates only.
+
 <!-- optimization-tracks:start -->
 ## Optimization tracks
 
