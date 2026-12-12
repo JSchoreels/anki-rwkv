@@ -1,0 +1,82 @@
+{
+ "key": "sm217tth",
+ "model": "the six-layer Tiny two-head model with session inputs, session-aware teacher, a curve-weighted extra pass and a recall-weighted extra pass at K 0.2 (SM209 arm X2, SM217 thk2 seed 2026)",
+ "head_dir": "artifacts/small-model/sm219-sm217tth-head",
+ "master": "C:\\Users\\jonat\\workspace\\wt\\sm217\\work\\sm217-train\\sm217-thk2b\\master.pth",
+ "master_sha256": "33f946e2c2b4982826d941223ca5706f7577de57f5550e8b11ffff780343c4d6",
+ "trunk_equals_fork": "sm217tth/weights.f32.bin: 210 tensors, names and values bit for bit",
+ "fork_weights_sha256": "0257aaa30277f772ca57d9d6675b1f19cb6183e5a7362e3690b8d92b23903f7b",
+ "head_shapes": {
+  "time_mlps.0.hidden.weight": [
+   128,
+   346
+  ],
+  "time_mlps.0.hidden.bias": [
+   128
+  ],
+  "time_mlps.0.out.weight": [
+   64,
+   128
+  ],
+  "time_mlps.0.out.bias": [
+   64
+  ],
+  "time_head.format_version": [
+   1
+  ]
+ },
+ "head_files": {
+  "time_head.f32.bin": {
+   "bytes": 210866,
+   "sha256": "4f3028b8bc46fd2355db441d37caba91b0384aa8ae353a273992f273ee377019"
+  },
+  "time_head.int8.bin": {
+   "bytes": 54202,
+   "sha256": "9a87e56cd6a6cd030adebb842c0a117616a2cc074816ab36b2ffb2a7f65dea3d"
+  },
+  "time_head.json": {
+   "bytes": 4899,
+   "sha256": "ce7803274fdea5856f92292a17654964e57fb247f56c348f6810d71fe3c0a0ac"
+  }
+ },
+ "users": {
+  "900001": {
+   "time_rows": 1588,
+   "same_day": 329,
+   "later_day": 1259,
+   "first_500_rows": {
+    "time_rows": 233,
+    "same_day": 73,
+    "later_day": 160
+   }
+  },
+  "900002": {
+   "time_rows": 1406,
+   "same_day": 414,
+   "later_day": 992,
+   "first_500_rows": {
+    "time_rows": 228,
+    "same_day": 113,
+    "later_day": 115
+   }
+  }
+ },
+ "numpy_logit_selfcheck_max_abs": 3.5836831173696737e-06,
+ "fixture": {
+  "path": "rslib/src/rwkv/testdata/sm217tth-time-vectors.json.gz",
+  "bytes": 557360,
+  "sha256": "eb734dd6d0fb133574e1498a22faf84b052af3265d1efa29d80f5d60a725970d",
+  "rows": "those of sm217tth-vectors.json.gz (first 500 per user, with the session raw values)"
+ },
+ "int8_meaning": "int8 trunk + int8 head",
+ "rc": {
+  "folder": "rc-sm219/models/sm217tth",
+  "files": [
+   "time_head.f32.bin",
+   "time_head.int8.bin",
+   "time_head.json",
+   "testvectors/time_user_900001.npz",
+   "testvectors/time_user_900002.npz"
+  ]
+ }
+}
