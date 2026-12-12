@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-12
 
+- **Agent** - SM219 export done: fork main + next-family fa5418b45 (sm217tth + sm217tio, weight 0.68; old pair still
+  bundled). 489 rwkv tests pass in both builds; package parity f32/int8 <= 3.5e-6. Mac: pull + `just build`.
+
 - **Agent** - Tiny recall-weighted export prep (SM219): READY, all gates pass (vs shipped ensemble -0.036%, heads better).
   Export sm217tio + sm217tth (weight 0.68) to the fork's next-family Tiny, replacing sm204tio + sm209tth. Decisive
   re-check target changed after launch to the 761 users SM217 scored (same 4 users OOM for every Tiny model).
