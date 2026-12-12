@@ -1,0 +1,254 @@
+{
+ "p0": {
+  "sm195-run": {
+   "head": "7b7a86c7",
+   "clean": true,
+   "ok": true
+  },
+  "sm179-run": {
+   "head": "cd220759",
+   "clean": true,
+   "ok": true
+  },
+  "sm205sio": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm205-io-lo-p2\\expertium\\E89-F65e-F77a\\master.pth",
+   "sha256": "27311904cfaf1418a7d024848c8ae6c51036b72ead9544661691f0e0d9b19487",
+   "ok": true
+  },
+  "sm217-sk0": {
+   "path": "C:\\Users\\jonat\\workspace\\wt\\sm217\\work\\sm217-train\\sm217-sk0\\master.pth",
+   "sha256": "bc71ba0158a25a125917a25a14fd30b6c2934467c682964ea75f3495f4a7a705",
+   "ok": true
+  },
+  "sm216_wrapper": {
+   "here": "2c2a39878e5899f5cf87f1183e0fa5cd6002332fdafe869a1a2ee80b41edfae8",
+   "origin_sm216": "2c2a39878e5899f5cf87f1183e0fa5cd6002332fdafe869a1a2ee80b41edfae8",
+   "origin_sm217": "2c2a39878e5899f5cf87f1183e0fa5cd6002332fdafe869a1a2ee80b41edfae8",
+   "ok": true
+  },
+  "sm216_g1": {
+   "verdict": "bitwise",
+   "ok": true
+  },
+  "sm217_sk0_result": {
+   "status": "complete",
+   "seed": 2025,
+   "kappa": 0.0,
+   "commit": "7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090",
+   "dirty": false,
+   "base_sha256": "27311904cfaf1418a7d024848c8ae6c51036b72ead9544661691f0e0d9b19487",
+   "master_sha256": "bc71ba0158a25a125917a25a14fd30b6c2934467c682964ea75f3495f4a7a705",
+   "argv_minus_out_seed": [
+    "--arm",
+    "ctl",
+    "--arch",
+    "w64",
+    "--loss",
+    "instant",
+    "--source",
+    "user_id:0",
+    "--base",
+    "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm205-io-lo-p2/expertium/E89-F65e-F77a/master.pth",
+    "--max-reviews",
+    "40960",
+    "--workers",
+    "6",
+    "--memory-fraction",
+    "0.8",
+    "--log-every",
+    "100"
+   ],
+   "launcher_argv": [
+    "--arm",
+    "ctl",
+    "--arch",
+    "w64",
+    "--loss",
+    "instant",
+    "--source",
+    "user_id:0",
+    "--base",
+    "C:/Users/jonat/workspace/wt/sm179-run/artifacts/small-model/sm205-io-lo-p2/expertium/E89-F65e-F77a/master.pth",
+    "--max-reviews",
+    "40960",
+    "--workers",
+    "6",
+    "--memory-fraction",
+    "0.8",
+    "--log-every",
+    "100"
+   ],
+   "argv_equal": true,
+   "reviews_per_second": 38550,
+   "ok": true
+  },
+  "ok": true
+ },
+ "p4": {
+  "gate": 5000,
+  "set_732": 723,
+  "decisive": 765,
+  "gate_and_732": 0,
+  "gate_and_decisive": 0,
+  "gate_and_sealed": 0,
+  "732_and_sealed": 0,
+  "decisive_and_sealed": 0,
+  "smoke_and_sealed": 0,
+  "decisive_sha256": "3edad607634df5a54c89224ae50fca3687437a0a3018df7c22dd7f7b79ee7c5f",
+  "ok": true
+ },
+ "p3": {
+  "ok": true,
+  "seed_a_recomputed": {
+   "vs_shipped 732_ref": [
+    -0.0264,
+    [
+     -0.033,
+     -0.0204
+    ],
+    723
+   ],
+   "vs_shipped 732_f6": [
+    -0.0248,
+    [
+     -0.0317,
+     -0.0184
+    ],
+    723
+   ],
+   "vs_shipped decisive_ref": [
+    -0.0204,
+    [
+     -0.0263,
+     -0.0147
+    ],
+    761
+   ],
+   "vs_control 732_ref": [
+    -0.031,
+    [
+     -0.0357,
+     -0.0267
+    ],
+    723
+   ],
+   "vs_control 732_f6": [
+    -0.0306,
+    [
+     -0.0357,
+     -0.0259
+    ],
+    723
+   ],
+   "vs_control decisive_ref": [
+    -0.0289,
+    [
+     -0.0334,
+     -0.0246
+    ],
+    761
+   ]
+  },
+  "seed_a_verdict": "GO (one seed)",
+  "guards": {
+   "ce4_pct": 0.0666,
+   "grade_given_pass_pct": 0.1732,
+   "ok": true
+  },
+  "seed_b_path_on_sk0": "VALID",
+  "two_seed_mean_on_sk0_732_f6": true
+ },
+ "p2": {
+  "trainer_code_matches": true,
+  "gate_users": 5000,
+  "phase_b_same_set": true,
+  "phase_b_same_order": false,
+  "phase_a_overlap": 48,
+  "first_users_2026": [
+   1551,
+   5838,
+   8114,
+   4304,
+   1672
+  ],
+  "ok": true
+ },
+ "p1": {
+  "exits": [
+   0,
+   0
+  ],
+  "lines": [
+   {
+    "phase": "A",
+    "users": 1,
+    "steps": 0,
+    "ce": 0.13479,
+    "peak_allocated_mib": 0,
+    "lr": [
+     0.0015,
+     0.00025,
+     0.0
+    ]
+   },
+   {
+    "phase": "A",
+    "users": 2,
+    "steps": 1,
+    "ce": 0.19393,
+    "peak_allocated_mib": 0,
+    "lr": [
+     0.00075,
+     0.000125,
+     0.0
+    ]
+   },
+   {
+    "phase": "B",
+    "users": 3,
+    "steps": 1,
+    "ce": 0.13456,
+    "peak_allocated_mib": 0,
+    "lr": [
+     0.00075,
+     0.0001875,
+     0.00014
+    ]
+   },
+   {
+    "phase": "B",
+    "users": 4,
+    "steps": 2,
+    "ce": 0.19284,
+    "peak_allocated_mib": 0,
+    "lr": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "finite": true,
+  "master_differs": true,
+  "result_kappa": 0.0,
+  "result_seed": 2026,
+  "result_arch": "w64",
+  "ce4_bce_logged": [
+   0.6048242642915962,
+   0.16741940819545648
+  ],
+  "ok": true
+ },
+ "checks": {
+  "P0": true,
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true
+ },
+ "all_ok": true,
+ "seconds": 35,
+ "wrapper_sha256": {
+  "sm216_train.py": "2c2a39878e5899f5cf87f1183e0fa5cd6002332fdafe869a1a2ee80b41edfae8"
+ }
+}
