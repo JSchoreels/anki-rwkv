@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-12T03:58:01+01:00",
- "updated": "2026-12-12 03:58",
- "material": "ef760efe3b18efd4",
- "summary": "idle, finished 002562",
+ "generated_at": "2026-12-12T04:18:25+01:00",
+ "updated": "2026-12-12 04:18",
+ "material": "5ed9de7fdeb3fd2f",
+ "summary": "running 002566, finished 002565",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,7 +503,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Tiny recall-weighted export prep (SM219): the seed-2026 pair from SM217 (Instant-Only K 0 as sm217tio, two-head K 0.2 as sm217tth) gets refit answer-time heads, the recalibration check, a new ensemble weight (fitted 0.68) and curve and grade checks before replacing sm204tio and sm209tth in the fork",
+   "id": "SM219, ticket 002566",
+   "kind": "gpu-train",
+   "decides": "Whether the recall-weighted Tiny pair is ready to replace the next family&rsquo;s Tiny instant models in the fork",
+   "why": "",
+   "job": "Tiny recall-weighted export prep (SM219): the six-layer Tiny two-head model with session inputs, session-aware teacher, a curve-weighted extra pass and a recall-weighted extra pass at K 0.2 (SM209 arm X2, SM217 thk2 seed 2026): head training (1,991 users, first 400k reviews each, show-time + session inputs, same-day reviews included, head + explicit-only ablation)",
+   "linked": true,
+   "track": "small model",
+   "ticket": "002566-sm219",
+   "started": "04:17",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~05:47"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -674,6 +690,33 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002565-sm219",
+   "id": "SM219",
+   "what": "Tiny recall-weighted export prep (SM219): the six-layer Tiny two-head model with session inputs, session-aware teacher, a curve-weighted extra pass and a recall-weighted extra pass at K 0.2 (SM209 arm X2, SM217 thk2 seed 2026): smoke (head training on 4 users: 3 small + the longest cut at 400k, peak GPU memory; time scoring of 3 users; grade check of 2 users)",
+   "ended": "04:17",
+   "date": "12-12",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
+   "ticket": "002564-sm219",
+   "id": "SM219",
+   "what": "Tiny recall-weighted export prep (SM219): ensemble weight-fit data: SM160&#x27;s 100 training users, sm217tth + sm217tio (pinned masters), T24, per-review dump (pass 1, cap 0.8)",
+   "ended": "04:16",
+   "date": "12-12",
+   "exit": 0,
+   "ran": "0:03"
+  },
+  {
+   "ticket": "002563-sm219",
+   "id": "SM219",
+   "what": "Tiny recall-weighted export prep (SM219): GPU smoke R: SM217&#x27;s committed thk2b / tk0b REF rows of the frozen models reproduced on 3 users (session inputs, cap 0.8)",
+   "ended": "04:13",
+   "date": "12-12",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
    "ticket": "002562-sm217",
    "id": "SM217",
    "what": "Recall-weighted Tiny ensemble (SM217): scoring sk0 at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92",
@@ -699,33 +742,6 @@
    "date": "12-12",
    "exit": 0,
    "ran": "0:00"
-  },
-  {
-   "ticket": "002559-sm217",
-   "id": "SM217",
-   "what": "Recall-weighted Tiny ensemble (SM217): scoring sk0 at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92",
-   "ended": "03:33",
-   "date": "12-12",
-   "exit": 0,
-   "ran": "0:00"
-  },
-  {
-   "ticket": "002558-sm217",
-   "id": "SM217",
-   "what": "Recall-weighted Tiny ensemble (SM217): scoring sk0 at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
-   "ended": "03:33",
-   "date": "12-12",
-   "exit": 0,
-   "ran": "0:16"
-  },
-  {
-   "ticket": "002557-sm217",
-   "id": "SM217",
-   "what": "Recall-weighted Tiny ensemble (SM217): scoring sk0 at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92",
-   "ended": "03:16",
-   "date": "12-12",
-   "exit": 0,
-   "ran": "0:00"
   }
  ],
  "plan": [
@@ -743,6 +759,17 @@
    "exit": 0,
    "started": "20:27",
    "ended_at": "2026-12-06T21:05:11+01:00"
+  },
+  {
+   "id": "SM219",
+   "what": "Tiny recall-weighted export prep (SM219): the seed-2026 pair from SM217 (Instant-Only K 0 as sm217tio, two-head K 0.2 as sm217tth) gets refit answer-time heads, the recalibration check, a new ensemble weight (fitted 0.68) and curve and grade checks before replacing sm204tio and sm209tth in the fork",
+   "when": "Started 04:12 Sat 12-12; about 08:30 to 09:30 (cap 380 GPU minutes)",
+   "decides": "Whether the recall-weighted Tiny pair is ready to replace the next family&rsquo;s Tiny instant models in the fork",
+   "state": "running",
+   "started_at": "2026-12-12T04:12:31+01:00",
+   "started": "04:17",
+   "ticket": "002566-sm219",
+   "ends_at": "2026-12-12T05:42:31+01:00"
   },
   {
    "id": "SM217",
