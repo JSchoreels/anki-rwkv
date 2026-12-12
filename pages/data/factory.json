@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-12T08:49:12+01:00",
- "updated": "2026-12-12 08:49",
- "material": "d185187b97249f9c",
- "summary": "running 002585, finished 002584",
+ "generated_at": "2026-12-12T08:53:15+01:00",
+ "updated": "2026-12-12 08:53",
+ "material": "b30e86019dd8a3f1",
+ "summary": "running 002585",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -515,7 +515,7 @@
    "track": "small model",
    "ticket": "002585-sm220",
    "started": "08:48",
-   "elapsed": "0:00",
+   "elapsed": "0:04",
    "progress": null,
    "eta": "~10:08"
   }
@@ -4587,7 +4587,7 @@
    "track": "accuracy",
    "name": "Tiny recall-weighted export prep (SM219): the seed-2026 pair from SM217, the Tiny Instant-Only at K 0 (sm217tio) and the Tiny two-head at K 0.2 (sm217tth), with refit answer-time heads, recalibration, a new ensemble weight and curve and grade checks",
    "eval": "GPU, 217 minutes; 732 set at REF and T24, 761 decisive users; head and recalibration on 722 users; paired user bootstrap",
-   "fork": "Export to the next family's Tiny running (replaces sm204tio and sm209tth; weight 0.68)",
+   "fork": "Exported 12-12 to fork main and next-family (fa5418b45): sm217tth and sm217tio replace sm209tth and sm204tio in the next family&rsquo;s Tiny, ensemble weight 0.68; 489 Rust tests pass, Python vs Rust parity under 1e-5",
    "takeaway": "<strong>READY: every gate passes.</strong> With the new weight 0.68 the pair beats the shipped Tiny instant ensemble by 0.036% [&minus;0.043, &minus;0.029] and the Instant-Only alone by 0.079%. Both refit answer-time heads are better than the ones they replace (&minus;0.013% two-head, &minus;0.074% Instant-Only), also when weighted by the model&rsquo;s own button probabilities, so the 0.4% weaker Hard/Good/Easy split does not hurt answer times. The two-head curve stays within the rule (+0.0014% on decisive users, &minus;0.023% on the 732 set).",
    "inputs": "show-time",
    "started_at": "2026-12-12T04:12+01:00",
