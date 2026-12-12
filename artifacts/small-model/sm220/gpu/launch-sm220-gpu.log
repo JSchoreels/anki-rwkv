@@ -1,0 +1,29 @@
+[sm220 12-12 08:47:02] launch (DRYRUN=0, BUDGET_TOTAL=240)
+[sm220 12-12 08:47:03] commit 999dddd8, run trees cd220759 / 7b7a86c7, GPU minutes so far 0, budget 240
+[sm220 12-12 08:47:04] ticket: GPU smoke (Small K 0 seed 2026 extra pass on the longest gate user; scorer reproduces SM217 sk0's REF and F6 rows) (expected 20 min)
+[sm220 12-12 08:48:16] exit 0: GPU smoke (Small K 0 seed 2026 extra pass on the longest gate user; scorer reproduces SM217 sk0's REF and F6 rows)
+[sm220 12-12 08:48:16] smoke: {"ok": true, "S1_peak_mib": 5725, "S1_reviews_per_second": 2373, "S1_seed": 2026, "S2": {"w8+s8hx8": {"users": [1712, 2388, 4676], "max_abs": 0.0, "ok": true}, "w8+lr2.16.4q6x8": {"users": [1712, 2388, 4676], "max_abs": 0.0, "ok": true}}}
+[sm220 12-12 08:48:17] ticket: train sm220-sk0b (extra pass: SM197's Instant-Only recipe, loss instant, kappa 0, w64, session inputs, 5,000 gate users, max 40960 reviews, seed 2026) (expected 80 min)
+[sm220 12-12 09:53:59] exit 0: train sm220-sk0b (extra pass: SM197's Instant-Only recipe, loss instant, kappa 0, w64, session inputs, 5,000 gate users, max 40960 reviews, seed 2026)
+[sm220 12-12 09:53:59] sm220-sk0b complete: {"status": "complete", "users": 5500, "steps": 2750, "reviews": 150584996, "training_seconds": 3938.2, "reviews_per_second": 38237, "peak_allocated_mib": 7951}
+[sm220 12-12 09:54:00] ticket: scoring sk0b at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 20 min)
+[sm220 12-12 10:05:43] exit 0: scoring sk0b at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm220 12-12 10:05:43] sk0b w8+s8hx8 (732): 722 users scored (target 723 = SM217 sk0's)
+[sm220 12-12 10:05:43] ticket: scoring sk0b at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 20 min)
+[sm220 12-12 10:06:15] exit 0: scoring sk0b at w8+s8hx8 (session inputs) on the 732 set, pass 2, cap 0.92
+[sm220 12-12 10:06:15] sk0b w8+s8hx8 (732): 723 users scored (target 723 = SM217 sk0's)
+[sm220 12-12 10:06:16] ticket: scoring sk0b at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 25 min)
+[sm220 12-12 10:22:31] exit 0: scoring sk0b at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm220 12-12 10:22:31] sk0b w8+s8hx8 (decisive): 760 users scored (target 761 = SM217 sk0's)
+[sm220 12-12 10:22:31] ticket: scoring sk0b at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92 (expected 25 min)
+[sm220 12-12 10:23:12] exit 0: scoring sk0b at w8+s8hx8 (session inputs) on the decisive set, pass 2, cap 0.92
+[sm220 12-12 10:23:12] sk0b w8+s8hx8 (decisive): 761 users scored (target 761 = SM217 sk0's)
+[sm220 12-12 10:23:13] ticket: scoring sk0b at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 25 min)
+[sm220 12-12 10:38:42] exit 0: scoring sk0b at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm220 12-12 10:38:42] sk0b w8+lr2.16.4q6x8 (732): 722 users scored (target 723 = SM217 sk0's)
+[sm220 12-12 10:38:42] ticket: scoring sk0b at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92 (expected 25 min)
+[sm220 12-12 10:39:13] exit 0: scoring sk0b at w8+lr2.16.4q6x8 (session inputs) on the 732 set, pass 2, cap 0.92
+[sm220 12-12 10:39:13] sk0b w8+lr2.16.4q6x8 (732): 723 users scored (target 723 = SM217 sk0's)
+[sm220 12-12 10:39:16] report exit 0 (0 decided, 2 pending): verdict NO GO (seed b fails); seed a GO (one seed); seed b NO GO (no gain vs the shipped model); speed 0.988; counts None 
+[sm220 12-12 10:39:16] GPU minutes used: 112
+[sm220 12-12 10:39:16] SM220 DONE
