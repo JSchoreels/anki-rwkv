@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-12T11:15:26+01:00",
+ "generated_at": "2026-12-12T11:15:41+01:00",
  "updated": "2026-12-12 11:15",
- "material": "aa9811f98f7819aa",
- "summary": "running 002595, finished 002594",
+ "material": "5f02f053da2423c0",
+ "summary": "running 002595",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -505,13 +505,13 @@
  },
  "now": [
   {
-   "what": "Recall-only Tiny cool-down (SM221): train sm221-rk0-p1",
-   "id": "002595-sm221",
+   "what": "Recall-only cool-down for the Tiny Instant-Only (SM221): the whole Tiny Instant-Only cool-down (1.16 billion reviews) trained on the remembered-or-forgot loss only, then the shipped extra pass on top, judged against sm217tio and in the shipped Tiny ensemble",
+   "id": "SM221, ticket 002595",
    "kind": "gpu-train",
-   "decides": "",
+   "decides": "Whether training the whole cool-down on recall only adds to the gain the extra pass already gave (SM217); a go needs a second seed before export",
    "why": "",
    "job": "Recall-only Tiny cool-down (SM221): train sm221-rk0-p1",
-   "linked": false,
+   "linked": true,
    "track": "small model",
    "ticket": "002595-sm221",
    "started": "11:14",
@@ -691,7 +691,7 @@
  "recent": [
   {
    "ticket": "002594-sm221",
-   "id": "",
+   "id": "SM221",
    "what": "Recall-only Tiny cool-down (SM221): GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps)",
    "ended": "11:14",
    "date": "12-12",
@@ -700,7 +700,7 @@
   },
   {
    "ticket": "002593-sm221",
-   "id": "",
+   "id": "SM221",
    "what": "Recall-only Tiny cool-down (SM221): train sm221-ctlcheck",
    "ended": "11:13",
    "date": "12-12",
@@ -709,7 +709,7 @@
   },
   {
    "ticket": "002592-sm221",
-   "id": "",
+   "id": "SM221",
    "what": "Recall-only Tiny cool-down (SM221): trainer smoke of sm221-rk0-p1 (2 users, scratch copy, checks instant_recall_kappa in result.json)",
    "ended": "11:04",
    "date": "12-12",
@@ -765,8 +765,11 @@
    "what": "Recall-only cool-down for the Tiny Instant-Only (SM221): the whole Tiny Instant-Only cool-down (1.16 billion reviews) trained on the remembered-or-forgot loss only, then the shipped extra pass on top, judged against sm217tio and in the shipped Tiny ensemble",
    "when": "Started 11:04 Sat 12-12; about 19:30 to 20:00 (cap 570 GPU minutes)",
    "decides": "Whether training the whole cool-down on recall only adds to the gain the extra pass already gave (SM217); a go needs a second seed before export",
-   "state": "planned",
-   "started_at": "2026-12-12T11:04+01:00"
+   "state": "running",
+   "started_at": "2026-12-12T11:04:31+01:00",
+   "started": "11:14",
+   "ticket": "002595-sm221",
+   "ends_at": "2026-12-12T13:49:31+01:00"
   },
   {
    "id": "SM220",
