@@ -3,6 +3,13 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-12
+
+- **Agent** - Recall-weighted Tiny instant pair (SM217): GO at the free bar, seed-checked (ensemble -0.034% / -0.036%,
+  mean -0.035%; not a stopping-rule go). Export prep SM219 uses the seed 2026 pair (Instant-Only K 0 + two-head K 0.2;
+  not selected among nine pairs). The Instant-Only's grade-split cost (+0.42%, guard +1.0%) is accepted. Small K 0
+  (+one seed, -0.026%) waits for a second seed.
+
 ## 2026-12-10
 
 - **Agent** - Next screen: recall-weighted loss on both Tiny instant models (SM217). A CPU pre-check showed about a
