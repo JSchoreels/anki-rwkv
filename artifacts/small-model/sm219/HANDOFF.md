@@ -11,7 +11,10 @@ waited for a hard 765 users and got 761 after 3 passes. Checked: the 4 missing u
 all 7 decisive labels; all 12 error rows are CUDA out-of-memory; the 761 others reproduce SM217's rows exactly (max |d|
 0.0; 732 sets also 0.0 on 723 users). Launcher fix: the decisive target = every user SM217 scored for the label, on
 matched users (`count_sm217`, SM217 `d58f58a0`); the verdict and every other criterion unchanged. 217 GPU minutes used
-at the stop (cap 380). Resume status below.
+at the stop (cap 380). **Resumed 08:01 via WMI** (wrapper Windows PID **4272**, launcher bash pid 11759, branch
+`b7de3e18`): finished steps skipped, `gpu/m-ok-decisive` written 08:01:34 with no new GPU ticket (761 of 761 SM217
+users), ensemble report running 08:01. Left: ensemble report, recalibration report (~30 min), final check, verdict; no
+GPU ticket expected. **ETA `SM219 DONE` about 08:40-09:00.**
 
 ## What is decided
 
