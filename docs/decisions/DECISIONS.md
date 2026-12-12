@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-12
 
+- **Agent** - Tiny recall-weighted export prep (SM219): READY, all gates pass (vs shipped ensemble -0.036%, heads better).
+  Export sm217tio + sm217tth (weight 0.68) to the fork's next-family Tiny, replacing sm204tio + sm209tth. Decisive
+  re-check target changed after launch to the 761 users SM217 scored (same 4 users OOM for every Tiny model).
+
 - **Agent** - Recall-weighted Tiny instant pair (SM217): GO at the free bar, seed-checked (ensemble -0.034% / -0.036%,
   mean -0.035%; not a stopping-rule go). Export prep SM219 uses the seed 2026 pair (Instant-Only K 0 + two-head K 0.2;
   not selected among nine pairs). The Instant-Only's grade-split cost (+0.42%, guard +1.0%) is accepted. Small K 0
