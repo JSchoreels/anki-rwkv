@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-12T17:29:40+01:00",
- "updated": "2026-12-12 17:29",
- "material": "392b974620c94c2d",
- "summary": "running 002600, finished 002599",
+ "generated_at": "2026-12-12T17:43:29+01:00",
+ "updated": "2026-12-12 17:43",
+ "material": "ae591f42533e9d7a",
+ "summary": "running 002601, finished 002600",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Recall-only cool-down for the Tiny Instant-Only (SM221): the whole Tiny Instant-Only cool-down (1.16 billion reviews) trained on the remembered-or-forgot loss only, then the shipped extra pass on top, judged against sm217tio and in the shipped Tiny ensemble",
-   "id": "SM221, ticket 002600",
+   "id": "SM221, ticket 002601",
    "kind": "gpu-train",
    "decides": "Whether training the whole cool-down on recall only adds to the gain the extra pass already gave (SM217); a go needs a second seed before export",
    "why": "",
-   "job": "Recall-only Tiny cool-down (SM221): scoring rk0x at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8",
+   "job": "Recall-only Tiny cool-down (SM221): scoring rk0 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
    "linked": true,
    "track": "small model",
-   "ticket": "002600-sm221",
-   "started": "17:29",
+   "ticket": "002601-sm221",
+   "started": "17:43",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~17:49"
+   "eta": "~17:58"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002600-sm221",
+   "id": "SM221",
+   "what": "Recall-only Tiny cool-down (SM221): scoring rk0x at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8",
+   "ended": "17:43",
+   "date": "12-12",
+   "exit": 0,
+   "ran": "0:13"
+  },
+  {
    "ticket": "002599-sm221",
    "id": "SM221",
    "what": "Recall-only Tiny cool-down (SM221): scoring rk0x at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
@@ -733,15 +742,6 @@
    "date": "12-12",
    "exit": 0,
    "ran": "2:34"
-  },
-  {
-   "ticket": "002594-sm221",
-   "id": "SM221",
-   "what": "Recall-only Tiny cool-down (SM221): GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps)",
-   "ended": "11:14",
-   "date": "12-12",
-   "exit": 0,
-   "ran": "0:00"
   }
  ],
  "plan": [
@@ -767,9 +767,9 @@
    "decides": "Whether training the whole cool-down on recall only adds to the gain the extra pass already gave (SM217); a go needs a second seed before export",
    "state": "running",
    "started_at": "2026-12-12T11:04:31+01:00",
-   "started": "17:29",
-   "ticket": "002600-sm221",
-   "ends_at": "2026-12-12T17:49:13+01:00"
+   "started": "17:43",
+   "ticket": "002601-sm221",
+   "ends_at": "2026-12-12T17:58:03+01:00"
   },
   {
    "id": "SM220",
