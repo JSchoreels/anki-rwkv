@@ -366,3 +366,8 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - verdict: clean (0 observed violations)
 - 1 lane: ok (T24 accuracy scoring and prediction dumps, 723/723 eligible users; no timing claim) · 2 quiet: n/a (not timing) · 3 expected: ok (20 min → 13 min 49 s) · 4 exit: ok (exit 0) · 5 handoff: ok (score.out records ticket ID; committed SM221 handoff documents launcher and outputs) · 6 pushed: ok (sm221 and main 0 ahead, report-only stray scan 228284 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a (not timing) · 8 no waiting agent: ok (detached launcher; stdout_tty false; parent chain has no agent) · 9 outside work: ok (GPU-only; queue record shows no overlap)
 - notes: Times Brussels (+01:00). Ticket ID and finish/exit are also recorded in `../wt/sm221/artifacts/small-model/sm221/gpu/score.out`.
+
+## 2026-12-12 17:53 — 002601-sm221
+- verdict: clean (0 observed violations)
+- 1 lane: ok (accuracy scoring on the 732 set; no timing claim) · 2 quiet: n/a (not a timing job) · 3 expected: ok (15 min → 10 min 04 s) · 4 exit: ok (exit 0) · 5 handoff: ok (committed SM221 HANDOFF names launcher, log, per-step outputs and paths; ticket ID and exit recorded in gpu/score.out) · 6 pushed: ok (sm221 and main 0 ahead; report-only stray scan: 228283 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a (not timing) · 8 no waiting agent: ok (detached launcher; stdout_tty false; parent chain has no agent) · 9 outside work: ok (GPU-only; adjacent ticket ended just before start, no overlap)
+- notes: Times Brussels (+01:00). Main checkout has pre-existing unrelated edits; sm221 has untracked work/; neither has ahead commits.
