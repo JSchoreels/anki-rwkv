@@ -5,6 +5,9 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-12
 
+- **Agent** - Small recall-weighted seed check (SM220): NO GO by the pre-registered rule (seed 2026 decisive -0.0176%,
+  short of -0.02%; 732 set -0.026% on both seeds). Real but small gain; kept the rule, no export. Not a stopping-rule go.
+
 - **Agent** - SM219 export done: fork main + next-family fa5418b45 (sm217tth + sm217tio, weight 0.68; old pair still
   bundled). 489 rwkv tests pass in both builds; package parity f32/int8 <= 3.5e-6. Mac: pull + `just build`.
 
