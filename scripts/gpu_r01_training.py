@@ -401,6 +401,17 @@ def run_case(args):
                 raise ValueError("curve_loss_weight with grade_order (a curve term it does not scale) is not supported")
             base.curve_loss_weight = float(options["curve_loss_weight"])
             report["curve_loss_weight"] = base.curve_loss_weight
+        if options.get("instant_recall_kappa") is not None:
+            # SM221: recall-weighted instant term K * CE4 + (1 - K) * BCE(recall); evaluation is unaffected.
+            if not hasattr(base, "instant_recall_kappa"):
+                raise ValueError("instant_recall_kappa needs the Expertium variant loss")
+            if options.get("distillation"):
+                raise ValueError("instant_recall_kappa with distillation (soft instant targets) is not supported")
+            kappa = float(options["instant_recall_kappa"])
+            if not 0.0 <= kappa <= 1.0:
+                raise ValueError("instant_recall_kappa must be in [0, 1]")
+            base.instant_recall_kappa = kappa
+            report["instant_recall_kappa"] = kappa
         if options.get("grade_order"):
             # SM33: hinge on the probe rows' curves (expertium.model.variant_model.grade_order_penalty); the probe rows
             # themselves come from scripts.gpu_r01_samples.add_grade_probes in the workers.

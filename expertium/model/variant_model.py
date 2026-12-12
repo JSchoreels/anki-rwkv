@@ -205,6 +205,11 @@ class VariantSrsRWKV(SrsRWKV):
         # the term is never computed, so the loss and gradients are bit for bit today's.
         self.grade_order_weight = 0.0
         self.grade_order_horizons: List[float] = [86400.0]
+        # SM221 (track option "instant_recall_kappa"): the instant training term becomes K * CE4 + (1 - K) * BCE(recall)
+        # = BCE(recall) + K * CE(grade | pass), BCE being the scored binary LogLoss of p = 1 - P(Again) (the same
+        # clamped term as p_binary_loss). 1.0 (default) = the branch is never taken, so the loss and gradients are bit
+        # for bit today's. A float, not None (TorchScript attribute types, as instant_loss_weight).
+        self.instant_recall_kappa = 1.0
 
         self.gru_n = int(variant.gru_head)
         self.gru_on = self.gru_n > 0
@@ -586,6 +591,10 @@ class VariantSrsRWKV(SrsRWKV):
         p_binary_loss = torch.nn.functional.binary_cross_entropy(
             out_p_binary, hard_y, reduction="none"
         )
+        if self.instant_recall_kappa != 1.0:
+            # SM221: recall-weighted instant term (see __init__); only with hard labels (no kd_mix, checked by the
+            # trainer). It also feeds loss_tensor below, like the stock p_loss.
+            p_loss = self.instant_recall_kappa * p_loss + (1.0 - self.instant_recall_kappa) * p_binary_loss
         ahead_avg = (curve_loss * ahead_mask).sum() / (1e-8 + ahead_mask.sum())
         CURVE_SCALE = self.curve_loss_weight
         AHEAD_SCALE = 0.5 * CURVE_SCALE
