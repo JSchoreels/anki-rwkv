@@ -356,3 +356,8 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - verdict: clean (0 violations)
 - 1 lane: ok (accuracy scoring on the 732 set, 723/723 eligible users; no timing claim) · 2 quiet: n/a (not a timing job) · 3 expected: ok (15 min → 10 min 21 s) · 4 exit: ok (exit 0) · 5 handoff: ok (committed SM221 HANDOFF names log, per-step outputs and paths; ticket recorded in launcher workflow) · 6 pushed: ok (sm221 and main 0 ahead; report-only stray scan: 228282 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a (not timing) · 8 no waiting agent: ok (detached launcher; stdout_tty false; parents are queue runner and launcher bash processes; no agent) · 9 outside work: ok (GPU-only; adjacent queue ticket ended at start; no overlap indicated)
 - notes: Times Brussels (+01:00). The worktree has untracked `work/` and main has pre-existing unrelated edits; neither is an ahead commit.
+
+## 2026-12-12 17:29 — 002599-sm221
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy scoring on decisive set; no timing claim) · 2 quiet: n/a (not a timing job) · 3 expected: ok (22 min → 14 min 31 s) · 4 exit: ok (exit 0) · 5 handoff: ok (committed SM221 HANDOFF names launcher log, per-step output paths and runbook; ticket ID is recorded in gpu/score.out) · 6 pushed: ok (sm221 and main 0 ahead; check_stray_outputs: 228283 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a (not timing) · 8 no waiting agent: ok (queue record names detached launcher; stdout_tty false; no agent in parents) · 9 outside work: ok (GPU-only; queue record shows no overlap)
+- notes: Times Brussels (+01:00). `gpu/score.out` records exit 0. The launcher log confirms 761/761 eligible users scored.
