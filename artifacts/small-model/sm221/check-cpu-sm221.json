@@ -1,0 +1,227 @@
+{
+ "checks": {
+  "P0": {
+   "trees": {
+    "sm179-run": {
+     "head": "cd220759",
+     "dirty": "",
+     "want": "cd220759"
+    },
+    "sm195-run": {
+     "head": "7b7a86c7",
+     "dirty": "",
+     "want": "7b7a86c7"
+    },
+    "sm221-run": {
+     "head": "5bacb654",
+     "dirty": "",
+     "want": "5bacb654"
+    }
+   },
+   "sm221_run_changed_files": [
+    "expertium/model/variant_model.py",
+    "scripts/expertium_options.py",
+    "scripts/gpu_r01_prefetch.py",
+    "scripts/gpu_r01_training.py"
+   ],
+   "sm204_arm_i_passes_resumed": {
+    "sm204-io-lo-p1": false,
+    "sm204-io-lo-p2": false
+   },
+   "pair": {
+    "folders": {
+     "sm221-ctlcheck": {
+      "arm": "ctlcheck",
+      "pass": 1,
+      "kappa": null,
+      "seed": 2025,
+      "users": 8000,
+      "reviews": 581942724,
+      "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm221-ctlcheck/start/master.pth"
+     },
+     "sm221-rk0-p1": {
+      "arm": "rk0",
+      "pass": 1,
+      "kappa": 0.0,
+      "seed": 2025,
+      "users": 8000,
+      "reviews": 581942724,
+      "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm221-rk0-p1/start/master.pth"
+     }
+    },
+    "ok": true,
+    "problems": [],
+    "warnings": []
+   },
+   "sm216_train_byte_identical_to_sm217": true,
+   "checkpoints": {
+    "sm204tio": {
+     "path": "C:\\Users\\jonat\\workspace\\wt\\sm179-run\\artifacts\\small-model\\sm204-io-lo-p2\\expertium\\E89-F65e-F77a\\master.pth",
+     "sha256_ok": true
+    },
+    "sm217tio": {
+     "path": "C:\\Users\\jonat\\workspace\\wt\\sm217\\work\\sm217-train\\sm217-tk0b\\master.pth",
+     "sha256_ok": true
+    },
+    "sm217tth": {
+     "path": "C:\\Users\\jonat\\workspace\\wt\\sm217\\work\\sm217-train\\sm217-thk2b\\master.pth",
+     "sha256_ok": true
+    }
+   },
+   "ok": true,
+   "seconds": 0
+  },
+  "P1": {
+   "updates": [
+    6,
+    6
+   ],
+   "differing_updates": [],
+   "fields_compared": [
+    "user",
+    "offset",
+    "reviews",
+    "seed",
+    "start_sha256",
+    "loss_hex",
+    "terms",
+    "grad_sha256"
+   ],
+   "switch_in_trees": [
+    false,
+    true
+   ],
+   "kappa_new_tree": 1.0,
+   "first_loss_hex": "0x1.b643260000000p-1",
+   "grad_sha256_first": [
+    "2923d4ba91ddc8d6",
+    "2923d4ba91ddc8d6"
+   ],
+   "ok": true,
+   "seconds": 27
+  },
+  "P2": {
+   "a_trainer_is_k0": {
+    "kappa": 0.0,
+    "curve_weight": 0.0,
+    "trainer_loss_equals_k0_bitwise": true,
+    "max_abs_loss_minus_instant_term": 0.0,
+    "updates": 6,
+    "ok": true
+   },
+   "b_terms": {
+    "k0_vs_bce_rel_max": 1.268597595860399e-07,
+    "k1_vs_ce4_rel_max": 1.305459060851888e-07,
+    "k03_vs_mix_rel_max": 5.678052206192774e-08,
+    "grade_given_pass_share_of_ce4": [
+     0.656,
+     0.549,
+     0.722,
+     0.245,
+     0.428,
+     0.292
+    ],
+    "ok": true
+   },
+   "c_split": {
+    "fail_rows_ce4_minus_bce_max_abs": 0.0,
+    "pass_is_rating_above_again": true,
+    "labelled_query_rows": [
+     195,
+     224,
+     124,
+     110,
+     151,
+     31
+    ],
+    "ok": true
+   },
+   "d_same_batches_stock_at_k1": {
+    "same_batches": true,
+    "first_update_k1_equals_control_bitwise": true,
+    "ok": true
+   },
+   "e_acts": {
+    "first_update_k0_minus_k1": -0.5614625513553619,
+    "finite": true,
+    "trainer_losses": [
+     0.294519,
+     0.275155,
+     0.162939,
+     0.527771,
+     0.665483,
+     0.052748
+    ],
+    "control_losses": [
+     0.855981,
+     0.610769,
+     0.587404,
+     0.698515,
+     1.164046,
+     0.074413
+    ],
+    "ok": true
+   },
+   "ok": true,
+   "seconds": 17
+  },
+  "P3": {
+   "set_732": 723,
+   "decisive": 765,
+   "sealed": 500,
+   "decisive_sha256": "acf38ccc5f9b24b5a21d0f52402313a171e9c8f8292e506c1d880e7dea93c175",
+   "732_and_sealed": 0,
+   "decisive_and_sealed": 0,
+   "proof_smoke_users_and_sealed": 0,
+   "proof_users_in_final_train": true,
+   "sm221-rk0-p1": {
+    "users": 8000,
+    "equals_final_train": true,
+    "and_732": 0,
+    "and_decisive": 0,
+    "and_sealed": 0
+   },
+   "ok": true,
+   "seconds": 0
+  },
+  "P4": {
+   "ok": true,
+   "tk0b_vs_sm204tio_732_ref": {
+    "pct": -0.0453,
+    "ci": [
+     -0.0538,
+     -0.0366
+    ],
+    "rule_users": 723
+   },
+   "sm217_seed_2026_pair_vs_previous_shipped_w066": {
+    "pct": -0.0356,
+    "ci": [
+     -0.0424,
+     -0.029
+    ],
+    "users": 723
+   },
+   "shipped_pair_self": {
+    "users": 723,
+    "self": {
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "vs_sm217tio_alone": {
+     "pct": -0.079,
+     "ci": [
+      -0.0871,
+      -0.071
+     ]
+    }
+   },
+   "seconds": 44
+  }
+ },
+ "all_ok": true,
+ "seconds": 88
+}
