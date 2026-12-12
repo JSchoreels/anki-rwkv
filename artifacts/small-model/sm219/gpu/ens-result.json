@@ -1,0 +1,199 @@
+{
+ "label": "<tag>/w8+lr2.16.4q8x8@e2s-query",
+ "models": {
+  "thk2b": "six-layer Tiny two-head sm209tth + recall-weighted extra pass K 0.2, curve weight 2, seed 2026 (SM217 seed b of arm thk2, sm217tth)",
+  "tk0b": "six-layer Tiny Instant-Only sm204tio + binary-recall-loss extra pass K 0, seed 2026 (SM217 seed b of arm tk0, sm217tio)"
+ },
+ "wfit": {
+  "w_logit": 0.68,
+  "w_prob": 0.69,
+  "users": 100,
+  "reviews": 4050530,
+  "train_pct_vs_io": {
+   "logit_fit": -0.09234400558425504,
+   "prob_fit": -0.0886035573390953,
+   "logit_half": -0.06300299632604478,
+   "th_alone": 0.33018571195722046
+  },
+  "train_curve_logit_pct_vs_io": [
+   0.33019,
+   0.21439,
+   0.11732,
+   0.03883,
+   -0.02124,
+   -0.063,
+   -0.08656,
+   -0.09198,
+   -0.07934,
+   -0.04867,
+   0.0
+  ],
+  "missing_dump": [],
+  "nonfinite": [],
+  "max_dump_vs_row": 4.956688123558539e-07
+ },
+ "e732": {
+  "users": 723,
+  "reviews": 30479310,
+  "missing_dump": [],
+  "nonfinite": [],
+  "max_dump_vs_row": 4.997918243571098e-07,
+  "coverage_ok": true,
+  "rows_ok": 1.0,
+  "w_fit": 0.68,
+  "w_prob_fit": 0.69,
+  "w_oracle": 0.68,
+  "D_fit": {
+   "value": -0.07896072654514086,
+   "ci": [
+    -0.0870758300563837,
+    -0.07098009371269837
+   ],
+   "users": 723
+  },
+  "D_half": {
+   "value": -0.05247459748440875,
+   "ci": [
+    -0.06483106382955295,
+    -0.04023740577179303
+   ],
+   "users": 723
+  },
+  "D_prob_fit": {
+   "value": -0.07737044091019607,
+   "ci": [
+    -0.08534991182969631,
+    -0.06954588144593377
+   ],
+   "users": 723
+  },
+  "D_oracle": {
+   "value": -0.07896072654514086,
+   "ci": [
+    -0.0870758300563837,
+    -0.07098009371269837
+   ],
+   "users": 723
+  },
+  "TH_vs_IO": {
+   "value": 0.289653095585507,
+   "ci": [
+    0.2572155587115271,
+    0.32352364163473535
+   ],
+   "users": 723
+  },
+  "E_fit_vs_TH": {
+   "value": -0.36754920448207606,
+   "ci": [
+    -0.39738708360729097,
+    -0.33937528649832127
+   ],
+   "users": 723
+  },
+  "curve_logit_pct_vs_io": [
+   0.28965,
+   0.18944,
+   0.10519,
+   0.03683,
+   -0.01571,
+   -0.05247,
+   -0.07348,
+   -0.07876,
+   -0.06828,
+   -0.04204,
+   0.0
+  ],
+  "go": true,
+  "D_w_066": {
+   "value": -0.07853611264155846,
+   "ci": [
+    -0.08719511669682489,
+    -0.07018650525227405
+   ],
+   "users": 723
+  },
+  "D_w_070": {
+   "value": -0.07875569356602385,
+   "ci": [
+    -0.08642005433365851,
+    -0.07117073886683811
+   ],
+   "users": 723
+  },
+  "logloss": {
+   "io_alone": 0.27742641328343315,
+   "th_alone": 0.2782299874774809,
+   "ensemble_w_fit": 0.2772073553718767,
+   "ensemble_w_066": 0.27720853336299994
+  }
+ },
+ "heldout": {
+  "wfit_users": 100,
+  "in_any_train_tier": 0,
+  "in_732": 0,
+  "in_final_test": 0
+ },
+ "repro_vs_committed_rows": {
+  "thk2b": {
+   "users_compared": 723,
+   "max_abs_diff": 0.0,
+   "ok": true,
+   "source": "d58f58a0:artifacts/small-model/sm217/gpu/sm217-rows-732.jsonl thk2b/w8+lr2.16.4q8x8@e2s-query"
+  },
+  "tk0b": {
+   "users_compared": 723,
+   "max_abs_diff": 0.0,
+   "ok": true,
+   "source": "d58f58a0:artifacts/small-model/sm217/gpu/sm217-rows-732.jsonl tk0b/w8+lr2.16.4q8x8@e2s-query"
+  }
+ },
+ "vs_shipped_ensemble": {
+  "available": true,
+  "users": 723,
+  "w_new": 0.68,
+  "shipped_w": 0.66,
+  "new_at_w_fit_vs_shipped": {
+   "value": -0.03604446064158218,
+   "ci": [
+    -0.04296235909755114,
+    -0.029446334858951047
+   ],
+   "users": 723
+  },
+  "new_at_0.66_vs_shipped": {
+   "value": -0.03561966436556041,
+   "ci": [
+    -0.042425372298042496,
+    -0.02904815658037159
+   ],
+   "users": 723
+  },
+  "new_at_0.70_vs_shipped": {
+   "value": -0.03583933960042973,
+   "ci": [
+    -0.042893473502629564,
+    -0.029200573479683814
+   ],
+   "users": 723
+  },
+  "shipped_vs_sm204tio_alone": {
+   "value": -0.09091556177727167,
+   "ci": [
+    -0.10036846717273923,
+    -0.081293982853482
+   ],
+   "users": 723
+  },
+  "new_th_alone_vs_sm209tth_alone": {
+   "value": -0.007739005886342465,
+   "ci": [
+    -0.012930476695861837,
+    -0.0025864620424268015
+   ],
+   "users": 723
+  },
+  "E3_go": true
+ },
+ "valid": true
+}

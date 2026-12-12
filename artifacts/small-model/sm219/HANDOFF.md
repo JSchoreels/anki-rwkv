@@ -1,6 +1,6 @@
 # Handoff: Tiny recall-weighted export prep (SM219)
 
-**Status Sat 2026-12-12 04:18: launched 04:12 (WMI hidden), running.** GPU smoke R passed 04:13 (SM217's committed REF
+**Status Sat 2026-12-12 08:36: SM219 DONE, verdict READY (read-out in RESULT.md). (Earlier: launched 04:12.)** GPU smoke R passed 04:13 (SM217's committed REF
 rows of thk2b and tk0b reproduced exactly, max |d| 0.0 on 3 users). Weight fit done 04:16 on SM160's 100 training users
 (100 of 100 scored): **w_fit 0.68** (probability average 0.69). `sm217tth` head smoke 04:17: grade bitwise True, 0
 skipped users, peak 8.0 GiB; head training started 04:17 (5 GPU minutes used so far). Design and the pre-registered criteria:
