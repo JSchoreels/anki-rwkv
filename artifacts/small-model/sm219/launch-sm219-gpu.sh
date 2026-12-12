@@ -392,22 +392,52 @@ recal_all() {  # the pending models (1 process each, 1 thread), stopped 5 min be
 }
 
 # ---------------------------------------------------------------- M. member re-check: the trunks written back by the head training
+# Deviation after launch (12-12, see design.md): the decisive target is "every user SM217 scored for the label"
+# (SM217's committed rows at $SM217REF: 761 of 765; the same 4 long users run out of GPU memory for every Tiny model),
+# counted on matched users, instead of a hard 765. The 732 set keeps its 723.
+SM217REF=d58f58a0
+count_sm217() {  # count_sm217 SET ROWS LABEL...: "HAVE TARGET MISSING" over SM217's scored users of each label (matched users)
+  F="$2" GREF="$SM217REF:artifacts/small-model/sm217/gpu/sm217-rows-$1.jsonl" "$PY" -X utf8 -c "
+import json, os, subprocess, sys
+from pathlib import Path
+def users(lines):
+    got = {}
+    for raw in lines:
+        try: r = json.loads(raw)
+        except ValueError: continue
+        if 'benchmark' in r and 'label' in r: got.setdefault(r['label'].split('@')[0], set()).add(r['user_id'])
+    return got
+p = Path(os.environ['F'])
+fresh = users(open(p, 'rb').read().decode('utf-8', errors='replace').splitlines()) if p.exists() else {}
+ref = users(subprocess.run(['git', '-C', sys.argv[1], 'show', os.environ['GREF']], capture_output=True, check=True).stdout.decode('utf-8').splitlines())
+labs = [l.split('@')[0] for l in sys.argv[2:]]
+have = min(len(fresh.get(l, set()) & ref.get(l, set())) for l in labs)
+target = min(len(ref.get(l, ())) for l in labs)
+missing = max(len(ref.get(l, set()) - fresh.get(l, set())) for l in labs)
+print(have, target, missing if target > 0 else 1)" "$BT" "${@:3}" | tr -d '\r'; }
 mscore() {  # mscore STEP SET MINUTES MODELARGS ONLYARGS DUMPARGS LABEL...: passes until every label has its target users
   local step=$1 set=$2 minutes=$3 margs=$4 oargs=$5 dargs=$6; shift 6
   local pool users rows target pass=0 cap
   case "$set" in
-    decisive) pool=1500; users=$USERSDEC; rows=$G/sm219-rows-decisive.jsonl; target=765;;
+    decisive) pool=1500; users=$USERSDEC; rows=$G/sm219-rows-decisive.jsonl; target=sm217;;
     732) pool=732; users=$USERS732; rows=$G/sm219-rows-732.jsonl; target=723;;
   esac
   [ -e "$G/m-ok-$step" ] && return 0
-  while [ "$DRYRUN" = 1 ] || [ "$(count_label "$rows" "$@")" -lt "$target" ]; do
-    pass=$((pass + 1)); [ $pass -gt 3 ] && { log "STOP: member re-check $step: $(count_label "$rows" "$@") of $target users after 3 passes"; return 1; }
+  mdone() {  # true when every label has its target users
+    if [ "$target" = sm217 ]; then local c; c=$(count_sm217 "$set" "$rows" "$@"); [ -n "$c" ] && [ "${c##* }" = 0 ]
+    else [ "$(count_label "$rows" "$@")" -ge "$target" ]; fi; }
+  mcount() {  # "N of T users" for the log
+    if [ "$target" = sm217 ]; then local have tgt miss; read -r have tgt miss <<< "$(count_sm217 "$set" "$rows" "$@")"
+      echo "$have of $tgt users SM217 scored (matched; $(count_label "$rows" "$@") of the 765 listed)"
+    else echo "$(count_label "$rows" "$@") of $target users"; fi; }
+  while [ "$DRYRUN" = 1 ] || ! mdone "$@"; do
+    pass=$((pass + 1)); [ $pass -gt 3 ] && { log "STOP: member re-check $step: $(mcount "$@") after 3 passes"; return 1; }
     cap=0.8; [ $pass -gt 1 ] && cap=0.92
     q "$minutes" "member re-check $step: head-training trunks on the $set set ($*), pass $pass, cap $cap" -- \
       bash -c "cd $WT && $SCORE_ENV HELDOUT_GPU_MEMORY_FRACTION=$cap $PY -X utf8 $SC --pool $pool --users-file $users $margs $oargs --inputs e2s-query --split-existing --deleted-cards neighbour --nonfinite-rows --prior-buckets $EDGES $dargs --time-limit 9000 --out $rows" \
       >> "$G/m-score.out" 2>&1 || { log "STOP: member re-check ticket $step failed (see $G/m-score.out)"; return 1; }
     [ "$DRYRUN" = 1 ] && return 0
-    log "member re-check $step pass $pass: $(count_label "$rows" "$@") of $target users"
+    log "member re-check $step pass $pass: $(mcount "$@")"
   done
   touch "$G/m-ok-$step"
 }

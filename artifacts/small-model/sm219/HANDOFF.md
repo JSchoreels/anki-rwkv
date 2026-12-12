@@ -6,6 +6,13 @@ rows of thk2b and tk0b reproduced exactly, max |d| 0.0 on 3 users). Weight fit d
 skipped users, peak 8.0 GiB; head training started 04:17 (5 GPU minutes used so far). Design and the pre-registered criteria:
 [design.md](design.md). Procedure: SM214's (`origin/sm214`, D-1208-02 / D-1210-03).
 
+**12-12 07:57 `SM219 STOP`, fixed and resumed (deviation after launch, design.md).** The decisive member re-check
+waited for a hard 765 users and got 761 after 3 passes. Checked: the 4 missing users are exactly the 4 SM217 lacks for
+all 7 decisive labels; all 12 error rows are CUDA out-of-memory; the 761 others reproduce SM217's rows exactly (max |d|
+0.0; 732 sets also 0.0 on 723 users). Launcher fix: the decisive target = every user SM217 scored for the label, on
+matched users (`count_sm217`, SM217 `d58f58a0`); the verdict and every other criterion unchanged. 217 GPU minutes used
+at the stop (cap 380). Resume status below.
+
 ## What is decided
 
 - **Pair: SM217 seed 2026** (main-session decision 12-12): two-head `sm217tth` = SM217 seed b of arm thk2 (`sm209tth` +

@@ -155,6 +155,21 @@ Outputs: run tree (`wt/sm219-run/artifacts/small-model/`): heads `sm219-<key>-he
 rows `gpu/sm219-rows-{732,decisive}.jsonl`, `gpu/wfit-T24.json`, `gpu/ens-result.json`, `sm219-verdict.{md,json}`.
 Dumps in `wt/sm219/work/ens/` (never committed).
 
+## Deviation after launch (Sat 12-12, about 08:00; launcher only, criteria unchanged)
+
+The launcher's member re-check on the decisive set waited for a hard **765 of 765** users. The first launch stopped at
+07:50 with **761 of 765** after 3 passes (cap 0.8, 0.92, 0.92). Checked against SM217's committed decisive rows
+(`d58f58a0`): the 4 missing users are exactly the 4 users SM217 lacks for all 7 of its decisive labels (thk2b among
+them), every one of the 12 error rows (4 users x 3 passes) is a CUDA out-of-memory error, and the other 761 users
+reproduce SM217's thk2b REF rows exactly (instant and curve LogLoss max |d| 0.0; the 732 T24 / REF rows of thk2b and
+tk0b too, 723 users, max |d| 0.0). SM216 and SM217 RESULT.md report the same 4 long users out of GPU memory for every
+Tiny model. A 765 target could therefore never be met on this GPU.
+
+Change: the decisive target is now **every user SM217 scored for the label, counted on matched users**
+(`count_sm217` in the launcher reads SM217's committed rows at `d58f58a0`; today 761 of 761). The 732 set keeps 723.
+Nothing else changes: the verdict's M1 was already on matched users with at least 720 / 743 (`MIN_USERS`), C1 and Q1
+as pre-registered, the same tolerance 1.5e-6, budget and order. No GPU ticket re-runs (finished steps are kept).
+
 ## Costs
 
 - **In the app:** none (same architecture, state format T24, compute; one more pair of package folders).
