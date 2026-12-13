@@ -444,3 +444,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM223 HANDOFF names runbook, logs and output paths; control ticket and smoke are recorded) · 6 pushed: ok (main and sm223 0 ahead; report-only stray scan: 228946 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue records show sequential tickets, no overlap)
 - notes: Control G1 passed at the 400-user snapshot (1,189 updates, 31,962,943 reviews); `check-ctl-sm223.json` reports no problems. GPU smoke passed both T24 row/dump reproductions exactly; S1 peak was 6,223 MiB.
+
+## 2026-12-13 19:43 — Mixed-weight Tiny confirmation first pass (002615-sm223)
+- verdict: clean (0 violations)
+- 1 lane: ok (training accuracy; throughput incidental) · 2 quiet: n/a · 3 expected: ok (148 min 9.7 s vs 165 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed SM223 HANDOFF names runbook, launcher logs and outputs; per-step log records ticket) · 6 pushed: ok (main and sm223 0 ahead; report-only stray scan: 228956 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent in parent chain) · 9 outside work: ok (queue record shows no overlapping GPU ticket)
+- notes: First pass completed 8,000/8,000 users and 581,942,724 reviews in 148.0 training minutes; 65,528 reviews/s is incidental. All 22,078 updates matched the seed 2026 schedule. The launcher proceeded to pass 2.
