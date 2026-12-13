@@ -416,3 +416,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed Mixed-weight Tiny runbook (SM222) names scoring log and outputs) · 6 pushed: ok (main and track in sync, 0 redundant outputs) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping ticket)
 - notes: Decisive-set scoring of rk2x/w8+s8hx8 covered 761/761 expected users and exited 0 at 16:27:54 Brussels time.
+
+## 2026-12-13 16:44 — Mixed-weight Tiny T24 scoring (002610-sm222)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy scoring) · 2 quiet: n/a · 3 expected: ok (14 min 30 s vs 20 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed Mixed-weight Tiny runbook names the scoring log and outputs) · 6 pushed: ok (main and track in sync, 0 redundant outputs) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping ticket)
+- notes: Scored 723/723 users on rk2x/w8+lr2.16.4q8x8 and exited 0 at 16:42:25 Brussels time. The before-extra-pass diagnostic started next.
