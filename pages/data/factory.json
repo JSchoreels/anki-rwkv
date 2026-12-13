@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-13T10:06:57+01:00",
- "updated": "2026-12-13 10:06",
- "material": "682b3b1a98794fb7",
- "summary": "running 002603, finished 002602",
+ "generated_at": "2026-12-13T10:15:54+01:00",
+ "updated": "2026-12-13 10:15",
+ "material": "f01affe04d13d7ec",
+ "summary": "idle, finished 002603",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -503,23 +503,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Mixed-weight Tiny Instant-Only (SM222): keep 20% of the grade loss in both cool-down passes and retain the same recall-only extra pass as the reference Tiny model.",
-   "id": "SM222, ticket 002603",
-   "kind": "gpu-train",
-   "decides": "Can Tiny retain the recall gain while meeting both grade limits? Compare against the reference Tiny Instant-Only (SM217) alone and in the T24 pair at weight 0.68.",
-   "why": "",
-   "job": "Mixed-weight Tiny cool-down (SM222): train sm222-ctlcheck",
-   "linked": true,
-   "track": "small model",
-   "ticket": "002603-sm222",
-   "started": "10:06",
-   "elapsed": "0:00",
-   "progress": null,
-   "eta": "~10:21"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -690,6 +674,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002603-sm222",
+   "id": "SM222",
+   "what": "Mixed-weight Tiny cool-down (SM222): train sm222-ctlcheck",
+   "ended": "10:15",
+   "date": "12-13",
+   "exit": 1,
+   "ran": "0:08"
+  },
+  {
    "ticket": "002602-sm222",
    "id": "SM222",
    "what": "Mixed-weight Tiny cool-down (SM222): trainer smoke of sm222-rk2-p1 (2 users, scratch copy, checks instant_recall_kappa in result.json)",
@@ -733,15 +726,6 @@
    "date": "12-12",
    "exit": 0,
    "ran": "0:10"
-  },
-  {
-   "ticket": "002597-sm221",
-   "id": "SM221",
-   "what": "Recall-only Tiny cool-down (SM221): train sm221-rk0x (extra pass: SM197&#x27;s Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026)",
-   "ended": "17:04",
-   "date": "12-12",
-   "exit": 0,
-   "ran": "0:46"
   }
  ],
  "plan": [
@@ -765,11 +749,12 @@
    "what": "Mixed-weight Tiny Instant-Only (SM222): keep 20% of the grade loss in both cool-down passes and retain the same recall-only extra pass as the reference Tiny model.",
    "when": "Started 10:06 Sun 12-13. About 505 GPU minutes, budget 570.",
    "decides": "Can Tiny retain the recall gain while meeting both grade limits? Compare against the reference Tiny Instant-Only (SM217) alone and in the T24 pair at weight 0.68.",
-   "state": "running",
+   "state": "done",
    "started_at": "2026-12-13T10:06:36+01:00",
+   "ended": "10:15",
+   "exit": 1,
    "started": "10:06",
-   "ticket": "002603-sm222",
-   "ends_at": "2026-12-13T10:21:50+01:00"
+   "ended_at": "2026-12-13T10:15:26+01:00"
   },
   {
    "id": "SM221",
