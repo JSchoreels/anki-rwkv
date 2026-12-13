@@ -437,3 +437,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM223 HANDOFF names runbook, smoke log and output paths; smoke log records ticket) · 6 pushed: ok (main and sm223 0 ahead; report-only stray scan: 228944 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (next GPU ticket started after completion; no overlap)
 - notes: Two-user smoke covered 1,024 reviews and exited 0 in 12.9 seconds. `instant_recall_kappa` matched at 0.2 in option and result.
+
+## 2026-12-13 17:15 — Mixed-weight Tiny confirmation control and GPU smoke (002613-sm223, 002614-sm223)
+- verdict: clean (0 violations; 002613 exit 1 was the planned 400-user snapshot stop)
+- 1 lane: ok (training control and parity smoke; throughput incidental) · 2 quiet: n/a · 3 expected: ok (002613 15 min → 8 min 37.5 s; 002614 20 min → 37.1 s) · 4 exit: ok (002613 reached the registered 400-user snapshot stop and G1 passed; 002614 exit 0)
+- 5 handoff: ok (committed SM223 HANDOFF names runbook, logs and output paths; control ticket and smoke are recorded) · 6 pushed: ok (main and sm223 0 ahead; report-only stray scan: 228946 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue records show sequential tickets, no overlap)
+- notes: Control G1 passed at the 400-user snapshot (1,189 updates, 31,962,943 reviews); `check-ctl-sm223.json` reports no problems. GPU smoke passed both T24 row/dump reproductions exactly; S1 peak was 6,223 MiB.
