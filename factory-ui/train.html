@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="nav-label" content="8k/2k run">
+<meta name="nav-order" content="4">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8k Training Run</title>
+<meta name="description" content="Live progress of the 8k-user training / 2k-user held-out evaluation run: which user slices each epoch has trained, and the held-out metrics after each evaluation.">
+
+<link rel="icon" href="./src/factory.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="./src/train.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <p class="eyebrow"><a href="./">anki-rwkv</a> · <a href="factory.html">Factory overview</a> · <a href="factory-archive.html">Factory archive</a></p>
+      <h1>8k / 2k training run</h1>
+      <p class="lede">Follow each training epoch and see how the model scored on held-out reviews.</p>
+    </div>
+    <button id="theme" class="btn" type="button" aria-label="Toggle light and dark theme">Theme</button>
+  </div>
+</header>
+<div id="app"></div>
+<noscript>Enable JavaScript to display the interactive page.</noscript>
+
+<script src="/common.js"></script>
+<script type="module" src="./src/train.tsx"></script>
+<script src="/nav.js" defer></script>
+</body>
+</html>

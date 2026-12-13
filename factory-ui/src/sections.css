@@ -1,0 +1,38 @@
+/* Page switch and local index */
+[hidden] { display: none !important; }
+.factory-menu { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.factory-menu .wrap, .page-switch, .secnav { display: flex; align-items: center; flex-wrap: wrap; }
+.factory-menu .wrap { gap: 6px 16px; padding-block: 9px; }
+.factory-menu a { font-size: 14px; text-decoration: none; color: var(--ink); padding: 5px 10px; white-space: nowrap; border-radius: 6px; }
+.factory-menu a:hover { background: var(--accent-soft); }
+.page-switch { padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); font-weight: 600; }
+.page-switch [aria-current] { color: var(--bg); background: var(--accent); }
+.secnav { gap: 2px; }
+.secnav a[aria-current] { color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 -2px var(--accent); }
+main.wrap { padding-block: 16px 30px; }
+main > .panel { scroll-margin-top: calc(var(--menu-height, 64px) + 10px); }
+.panel a, .section-link { color: var(--accent); text-underline-offset: 3px; }
+.section-link { font-size: 14px; }
+@media (max-width: 720px) {
+  .factory-menu .wrap { padding: 5px 10px; gap: 3px; }
+  .factory-menu a { font-size: 12.5px; padding: 4px 7px; }
+  .factory-menu .page-switch { padding: 2px; }
+  .secnav { gap: 1px; }
+  .top { padding-top: 16px; }
+  .top-row { gap: 8px; }
+  .top .btn { font-size: 13px; padding: 4px 9px; }
+}
+
+.top-row > div, .panel, .cards > * { min-width: 0; }
+.top, .panel, .cards { overflow-wrap: anywhere; }
+.top a, .foot a { color: var(--accent); text-underline-offset: 3px; }
+.eyebrow a, .eyebrow [aria-current] { display: inline-block; max-width: 100%; }
+main > .panel :target { scroll-margin-top: calc(var(--menu-height, 64px) + 10px); }
+@media (max-width: 560px) {
+  .panel { padding: 12px; }
+  .wrap { padding-inline: 12px; }
+  .card { padding: 12px; }
+}
+
+.diagram-tip { position: fixed; z-index: 40; pointer-events: none; padding: 8px 12px; border-radius: 9px;
+  max-width: min(282px, 94vw); background: var(--ink); color: var(--bg); font-size: 13px; box-shadow: var(--shadow); }

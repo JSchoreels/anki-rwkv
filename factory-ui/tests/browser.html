@@ -67,6 +67,39 @@ try {
     check(active?.textContent === emptyKind, 'lost result kind');
     find('#kinds button').click();
     check(!find('[role=alert]'), 'archive interaction failed');
+    await visit('');
+    const before = find('#wkv-explain').textContent;
+    find('#wkv-step').click();
+    await until(() => find('#wkv-explain').textContent !== before, 'memory step');
+    await visit('models.html');
+    await until(() => find('#results-tables'), 'missing benchmark data');
+    check(frame.contentDocument.querySelectorAll('#fstrip button').length === 92, 'input count');
+    find('#fstrip button').click();
+    await until(() => find('#fstrip button').ariaPressed === 'true', 'feature selection');
+    const scores = find('#results-tables details');
+    if (scores) {
+      scores.querySelector('summary').click();
+      check(scores.open && scores.querySelector('tbody tr'), 'benchmark table');
+      check(frame.contentDocument.documentElement.scrollWidth <= frame.contentDocument.documentElement.clientWidth, 'wide benchmark');
+    }
+    await visit('campaign.html');
+    const decision = find('#legend button');
+    decision.click();
+    await until(() => decision.ariaPressed === 'false', 'chart filter');
+    check(find('#ch-x') && find('#ch-b') && find('#tbl tbody tr'), 'campaign plots or rows');
+    await visit('train.html');
+    check(find('#rows') && find('#details tr'), 'training metrics');
+    await visit('small-vs-big.html');
+    find('#t-curve').click();
+    await until(() => find('#t-curve').ariaPressed === 'true', 'prediction switch');
+    await visit('donations.html');
+    check(find('#goals [role=progressbar]') && find('#sec-donate a[href="donate.html"]'), 'donation milestones or guide');
+    if (find('#hist-svg')) {
+      const zoom = find('#hist-zoom button:nth-child(2)');
+      zoom.click();
+      await until(() => zoom.ariaPressed === 'true', 'donation history zoom');
+    }
+    check(!find('[role=alert]'), 'donation page interaction failed');
   }
   document.body.textContent = 'Passed';
   document.body.id = 'passed';

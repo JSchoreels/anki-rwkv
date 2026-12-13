@@ -1,3 +1,4 @@
+import './comparison.css';
 import type { Benchmark, Head, Headline, Snapshot } from './types';
 import { Charts } from './Charts';
 import { Tag } from './ui';
@@ -17,7 +18,7 @@ function Difference({ row, reference, head }: { row: Benchmark; reference?: Benc
   </td>;
 }
 
-function Comparison({ rows, excluded }: { rows: Benchmark[]; excluded: boolean }) {
+export function Comparison({ rows, excluded }: { rows: Benchmark[]; excluded: boolean }) {
   const ordered = [...rows.filter(r => r.ref), ...rows.filter(r => !r.ref)];
   const reference = rows.find(row => row.ref);
   const dated = rows.some(row => row.date);

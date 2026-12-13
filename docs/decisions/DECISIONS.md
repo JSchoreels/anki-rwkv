@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-13
 
+- **You** - Bring the other factory pages into the same frontend. **Agent** - Build all eight interactive pages with React, TypeScript and Vite. Keep the consent guides static and the generated data-quality report independent.
+
 - **Agent** - Check the assembled factory pages in Chrome before publishing. The architecture review found navigation, filtering and missing plan status failures that the original tests missed.
 
 - **You** - Adopt React, TypeScript and Vite for the factory overview and archive. **Agent** - Keep the existing GitHub Pages URLs, shared navigation, publisher and public JSON files. Check the actual React components before deployment.

@@ -13,6 +13,13 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1213-08 - Share the frontend across the interactive site (You and Agent)
+
+- **Decision** — Jonathan requested a consistent implementation for the other factory pages, including Models. Keep the existing URLs and GitHub Pages workflow. Vite discovers every top-level HTML entry in [factory-ui](../../factory-ui/).
+- **Implementation** — All eight interactive pages use the same React section navigation and error handling. The hub and Models use the same distilled Small configuration (w64). Render the speed charts locally with SVG. Keep both donation guides readable without JavaScript, the legacy redirect intact and the separately generated data-quality report under its existing publisher.
+- **Checks** — Test the production pages at phone and desktop widths. Cover model sizes, read-only memory queries, published metrics, consent thresholds and projections. Existing data sources, training jobs, consent rules and model selection stay unchanged.
+- **Recovery** — Revert the frontend migration as a unit to restore the prior HTML and scripts. No snapshot conversion is required.
+
 ### D-1213-07 - Test factory interactions before publishing (Agent)
 
 - **Decision** — Run the [browser checks](../../factory-ui/tests/browser.html) on the assembled site before the Pages workflow uploads it. Use the runner's Chrome and the existing Vite server. The test page stays outside the deployment.

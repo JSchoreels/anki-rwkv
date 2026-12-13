@@ -1,0 +1,18 @@
+.cmp { overflow-x: auto; margin-top: 6px; }
+.cmp .foot { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.cmp table { font-size: 13px; }
+.cmp th, .cmp td { padding: 4px 8px; }
+.cmp th:first-child, .cmp td:first-child { padding-left: 0; }
+.cmp td:first-child { white-space: normal; min-width: min(20rem, 50vw); }
+.cmp th.n, .cmp td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.cmp td.n.good { font-weight: 600; }
+/* gap to the big model: <= 0.25% green, 0.25-0.50% yellow, > 0.50% orange-red */
+.cmp td.n.mid { color: var(--c-extend); font-weight: 600; }
+.cmp td.n.far { color: var(--c-rejected); font-weight: 600; }
+.cmp tr.ref td { color: var(--muted); }
+.cmp tr.top td:first-child { font-weight: 600; }
+.cmp td { vertical-align: top; }
+.cmp tbody tr + tr td { border-top: 1px solid var(--line); }
+.cmp .vnote { color: var(--muted); font-size: 12px; font-weight: 400; margin-top: 2px; line-height: 1.35; }
+.cmp .ev { color: var(--muted); }
+.cmp tr.leak td { opacity: .72; }

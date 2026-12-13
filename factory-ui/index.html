@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="nav-label" content="anki-rwkv">
+<meta name="nav-order" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anki-rwkv</title>
+<meta name="description" content="Home of anki-rwkv: interactive explanations of how the RWKV spaced-repetition model reads an Anki review history, plus links to the model architectures, the R01 GPU speed campaign and the 8k/2k training run.">
+
+<link rel="icon" href="./src/factory.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="./src/explain.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <p class="eyebrow"><a href="./">anki-rwkv</a> · <a href="factory.html">Factory overview</a> · <a href="factory-archive.html">Factory archive</a></p>
+      <h1>Predicting memory with <span class="accent">RWKV</span></h1>
+      <p class="lede">See how a model turns an Anki review history into a prediction of what you’ll remember. Try the interactive examples below.</p>
+    </div>
+    <button id="theme" class="btn" type="button" aria-label="Toggle light and dark theme">Theme</button>
+  </div>
+</header>
+<div id="app"></div>
+<noscript>Enable JavaScript to display the interactive page.</noscript>
+<footer class="wrap foot">
+  Source: <a href="https://github.com/JSchoreels/anki-rwkv">github.com/JSchoreels/anki-rwkv</a>. The toy examples on this page are illustrations; the real model sizes are on the <a href="models.html">architecture page</a>.
+</footer>
+<script src="/common.js"></script>
+<script type="module" src="./src/index.tsx"></script>
+<script src="/nav.js" defer></script>
+</body>
+</html>

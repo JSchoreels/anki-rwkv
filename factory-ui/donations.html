@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="nav-label" content="data campaign">
+<meta name="nav-order" content="5">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Collection Campaign</title>
+<meta name="description" content="User data collection campaign: how many Anki review histories have been donated so far, how duplicates are removed, and how far we are from an evaluation set and from the size of the anki-revlogs-10k dataset.">
+
+<link rel="icon" href="./src/factory.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="./src/donations.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <p class="eyebrow"><a href="./">anki-rwkv</a> · <a href="factory.html">Factory overview</a> · <a href="factory-archive.html">Factory archive</a></p>
+      <h1>User data collection campaign</h1>
+      <p class="lede">Donated Anki review histories compared with the 10k dataset. <a href="donate.html">How to donate</a></p>
+    </div>
+    <button id="theme" class="btn" type="button" aria-label="Toggle light and dark theme">Theme</button>
+  </div>
+</header>
+<div id="app"></div>
+<noscript>Enable JavaScript to display the interactive page.</noscript>
+<footer class="wrap foot">
+  Source: <a href="https://github.com/JSchoreels/anki-rwkv">github.com/JSchoreels/anki-rwkv</a> &middot; <code>scripts/publish_donations_page.py</code>
+</footer>
+<script src="/common.js"></script>
+<script type="module" src="./src/donations.tsx"></script>
+<script src="/nav.js" defer></script>
+</body>
+</html>

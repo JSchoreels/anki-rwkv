@@ -30,7 +30,7 @@ def candidates(site):
         yield path, path.relative_to(site).as_posix()
     # The source tree splits static pages and Vite entries. The deployed tree is already flat.
     if site.resolve() == Path(__file__).resolve().parents[1] / "pages":
-        for path in sorted((site.parent / "factory-ui").glob("factory*.html")):
+        for path in sorted((site.parent / "factory-ui").glob("*.html")):
             yield path, path.name
 
 

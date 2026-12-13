@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="nav-label" content="model architectures">
+<meta name="nav-order" content="2">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Architectures</title>
+<meta name="description" content="Explore the reference and 64-channel RWKV architectures, parameter counts, state memory and output heads.">
+
+<link rel="icon" href="./src/factory.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="./src/explain.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <p class="eyebrow"><a href="./">anki-rwkv</a> · <a href="factory.html">Factory overview</a> · <a href="factory-archive.html">Factory archive</a></p>
+      <h1>Inside the <span class="accent">RWKV models</span></h1>
+      <p class="lede">Compare Alex’s reference network with the distilled 64-channel Small model, from each review’s 92 inputs to the two predictions.</p>
+    </div>
+    <button id="theme" class="btn" type="button" aria-label="Toggle light and dark theme">Theme</button>
+  </div>
+</header>
+<div id="app"></div>
+<noscript>Enable JavaScript to display the interactive page.</noscript>
+<footer class="wrap foot">
+  <a href="./">How RWKV works</a> &middot; <a href="campaign.html">R01 speed campaign</a> &middot; <a href="train.html">8k/2k training run</a>
+</footer>
+<script src="/common.js"></script>
+<script type="module" src="./src/models.tsx"></script>
+<script src="/nav.js" defer></script>
+</body>
+</html>

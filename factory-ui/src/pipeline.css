@@ -46,3 +46,8 @@
 .pl-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin-top: 6px; }
 .pl-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 @media (max-width: 760px) { .pl-roles { grid-template-columns: 1fr; } }
+
+.plot-wrap { overflow-x: auto; margin-block: 16px; }
+.plot-wrap svg { display: block; min-width: 660px; font-size: 13px; fill: var(--muted); }
+.plot-wrap [data-tip]:hover { stroke: var(--ink); stroke-width: 2; }
+#tbl td:nth-child(2) { white-space: normal; min-width: 160px; }

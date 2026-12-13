@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
+import { readdirSync } from 'node:fs';
+
+const root = import.meta.dirname;
 
 export default defineConfig({
   plugins: [react()],
@@ -9,10 +12,7 @@ export default defineConfig({
   appType: 'mpa',
   build: {
     rolldownOptions: {
-      input: [
-        resolve(import.meta.dirname, 'factory.html'),
-        resolve(import.meta.dirname, 'factory-archive.html'),
-      ],
+      input: readdirSync(root).filter(name => name.endsWith('.html')).map(name => resolve(root, name)),
     },
   },
 });

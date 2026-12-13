@@ -62,11 +62,11 @@ code { font-size: .9em; background: color-mix(in srgb, var(--muted) 12%, transpa
 .tip .m { color: var(--muted); }
 
 /* ---------- Models page ---------- */
-.cards.compact .v { font-size: clamp(1.2rem, 2.6vw, 1.65rem); white-space: nowrap; }
+.cards.compact .v { font-size: clamp(1.2rem, 2.6vw, 1.65rem); white-space: normal; }
 .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0 0; }
-.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.cmp > div { min-width: 0; }
-.cmp h3 { margin-top: 4px; }
+.compare-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.compare-pair > div { min-width: 0; }
+.compare-pair h3 { margin-top: 4px; }
 
 /* 92-feature strip */
 .fstrip { display: grid; grid-template-columns: repeat(46, minmax(0, 1fr)); gap: 3px; margin: 12px 0 6px; }
@@ -197,7 +197,7 @@ table.plain td.r, table.plain th.r { text-align: right; font-variant-numeric: ta
 
 @media (max-width: 900px) {
   .hub, .stat-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .cmp, .wkv, .curvebox { grid-template-columns: minmax(0, 1fr); }
+  .compare-pair, .wkv, .curvebox { grid-template-columns: minmax(0, 1fr); }
   .pipe { grid-template-columns: minmax(0, 1fr); }
   .fstrip { grid-template-columns: repeat(23, minmax(0, 1fr)); }
 }
@@ -207,4 +207,21 @@ table.plain td.r, table.plain th.r { text-align: right; font-variant-numeric: ta
   .mem { grid-template-columns: 70px minmax(0, 1fr); }
   .mem .kib { grid-column: 2; text-align: left; }
   .vec { grid-template-columns: repeat(32, minmax(0, 1fr)); }
+}
+
+.fstrip button { border: 0; padding: 0; min-width: 0; }
+.fstrip button:focus-visible { outline: 2px solid var(--ink); }
+.fgroup.active { background: var(--accent-soft); }
+.flow, .sbar-label, .stage { min-width: 0; }
+.stage .t { flex-wrap: wrap; }
+.architecture .keys button { font: inherit; color: inherit; background: none; padding: 3px; border: 0; cursor: pointer; }
+.architecture .keys button[aria-pressed=true] { text-decoration: underline; }
+#results-tables { margin-top: 12px; }
+#results-tables table th { position: static; }
+.waffle.layer-grid { --wcols: 10; max-width: 260px; }
+.mem .mat { --ms: 18px; }
+@media (max-width: 600px) {
+  .rug .tick:last-child { transform: translateX(-82%); }
+  .sbar-label { flex-wrap: wrap; }
+  .flow .heads3 { grid-template-columns: 1fr; }
 }

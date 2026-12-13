@@ -38,10 +38,10 @@ try {
   const { stdout } = await promisify(execFile)(chrome, [
     '--headless', '--disable-gpu', '--disable-background-networking',
     '--no-first-run', '--no-default-browser-check', '--user-data-dir=' + profile,
-    '--dump-dom', '--virtual-time-budget=20000', url,
+    '--dump-dom', '--virtual-time-budget=45000', url,
   ], { timeout: 45000, windowsHide: true });
   if (!stdout.includes('<body id="passed">')) throw new Error(stdout.slice(-800) || 'No browser output');
-  console.log('Factory overview and archive passed Chrome checks at 1440 and 390 pixels.');
+  console.log('All eight interactive pages passed Chrome checks at 1440 and 390 pixels.');
 } finally {
   await server.close();
   rmSync(profile, { recursive: true, force: true, maxRetries: 3 });

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { after, test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -145,5 +145,87 @@ test('the published shortlist has a baseline and a size winner for every ranked 
       assert.ok(rows.some(other => other.size === row.size && other.vsSize === 0));
       assert.ok(Number.isFinite(Date.parse(row.date)));
     }
+  }
+});
+
+const fromData = name => JSON.parse(readFileSync('../pages/data/' + name + '.json', 'utf8'));
+const staticPage = (component, props) => renderToStaticMarkup(createElement(component, props));
+
+test('every interactive URL has one source and one site menu entry', () => {
+  const menu = JSON.parse(readFileSync('../pages/nav.json', 'utf8')).pages;
+  for (const file of readdirSync('.').filter(name => name.endsWith('.html'))) {
+    assert.equal(existsSync('../pages/' + file), false, 'static copy shadows ' + file);
+    const url = file === 'index.html' ? './' : file;
+    assert.equal(menu.filter(link => link.href === url).length, 1, 'check site navigation for ' + url);
+  }
+});
+
+test('architecture and homepage describe the same 92-input preset and read-only queries', async () => {
+  const { alex, small, features, streamBytes } = await vite.ssrLoadModule('/src/architecture.ts');
+  const { Home } = await vite.ssrLoadModule('/src/Home.tsx');
+  const { ModelExplorer } = await vite.ssrLoadModule('/src/ModelExplorer.tsx');
+  const { memoryAt, SEQ } = await vite.ssrLoadModule('/src/examples.ts');
+  assert.equal(features.length, 92);
+  assert.equal(features[22][0], 'scaled_state');
+  assert.equal(alex.total, 2762884);
+  assert.equal(small.total, 331511);
+  assert.equal(streamBytes(small, 'card', 2), 8.75 * 1024);
+  assert.match(staticPage(Home), /331,511/);
+  const html = staticPage(ModelExplorer);
+  assert.match(html, /331,511/);
+  assert.equal((html.match(/class="fcell/g) ?? []).length, 92);
+  SEQ.forEach(([, value], i) => {
+    if (!value) assert.deepEqual(memoryAt(i+1, 'delta', 0.9, 0.8), memoryAt(i, 'delta', 0.9, 0.8));
+  });
+});
+
+test('training and speed pages render published metrics and completed runs stop refreshing', async () => {
+  const { Run, active } = await vite.ssrLoadModule('/src/TrainingRun.tsx');
+  const { SpeedReport } = await vite.ssrLoadModule('/src/SpeedCampaign.tsx');
+  const base = fromData('train-8k');
+  const html = staticPage(Run, { base });
+  assert.equal(active({ status: 'finished' }), false);
+  assert.equal(active({ status: 'training', mock: true }), false);
+  assert.equal(active({ status: 'evaluating' }), true);
+  assert.doesNotMatch(html, /NaN|undefined|Invalid Date/);
+  const final = base.epochs.at(-1)?.evaluation?.final_test;
+  if (final?.instant) assert.ok(html.includes(final.instant.LogLoss.weighted.toFixed(4)));
+  const data = fromData('r01');
+  const speed = staticPage(SpeedReport, { data });
+  // Several experiment descriptions discuss NaN checks. Only inspect the plotted values.
+  assert.doesNotMatch(speed, /(?:d|cx|cy|x|y|transform|width|height)="[^"]*(?:NaN|undefined|Infinity)/);
+  const h = data.headline;
+  assert.ok(speed.includes((h.accepted_reviews_per_second/h.baseline_reviews_per_second).toFixed(2) + '×'));
+  assert.ok(speed.includes('id="ch-b"'));
+});
+
+test('donation projections start at the last measured value and the slower milestone decides', async () => {
+  const { pace, fitProjection, checkProjection } = await vite.ssrLoadModule('/src/donationData.ts');
+  const history = fromData('donations-history');
+  const fit = fitProjection(history);
+  const last = history.at(-1);
+  assert.equal(fitProjection(history.slice(0, 3)), null);
+  assert.equal(checkProjection([]), null);
+  for (const curve of [fit.log, fit.lev]) {
+    assert.ok(Math.abs(curve.f(Date.parse(last.t)) - last.reviews) < 0.001);
+    assert.ok(curve.f(fit.end) >= last.reviews);
+  }
+  const rate = pace({ inventory_run:'2026-12-03', donations: { donors_with_reviews: 200, reviews_unique: 11000 },
+    goals: { goals: [{ users_target: 250, reviews_target: 12500 }] } },
+    { t:'2026-12-01', donors: 100, reviews: 10000 });
+  assert.equal(rate.next.users, 1);
+  assert.equal(rate.next.logs, 3);
+  assert.equal(rate.next.total, 3);
+});
+
+test('missing consent or fewer than five public donors never show review counts or progress bars', async () => {
+  const { DatasetGoals } = await vite.ssrLoadModule('/src/DonationCampaign.tsx');
+  for (const [status, donors] of [['stale', 15], ['ok', 4]]) {
+    const dataset = { status, donors, reviews: 91000, consents_as_of: '2026-12-01', goals: [
+      { id:'1', name:'Milestone', users_pct:10, reviews_pct:20, users_target:1000, reviews_target:1000000 },
+    ] };
+    const html = staticPage(DatasetGoals, { dataset });
+    assert.doesNotMatch(html, /91k|91,000|progressbar/);
+    assert.match(html, status === 'ok' ? /Fewer than 5 donors/ : /Consent figures not updated/);
   }
 });
