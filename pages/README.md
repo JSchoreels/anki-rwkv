@@ -14,7 +14,11 @@ The workflow also copies `docs/data-quality/` (review-relations results written 
 
 ## Current leaders
 
-Keep the top of the factory page in this order. Show the current family and accuracy first, then live work, then the plan. Open every section by default, including recent jobs, scoring details and archives. Show all plan, backlog and result entries on load. Readers can collapse sections and filter the lists. The two rows per size compare the latest integrated opt-in pair with the Anki fork's default pair. The active experiment joins only after acceptance and integration.
+Keep the current family and its scores first, followed by the recent leaderboard, live work and the plan. Give every section a visible menu link. Open sections by default, including scoring details and recent jobs. Show the active plan and three newest results, with buttons for earlier plans and the full result history. Filters and search cover all results. The cards show the latest integrated pair per size. Keep the actual default selection and paired comparisons in the scoring details.
+
+The recent leaderboard ranks selected individual models by review-weighted LogLoss. Show five initially. Offer both heads and all sizes, excluding Instant-Only models from Curve. Use reference 8-bit weights and state, show-time inputs, neighbour handling for deleted cards and the same user set and review counts as the cards. Keep blends, app corrections, alternate formats and ongoing work out of this list. Keep the matched historical table separate from earlier measurements that used deleted-card information unavailable at prediction time.
+
+When a comparable checkpoint is selected, add its revision, row label, selection date, size, trained heads and short name to `REVISIONS` and `RECENT` in the comparison script. Rebuild the aggregate snapshot as below. Check both rankings and the size filters. A ranking alone does not change model selection.
 
 At a family or default change, check the actual size mapping and blend weights on the remote fork's main revision. Update the pinned sources, labels, roles and weights in `scripts/factory_leaders.py` and the page's selection wording together. Run `.venv/Scripts/python.exe -B scripts/factory_leaders.py` once locally. Copy only its aggregate output to `leaders` in `data/factory-curated.json`. Check the published JSON, role labels and family switch before announcing activation. Never export user rows, per-review predictions or input archives. A queue refresh reuses this snapshot without reading the archives.
 

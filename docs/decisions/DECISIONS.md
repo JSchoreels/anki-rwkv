@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-13
 
+- **You** - Put a ranked list of recent models below Current leaders. **Agent** - Compare individual 8-bit models on 716 matched users. Small trained on labels alone (SM205) leads Instant and Big with session inputs (SM187) leads Curve. Separate the four historical rows with input leakage. Keep Anki defaults unchanged.
+
 - **You** - Put the current family and accuracy first on the factory page, followed by live work and the plan. **Agent** - Compare the integrated opt-in and default pairs on 716 common users. Big has the lowest Curve loss. Small and Big are too close to call on Instant. No model selection change.
 
 - **You** - Use English in chat and automated updates. **Agent** - Apply the proposed four-week planning targets as guidance. Review actual GPU hours weekly and milestones monthly within the current authorization.

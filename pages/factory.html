@@ -26,10 +26,9 @@
   .secnav a { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-size: 14px; white-space: nowrap; }
   .secnav a:hover { border-color: var(--accent); }
   .secnav a[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-  .secnav .n { opacity: .75; font-size: 12.5px; }
-  main section[id] { scroll-margin-top: 56px; }
+  .secnav a.primary { font-weight: 600; }
+  main > .panel { scroll-margin-top: calc(var(--menu-height, 52px) + 8px); }
   @media (max-width: 760px) {
-    .secnav .wrap { flex-wrap: nowrap; overflow-x: auto; }
     .rc table.tk-table th, .rc table.tk-table td { white-space: nowrap; }
   }
   .tk .verdict { font-weight: 600; margin: 0 0 4px; }
@@ -82,33 +81,41 @@
   .leader { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 0; }
   .leader h3 { margin: 0 0 4px; font-size: 17px; display: flex; align-items: center; justify-content: space-between; }
   .leader h3 span { color: var(--muted); font-weight: normal; font-size: 12px; }
-  .leader table { width: 100%; font-size: 14px; table-layout: fixed; font-variant-numeric: tabular-nums; }
-  .leader table th, .leader table td { padding: 5px 0; text-align: right; position: static; background: none; white-space: normal; border: 0; }
-  .leader table thead th { border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-  .leader table th:first-child { text-align: left; width: 31%; }
-  .leader tbody th { color: var(--ink); font-size: 13px; font-weight: 500; }
-  .leader td span { display: block; color: var(--muted); font-size: 12px; }
-  .leader tbody tr:first-child td { font-size: clamp(16px, 1.4vw, 21px); font-weight: 650; }
-  .leader tbody tr:first-child td span { font-weight: 400; }
-  .leader tbody tr:last-child > * { border-top: 1px solid var(--line); font-size: 13px; }
-  .leader .gain { color: var(--c-accepted); font-weight: 600; }
+  .leader dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding-top: 6px; border-top: 1px solid var(--line); }
+  .leader dl div + div { border-left: 1px solid var(--line); padding-left: 14px; }
+  .leader dt, .leader dd span { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+  .leader dd { margin: 0; font-size: clamp(17px, 1.6vw, 22px); font-weight: 650; font-variant-numeric: tabular-nums; }
   #leader-note { margin: 0; font-size: 15px; }
   #leaders details { margin-top: 6px; font-size: 13px; }
   #leaders summary { cursor: pointer; color: var(--accent); }
   #leader-method p { margin: 6px 0; }
+  #leader-method ul { margin: 4px 0; }
+  .rank-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .rank-controls .btn { font-size: 13px; padding: 5px 8px; }
+  .rank-controls .filters { margin: 0; }
+  #ranking { margin: 10px 0 6px; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+  #ranking li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 8rem 7rem; gap: 8px; align-items: center; border-top: 1px solid var(--line); padding: 7px 4px; font-size: 14px; }
+  #ranking .rank { text-align: center; color: var(--muted); font-weight: 600; }
+  #ranking li:first-child .rank, #ranking li:first-child strong { color: var(--accent); }
+  #ranking small, #ranking time { color: var(--muted); font-size: 13px; }
+  #ranking strong { text-align: right; font-size: 16px; }
+  #rank-more { font-size: 13px; padding: 5px 10px; }
+  @media (max-width: 700px) {
+    #ranking li { grid-template-columns: 1.3rem minmax(0, 1fr) auto; gap: 0 6px; padding: 7px 0; }
+    #ranking small { display: block; }
+    #ranking time { grid-column: 2; }
+    #ranking strong { grid-column: 3; grid-row: 1 / span 2; font-size: 14px; }
+  }
   .factory-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin: 8px 0; }
-  .secnav .wrap { flex-wrap: nowrap; overflow-x: auto; }
   .panel-head h2 .ordinal { color: var(--accent); margin-right: 6px; }
   @media (max-width: 1020px) {
     .leader-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .leader { padding: 8px 10px; }
-    .leader table th, .leader table td { padding: 3px 0; }
   }
   @media (max-width: 540px) {
     .secnav .wrap { gap: 4px; padding-left: 8px; padding-right: 8px; }
     .secnav a { font-size: 12px; padding: 4px 7px; }
     .secnav .ordinal { display: none; }
-    .leader table { font-size: 13px; }
   }
   #sec-roadmap { --road-color: var(--accent); }
   .road-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 18px 0; }
@@ -130,7 +137,6 @@
   .snapshot summary, #now summary { cursor: pointer; font-weight: 600; }
   .snapshot > summary { font-size: 1.15rem; }
   .snapshot:target { outline: 1px solid var(--accent); }
-  .snapshot { scroll-margin-top: 60px; }
   #now details { min-width: 0; }
   @media (max-width: 1100px) { .road-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .road-grid, .road-plan { grid-template-columns: minmax(0, 1fr); } }
@@ -175,6 +181,10 @@
   .cmp tbody tr + tr td { border-top: 1px solid var(--line); }
   .cmp .vnote { color: var(--muted); font-size: 12px; font-weight: 400; margin-top: 2px; line-height: 1.35; }
   .cmp .ev { color: var(--muted); }
+  #headline h3 { margin: 14px 0 4px; font-size: 16px; }
+  #headline a { color: var(--accent); }
+  #excluded-benchmarks { border-left: 3px solid var(--c-rejected); padding-left: 14px; margin-top: 20px; }
+  #excluded-benchmarks .card { box-shadow: none; }
   .now h3 { margin: 10px 0 0; font-size: 14px; color: var(--muted); font-weight: 600; }
   .now .table-wrap { margin-top: 4px; max-height: none; }
   .mini th, .mini td { padding: 5px 8px; vertical-align: top; }
@@ -219,9 +229,15 @@
 </header>
 
 <nav class="secnav" aria-label="Sections"><div class="wrap">
-  <a href="#leaders"><span class="ordinal">1. </span>Current leaders</a>
-  <a href="#sec-now"><span class="ordinal">2. </span>What's going on</a>
-  <a href="#sec-roadmap"><span class="ordinal">3. </span>What's the plan</a>
+  <a href="#leaders" class="primary"><span class="ordinal">1. </span>Current leaders</a>
+  <a href="#leaderboard">Leaderboard</a>
+  <a href="#sec-now" class="primary"><span class="ordinal">2. </span>What's going on</a>
+  <a href="#sec-roadmap" class="primary"><span class="ordinal">3. </span>What's the plan</a>
+  <a href="#sec-plan">Experiment plan</a>
+  <a href="#sec-backlog">Backlog</a>
+  <a href="#sec-results">Results</a>
+  <a href="#headline">Historical benchmarks</a>
+  <a href="#sec-family">Family history</a>
 </div></nav>
 
 <main class="wrap">
@@ -229,11 +245,31 @@
     <div class="panel-head row"><h2><span class="ordinal">1.</span> Current leaders</h2><p class="hint" id="leader-pool"></p></div>
     <p id="leader-note">Loading the current family comparison…</p>
     <div class="leader-list" id="leader-list"></div>
-    <p class="hint" id="leader-guide"></p>
     <details open>
       <summary>Model selection, scoring and 95% confidence intervals</summary>
       <div id="leader-method"></div>
     </details>
+  </section>
+
+  <section class="panel" id="leaderboard" hidden>
+    <div class="panel-head row">
+      <h2>Recent leaderboard</h2>
+      <div class="rank-controls">
+        <div class="filters" role="group" aria-label="Rank models by LogLoss">
+          <button type="button" class="chip" data-head="instant" aria-pressed="true">Instant</button>
+          <button type="button" class="chip" data-head="curve" aria-pressed="false">Curve</button>
+        </div>
+        <select id="rank-size" class="btn" aria-label="Filter leaderboard by model size">
+          <option value="">All sizes</option><option>Big</option><option>Small</option><option>Tiny</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint" id="rank-scope"></p>
+    <ol id="ranking" aria-label="Ranked models"></ol>
+    <div class="panel-head row">
+      <span class="hint" id="rank-count" aria-live="polite"></span>
+      <button id="rank-more" type="button" class="btn" aria-expanded="false" aria-controls="ranking" hidden>Show all</button>
+    </div>
   </section>
 
   <section class="panel" id="sec-now">
@@ -279,16 +315,29 @@
       <p class="hint">Lower LogLoss is better. Check the reference, users and precision in each result before comparing runs.</p>
     </div>
     <div class="filters" id="kinds" role="group" aria-label="Filter by kind"></div>
+    <div class="panel-head row">
+      <p class="hint" id="result-count" aria-live="polite"></p>
+      <button class="btn" id="result-history" type="button" aria-controls="results results-cards" aria-expanded="false" hidden>Show all results</button>
+    </div>
     <div class="table-wrap free tablewrap-sm"><table class="sm-table" id="results"></table></div>
     <div class="cardlist" id="results-cards"></div>
-    <p class="hint" id="result-count" aria-live="polite"></p>
   </details>
 
   <details class="panel snapshot" id="headline" open>
     <summary>Historical benchmark comparisons</summary>
-    <p class="hint">These snapshots use different cohorts and training recipes. Model availability and throughput refer to the measurement date. See Results for later changes.</p>
+    <h3>Matched comparison · 716 users</h3>
+    <p class="hint">Compare models within this table. They used the same 28,053,335 reviews, show-time inputs and 8-bit weights and state. The earlier benchmark scored individual models. Current leaders uses the corrected Big curve and the Tiny blend. Availability labels refer to the original evaluation.</p>
+    <p class="hint"><a href="https://github.com/JSchoreels/anki-rwkv/blob/3965efb27d5af447debdbcc0074dbef0d2ae1312/artifacts/small-model/best-rescore/best-table.md">Matched benchmark report</a> · <a href="https://github.com/JSchoreels/anki-rwkv/tree/f62a13a33b4b74ec85502f138db84e6753426961/artifacts/small-model/sm188">Big Instant-Only evaluation (SM188)</a></p>
     <div class="cards hl" id="headline-cards"></div>
+    <h3>Earlier training measurements</h3>
+    <p class="hint">These describe specific training runs. The epoch chart uses a separate 458-user set.</p>
+    <div class="cards hl" id="training-cards"></div>
     <div id="past-charts"></div>
+    <div id="excluded-benchmarks">
+      <h3>Excluded from model rankings · input leakage</h3>
+      <p class="hint">These older tests used deleted-card information unavailable at prediction time. Keep these scores for the historical record only. They cannot establish which model predicts better.</p>
+      <div class="cards hl" id="excluded-cards"></div>
+    </div>
   </details>
   <details class="panel snapshot" id="sec-family" open>
     <summary>November 2026 family comparison</summary>
@@ -355,14 +404,14 @@
     const qcol = quants.length > 1;
     const trs = rows.map((r, i) => `<tr class="${r.ref ? 'ref' : i === rows.findIndex((x) => !x.ref) ? 'top' : r.leak ? 'leak' : ''}"><td>${r.variant}${r.leak ? ' <span class="tag leak">leak inputs</span>' : ''}${r.ships ? (r.ships_href ? ` <a class="tag ship${r.ships_pending ? ' pending' : ''}" href="${r.ships_href}">${r.ships}</a>` : ` <span class="tag ship${r.ships_pending ? ' pending' : ''}">${r.ships}</span>`) : ''}${r.note ? `<div class="vnote">${r.note}</div>` : ''}</td>`
       + `<td class="n">${num(r.curve)}</td><td class="n">${num(r.instant)}</td>`
-      + pc(gap(r.curve, r.curve_pct, ref.curve), r.ref) + pc(gap(r.instant, r.instant_pct, ref.instant), r.ref)
+      + (leaky ? '' : pc(gap(r.curve, r.curve_pct, ref.curve), r.ref) + pc(gap(r.instant, r.instant_pct, ref.instant), r.ref))
       + (qcol ? `<td class="n ev">${QUANT[r.quant] ? r.quant : (r.quant || '&ndash;')}</td>` : '')
       + `<td class="n ev">${r.eval || ''}</td>` + (dated ? `<td class="n ev">${r.date || ''}</td>` : '') + '</tr>').join('');
     return `<div class="cmp"><table><thead><tr><th>Variant</th><th class="n">Curve</th><th class="n">Instant</th>`
-      + `<th class="n">&Delta; curve</th><th class="n">&Delta; instant</th>` + (qcol ? '<th class="n">Quant.</th>' : '')
+      + (leaky ? '' : '<th class="n">&Delta; curve</th><th class="n">&Delta; instant</th>') + (qcol ? '<th class="n">Quant.</th>' : '')
       + '<th class="n">Eval</th>' + (dated ? '<th class="n">Date</th>' : '') + `</tr></thead><tbody>${trs}</tbody></table>`
       + (!qcol && quants[0] ? `<div class="foot">All rows quantized: ${QUANT[quants[0]] || quants[0]}.</div>` : '')
-      + (leaky ? '<div class="foot"><span class="tag leak">leak inputs</span> trained on inputs that include deleted cards (future information a deployed model never has); listed last, not a fair comparison.</div>' : '') + '</div>';
+      + '</div>';
   };
   const exitTag = (x) => (x === 0 ? '<span class="tag ok">ok</span>' : none(x) ? '<span class="tag">?</span>'
     : `<span class="tag fail">${x === 143 ? 'stopped' : 'failed'}, exit ${x}</span>`);
@@ -453,7 +502,7 @@
     const trs = [], cs = [];
     items.forEach((it) => {
       if (it.earlier) {
-        const btn = `<button type="button" class="chip" data-old aria-expanded="true">Hide earlier and deferred plans (${it.earlier.length})</button>`;
+        const btn = `<button type="button" class="chip" data-old aria-expanded="false">Show earlier and deferred plans (${it.earlier.length})</button>`;
         trs.push(`<tr class="brk"><td colspan="5">${btn}</td></tr>`);
         cs.push(`<p class="earlier">${btn}</p>`);
       } else if (it.brk) {
@@ -462,9 +511,9 @@
         cs.push(`<div class="rc brk"><div class="l1"><span class="t">${b.text}</span>${tag('break')}</div><div class="tx">${b.label}</div></div>`);
       } else {
         const r = it.r, when = whenText(r, nowD), st = (STATE[r.state] || (() => ''))(r);
-        const old = it.old ? ' class="old"' : '';
+        const old = it.old ? ' class="old" hidden' : '';
         trs.push(`<tr${old}><td class="when${when.length > 32 ? ' note' : ''}">${when}</td><td>${st}</td><td>${tag(r.kind)}</td><td>${name(r.what, r.id, r.track)}</td><td>${r.decides || ''}</td></tr>`);
-        cs.push(`<div class="rc${it.old ? ' old' : ''}"><div class="l1"><span class="t">${when}</span>${st}</div><div class="tx">${name(r.what, r.id, '')}</div>`
+        cs.push(`<div class="rc${it.old ? ' old' : ''}"${it.old ? ' hidden' : ''}><div class="l1"><span class="t">${when}</span>${st}</div><div class="tx">${name(r.what, r.id, '')}</div>`
           + (r.decides ? `<div class="sub">${r.decides}</div>` : '') + `<div class="tg">${tag(r.kind)}${trk(r.track)}</div></div>`);
       }
     });
@@ -625,32 +674,56 @@
     const instantBest = rows.reduce((a, b) => a.instant.optional < b.instant.optional ? a : b);
     const close = gap.ci[0] <= 0 && gap.ci[1] >= 0 && instantBest.size !== 'Tiny';
     $('leader-pool').textContent = `${data.users} of ${data.pool} users · ${data.reviews.toLocaleString('en-US')} reviews · lower LogLoss is better`;
-    $('leader-note').textContent = `${curveBest.size} has the lowest Curve loss in the opt-in family. `
+    $('leader-note').textContent = `${curveBest.size} has the lowest Curve loss. `
       + (close ? 'Big and Small are too close to call on Instant.' : `${instantBest.size} has the lowest Instant loss.`);
-    const cell = (r, head, group, index) => {
-      const label = r[group][index];
-      const mix = head === 'instant' && r.size === 'Tiny' ? ' (' + Math.round(100 * weights[group === 'default' ? 0 : 1]) + '%)' : '';
-      return `<td>${r[head][group].toFixed(6)}<span>${label}${mix}</span></td>`;
-    };
-    const change = m => `<td class="${m.ci[1] < 0 ? 'gain' : ''}">${pct(m.change)}</td>`;
+    function modelLabel(id, role, size) {
+      const trial = id.toUpperCase().match(/^SM\d+/)?.[0];
+      const model = data.ranking?.find(r => r.id === trial && r.size === size && (r.curve === null) === (role === 'Instant'));
+      return `${model?.name || role} (${id})`;
+    }
     $('leader-list').innerHTML = rows.map(r => `<article class="leader">
       <h3>${r.size} <span>${r.format}</span></h3>
-      <table aria-label="${r.size} model accuracy">
-        <thead><tr><th scope="col">Family</th><th scope="col">Curve</th><th scope="col">Instant</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Opt-in</th>${cell(r, 'curve', 'optional', 0)}${cell(r, 'instant', 'optional', 1)}</tr>
-          <tr><th scope="row">Default</th>${cell(r, 'curve', 'default', 0)}${cell(r, 'instant', 'default', 1)}</tr>
-          <tr><th scope="row">Change</th>${change(r.curve)}${change(r.instant)}</tr>
-        </tbody>
-      </table>
+      <dl>
+        <div><dt>Curve</dt><dd>${r.curve.optional.toFixed(6)}<span>${modelLabel(r.optional[0], 'Curve', r.size)}</span></dd></div>
+        <div><dt>Instant${r.size === 'Tiny' ? ' blend' : ''}</dt><dd>${r.instant.optional.toFixed(6)}<span>${modelLabel(r.optional[1], 'Instant', r.size)}</span></dd></div>
+      </dl>
     </article>`).join('');
-    $('leader-guide').textContent = 'Default is the pair Anki loads on fork main. Opt-in is the newest integrated family. Green marks improvements over the same-size default with a 95% interval below zero. Tiny blends both models for Instant.';
     const base = 'https://github.com/JSchoreels/anki/blob/' + data.fork;
-    $('leader-method').innerHTML = `<p><a href="${base}/qt/aqt/rwkv_model.py">Anki model selection</a> with both schedulers enabled. The newer pairs require <code>ANKI_RWKV_NEXT_FAMILY=1</code>. Tiny blends both Instant predictions in logit space. The <a href="${base}/rslib/src/rwkv/runtime.rs">Instant-Only weight</a> is ${weights[1]} for opt-in and ${weights[0]} for default.</p>
-      <p>These are <a href="https://github.com/JSchoreels/anki-rwkv/blob/main/scripts/factory_leaders.py">review-weighted benchmark scores</a> on the same users with show-time inputs. Big uses reference int8 state (REF) and the app’s corrected curve. Small uses F6 and Tiny uses T24. The formats differ across sizes. Live profile results can vary.</p>
-      <p>Relative LogLoss changes with 95% intervals from 2,000 paired user bootstrap samples</p><ul>`
-      + rows.map(r => `<li><b>${r.size}</b> · Curve ${interval(r.curve)} · Instant ${interval(r.instant)}</li>`).join('')
-      + `<li><b>Opt-in Small vs Big</b> · Instant ${pct(gap.change)} (${interval(gap)})</li></ul>`;
+    const delta = m => `${pct(m.change)} (${interval(m)})`;
+    $('leader-method').innerHTML = `<p>These are the latest integrated pairs. The <a href="${base}/qt/aqt/rwkv_model.py">Anki fork</a> still loads the earlier pairs by default. Tiny <a href="${base}/rslib/src/rwkv/runtime.rs">blends both predictions</a> with ${Math.round(weights[1] * 100)}% weight on Instant-Only.</p>
+      <p>The <a href="https://github.com/JSchoreels/anki-rwkv/blob/main/scripts/factory_leaders.py">benchmark</a> uses the same users and show-time inputs. Big uses reference int8 state and the corrected app curve. Small uses F6 and Tiny uses T24.</p>
+      <p>Changes from each Anki default, with 95% intervals from 2,000 paired user bootstrap samples</p><ul>`
+      + rows.map(r => `<li><b>${r.size}</b> (${r.default.join(' + ')}) · Curve ${delta(r.curve)} · Instant ${delta(r.instant)}</li>`).join('')
+      + `<li><b>Small vs Big</b> · Instant ${delta(gap)}</li></ul>`;
+  }
+
+  function drawLeaderboard(data) {
+    if (!data?.ranking?.length) return;
+    $('leaderboard').hidden = false;
+    $('rank-scope').textContent = `Selected models on the same ${data.users} users. All use 8-bit weights and state, the reference Curve where available, and no blending. Lower LogLoss is better.`;
+    const buttons = [...document.querySelectorAll('#leaderboard [data-head]')];
+    const size = $('rank-size'), more = $('rank-more');
+    let metric = 'instant', expanded = false;
+    function update() {
+      const ranked = data.ranking.filter(r => Number.isFinite(r[metric]) && (!size.value || r.size === size.value))
+        .sort((a, b) => a[metric] - b[metric]);
+      const visible = expanded ? ranked : ranked.slice(0, 5);
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.head === metric)));
+      $('ranking').innerHTML = visible.map((r, i) => `<li>
+        <span class="rank" aria-hidden="true">${i + 1}</span>
+        <span><b>${r.size} ${r.curve === null ? 'Instant-Only' : 'two-head'}</b> <small>${r.name} (${r.id})</small></span>
+        <time datetime="${r.date}">${new Date(r.date + 'T00:00:00').toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})}</time>
+        <strong>${r[metric].toFixed(6)}</strong>
+      </li>`).join('');
+      $('rank-count').textContent = `${visible.length} of ${ranked.length} models · ${metric === 'curve' ? 'Curve' : 'Instant'} LogLoss · ranked by point estimate`;
+      more.hidden = ranked.length <= 5;
+      more.textContent = expanded ? 'Show top 5' : 'Show all ' + ranked.length;
+      more.setAttribute('aria-expanded', String(expanded));
+    }
+    buttons.forEach(b => b.addEventListener('click', () => { metric = b.dataset.head; expanded = false; update(); }));
+    size.addEventListener('change', () => { expanded = false; update(); });
+    more.addEventListener('click', () => { expanded = !expanded; update(); });
+    update();
   }
 
   function drawRoadmap(road) {
@@ -693,11 +766,19 @@
 
   function render(D) {
     drawLeaders(D.leaders);
+    drawLeaderboard(D.leaders);
     drawRoadmap(D.roadmap);
     drawFamily(D.family);
-    $('headline-cards').innerHTML = (D.headline || []).map((h) => `<div class="card${h.big ? ' big' : ''}${h.compare ? ' wide' : ''}"><div class="k">${h.k}${trk(h.track)}</div><div class="v">${h.v}</div>`
-      + (h.compare ? cmpTable(h.compare) : `<div class="s">${h.s || ''}</div>`)
-      + (h.link ? `<div class="s"><a href="${h.link.href}">${h.link.text}</a></div>` : '') + '</div>').join('');
+    for (const h of D.headline || []) {
+      const excluded = h.compare?.some(r => r.leak);
+      const destination = !h.compare ? 'training-cards' : excluded ? 'excluded-cards' : 'headline-cards';
+      const rows = excluded ? h.compare.map(r => ({...r, variant: r.variant.replace(/^Best: /, '')})) : h.compare;
+      $(destination).insertAdjacentHTML('beforeend', `<div class="card${h.big ? ' big' : ''}${rows ? ' wide' : ''}"><div class="k">${h.k}${trk(h.track)}</div>`
+        + (excluded ? '' : `<div class="v">${h.v}</div>`)
+        + (rows ? cmpTable(rows) : `<div class="s">${h.s || ''}</div>`)
+        + (h.link ? `<div class="s"><a href="${h.link.href}">${h.link.text}</a></div>` : '') + '</div>');
+    }
+    $('excluded-benchmarks').hidden = !$('excluded-cards').childElementCount;
 
     $('now-asof').textContent = `Queue snapshot · ${D.updated} Brussels time`;
     const cards = (D.now || []).map((r) => {
@@ -762,10 +843,16 @@
       return `<tr class="res${b}"><td class="when">${r.date}${r.started_at ? `<br><span class="id">${ran(r)}</span>` : ''}</td><td class="num">${took(r)}</td><td>${tag(r.kind)}</td><td>${name(r.name, r.id, r.track)}</td><td class="num">${ll(r.curve, r.curve_pct)}</td><td class="num">${ll(r.instant, r.instant_pct)}${inp(r)}</td><td>${r.eval}${r.fork ? `<br><span class="id">${r.fork}</span>` : ''}</td></tr>`
         + `<tr class="tkrow${b}"><td colspan="7">${take(r)}</td></tr>`;
     }));
-    let active = 'all';
+    const recentLimit = 3, historyButton = $('result-history');
+    let active = 'all', showHistory = false;
     const drawResAll = () => {
-      const terms = $('result-search').value.toLowerCase().trim().split(/\s+/);
-      const rows = res.filter((x, i) => (active === 'all' || x.group === active) && terms.every(term => index[i].includes(term)));
+      const terms = $('result-search').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const filtered = active !== 'all' || terms.length > 0;
+      const rows = filtered ? res.filter((x, i) => (active === 'all' || x.group === active) && terms.every(term => index[i].includes(term)))
+        : showHistory ? res : res.slice(0, recentLimit);
+      historyButton.hidden = filtered || res.length <= recentLimit;
+      historyButton.setAttribute('aria-expanded', String(showHistory));
+      historyButton.textContent = showHistory ? 'Show latest results only' : 'Show all ' + res.length + ' results';
       $('result-count').textContent = rows.length ? 'Showing ' + rows.length + ' of ' + res.length + ' results' : 'No results match. Try another term or choose all categories.';
       drawRes(rows);
       $('results-cards').innerHTML = rows.map((r) =>
@@ -776,7 +863,31 @@
     };
     chips('kinds', [...new Set(res.map(r => r.group))], res, 'group', k => { active = k; drawResAll(); });
     $('result-search').addEventListener('input', drawResAll);
+    historyButton.addEventListener('click', () => { showHistory = !showHistory; drawResAll(); });
     drawResAll();
+    const menu = document.querySelector('.secnav');
+    const navLinks = [...menu.querySelectorAll('a')];
+    const sections = navLinks.map(link => $(link.hash.slice(1)));
+    let menuHeight = 0;
+    function highlightSection() {
+      const current = sections.filter(s => !s.hidden && s.getBoundingClientRect().top <= menuHeight + 20).pop() || sections[0];
+      navLinks.forEach(link => link.setAttribute('aria-current', String(link.hash === '#' + current.id)));
+    }
+    function measureMenu() {
+      menuHeight = menu.offsetHeight;
+      document.documentElement.style.setProperty('--menu-height', menuHeight + 'px');
+      highlightSection();
+    }
+    measureMenu();
+    new ResizeObserver(measureMenu).observe(menu);
+    window.addEventListener('scroll', highlightSection, {passive: true});
+    menu.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        const target = $(link.hash.slice(1));
+        if (target.matches('details')) target.open = true;
+      }
+    });
     const reveal = () => {
       const target = $(location.hash.slice(1));
       const snapshot = target?.closest('details.snapshot');
@@ -789,14 +900,6 @@
     // Section bar: item counts, and the section in view is highlighted.
     const current = (D.plan || []).filter(r => !['done', 'hold', 'dropped'].includes(r.state));
     [['n-plan', current], ['n-backlog', back], ['n-results', D.results]].forEach(([id, xs]) => { $(id).textContent = `(${(xs || []).length})`; });
-    const navLinks = [...document.querySelectorAll('.secnav a')];
-    const seen = new Map();
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => seen.set(e.target.id, e.isIntersecting));
-      const cur = navLinks.map((l) => l.getAttribute('href').slice(1)).find((id) => seen.get(id));
-      navLinks.forEach((l) => l.setAttribute('aria-current', String(l.getAttribute('href') === `#${cur}`)));
-    }, { rootMargin: '-60px 0px -55% 0px' });
-    navLinks.forEach((l) => io.observe($(l.getAttribute('href').slice(1))));
     $('updated').innerHTML = `Updated ${D.updated}. Sources: the R01 job queue, <code>artifacts/small-model/</code> on the <code>small-model</code> branch (<code>docs/SMALL_MODEL.md</code>) and <code>pages/data/factory-curated.json</code>. Own-collection figures are collection-level aggregates only.`;
   }
 

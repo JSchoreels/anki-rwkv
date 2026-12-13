@@ -1,6 +1,6 @@
 """Rebuild the public leaders comparison from existing benchmark outputs, without training or rescoring.
 
-Run once per family change from the main checkout with the private Tiny prediction archives available.
+Run once per family or shortlist change from the main checkout with the private Tiny prediction archives available.
 Only the aggregate JSON on stdout belongs in pages/data/factory-curated.json (leaders). The regular
 publisher must not read prediction archives. Use the paired two-model configuration for both schedulers.
 """
@@ -28,9 +28,42 @@ SOURCES = {
 TINY = {"sm160": ("sm160/work/sm160-dump/e732", 0.69), "sm219": ("sm219/work/ens/dump/e732", 0.68)}
 
 
-def read_rows():
+# Selected session-input models and their predecessors, one entry per checkpoint. The extra-pass
+# controls of SM189 and SM195 were selected by SM197. Do not rank the rejected write-back arms.
+# Each tuple gives the source, exact row tag, selection date, size, role and display name.
+RECENT = [
+    ("sm183", "sm183-th-ses", "2026-11-28", "Tiny", "both", "Session inputs"),
+    ("sm183", "sm183-io-ses", "2026-11-28", "Tiny", "instant", "Session inputs"),
+    ("sm185", "sm185-th-ses", "2026-11-29", "Small", "both", "Session inputs"),
+    ("sm185", "sm185-io-ses", "2026-11-30", "Small", "instant", "Session inputs"),
+    ("sm187", "sm187-big-ses", "2026-11-30", "Big", "both", "Session inputs"),
+    ("sm188", "sm188-big-ses", "2026-12-01", "Big", "instant", "Session inputs"),
+    ("sm189", "b-ctl", "2026-12-03", "Tiny", "instant", "Extra pass"),
+    ("sm195", "th-ctl", "2026-12-03", "Small", "both", "Extra pass"),
+    ("sm197", "sio-ctl", "2026-12-03", "Small", "instant", "Extra pass"),
+    ("sm197", "tth-ctl", "2026-12-03", "Tiny", "both", "Extra pass"),
+    ("sm204", "io-lo", "2026-12-06", "Tiny", "instant", "Labels only"),
+    ("sm205", "io-lo", "2026-12-06", "Small", "instant", "Labels only"),
+    ("sm209", "x2", "2026-12-09", "Tiny", "both", "Curve-weighted pass"),
+    ("sm217", "thk2b", "2026-12-12", "Tiny", "both", "Recall-weighted pass"),
+    ("sm217", "tk0b", "2026-12-12", "Tiny", "instant", "Recall-weighted pass"),
+]
+REVISIONS = {
+    **{trial: spec[0] for trial, spec in SOURCES.items()},
+    "sm183": "9c75b66aad677e8f15132852a98cda52868d71c7",
+    "sm185": "9753daa5e1ab62880c4b64ec5f469b28834a6173",
+    "sm187": "45a8528aa244d38cfd690157c1843066c7786b34",
+    "sm189": "aae4dcf1a0f3830f3f81c11f89369f8ac47a0f79",
+    "sm197": "cdd77b8af37497248640044147e6f310698b5a5e",
+    "sm204": "d8dc7b5059e310cb003cb201e74a79163e924423",
+    "sm209": "17b91ad85e84119c4038c90f42f9bdbeb39d6c8f",
+    "sm217": "d58f58a08b9f69fe5038256b47040399615c8f20",
+}
+
+
+def read_rows(sources=SOURCES):
     rows = {}
-    for trial, (rev, fmt, arms) in SOURCES.items():
+    for trial, (rev, fmt, arms) in sources.items():
         spec = f"{rev}:artifacts/small-model/{trial}/gpu/{trial}-rows-732.jsonl"
         wanted = {f"{arm}/{fmt}@e2s-query": (trial, i) for i, arm in enumerate(arms)}
         rows.update({k: {} for k in wanted.values()})
@@ -50,6 +83,26 @@ def read_rows():
             if stream.wait():
                 raise RuntimeError(f"Cannot read benchmark rows for {trial}")
     return rows
+
+
+def leaderboard(users, counts):
+    """Individual published benchmark heads at REF, independent of the app's paired prediction."""
+    sources = {}
+    for trial, tag, *_ in RECENT:
+        sources.setdefault(trial, (REVISIONS[trial], REF, []))[2].append(tag)
+    rows = read_rows(sources)
+    models = []
+    for trial, tag, date, size, role, name in RECENT:
+        arm = rows[trial, sources[trial][2].index(tag)]
+        if any(u not in arm or arm[u][0] != n for u, n in zip(users, counts, strict=True)):
+            raise ValueError(f"{trial} {tag} lacks matched coverage")
+
+        def loss(head):
+            return round(float(np.average([arm[u][1][head] for u in users], weights=counts)), 6)
+
+        models.append({"id": trial.upper(), "date": date, "size": size, "name": name,
+                       "curve": loss("ahead") if role == "both" else None, "instant": loss("instant")})
+    return models
 
 
 def tiny_loss(rows, user, trial):
@@ -114,6 +167,7 @@ def comparison():
                 "curve": metric(*(values(t, i, head) for t, i in curve_rows)), "instant": metric(*instant)}
 
     return {"fork": FORK, "users": len(users), "pool": 732, "reviews": int(counts.sum()),
+            "ranking": leaderboard(users, counts),
             "tinyWeights": [TINY[t][1] for t in ("sm160", "sm219")],
             "smallVsBig": metric(values("sm188", 1, "instant"), values("sm205", 0, "instant"), ("big", "small")),
             "rows": [

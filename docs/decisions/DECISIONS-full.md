@@ -13,6 +13,13 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1213-04 - Rank recent models below the integrated family (You and Agent)
+
+- **Decision** — Jonathan requested a ranked list, simpler family cards, visible navigation for all sections and shorter long sections. Show five recent models by default. Allow filtering by size and switching between Instant and Curve. Keep the family comparison in scoring details and the full history accessible.
+- **Evidence** — The [comparison script](../../scripts/factory_leaders.py) uses 15 selected individual models, seven with a Curve head. All share 716 users and 28,053,335 reviews at reference 8-bit precision, with show-time inputs and no blend. The [historical report](https://github.com/JSchoreels/anki-rwkv/blob/3965efb27d5af447debdbcc0074dbef0d2ae1312/artifacts/small-model/best-rescore/best-table.md) and Big Instant-Only evaluation (SM188) support the 18 matched historical entries. Four separate rows used deleted-card information unavailable at prediction time. Keep them outside model comparisons.
+- **Finding** — Small Instant-Only trained on labels alone (SM205) has Instant LogLoss 0.271071 versus 0.271249 for the Small extra pass (SM197), a change of −0.0656% (95% interval −0.0846% to −0.0482%). Big with session inputs (SM187) has Curve LogLoss 0.297654 versus 0.298195 for the Small two-head extra pass (SM195), a change of −0.1816% (−0.3758% to −0.0051%). These are descriptive comparisons with the runners-up, using 2,000 paired user bootstrap draws with seed zero. Intervals do not adjust for model selection.
+- **Scope** — The integrated pairs still use their own formats and blending. No training, promotion, stopping credit or default switch. Refresh the pinned shortlist when selecting a new comparable model. Remove a row by dropping its entry and rebuilding the aggregate snapshot.
+
 ### D-1213-03 - Show the current family before work and plans (You and Agent)
 
 - **Decision** — Jonathan requested three sections, in order. Current leaders shows the integrated models and their accuracy. What's going on shows the live queue and links to results. What's the plan covers priorities, milestones and allocation. Keep past evidence accessible.
