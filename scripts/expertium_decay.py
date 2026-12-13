@@ -26,6 +26,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.run_full_training import atomic_json, rows_for  # noqa: E402
+from scripts.training_exclusion import check_protocol, training_config  # noqa: E402
 
 MODEL = "expertium"
 
@@ -43,6 +44,7 @@ def prepare(source_run, epoch, out, fraction, shape, evaluate, seed, extra_optio
         raise FileExistsError(f"{out} exists; pick a new output")
     config = json.loads((source_run / "run.json").read_text())
     folder, result = source_case(source_run, config, epoch)
+    config = training_config(config, source_run.parents[2])
     counts = config["review_counts"]
     order = config["train_users"][:]
     random.Random(seed).shuffle(order)
@@ -101,6 +103,7 @@ def readonly_benchmark_info(db_path, db_size, user_id):
 def run(out):
     decay = json.loads((out / "decay.json").read_text())
     protocol = json.loads((out / "protocol.json").read_text())
+    check_protocol(protocol)
     os.environ["GPU_BATCH1_DATA_PATH"] = protocol["dataset_path"]
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = protocol["execution_mode"]["CUBLAS_WORKSPACE_CONFIG"]
     os.environ["CUPY_CACHE_DIR"] = str(ROOT / "artifacts/cache/cupy-cache")

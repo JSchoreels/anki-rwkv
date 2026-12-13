@@ -192,6 +192,7 @@ def prepare(args):
         experiment["final_test_users"] = tier["final_test_users"]
     folder.mkdir(parents=True)
     if kind == "train":
+        from scripts.training_exclusion import training_config
         # A scripts/run_full_training.py run folder. final_test_users stays empty outside the final tier, and the
         # in-training evaluation is switched off (accuracy_loop evaluates separately), so sealed users are never read.
         run = {"created_utc": now(), "dataset_path": tiers["dataset_path"], "dataset_revision": tiers["dataset_revision"],
@@ -204,6 +205,10 @@ def prepare(args):
                "final_test_users": [], "review_counts": split["review_counts"],
                "training_reviews_per_epoch": tier["train_reviews"], "snapshot_users": 400,
                "lr": "R01 schedule (AdamW peak 7e-4, 5-update warmup, constant) unless an option hook changes it"}
+        run = training_config(run, MAIN)
+        # experiment.dataset_path remains the original source for shared scoring.
+        experiment["training_dataset_revision"] = run["dataset_revision"]
+        experiment["training_dataset_path"] = run["dataset_path"]
         atomic_json(folder / "run" / "run.json", run)
     atomic_json(folder / "experiment.json", experiment)
     ensure_runtime_caches()

@@ -29,6 +29,8 @@ labels:
     uv run --locked python -m rwkv.find_equalize_test_reviews --config configs/labels.toml
 
 preprocess-train:
+    uv run --locked python scripts/training_exclusion.py --source data/anki-revlogs-10k
+    uv run --locked python -m rwkv.find_equalize_test_reviews --config configs/labels-train.toml
     uv run --locked python -m rwkv.data_processing --config configs/preprocess-train.toml
 
 preprocess-test:

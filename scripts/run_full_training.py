@@ -32,6 +32,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts.training_exclusion import check_protocol, training_config  # noqa: E402
+
 DATASET = "data/anki-revlogs-10k-original-20261011"
 REVISION = "75299740cff05894ef42d7ad990666691efdd2da"
 R01_COHORT = ROOT / "artifacts/retraining/gpu-retrain-r01/cohorts-user-holdout-v1.json"
@@ -147,6 +149,8 @@ def prepare(run, train, validation, test, quick, epochs, seed, track, extra_opti
                       final_lr_schedule=final_lr_schedule)
         if final_lr_schedule:
             config["lr"] += f"; final epoch: {final_lr_schedule}"
+    # Freeze membership from the original split. Only training exposure changes.
+    config = training_config(config)
     atomic_json(run / "run.json", config)
     started = time.time()
     users = sorted(groups["validation"] + final_test)
@@ -220,6 +224,7 @@ def run_epoch(run, epoch):
     config = json.loads((run / "run.json").read_text())
     folder = write_protocol(run, epoch, config)
     protocol = json.loads((folder / "protocol.json").read_text())
+    check_protocol(protocol)
     os.environ["GPU_BATCH1_DATA_PATH"] = config["dataset_path"]
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = protocol["execution_mode"]["CUBLAS_WORKSPACE_CONFIG"]
     os.environ["CUPY_CACHE_DIR"] = str(ROOT / "artifacts/cache/cupy-cache")

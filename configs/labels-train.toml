@@ -1,0 +1,10 @@
+# Training only. Keep the benchmark labels in configs/labels.toml on the original export.
+DATA_PATH = "artifacts/training-data/dq08-v1/93a7e8242690022d75943f67943901f81c556b0e"
+LABEL_FILTER_LMDB_PATH = "artifacts/train_labels-dq08-v1"
+LABEL_FILTER_LMDB_SIZE = 10_000_000_000
+ALGO = "FSRS-6"
+SHORT = true
+SECS = true
+USER_START = 1
+USER_END = 10000
+PROCESSES = 9
