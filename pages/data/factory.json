@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-13T17:05:55+01:00",
- "updated": "2026-12-13 17:05",
- "material": "97deec11b0f1994c",
- "summary": "running 002613, finished 002612",
+ "generated_at": "2026-12-13T17:14:42+01:00",
+ "updated": "2026-12-13 17:14",
+ "material": "c97130c48a8e8597",
+ "summary": "idle, finished 002613",
  "roadmap": {
   "reviewed": "2026-12-13",
   "weekly": "Confirm the mixed-weight Tiny result on a second seed (SM223). Review January donor split feasibility alongside it. Keep the 0.68 pair fixed.",
@@ -43,7 +43,7 @@
     "start": "2026-11-16",
     "end": "2026-12-13",
     "seconds": {
-     "accuracy": 1250692,
+     "accuracy": 1251209,
      "size": 365195,
      "speed": 11513,
      "delivery": 107821,
@@ -55,7 +55,7 @@
     "start": "2026-12-07",
     "end": "2026-12-13",
     "seconds": {
-     "accuracy": 337945,
+     "accuracy": 338462,
      "size": 0,
      "speed": 11513,
      "delivery": 31238,
@@ -79,7 +79,7 @@
     "start": "2026-12-01",
     "end": "2026-12-13",
     "seconds": {
-     "accuracy": 711933,
+     "accuracy": 712450,
      "size": 74195,
      "speed": 11513,
      "delivery": 67655,
@@ -829,23 +829,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Mixed-weight Tiny confirmation (SM223). Repeat both cool-down passes with seed 2026 and the original recall-only extra pass.",
-   "id": "SM223, ticket 002613",
-   "kind": "gpu-train",
-   "decides": "Do all four Instant gains and both grade limits hold on a second seed? Keep the same users, controls and 0.68 Tiny weight. No export.",
-   "why": "",
-   "job": "Mixed-weight Tiny confirmation (SM223): train sm223-ctlcheck",
-   "linked": true,
-   "track": "accuracy",
-   "ticket": "002613-sm223",
-   "started": "17:05",
-   "elapsed": "0:00",
-   "progress": null,
-   "eta": "~17:20"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -1016,6 +1000,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002613-sm223",
+   "id": "SM223",
+   "what": "Mixed-weight Tiny confirmation (SM223): train sm223-ctlcheck",
+   "outcome": "",
+   "ended": "17:14",
+   "date": "12-13",
+   "exit": 1,
+   "ran": "0:08:37"
+  },
+  {
    "ticket": "002612-sm223",
    "id": "SM223",
    "what": "Mixed-weight Tiny confirmation (SM223): trainer smoke of sm223-rk2-p1 (2 users, scratch copy, checks instant_recall_kappa in result.json)",
@@ -1064,16 +1058,6 @@
    "date": "12-13",
    "exit": 0,
    "ran": "0:10:11"
-  },
-  {
-   "ticket": "002607-sm222",
-   "id": "SM222",
-   "what": "Mixed-weight Tiny cool-down (SM222): train sm222-rk2x (extra pass: SM197&#x27;s Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026)",
-   "outcome": "",
-   "ended": "16:02",
-   "date": "12-13",
-   "exit": 0,
-   "ran": "0:45:51"
   }
  ],
  "plan": [
@@ -1100,11 +1084,12 @@
    "what": "Mixed-weight Tiny confirmation (SM223). Repeat both cool-down passes with seed 2026 and the original recall-only extra pass.",
    "when": "After the first seed passed. About 505 GPU minutes, cap 570.",
    "decides": "Do all four Instant gains and both grade limits hold on a second seed? Keep the same users, controls and 0.68 Tiny weight. No export.",
-   "state": "running",
+   "state": "done",
+   "ended": "17:14",
+   "exit": 1,
    "started": "17:05",
-   "ticket": "002613-sm223",
    "started_at": "2026-12-13T17:05:29+01:00",
-   "ends_at": "2026-12-14T01:30:29+01:00"
+   "ended_at": "2026-12-13T17:14:19+01:00"
   },
   {
    "id": "SM222",
