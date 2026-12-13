@@ -458,3 +458,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM223 HANDOFF names runbook, launcher logs and outputs; per-step log records ticket) · 6 pushed: ok (main and sm223 0 ahead; report-only stray scan: 288829 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent in parent chain) · 9 outside work: ok (queue history shows no overlapping GPU ticket)
 - notes: Pass 2 completed 8,000/8,000 users and 581,942,724 reviews at 65,440 reviews/s. All 22,078 updates matched the seed 2026 schedule. The protocol referenced the first pass master and optimizer. The extra pass started from the second pass master with seed 2026 and kappa 0. No evaluation was configured for this training step.
+
+## 2026-12-13 22:59 — Mixed-weight Tiny confirmation recall-only extra pass (002617-sm223)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy training; throughput incidental) · 2 quiet: n/a · 3 expected: ok (60 min → 45 min 03 s) · 4 exit: ok (0)
+- 5 handoff: ok (committed SM223 HANDOFF names runbook, logs and outputs) · 6 pushed: ok (main and sm223 have 0 ahead; stray scan: 288830 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher; stdout_tty false; no agent in parent chain) · 9 outside work: ok (GPU queue history shows no overlapping ticket)
+- notes: Recall-only pass completed 5,500/5,500 scheduled user visits and 222,996,818 reviews in 2,699.8 seconds at 82,597 reviews/s. The result confirms seed 2026, the pass 2 checkpoint, 2,750 steps and 186,745,172 Instant labels. Per-step and launcher logs record exit 0 and the next scoring step.
