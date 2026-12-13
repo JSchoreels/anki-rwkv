@@ -465,3 +465,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM223 HANDOFF names runbook, logs and outputs) · 6 pushed: ok (main and sm223 have 0 ahead; stray scan: 288830 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher; stdout_tty false; no agent in parent chain) · 9 outside work: ok (GPU queue history shows no overlapping ticket)
 - notes: Recall-only pass completed 5,500/5,500 scheduled user visits and 222,996,818 reviews in 2,699.8 seconds at 82,597 reviews/s. The result confirms seed 2026, the pass 2 checkpoint, 2,750 steps and 186,745,172 Instant labels. Per-step and launcher logs record exit 0 and the next scoring step.
+
+## 2026-12-13 23:10 — Mixed-weight Tiny confirmation standard reference scoring (002618-sm223)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy scoring; no timing claim) · 2 quiet: n/a · 3 expected: ok (10 min 01 s vs 15 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed SM223 HANDOFF names runbook, score log and outputs) · 6 pushed: ok (main and sm223 have 0 ahead; report-only stray scan: 288831 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping ticket)
+- notes: Standard reference scoring (002618-sm223) exited 0 at 23:07:39 Brussels time. The 723 unique rows exactly matched the eligible cohort. All Instant LogLoss values were finite across 30,479,310 reviews.
