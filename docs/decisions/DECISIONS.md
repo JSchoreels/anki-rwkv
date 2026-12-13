@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-13
 
+- **You** - Adopt React, TypeScript and Vite for the factory overview and archive. **Agent** - Keep the existing GitHub Pages URLs, shared navigation, publisher and public JSON files. Check the actual React components before deployment.
+
 - **You** - Keep the last 48 hours of results on the overview and separate the archive. Compare each recent model with the best of its size and Big two-head. **Agent** - Use the same percentage-point scale for both gaps and build each menu from its own page.
 
 - **You** - Put a ranked list of recent models below Current leaders. **Agent** - Compare individual 8-bit models on 716 matched users. Small trained on labels alone (SM205) leads Instant and Big with session inputs (SM187) leads Curve. Separate the four historical rows with input leakage. Keep Anki defaults unchanged.

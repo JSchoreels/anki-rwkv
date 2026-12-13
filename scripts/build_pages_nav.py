@@ -24,8 +24,14 @@ def meta(text, name):
 
 
 def candidates(site):
-    yield from sorted(site.glob("*.html"))
-    yield from sorted(p for p in site.glob("**/index.html") if p.parent != site)
+    for path in sorted(site.glob("*.html")):
+        yield path, path.name
+    for path in sorted(p for p in site.glob("**/index.html") if p.parent != site):
+        yield path, path.relative_to(site).as_posix()
+    # The source tree splits static pages and Vite entries. The deployed tree is already flat.
+    if site.resolve() == Path(__file__).resolve().parents[1] / "pages":
+        for path in sorted((site.parent / "factory-ui").glob("factory*.html")):
+            yield path, path.name
 
 
 def main():
@@ -35,28 +41,27 @@ def main():
     args = parser.parse_args()
     site = Path(args.site)
     pages = []
-    for path in candidates(site):
+    for path, rel in candidates(site):
         text = path.read_text(encoding="utf-8")
         if re.search(r'http-equiv="refresh"', text, re.I) or (meta(text, "nav") or "").lower() == "hide":
             continue
         title = re.search(r"<title>(.*?)</title>", text, re.I | re.S)
         label = meta(text, "nav-label") or (html.unescape(title.group(1)).strip() if title else path.stem)
-        rel = path.relative_to(site).as_posix()
         href = "./" if rel == "index.html" else rel[: -len("index.html")] if rel.endswith("/index.html") else rel
         order = meta(text, "nav-order")
         pages.append({"href": href, "label": label, "order": int(order) if order and order.lstrip("-").isdigit() else 100})
-        pages[-1]["path"] = path
+        pages[-1].update(path=path, rel=rel)
     pages.sort(key=lambda p: (p["order"], p["label"].lower()))
     for page in pages:
         path = page["path"]
         text = path.read_text(encoding="utf-8")
         if "nav.js" in text or "site-nav" in text:
             continue
-        rel = path.relative_to(site).as_posix()
+        rel = page["rel"]
         if not args.inject:
             print(f"WARNING {rel} does not load nav.js (the deploy injects it)", file=sys.stderr)
             continue
-        up = "../" * (len(path.relative_to(site).parts) - 1)
+        up = "../" * (len(Path(rel).parts) - 1)
         if "Content-Security-Policy" in text:
             # outside scripts are blocked here: write the menu in as static HTML
             links = " &middot; ".join(

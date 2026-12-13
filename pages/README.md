@@ -1,6 +1,6 @@
 # R01 GitHub Pages site
 
-Static site (no build step). Pages:
+GitHub Pages serves the static site. Vite builds the two React pages in [factory-ui](../factory-ui/) and copies this directory into the output.
 
 - `index.html` (+ `home.js`): hub with links to the other pages and three interactive RWKV explainers (the five streams, the delta-rule state matrix, the forgetting-curve mixture). Toy data only.
 - `models.html` (+ `models.js`): Alex (default) vs the compact model from outside research (run 110 `s64hsm10`, rwkv-anki-autoresearch commit 1f2e6b0: d=64, 4 heads of 16, 3 learned power-law curves, no correction head; layer layout and the 333,178 parameter total are derived from this repository's w64 reconstruction plus 2 sibling-rating inputs, not figures from the outside research; this repository's older iter36 config is shown for reference) architecture: the 92 input features, the stream stacks, parameter waffles, per-layer split, recurrent state sizes and output heads. Counts are computed from configurations in `models.js` that mirror `rwkv/architecture.py`, the small-model code's variant (w64) and architecture (iter36) definitions; update them there if an architecture changes.
@@ -14,11 +14,11 @@ The workflow also copies `docs/data-quality/` (review-relations results written 
 
 ## Factory navigation and archive
 
-The two HTML pages use browser modules in `factory/`. Add each visible panel to its page with a unique ID, a `data-nav` label and a matching renderer in `overview.js` or `archive.js`. The section menu uses those panels in document order. The Overview and Archive links are ordinary page links. Keep existing bookmarks working through `page.js` when moving a section. Regenerate the shared site menu with `python scripts/build_pages_nav.py pages` when adding a page.
+The [overview](../factory-ui/src/OverviewPanels.tsx) and [archive](../factory-ui/src/ArchivePanels.tsx) define their panels with a stable ID, menu label and React component. [Page.tsx](../factory-ui/src/Page.tsx) renders the section menu and content from that same list. Keep the two HTML entry points and redirects for old bookmarks. Regenerate the shared site menu with `python scripts/build_pages_nav.py pages` from the repository root when adding a page. Keep published fields and [TypeScript types](../factory-ui/src/types.ts) in sync.
 
 The overview shows results for 48 elapsed hours from `ended_at` with its UTC offset. Automatic rows use `first_seen` until curated. Include the completion timestamp on new curated rows. Older records with only a calendar date stay in the archive. The browser moves results at the cutoff even when the page stays open. Archive search defaults to older results. Choose All dates to search every record. Keep the underlying history intact. Page through long lists and keep the evidence with each result.
 
-Run `node --test scripts/test_factory_page.mjs` from the repository root before deployment. The Pages workflow also checks the modules and runs this suite. For UI changes, serve `pages/` over HTTP. Verify every menu target, old bookmarks, Back and Forward, all three size filters, both metrics, the results window, filtering, pagination and narrow screens on both pages.
+The tests render both pages against the publisher's snapshot. For UI changes, also verify every menu target, old bookmarks, Back and Forward, all three size filters, both metrics, the results window, filtering, pagination and narrow screens on both pages.
 
 ## Current leaders
 
@@ -44,7 +44,7 @@ Keep the goal percentages and each milestone current. A time share never overrid
 
 ## Factory overview data and its publisher
 
-- `data/factory-curated.json` is edited by hand: headline cards (`k`, `v`, then either `s` as one line of text or `compare`: a list of rows {`variant`, `curve`, `instant`, `curve_pct`, `instant_pct`, `eval`, `ref`} drawn as an aligned table, where the `ref: true` row is the fork and a missing % is computed against it; optional `link` {`href`, `text`}), `now_notes` (text for a running ticket, found by a `match` substring of its queue purpose; `manual: true` entries are CPU jobs outside the queue); a running ticket without a `now_notes` match takes its What / Decides / ID from the plan row whose `match` it hits, and finished / waiting tickets show that plan row's ID, `plan` rows (optional `match`: a substring, or a list of substrings, of the queue ticket purpose; the generator then emits the state plus actual `started_at` / `ended_at` (done) or `started_at` / `ends_at` (running); `minutes` = the expected duration; a row without `match` and `minutes` keeps a fixed `when`). The browser lays the timetable out at page load: recent completions, running and pending rows, then an initially expanded group of older, held and dropped plans. `gpu_break` {start, end, until, label} is the GPU break: a pending job that would end after the break starts begins when it ends, and the break is shown as its own row; it is ignored after `until` (delete the key to remove it). Times are not in the material hash, so the loop commits only on state changes, `backlog`, `results` (takeaways live here) and `known_labels` (scoring labels deliberately not shown as results). Give each new row its own track and a descriptive name.
+- `data/factory-curated.json` is edited by hand: headline cards (`k`, `v`, then either `s` as one line of text or `compare`: a list of rows {`variant`, `curve`, `instant`, `curve_pct`, `instant_pct`, `eval`, `ref`} drawn as an aligned table, where the `ref: true` row is the fork and a missing % is computed against it; optional `link` {`href`, `text`}), `now_notes` (text for a running ticket, found by a `match` substring of its queue purpose; `manual: true` entries are CPU jobs outside the queue); a running ticket without a `now_notes` match takes its What / Decides / ID from the plan row whose `match` it hits, and finished / waiting tickets show that plan row's ID, `plan` rows (optional `match`: a substring, or a list of substrings, of the queue ticket purpose; the generator then emits the state plus actual `started_at` / `ended_at` (done) or `started_at` / `ends_at` (running); `minutes` = the expected duration; a row without `match` and `minutes` keeps a fixed `when`). The overview schedules running and pending work at page load. The archive holds completed, deferred and dropped plans. `gpu_break` {start, end, until, label} is the GPU break: a pending job that would end after the break starts begins when it ends, and the break is shown as its own row; it is ignored after `until` (delete the key to remove it). Times are not in the material hash, so the loop commits only on state changes, `backlog`, `results` (takeaways live here) and `known_labels` (scoring labels deliberately not shown as results). Give each new row its own track and a descriptive name.
 - `data/factory.json` is generated, never edited: `.venv/Scripts/python.exe scripts/publish_factory_page.py [--check] [--force]`. It reads the curated file, `scripts/r01_queue.py status` and the queue ledger (`artifacts/coordination/queue/history.jsonl`), the newest `runbook-*.log` of the `small-model` worktree (progress, reviews/s, ETA) and its `heldout.jsonl`: every `*/w8+s8` label with 464 users that is not in the curated results or `known_labels` becomes a result row with review-weighted absolute LogLoss for both heads, the gap to `fork/w8+s8`, the evaluation size and the takeaway "pending". The result reviewer replaces "pending" by writing the takeaway into the curated row (add `"label"` to the row so it is not added twice). `--check` prints what would change; the file is rewritten only when a ticket started, finished or was queued, a plan state or result label changed, or the roadmap window, allocation or curated file changed, or with `--force`. Exit code 3 = nothing material.
 - The publisher in `scripts/publish_factory_loop.sh` responds to queue changes and checks every five minutes. It pushes only a material change to `pages/data/factory.json`. It skips cycles with a locked index, staged edits, an unexpected branch, a modified generated file or unrelated local commits. Check `artifacts/factory-page/loop.log` and the script header for recovery. Verify the actual Windows processes before starting a replacement.
 
@@ -63,14 +63,18 @@ list inside the script.
 
 ## Preview locally
 
-```
-cd pages && python -m http.server 8000
+Use Node.js 22.12 or newer. From the repository root run the following commands.
+
+```sh
+cd factory-ui
+npm ci --ignore-scripts
+npm run dev
 ```
 
-then open http://localhost:8000/ (pages fetch `data/*.json`, so `file://` will not work).
+Open [the overview](http://localhost:5173/anki-rwkv/factory.html) or [the archive](http://localhost:5173/anki-rwkv/factory-archive.html) at the port Vite prints. The dev server reads the snapshot in `pages/data/`. It requires no factory services.
+
+Run `npm test` and `npm run build` in `factory-ui/` to run the component and calculation tests, strict TypeScript checks and production build. Use `npm run preview` to check `/anki-rwkv/factory.html` on the preview port. Keep `dist/` and `node_modules/` out of commits.
 
 ## Publish
 
-Enable Pages once in the repository settings: Settings > Pages > Source: **GitHub Actions**.
-After that `.github/workflows/pages.yml` deploys the `pages/` folder on every push to `main` that
-touches `pages/**`, or manually via the workflow_dispatch button.
+The [Pages workflow](../.github/workflows/pages.yml) runs for changes to `pages/`, `factory-ui/`, the shared menu builder and data-quality documentation. It installs the locked frontend dependencies, tests and builds the site, adds data-quality pages, rebuilds navigation and publishes the assembled files. The browser requests the JSON snapshots separately. The existing Python publisher still writes only its data files.

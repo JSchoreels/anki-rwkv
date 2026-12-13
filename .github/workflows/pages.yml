@@ -5,10 +5,10 @@ on:
     branches: [main]
     paths:
       - "pages/**"
+      - "factory-ui/**"
       - "docs/data-quality/**"
       - ".github/workflows/pages.yml"
       - "scripts/build_pages_nav.py"
-      - "scripts/test_factory_page.mjs"
   workflow_dispatch:
 
 permissions:
@@ -28,16 +28,23 @@ jobs:
       url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Check factory navigation, time windows and ranking
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: factory-ui/package-lock.json
+      - name: Test and build the research factory
+        working-directory: factory-ui
         run: |
-          for module in pages/factory/*.js; do node --check "$module"; done
-          node --test scripts/test_factory_page.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+          npm run build
       - uses: actions/configure-pages@v5
-      # The site is pages/ plus the review-relations results, kept at their original URL /docs/data-quality/.
+      # Vite copies pages/ unchanged and adds the two factory entry points and their assets.
       - name: Assemble site
         run: |
           mkdir -p _site/docs
-          cp -r pages/. _site/
+          cp -r factory-ui/dist/. _site/
           cp -r docs/data-quality _site/docs/data-quality
       # Shared menu: list every page (titles / nav metas) in nav.json and add nav.js where a page lacks it.
       - name: Build site menu

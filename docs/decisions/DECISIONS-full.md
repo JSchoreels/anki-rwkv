@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1213-06 - Build the factory pages with React, TypeScript and Vite (You and Agent)
+
+- **Decision** — Jonathan approved migrating the two factory pages while retaining their URLs and GitHub Pages hosting. Vite builds two HTML entry points in [factory-ui](../../factory-ui/). Each page uses a single ordered list of React components for its menu and sections.
+- **Operation** — The existing Pages workflow installs locked dependencies, tests the rendered components against the current snapshot, type-checks the code and builds static files. The [local guide](../../pages/README.md#preview-locally) covers development and preview. Other pages and the Python publisher retain their existing files and roles.
+- **Scope** — No new production service or polling. The 48-hour cutoff, historical exclusions and percentage-point comparisons are unchanged. The frontend and workflow can be rolled back together independently of the research data.
+
 ### D-1213-05 - Separate the research archive and add leaderboard gaps (You and Agent)
 
 - **Decision** — Jonathan chose separate archives and a rolling 48-hour results view. Keep the overview and archive at distinct URLs with shared data, page-specific menus and redirects for old links. Keep the current publisher and add tests before Pages deployment. The browser uses completion timestamps and retains date-only records in the archive.

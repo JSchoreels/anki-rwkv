@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="nav-label" content="factory archive">
+<meta name="nav-order" content="2">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory Archive</title>
+<link rel="icon" href="./src/factory.svg" type="image/svg+xml">
+<meta name="description" content="Search completed research, historical benchmarks, model families and earlier plans.">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="./src/factory.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <p class="eyebrow"><a href="./">anki-rwkv</a> · <a href="factory.html">Factory overview</a> · <a href="factory-archive.html">Factory archive</a></p>
+      <h1>Research archive</h1>
+      <p class="hint">Past results, benchmarks and research decisions</p>
+    </div>
+    <button id="theme" class="btn" type="button" aria-label="Toggle light and dark theme">Theme</button>
+  </div>
+</header>
+
+<div id="factory-app"><p id="load-status" class="wrap" role="status">Loading factory data…</p></div>
+<noscript>Enable JavaScript to display the factory data.</noscript>
+<script src="/common.js"></script>
+<script type="module" src="./src/archive.tsx"></script>
+<script src="/nav.js" defer></script>
+</body>
+</html>
