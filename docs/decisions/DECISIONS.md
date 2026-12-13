@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-14
+
+- **Agent** - [Mixed-weight Tiny confirmation (SM223)](https://github.com/JSchoreels/anki-rwkv/blob/d53c532f88f1822eee3ca47d1ac58976c3ea56a1/artifacts/small-model/sm223/sm223-result.md) passed on both seeds. Review integration separately. Start [Separate recall and grade gradients (SM224)](https://github.com/JSchoreels/anki-rwkv/blob/28ab01eece92b9f5beae18512d7ba0a3be3d5256/artifacts/small-model/sm224/design.md) with a fresh filtered ordinary control, seed 2026, 900 GPU minutes estimated and 1,000 budgeted. No export or change of defaults.
+
 ## 2026-12-13
 
 - **You** - For future training, exclude the verified 500,000-review interval (DQ08) from the public history in [issue #10](https://github.com/JSchoreels/anki-rwkv/issues/10). Keep the first 2,334,738 reviews and any later additions. Require fresh filtered inputs, caches and targets on both sides of each new comparison. Preserve the active Mixed-weight Tiny confirmation (SM223). Add the January anomaly detector (DQ09) to January readiness (SM176) for human review only.

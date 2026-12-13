@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1214-01 - Confirm the Tiny pair and isolate the grade loss cost (Agent)
+
+**Evidence.** [Mixed-weight Tiny confirmation (SM223)](https://github.com/JSchoreels/anki-rwkv/blob/d53c532f88f1822eee3ca47d1ac58976c3ea56a1/artifacts/small-model/sm223/sm223-result.md) completed Sunday at 23:45 Brussels in 399.50 GPU minutes. The fixed 0.68 T24 pair reduced Instant LogLoss by 0.1036% [0.0952%, 0.1124%] against next-family Tiny (SM217), following 0.0988% [0.0914%, 0.1071%] on the first seed (SM222). Standard REF, decisive REF and T24 alone improved 0.1402%, 0.1363% and 0.1421% respectively. Matched 723 standard and 761 decisive users. These are training-seed replications on the same cohorts. Against stock Tiny (SM204), four-grade and conditional losses rose 0.2782% and 0.7802%, within limits. The extra pass improved recall 0.0190% but raised conditional grade loss 0.2976%. No Curve claim. Both GOs belong to ISO week 50. The earliest exploration stop remains 28 December if the next two weeks lack qualifying gains.
+
+**Decision.** Under the approved gradient priority (D-1213-10) and the completed saved-prediction review (D-1213-11), register [Separate recall and grade gradients (SM224)](https://github.com/JSchoreels/anki-rwkv/blob/28ab01eece92b9f5beae18512d7ba0a3be3d5256/artifacts/small-model/sm224/design.md) first. Use the already preselected confirmation seed 2026 for both arms to keep the recipe constant through the data change. Train a fresh matched ordinary control. Require fixed filtered inputs (DQ08) and session exports before feature generation, checkpoint recovery and GPU parity. Estimate 900 GPU minutes from two similar runs of roughly 400 minutes each plus checks and retry allowance. Budget 1,000 including proofs. Require ≥0.05% conditional grade improvement with upper bound below zero, no four-grade regression and no measured Instant regression in any of four comparisons, each upper bound below +0.02%. Retain the prior absolute checks and the separate exploration rule. Fixed partner, no tuning, cohort expansion or final test access. Stop on failed proofs and hold missing evidence. A pass merits review only.
+
+**Monday review.** Completed 7–13 December, 112.4 GPU hours. Accuracy, size, speed and delivery took 89.43%, 0%, 2.85%, 7.72%. The rolling 28 days through 14 December total 471.1 hours at 71.43%, 21.53%, 0.68%, 6.36% against flexible goals 40%, 30%, 20%, 10%. No unassigned time. The approved grade question justifies this matched comparison. Next priorities are a desk review of the confirmed pair and January readiness (SM176) with human-only anomaly review (DQ09). Prefer a credible smaller replacement at the next ranking. Do not retry failed compression or start another speed round on a quota. No redundant work was queued.
+
+**Reversal.** Stop at a safe boundary using the track stop file. Retain the original evidence, filtered inputs and current Anki selections. Integration and deployment checks remain separate. No export, activation or release.
+
+---
+
 ### D-1213-12 - Exclude one fixed training interval and flag future anomalies for review (You)
 
 - **Evidence** — The original October 11 public 10k snapshot and first-pass training log confirm 2,834,738 reviews in the [reported history (issue #10)](https://github.com/JSchoreels/anki-rwkv/issues/10). Of the last 500,000, 499,982 were Good and two were Again, with median duration about 0.58 seconds. The cause and effect on model quality are unknown.

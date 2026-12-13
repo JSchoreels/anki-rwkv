@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-14T00:00:40+01:00",
- "updated": "2026-12-14 00:00",
- "material": "9ad44468c1752b07",
+ "generated_at": "2026-12-14T00:01:57+01:00",
+ "updated": "2026-12-14 00:01",
+ "material": "9ee6a8a9845ee3cf",
  "summary": "idle",
  "roadmap": {
-  "reviewed": "2026-12-13",
-  "weekly": "Finish Mixed-weight Tiny confirmation (SM223) with the blend fixed at 0.68. Both saved-prediction checks are complete. Separate recall and grade gradients (ACC-SPLIT) is next after the confirmation review and required checks.",
+  "reviewed": "2026-12-14",
+  "weekly": "Test whether Separate recall and grade gradients (SM224) preserves recall while improving grade estimates. Review the confirmed Tiny pair for integration and prioritize a credible smaller replacement at the next ranking. Last week accuracy used 89.4% of GPU time and size used none.",
   "monthly": "December · Check gains at deployed precision. Prepare separate January training and test groups and a detector that flags unusual review stretches for human review. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -13,7 +13,7 @@
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Require at least 0.02% improvement on each confirmation comparison and keep both grade limits. Then test whether separating gradients protects grade accuracy."
+    "milestone": "Recover at least 0.05% conditional grade loss without regressing on any of four Instant checks."
    },
    {
     "key": "size",
@@ -34,7 +34,7 @@
     "name": "Confirmation and delivery",
     "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "Confirm eligible gains on a second seed and verify the actual default in Anki when integrating a new family."
+    "milestone": "Review both confirmed Tiny seeds, partner and deployment checks. Verify Anki defaults when a family is accepted."
    }
   ],
   "windows": [
@@ -215,10 +215,18 @@
     "instant": 0.272726
    },
    {
+    "id": "SM223",
+    "date": "2026-12-13",
+    "size": "Tiny",
+    "name": "Mixed-weight confirmation (seed 2026)",
+    "curve": null,
+    "instant": 0.272343
+   },
+   {
     "id": "SM222",
     "date": "2026-12-13",
     "size": "Tiny",
-    "name": "Mixed-weight candidate (one seed)",
+    "name": "Mixed-weight candidate (seed 2025)",
     "curve": null,
     "instant": 0.272358
    }
@@ -1082,14 +1090,11 @@
    "kind": "gpu-train",
    "minutes": 505,
    "what": "Mixed-weight Tiny confirmation (SM223). Repeat both cool-down passes with seed 2026 and the original recall-only extra pass.",
-   "when": "After the first seed passed. About 505 GPU minutes, cap 570.",
-   "decides": "Do all four Instant gains and both grade limits hold on a second seed? Keep the same users, controls and 0.68 Tiny weight. No export.",
+   "when": "13 December · 399.50 GPU minutes",
+   "decides": "Both seeds passed all six checks. Review the pair for integration separately.",
    "state": "done",
-   "ended": "23:45",
-   "exit": 0,
-   "started": "17:05",
-   "started_at": "2026-12-13T17:05:29+01:00",
-   "ended_at": "2026-12-13T23:45:04+01:00"
+   "started_at": "2026-12-13T17:05:27+01:00",
+   "ended_at": "2026-12-13T23:45:23+01:00"
   },
   {
    "id": "ACC-REVISION",
@@ -1111,13 +1116,14 @@
    "decides": "The saved Tiny pairs overlap confirmation. Both Big weights fitted to 0.87, giving no gain over a single weight. The Tiny effect remains unknown."
   },
   {
-   "id": "ACC-SPLIT",
+   "id": "SM224",
    "track": "accuracy",
    "kind": "gpu-train",
-   "state": "planned",
-   "what": "Separate recall and grade gradients (ACC-SPLIT). Share the recall update equally across Hard, Good and Easy during the two Tiny cool-down passes.",
-   "when": "Next eligible training slot after confirmation and protocol review",
-   "decides": "Compared with ordinary mixed training, can Tiny retain recall gains with less grade loss? Compare before and after the unchanged extra pass."
+   "what": "Separate recall and grade gradients (SM224). Compare two fresh Tiny models with identical filtered training data and seed 2026.",
+   "when": "After the confirmation and worker checks. Budget of 1,000 GPU minutes including parity tests.",
+   "decides": "Can sharing the recall update across passing grades reduce conditional grade loss by at least 0.05% with no measured recall regression on all four checks?",
+   "minutes": 900,
+   "state": "planned"
   },
   {
    "id": "SM222",
@@ -4433,18 +4439,26 @@
   },
   {
    "status": "next",
+   "id": "SM223-REVIEW",
+   "track": "accuracy",
+   "item": "Mixed-weight Tiny integration review (SM222 and SM223)",
+   "why": "Review checkpoint selection, grade cost, the fixed partner and Anki checks before any integration. Both training seeds passed.",
+   "since": "12-14T00:00"
+  },
+  {
+   "status": "next",
    "id": "ACC-SPLIT",
    "track": "accuracy",
-   "item": "Separate recall and grade gradients (ACC-SPLIT)",
-   "why": "After confirmation, verify the gradient change and the fixed training exclusion (DQ08) for both arms. Register the matched control, budget, recall tests and grade limits before training.",
-   "since": "12-13T17:49"
+   "item": "Separate recall and grade gradients (SM224)",
+   "why": "Test the approved idea (ACC-SPLIT) on matched filtered inputs. Require GPU parity, checkpoint recovery and both grade limits. No weight search.",
+   "since": "12-14T00:00"
   },
   {
    "status": "next",
    "id": "DQ08",
    "track": "data readiness",
    "item": "Verify the fixed training exclusion at launch (DQ08)",
-   "why": "Both filtered exports passed CPU checks. Only the original 500,000 flagged reviews were removed. Before new training, verify both arms’ worker paths, fresh caches and targets. Evaluation and the active confirmation stay unchanged.",
+   "why": "Both first-pass protocols and a spawned worker resolved the fixed exports. Verify both second passes against the same filtered lineage. Keep evaluation unchanged.",
    "since": "12-13T21:56"
   },
   {
@@ -4457,10 +4471,18 @@
   },
   {
    "status": "done",
+   "id": "SM223",
+   "track": "accuracy",
+   "item": "Mixed-weight Tiny confirmation (SM223)",
+   "why": "The fixed T24 pair reduced Instant LogLoss by 0.1036%. Both grade costs stayed within their limits.",
+   "since": "12-13T23:45"
+  },
+  {
+   "status": "done",
    "id": "SM222",
    "track": "accuracy",
    "item": "Mixed-weight Tiny Instant-Only (SM222)",
-   "why": "First seed passed all six checks. Confirm with seed 2026 (SM223) before considering integration. Keep the frozen-head fallback parked.",
+   "why": "Confirmed with a second seed. Keep the frozen-head fallback parked.",
    "since": "12-13T16:53"
   },
   {
@@ -5024,6 +5046,68 @@
  "results": [
   {
    "date": "12-13",
+   "kind": "gpu",
+   "id": "SM223",
+   "track": "accuracy",
+   "name": "Mixed-weight Tiny confirmation (SM223)",
+   "eval": "723 standard and 761 decisive users, 2,000 paired user bootstrap draws",
+   "fork": "Candidate only. The next-family Tiny pair (SM217) remains unchanged.",
+   "takeaway": "<strong>Confirmed on two seeds.</strong> The fixed Tiny pair lowered Instant LogLoss by 0.1036% against next-family Tiny (SM217), following 0.0988% on the first seed. Both grade costs stayed within limits.",
+   "inputs": "show-time",
+   "started_at": "2026-12-13T17:05:27+01:00",
+   "ended_at": "2026-12-13T23:45:23+01:00",
+   "gpu_minutes": 399.5,
+   "detail": {
+    "verdict": "All six checks passed on seed 2026. Both seeds qualify in the week ending 13 December. Curve was outside scope. Confirmation report (d53c532f).",
+    "table": {
+     "head": [
+      "Instant comparison",
+      "Users",
+      "LogLoss change",
+      "95% CI"
+     ],
+     "rows": [
+      [
+       "Tiny vs next-family Tiny (SM217), standard REF",
+       "723",
+       "−0.1402%",
+       "[−0.1524%, −0.1290%]"
+      ],
+      [
+       "Tiny vs next-family Tiny (SM217), decisive REF",
+       "761",
+       "−0.1363%",
+       "[−0.1499%, −0.1241%]"
+      ],
+      [
+       "Tiny vs next-family Tiny (SM217), standard T24",
+       "723",
+       "−0.1421%",
+       "[−0.1545%, −0.1306%]"
+      ],
+      [
+       "T24 pair vs the next-family pair (SM217), weight 0.68",
+       "723",
+       "−0.1036%",
+       "[−0.1124%, −0.0952%]"
+      ],
+      [
+       "Extra pass vs no extra pass, standard REF",
+       "723",
+       "−0.0190%",
+       "[−0.0254%, −0.0133%]"
+      ]
+     ]
+    },
+    "notes": [
+     "Against stock Tiny (SM204), four-grade loss rose 0.2782% against a 0.5% cap. Conditional grade loss rose 0.7802% against a 1% cap.",
+     "The extra pass raised conditional grade loss by 0.2976%. Both seeds used the same starting weights and evaluation users. Four very long histories remained outside the decisive reference coverage.",
+     "Both passes covered 8,000 users at 65,528 and 65,440 reviews/s. The extra pass reached 82,597 reviews/s. The leaderboard uses 716 common users across all shortlisted models."
+    ]
+   }
+  },
+  {
+   "date": "12-13",
    "ended_at": "2026-12-13T17:45:58+01:00",
    "kind": "cpu",
    "id": "ACC-REVISION",
@@ -5114,7 +5198,7 @@
    "name": "Mixed-weight Tiny Instant-Only (SM222)",
    "eval": "723 standard and 761 decisive users, 2,000 paired user bootstrap draws",
    "fork": "Candidate only. The next-family Tiny pair (SM217) remains unchanged.",
-   "takeaway": "<strong>One-seed GO.</strong> Keeping 20% of the grade loss lowered the Tiny pair’s Instant LogLoss by 0.0988%. Both grade losses rose within the agreed limits. A second seed is required before export.",
+   "takeaway": "<strong>One-seed GO.</strong> Keeping 20% of the grade loss lowered the Tiny pair’s Instant LogLoss by 0.0988%. Both grade losses rose within the agreed limits. The second seed subsequently confirmed the gain.",
    "inputs": "show-time",
    "started_at": "2026-12-13T10:06+01:00",
    "ended_at": "2026-12-13T16:53:15+01:00",
