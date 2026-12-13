@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-13T17:15:18+01:00",
+ "generated_at": "2026-12-13T17:15:53+01:00",
  "updated": "2026-12-13 17:15",
- "material": "0e099ba59362c9ba",
- "summary": "running 002614",
+ "material": "8f8c322830d76687",
+ "summary": "running 002615, finished 002614",
  "roadmap": {
   "reviewed": "2026-12-13",
   "weekly": "Confirm the mixed-weight Tiny result on a second seed (SM223). Review January donor split feasibility alongside it. Keep the 0.68 pair fixed.",
@@ -43,7 +43,7 @@
     "start": "2026-11-16",
     "end": "2026-12-13",
     "seconds": {
-     "accuracy": 1251209,
+     "accuracy": 1251246,
      "size": 365195,
      "speed": 11513,
      "delivery": 107821,
@@ -55,7 +55,7 @@
     "start": "2026-12-07",
     "end": "2026-12-13",
     "seconds": {
-     "accuracy": 338462,
+     "accuracy": 338499,
      "size": 0,
      "speed": 11513,
      "delivery": 31238,
@@ -79,7 +79,7 @@
     "start": "2026-12-01",
     "end": "2026-12-13",
     "seconds": {
-     "accuracy": 712450,
+     "accuracy": 712487,
      "size": 74195,
      "speed": 11513,
      "delivery": 67655,
@@ -832,18 +832,18 @@
  "now": [
   {
    "what": "Mixed-weight Tiny confirmation (SM223). Repeat both cool-down passes with seed 2026 and the original recall-only extra pass.",
-   "id": "SM223, ticket 002614",
+   "id": "SM223, ticket 002615",
    "kind": "gpu-train",
    "decides": "Do all four Instant gains and both grade limits hold on a second seed? Keep the same users, controls and 0.68 Tiny weight. No export.",
    "why": "",
-   "job": "Mixed-weight Tiny confirmation (SM223): GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps)",
+   "job": "Mixed-weight Tiny confirmation (SM223): train sm223-rk2-p1",
    "linked": true,
    "track": "accuracy",
-   "ticket": "002614-sm223",
-   "started": "17:14",
+   "ticket": "002615-sm223",
+   "started": "17:15",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~17:34"
+   "eta": "~20:00"
   }
  ],
  "charts": [
@@ -1016,10 +1016,20 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002614-sm223",
+   "id": "SM223",
+   "what": "Mixed-weight Tiny confirmation (SM223): GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps)",
+   "outcome": "",
+   "ended": "17:15",
+   "date": "12-13",
+   "exit": 0,
+   "ran": "0:00:37"
+  },
+  {
    "ticket": "002613-sm223",
    "id": "SM223",
    "what": "Mixed-weight Tiny confirmation (SM223): train sm223-ctlcheck",
-   "outcome": "",
+   "outcome": "Planned stop at 400 users. Control matched across all 1,189 updates.",
    "ended": "17:14",
    "date": "12-13",
    "exit": 1,
@@ -1064,16 +1074,6 @@
    "date": "12-13",
    "exit": 0,
    "ran": "0:15:34"
-  },
-  {
-   "ticket": "002608-sm222",
-   "id": "SM222",
-   "what": "Mixed-weight Tiny cool-down (SM222): scoring rk2x at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
-   "outcome": "",
-   "ended": "16:12",
-   "date": "12-13",
-   "exit": 0,
-   "ran": "0:10:11"
   }
  ],
  "plan": [
@@ -1101,8 +1101,8 @@
    "when": "After the first seed passed. About 505 GPU minutes, cap 570.",
    "decides": "Do all four Instant gains and both grade limits hold on a second seed? Keep the same users, controls and 0.68 Tiny weight. No export.",
    "state": "running",
-   "started": "17:14",
-   "ticket": "002614-sm223",
+   "started": "17:15",
+   "ticket": "002615-sm223",
    "started_at": "2026-12-13T17:05:29+01:00",
    "ends_at": "2026-12-14T01:30:29+01:00"
   },
