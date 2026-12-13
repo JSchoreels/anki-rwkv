@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-13
 
+- **You** - Use English in chat and automated updates. **Agent** - Apply the proposed four-week planning targets as guidance. Review actual GPU hours weekly and milestones monthly within the current authorization.
+
 - **You** - Keep factory work moving automatically within existing priorities and limits. Use a short name with each ID. The next screen is the mixed-weight Tiny Instant-Only (SM222, proposed as SM221-MIX). Keep the existing grade limits and stopping rule.
 
 ## 2026-12-12

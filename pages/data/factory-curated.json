@@ -1,4 +1,38 @@
 {
+ "roadmap": {
+  "reviewed": "2026-12-13",
+  "weekly": "Finish the mixed-weight Tiny test (SM222) and check all four recall comparisons and both grade limits. At the next ranking, review the best remaining size and training speed options alongside accuracy.",
+  "monthly": "December · Identify which improvements hold at the deployed precision. Check whether January training can use separate donor groups for training and testing. Reassess the exploration stop on 28 December.",
+  "goals": [
+   {
+    "key": "accuracy", "name": "Prediction accuracy", "target": 40,
+    "metric": "Curve and Instant LogLoss on matched users",
+    "milestone": "Keep the recall gain without worsening grade predictions beyond their limits.",
+    "owners": ["small-model", "sm118", "sm124", "sm132", "sm140", "sm142", "sm143", "sm160", "sm169", "sm172", "sm173", "sm174", "sm176", "sm178", "sm179", "sm181", "sm182", "sm183", "sm185", "sm187", "sm188", "sm189", "sm191", "sm192", "sm193", "sm194", "sm195", "sm196", "sm197", "sm198", "sm201", "sm202", "sm203", "sm204", "sm205", "sm206", "sm207", "sm208", "sm209", "sm210", "sm213", "sm216", "sm217", "sm220", "sm221", "sm222"]
+   },
+   {
+    "key": "size", "name": "Smaller models", "target": 30,
+    "metric": "Weight size, state bytes and replay cost",
+    "milestone": "Check which reductions could beat six-layer Tiny at T24 while meeting both loss limits.",
+    "owners": ["sm129", "sm130", "sm131", "sm134", "sm135", "sm136", "sm137", "sm141", "sm144", "sm145", "sm146", "sm148", "sm149", "sm149b", "sm150", "sm152", "sm158", "sm171", "sm180", "sm190", "sm199"]
+   },
+   {
+    "key": "speed", "name": "Training speed", "target": 20,
+    "metric": "Reviews/s and elapsed time at equal quality",
+    "milestone": "Rank remaining bottlenecks against the current trainer. A new speed round needs approval.",
+    "owners": ["speed0093", "speed0094"]
+   },
+   {
+    "key": "delivery", "name": "Confirmation and delivery", "target": 10,
+    "metric": "Replicated gains and verified integrations",
+    "milestone": "Confirm eligible gains on a second seed and verify the actual default in Anki when integrating a new family.",
+    "owners": ["sm138", "sm139", "sm164", "sm186", "best-rescore", "rc-next-family", "sm200", "export-instant-lo", "sm214", "sm219"]
+   }
+  ]
+ },
+ "ticket_outcomes": {
+  "002603-sm222": "Planned stop at 400 users. Control matched."
+ },
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -92,7 +126,7 @@
    "track": "small model"
   },
   {
-   "k": "Training speed now",
+   "k": "Historical training speed",
    "v": "~90k",
    "s": "reviews/s, 8k-user training at 2,048-review windows &times; 16 lanes (leak-free retrain, SM72s); cool-downs at 32k windows ~19.5k",
    "track": "small model"
@@ -101,7 +135,7 @@
  "now_notes": [],
  "plan": [
   {"id": "SM206", "track": "big model", "kind": "gpu", "minutes": 45, "match": ["Does Big read the review type (SM206): "], "what": "Does Big read the review type (SM206): Small and Tiny zero the review-type input (learning, review, relearning, filtered); Big with session inputs (SM187) and Big Instant-Only with session inputs (SM188) still read it after each answer. Scores both with that input zeroed at evaluation only, vs their committed rows (716 users of the 732 set, REF)", "when": "Ran 20:28 to 21:05 Sun 12-06 (37 GPU minutes): Big relies heavily on it", "decides": "Report only: how much Big relies on the review type today. A small reliance would justify a Big cool-down with the input removed, so all sizes behave the same in every app", "state": "done", "started_at": "2026-12-06T20:28+01:00"},
-  {"id": "SM222", "match": ["Mixed-weight Tiny cool-down (SM222): "], "what": "Mixed-weight Tiny Instant-Only (SM222): keep 20% of the grade loss in both cool-down passes and retain the same recall-only extra pass as the reference Tiny model.", "when": "Started 10:06 Sun 12-13. About 505 GPU minutes, budget 570.", "decides": "Can Tiny retain the recall gain while meeting both grade limits? Compare against the reference Tiny Instant-Only (SM217) alone and in the T24 pair at weight 0.68.", "state": "running", "started_at": "2026-12-13T10:06+01:00"},
+  {"id": "SM222", "track": "accuracy", "kind": "gpu-train", "minutes": 505, "match": ["Mixed-weight Tiny cool-down (SM222): "], "what": "Mixed-weight Tiny Instant-Only (SM222): keep 20% of the grade loss in both cool-down passes and retain the same recall-only extra pass as the reference Tiny model.", "when": "Started 10:06 Sun 12-13. About 505 GPU minutes, budget 570.", "decides": "Can Tiny retain the recall gain while meeting both grade limits? Compare against the reference Tiny Instant-Only (SM217) alone and in the T24 pair at weight 0.68.", "state": "running", "started_at": "2026-12-13T10:06+01:00"},
   {"id": "SM221", "match": ["Recall-only cool-down for the Tiny Instant-Only (SM221): ", "Recall-only Tiny cool-down (SM221): ", "SM221: "], "what": "Recall-only cool-down for the Tiny Instant-Only (SM221): the whole Tiny Instant-Only cool-down (1.16 billion reviews) trained on the remembered-or-forgot loss only, then the shipped extra pass on top, judged against sm217tio and in the shipped Tiny ensemble", "when": "Ran 11:04 to 17:53 Sat 12-12 (408.5 GPU minutes). NO GO on grade prediction.", "decides": "Whether training the whole cool-down on recall only adds to the gain the extra pass already gave (SM217); a go needs a second seed before export", "state": "done", "started_at": "2026-12-12T11:04+01:00", "ended_at": "2026-12-12T17:53+01:00"},
   {"id": "SM220", "match": ["Small recall-weighted seed check (SM220): ", "SM220: "], "what": "Small recall-weighted seed check (SM220): the Small Instant-Only (sm205sio) retrained with the remembered-or-forgot loss only (K 0) on a second seed, to confirm the 0.026% gain SM217 saw on one seed", "when": "Ran 08:47 to 10:39 Sat 12-12 (112 GPU minutes): no go, near miss on the decisive users", "decides": "Whether the Small Instant-Only trained on recall only goes to export prep, like the Tiny pair (SM219)", "state": "done", "ended_at": "2026-12-12T10:39+01:00", "started_at": "2026-12-12T08:47+01:00"},
   {"id": "SM219", "match": ["Tiny recall-weighted export prep (SM219): ", "SM219: "], "what": "Tiny recall-weighted export prep (SM219): the seed-2026 pair from SM217 (Instant-Only K 0 as sm217tio, two-head K 0.2 as sm217tth) gets refit answer-time heads, the recalibration check, a new ensemble weight (fitted 0.68) and curve and grade checks before replacing sm204tio and sm209tth in the fork", "when": "Ran 04:12 to 08:36 Sat 12-12 (217 GPU minutes; one stop on a too-strict check target, resumed without loss): READY", "decides": "Whether the recall-weighted Tiny pair is ready to replace the next family&rsquo;s Tiny instant models in the fork", "state": "done", "ended_at": "2026-12-12T08:36+01:00", "started_at": "2026-12-12T04:12+01:00"},
@@ -3354,6 +3388,14 @@
  ],
  "backlog": [
   {
+   "status": "next",
+   "id": "SM176",
+   "track": "data readiness",
+   "item": "January donation-only training feasibility",
+   "why": "Check whether 5,000 training donors and 2,000 disjoint test donors remain after exclusions. This covers preparation only. Keep the final test group out of model selection.",
+   "since": "12-13T10:06"
+  },
+  {
    "status": "done",
    "id": "SM116",
    "track": "small model",
@@ -3474,7 +3516,7 @@
    "since": "11-01T08:42"
   },
   {
-   "status": "next",
+   "status": "done",
    "id": "SM73",
    "track": "small model",
    "item": "Smaller model: a smaller small model on the leak-free recipe within +0.5% curve / +0.4% instant vs the big model (1 leak-free epoch), only ~0.09 / ~0.08 points of room",
@@ -3526,7 +3568,7 @@
    "why": "Card template and note type are not in the dataset; the input check (SM70) points at capacity, not inputs (priority review 10-28: the factory looks for more accurate or smaller models, not more measurements)"
   },
   {
-   "status": "next",
+   "status": "parked",
    "id": "SM63",
    "track": "small model",
    "item": "More epochs for the very last run: about 10&times; the epochs once the recipe is final",
@@ -3592,7 +3634,7 @@
    "track": "small model"
   },
   {
-   "status": "next",
+   "status": "done",
    "item": "Teacher targets from the big model&rsquo;s full-history replay",
    "id": "SM11",
    "why": "Needed with carried state; 5.2 h GPU, 3.7 GB. Already in use: the previous best model v2 (SM40v2) / the Muon best model (SM36) final decays train on replay targets (5k users); 8k needs them for the 3,000 extra users (part of the 8k model (SM55))",

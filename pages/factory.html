@@ -6,7 +6,7 @@
 <meta name="nav-order" content="1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Factory Overview</title>
-<meta name="description" content="Factory overview of the anki-rwkv work: the job running now, the planned timetable, the backlog, and every GPU and CPU result with absolute LogLoss and evaluation size.">
+<meta name="description" content="Follow RWKV experiments for Anki, compare GPU time with research goals and explore the evidence behind each decision.">
 <link rel="stylesheet" href="style.css">
 <style>
   .sm-table th, .sm-table td { white-space: normal; vertical-align: top; }
@@ -69,6 +69,39 @@
   .tag.ship { border-color: var(--c-accepted); color: var(--c-accepted); font-size: 11.5px; padding: 0 7px; margin-left: 4px; font-weight: 400; text-decoration: none; }
   .tag.ship.pending { border-style: dashed; border-color: var(--muted); color: var(--muted); }
   .lede { max-width: none; }
+  .top a { color: var(--accent); text-underline-offset: 3px; }
+  .top .hint, .top .lede { font-size: 14px; }
+  #now .card { border: 0; box-shadow: none; padding: 2px 0 6px; }
+  .now { grid-template-columns: minmax(0, 1fr); }
+  .now .card { overflow-wrap: anywhere; }
+  .now details { font-size: 14px; }
+  .fld.what { max-width: 105ch; }
+  #sec-now { margin-top: 16px; }
+  #sec-roadmap { --road-color: var(--accent); }
+  .road-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 18px 0; }
+  .road-grid article { min-width: 0; }
+  .road-grid article:nth-child(2) { --road-color: var(--c-accepted); }
+  .road-grid article:nth-child(3) { --road-color: var(--c-stack_candidate); }
+  .road-grid article:nth-child(4) { --road-color: var(--c-extend); }
+  .road-grid h3 { margin: 0; font-size: 15px; }
+  .road-grid p { margin: 6px 0 0; font-size: 14px; }
+  .road-number { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; font-variant-numeric: tabular-nums; }
+  .road-number strong { font-size: 1.65rem; letter-spacing: -.03em; }
+  .road-line { position: relative; height: 8px; background: var(--grid); border-radius: 6px; margin: 6px 0 10px; }
+  .road-line span { display: block; height: 100%; background: var(--road-color); border-radius: inherit; }
+  .road-line i { position: absolute; top: -3px; height: 14px; width: 2px; background: var(--ink); }
+  .road-plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; }
+  .road-plan b { display: block; margin-bottom: 4px; }
+  #sec-roadmap .hint { font-size: 13px; }
+  #result-search { width: min(100%, 24rem); min-width: 0; white-space: normal; }
+  #more-results { margin-top: 12px; }
+  .snapshot summary, #now summary { cursor: pointer; font-weight: 600; }
+  .snapshot > summary { font-size: 1.15rem; }
+  .snapshot:target { outline: 1px solid var(--accent); }
+  .snapshot { scroll-margin-top: 60px; }
+  #now details { min-width: 0; }
+  @media (max-width: 1100px) { .road-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .road-grid, .road-plan { grid-template-columns: minmax(0, 1fr); } }
   .good { color: var(--c-accepted); font-weight: 600; }
   .filters { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 8px 0 4px; }
   .filters .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
@@ -145,9 +178,9 @@
     <div class="top-row">
       <div>
         <p class="eyebrow"><a href="./">anki-rwkv</a> &middot; factory overview &middot; <a href="models.html">model architectures</a> &middot; <a href="campaign.html">R01 campaign</a> &middot; <a href="train.html">8k/2k run</a> &middot; <a href="donations.html">data campaign</a> &middot; <a href="docs/data-quality/">data quality</a></p>
-        <h1>Factory overview: what runs, what is planned, what is done</h1>
-        <p class="lede">The whole anki-rwkv work in one place. The page updates itself from the job queue and the scoring files; takeaways and the backlog are edited by hand. Today it holds one track, the <b>small model</b>: a 331,511-parameter student (64 channels, distilled from the <b>big model</b>, the fork&rsquo;s 2,762,884-parameter RWKV) trained on 5,000 dataset users and scored on users it never saw, full history, both models with int8 weights and int8 state. LogLoss is lower-is-better; the % is the gap to the big model on the same reviews (positive = student worse). Target: &le; +1.0% on both heads over the 464 held-out users.</p>
-        <p class="hint"><b>Data campaign:</b> <a href="donations.html">how many review histories have been donated so far</a>, after duplicates are removed, and how far they are from an evaluation set and from the size of the 10k dataset<span id="don-stat"></span>.</p>
+        <h1>RWKV research factory</h1>
+        <p class="lede">Follow the work on Big, Small and Tiny for Anki. The queue updates automatically. Each research decision feeds into the next plan.</p>
+        <p class="hint"><a href="donations.html">Data campaign</a><span id="don-stat"></span></p>
       </div>
       <button id="theme" class="btn" type="button" aria-label="Toggle light and dark theme">Theme</button>
     </div>
@@ -155,14 +188,66 @@
 </header>
 
 <nav class="secnav" aria-label="Sections"><div class="wrap">
-  <a href="#headline">Top</a><a href="#sec-family">RWKV family</a><a href="#sec-now">1. Running now <span class="n" id="n-now"></span></a><a href="#sec-plan">2. Planned <span class="n" id="n-plan"></span></a><a href="#sec-backlog">3. Backlog <span class="n" id="n-backlog"></span></a><a href="#sec-results">4. Results <span class="n" id="n-results"></span></a>
+  <a href="#sec-now">Running now <span class="n" id="n-now"></span></a><a href="#sec-roadmap">Roadmap</a><a href="#sec-plan">Plan <span class="n" id="n-plan"></span></a><a href="#sec-backlog">Backlog <span class="n" id="n-backlog"></span></a><a href="#sec-results">Results <span class="n" id="n-results"></span></a><a href="#headline">Benchmarks</a><a href="#sec-family">Family history</a>
 </div></nav>
 
 <main class="wrap">
-  <section class="cards hl" id="headline" aria-label="Headline"></section>
+  <section class="panel" id="sec-now">
+    <div class="panel-head row"><h2>Running now</h2><p class="hint" id="now-asof"></p></div>
+    <div class="now" id="now"></div>
+  </section>
 
-  <section class="panel" id="sec-family">
-    <div class="panel-head"><h2>The RWKV family</h2><p class="hint" id="family-eval"></p></div>
+  <section class="panel" id="sec-roadmap" hidden>
+    <div class="panel-head row"><h2>Research roadmap</h2>
+      <div class="filters" id="periods" role="group" aria-label="GPU time period"></div>
+    </div>
+    <p id="allocation" class="hint" aria-live="polite"></p>
+    <div class="road-grid" id="goals"></div>
+    <div class="road-plan"><div><b>Weekly priorities</b><span id="weekly"></span></div><div><b>Monthly milestones</b><span id="monthly"></span></div></div>
+    <p class="hint" id="reviewed"></p>
+  </section>
+
+  <section class="panel" id="sec-plan">
+    <div class="panel-head">
+      <h2>Experiment plan</h2>
+      <p class="hint">The count covers running, queued and planned experiments. Estimated times (~) are in your local time. Each experiment may include several jobs.</p>
+    </div>
+    <div class="table-wrap free tablewrap-sm"><table class="sm-table" id="plan"></table></div>
+    <div class="cardlist" id="plan-cards"></div>
+  </section>
+
+  <section class="panel" id="sec-backlog">
+    <div class="panel-head">
+      <h2>Backlog</h2>
+      <p class="hint">Open work includes next steps and ideas. Parked, completed and dropped items remain available below.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+    <div class="table-wrap free tablewrap-sm"><table class="sm-table" id="backlog"></table></div>
+    <div class="cardlist" id="backlog-cards"></div>
+  </section>
+
+  <section class="panel" id="sec-results">
+    <div class="panel-head">
+      <div class="panel-head row"><h2>Results</h2><input class="btn" type="search" id="result-search" placeholder="Search by model, ID or finding" aria-label="Search results"></div>
+      <p class="hint">Lower LogLoss is better. Check the reference, users and precision in each result before comparing runs.</p>
+    </div>
+    <div class="filters" id="kinds" role="group" aria-label="Filter by kind"></div>
+    <div class="table-wrap free tablewrap-sm"><table class="sm-table" id="results"></table></div>
+    <div class="cardlist" id="results-cards"></div>
+    <p class="hint" id="result-count" aria-live="polite"></p>
+    <button class="btn" id="more-results" type="button" hidden>Show more results</button>
+  </section>
+
+  <details class="panel snapshot" id="headline">
+    <summary>Historical benchmark comparisons</summary>
+    <p class="hint">These snapshots use different cohorts and training recipes. Model availability and throughput refer to the measurement date. See Results for later changes.</p>
+    <div class="cards hl" id="headline-cards"></div>
+    <div id="past-charts"></div>
+  </details>
+  <details class="panel snapshot" id="sec-family">
+    <summary>November 2026 family comparison</summary>
+    <p class="hint">This archive records the November release candidates. The current Anki defaults may differ.</p>
+    <p class="hint" id="family-eval"></p>
     <div class="table-wrap free tablewrap-sm"><table class="sm-table fam" id="family"></table></div>
     <div class="cardlist" id="family-cards"></div>
     <p class="hint" id="family-note"></p>
@@ -172,41 +257,7 @@
       <div class="cardlist" id="gen-cards"></div>
       <p class="hint" id="gen-note"></p>
     </div>
-  </section>
-
-  <section class="panel" id="sec-now">
-    <div class="panel-head"><h2>1. Running now</h2><p class="hint" id="now-asof"></p></div>
-    <div class="now" id="now"></div>
-  </section>
-
-  <section class="panel" id="sec-plan">
-    <div class="panel-head">
-      <h2>2. Planned</h2>
-      <p class="hint">Times marked ~ are estimates, laid out in your browser from the running job and each job&rsquo;s expected minutes. A GPU job starts only if it also ends before the break starts; otherwise it waits until the break ends.</p>
-    </div>
-    <div class="table-wrap free tablewrap-sm"><table class="sm-table" id="plan"></table></div>
-    <div class="cardlist" id="plan-cards"></div>
-  </section>
-
-  <section class="panel" id="sec-backlog">
-    <div class="panel-head">
-      <h2>3. Backlog</h2>
-      <p class="hint">Ideas and follow-ups with the reason they are there. Pointers from outside research are marked; we keep our own training setup.</p>
-    </div>
-    <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
-    <div class="table-wrap free tablewrap-sm"><table class="sm-table" id="backlog"></table></div>
-    <div class="cardlist" id="backlog-cards"></div>
-  </section>
-
-  <section class="panel" id="sec-results">
-    <div class="panel-head">
-      <h2>4. Results</h2>
-      <p class="hint">Newest first, GPU and CPU work together. Each row gives the absolute LogLoss (curve / instant), the gap to the big model on the same reviews, and the evaluation size. &ldquo;Decay&rdquo; = the final pass with the learning rate brought to zero; &ldquo;window&rdquo; = consecutive reviews of one user per training sample.</p>
-    </div>
-    <div class="filters" id="kinds" role="group" aria-label="Filter by kind"></div>
-    <div class="table-wrap free tablewrap-sm"><table class="sm-table" id="results"></table></div>
-    <div class="cardlist" id="results-cards"></div>
-  </section>
+  </details>
 
   <p class="muted" id="updated"></p>
 </main>
@@ -215,20 +266,21 @@
 <script>
 (() => {
   'use strict';
-  const KIND = { 'gpu-train': 'GPU training', 'gpu-score': 'GPU scoring', 'gpu-speed': 'GPU speed', cpu: 'CPU analysis', collection: 'own collection', break: 'break', next: 'next' };
+  const KIND = { 'gpu-train': 'GPU training', 'gpu-score': 'GPU scoring', 'gpu-speed': 'GPU speed', 'gpu-check': 'GPU checks', gpu: 'GPU', cpu: 'CPU analysis', collection: 'own collection', break: 'break', next: 'next', eval: 'evaluation' };
   const tag = (k) => `<span class="tag ${k}">${KIND[k] || k}</span>`;
   const trk = (t) => (t ? ` <span class="tag trk">${t}</span>` : '');
-  const name = (n, id, t) => `${n}${id ? ` <span class="id">(${id})</span>` : ''}${trk(t)}`;
+  const name = (n, id, t) => `${n}${id && !n.includes('(' + id + ')') ? ` <span class="id">(${id})</span>` : ''}${trk(t)}`;
   const $ = (id) => document.getElementById(id);
   const T = (id, head, rows) => {
     $(id).innerHTML = `<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>`;
   };
-  const chips = (elId, items, all, key, onPick) => {
+  const chips = (elId, items, all, key, onPick, initial = 'all') => {
     const f = $(elId);
     ['all', ...items].forEach((k) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.textContent = k === 'all' ? `all (${all.length})` : `${KIND[k] || k} (${all.filter((r) => r[key] === k).length})`;
-      b.setAttribute('aria-pressed', String(k === 'all'));
+      const count = k === 'all' ? all.length : all.filter((r) => r[key] === k || (k === 'open' && openItem(r))).length;
+      b.type = 'button'; b.className = 'chip'; b.textContent = `${KIND[k] || k} (${count})`;
+      b.setAttribute('aria-pressed', String(k === initial));
       b.addEventListener('click', () => { f.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); onPick(k); });
       f.appendChild(b);
     });
@@ -345,16 +397,17 @@
   function drawPlan(D) {
     const nowD = new Date();
     const L = layout(D, nowD);
-    const older = L.done.filter((r) => nowD - r.e > 6 * 3600000);
+    const archived = r => ['done', 'hold', 'dropped'].includes(r.state);
+    const older = L.done.filter((r) => nowD - r.e > 6 * 3600000).concat(L.fixed.filter(archived));
     const items = [];
-    if (older.length) { items.push({ earlier: older }); older.forEach((r) => items.push({ r, old: true })); }
     L.done.filter((r) => nowD - r.e <= 6 * 3600000).concat(L.running).forEach((r) => items.push({ r }));
     L.laid.forEach((r, i) => { if (i === L.breakAt) items.push({ brk: L.brk }); items.push({ r }); });
-    L.fixed.forEach((r) => items.push({ r }));
+    L.fixed.filter(r => !archived(r)).forEach((r) => items.push({ r }));
+    if (older.length) { items.push({ earlier: older }); older.forEach((r) => items.push({ r, old: true })); }
     const trs = [], cs = [];
     items.forEach((it) => {
       if (it.earlier) {
-        const btn = `<button type="button" class="chip" data-old aria-expanded="false">Done earlier (${it.earlier.length}): show</button>`;
+        const btn = `<button type="button" class="chip" data-old aria-expanded="false">Earlier and deferred plans (${it.earlier.length})</button>`;
         trs.push(`<tr class="brk"><td colspan="5">${btn}</td></tr>`);
         cs.push(`<p class="earlier">${btn}</p>`);
       } else if (it.brk) {
@@ -374,7 +427,7 @@
     document.querySelectorAll('[data-old]').forEach((b) => b.addEventListener('click', () => {
       const open = b.getAttribute('aria-expanded') !== 'true';
       document.querySelectorAll('#plan .old, #plan-cards .old').forEach((x) => { x.hidden = !open; });
-      document.querySelectorAll('[data-old]').forEach((x) => { x.setAttribute('aria-expanded', String(open)); x.textContent = x.textContent.replace(/: (show|hide)$/, open ? ': hide' : ': show'); });
+      document.querySelectorAll('[data-old]').forEach((x) => { x.setAttribute('aria-expanded', String(open)); x.textContent = x.textContent.replace(/^(Hide |Show )?Earlier/, (open ? 'Hide ' : 'Show ') + 'Earlier'); });
     }));
   }
 
@@ -513,45 +566,92 @@
     $('gen-note').innerHTML = G.note + '.';
   }
 
+  const openItem = (r) => ['next', 'idea'].includes(r.status);
+  function drawRoadmap(road) {
+    if (!road) return;
+    $('sec-roadmap').hidden = false;
+    $('weekly').textContent = road.weekly;
+    $('monthly').textContent = road.monthly;
+    $('reviewed').textContent = 'Reviewed ' + road.reviewed + '. Priorities are reviewed weekly and milestones monthly. Targets guide the ranking. Each job counts once under its main goal.';
+    const hours = (s) => (s / 3600).toFixed(1) + ' h';
+    const show = (w) => {
+      Array.from($('periods').children).forEach(b => b.setAttribute('aria-pressed', String(b.textContent === w.label)));
+      const total = Object.values(w.seconds).reduce((a, b) => a + b, 0);
+      $('allocation').textContent = w.start + ' to ' + w.end + '  ·  ' + hours(total) + ' of completed GPU jobs, including failed attempts. Bars show actual time shares. Markers show targets.'
+        + (w.seconds.unassigned ? ' Unassigned work accounts for ' + hours(w.seconds.unassigned) + '.' : '');
+      $('goals').replaceChildren();
+      for (const goal of road.goals) {
+        const time = w.seconds[goal.key];
+        const pct = total ? time / total * 100 : 0;
+        const card = document.createElement('article');
+        card.innerHTML = '<h3></h3><div class="road-number"><strong></strong><span class="hint"></span></div>'
+          + '<div class="road-line" aria-hidden="true"><span></span><i></i></div><p></p><p class="hint"></p>';
+        card.querySelector('h3').textContent = goal.name;
+        card.querySelector('strong').textContent = total ? pct.toFixed(1) + '%' : '—';
+        card.querySelector('.road-number span').textContent = hours(time) + ' · target ' + goal.target + '%';
+        card.querySelector('.road-line span').style.width = pct + '%';
+        card.querySelector('i').style.left = goal.target + '%';
+        card.querySelector('p').textContent = goal.milestone;
+        card.querySelector('p.hint').textContent = goal.metric;
+        $('goals').append(card);
+      }
+    };
+    for (const w of road.windows) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = w.label;
+      b.addEventListener('click', () => show(w));
+      $('periods').append(b);
+    }
+    show(road.windows[0]);
+  }
+
   function render(D) {
+    drawRoadmap(D.roadmap);
     drawFamily(D.family);
-    $('headline').innerHTML = (D.headline || []).map((h) => `<div class="card${h.big ? ' big' : ''}${h.compare ? ' wide' : ''}"><div class="k">${h.k}${trk(h.track)}</div><div class="v">${h.v}</div>`
+    $('headline-cards').innerHTML = (D.headline || []).map((h) => `<div class="card${h.big ? ' big' : ''}${h.compare ? ' wide' : ''}"><div class="k">${h.k}${trk(h.track)}</div><div class="v">${h.v}</div>`
       + (h.compare ? cmpTable(h.compare) : `<div class="s">${h.s || ''}</div>`)
       + (h.link ? `<div class="s"><a href="${h.link.href}">${h.link.text}</a></div>` : '') + '</div>').join('');
 
-    $('now-asof').textContent = `As of ${D.updated}. Progress is refreshed whenever a job starts or ends.`;
+    $('now-asof').textContent = `Queue snapshot · ${D.updated} Brussels time`;
     const cards = (D.now || []).map((r) => {
+      const [model, ticket] = (r.id || '').split(', ticket ');
+      const label = ticket ? 'ticket ' + ticket : r.id;
+      const title = ticket && model && !r.what.includes('(' + model + ')') ? r.what + ' (' + model + ')' : r.what;
       const pct = none(r.progress) ? null : Math.round(r.progress * 100);
       const speed = r.rev_s ? ` &middot; ${r.rev_s.toLocaleString('en-US')} reviews/s` : '';
-      return `<div class="card"><div class="k">${tag(r.kind)}${trk(r.track)} started ${r.started}${r.elapsed ? ` (${r.elapsed} ago)` : ''}${r.eta ? ` &middot; expected end ${r.eta}` : ''}</div>`
+      return `<div class="card"><div class="k">${tag(r.kind)}${trk(r.track)} ${label ? ' &middot; ' + label : ''} &middot; started ${r.started}${r.eta ? ` &middot; job estimate ${r.eta}` : ''}</div>`
         + (pct === null ? '' : `<div class="bar"><i style="width:${pct}%"></i></div><div class="s">${pct}% done${speed}</div>`)
-        + `<div class="fld what"><b>What</b>${r.what}${r.id ? ` <span class="id">(${r.id})</span>` : ''}</div>`
-        + `<div class="fld"><b>Decides</b>${r.decides || (r.linked === false ? '<span class="id">not in the plan yet (no curated entry matches this job)</span>' : '<span class="id">&ndash;</span>')}</div>`
+        + `<div class="fld what">${title}</div>`
+        + `<div class="fld">${r.decides || (r.linked === false ? '<span class="id">This job has no matching plan entry yet.</span>' : '')}</div>`
         + (r.why ? `<div class="fld"><b>Why</b>${r.why}</div>` : '')
         + (r.job && r.job !== r.what ? `<div class="fld job">Queue job: ${r.job}</div>` : '') + '</div>';
     });
     if (!cards.length) cards.push('<div class="card"><div class="v">No job is running</div></div>');
-    let extra = (D.charts || []).map(epochChart).join('');
+    const activeChart = c => c.id && (D.now || []).some(r => (r.id || '').split(',')[0] === c.id);
+    $('past-charts').innerHTML = (D.charts || []).filter(c => !activeChart(c)).map(epochChart).join('');
+    let extra = (D.charts || []).filter(activeChart).map(epochChart).join('');
     const mini = (head, rows) => `<div class="table-wrap"><table class="mini"><thead><tr>${head.map((h) => `<th${h[1] ? ' class="n"' : ''}>${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
     if ((D.waiting || []).length) extra += `<h3>Waiting in the queue (${D.waiting.length})</h3>` + mini([['ID'], ['Description'], ['Flags']],
       D.waiting.map((w) => `<tr><td class="w">${tid(w)}</td><td class="d">${w.what}</td><td class="w">${w.flags || ''}</td></tr>`));
-    if ((D.recent || []).length) extra += `<h3>Finished recently</h3>` + mini([['ID'], ['Description'], ['Finished'], ['Status'], ['Duration', 1]],
-      D.recent.map((w) => `<tr${w.exit ? ' class="fail"' : ''}><td class="w">${tid(w)}</td><td class="d">${w.what}</td><td class="w">${w.date} ${w.ended}</td><td>${exitTag(w.exit)}</td><td class="w n">${w.ran || '&ndash;'}</td></tr>`));
+    if ((D.recent || []).length) extra += `<details${D.recent.some(w => w.exit && !w.outcome) ? ' open' : ''}><summary>Recent jobs (${D.recent.length})</summary>` + mini([['ID'], ['Description'], ['Finished'], ['Status'], ['Duration', 1]],
+      D.recent.map((w) => `<tr${w.exit && !w.outcome ? ' class="fail"' : ''}><td class="w">${tid(w)}</td><td class="d">${w.what}</td><td class="w">${w.date} ${w.ended}</td><td>${w.outcome ? w.outcome + ' (exit ' + w.exit + ')' : exitTag(w.exit)}</td><td class="w n">${w.ran || '&ndash;'}</td></tr>`)) + '</details>';
     $('now').innerHTML = cards.join('') + extra;
 
     drawPlan(D);
 
     const back = D.backlog || [];
-    const drawBack = (k) => T('backlog', ['Status', 'Item', 'Why / next step'], back.filter((x) => k === 'all' || x.status === k).map((r) =>
+    const pickBack = (k) => back.filter((x) => k === 'all' || x.status === k || (k === 'open' && openItem(x)));
+    const drawBack = (k) => T('backlog', ['Status', 'Item', 'Why / next step'], pickBack(k).map((r) =>
       `<tr><td><span class="tag ${r.status}">${r.status}</span></td><td>${name(r.item, r.id, r.track)}</td><td>${r.why}</td></tr>`));
     const drawBackAll = (k) => {
       drawBack(k);
-      $('backlog-cards').innerHTML = back.filter((x) => k === 'all' || x.status === k).map((r) =>
+      $('backlog-cards').innerHTML = pickBack(k).map((r) =>
         `<div class="rc"><div class="l1"><span class="tag ${r.status}">${r.status}</span></div><div class="tx">${name(r.item, r.id, r.track)}</div><div class="sub">${r.why}</div></div>`).join('');
     };
-    chips('filters', ['next', 'idea', 'parked', 'done', 'dropped'], back, 'status', drawBackAll); drawBackAll('all');
+    chips('filters', ['open', 'next', 'idea', 'parked', 'done', 'dropped'], back, 'status', drawBackAll, 'open'); drawBackAll('open');
 
-    const res = D.results || [];
+    const res = (D.results || []).map(r => ({...r, group: ({'gpu-eval': 'gpu-score', 'cpu-score': 'cpu', 'cpu-analysis': 'cpu'})[r.kind] || r.kind}));
+    const index = res.map(r => [r.id, r.name, r.track, r.takeaway, r.detail?.verdict, r.fork].join(' ').toLowerCase());
     // Times: started_at / ended_at / gpu_minutes / tickets come from the queue history (GPU rows only).
     // Takeaway: `detail` {verdict, table {head, rows}, notes[]} when present, else the plain `takeaway` string.
     const hm = (s) => s.slice(11, 16);
@@ -570,23 +670,41 @@
     };
     // Show-time inputs are the standard since 11-11; rows whose LogLoss columns were scored on normal inputs say so.
     const inp = (r) => ((none(r.curve) && none(r.instant)) || r.inputs === 'show-time') ? '' : ' <span class="tag" title="Scored on normal inputs (the interval runs to the answer); not comparable with show-time numbers">normal inputs</span>';
-    const drawRes = (k) => T('results', ['Date', 'Took', 'Kind', 'Result', 'Curve LogLoss', 'Instant LogLoss', 'Evaluated on'], res.filter((x) => k === 'all' || x.kind === k).map((r, i) => {
+    const drawRes = (rows) => T('results', ['Date', 'Took', 'Kind', 'Result', 'Curve LogLoss', 'Instant LogLoss', 'Evaluated on'], rows.map((r, i) => {
       const b = (r.flag === 'best' ? ' best' : '') + (i % 2 ? ' alt' : '');
       return `<tr class="res${b}"><td class="when">${r.date}${r.started_at ? `<br><span class="id">${ran(r)}</span>` : ''}</td><td class="num">${took(r)}</td><td>${tag(r.kind)}</td><td>${name(r.name, r.id, r.track)}</td><td class="num">${ll(r.curve, r.curve_pct)}</td><td class="num">${ll(r.instant, r.instant_pct)}${inp(r)}</td><td>${r.eval}${r.fork ? `<br><span class="id">${r.fork}</span>` : ''}</td></tr>`
         + `<tr class="tkrow${b}"><td colspan="7">${take(r)}</td></tr>`;
     }));
-    const drawResAll = (k) => {
-      drawRes(k);
-      $('results-cards').innerHTML = res.filter((x) => k === 'all' || x.kind === k).map((r) =>
+    let active = 'all', limit = 10;
+    const drawResAll = () => {
+      const terms = $('result-search').value.toLowerCase().trim().split(/\s+/);
+      const hits = res.filter((x, i) => (active === 'all' || x.group === active) && terms.every(term => index[i].includes(term)));
+      const rows = hits.slice(0, limit);
+      $('result-count').textContent = hits.length ? 'Showing ' + rows.length + ' of ' + hits.length + ' results' : 'No results match. Try another term or choose all categories.';
+      $('more-results').hidden = rows.length >= hits.length;
+      drawRes(rows);
+      $('results-cards').innerHTML = rows.map((r) =>
         `<div class="rc${r.flag === 'best' ? ' best' : ''}"><div class="l1"><span class="t">${name(r.name, r.id, r.track)}</span></div>`
         + `<div class="ll"><span>Curve ${ll(r.curve, r.curve_pct)}</span><span>Instant ${ll(r.instant, r.instant_pct)}${inp(r)}</span></div>`
         + `<div class="sub">${r.date}${r.started_at ? ` &middot; ran ${ran(r)} &middot; ${took(r).replace('<br>', ', ')}` : ''} &middot; ${r.eval}${r.fork ? ` &middot; ${r.fork}` : ''}</div>`
         + `<div class="tx">${take(r)}</div><div class="tg">${tag(r.kind)}</div></div>`).join('');
     };
-    chips('kinds', ['gpu-train', 'gpu-score', 'gpu-speed', 'cpu', 'collection'], res, 'kind', drawResAll); drawResAll('all');
+    chips('kinds', [...new Set(res.map(r => r.group))], res, 'group', k => { active = k; limit = 10; drawResAll(); });
+    $('result-search').addEventListener('input', () => { limit = 10; drawResAll(); });
+    $('more-results').addEventListener('click', () => { limit += 25; drawResAll(); });
+    drawResAll();
+    const reveal = () => {
+      const target = $(location.hash.slice(1));
+      const snapshot = target?.closest('details.snapshot');
+      if (snapshot) snapshot.open = true;
+      if (target && $('sec-now').parentElement.contains(target)) target.scrollIntoView();
+    };
+    window.addEventListener('hashchange', reveal);
+    reveal();
 
     // Section bar: item counts, and the section in view is highlighted.
-    [['n-now', D.now], ['n-plan', D.plan], ['n-backlog', D.backlog], ['n-results', D.results]].forEach(([id, xs]) => { $(id).textContent = `(${(xs || []).length})`; });
+    const current = (D.plan || []).filter(r => !['done', 'hold', 'dropped'].includes(r.state));
+    [['n-now', D.now], ['n-plan', current], ['n-backlog', pickBack('open')], ['n-results', D.results]].forEach(([id, xs]) => { $(id).textContent = `(${(xs || []).length})`; });
     const navLinks = [...document.querySelectorAll('.secnav a')];
     const seen = new Map();
     const io = new IntersectionObserver((es) => {
@@ -599,7 +717,7 @@
   }
 
   fetch('data/donations.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
-    $('don-stat').textContent = ` (today ${d.donations.donors_with_reviews.toLocaleString('en-US')} donors and ${d.donations.reviews_unique.toLocaleString('en-US')} unique reviews, ${d.goals.pct_of_dataset_reviews}% of the 10k dataset's reviews)`;
+    $('don-stat').textContent = ` · ${d.donations.donors_with_reviews.toLocaleString('en-US')} donors · ${d.donations.reviews_unique.toLocaleString('en-US')} unique reviews`;
   }).catch(() => {});
   fetch('data/factory.json', { cache: 'no-store' })
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })

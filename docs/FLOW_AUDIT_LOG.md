@@ -376,3 +376,8 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - verdict: clean (0 violations)
 - 1 lane: ok (trainer smoke accuracy/proof check; throughput incidental) · 2 quiet: n/a (not a timing job) · 3 expected: ok (8 min → 13 s) · 4 exit: ok (exit 0) · 5 handoff: ok (committed SM222 HANDOFF names outputs; smoke.out records ticket) · 6 pushed: ok (main and codex/sm222 0 ahead; report-only stray scan: 228300 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a (not timing) · 8 no waiting agent: ok (detached launcher parent; stdout_tty false; no agent in parent chain) · 9 outside work: ok (GPU-only; queue record shows no overlap)
 - notes: Times Brussels. Smoke recorded kappa 0.2 in both option and result, exit 0. Existing unrelated main edits and sm222 untracked work/ remain untouched.
+
+## 2026-12-13 10:06 — 002603-sm222, 002604-sm222
+- verdict: clean (0 violations)
+- 1 lane: ok (training control and reproduction smoke; throughput incidental) · 2 quiet: n/a (not timing jobs) · 3 expected: ok (002603: 15 min → 8.6 min; 002604: 20 min → 39 s) · 4 exit: ok (002603 exit 1 was the planned 400-user snapshot stop; G1 reproduction passed; 002604 exit 0) · 5 handoff: ok (committed SM222 HANDOFF names outputs; run log records tickets) · 6 pushed: ok (main and codex/sm222 0 ahead; report-only stray scan: 228301 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a (not timing) · 8 no waiting agent: ok (detached launcher; stdout_tty false; no agent in parent chain) · 9 outside work: ok (GPU tickets serialized; no overlap)
+- notes: Times Brussels. G1 passed at the 400-user snapshot. GPU smoke passed with exact T24 row/dump reproduction; S1 peak 6,223 MiB.

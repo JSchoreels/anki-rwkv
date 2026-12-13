@@ -121,7 +121,7 @@ def queue_state():
 
 
 def finished_tickets():
-    """Finished tickets of OWNER from the queue ledger (history.jsonl), oldest first."""
+    """All finished tickets for aggregate accounting. Filter by owner before displaying jobs."""
     rows = []
     path = QUEUE_DIR / "history.jsonl"
     try:
@@ -133,15 +133,54 @@ def finished_tickets():
             r = json.loads(line)
         except ValueError:
             continue
-        if OWNERS.match(r.get("owner") or "") and r.get("state") == "finished" and r.get("finished"):
+        if r.get("state") == "finished" and r.get("finished"):
             code = r.get("exit_code")
             if code == 3 and EPOCH_TICKET.search(r.get("purpose", "")):
                 code = 0  # accuracy_loop.py train: exit 3 = epoch done, more epochs to do (not a failure)
-            rows.append({"ticket": r["ticket"], "purpose": clean(r.get("purpose", "")), "finished": local(r["finished"]),
+            rows.append({"ticket": r["ticket"], "owner": r.get("owner") or "", "gpu": "gpu" in r.get("claims", []),
+                         "purpose": clean(r.get("purpose", "")), "finished": local(r["finished"]),
                          "started": local(r["started"]) if r.get("started") else None, "exit": code,
                          "ran": r.get("ran_seconds")})
     rows.sort(key=lambda r: r["finished"])
     return rows
+
+
+def roadmap(config, tickets, stamp):
+    """Count completed GPU time in Brussels calendar windows, excluding queue waits and CPU-only jobs."""
+    goals = config["goals"]
+    if sum(g["target"] for g in goals) != 100:
+        raise ValueError("Factory targets must add up to 100%")
+    owners = {}
+    for goal in goals:
+        for owner in goal["owners"]:
+            if owner in owners:
+                raise ValueError(f"Duplicate factory allocation for {owner}")
+            owners[owner] = goal["key"]
+    today = stamp.date()
+    monday = today - timedelta(days=today.weekday())
+    windows = []
+    for label, start, end in (
+        ("Four weeks", today - timedelta(days=27), today),
+        ("This week", monday, today),
+        ("Last week", monday - timedelta(weeks=1), monday - timedelta(days=1)),
+        ("This month", today.replace(day=1), today),
+    ):
+        # The publisher runs on the Brussels host. Localize each boundary separately across DST.
+        lo = datetime.combine(start, datetime.min.time()).astimezone()
+        hi = datetime.combine(end + timedelta(days=1), datetime.min.time()).astimezone()
+        seconds = {g["key"]: 0 for g in goals} | {"unassigned": 0}
+        seen = set()
+        for t in reversed(tickets):
+            if not t["gpu"] or not t["started"] or t["ticket"] in seen or t["finished"] > stamp:
+                continue
+            seen.add(t["ticket"])
+            elapsed = (min(hi, t["finished"]) - max(lo, t["started"])).total_seconds()
+            if elapsed > 0:
+                seconds[owners.get(t["owner"], "unassigned")] += elapsed
+        windows.append({"label": label, "start": start.isoformat(), "end": end.isoformat(),
+                        "seconds": {k: round(v) for k, v in seconds.items()}})
+    return {"reviewed": config["reviewed"], "weekly": config["weekly"], "monthly": config["monthly"],
+            "goals": [{k: v for k, v in g.items() if k != "owners"} for g in goals], "windows": windows}
 
 
 def progress():
@@ -324,7 +363,9 @@ def build(previous):
     if queue is None:
         raise SystemExit("r01_queue.py status failed")
     running, waiting = queue
-    finished = finished_tickets()
+    history = finished_tickets()
+    strategy = roadmap(curated["roadmap"], history, now())
+    finished = [t for t in history if OWNERS.match(t["owner"])]
     prog = progress() if running else None
 
     notes = curated.get("now_notes", [])
@@ -364,8 +405,9 @@ def build(previous):
         return (plan_for(purpose, curated["plan"]) or {}).get("id", "")
 
     recent = [{"ticket": t["ticket"], "id": plan_id(t["purpose"]), "what": public(t["purpose"]),
+               "outcome": curated.get("ticket_outcomes", {}).get(t["ticket"], ""),
                "ended": clock(t["finished"]), "date": t["finished"].strftime("%m-%d"), "exit": t["exit"],
-               "ran": hms(t["ran"]) if t["ran"] else ""}
+               "ran": (hms(t["ran"]) + f":{int(t['ran']) % 60:02d}") if t["ran"] is not None else ""}
               for t in reversed(finished[-RECENT:])]
     waiting_rows = [{"ticket": t["ticket"], "id": plan_id(t["purpose"]), "what": public(t["purpose"]),
                      "flags": t["flags"]} for t in waiting]
@@ -373,6 +415,7 @@ def build(previous):
     results = new_result_rows(curated, previous) + curated["results"]
     charts = now_charts(curated)
     material_src = {
+        "roadmap": strategy,
         "charts": [(c.get("title"), c["points"]) for c in charts],
         "running": [(t["ticket"], "running") for t in running], "waiting": [(t["ticket"], "waiting") for t in waiting],
         "finished": [(t["ticket"], t["exit"]) for t in finished[-RECENT:]],
@@ -386,6 +429,8 @@ def build(previous):
                                  "waiting": waiting_rows, "headline": curated.get("headline", [])},
                        running, waiting, finished)
 
+    if any(w["seconds"]["unassigned"] for w in strategy["windows"]):
+        sync.append("GPU time is unassigned. Check the roadmap owner lists against the queue ledger.")
     parts = [f"running {t['ticket'][:6]}" for t in running] or ["idle"]
     auto = [r for r in results if r.get("auto")]
     if auto:
@@ -396,6 +441,7 @@ def build(previous):
     return {
         "generated_at": stamp.isoformat(timespec="seconds"), "updated": stamp.strftime("%Y-%m-%d %H:%M"),
         "material": material, "summary": ", ".join(parts),
+        "roadmap": strategy,
         "headline": curated.get("headline", []), "family": curated.get("family"), "now": now_rows, "charts": charts, "waiting": waiting_rows,
         "recent": recent, "plan": plan, "gpu_break": curated.get("gpu_break"), "backlog": curated["backlog"], "results": results,
         "_sync": sync,

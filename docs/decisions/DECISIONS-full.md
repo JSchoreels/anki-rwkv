@@ -13,6 +13,13 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1213-02 - English updates and rolling factory priorities (You and Agent)
+
+- **Decision** — Jonathan requested English. Use it for direct answers, completion events, audits and scheduled updates. Keep the descriptive names and one report per new finding.
+- **Planning** — The owner interpreted Jonathan’s agreement to the proposed plan as accepting flexible targets of 40% accuracy, 30% smaller models, 20% training speed and 10% confirmation and delivery. The first review found about 88% of completed GPU time spent on accuracy and evaluation since Monday morning, with no dedicated compression run. Use the existing event and hourly checks to review actual time on Mondays and set milestones at the start of each month.
+- **Scope** — Count time held by completed GPU tickets, including failed attempts. Assign each experiment once by its main question. Show unknown work separately. The roadmap informs ranking only. Retain the active protocol, evidence requirements, quiet windows, exploration stop, authorization for individual training rounds and all release restrictions. No additional polling.
+- **Reversal** — Adjust the guidance and roadmap together or remove the planning review. The live queue and its launcher remain independent.
+
 ### D-1213-01 - Automatic factory continuation and mixed-weight Tiny Instant-Only (SM222, You)
 
 - **Decision** — Jonathan confirmed automatic continuation after a new ranking within the established factory scope, including the mixed-weight Tiny experiment (SM222, proposal SM221-MIX). The October 15 approval step had blocked dispatch after the recall-only Tiny run (SM221), despite the subsequent instructions to keep the backlog moving. A completed result is recorded once. An empty queue continues to trigger a dispatch check.
