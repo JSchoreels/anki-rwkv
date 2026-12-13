@@ -38,7 +38,7 @@ E2S_ENV = "EXPERTIUM_END_TO_START"
 # The instant-only small model (SM57) curve_loss_weight only scales loss terms, like instant_loss_weight.
 # SM221 instant_recall_kappa only reweights the instant loss terms, like instant_loss_weight.
 TEACHER_BLIND = ("distillation", "optimizer", "instant_loss_weight", "state_vq", "curve_loss_weight",
-                 "instant_recall_kappa")
+                 "instant_recall_kappa", "split_recall_gradient")
 # Accepted R01 switches whose kernels assume d_model 32 / head size 32 (or need one that does). A variant of
 # another width runs the generic PyTorch or NVRTC path for these; `compatible_options` drops them.
 WIDTH32_ONLY = ("row_tiles_exact", "native_wkv", "wkv_tile", "wkv_rows", "exact_index", "skip_padding_sources",

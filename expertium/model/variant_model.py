@@ -210,6 +210,7 @@ class VariantSrsRWKV(SrsRWKV):
         # clamped term as p_binary_loss). 1.0 (default) = the branch is never taken, so the loss and gradients are bit
         # for bit today's. A float, not None (TorchScript attribute types, as instant_loss_weight).
         self.instant_recall_kappa = 1.0
+        self.split_recall_gradient = False
 
         self.gru_n = int(variant.gru_head)
         self.gru_on = self.gru_n > 0
@@ -550,6 +551,13 @@ class VariantSrsRWKV(SrsRWKV):
         curve_logits = curve_logits_raw + ahead_logit_residual
         curve_probs = torch.sigmoid(curve_logits)
 
+        if self.split_recall_gradient:
+            if kd_mix is not None or self.instant_recall_kappa != 0.2:
+                raise ValueError("split gradients require hard labels and kappa 0.2")
+            # Share the passing gradient of both the binary and four-grade terms.
+            passing = out_p_logits[..., 1:]
+            joint = passing.detach() + (passing - passing.detach()).mean(dim=-1, keepdim=True)
+            out_p_logits = torch.cat((out_p_logits[..., :1], joint), dim=-1)
         out_p_probs = torch.softmax(out_p_logits, dim=-1)
         out_p_again, out_p_1, out_p_2, out_p_3 = out_p_probs.unbind(dim=-1)
         out_p_binary = torch.clamp(1.0 - out_p_again, min=1e-5, max=1.0 - 1e-5)
@@ -595,6 +603,15 @@ class VariantSrsRWKV(SrsRWKV):
             # SM221: recall-weighted instant term (see __init__); only with hard labels (no kd_mix, checked by the
             # trainer). It also feeds loss_tensor below, like the stock p_loss.
             p_loss = self.instant_recall_kappa * p_loss + (1.0 - self.instant_recall_kappa) * p_binary_loss
+        if self.split_recall_gradient:
+            # Restore just the conditional grade derivative, with zero forward contribution.
+            grade = label_rating.long()
+            conditional = torch.nn.functional.cross_entropy(
+                passing.reshape(-1, 3), (grade - 1).clamp_min(0).reshape(-1), reduction="none"
+            ).view(B, T)
+            p_loss = p_loss + (self.instant_recall_kappa * (grade > 0).to(conditional.dtype)) * (
+                conditional - conditional.detach()
+            )
         ahead_avg = (curve_loss * ahead_mask).sum() / (1e-8 + ahead_mask.sum())
         CURVE_SCALE = self.curve_loss_weight
         AHEAD_SCALE = 0.5 * CURVE_SCALE

@@ -412,6 +412,13 @@ def run_case(args):
                 raise ValueError("instant_recall_kappa must be in [0, 1]")
             base.instant_recall_kappa = kappa
             report["instant_recall_kappa"] = kappa
+        if "split_recall_gradient" in options:
+            split = options["split_recall_gradient"]
+            if (not isinstance(split, bool) or not hasattr(base, "split_recall_gradient")
+                    or options.get("instant_recall_kappa") != 0.2 or options.get("distillation")):
+                raise ValueError("split_recall_gradient requires mixed hard-label training")
+            base.split_recall_gradient = split
+            report["split_recall_gradient"] = split
         if options.get("grade_order"):
             # SM33: hinge on the probe rows' curves (expertium.model.variant_model.grade_order_penalty); the probe rows
             # themselves come from scripts.gpu_r01_samples.add_grade_probes in the workers.
