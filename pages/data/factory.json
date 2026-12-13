@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-13T23:35:35+01:00",
- "updated": "2026-12-13 23:35",
- "material": "ee0c353db9114221",
- "summary": "running 002621, finished 002620",
+ "generated_at": "2026-12-13T23:45:32+01:00",
+ "updated": "2026-12-13 23:45",
+ "material": "ea014bbdfb64a3fd",
+ "summary": "idle, finished 002621",
  "roadmap": {
   "reviewed": "2026-12-13",
   "weekly": "Finish Mixed-weight Tiny confirmation (SM223) with the blend fixed at 0.68. Both saved-prediction checks are complete. Separate recall and grade gradients (ACC-SPLIT) is next after the confirmation review and required checks.",
@@ -43,7 +43,7 @@
     "start": "2026-11-16",
     "end": "2026-12-13",
     "seconds": {
-     "accuracy": 1273994,
+     "accuracy": 1274590,
      "size": 365195,
      "speed": 11513,
      "delivery": 107821,
@@ -55,7 +55,7 @@
     "start": "2026-12-07",
     "end": "2026-12-13",
     "seconds": {
-     "accuracy": 361247,
+     "accuracy": 361843,
      "size": 0,
      "speed": 11513,
      "delivery": 31238,
@@ -79,7 +79,7 @@
     "start": "2026-12-01",
     "end": "2026-12-13",
     "seconds": {
-     "accuracy": 735235,
+     "accuracy": 735831,
      "size": 74195,
      "speed": 11513,
      "delivery": 67655,
@@ -829,23 +829,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Mixed-weight Tiny confirmation (SM223). Repeat both cool-down passes with seed 2026 and the original recall-only extra pass.",
-   "id": "SM223, ticket 002621",
-   "kind": "gpu-train",
-   "decides": "Do all four Instant gains and both grade limits hold on a second seed? Keep the same users, controls and 0.68 Tiny weight. No export.",
-   "why": "",
-   "job": "Mixed-weight Tiny confirmation (SM223): scoring rk2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
-   "linked": true,
-   "track": "accuracy",
-   "ticket": "002621-sm223",
-   "started": "23:35",
-   "elapsed": "0:00",
-   "progress": null,
-   "eta": "~23:50"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -1016,6 +1000,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002621-sm223",
+   "id": "SM223",
+   "what": "Mixed-weight Tiny confirmation (SM223): scoring rk2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
+   "outcome": "",
+   "ended": "23:45",
+   "date": "12-13",
+   "exit": 0,
+   "ran": "0:09:56"
+  },
+  {
    "ticket": "002620-sm223",
    "id": "SM223",
    "what": "Mixed-weight Tiny confirmation (SM223): scoring rk2x at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8",
@@ -1064,16 +1058,6 @@
    "date": "12-13",
    "exit": 0,
    "ran": "2:28:28"
-  },
-  {
-   "ticket": "002615-sm223",
-   "id": "SM223",
-   "what": "Mixed-weight Tiny confirmation (SM223): train sm223-rk2-p1",
-   "outcome": "",
-   "ended": "19:43",
-   "date": "12-13",
-   "exit": 0,
-   "ran": "2:28:09"
   }
  ],
  "plan": [
@@ -1100,11 +1084,12 @@
    "what": "Mixed-weight Tiny confirmation (SM223). Repeat both cool-down passes with seed 2026 and the original recall-only extra pass.",
    "when": "After the first seed passed. About 505 GPU minutes, cap 570.",
    "decides": "Do all four Instant gains and both grade limits hold on a second seed? Keep the same users, controls and 0.68 Tiny weight. No export.",
-   "state": "running",
-   "started": "23:35",
-   "ticket": "002621-sm223",
+   "state": "done",
+   "ended": "23:45",
+   "exit": 0,
+   "started": "17:05",
    "started_at": "2026-12-13T17:05:29+01:00",
-   "ends_at": "2026-12-14T01:30:29+01:00"
+   "ended_at": "2026-12-13T23:45:04+01:00"
   },
   {
    "id": "ACC-REVISION",
