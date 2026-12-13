@@ -381,3 +381,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - verdict: clean (0 violations)
 - 1 lane: ok (training control and reproduction smoke; throughput incidental) · 2 quiet: n/a (not timing jobs) · 3 expected: ok (002603: 15 min → 8.6 min; 002604: 20 min → 39 s) · 4 exit: ok (002603 exit 1 was the planned 400-user snapshot stop; G1 reproduction passed; 002604 exit 0) · 5 handoff: ok (committed SM222 HANDOFF names outputs; run log records tickets) · 6 pushed: ok (main and codex/sm222 0 ahead; report-only stray scan: 228301 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a (not timing) · 8 no waiting agent: ok (detached launcher; stdout_tty false; no agent in parent chain) · 9 outside work: ok (GPU tickets serialized; no overlap)
 - notes: Times Brussels. G1 passed at the 400-user snapshot. GPU smoke passed with exact T24 row/dump reproduction; S1 peak 6,223 MiB.
+
+## 2026-12-13 12:47 — Mixed-weight Tiny pass 1 (002605-sm222)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy training, throughput logged incidentally) · 2 quiet: n/a · 3 expected: ok (149 vs 165 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed Mixed-weight Tiny runbook (SM222) names launcher, logs and outputs) · 6 pushed: ok (main and track in sync, 0 redundant outputs) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, no waiting agent) · 9 outside work: n/a (GPU accuracy job, no concurrent timing run)
+- notes: The first pass covered 8,000 users and 581,942,724 reviews at a grade loss weight of 0.2. The second pass resumed from its checkpoint.
