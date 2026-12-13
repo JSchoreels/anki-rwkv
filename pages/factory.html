@@ -76,7 +76,40 @@
   .now .card { overflow-wrap: anywhere; }
   .now details { font-size: 14px; }
   .fld.what { max-width: 105ch; }
-  #sec-now { margin-top: 16px; }
+  #leaders { margin-top: 16px; }
+  #leaders a, .factory-links a { color: var(--accent); text-underline-offset: 3px; }
+  .leader-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+  .leader { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+  .leader h3 { margin: 0 0 4px; font-size: 17px; display: flex; align-items: center; justify-content: space-between; }
+  .leader h3 span { color: var(--muted); font-weight: normal; font-size: 12px; }
+  .leader table { width: 100%; font-size: 14px; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  .leader table th, .leader table td { padding: 5px 0; text-align: right; position: static; background: none; white-space: normal; border: 0; }
+  .leader table thead th { border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .leader table th:first-child { text-align: left; width: 31%; }
+  .leader tbody th { color: var(--ink); font-size: 13px; font-weight: 500; }
+  .leader td span { display: block; color: var(--muted); font-size: 12px; }
+  .leader tbody tr:first-child td { font-size: clamp(16px, 1.4vw, 21px); font-weight: 650; }
+  .leader tbody tr:first-child td span { font-weight: 400; }
+  .leader tbody tr:last-child > * { border-top: 1px solid var(--line); font-size: 13px; }
+  .leader .gain { color: var(--c-accepted); font-weight: 600; }
+  #leader-note { margin: 0; font-size: 15px; }
+  #leaders details { margin-top: 6px; font-size: 13px; }
+  #leaders summary { cursor: pointer; color: var(--accent); }
+  #leader-method p { margin: 6px 0; }
+  .factory-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin: 8px 0; }
+  .secnav .wrap { flex-wrap: nowrap; overflow-x: auto; }
+  .panel-head h2 .ordinal { color: var(--accent); margin-right: 6px; }
+  @media (max-width: 1020px) {
+    .leader-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .leader { padding: 8px 10px; }
+    .leader table th, .leader table td { padding: 3px 0; }
+  }
+  @media (max-width: 540px) {
+    .secnav .wrap { gap: 4px; padding-left: 8px; padding-right: 8px; }
+    .secnav a { font-size: 12px; padding: 4px 7px; }
+    .secnav .ordinal { display: none; }
+    .leader table { font-size: 13px; }
+  }
   #sec-roadmap { --road-color: var(--accent); }
   .road-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 18px 0; }
   .road-grid article { min-width: 0; }
@@ -179,7 +212,6 @@
       <div>
         <p class="eyebrow"><a href="./">anki-rwkv</a> &middot; factory overview &middot; <a href="models.html">model architectures</a> &middot; <a href="campaign.html">R01 campaign</a> &middot; <a href="train.html">8k/2k run</a> &middot; <a href="donations.html">data campaign</a> &middot; <a href="docs/data-quality/">data quality</a></p>
         <h1>RWKV research factory</h1>
-        <p class="lede">Follow the work on Big, Small and Tiny for Anki. The queue updates automatically. Each research decision feeds into the next plan.</p>
         <p class="hint"><a href="donations.html">Data campaign</a><span id="don-stat"></span></p>
       </div>
       <button id="theme" class="btn" type="button" aria-label="Toggle light and dark theme">Theme</button>
@@ -188,47 +220,63 @@
 </header>
 
 <nav class="secnav" aria-label="Sections"><div class="wrap">
-  <a href="#sec-now">Running now <span class="n" id="n-now"></span></a><a href="#sec-roadmap">Roadmap</a><a href="#sec-plan">Plan <span class="n" id="n-plan"></span></a><a href="#sec-backlog">Backlog <span class="n" id="n-backlog"></span></a><a href="#sec-results">Results <span class="n" id="n-results"></span></a><a href="#headline">Benchmarks</a><a href="#sec-family">Family history</a>
+  <a href="#leaders"><span class="ordinal">1. </span>Current leaders</a>
+  <a href="#sec-now"><span class="ordinal">2. </span>What's going on</a>
+  <a href="#sec-roadmap"><span class="ordinal">3. </span>What's the plan</a>
 </div></nav>
 
 <main class="wrap">
+  <section class="panel" id="leaders">
+    <div class="panel-head row"><h2><span class="ordinal">1.</span> Current leaders</h2><p class="hint" id="leader-pool"></p></div>
+    <p id="leader-note">Loading the current family comparison…</p>
+    <div class="leader-list" id="leader-list"></div>
+    <p class="hint" id="leader-guide"></p>
+    <details>
+      <summary>Model selection, scoring and 95% confidence intervals</summary>
+      <div id="leader-method"></div>
+    </details>
+  </section>
+
   <section class="panel" id="sec-now">
-    <div class="panel-head row"><h2>Running now</h2><p class="hint" id="now-asof"></p></div>
+    <div class="panel-head row"><h2><span class="ordinal">2.</span> What's going on</h2><p class="hint" id="now-asof"></p></div>
     <div class="now" id="now"></div>
+    <div class="factory-links"><a href="#sec-results">Search all results <span id="n-results"></span></a><a href="#headline">Historical benchmarks</a><a href="#sec-family">November family comparison</a></div>
   </section>
 
   <section class="panel" id="sec-roadmap" hidden>
-    <div class="panel-head row"><h2>Research roadmap</h2>
+    <div class="panel-head row"><h2><span class="ordinal">3.</span> What's the plan</h2>
       <div class="filters" id="periods" role="group" aria-label="GPU time period"></div>
     </div>
+    <div class="road-plan"><div><b>Weekly priorities</b><span id="weekly"></span></div><div><b>Monthly milestones</b><span id="monthly"></span></div></div>
+    <div class="factory-links"><a href="#sec-plan">Active and planned experiments <span id="n-plan"></span></a><a href="#sec-backlog">Open backlog <span id="n-backlog"></span></a></div>
     <p id="allocation" class="hint" aria-live="polite"></p>
     <div class="road-grid" id="goals"></div>
-    <div class="road-plan"><div><b>Weekly priorities</b><span id="weekly"></span></div><div><b>Monthly milestones</b><span id="monthly"></span></div></div>
     <p class="hint" id="reviewed"></p>
   </section>
 
-  <section class="panel" id="sec-plan">
+  <details class="panel snapshot" id="sec-plan">
+    <summary>Experiment plan</summary>
     <div class="panel-head">
-      <h2>Experiment plan</h2>
       <p class="hint">The count covers running, queued and planned experiments. Estimated times (~) are in your local time. Each experiment may include several jobs.</p>
     </div>
     <div class="table-wrap free tablewrap-sm"><table class="sm-table" id="plan"></table></div>
     <div class="cardlist" id="plan-cards"></div>
-  </section>
+  </details>
 
-  <section class="panel" id="sec-backlog">
+  <details class="panel snapshot" id="sec-backlog">
+    <summary>Backlog</summary>
     <div class="panel-head">
-      <h2>Backlog</h2>
       <p class="hint">Open work includes next steps and ideas. Parked, completed and dropped items remain available below.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
     <div class="table-wrap free tablewrap-sm"><table class="sm-table" id="backlog"></table></div>
     <div class="cardlist" id="backlog-cards"></div>
-  </section>
+  </details>
 
-  <section class="panel" id="sec-results">
+  <details class="panel snapshot" id="sec-results">
+    <summary>Results</summary>
     <div class="panel-head">
-      <div class="panel-head row"><h2>Results</h2><input class="btn" type="search" id="result-search" placeholder="Search by model, ID or finding" aria-label="Search results"></div>
+      <div class="panel-head row"><input class="btn" type="search" id="result-search" placeholder="Search by model, ID or finding" aria-label="Search results"></div>
       <p class="hint">Lower LogLoss is better. Check the reference, users and precision in each result before comparing runs.</p>
     </div>
     <div class="filters" id="kinds" role="group" aria-label="Filter by kind"></div>
@@ -236,7 +284,7 @@
     <div class="cardlist" id="results-cards"></div>
     <p class="hint" id="result-count" aria-live="polite"></p>
     <button class="btn" id="more-results" type="button" hidden>Show more results</button>
-  </section>
+  </details>
 
   <details class="panel snapshot" id="headline">
     <summary>Historical benchmark comparisons</summary>
@@ -567,6 +615,46 @@
   }
 
   const openItem = (r) => ['next', 'idea'].includes(r.status);
+  function drawLeaders(data) {
+    if (!data) {
+      $('leader-note').textContent = 'Family scores are unavailable in this snapshot.';
+      return;
+    }
+    const pct = x => (x > 0 ? '+' : '') + x.toFixed(3).replace('-', '−') + '%';
+    const interval = m => m.ci.map(pct).join(' to ');
+    const {rows, smallVsBig: gap, tinyWeights: weights} = data;
+    const curveBest = rows.reduce((a, b) => a.curve.optional < b.curve.optional ? a : b);
+    const instantBest = rows.reduce((a, b) => a.instant.optional < b.instant.optional ? a : b);
+    const close = gap.ci[0] <= 0 && gap.ci[1] >= 0 && instantBest.size !== 'Tiny';
+    $('leader-pool').textContent = `${data.users} of ${data.pool} users · ${data.reviews.toLocaleString('en-US')} reviews · lower LogLoss is better`;
+    $('leader-note').textContent = `${curveBest.size} has the lowest Curve loss in the opt-in family. `
+      + (close ? 'Big and Small are too close to call on Instant.' : `${instantBest.size} has the lowest Instant loss.`);
+    const cell = (r, head, group, index) => {
+      const label = r[group][index];
+      const mix = head === 'instant' && r.size === 'Tiny' ? ' (' + Math.round(100 * weights[group === 'default' ? 0 : 1]) + '%)' : '';
+      return `<td>${r[head][group].toFixed(6)}<span>${label}${mix}</span></td>`;
+    };
+    const change = m => `<td class="${m.ci[1] < 0 ? 'gain' : ''}">${pct(m.change)}</td>`;
+    $('leader-list').innerHTML = rows.map(r => `<article class="leader">
+      <h3>${r.size} <span>${r.format}</span></h3>
+      <table aria-label="${r.size} model accuracy">
+        <thead><tr><th scope="col">Family</th><th scope="col">Curve</th><th scope="col">Instant</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Opt-in</th>${cell(r, 'curve', 'optional', 0)}${cell(r, 'instant', 'optional', 1)}</tr>
+          <tr><th scope="row">Default</th>${cell(r, 'curve', 'default', 0)}${cell(r, 'instant', 'default', 1)}</tr>
+          <tr><th scope="row">Change</th>${change(r.curve)}${change(r.instant)}</tr>
+        </tbody>
+      </table>
+    </article>`).join('');
+    $('leader-guide').textContent = 'Default is the pair Anki loads on fork main. Opt-in is the newest integrated family. Green marks improvements over the same-size default with a 95% interval below zero. Tiny blends both models for Instant.';
+    const base = 'https://github.com/JSchoreels/anki/blob/' + data.fork;
+    $('leader-method').innerHTML = `<p><a href="${base}/qt/aqt/rwkv_model.py">Anki model selection</a> with both schedulers enabled. The newer pairs require <code>ANKI_RWKV_NEXT_FAMILY=1</code>. Tiny blends both Instant predictions in logit space. The <a href="${base}/rslib/src/rwkv/runtime.rs">Instant-Only weight</a> is ${weights[1]} for opt-in and ${weights[0]} for default.</p>
+      <p>These are <a href="https://github.com/JSchoreels/anki-rwkv/blob/main/scripts/factory_leaders.py">review-weighted benchmark scores</a> on the same users with show-time inputs. Big uses reference int8 state (REF) and the app’s corrected curve. Small uses F6 and Tiny uses T24. The formats differ across sizes. Live profile results can vary.</p>
+      <p>Relative LogLoss changes with 95% intervals from 2,000 paired user bootstrap samples</p><ul>`
+      + rows.map(r => `<li><b>${r.size}</b> · Curve ${interval(r.curve)} · Instant ${interval(r.instant)}</li>`).join('')
+      + `<li><b>Opt-in Small vs Big</b> · Instant ${pct(gap.change)} (${interval(gap)})</li></ul>`;
+  }
+
   function drawRoadmap(road) {
     if (!road) return;
     $('sec-roadmap').hidden = false;
@@ -606,6 +694,7 @@
   }
 
   function render(D) {
+    drawLeaders(D.leaders);
     drawRoadmap(D.roadmap);
     drawFamily(D.family);
     $('headline-cards').innerHTML = (D.headline || []).map((h) => `<div class="card${h.big ? ' big' : ''}${h.compare ? ' wide' : ''}"><div class="k">${h.k}${trk(h.track)}</div><div class="v">${h.v}</div>`
@@ -704,7 +793,7 @@
 
     // Section bar: item counts, and the section in view is highlighted.
     const current = (D.plan || []).filter(r => !['done', 'hold', 'dropped'].includes(r.state));
-    [['n-now', D.now], ['n-plan', current], ['n-backlog', pickBack('open')], ['n-results', D.results]].forEach(([id, xs]) => { $(id).textContent = `(${(xs || []).length})`; });
+    [['n-plan', current], ['n-backlog', pickBack('open')], ['n-results', D.results]].forEach(([id, xs]) => { $(id).textContent = `(${(xs || []).length})`; });
     const navLinks = [...document.querySelectorAll('.secnav a')];
     const seen = new Map();
     const io = new IntersectionObserver((es) => {
@@ -723,6 +812,7 @@
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(render)
     .catch((e) => {
+      $('leader-note').textContent = 'Family scores could not be loaded.';
       $('now').innerHTML = `<div class="card"><div class="v">Could not load data/factory.json</div><div class="s">${e}. Serve the pages folder over HTTP (file:// does not work) and check that the file exists.</div></div>`;
     });
 })();

@@ -13,6 +13,13 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1213-03 - Show the current family before work and plans (You and Agent)
+
+- **Decision** — Jonathan requested three sections, in order. Current leaders shows the integrated models and their accuracy. What's going on shows the live queue and links to results. What's the plan covers priorities, milestones and allocation. Keep past evidence accessible.
+- **Evidence** — The [Anki size mapping](https://github.com/JSchoreels/anki/blob/fa5418b45d725bdbfc0cfd8b69504d62e3fd2a26/qt/aqt/rwkv_model.py) still distinguishes default and opt-in pairs. The [comparison](../../scripts/factory_leaders.py) uses 28,053,335 reviews from 716 common users of the standard 732-user pool, with both schedulers. Big uses the corrected app curve and int8 reference state, Small uses F6 and Tiny uses T24 with Instant-Only weights 0.69 by default and 0.68 for opt-in.
+- **Finding** — Opt-in vs default Instant LogLoss changes are −0.785% for Big, −0.877% for Small and −0.852% for Tiny. Curve changes are −0.017%, −0.052% and −0.074%, respectively. All paired 95% intervals exclude zero except Big Curve. Among opt-in pairs Big has the lowest Curve loss. Small vs Big Instant is −0.010% (95% interval −0.038% to +0.017%). These are descriptive estimates across the stated formats.
+- **Scope** — Reuse existing outputs. No training, promotion, stopping credit or default switch follows from this comparison. Refresh the snapshot and selection labels at integration. The archived tables and prior results remain available.
+
 ### D-1213-02 - English updates and rolling factory priorities (You and Agent)
 
 - **Decision** — Jonathan requested English. Use it for direct answers, completion events, audits and scheduled updates. Keep the descriptive names and one report per new finding.

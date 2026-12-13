@@ -12,6 +12,14 @@ The workflow also copies `docs/data-quality/` (review-relations results written 
 
 `style.css` holds the shared theme tokens; `explain.css` and `common.js` are shared by the hub and the models page.
 
+## Current leaders
+
+Keep the top of the factory page in this order. Show the current family and accuracy first, then live work, then the plan. Preserve results and history in the expandable sections. The two rows per size compare the latest integrated opt-in pair with the Anki fork's default pair. The active experiment joins only after acceptance and integration.
+
+At a family or default change, check the actual size mapping and blend weights on the remote fork's main revision. Update the pinned sources, labels, roles and weights in `scripts/factory_leaders.py` and the page's selection wording together. Run `.venv/Scripts/python.exe -B scripts/factory_leaders.py` once locally. Copy only its aggregate output to `leaders` in `data/factory-curated.json`. Check the published JSON, role labels and family switch before announcing activation. Never export user rows, per-review predictions or input archives. A queue refresh reuses this snapshot without reading the archives.
+
+The comparison uses show-time benchmark rows, the same intersection of users, a matching review count per user and per-size formats. Big uses the corrected app curve at reference int8 precision, Small uses F6 and Tiny uses the native T24 pairing. Verify both Tiny input streams reproduce the recorded scores and match on review order and labels. Compare each optional pair with its own default by relative review-weighted LogLoss. The intervals use 2,000 paired user bootstrap samples. This is a descriptive comparison of existing evidence. Promotion decisions still use the full pre-registered evaluation.
+
 ## Factory roadmap
 
 The public [roadmap](https://jschoreels.github.io/anki-rwkv/factory.html#sec-roadmap) compares completed GPU time with flexible goals. The four-week view includes today and the previous 27 calendar days in Brussels. Weekly views start Monday. Time counts from start to finish, clipped at both boundaries. This includes failed attempts and excludes waiting, unfinished and CPU-only jobs. Assign the primary purpose of an experiment, including its checks and scoring, to exactly one list in `roadmap.goals[].owners` in `data/factory-curated.json`. Use a distinct queue owner per experiment. Unassigned time remains in the denominator and is flagged for review. Only aggregated time goes into the allocation chart.

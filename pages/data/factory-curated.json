@@ -1,4 +1,115 @@
 {
+ "leaders": {
+  "fork": "fa5418b45d725bdbfc0cfd8b69504d62e3fd2a26",
+  "users": 716,
+  "pool": 732,
+  "reviews": 28053335,
+  "tinyWeights": [
+   0.69,
+   0.68
+  ],
+  "smallVsBig": {
+   "big": 0.271268,
+   "small": 0.271241,
+   "change": -0.0098,
+   "ci": [
+    -0.0384,
+    0.0171
+   ]
+  },
+  "rows": [
+   {
+    "size": "Big",
+    "format": "REF",
+    "default": [
+     "SM91s2",
+     "SM99"
+    ],
+    "optional": [
+     "SM187",
+     "SM188"
+    ],
+    "curve": {
+     "default": 0.29774,
+     "optional": 0.297689,
+     "change": -0.0172,
+     "ci": [
+      -0.0645,
+      0.0306
+     ]
+    },
+    "instant": {
+     "default": 0.273413,
+     "optional": 0.271268,
+     "change": -0.7846,
+     "ci": [
+      -0.9513,
+      -0.6389
+     ]
+    }
+   },
+   {
+    "size": "Small",
+    "format": "F6",
+    "default": [
+     "SM118",
+     "SM113"
+    ],
+    "optional": [
+     "sm195th",
+     "sm205sio"
+    ],
+    "curve": {
+     "default": 0.298453,
+     "optional": 0.298297,
+     "change": -0.0524,
+     "ci": [
+      -0.0873,
+      -0.0197
+     ]
+    },
+    "instant": {
+     "default": 0.27364,
+     "optional": 0.271241,
+     "change": -0.8766,
+     "ci": [
+      -1.05,
+      -0.7232
+     ]
+    }
+   },
+   {
+    "size": "Tiny",
+    "format": "T24",
+    "default": [
+     "sm130th",
+     "sm130io"
+    ],
+    "optional": [
+     "sm217tth",
+     "sm217tio"
+    ],
+    "curve": {
+     "default": 0.299881,
+     "optional": 0.29966,
+     "change": -0.0738,
+     "ci": [
+      -0.1253,
+      -0.0345
+     ]
+    },
+    "instant": {
+     "default": 0.275082,
+     "optional": 0.272738,
+     "change": -0.8519,
+     "ci": [
+      -1.0185,
+      -0.7087
+     ]
+    }
+   }
+  ]
+ },
  "roadmap": {
   "reviewed": "2026-12-13",
   "weekly": "Finish the mixed-weight Tiny test (SM222) and check all four recall comparisons and both grade limits. At the next ranking, review the best remaining size and training speed options alongside accuracy.",
