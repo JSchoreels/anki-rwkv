@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-14T00:01:57+01:00",
- "updated": "2026-12-14 00:01",
- "material": "9ee6a8a9845ee3cf",
- "summary": "idle",
+ "generated_at": "2026-12-14T00:04:36+01:00",
+ "updated": "2026-12-14 00:04",
+ "material": "c47894ba65233f4b",
+ "summary": "running 002622",
  "roadmap": {
   "reviewed": "2026-12-14",
   "weekly": "Test whether Separate recall and grade gradients (SM224) preserves recall while improving grade estimates. Review the confirmed Tiny pair for integration and prioritize a credible smaller replacement at the next ranking. Last week accuracy used 89.4% of GPU time and size used none.",
@@ -837,7 +837,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Separate recall and grade gradients (SM224). Compare two fresh Tiny models with identical filtered training data and seed 2026.",
+   "id": "SM224, ticket 002622",
+   "kind": "gpu-train",
+   "decides": "Can sharing the recall update across passing grades reduce conditional grade loss by at least 0.05% with no measured recall regression on all four checks?",
+   "why": "",
+   "job": "Separate recall and grade gradients (SM224): GPU switch and checkpoint parity on filtered inputs",
+   "linked": true,
+   "track": "accuracy",
+   "ticket": "002622-sm224",
+   "started": "00:04",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~00:22"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -1123,7 +1139,11 @@
    "when": "After the confirmation and worker checks. Budget of 1,000 GPU minutes including parity tests.",
    "decides": "Can sharing the recall update across passing grades reduce conditional grade loss by at least 0.05% with no measured recall regression on all four checks?",
    "minutes": 900,
-   "state": "planned"
+   "state": "running",
+   "started": "00:04",
+   "ticket": "002622-sm224",
+   "started_at": "2026-12-14T00:04:12+01:00",
+   "ends_at": "2026-12-14T15:04:12+01:00"
   },
   {
    "id": "SM222",
