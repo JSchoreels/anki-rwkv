@@ -402,3 +402,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed Mixed-weight Tiny runbook (SM222) names launcher, logs and outputs) · 6 pushed: ok (main and track in sync, 0 redundant outputs) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, no agent in parent chain) · 9 outside work: ok (no overlapping GPU ticket)
 - notes: The recall-only extra pass covered 222,996,818 reviews in 5,500 visits and 2,750 updates. Standard reference scoring started next.
+
+## 2026-12-13 16:14 — Mixed-weight Tiny standard scoring (002608-sm222)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy scoring) · 2 quiet: n/a · 3 expected: ok (10.2 vs 15 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed Mixed-weight Tiny runbook (SM222) names scoring log and output paths) · 6 pushed: ok (main and track in sync, 0 redundant outputs) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping ticket)
+- notes: Scored 723/723 eligible users on rk2x/w8+s8hx8. No violations found.
