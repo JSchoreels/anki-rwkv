@@ -73,8 +73,8 @@ npm run dev
 
 Open [the overview](http://localhost:5173/anki-rwkv/factory.html) or [the archive](http://localhost:5173/anki-rwkv/factory-archive.html) at the port Vite prints. The dev server reads the snapshot in `pages/data/`. It requires no factory services.
 
-Run `npm test` and `npm run build` in `factory-ui/` to run the component and calculation tests, strict TypeScript checks and production build. Use `npm run preview` to check `/anki-rwkv/factory.html` on the preview port. Keep `dist/` and `node_modules/` out of commits.
+Run `npm test` and `npm run build` in `factory-ui/` to run the component and calculation tests, strict TypeScript checks and production build. Then run `npm run test:browser` with Chrome installed. Set `CHROME_BIN` if Chrome is outside its usual location. This checks both built pages at desktop and phone widths with a temporary profile. It tests recovery from invalid data, menu links, collapsed panels and a search with no matching results. Use `npm run preview` to check `/anki-rwkv/factory.html` on the preview port. Keep `dist/` and `node_modules/` out of commits.
 
 ## Publish
 
-The [Pages workflow](../.github/workflows/pages.yml) runs for changes to `pages/`, `factory-ui/`, the shared menu builder and data-quality documentation. It installs the locked frontend dependencies, tests and builds the site, adds data-quality pages, rebuilds navigation and publishes the assembled files. The browser requests the JSON snapshots separately. The existing Python publisher still writes only its data files.
+The [Pages workflow](../.github/workflows/pages.yml) runs for changes to `pages/`, `factory-ui/`, the shared menu builder and data-quality documentation. It installs the locked frontend dependencies, tests and builds the site, adds data-quality pages and rebuilds navigation. It checks the assembled site in Chrome before uploading it. The browser requests the JSON snapshots separately. The existing Python publisher still writes only its data files.

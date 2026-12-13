@@ -1,0 +1,76 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>
+<iframe height="900"></iframe>
+<script type="module">
+const frame = document.querySelector('iframe');
+const find = selector => frame.contentDocument.querySelector(selector);
+function check(ok, message) {
+  if (!ok) throw new Error(frame.width + 'px ' + frame.src + ' — ' + message);
+}
+async function until(condition, message) {
+  for (let i = 0; i < 100; i++) {
+    if (condition()) return;
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+  check(false, message);
+}
+async function visit(file, retry = false) {
+  await new Promise(resolve => {
+    frame.onload = resolve;
+    frame.src = '/anki-rwkv/' + file;
+  });
+  if (retry) {
+    await until(() => find('#load-status button'), 'no retry after a broken snapshot');
+    find('#load-status button').click();
+  }
+  await until(() => find('.secnav') && find('.eyebrow [aria-current]'), 'missing page or site navigation');
+  check(!find('[role=alert]'), 'a panel failed to render');
+  const doc = frame.contentDocument;
+  check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'horizontal overflow');
+  const links = [...doc.querySelectorAll('.secnav a')];
+  const panels = [...doc.querySelectorAll('main > .panel')];
+  check(links.length === panels.length && links.length, 'incomplete menu');
+  for (const [i, link] of links.entries()) {
+    const panel = panels[i];
+    check(link.hash === '#' + panel.id, 'menu order');
+    link.click();
+    await until(() => link.ariaCurrent === 'location', 'inactive menu link ' + link.hash);
+    const top = panel.getBoundingClientRect().top;
+    check(top >= find('.factory-menu').getBoundingClientRect().bottom - 1 && top < frame.clientHeight,
+      'heading outside viewport ' + link.hash);
+  }
+}
+try {
+  for (const width of [1440, 390]) {
+    frame.width = width;
+    await visit('factory.html', width === 1440);
+    find('#sec-backlog summary').click();
+    find('.secnav [href="#sec-plan"]').click();
+    await until(() => find('.secnav [aria-current]').hash === '#sec-plan', 'short last section');
+    find('#sec-plan summary').click();
+    const planLink = find('.factory-links [href="#sec-plan"]') ?? find('.secnav [href="#sec-plan"]');
+    planLink.click();
+    check(find('#sec-plan').open, 'repeat plan link left the section closed');
+    await visit('factory-archive.html');
+    const firstKind = find('#kinds button:nth-child(2)');
+    check(firstKind, 'no result kinds');
+    const emptyKind = firstKind.textContent.replace(/\(\d+\)$/, '(0)');
+    firstKind.click();
+    const input = find('#result-search');
+    const win = frame.contentWindow;
+    const setValue = Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype, 'value').set;
+    setValue.call(input, 'no_such_experiment_12345');
+    input.dispatchEvent(new win.Event('input', { bubbles: true }));
+    await until(() => find('#results-pages').textContent.includes('No matching'), 'filter did not apply');
+    const active = find('#kinds [aria-pressed=true]');
+    check(active?.textContent === emptyKind, 'lost result kind');
+    find('#kinds button').click();
+    check(!find('[role=alert]'), 'archive interaction failed');
+  }
+  document.body.textContent = 'Passed';
+  document.body.id = 'passed';
+} catch (error) {
+  document.body.textContent = error.stack;
+}
+</script>

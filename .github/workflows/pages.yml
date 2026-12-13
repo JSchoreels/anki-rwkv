@@ -49,6 +49,9 @@ jobs:
       # Shared menu: list every page (titles / nav metas) in nav.json and add nav.js where a page lacks it.
       - name: Build site menu
         run: python3 scripts/build_pages_nav.py _site --inject
+      - name: Check factory navigation and search in Chrome
+        working-directory: factory-ui
+        run: npm run test:browser -- ../_site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

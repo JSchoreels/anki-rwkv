@@ -9,7 +9,8 @@ import { isOpenItem, isPastPlan } from './data';
 import type { Roadmap, Running, Snapshot } from './types';
 
 function Job({ row }: { row: Running }) {
-  const [model, ticket] = (row.id ?? '').split(', ticket ');
+  const [model, legacyTicket] = (row.id ?? '').split(', ticket ');
+  const ticket = row.ticket?.slice(0, 6) || legacyTicket;
   const pct = row.progress == null ? null : Math.round(row.progress * 100);
   return <div className="card">
     <div className="k"><Tag value={row.kind} /> <Tag value={row.track} />
@@ -19,7 +20,7 @@ function Job({ row }: { row: Running }) {
       <div className="bar"><i style={{ width: pct + '%' }} /></div>
       <div className="s">{pct}% done{row.rev_s ? ' · ' + row.rev_s.toLocaleString('en-US') + ' reviews/s' : ''}</div>
     </>}
-    <div className="fld what"><Name title={row.what} id={model} /></div>
+    <div className="fld what"><Name title={row.what} id={model === row.ticket ? undefined : model} /></div>
     <div className="fld">{row.decides || (row.linked === false && <span className="id">This job has no matching plan entry yet.</span>)}</div>
     {row.why && <div className="fld"><b>Why</b>{row.why}</div>}
     {row.job && row.job !== row.what && <div className="fld job">Queue job · {row.job}</div>}
@@ -37,20 +38,21 @@ function LiveWork({ data }: { data: Snapshot }) {
     <div className="panel-head row"><h2><span className="ordinal">2.</span> What's going on</h2>
       <p className="hint" id="now-asof">Queue snapshot · {data.updated} Brussels time</p></div>
     <div className="now" id="now">
-      {data.now.length ? data.now.map(row => <Job key={row.ticket} row={row} />)
+      {data.now.length ? data.now.map(row => <Job key={row.ticket ?? JSON.stringify([row.id, row.what, row.started])} row={row} />)
         : <div className="card"><div className="v">No job is running</div></div>}
       <Charts data={data} archive={false} />
       {data.waiting.length > 0 && <>
         <h3>Waiting in the queue ({data.waiting.length})</h3>
         <MiniTable headers={['Ticket', 'Description', 'Flags']}>{data.waiting.map(w =>
-          <tr key={w.ticket}><td className="w">{w.ticket.slice(0, 6)}</td><td className="d">{w.what}</td><td className="w">{w.flags}</td></tr>
+          <tr key={w.ticket}><td className="w">{w.ticket.slice(0, 6)}</td>
+            <td className="d"><Name title={w.what} id={w.id} /></td><td className="w">{w.flags}</td></tr>
         )}</MiniTable>
       </>}
       {data.recent.length > 0 && <details>
         <summary>Recent jobs ({data.recent.length})</summary>
         <MiniTable headers={['Ticket', 'Description', 'Finished', 'Status', 'Duration']}>{data.recent.map(w =>
           <tr key={w.ticket} className={w.exit && !w.outcome ? 'fail' : undefined}>
-            <td className="w">{w.ticket.slice(0, 6)}</td><td className="d">{w.what}</td>
+            <td className="w">{w.ticket.slice(0, 6)}</td><td className="d"><Name title={w.what} id={w.id} /></td>
             <td className="w">{w.date} {w.ended}</td>
             <td>{w.outcome ? `${w.outcome} (exit ${w.exit})` : w.exit == null ? '—' :
               w.exit === 0 ? <Tag value="ok" /> : <Tag value="fail" label={`${w.exit === 143 ? 'stopped' : 'failed'}, exit ${w.exit}`} />}</td>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { isOpenItem, isPastPlan } from './data';
+import { isOpenItem, isPastPlan, planState } from './data';
 import type { BacklogItem, Plan, Snapshot } from './types';
 import { Filters, Name, Paged, ResponsiveTable, Tag, Text } from './ui';
 
@@ -77,7 +77,7 @@ function Status({ job }: { job: Plan }) {
     planned: ['idea', 'planned'], hold: ['parked', 'on hold'], dropped: ['dropped', 'dropped'],
     done: ['done', job.exit ? 'failed, exit ' + job.exit : 'done'],
   };
-  const [value, label] = statuses[job.state];
+  const [value, label] = statuses[planState(job)];
   return <Tag value={value} label={label} />;
 }
 

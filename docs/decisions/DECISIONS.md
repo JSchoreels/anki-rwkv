@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-13
 
+- **Agent** - Check the assembled factory pages in Chrome before publishing. The architecture review found navigation, filtering and missing plan status failures that the original tests missed.
+
 - **You** - Adopt React, TypeScript and Vite for the factory overview and archive. **Agent** - Keep the existing GitHub Pages URLs, shared navigation, publisher and public JSON files. Check the actual React components before deployment.
 
 - **You** - Keep the last 48 hours of results on the overview and separate the archive. Compare each recent model with the best of its size and Big two-head. **Agent** - Use the same percentage-point scale for both gaps and build each menu from its own page.

@@ -26,6 +26,7 @@ export function Filters({ id, label, items, selected, onSelect }: {
 }) {
   const counts = new Map<string, number>();
   for (const key of items) counts.set(key, (counts.get(key) ?? 0) + 1);
+  if (selected !== 'all' && !counts.has(selected)) counts.set(selected, 0);
   return <div id={id} className="filters" role="group" aria-label={label}>
     {['all', ...counts.keys()].map(key => <button key={key} type="button" className="chip"
       aria-pressed={selected === key} onClick={() => onSelect(key)}>

@@ -46,10 +46,15 @@ interface Entry {
   kind?: string;
 }
 interface Job extends Entry {
-  ticket: string;
   what: string;
 }
+interface Ticket extends Job {
+  ticket: string;
+}
 export interface Running extends Job {
+  // The publisher also includes manually tracked CPU work outside the queue.
+  manual?: boolean;
+  ticket?: string;
   started: string;
   eta?: string;
   job?: string;
@@ -60,7 +65,7 @@ export interface Running extends Job {
   rev_s?: number;
 }
 export interface Plan extends Entry {
-  state: 'running' | 'waiting' | 'partial' | 'planned' | 'hold' | 'dropped' | 'done';
+  state?: 'running' | 'waiting' | 'partial' | 'planned' | 'hold' | 'dropped' | 'done';
   what: string;
   when?: string;
   decides?: string;
@@ -170,8 +175,8 @@ export interface Snapshot {
   leaders?: Leaders;
   roadmap?: Roadmap;
   now: Running[];
-  waiting: (Job & { flags?: string })[];
-  recent: (Job & { date: string; ended: string; ran?: string; outcome?: string; exit?: number })[];
+  waiting: (Ticket & { flags?: string })[];
+  recent: (Ticket & { date: string; ended: string; ran?: string; outcome?: string; exit?: number })[];
   charts: EpochChart[];
   headline: Headline[];
   family?: Family;

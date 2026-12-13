@@ -12,12 +12,13 @@ const vite = await createServer({
   optimizeDeps: { noDiscovery: true },
 });
 after(() => vite.close());
-const { isRecent, resultWindow, isOpenItem, isPastPlan, rankModels } = await vite.ssrLoadModule('/src/data.ts');
+const { isRecent, resultWindow, isOpenItem, isPastPlan, parseSnapshot, rankModels, resultSearchText } =
+  await vite.ssrLoadModule('/src/data.ts');
 const { Dashboard } = await vite.ssrLoadModule('/src/Page.tsx');
 const { overview } = await vite.ssrLoadModule('/src/OverviewPanels.tsx');
 const { archive } = await vite.ssrLoadModule('/src/ArchivePanels.tsx');
-const { Tag, Text } = await vite.ssrLoadModule('/src/ui.tsx');
-const snapshot = JSON.parse(readFileSync('../pages/data/factory.json', 'utf8'));
+const { Filters, Tag, Text } = await vite.ssrLoadModule('/src/ui.tsx');
+const snapshot = parseSnapshot(readFileSync('../pages/data/factory.json', 'utf8'), entity => entity);
 const render = (page, data = snapshot) => renderToStaticMarkup(createElement(Dashboard, { page, data }));
 
 const models = [
@@ -52,7 +53,46 @@ test('48 hours uses elapsed time across clock changes, with a precise cutoff', (
   assert.equal(isRecent({ ended_at }, Date.parse(ended_at) - 1), false);
   assert.equal(isRecent({ auto: true, first_seen: ended_at }, cutoff - 1), true);
   assert.equal(isRecent({ date: '10-24' }, cutoff - 1), false);
+  assert.equal(isRecent({ ended_at: '2026-10-25' }, cutoff), false);
+  assert.equal(isRecent({ ended_at: '2026-10-25T10:00' }, cutoff), false);
+  assert.equal(isRecent({ ended_at: '2026-10-25T10:00Z' }, cutoff), true);
   assert.equal(isRecent({ ended_at: 'invalid' }, cutoff), false);
+});
+
+test('rejects malformed shared data before React tries to display it', () => {
+  const parse = data => parseSnapshot(JSON.stringify(data), entity => entity);
+  for (const updated of [{ bad: true }, null, 'yesterday', '']) {
+    assert.throws(() => parse({ updated, results: [] }), /Invalid factory snapshot/);
+  }
+  assert.throws(() => parse({ updated: snapshot.updated, results: {} }), /Invalid factory snapshot/);
+});
+
+test('fixed plans, manual tasks and linked queue entries keep names, times and IDs', () => {
+  const html = render(overview, { ...snapshot,
+    plan: [{ what: 'Fixed experiment', when: 'After scoring' }],
+    now: [{ manual: true, what: 'Manual analysis', started: '09:00' }],
+    waiting: [{ what: 'Fresh training', ticket: '001001-test', id: 'TEST1' }],
+    recent: [{ what: 'Scoring (TEST2)', ticket: '001000-test', id: 'TEST2', exit: 0 }],
+  });
+  assert.match(html, /After scoring.*planned.*Fixed experiment/s);
+  assert.match(html, /Manual analysis/);
+  assert.match(html, /001001.*Fresh training.*\(TEST1\)/s);
+  assert.equal(html.match(/\(TEST2\)/g)?.length, 1);
+});
+
+test('search finds readable evidence, excluding markup and JSON keys', () => {
+  const row = {
+    id: 'S1', name: 'Sample', kind: 'gpu', date: '01-01', takeaway: '<strong>Improved</strong> recall',
+    detail: { verdict: 'Pass', notes: ['Same budget'], table: { head: ['Gain'], rows: [['2.1%']] } },
+  };
+  const text = resultSearchText(row);
+  for (const term of ['s1', 'sample', 'improved recall', 'pass', 'same budget', 'gain', '2.1%']) {
+    assert.ok(text.includes(term), term);
+  }
+  assert.doesNotMatch(text, /strong|verdict|notes|table|head|rows/);
+  assert.match(render(archive, { ...snapshot, results: [row] }), /<strong>Improved<\/strong> recall/);
+  const filters = renderToStaticMarkup(createElement(Filters, { items: ['gpu'], selected: 'gpu-train' }));
+  assert.match(filters, /aria-pressed="true">GPU training \(0\)/);
 });
 
 test('the overview keeps active plans and open work, including a missing job type', () => {

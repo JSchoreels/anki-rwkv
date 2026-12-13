@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1213-07 - Test factory interactions before publishing (Agent)
+
+- **Decision** — Run the [browser checks](../../factory-ui/tests/browser.html) on the assembled site before the Pages workflow uploads it. Use the runner's Chrome and the existing Vite server. The test page stays outside the deployment.
+- **Evidence** — During the requested architecture review, selecting an empty category could show unrelated search results. A repeated plan link could leave the panel closed. A fixed plan entry without queue state could also break rendering. The tests now cover these cases and recovery after a malformed snapshot.
+- **Scope** — Keep the URLs, publisher, research data and training schedule unchanged. To remove the browser check, revert its workflow step independently of the React fixes.
+
 ### D-1213-06 - Build the factory pages with React, TypeScript and Vite (You and Agent)
 
 - **Decision** — Jonathan approved migrating the two factory pages while retaining their URLs and GitHub Pages hosting. Vite builds two HTML entry points in [factory-ui](../../factory-ui/). Each page uses a single ordered list of React components for its menu and sections.

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { isRecent, resultTime, resultWindow } from './data';
+import { isRecent, resultSearchText, resultTime, resultWindow } from './data';
 import type { Result } from './types';
 import { Filters, Name, Paged, Tag, Text } from './ui';
 
@@ -38,13 +38,14 @@ function Evidence({ row }: { row: Result }) {
   const table = detail?.table;
   const notes = detail?.notes ?? [];
   const duration = mins == null ? '' : mins < 60 ? `${mins} min`
-    : `${Math.floor(mins / 60)} h ${Number((mins % 60).toFixed(2)).toString().padStart(2, '0')}`;
+    : `${Math.floor(mins / 60)} h ${Number((mins % 60).toFixed(2))} min`;
   return <>
     <p className="hint">{row.eval}{row.fork && ' · ' + row.fork}
       {start && end && ` · ${start.slice(5, 16).replace('T', ' ')} → ${end.slice(0, 10) === start.slice(0, 10) ? end.slice(11, 16) : end.slice(5, 16).replace('T', ' ')}`}
-      {duration && ` · ${duration} GPU`}{tickets && tickets > 1 ? `, ${tickets} jobs` : ''} <Tag value={row.track} />
+      {duration && ` · GPU time ${duration}`}{tickets && tickets > 1 ? `, ${tickets} jobs` : ''} <Tag value={row.track} />
     </p>
-    {!detail && row.takeaway !== 'pending' && <Text value={row.takeaway} />}
+    {row.takeaway && row.takeaway !== 'pending' && row.takeaway !== detail?.verdict &&
+      <p><Text value={row.takeaway} /></p>}
     {detail && <div className="tk">
       {table && <div className="tk-wrap"><table className="tk-table">
         <thead><tr>{table.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
@@ -60,7 +61,7 @@ function Evidence({ row }: { row: Result }) {
 function ResultCard({ row }: { row: Result }) {
   const title = row.name.split(': ')[0];
   const verdict = row.detail?.verdict || (row.takeaway === 'pending' ? 'Analysis pending' : '');
-  const date = row.ended_at;
+  const date = Number.isFinite(resultTime(row)) ? row.ended_at : undefined;
   return <article className="result">
     <div className="result-top">
       <span className="result-date">{date ? date.slice(0, 10) + ' · ' + date.slice(11, 16) : row.date}</span>
@@ -108,14 +109,13 @@ export function ResultArchive({ rows }: { rows: Result[] }) {
   const [kind, setKind] = useState('all');
   const index = useMemo(() => rows.map(row => ({
     row, group: groups[row.kind] ?? row.kind,
-    text: [row.id, row.name, row.track, row.takeaway, row.eval, row.fork, JSON.stringify(row.detail)].join(' ').toLowerCase(),
+    text: resultSearchText(row),
   })), [rows]);
   const older = index.filter(entry => !isRecent(entry.row, now));
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = (scope === 'older' ? older : index).filter(entry => terms.every(t => entry.text.includes(t)));
   const kinds = matches.map(entry => entry.group);
-  const active = kinds.includes(kind) ? kind : 'all';
-  const visible = matches.filter(entry => active === 'all' || entry.group === active).map(entry => entry.row);
+  const visible = matches.filter(entry => kind === 'all' || entry.group === kind).map(entry => entry.row);
   return <>
     <div className="panel-head row">
       <h2>Research results</h2>
@@ -125,14 +125,14 @@ export function ResultArchive({ rows }: { rows: Result[] }) {
       <input className="btn" type="search" id="result-search" placeholder="Search by model, ID or finding"
         aria-label="Search results" value={query} onChange={event => setQuery(event.target.value)} />
       <select className="btn" id="result-scope" aria-label="Result dates" value={scope}
-        onChange={event => { setScope(event.target.value); setKind('all'); }}>
+        onChange={event => setScope(event.target.value)}>
         <option value="older">Older than 48 hours ({older.length})</option>
         <option value="all">All dates ({rows.length})</option>
       </select>
     </div>
-    <Filters id="kinds" label="Filter by kind" items={kinds} selected={active} onSelect={setKind} />
+    <Filters id="kinds" label="Filter by kind" items={kinds} selected={kind} onSelect={setKind} />
     <p className="hint">Lower LogLoss is better. Check the reference, users and precision before comparing runs.</p>
-    <Paged id="results" label="results" size={10} key={JSON.stringify([scope, query, active])} rows={visible}>
+    <Paged id="results" label="results" size={10} key={JSON.stringify([scope, query, kind])} rows={visible}>
       {slice => <div id="results"><Cards rows={slice} /></div>}
     </Paged>
   </>;

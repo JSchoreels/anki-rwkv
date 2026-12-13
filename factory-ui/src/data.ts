@@ -1,18 +1,40 @@
-import type { BacklogItem, Head, Plan, RankedModel, ResultTime, Size } from './types';
+import type { BacklogItem, Head, Plan, RankedModel, Result, ResultTime, Size, Snapshot } from './types';
 
-export const isPastPlan = (row: Pick<Plan, 'state'>) => ['done', 'hold', 'dropped'].includes(row.state);
+export function parseSnapshot(text: string, decode: (entity: string) => string): Snapshot {
+  const data = JSON.parse(text, (_, value) => typeof value === 'string'
+    ? value.replace(/&(?:[a-zA-Z0-9]+|#\d+|#x[\da-fA-F]+);/g, decode) : value);
+  // Validate shared page data before rendering. Panel-specific failures stay
+  // inside the affected panel so the rest of the snapshot remains accessible.
+  if (typeof data?.updated !== 'string' || !/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(data.updated)
+    || !Array.isArray(data.results)) throw new Error('Invalid factory snapshot');
+  return data;
+}
+
+// Fixed entries without a queue match may only have a description and time.
+export const planState = (row: Pick<Plan, 'state'>) => row.state ?? 'planned';
+export const isPastPlan = (row: Pick<Plan, 'state'>) => ['done', 'hold', 'dropped'].includes(planState(row));
 export const isOpenItem = (row: Pick<BacklogItem, 'status'>) => ['next', 'idea'].includes(row.status);
 export const resultWindow = 48 * 60 * 60 * 1000;
 
 export function resultTime(row: ResultTime) {
-  // Date-only legacy rows lack a reliable year and completion time.
+  // Date-only and offset-free strings would otherwise assume UTC or the viewer's time zone.
   const stamp = row.ended_at || (row.auto && row.first_seen);
-  return stamp ? Date.parse(stamp) : NaN;
+  return typeof stamp === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/.test(stamp)
+    ? Date.parse(stamp) : NaN;
 }
 
 export function isRecent(row: ResultTime, now: number) {
   const age = now - resultTime(row);
   return age >= 0 && age < resultWindow;
+}
+
+// Index the evidence itself. JSON field names and emphasis markup are invisible to readers.
+export function resultSearchText(row: Result) {
+  const { verdict, notes, table } = row.detail ?? {};
+  return [
+    row.id, row.name, row.track, row.eval, row.fork, row.takeaway === 'pending' ? 'Analysis pending' : row.takeaway,
+    verdict, ...(Array.isArray(notes) ? notes : [notes]), ...(table?.head ?? []), ...(table?.rows.flat() ?? []),
+  ].join(' ').replace(/<\/?strong>/gi, '').toLowerCase();
 }
 
 export function rankModels(models: RankedModel[], metric: Head, size: Size | '' = '') {
