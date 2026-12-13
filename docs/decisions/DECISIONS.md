@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-13
+
+- **You** - Keep factory work moving automatically within existing priorities and limits. Use a short name with each ID. The next screen is the mixed-weight Tiny Instant-Only (SM222, proposed as SM221-MIX). Keep the existing grade limits and stopping rule.
+
 ## 2026-12-12
 
 - **Agent** - Recall-only Tiny cool-down (SM221) is a NO GO. The ensemble reduced Instant LogLoss by 0.1490%, but both grade losses exceeded their limits. Keep the SM217 pair at 0.68, skip a second seed and export, and exclude this result from the stopping-rule count.

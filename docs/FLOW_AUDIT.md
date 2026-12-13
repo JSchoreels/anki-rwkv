@@ -1,6 +1,8 @@
-# Flow audit (one per wake)
+# Flow audit for newly completed tickets
 
-Whenever a queue ticket finishes and the main session wakes, a small agent (Haiku, or Sonnet at low effort) checks whether that job followed the coordination flow, before or alongside the fresh agent that processes its results. It reads, reports, and appends one entry to [FLOW_AUDIT_LOG.md](FLOW_AUDIT_LOG.md). It changes nothing else: it reports violations, and the main session decides on fixes.
+On a completion event or a missed event discovered by the hourly fallback, compare queue history against the ticket IDs in [FLOW_AUDIT_LOG.md](FLOW_AUDIT_LOG.md) within the current supervision period. Group new completions into one entry per wake. A fresh lightweight agent checks only the uncovered tickets and appends the entry. The owning session verifies the evidence, handles fixes and publishes the entry. Skip duplicates and never requeue work because an event arrived late.
+
+Post-push review is independent. Check each new pushed commit once, including automated campaign updates. Verify the ranges, review the digest and inspect omitted changes before advancing the local cursor. An hourly service check alone triggers neither a ticket audit nor a repeated review.
 
 Input: the finished ticket ids (printed by `scripts/r01_queue_wait.py`). Each ticket's record is the last line with that ticket in `artifacts/coordination/queue/history.jsonl`.
 

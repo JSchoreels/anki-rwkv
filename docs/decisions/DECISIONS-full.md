@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1213-01 - Automatic factory continuation and mixed-weight Tiny Instant-Only (SM222, You)
+
+- **Decision** — Jonathan confirmed automatic continuation after a new ranking within the established factory scope, including the mixed-weight Tiny experiment (SM222, proposal SM221-MIX). The October 15 approval step had blocked dispatch after the recall-only Tiny run (SM221), despite the subsequent instructions to keep the backlog moving. A completed result is recorded once. An empty queue continues to trigger a dispatch check.
+- **Operation** — One event watcher wakes the owning chat on ticket completion. One hourly fallback checks health, missed work and idle recovery. Audit each newly finished ticket and review only new push ranges, including statistics updates. Keep routine checks quiet. Use descriptive names followed by IDs in user-facing updates. The previous five-minute polling arrangement in D-1212-01 is historical.
+- **Limits** — The designer ranks options. The owner selects eligible work, logs it and reports it. Explicit stops and quiet windows, D-1207-01, frozen budgets and quality gates still apply. New priorities, true trade-offs, R01 round authorizations, broader validation, installs, private profiles and release actions retain their approval boundaries.
+- **Test** — [Mixed-weight Tiny protocol](https://github.com/JSchoreels/anki-rwkv/blob/7c8e6d86be875eed45129e77871efbaa640ed9fd/artifacts/small-model/sm222/design.md). Retain 20% of conditional grade loss during both cool-down passes, with the original recall-only extra pass and ensemble weight 0.68. The previous pure-recall recipe remains closed. One seed, about 505 GPU minutes with a 570-minute budget. No export or broad validation.
+- **Reversal** — Jonathan can stop dispatch or restore per-ranking approval. An explicit stop holds until he resumes. Keep Claude paused until transfer.
+
 ### D-1212-03 - Close the recall-only Tiny cool-down (SM221, Agent)
 
 - **Decision** — NO GO under the [registered rule](https://github.com/JSchoreels/anki-rwkv/blob/014d2727355a19ea7c69f68ac87aab9100ced08d/artifacts/small-model/sm221/design.md). Keep the Tiny pair from SM217 with Instant-Only weight 0.68 for the next family. No second seed, export, fork change or qualifying GO for D-1207-01.

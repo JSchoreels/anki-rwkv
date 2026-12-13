@@ -10,19 +10,27 @@
   4. stop.
 - **Respawn fresh:** when results land, start a fresh agent from the handoff file.
 - **Why:** long-lived agents re-sent 300–685k tokens of context on every wake, while a fresh agent finished a task in about 53k.
-- **Model choice:** use Sonnet at medium effort for mechanical steps (scoring, tables, runbooks, simple merges). Keep Opus for design work.
+- **Model choice:** keep mechanical work such as scoring, tables and runbooks separate from design. In Claude use Sonnet for routine tasks and Opus for design. In Codex follow the delegation guidance under Token efficiency.
 - **Queue position:** detach jobs when first enqueued; re-registering a waiting ticket loses its queue position.
 
-**Priority re-assessment (human decision 2026-10-15):** a final result (a screen verdict, a finished run, a gate stop; not a mid-runbook ticket) can change what should come next, so the next steps are re-ranked before anything else is launched.
-- **Who:** once the result agent has committed its verdict, the main session starts a fresh agent on **Opus 5.5 at high effort**. This is design work, not result processing.
-- **Input:** the track's goal and backlog (e.g. `docs/SMALL_MODEL.md` "Priorities" and "Backlog"), the new result and the parked items the user holds.
+## Factory supervision and continuation (confirmed 2026-12-13)
+
+- **Ownership and recovery.** Keep one orchestrator. On transfer or restart, read this section, the current decision logs, the local supervisor handoff and the active experiment handoff. Reconcile them with the latest user instructions, live queue, actual launchers and results before dispatching. Keep project rules here so the next owner can apply them without another assistant's private memory.
+- **Continuous work.** Within the approved goal of better recall prediction or smaller models, choose and start the next eligible backlog item automatically. Tell Jonathan what started, why, its GPU budget and what it decides. Continue independent CPU preparation alongside accuracy runs within resource limits. A design agent may prepare the next experiment while the current one finishes. On an empty queue, check for ongoing read-outs, crashes, quiet windows, stops and pending decisions before starting work. A result receipt only suppresses repeat processing of that result. An idle GPU still requires a decision.
+- **Limits.** Respect explicit stops until explicit resumption, queue ownership, quiet windows, fixed budgets, pre-registered quality and size gates and the exploration stop in D-1207-01. Once two consecutive completed ISO weeks from 2026-12-07 lack a qualifying GO of at least 0.05%, stop opening exploration screens and continue only authorized preparation or delivery work. Ask before changing priorities or limits, accepting a real trade-off, starting broader validation, touching private profiles, installing software, releasing or publishing externally beyond approved factory operations. The separate R01 iteration and validation requirements below remain in force.
+- **Reporting.** In chat, headings, tables and follow-ups, introduce every model, experiment, ticket and commit with a short descriptive name followed by its ID in parentheses. Log each new finding or decision once in French, including negative and inconclusive results. Give the matched reference, effect, uncertainty, coverage, verdict and next step. For speed results include reviews/s and the matched control. Separate Curve and Instant, candidate status and actual activation. Keep routine checks quiet.
+- **Anki integration.** For future model families accepted for integration, activate the new defaults in the same fork integration, verify model selection, loading and weights without an opt-in flag and announce the change. Respect explicit choices and existing release gates. This is prospective.
+
+**Priority re-assessment:** after each final result or gate stop, re-rank the next steps before a new experiment. Intermediate tickets follow the active protocol.
+- **Who:** once the result agent has committed its verdict, start a fresh design agent with high reasoning effort for the re-assessment.
+- **Input:** the current goal, latest decision logs, live plan and backlog in `pages/data/factory-curated.json`, the track's design and results, and parked items. Use branch-specific documents such as `docs/SMALL_MODEL.md` on the small-model branch as historical context.
 - **Output:**
   1. updates the backlog rows the result touches (status, next step, items superseded or newly justified);
   2. proposes a ranked top 3 in the track's "Priorities" section, each with a one-line reason against the goal, GPU cost and what it decides;
   3. names any queued step that the result made pointless or mis-sized.
-- **It only proposes:** it enqueues nothing and changes no runbook. The main session relays the order, and the user approves or edits it before anything launches.
+- **Dispatch:** the design agent only proposes. The owning session checks the ranking against the standing authorization, records the decision in both decision logs and updates the factory page. Proceed with eligible work without a new approval for every ranking. If one item needs a decision, continue independent authorized items and explain the specific blocker.
 
-**Flow audit (human decision 2026-10-14):** on every wake caused by a finished queue ticket, also run a small agent (Haiku, or Sonnet at low effort) through [docs/FLOW_AUDIT.md](docs/FLOW_AUDIT.md). It checks the job against the coordination flow: lane and `--timing`, quiet windows, `--expected-minutes`, handoff, pushed commits, docs. It appends one entry to `docs/FLOW_AUDIT_LOG.md`. It only reports, and the main session decides on fixes.
+**Supervision and audits.** Use completion events and one hourly fallback. On each wake check the queue history and post-push cursor. Run a fresh lightweight agent through [FLOW_AUDIT.md](docs/FLOW_AUDIT.md) only for uncovered completed tickets and another fresh lightweight reviewer for each new digest part. Hourly checks cover service health, deployment, idle recovery and missed events. Skip already reviewed ranges and unchanged status reports. Never bypass pre-push checks.
 
 # Optimization records
 
