@@ -472,3 +472,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM223 HANDOFF names runbook, score log and outputs) · 6 pushed: ok (main and sm223 have 0 ahead; report-only stray scan: 288831 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping ticket)
 - notes: Standard reference scoring (002618-sm223) exited 0 at 23:07:39 Brussels time. The 723 unique rows exactly matched the eligible cohort. All Instant LogLoss values were finite across 30,479,310 reviews.
+
+## 2026-12-13 23:21 — Mixed-weight Tiny confirmation decisive reference scoring (002619-sm223)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy scoring; no timing claim) · 2 quiet: n/a · 3 expected: ok (14 min 02 s vs 22 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed SM223 HANDOFF names scoring log and outputs) · 6 pushed: ok (main and sm223 0 ahead; report-only stray scan: 288832 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping ticket)
+- notes: Decisive scoring (002619-sm223) exited 0 at 23:21:42 Brussels time. All 761 required users had finite Instant LogLoss with matching review counts across 37,996,005 reviews. The four GPU memory failures were outside the matched reference cohort. T24 scoring was running when audited.
