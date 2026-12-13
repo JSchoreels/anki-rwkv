@@ -27,8 +27,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -39,7 +39,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm test
           npm run build
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       # Vite copies pages/ unchanged and adds the two factory entry points and their assets.
       - name: Assemble site
         run: |
@@ -52,18 +52,18 @@ jobs:
       - name: Check factory navigation and search in Chrome
         working-directory: factory-ui
         run: npm run test:browser -- ../_site
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       # GitHub sometimes does not list the artifact for a few seconds after the upload ("Found 0
       # artifact(s)"). Re-running the job then fails with duplicate artifacts, so retry the deploy
       # step in the same run instead.
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
       - name: Wait before retrying the deployment
         if: steps.deployment.outcome == 'failure'
         run: sleep 20
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

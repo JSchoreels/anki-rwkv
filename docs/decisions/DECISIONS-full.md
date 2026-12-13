@@ -17,6 +17,7 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 - **Decision** — Run the [browser checks](../../factory-ui/tests/browser.html) on the assembled site before the Pages workflow uploads it. Use the runner's Chrome and the existing Vite server. The test page stays outside the deployment.
 - **Evidence** — During the requested architecture review, selecting an empty category could show unrelated search results. A repeated plan link could leave the panel closed. A fixed plan entry without queue state could also break rendering. The tests now cover these cases and recovery after a malformed snapshot.
+- **Deployment** — The [first run with browser checks](https://github.com/JSchoreels/anki-rwkv/actions/runs/49113876007) passed with a runtime deprecation warning. Update the Pages actions to use Node 24 directly. Keep the frontend build on Node 22 and preserve the deployment retry.
 - **Scope** — Keep the URLs, publisher, research data and training schedule unchanged. To remove the browser check, revert its workflow step independently of the React fixes.
 
 ### D-1213-06 - Build the factory pages with React, TypeScript and Vite (You and Agent)
