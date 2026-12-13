@@ -127,7 +127,6 @@
   .road-plan b { display: block; margin-bottom: 4px; }
   #sec-roadmap .hint { font-size: 13px; }
   #result-search { width: min(100%, 24rem); min-width: 0; white-space: normal; }
-  #more-results { margin-top: 12px; }
   .snapshot summary, #now summary { cursor: pointer; font-weight: 600; }
   .snapshot > summary { font-size: 1.15rem; }
   .snapshot:target { outline: 1px solid var(--accent); }
@@ -231,7 +230,7 @@
     <p id="leader-note">Loading the current family comparison…</p>
     <div class="leader-list" id="leader-list"></div>
     <p class="hint" id="leader-guide"></p>
-    <details>
+    <details open>
       <summary>Model selection, scoring and 95% confidence intervals</summary>
       <div id="leader-method"></div>
     </details>
@@ -248,13 +247,13 @@
       <div class="filters" id="periods" role="group" aria-label="GPU time period"></div>
     </div>
     <div class="road-plan"><div><b>Weekly priorities</b><span id="weekly"></span></div><div><b>Monthly milestones</b><span id="monthly"></span></div></div>
-    <div class="factory-links"><a href="#sec-plan">Active and planned experiments <span id="n-plan"></span></a><a href="#sec-backlog">Open backlog <span id="n-backlog"></span></a></div>
+    <div class="factory-links"><a href="#sec-plan">Active and planned experiments <span id="n-plan"></span></a><a href="#sec-backlog">Backlog <span id="n-backlog"></span></a></div>
     <p id="allocation" class="hint" aria-live="polite"></p>
     <div class="road-grid" id="goals"></div>
     <p class="hint" id="reviewed"></p>
   </section>
 
-  <details class="panel snapshot" id="sec-plan">
+  <details class="panel snapshot" id="sec-plan" open>
     <summary>Experiment plan</summary>
     <div class="panel-head">
       <p class="hint">The count covers running, queued and planned experiments. Estimated times (~) are in your local time. Each experiment may include several jobs.</p>
@@ -263,7 +262,7 @@
     <div class="cardlist" id="plan-cards"></div>
   </details>
 
-  <details class="panel snapshot" id="sec-backlog">
+  <details class="panel snapshot" id="sec-backlog" open>
     <summary>Backlog</summary>
     <div class="panel-head">
       <p class="hint">Open work includes next steps and ideas. Parked, completed and dropped items remain available below.</p>
@@ -273,7 +272,7 @@
     <div class="cardlist" id="backlog-cards"></div>
   </details>
 
-  <details class="panel snapshot" id="sec-results">
+  <details class="panel snapshot" id="sec-results" open>
     <summary>Results</summary>
     <div class="panel-head">
       <div class="panel-head row"><input class="btn" type="search" id="result-search" placeholder="Search by model, ID or finding" aria-label="Search results"></div>
@@ -283,16 +282,15 @@
     <div class="table-wrap free tablewrap-sm"><table class="sm-table" id="results"></table></div>
     <div class="cardlist" id="results-cards"></div>
     <p class="hint" id="result-count" aria-live="polite"></p>
-    <button class="btn" id="more-results" type="button" hidden>Show more results</button>
   </details>
 
-  <details class="panel snapshot" id="headline">
+  <details class="panel snapshot" id="headline" open>
     <summary>Historical benchmark comparisons</summary>
     <p class="hint">These snapshots use different cohorts and training recipes. Model availability and throughput refer to the measurement date. See Results for later changes.</p>
     <div class="cards hl" id="headline-cards"></div>
     <div id="past-charts"></div>
   </details>
-  <details class="panel snapshot" id="sec-family">
+  <details class="panel snapshot" id="sec-family" open>
     <summary>November 2026 family comparison</summary>
     <p class="hint">This archive records the November release candidates. The current Anki defaults may differ.</p>
     <p class="hint" id="family-eval"></p>
@@ -455,7 +453,7 @@
     const trs = [], cs = [];
     items.forEach((it) => {
       if (it.earlier) {
-        const btn = `<button type="button" class="chip" data-old aria-expanded="false">Earlier and deferred plans (${it.earlier.length})</button>`;
+        const btn = `<button type="button" class="chip" data-old aria-expanded="true">Hide earlier and deferred plans (${it.earlier.length})</button>`;
         trs.push(`<tr class="brk"><td colspan="5">${btn}</td></tr>`);
         cs.push(`<p class="earlier">${btn}</p>`);
       } else if (it.brk) {
@@ -464,9 +462,9 @@
         cs.push(`<div class="rc brk"><div class="l1"><span class="t">${b.text}</span>${tag('break')}</div><div class="tx">${b.label}</div></div>`);
       } else {
         const r = it.r, when = whenText(r, nowD), st = (STATE[r.state] || (() => ''))(r);
-        const old = it.old ? ' class="old" hidden' : '';
+        const old = it.old ? ' class="old"' : '';
         trs.push(`<tr${old}><td class="when${when.length > 32 ? ' note' : ''}">${when}</td><td>${st}</td><td>${tag(r.kind)}</td><td>${name(r.what, r.id, r.track)}</td><td>${r.decides || ''}</td></tr>`);
-        cs.push(`<div class="rc${it.old ? ' old' : ''}"${it.old ? ' hidden' : ''}><div class="l1"><span class="t">${when}</span>${st}</div><div class="tx">${name(r.what, r.id, '')}</div>`
+        cs.push(`<div class="rc${it.old ? ' old' : ''}"><div class="l1"><span class="t">${when}</span>${st}</div><div class="tx">${name(r.what, r.id, '')}</div>`
           + (r.decides ? `<div class="sub">${r.decides}</div>` : '') + `<div class="tg">${tag(r.kind)}${trk(r.track)}</div></div>`);
       }
     });
@@ -475,7 +473,7 @@
     document.querySelectorAll('[data-old]').forEach((b) => b.addEventListener('click', () => {
       const open = b.getAttribute('aria-expanded') !== 'true';
       document.querySelectorAll('#plan .old, #plan-cards .old').forEach((x) => { x.hidden = !open; });
-      document.querySelectorAll('[data-old]').forEach((x) => { x.setAttribute('aria-expanded', String(open)); x.textContent = x.textContent.replace(/^(Hide |Show )?Earlier/, (open ? 'Hide ' : 'Show ') + 'Earlier'); });
+      document.querySelectorAll('[data-old]').forEach((x) => { x.setAttribute('aria-expanded', String(open)); x.textContent = x.textContent.replace(/^(Hide|Show)/, open ? 'Hide' : 'Show'); });
     }));
   }
 
@@ -722,7 +720,7 @@
     const mini = (head, rows) => `<div class="table-wrap"><table class="mini"><thead><tr>${head.map((h) => `<th${h[1] ? ' class="n"' : ''}>${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
     if ((D.waiting || []).length) extra += `<h3>Waiting in the queue (${D.waiting.length})</h3>` + mini([['ID'], ['Description'], ['Flags']],
       D.waiting.map((w) => `<tr><td class="w">${tid(w)}</td><td class="d">${w.what}</td><td class="w">${w.flags || ''}</td></tr>`));
-    if ((D.recent || []).length) extra += `<details${D.recent.some(w => w.exit && !w.outcome) ? ' open' : ''}><summary>Recent jobs (${D.recent.length})</summary>` + mini([['ID'], ['Description'], ['Finished'], ['Status'], ['Duration', 1]],
+    if ((D.recent || []).length) extra += `<details open><summary>Recent jobs (${D.recent.length})</summary>` + mini([['ID'], ['Description'], ['Finished'], ['Status'], ['Duration', 1]],
       D.recent.map((w) => `<tr${w.exit && !w.outcome ? ' class="fail"' : ''}><td class="w">${tid(w)}</td><td class="d">${w.what}</td><td class="w">${w.date} ${w.ended}</td><td>${w.outcome ? w.outcome + ' (exit ' + w.exit + ')' : exitTag(w.exit)}</td><td class="w n">${w.ran || '&ndash;'}</td></tr>`)) + '</details>';
     $('now').innerHTML = cards.join('') + extra;
 
@@ -737,7 +735,7 @@
       $('backlog-cards').innerHTML = pickBack(k).map((r) =>
         `<div class="rc"><div class="l1"><span class="tag ${r.status}">${r.status}</span></div><div class="tx">${name(r.item, r.id, r.track)}</div><div class="sub">${r.why}</div></div>`).join('');
     };
-    chips('filters', ['open', 'next', 'idea', 'parked', 'done', 'dropped'], back, 'status', drawBackAll, 'open'); drawBackAll('open');
+    chips('filters', ['open', 'next', 'idea', 'parked', 'done', 'dropped'], back, 'status', drawBackAll); drawBackAll('all');
 
     const res = (D.results || []).map(r => ({...r, group: ({'gpu-eval': 'gpu-score', 'cpu-score': 'cpu', 'cpu-analysis': 'cpu'})[r.kind] || r.kind}));
     const index = res.map(r => [r.id, r.name, r.track, r.takeaway, r.detail?.verdict, r.fork].join(' ').toLowerCase());
@@ -764,13 +762,11 @@
       return `<tr class="res${b}"><td class="when">${r.date}${r.started_at ? `<br><span class="id">${ran(r)}</span>` : ''}</td><td class="num">${took(r)}</td><td>${tag(r.kind)}</td><td>${name(r.name, r.id, r.track)}</td><td class="num">${ll(r.curve, r.curve_pct)}</td><td class="num">${ll(r.instant, r.instant_pct)}${inp(r)}</td><td>${r.eval}${r.fork ? `<br><span class="id">${r.fork}</span>` : ''}</td></tr>`
         + `<tr class="tkrow${b}"><td colspan="7">${take(r)}</td></tr>`;
     }));
-    let active = 'all', limit = 10;
+    let active = 'all';
     const drawResAll = () => {
       const terms = $('result-search').value.toLowerCase().trim().split(/\s+/);
-      const hits = res.filter((x, i) => (active === 'all' || x.group === active) && terms.every(term => index[i].includes(term)));
-      const rows = hits.slice(0, limit);
-      $('result-count').textContent = hits.length ? 'Showing ' + rows.length + ' of ' + hits.length + ' results' : 'No results match. Try another term or choose all categories.';
-      $('more-results').hidden = rows.length >= hits.length;
+      const rows = res.filter((x, i) => (active === 'all' || x.group === active) && terms.every(term => index[i].includes(term)));
+      $('result-count').textContent = rows.length ? 'Showing ' + rows.length + ' of ' + res.length + ' results' : 'No results match. Try another term or choose all categories.';
       drawRes(rows);
       $('results-cards').innerHTML = rows.map((r) =>
         `<div class="rc${r.flag === 'best' ? ' best' : ''}"><div class="l1"><span class="t">${name(r.name, r.id, r.track)}</span></div>`
@@ -778,9 +774,8 @@
         + `<div class="sub">${r.date}${r.started_at ? ` &middot; ran ${ran(r)} &middot; ${took(r).replace('<br>', ', ')}` : ''} &middot; ${r.eval}${r.fork ? ` &middot; ${r.fork}` : ''}</div>`
         + `<div class="tx">${take(r)}</div><div class="tg">${tag(r.kind)}</div></div>`).join('');
     };
-    chips('kinds', [...new Set(res.map(r => r.group))], res, 'group', k => { active = k; limit = 10; drawResAll(); });
-    $('result-search').addEventListener('input', () => { limit = 10; drawResAll(); });
-    $('more-results').addEventListener('click', () => { limit += 25; drawResAll(); });
+    chips('kinds', [...new Set(res.map(r => r.group))], res, 'group', k => { active = k; drawResAll(); });
+    $('result-search').addEventListener('input', drawResAll);
     drawResAll();
     const reveal = () => {
       const target = $(location.hash.slice(1));
@@ -793,7 +788,7 @@
 
     // Section bar: item counts, and the section in view is highlighted.
     const current = (D.plan || []).filter(r => !['done', 'hold', 'dropped'].includes(r.state));
-    [['n-plan', current], ['n-backlog', pickBack('open')], ['n-results', D.results]].forEach(([id, xs]) => { $(id).textContent = `(${(xs || []).length})`; });
+    [['n-plan', current], ['n-backlog', back], ['n-results', D.results]].forEach(([id, xs]) => { $(id).textContent = `(${(xs || []).length})`; });
     const navLinks = [...document.querySelectorAll('.secnav a')];
     const seen = new Map();
     const io = new IntersectionObserver((es) => {
