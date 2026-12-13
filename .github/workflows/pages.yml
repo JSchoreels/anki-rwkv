@@ -8,6 +8,7 @@ on:
       - "docs/data-quality/**"
       - ".github/workflows/pages.yml"
       - "scripts/build_pages_nav.py"
+      - "scripts/test_factory_page.mjs"
   workflow_dispatch:
 
 permissions:
@@ -27,6 +28,10 @@ jobs:
       url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check factory navigation, time windows and ranking
+        run: |
+          for module in pages/factory/*.js; do node --check "$module"; done
+          node --test scripts/test_factory_page.mjs
       - uses: actions/configure-pages@v5
       # The site is pages/ plus the review-relations results, kept at their original URL /docs/data-quality/.
       - name: Assemble site

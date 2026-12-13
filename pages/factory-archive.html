@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="nav-label" content="factory archive">
+<meta name="nav-order" content="2">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory Archive</title>
+<meta name="description" content="Search completed research, historical benchmarks, model families and earlier plans.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="factory/factory.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <p class="eyebrow"><a href="./">anki-rwkv</a> · <a href="factory.html">Factory overview</a> · <a href="factory-archive.html">Factory archive</a></p>
+      <h1>Research archive</h1>
+      <p class="hint">Past results, benchmarks and research decisions</p>
+    </div>
+    <button id="theme" class="btn" type="button" aria-label="Toggle light and dark theme">Theme</button>
+  </div>
+</header>
+
+<div class="factory-menu">
+  <div class="wrap">
+    <nav class="page-switch" aria-label="Factory pages">
+      <a href="factory.html">Overview</a>
+      <a href="factory-archive.html" aria-current="page">Archive</a>
+    </nav>
+    <nav class="secnav" aria-label="On this page"></nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <p id="load-status" role="status">Loading factory data…</p>
+  <noscript>Enable JavaScript to display the factory data.</noscript>
+  <section class="panel" id="sec-results" data-nav="Results">
+    <div class="panel-head row">
+      <h2>Research results</h2>
+      <a class="section-link" href="factory.html#recent-results">Last 48 hours on the overview →</a>
+    </div>
+    <div class="result-tools">
+      <input class="btn" type="search" id="result-search" placeholder="Search by model, ID or finding" aria-label="Search results">
+      <select class="btn" id="result-scope" aria-label="Result dates">
+        <option value="older">Older than 48 hours</option>
+        <option value="all">All dates</option>
+      </select>
+    </div>
+    <div class="filters" id="kinds" role="group" aria-label="Filter by kind"></div>
+    <p class="hint">Lower LogLoss is better. Check the reference, users and precision before comparing runs.</p>
+    <div id="results-pages" class="pager"></div>
+    <div id="results"></div>
+  </section>
+
+  <details class="panel snapshot" id="headline" data-nav="Historical benchmarks" open>
+    <summary>Historical benchmark comparisons</summary>
+    <h3>Matched comparison · 716 users</h3>
+    <p class="hint">Compare models within this table. They used the same 28,053,335 reviews, show-time inputs and 8-bit weights and state. The earlier benchmark scored individual models. Current leaders uses the corrected Big curve and the Tiny blend. Availability labels refer to the original evaluation.</p>
+    <p class="hint"><a href="https://github.com/JSchoreels/anki-rwkv/blob/3965efb27d5af447debdbcc0074dbef0d2ae1312/artifacts/small-model/best-rescore/best-table.md">Matched benchmark report</a> · <a href="https://github.com/JSchoreels/anki-rwkv/tree/f62a13a33b4b74ec85502f138db84e6753426961/artifacts/small-model/sm188">Big Instant-Only evaluation (SM188)</a></p>
+    <div class="cards hl" id="headline-cards"></div>
+    <h3>Earlier training measurements</h3>
+    <p class="hint">These describe specific training runs. The epoch chart uses a separate 458-user set.</p>
+    <div class="cards hl" id="training-cards"></div>
+    <div id="past-charts"></div>
+    <div id="excluded-benchmarks">
+      <h3>Excluded from model rankings · input leakage</h3>
+      <p class="hint">These older tests used deleted-card information unavailable at prediction time. Keep these scores for the historical record only. They cannot establish which model predicts better.</p>
+      <div class="cards hl" id="excluded-cards"></div>
+    </div>
+  </details>
+
+  <details class="panel snapshot" id="sec-family" data-nav="Family history" open>
+    <summary>November 2026 family comparison</summary>
+    <p class="hint">This archive records the November release candidates. The current Anki defaults may differ.</p>
+    <p class="hint" id="family-eval"></p>
+    <div class="table-wrap free tablewrap-sm"><table class="sm-table fam" id="family"></table></div>
+    <div class="cardlist" id="family-cards"></div>
+    <p class="hint" id="family-note"></p>
+    <div id="gen-wrap" hidden>
+      <h3 id="gen-title"></h3><p class="hint" id="gen-eval"></p>
+      <div class="table-wrap free tablewrap-sm"><table class="sm-table fam" id="family-gen"></table></div>
+      <div class="cardlist" id="gen-cards"></div>
+      <p class="hint" id="gen-note"></p>
+    </div>
+  </details>
+
+  <details class="panel snapshot" id="sec-plan" data-nav="Earlier plans" open>
+    <summary>Earlier and deferred plans</summary>
+    <div class="panel-head">
+      <p class="hint">Completed, deferred and dropped experiments. <a href="factory.html#sec-plan">See the active plan →</a></p>
+    </div>
+    <div class="pager" id="plan-pages"></div>
+    <div class="table-wrap free tablewrap-sm"><table class="sm-table" id="plan"></table></div>
+    <div class="cardlist" id="plan-cards"></div>
+  </details>
+
+  <details class="panel snapshot" id="sec-backlog" data-nav="Backlog history" open>
+    <summary>Backlog history</summary>
+    <div class="panel-head">
+      <p class="hint"><a href="factory.html#sec-backlog">See open work →</a></p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+    <div class="pager" id="backlog-pages"></div>
+    <div class="table-wrap free tablewrap-sm"><table class="sm-table" id="backlog"></table></div>
+    <div class="cardlist" id="backlog-cards"></div>
+  </details>
+
+  <p class="muted" id="updated"></p>
+</main>
+<script src="common.js"></script>
+<script type="module" src="factory/archive.js"></script>
+<script src="nav.js" defer></script>
+</body>
+</html>

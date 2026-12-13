@@ -6,17 +6,27 @@ Static site (no build step). Pages:
 - `models.html` (+ `models.js`): Alex (default) vs the compact model from outside research (run 110 `s64hsm10`, rwkv-anki-autoresearch commit 1f2e6b0: d=64, 4 heads of 16, 3 learned power-law curves, no correction head; layer layout and the 333,178 parameter total are derived from this repository's w64 reconstruction plus 2 sibling-rating inputs, not figures from the outside research; this repository's older iter36 config is shown for reference) architecture: the 92 input features, the stream stacks, parameter waffles, per-layer split, recurrent state sizes and output heads. Counts are computed from configurations in `models.js` that mirror `rwkv/architecture.py`, the small-model code's variant (w64) and architecture (iter36) definitions; update them there if an architecture changes.
 - `campaign.html` (+ `app.js`): the R01 GPU training-speed campaign. Charts use Chart.js and chartjs-plugin-annotation, loaded from jsDelivr at pinned versions.
 - `train.html` (+ `train.js`): 8k/2k training-run progress.
-- `factory.html` reads `data/factory.json` for current jobs, the research roadmap, the plan, open work, searchable results and historical comparisons. `small-model.html` redirects to it.
+- `factory.html` shows the current models, queue, recent results, roadmap, active plan and open work. `factory-archive.html` holds the searchable results, older comparisons and inactive work. Both read `data/factory.json`. `small-model.html` redirects to the overview.
 
 The workflow also copies `docs/data-quality/` (review-relations results written by `scripts/publish_review_relations.py`) into the site at `/docs/data-quality/`, its original URL.
 
 `style.css` holds the shared theme tokens; `explain.css` and `common.js` are shared by the hub and the models page.
 
+## Factory navigation and archive
+
+The two HTML pages use browser modules in `factory/`. Add each visible panel to its page with a unique ID, a `data-nav` label and a matching renderer in `overview.js` or `archive.js`. The section menu uses those panels in document order. The Overview and Archive links are ordinary page links. Keep existing bookmarks working through `page.js` when moving a section. Regenerate the shared site menu with `python scripts/build_pages_nav.py pages` when adding a page.
+
+The overview shows results for 48 elapsed hours from `ended_at` with its UTC offset. Automatic rows use `first_seen` until curated. Include the completion timestamp on new curated rows. Older records with only a calendar date stay in the archive. The browser moves results at the cutoff even when the page stays open. Archive search defaults to older results. Choose All dates to search every record. Keep the underlying history intact. Page through long lists and keep the evidence with each result.
+
+Run `node --test scripts/test_factory_page.mjs` from the repository root before deployment. The Pages workflow also checks the modules and runs this suite. For UI changes, serve `pages/` over HTTP. Verify every menu target, old bookmarks, Back and Forward, all three size filters, both metrics, the results window, filtering, pagination and narrow screens on both pages.
+
 ## Current leaders
 
-Keep the current family and its scores first, followed by the recent leaderboard, live work and the plan. Give every section a visible menu link. Open sections by default, including scoring details and recent jobs. Show the active plan and three newest results, with buttons for earlier plans and the full result history. Filters and search cover all results. The cards show the latest integrated pair per size. Keep the actual default selection and paired comparisons in the scoring details.
+Keep the current family and its scores first, followed by the recent leaderboard, live work, results from the last 48 hours and the plan. Keep the main panels open. Scoring details, individual jobs and detailed evidence expand on demand. The cards show the latest integrated pair per size. Keep the actual default selection and paired comparisons in the scoring details.
 
 The recent leaderboard ranks selected individual models by review-weighted LogLoss. Show five initially. Offer both heads and all sizes, excluding Instant-Only models from Curve. Use reference 8-bit weights and state, show-time inputs, neighbour handling for deleted cards and the same user set and review counts as the cards. Keep blends, app corrections, alternate formats and ongoing work out of this list. Keep the matched historical table separate from earlier measurements that used deleted-card information unavailable at prediction time.
+
+For each metric, Big two-head with session inputs (SM187) sets the reference at 100%. A gap in percentage points is `100 × (loss − comparison loss) / Big two-head loss`. The two comparison losses are the best in the same size class and Big two-head itself. Calculate both on the whole shortlist before filtering or showing the top five. A negative gap means lower loss. Keep the baseline in the shortlist when updating it.
 
 When a comparable checkpoint is selected, add its revision, row label, selection date, size, trained heads and short name to `REVISIONS` and `RECENT` in the comparison script. Rebuild the aggregate snapshot as below. Check both rankings and the size filters. A ranking alone does not change model selection.
 

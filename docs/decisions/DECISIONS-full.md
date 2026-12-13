@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1213-05 - Separate the research archive and add leaderboard gaps (You and Agent)
+
+- **Decision** — Jonathan chose separate archives and a rolling 48-hour results view. Keep the overview and archive at distinct URLs with shared data, page-specific menus and redirects for old links. Keep the current publisher and add tests before Pages deployment. The browser uses completion timestamps and retains date-only records in the archive.
+- **Comparison** — Jonathan requested percentage-point gaps to the category leader and Big two-head. Treat each size and metric as a category. Normalize LogLoss to 100% for Big two-head with session inputs (SM187) separately for each metric. Subtract the comparison model's normalized loss to obtain each gap. Lower is better. The figures come from the existing 716-user comparison.
+- **Scope** — Presentation only. No changes to the evaluation, training, selection, promotion or Anki defaults. The [page guide](../../pages/README.md#factory-navigation-and-archive) describes the menu, cutoff, tests and calculation.
+
 ### D-1213-04 - Rank recent models below the integrated family (You and Agent)
 
 - **Decision** — Jonathan requested a ranked list, simpler family cards, visible navigation for all sections and shorter long sections. Show five recent models by default. Allow filtering by size and switching between Instant and Curve. Keep the family comparison in scoring details and the full history accessible.

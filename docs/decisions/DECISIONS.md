@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-13
 
+- **You** - Keep the last 48 hours of results on the overview and separate the archive. Compare each recent model with the best of its size and Big two-head. **Agent** - Use the same percentage-point scale for both gaps and build each menu from its own page.
+
 - **You** - Put a ranked list of recent models below Current leaders. **Agent** - Compare individual 8-bit models on 716 matched users. Small trained on labels alone (SM205) leads Instant and Big with session inputs (SM187) leads Curve. Separate the four historical rows with input leakage. Keep Anki defaults unchanged.
 
 - **You** - Put the current family and accuracy first on the factory page, followed by live work and the plan. **Agent** - Compare the integrated opt-in and default pairs on 716 common users. Big has the lowest Curve loss. Small and Big are too close to call on Instant. No model selection change.
