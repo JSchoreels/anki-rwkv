@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-13
 
+- **Agent** - Stop the tested correction for Surprising lapses (ACC-REVISION). Park Two weights for Tiny (ACC-RETRY) for lack of independent Tiny predictions. Both checks are accounted for. Separate recall and grade gradients (ACC-SPLIT) keeps the next eligible training slot after confirmation and the required reviews.
+
 - **You** - Check Surprising lapses (ACC-REVISION) and Two weights for Tiny (ACC-RETRY) on saved predictions first. After both assessments and Mixed-weight Tiny confirmation (SM223), prioritize Separate recall and grade gradients (ACC-SPLIT) for the next eligible training slot. Teach Curve from the next visit (ACC-NEXT) remains a proposal.
 
 - **Agent** - Mixed-weight Tiny (SM222) passed on its first seed. The fixed pair gained 0.0988% on Instant with both grade losses within limits. Run the same screen with cool-down seed 2026 (SM223). Keep Anki unchanged pending confirmation.

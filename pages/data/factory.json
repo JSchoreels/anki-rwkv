@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-13T17:43:05+01:00",
- "updated": "2026-12-13 17:43",
- "material": "5143a5c5c876a40d",
+ "generated_at": "2026-12-13T17:50:36+01:00",
+ "updated": "2026-12-13 17:50",
+ "material": "276def98636a0b47",
  "summary": "running 002615",
  "roadmap": {
   "reviewed": "2026-12-13",
-  "weekly": "Finish Mixed-weight Tiny confirmation (SM223) with the 0.68 blend fixed. Check surprising lapses and two Tiny weights on separate saved predictions. Review both findings before training with separate recall and grade gradients.",
+  "weekly": "Finish Mixed-weight Tiny confirmation (SM223) with the blend fixed at 0.68. Both saved-prediction checks are complete. Separate recall and grade gradients (ACC-SPLIT) is next after the confirmation review and required checks.",
   "monthly": "December · Identify which improvements hold at the deployed precision. Check whether January training can use separate donor groups for training and testing. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -13,7 +13,7 @@
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Check the 0.0988% first-seed pair gain against the 0.02% minimum on each recall comparison and both grade limits. Next, test whether separating gradients protects grade accuracy."
+    "milestone": "Require at least 0.02% improvement on each confirmation comparison and keep both grade limits. Then test whether separating gradients protects grade accuracy."
    },
    {
     "key": "size",
@@ -841,7 +841,7 @@
    "track": "accuracy",
    "ticket": "002615-sm223",
    "started": "17:15",
-   "elapsed": "0:27",
+   "elapsed": "0:35",
    "progress": null,
    "eta": "~20:00"
   }
@@ -1110,19 +1110,20 @@
    "id": "ACC-REVISION",
    "track": "accuracy",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Surprising lapses (ACC-REVISION). Compare the previous Curve estimate at the actual delay with Instant just before the answer.",
-   "when": "First, on saved development predictions",
-   "decides": "Does the gap together with the rating help predict the next visit beyond recalibration or the prior recall estimate and rating alone?"
+   "when": "13 December · saved predictions",
+   "decides": "Stop this correction. Curve LogLoss fell only 0.0071% against the grade and prior control and rose 0.1782% against the unmodified historical Curve.",
+   "ended_at": "2026-12-13T17:45:58+01:00"
   },
   {
    "id": "ACC-RETRY",
    "track": "accuracy",
    "kind": "cpu",
-   "state": "planned",
+   "state": "hold",
    "what": "Two weights for Tiny (ACC-RETRY). Test a separate blend for same-day repeats after Again.",
-   "when": "Alongside the lapse check, on saved predictions",
-   "decides": "Fit on training users only. On separate development users, does this beat both a single fitted weight and the fixed 0.68 blend at T24?"
+   "when": "Parked pending eligible Tiny predictions",
+   "decides": "The saved Tiny pairs overlap confirmation. Both Big weights fitted to 0.87, giving no gain over a single weight. The Tiny effect remains unknown."
   },
   {
    "id": "ACC-SPLIT",
@@ -1130,7 +1131,7 @@
    "kind": "gpu-train",
    "state": "planned",
    "what": "Separate recall and grade gradients (ACC-SPLIT). Share the recall update equally across Hard, Good and Easy during the two Tiny cool-down passes.",
-   "when": "Next eligible training slot after confirmation, both checks and protocol review",
+   "when": "Next eligible training slot after confirmation and protocol review",
    "decides": "Compared with ordinary mixed training, can Tiny retain recall gains with less grade loss? Compare before and after the unchanged extra pass."
   },
   {
@@ -4430,28 +4431,28 @@
  },
  "backlog": [
   {
-   "status": "next",
+   "status": "done",
    "id": "ACC-REVISION",
    "track": "accuracy",
    "item": "Surprising lapses (ACC-REVISION)",
-   "why": "Verify that saved predictions can be matched by user, card and review in time order. Report coverage and the effect on next-visit errors.",
-   "since": "12-13T17:40"
+   "why": "Stop the tested correction. On 50 users, historical Big Curve (SM187) changed by −0.0071% vs grade and prior probability (95% CI −0.0228% to +0.0063%). The 0.02% screen failed.",
+   "since": "12-13T17:49"
   },
   {
-   "status": "next",
+   "status": "parked",
    "id": "ACC-RETRY",
    "track": "accuracy",
    "item": "Two weights for Tiny (ACC-RETRY)",
-   "why": "Verify disjoint fitting and development groups. Report overall review-weighted LogLoss and coverage of same-day repeats. Keep confirmation users out of fitting and selection.",
-   "since": "12-13T17:40"
+   "why": "Tiny remains untested. All saved pairs overlap confirmation. Tiny trained on the 100 alternative users. Revisit only with eligible independent T24 pairs. Keep 0.68 fixed.",
+   "since": "12-13T17:49"
   },
   {
    "status": "next",
    "id": "ACC-SPLIT",
    "track": "accuracy",
    "item": "Separate recall and grade gradients (ACC-SPLIT)",
-   "why": "After confirmation and both diagnostics, verify the gradient change and register the matched control, budget, recall tests and grade limits before training.",
-   "since": "12-13T17:40"
+   "why": "Both diagnostics are accounted for. After the confirmation review, verify the gradient change and register the matched control, budget, recall tests and grade limits before training.",
+   "since": "12-13T17:49"
   },
   {
    "status": "idea",
@@ -5020,6 +5021,90 @@
   }
  ],
  "results": [
+  {
+   "date": "12-13",
+   "ended_at": "2026-12-13T17:45:58+01:00",
+   "kind": "cpu",
+   "id": "ACC-REVISION",
+   "track": "accuracy",
+   "name": "Surprising lapses (ACC-REVISION)",
+   "eval": "Historical Big Curve (SM187), 50 fit users and 50 separate screen users, 1,573,470 consecutive review pairs on the screen",
+   "takeaway": "The correction missed the 0.02% improvement threshold. The paired interval includes zero. This tests a correction to saved predictions only.",
+   "detail": {
+    "verdict": "Stop this correction. Curve LogLoss changed by −0.0071% versus the grade and prior control and rose 0.1782% versus the original Curve.",
+    "table": {
+     "head": [
+      "Curve control",
+      "Control",
+      "Corrected",
+      "Review-weighted change [95% CI]"
+     ],
+     "rows": [
+      [
+       "Grade and prior probability",
+       "0.3479152",
+       "0.3478906",
+       "−0.0071% [−0.0228%, +0.0063%]"
+      ],
+      [
+       "Calibration only",
+       "0.3474149",
+       "0.3478906",
+       "+0.1369% [+0.0409%, +0.2379%]"
+      ],
+      [
+       "Unmodified historical Curve",
+       "0.3472719",
+       "0.3478906",
+       "+0.1782% [+0.0851%, +0.2755%]"
+      ]
+     ]
+    },
+    "notes": [
+     "The historical forecast predates the app’s monotonicity correction. Only immediately consecutive same-card visits with both predictions were included.",
+     "Equal-weight user mean changed by −0.0380% versus the grade and prior control. Intervals use 2,000 paired user resamples with the fitted coefficients fixed."
+    ]
+   }
+  },
+  {
+   "date": "12-13",
+   "ended_at": "2026-12-13T17:45:58+01:00",
+   "kind": "cpu",
+   "id": "ACC-RETRY",
+   "track": "accuracy",
+   "name": "Two weights for Tiny (ACC-RETRY)",
+   "eval": "Big feasibility check only. 50 fit users and 50 separate screen users, 1,859,640 screen reviews including 371,410 same-day repeats after Again",
+   "takeaway": "Big Instant-only (SM188) received weight 0.87 with two-head Big (SM187) for both groups and for the single-weight control. All three fits produced identical blends.",
+   "detail": {
+    "verdict": "Tiny remains untested. The Big feasibility check showed 0.0000% gain over one fitted weight.",
+    "table": {
+     "head": [
+      "Big Instant control",
+      "Control",
+      "Two weights",
+      "Review-weighted change [95% CI]"
+     ],
+     "rows": [
+      [
+       "One fitted weight",
+       "0.3123427",
+       "0.3123427",
+       "0.0000% [0.0000%, 0.0000%]"
+      ],
+      [
+       "Instant-only",
+       "0.3123622",
+       "0.3123427",
+       "−0.0062% [−0.0132%, +0.0015%]"
+      ]
+     ]
+    },
+    "notes": [
+     "The zero interval reflects identical predictions with the fitted weights fixed. Both comparisons use 2,000 paired user resamples.",
+     "All 100 former Tiny fit users and 723 saved evaluation users overlap confirmation. Tiny trained on all 100 alternative users. Its T24 blend stays fixed at 0.68."
+    ]
+   }
+  },
   {
    "date": "12-13",
    "kind": "gpu",
