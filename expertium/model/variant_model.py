@@ -551,11 +551,12 @@ class VariantSrsRWKV(SrsRWKV):
         curve_logits = curve_logits_raw + ahead_logit_residual
         curve_probs = torch.sigmoid(curve_logits)
 
+        passing = out_p_logits[..., 1:]
         if self.split_recall_gradient:
             if kd_mix is not None or self.instant_recall_kappa != 0.2:
                 raise ValueError("split gradients require hard labels and kappa 0.2")
             # Share the passing gradient of both the binary and four-grade terms.
-            passing = out_p_logits[..., 1:]
+
             joint = passing.detach() + (passing - passing.detach()).mean(dim=-1, keepdim=True)
             out_p_logits = torch.cat((out_p_logits[..., :1], joint), dim=-1)
         out_p_probs = torch.softmax(out_p_logits, dim=-1)
