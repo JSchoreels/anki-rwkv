@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-13T19:43:58+01:00",
- "updated": "2026-12-13 19:43",
- "material": "93071349e0ab993b",
- "summary": "running 002616, finished 002615",
+ "generated_at": "2026-12-13T21:57:48+01:00",
+ "updated": "2026-12-13 21:57",
+ "material": "da80960399f55dad",
+ "summary": "running 002616",
  "roadmap": {
   "reviewed": "2026-12-13",
   "weekly": "Finish Mixed-weight Tiny confirmation (SM223) with the blend fixed at 0.68. Both saved-prediction checks are complete. Separate recall and grade gradients (ACC-SPLIT) is next after the confirmation review and required checks.",
-  "monthly": "December · Identify which improvements hold at the deployed precision. Check whether January training can use separate donor groups for training and testing. Reassess the exploration stop on 28 December.",
+  "monthly": "December · Check gains at deployed precision. Prepare separate January training and test groups and a detector that flags unusual review stretches for human review. Reassess the exploration stop on 28 December.",
   "goals": [
    {
     "key": "accuracy",
@@ -841,7 +841,7 @@
    "track": "accuracy",
    "ticket": "002616-sm223",
    "started": "19:43",
-   "elapsed": "0:00",
+   "elapsed": "2:14",
    "progress": null,
    "eta": "~22:28"
   }
@@ -4451,8 +4451,16 @@
    "id": "ACC-SPLIT",
    "track": "accuracy",
    "item": "Separate recall and grade gradients (ACC-SPLIT)",
-   "why": "Both diagnostics are accounted for. After the confirmation review, verify the gradient change and register the matched control, budget, recall tests and grade limits before training.",
+   "why": "After confirmation, verify the gradient change and the fixed training exclusion (DQ08) for both arms. Register the matched control, budget, recall tests and grade limits before training.",
    "since": "12-13T17:49"
+  },
+  {
+   "status": "next",
+   "id": "DQ08",
+   "track": "data readiness",
+   "item": "Fixed training exclusion (DQ08)",
+   "why": "Before new training, verify that both arms omit only the original 500,000 flagged reviews and rebuild caches and targets. Keep the first 2,334,738 reviews, later additions, evaluation and the active confirmation unchanged.",
+   "since": "12-13T21:56"
   },
   {
    "status": "idea",
@@ -4474,9 +4482,17 @@
    "status": "next",
    "id": "SM176",
    "track": "data readiness",
-   "item": "January donation-only training feasibility",
-   "why": "Check whether 5,000 training donors and 2,000 disjoint test donors remain after exclusions. This covers preparation only. Keep the final test group out of model selection.",
+   "item": "January donation-only training feasibility (SM176)",
+   "why": "Check whether 5,000 training donors and 2,000 disjoint test donors remain after exclusions. Include the January anomaly detector (DQ09) for human review. Keep the final test group out of model selection.",
    "since": "12-13T10:06"
+  },
+  {
+   "status": "next",
+   "id": "DQ09",
+   "track": "data readiness",
+   "item": "January anomaly detector (DQ09)",
+   "why": "As part of January readiness (SM176), flag long stretches of near-identical ratings, very few lapses and short answer times for human review. No automatic exclusions.",
+   "since": "12-13T21:56"
   },
   {
    "status": "done",

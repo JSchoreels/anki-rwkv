@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-13
 
+- **You** - For future training, exclude the verified 500,000-review interval (DQ08) from the public history in [issue #10](https://github.com/JSchoreels/anki-rwkv/issues/10). Keep the first 2,334,738 reviews and any later additions. Require fresh filtered inputs, caches and targets on both sides of each new comparison. Preserve the active Mixed-weight Tiny confirmation (SM223). Add the January anomaly detector (DQ09) to January readiness (SM176) for human review only.
+
 - **Agent** - Stop the tested correction for Surprising lapses (ACC-REVISION). Park Two weights for Tiny (ACC-RETRY) for lack of independent Tiny predictions. Both checks are accounted for. Separate recall and grade gradients (ACC-SPLIT) keeps the next eligible training slot after confirmation and the required reviews.
 
 - **You** - Check Surprising lapses (ACC-REVISION) and Two weights for Tiny (ACC-RETRY) on saved predictions first. After both assessments and Mixed-weight Tiny confirmation (SM223), prioritize Separate recall and grade gradients (ACC-SPLIT) for the next eligible training slot. Teach Curve from the next visit (ACC-NEXT) remains a proposal.

@@ -13,6 +13,13 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1213-12 - Exclude one fixed training interval and flag future anomalies for review (You)
+
+- **Evidence** — The original October 11 public 10k snapshot and first-pass training log confirm 2,834,738 reviews in the [reported history (issue #10)](https://github.com/JSchoreels/anki-rwkv/issues/10). Of the last 500,000, 499,982 were Good and two were Again, with median duration about 0.58 seconds. The cause and effect on model quality are unknown.
+- **Fixed training exclusion (DQ08)** — Jonathan approved excluding only original one-based reviews 2,334,739 through 2,834,738 inclusive from this history in future training. Retain the first 2,334,738 and any later additions. Identify the original records before sampling or reordering. Never subtract a moving last 500,000 or silently apply these offsets to another version. Preserve raw records, evaluation, donor policy and the entire ongoing Mixed-weight Tiny confirmation (SM223), including its remaining passes.
+- **Launch check** — Before any new training, verify the tested filter in the actual training paths. Require fresh caches and targets from the same filtered inputs for candidates and matched controls. Verify the retained prefix, excluded count, unchanged unrelated histories and matching exposure. Check that excluded rows cannot reappear through derived targets or stale artifacts. Recalculate training budgets and record the input lineage before dispatch. Existing unfiltered runs remain historical references. Separate recall and grade gradients (ACC-SPLIT) retains priority subject to this check and the original gates.
+- **January anomaly detector (DQ09)** — Add a rolling-window check to January readiness (SM176) for long stretches of unusually uniform ratings, few lapses and short durations. Flag for human review only. No new automatic exclusions, donor changes, external replies or extra jobs. Changing or extending the exclusion requires a separate decision. Implementation verification is pending.
+
 ### D-1213-11 - Close the saved-prediction checks and park missing Tiny evidence (Agent)
 
 - **Evidence** — The discussion delivered the two assessments under the saved-prediction plan (D-1213-10). The recorded design and analysis hashes match the local files under `artifacts/accuracy-probes/`. On 100 public development users outside Big training and confirmation, alternating blocks of ten gave 50 fit and 50 screen users. The screen required a review-weighted LogLoss reduction of at least 0.02% with the upper 95% bound below zero. Intervals use 2,000 paired whole-user draws with fitted coefficients fixed.

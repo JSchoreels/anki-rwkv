@@ -131,7 +131,7 @@
  "roadmap": {
   "reviewed": "2026-12-13",
   "weekly": "Finish Mixed-weight Tiny confirmation (SM223) with the blend fixed at 0.68. Both saved-prediction checks are complete. Separate recall and grade gradients (ACC-SPLIT) is next after the confirmation review and required checks.",
-  "monthly": "December · Identify which improvements hold at the deployed precision. Check whether January training can use separate donor groups for training and testing. Reassess the exploration stop on 28 December.",
+  "monthly": "December · Check gains at deployed precision. Prepare separate January training and test groups and a detector that flags unusual review stretches for human review. Reassess the exploration stop on 28 December.",
   "goals": [
    {
     "key": "accuracy", "name": "Prediction accuracy", "target": 40,
@@ -3523,17 +3523,19 @@
  "backlog": [
   {"status": "done", "id": "ACC-REVISION", "track": "accuracy", "item": "Surprising lapses (ACC-REVISION)", "why": "Stop the tested correction. On 50 users, historical Big Curve (SM187) changed by −0.0071% vs grade and prior probability (95% CI −0.0228% to +0.0063%). The 0.02% screen failed.", "since": "12-13T17:49"},
   {"status": "parked", "id": "ACC-RETRY", "track": "accuracy", "item": "Two weights for Tiny (ACC-RETRY)", "why": "Tiny remains untested. All saved pairs overlap confirmation. Tiny trained on the 100 alternative users. Revisit only with eligible independent T24 pairs. Keep 0.68 fixed.", "since": "12-13T17:49"},
-  {"status": "next", "id": "ACC-SPLIT", "track": "accuracy", "item": "Separate recall and grade gradients (ACC-SPLIT)", "why": "Both diagnostics are accounted for. After the confirmation review, verify the gradient change and register the matched control, budget, recall tests and grade limits before training.", "since": "12-13T17:49"},
+  {"status": "next", "id": "ACC-SPLIT", "track": "accuracy", "item": "Separate recall and grade gradients (ACC-SPLIT)", "why": "After confirmation, verify the gradient change and the fixed training exclusion (DQ08) for both arms. Register the matched control, budget, recall tests and grade limits before training.", "since": "12-13T17:49"},
+  {"status": "next", "id": "DQ08", "track": "data readiness", "item": "Fixed training exclusion (DQ08)", "why": "Before new training, verify that both arms omit only the original 500,000 flagged reviews and rebuild caches and targets. Keep the first 2,334,738 reviews, later additions, evaluation and the active confirmation unchanged.", "since": "12-13T21:56"},
   {"status": "idea", "id": "ACC-NEXT", "track": "accuracy", "item": "Teach Curve from the next visit (ACC-NEXT)", "why": "Proposal only. First establish whether a teacher that never saw the users is calibrated across delays. Keep future information out of model inputs.", "since": "12-13T17:40"},
   {"status": "done", "id": "SM222", "track": "accuracy", "item": "Mixed-weight Tiny Instant-Only (SM222)", "why": "First seed passed all six checks. Confirm with seed 2026 (SM223) before considering integration. Keep the frozen-head fallback parked.", "since": "12-13T16:53"},
   {
    "status": "next",
    "id": "SM176",
    "track": "data readiness",
-   "item": "January donation-only training feasibility",
-   "why": "Check whether 5,000 training donors and 2,000 disjoint test donors remain after exclusions. This covers preparation only. Keep the final test group out of model selection.",
+   "item": "January donation-only training feasibility (SM176)",
+   "why": "Check whether 5,000 training donors and 2,000 disjoint test donors remain after exclusions. Include the January anomaly detector (DQ09) for human review. Keep the final test group out of model selection.",
    "since": "12-13T10:06"
   },
+  {"status": "next", "id": "DQ09", "track": "data readiness", "item": "January anomaly detector (DQ09)", "why": "As part of January readiness (SM176), flag long stretches of near-identical ratings, very few lapses and short answer times for human review. No automatic exclusions.", "since": "12-13T21:56"},
   {
    "status": "done",
    "id": "SM116",
