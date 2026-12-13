@@ -47,6 +47,7 @@ RECENT = [
     ("sm209", "x2", "2026-12-09", "Tiny", "both", "Curve-weighted pass"),
     ("sm217", "thk2b", "2026-12-12", "Tiny", "both", "Recall-weighted pass"),
     ("sm217", "tk0b", "2026-12-12", "Tiny", "instant", "Recall-weighted pass"),
+    ("sm222", "rk2x", "2026-12-13", "Tiny", "instant", "Mixed-weight candidate (one seed)"),
 ]
 REVISIONS = {
     **{trial: spec[0] for trial, spec in SOURCES.items()},
@@ -58,6 +59,7 @@ REVISIONS = {
     "sm204": "d8dc7b5059e310cb003cb201e74a79163e924423",
     "sm209": "17b91ad85e84119c4038c90f42f9bdbeb39d6c8f",
     "sm217": "d58f58a08b9f69fe5038256b47040399615c8f20",
+    "sm222": "2fc1aabe94ce07f9c1e8d86f8daf4327ba0b1d5f",
 }
 
 

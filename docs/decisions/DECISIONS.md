@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-13
 
+- **Agent** - Mixed-weight Tiny (SM222) passed on its first seed. The fixed pair gained 0.0988% on Instant with both grade losses within limits. Run the same screen with cool-down seed 2026 (SM223). Keep Anki unchanged pending confirmation.
+
 - **You** - Bring the other factory pages into the same frontend. **Agent** - Build all eight interactive pages with React, TypeScript and Vite. Keep the consent guides static and the generated data-quality report independent.
 
 - **Agent** - Check the assembled factory pages in Chrome before publishing. The architecture review found navigation, filtering and missing plan status failures that the original tests missed.

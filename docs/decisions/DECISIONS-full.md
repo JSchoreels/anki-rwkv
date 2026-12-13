@@ -13,6 +13,13 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1213-09 - Confirm Mixed-weight Tiny on a second seed (Agent)
+
+- **Evidence** — The [Mixed-weight Tiny result (SM222)](https://github.com/JSchoreels/anki-rwkv/blob/2fc1aabe94ce07f9c1e8d86f8daf4327ba0b1d5f/artifacts/small-model/sm222/sm222-result.md) passed every registered check. Instant LogLoss fell 0.1334% on standard REF, 0.1303% on decisive REF and 0.1352% on T24 vs next-family Tiny (SM217). The fixed 0.68 T24 pair gained 0.0988% [0.0914%, 0.1071%] with 723 matched users. All 761 decisive targets were covered. Four-grade and conditional grade loss rose 0.2789% and 0.7747% vs stock Tiny (SM204), within the original limits. The extra pass added 0.0103% recall improvement at a cost of 0.3092% conditional grade loss. Curve was outside scope. This qualifies in week 50 under the exploration rule (D-1207-01).
+- **Decision** — Run the [same-screen confirmation (SM223)](https://github.com/JSchoreels/anki-rwkv/blob/cce4ea298133ce485802c0f88fa945bbb118ca11/artifacts/small-model/sm223/design.md) under automatic continuation (D-1213-01). Change the candidate cool-down seed to 2026 and hold fixed the starting master, cohorts, row order, extra pass, controls, pair weight and thresholds. The stock control retains its original seed. Require an independent pass. Budget 505 GPU minutes estimated, cap 570. No wider validation or use of the sealed cohort.
+- **Priorities** — Four weeks of completed GPU time gave accuracy 72.1%, size 21.0%, speed 0.7% and delivery 6.2% against 40/30/20/10. Prioritize a reproducible gain at unchanged size. No new speed round is authorized. The six-bit Tiny state exceeded the quality cap. Next is January split feasibility (SM176) using aggregate evidence, then a size review if there is a concrete deployment question. No queued work needs cancellation. Keep the frozen-head fallback parked.
+- **Exit** — Preserve the original Tiny pair and defaults. Neither a single seed nor this decision authorizes export, integration, or release. On failure retain the original result as unconfirmed and rerank. An explicit stop suspends further launches.
+
 ### D-1213-08 - Share the frontend across the interactive site (You and Agent)
 
 - **Decision** — Jonathan requested a consistent implementation for the other factory pages, including Models. Keep the existing URLs and GitHub Pages workflow. Vite discovers every top-level HTML entry in [factory-ui](../../factory-ui/).
