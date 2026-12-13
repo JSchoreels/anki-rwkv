@@ -493,3 +493,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM223 HANDOFF names scoring log and outputs; per-step log records ticket) · 6 pushed: ok (main and sm223 0 ahead; report-only stray scan: 288832 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping GPU ticket)
 - notes: Before-extra diagnostic scoring (002621-sm223) completed at 23:45:04 Brussels time with exit 0. All 723 eligible users were scored; the launcher then recorded the final report and SM223 DONE.
+
+## 2026-12-14 00:06 — Separate recall and grade gradients parity and smoke (002622-sm224, 002623-sm224)
+- verdict: clean (0 violations)
+- 1 lane: ok (GPU parity and reproduction smoke; throughput incidental) · 2 quiet: n/a · 3 expected: ok (40.5 s vs 18 min; 35.6 s vs 20 min) · 4 exit: ok (0, 0)
+- 5 handoff: ok (committed SM224 HANDOFF names launcher logs and output paths) · 6 pushed: ok (main and sm224 have 0 ahead; report-only stray scan: 288837 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows tickets ran sequentially without overlap)
+- notes: GPU parity check (002622-sm224) matched the original trainer with the switch off and reproduced the split run from its checkpoint across 24,415 filtered reviews. GPU smoke (002623-sm224) reproduced shipped Tiny rows and dumps exactly; no speed claim was made.
