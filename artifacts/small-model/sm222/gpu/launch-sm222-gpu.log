@@ -1,0 +1,41 @@
+[sm222 12-13 10:06:34] launch (DRYRUN=0, BUDGET_TOTAL=570)
+{"folders": {"sm222-ctlcheck": {"arm": "ctlcheck", "pass": 1, "kappa": null, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm222-ctlcheck/start/master.pth"}, "sm222-rk2-p1": {"arm": "rk2", "pass": 1, "kappa": 0.2, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm222-rk2-p1/start/master.pth"}}, "ok": true, "problems": [], "warnings": []}
+[sm222 12-13 10:06:35] commit 7c8e6d86, run trees cd220759 / 5bacb654 / 7b7a86c7, GPU minutes so far 0, budget 570
+[sm222 12-13 10:06:36] ticket: trainer smoke of sm222-rk2-p1 (2 users, scratch copy, checks instant_recall_kappa in result.json) (expected 8 min)
+[sm222 12-13 10:06:49] exit 0: trainer smoke of sm222-rk2-p1 (2 users, scratch copy, checks instant_recall_kappa in result.json)
+[sm222 12-13 10:06:49] trainer smoke sm222-rk2-p1: {"smoke": "sm222-rk2-p1", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "instant_recall_kappa_recorded": 0.2, "instant_recall_kappa_option": 0.2, "curve_loss_weight": 0.0, "error": null, "seconds": 12.2, "ok": true}
+[sm222 12-13 10:06:49] train: sm222-ctlcheck in C:/Users/jonat/workspace/wt/sm221-run (session inputs, expected ~15 min, until users-00400)
+[sm222 12-13 10:15:22] snapshot stop of sm222-ctlcheck (reached users-00400)
+[sm222 12-13 10:15:53] exit 1: train sm222-ctlcheck
+{"g1_ok": true, "problems": []}
+[sm222 12-13 10:15:55] control reproduction (G1, wt/sm221-run default path vs SM204 arm I pass 1 at 400 users): pass
+[sm222 12-13 10:15:55] ticket: GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps) (expected 20 min)
+[sm222 12-13 10:16:34] exit 0: GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps)
+[sm222 12-13 10:16:34] smoke: [sm222 12-13 10:16:34] exit 0: GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps)
+[sm222 12-13 10:16:35] train: sm222-rk2-p1 in C:/Users/jonat/workspace/wt/sm221-run (session inputs, expected ~165 min)
+[sm222 12-13 12:45:54] exit 0: train sm222-rk2-p1
+[sm222 12-13 12:45:54] sm222-rk2-p1 complete: 581,942,724 reviews, 148.9 min, 65,132 reviews/s, peak allocated 4,223 MiB, update offset end 927276, instant_recall_kappa 0.2
+[sm222-prepare] p2 C:\Users\jonat\workspace\wt\sm221-run\artifacts\small-model\sm222-rk2-p2: 8,000 users, 581,942,724 reviews, from sm222-rk2-p1 master a568ce28c736, update offset 927276, lr_resume {"total_reviews": 1163885448, "reviews_offset": 581942724}
+{"folders": {"sm222-ctlcheck": {"arm": "ctlcheck", "pass": 1, "kappa": null, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm222-ctlcheck/start/master.pth"}, "sm222-rk2-p1": {"arm": "rk2", "pass": 1, "kappa": 0.2, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm222-rk2-p1/start/master.pth"}, "sm222-rk2-p2": {"arm": "rk2", "pass": 2, "kappa": 0.2, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm222-rk2-p1/expertium/E89-F65e-F77a/master.pth"}}, "ok": true, "problems": [], "warnings": []}
+[sm222 12-13 12:45:55] train: sm222-rk2-p2 in C:/Users/jonat/workspace/wt/sm221-run (session inputs, expected ~165 min)
+[sm222 12-13 15:16:15] exit 0: train sm222-rk2-p2
+[sm222 12-13 15:16:15] sm222-rk2-p2 complete: 581,942,724 reviews, 149.5 min, 64,856 reviews/s, peak allocated 4,225 MiB, update offset end 949354, instant_recall_kappa 0.2
+{"folders": {"sm222-ctlcheck": {"arm": "ctlcheck", "pass": 1, "kappa": null, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm222-ctlcheck/start/master.pth"}, "sm222-rk2-p1": {"arm": "rk2", "pass": 1, "kappa": 0.2, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm222-rk2-p1/start/master.pth"}, "sm222-rk2-p2": {"arm": "rk2", "pass": 2, "kappa": 0.2, "seed": 2025, "users": 8000, "reviews": 581942724, "start": "C:/Users/jonat/workspace/wt/sm221-run/artifacts/small-model/sm222-rk2-p1/expertium/E89-F65e-F77a/master.pth"}}, "ok": true, "problems": [], "warnings": []}
+[sm222 12-13 15:16:16] ticket: train sm222-rk2x (extra pass: SM197's Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026) (expected 60 min)
+[sm222 12-13 16:02:07] exit 0: train sm222-rk2x (extra pass: SM197's Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026)
+[sm222 12-13 16:02:07] sm222-rk2x complete: {"status": "complete", "users": 5500, "steps": 2750, "reviews": 222996818, "training_seconds": 2746.0, "reviews_per_second": 81208, "peak_allocated_mib": 7755}
+[sm222 12-13 16:02:08] ticket: scoring rk2x at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min)
+[sm222 12-13 16:12:20] exit 0: scoring rk2x at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm222 12-13 16:12:20] rk2x w8+s8hx8 (732): 723 users scored (target 723)
+[sm222 12-13 16:12:20] ticket: scoring rk2x at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8 (expected 22 min)
+[sm222 12-13 16:27:54] exit 0: scoring rk2x at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8
+[sm222 12-13 16:27:54] rk2x w8+s8hx8 (decisive): 761 users scored (target 761)
+[sm222 12-13 16:27:54] ticket: scoring rk2x at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8 (expected 20 min)
+[sm222 12-13 16:42:26] exit 0: scoring rk2x at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8
+[sm222 12-13 16:42:26] rk2x w8+lr2.16.4q8x8 (732): 723 users scored (target 723)
+[sm222 12-13 16:42:27] ticket: scoring rk2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8 (expected 15 min)
+[sm222 12-13 16:52:56] exit 0: scoring rk2 at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8
+[sm222 12-13 16:52:57] rk2 w8+s8hx8 (732): 723 users scored (target 723)
+[sm222 12-13 16:53:15] report exit 0 (0 decided, 2 pending): verdict GO (one seed; a second cool-down seed before any export); ensemble -0.0988% [-0.1071, -0.0914]; counts True
+[sm222 12-13 16:53:15] GPU minutes used: 407
+[sm222 12-13 16:53:15] SM222 DONE
