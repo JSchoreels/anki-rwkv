@@ -388,3 +388,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed Mixed-weight Tiny runbook (SM222) names launcher, logs and outputs) · 6 pushed: ok (main and track in sync, 0 redundant outputs) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, no waiting agent) · 9 outside work: n/a (GPU accuracy job, no concurrent timing run)
 - notes: The first pass covered 8,000 users and 581,942,724 reviews at a grade loss weight of 0.2. The second pass resumed from its checkpoint.
+
+## 2026-12-13 15:16 — Mixed-weight Tiny pass 2 (002606-sm222)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy training, throughput logged incidentally) · 2 quiet: n/a · 3 expected: ok (149.9 vs 165 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed Mixed-weight Tiny runbook (SM222) names launcher, per-step log and outputs) · 6 pushed: ok (main and track in sync, 0 redundant outputs) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, no agent in parent chain) · 9 outside work: ok (no overlapping GPU ticket)
+- notes: Pass 2 resumed from the first checkpoint and covered 8,000 users and 581,942,724 reviews in 149.5 training minutes. The recall-only extra pass started after completion.
