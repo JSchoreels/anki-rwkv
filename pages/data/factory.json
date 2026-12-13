@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-13T10:16:29+01:00",
- "updated": "2026-12-13 10:16",
- "material": "73e385e327b81afa",
- "summary": "running 002604",
+ "generated_at": "2026-12-13T10:17:05+01:00",
+ "updated": "2026-12-13 10:17",
+ "material": "8744dc0c00105225",
+ "summary": "running 002605, finished 002604",
  "headline": [
   {
    "k": "Best, 732-user standard set (716 users every model scored), leak-free scoring, show-time inputs for both heads (curve / instant)",
@@ -506,18 +506,18 @@
  "now": [
   {
    "what": "Mixed-weight Tiny Instant-Only (SM222): keep 20% of the grade loss in both cool-down passes and retain the same recall-only extra pass as the reference Tiny model.",
-   "id": "SM222, ticket 002604",
+   "id": "SM222, ticket 002605",
    "kind": "gpu-train",
    "decides": "Can Tiny retain the recall gain while meeting both grade limits? Compare against the reference Tiny Instant-Only (SM217) alone and in the T24 pair at weight 0.68.",
    "why": "",
-   "job": "Mixed-weight Tiny cool-down (SM222): GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps)",
+   "job": "Mixed-weight Tiny cool-down (SM222): train sm222-rk2-p1",
    "linked": true,
    "track": "small model",
-   "ticket": "002604-sm222",
-   "started": "10:15",
+   "ticket": "002605-sm222",
+   "started": "10:16",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~10:35"
+   "eta": "~13:01"
   }
  ],
  "charts": [
@@ -690,6 +690,15 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002604-sm222",
+   "id": "SM222",
+   "what": "Mixed-weight Tiny cool-down (SM222): GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps)",
+   "ended": "10:16",
+   "date": "12-13",
+   "exit": 0,
+   "ran": "0:00"
+  },
+  {
    "ticket": "002603-sm222",
    "id": "SM222",
    "what": "Mixed-weight Tiny cool-down (SM222): train sm222-ctlcheck",
@@ -733,15 +742,6 @@
    "date": "12-12",
    "exit": 0,
    "ran": "0:14"
-  },
-  {
-   "ticket": "002598-sm221",
-   "id": "SM221",
-   "what": "Recall-only Tiny cool-down (SM221): scoring rk0x at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
-   "ended": "17:14",
-   "date": "12-12",
-   "exit": 0,
-   "ran": "0:10"
   }
  ],
  "plan": [
@@ -767,9 +767,9 @@
    "decides": "Can Tiny retain the recall gain while meeting both grade limits? Compare against the reference Tiny Instant-Only (SM217) alone and in the T24 pair at weight 0.68.",
    "state": "running",
    "started_at": "2026-12-13T10:06:36+01:00",
-   "started": "10:15",
-   "ticket": "002604-sm222",
-   "ends_at": "2026-12-13T10:35:55+01:00"
+   "started": "10:16",
+   "ticket": "002605-sm222",
+   "ends_at": "2026-12-13T13:01:35+01:00"
   },
   {
    "id": "SM221",
