@@ -591,3 +591,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM224 handoff names the launcher, scoring log and outputs) · 6 pushed: ok (SM224 and main 0 ahead; report-only stray scan: 288852 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (previous ticket ended before 002636; 002637 started after its completion)
 - notes: All 723 eligible users had finite T24 scores and nonempty prediction files. Review and label counts matched both the control and the reference. Only training used filtered inputs.
+
+## 2026-12-14 13:06 — Pre-extra-pass split-gradient scoring on the 732-user pool (002637-sm224)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy scoring, throughput incidental) · 2 quiet: n/a · 3 expected: ok (591.6 s vs 15 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed SM224 handoff names the launcher, logs and outputs) · 6 pushed: ok (SM224 and main 0 ahead, report-only stray scan found 288851 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (002636 finished before 002637 started, final queued GPU step)
+- notes: All 723 eligible users had finite recall and grade scores. User IDs, review counts and label counts matched the pre-extra-pass control.
