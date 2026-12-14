@@ -1,9 +1,10 @@
 """Six-bit Tiny states. See design.md for decisions and eligibility."""
 from pathlib import Path
+import os
 import numpy as np,subprocess,json,hashlib
-M=Path("C:/Users/jonat/workspace/anki-rwkv")
+M=Path(os.environ.get("SM225_MAIN",Path.cwd()))
 WT=M.parent/"wt"
-C=M.parents[1]/".codex/worktrees"
+C=Path(__file__).resolve().parents[5]
 REF,T24,F6="w8+s8hx8","w8+lr2.16.4q8x8","w8+lr2.16.4q6x8"
 U=WT/"sm72s/artifacts/small-model/sm72s/eval-users-732-fit.json"
 PIN="7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090"

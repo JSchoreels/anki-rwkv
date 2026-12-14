@@ -1,35 +1,42 @@
 #!/usr/bin/env bash
 # Six-bit Tiny states (SM225). Evaluate frozen checkpoints, no training or selection.
 set -u
-PY=C:/Users/jonat/workspace/anki-rwkv/.venv/Scripts/python.exe
-QUEUE=C:/Users/jonat/workspace/anki-rwkv/scripts/r01_queue.py
-R2=C:/Users/jonat/workspace/wt/sm195-run          # extra pass + scorer run tree (SM197's)
+# Run from the main checkout under Git Bash. Preserve original queue paths.
+MAIN=$(pwd -W) || exit 1
+[ -f "$MAIN/scripts/r01_queue.py" ] || exit 1
+export SM225_MAIN="$MAIN"
+WT=${MAIN%/*}/wt
+TRACK_ROOT=$(cd "$(dirname "$0")/../../.." && pwd -W) || exit 1
+TREES=${TRACK_ROOT%/sm225/anki-rwkv}
+PY=$MAIN/.venv/Scripts/python.exe
+QUEUE=$MAIN/scripts/r01_queue.py
+R2=$WT/sm195-run          # extra pass + scorer run tree (SM197's)
 R2_COMMIT=7b7a86c7
-S=C:/Users/jonat/.codex/worktrees/sm225/anki-rwkv/artifacts/small-model/sm225
+S=$TRACK_ROOT/artifacts/small-model/sm225
 G=$S/gpu
-DUMP=C:/Users/jonat/.codex/worktrees/sm225/anki-rwkv/work/sm225-dump/e732   # per-review dumps (dataset-derived: never committed)
+DUMP=$TRACK_ROOT/work/sm225-dump/e732   # per-review dumps (dataset-derived: never committed)
 BLOCK=$R2/artifacts/small-model/sm135/sm135_block.py
 SC=$R2/scripts/small_model_heldout.py
-USERS732=C:/Users/jonat/workspace/wt/sm72s/artifacts/small-model/sm72s/eval-users-732-fit.json
+USERS732=$WT/sm72s/artifacts/small-model/sm72s/eval-users-732-fit.json
 TINY=w64-c1-d2p1u1
 REF=w8+s8hx8
 F6=w8+lr2.16.4q6x8
 EDGES=0,1,3,5,9,16,32,128,300,1000
-TTH=C:/Users/jonat/workspace/wt/sm217/work/sm217-train/sm217-thk2b/master.pth    # shipped Tiny two-head (sm217tth)
+TTH=$WT/sm217/work/sm217-train/sm217-thk2b/master.pth    # shipped Tiny two-head (sm217tth)
 TTH_SHA=33f946e2c2b4982826d941223ca5706f7577de57f5550e8b11ffff780343c4d6
 LOG=$G/launch-sm225-gpu.log
 MINF=$G/gpu-minutes.jsonl
 
-TIO=C:/Users/jonat/.codex/worktrees/sm223/anki-rwkv/work/sm223-train/sm223-rk2x/master.pth
+TIO=$TREES/sm223/anki-rwkv/work/sm223-train/sm223-rk2x/master.pth
 P="Six-bit Tiny states (SM225): "
 BUDGET_TOTAL=60
 DRYRUN=${DRYRUN:-0}
 mkdir -p "$G" "$DUMP"
 [ "$DRYRUN" = 1 ] && { LOG=$G/launch-sm225-gpu-dryrun.log; MINF=$G/gpu-minutes-dryrun.jsonl; : > "$LOG"; : > "$MINF"; }
 log() { echo "[sm225 $(date '+%m-%d %T')] $*" | tee -a "$LOG"; }
-die() { log "STOP: $*"; log "SM224 STOP"; exit 1; }
+die() { log "STOP: $*"; log "SM225 STOP"; exit 1; }
 block() { "$PY" -X utf8 "$BLOCK" | tr -d '\r'; }
-stopped() { [ -e "$G/STOP" ] || [ -e C:/Users/jonat/workspace/anki-rwkv/artifacts/factory-page/codex/PAUSE ]; }
+stopped() { [ -e "$G/STOP" ] || [ -e $MAIN/artifacts/factory-page/codex/PAUSE ]; }
 used_minutes() { "$PY" -X utf8 -c "
 import json, sys
 try:
@@ -85,7 +92,7 @@ score() {
     [ "$n" -ge "$target" ] && break
     [ "$n" = "$prev" ] && { log "$tag $label ($set): no progress in the last pass, $n users; moving on"; break; }
     prev=$n
-    q "$minutes" "scoring $tag at $label (session inputs) on the $set set${dump:+ with dump}, pass $pass, cap $cap" -- bash -c "cd $R2 && env -u RWKV_DELETED_CARDS -u EXPERTIUM_END_TO_START -u SM11_INPUTS -u SM189_ZERO_GATE -u SM189_WRITERS -u SM189_SOURCE SM179_INPUTS=session PYTORCH_JIT=0 HELDOUT_GPU_MEMORY_FRACTION=$cap $PY -X utf8 $SC --pool $pool --users-file C:/Users/jonat/workspace/wt/sm152/artifacts/small-model/sm152/users-smoke.json --model $tag=expertium:$TINY:$pth --only $tag/$label --inputs e2s-query --split-existing --deleted-cards neighbour --nonfinite-rows --prior-buckets $EDGES $dump --time-limit 120 --out $rows && $PY -B -X utf8 $S/sm225_report.py parity $tag && cd $R2 && env -u RWKV_DELETED_CARDS -u EXPERTIUM_END_TO_START -u SM11_INPUTS -u SM189_ZERO_GATE -u SM189_WRITERS -u SM189_SOURCE SM179_INPUTS=session PYTORCH_JIT=0 HELDOUT_GPU_MEMORY_FRACTION=$cap $PY -X utf8 $SC --pool $pool --users-file $users --model $tag=expertium:$TINY:$pth --only $tag/$label --inputs e2s-query --split-existing --deleted-cards neighbour --nonfinite-rows --prior-buckets $EDGES $dump --time-limit 1440 --out $rows" >> "$G/score.out" 2>&1 || return 1
+    q "$minutes" "scoring $tag at $label (session inputs) on the $set set${dump:+ with dump}, pass $pass, cap $cap" -- bash -c "cd $R2 && env -u RWKV_DELETED_CARDS -u EXPERTIUM_END_TO_START -u SM11_INPUTS -u SM189_ZERO_GATE -u SM189_WRITERS -u SM189_SOURCE SM179_INPUTS=session PYTORCH_JIT=0 HELDOUT_GPU_MEMORY_FRACTION=$cap $PY -X utf8 $SC --pool $pool --users-file $WT/sm152/artifacts/small-model/sm152/users-smoke.json --model $tag=expertium:$TINY:$pth --only $tag/$label --inputs e2s-query --split-existing --deleted-cards neighbour --nonfinite-rows --prior-buckets $EDGES $dump --time-limit 120 --out $rows && $PY -B -X utf8 $S/sm225_report.py parity $tag && cd $R2 && env -u RWKV_DELETED_CARDS -u EXPERTIUM_END_TO_START -u SM11_INPUTS -u SM189_ZERO_GATE -u SM189_WRITERS -u SM189_SOURCE SM179_INPUTS=session PYTORCH_JIT=0 HELDOUT_GPU_MEMORY_FRACTION=$cap $PY -X utf8 $SC --pool $pool --users-file $users --model $tag=expertium:$TINY:$pth --only $tag/$label --inputs e2s-query --split-existing --deleted-cards neighbour --nonfinite-rows --prior-buckets $EDGES $dump --time-limit 1440 --out $rows" >> "$G/score.out" 2>&1 || return 1
     [ "$DRYRUN" = 1 ] && break
     log "$tag $label ($set): $(users_for "$rows" "$tag/$label@e2s-query") users scored (target $target)"
     cap=0.92
@@ -97,8 +104,8 @@ unset SM179_TIME_DATA GPU_R01_SHARED_DATA_PATH GPU_BATCH1_DATA_PATH SM216_RUN_TR
 log "launch (DRYRUN=$DRYRUN, BUDGET_TOTAL=$BUDGET_TOTAL)"
 stopped && die "pause or stop"
 "$PY" -B -X utf8 "$S/sm225_report.py" check >> "$LOG" 2>&1 || die "input preflight"
-score rk2x "$TIO" || die "Instant-Only coverage"
-score thk2b "$TTH" || die "two-head coverage"
+score rk2x "$TIO" || die "Instant-Only parity or coverage"
+score thk2b "$TTH" || die "two-head parity or coverage"
 [ "$DRYRUN" = 1 ] && { log "DRYRUN OK"; exit 0; }
 budget_ok 0 || die "budget"
 "$PY" -B -X utf8 "$S/sm225_report.py" report >> "$G/report.out" 2>&1 || die "readout"
