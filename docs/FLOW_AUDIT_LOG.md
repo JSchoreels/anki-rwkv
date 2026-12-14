@@ -507,3 +507,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM224 HANDOFF names runbook/logs/output paths; launcher records ticket) · 6 pushed: ok (main and sm224 0 ahead; report-only stray scan: 288840 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows tickets 002622–002624 sequential with no overlap)
 - notes: Filtered control first pass completed 8000/8000 users and 581,442,724 reviews; logged training time was 148.0 min. Filtered-input verification passed, and the launcher recorded exit 0.
+
+## 2026-12-14 05:04 — Separate recall and grade gradients filtered control second pass (002625-sm224)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy training; throughput incidental) · 2 quiet: n/a · 3 expected: ok (148 min 24 s vs 155 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed SM224 HANDOFF names runbook/logs/output paths; launcher records ticket) · 6 pushed: ok (main and sm224 0 ahead; report-only stray scan: 288841 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping GPU ticket)
+- notes: Filtered control second pass completed 8000/8000 users and 581,442,724 reviews; logged training time was 148.1 min. Filtered-input verification passed, and the launcher recorded exit 0.
