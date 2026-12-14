@@ -570,3 +570,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM224 HANDOFF names launcher and train-*.out paths) · 6 pushed: ok (SM224 and main 0 ahead; report-only stray scan: 288849 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows preceding ticket completed before this one started)
 - notes: Across both phases, all 5,500 scheduled user visits, 2,750 steps and 222,996,818 reviews matched the control. Both checkpoint hashes were verified. No accuracy verdict yet.
+
+## 2026-12-14 12:27 — Standard split-gradient scoring (002634-sm224)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy scoring; throughput incidental) · 2 quiet: n/a · 3 expected: ok (9 min 59 s vs 15 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed handoff names the launcher and scoring log, which records the ticket) · 6 pushed: ok (SM224 and main 0 ahead; report-only stray scan: 288850 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping GPU ticket)
+- notes: All 723 eligible users in the standard 732-user pool had finite scores. Review and label counts matched both the filtered control and the reference. The subsequent 765-user pool in the shared log belongs to decisive scoring (002635).
