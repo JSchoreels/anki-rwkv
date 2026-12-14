@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-14T13:05:25+01:00",
- "updated": "2026-12-14 13:05",
- "material": "6fa6dd90d57e997b",
- "summary": "idle, finished 002637",
+ "generated_at": "2026-12-14T13:24:28+01:00",
+ "updated": "2026-12-14 13:24",
+ "material": "e80a7b8fb3b75867",
+ "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Test whether Separate recall and grade gradients (SM224) preserves recall while improving grade estimates. Review the confirmed Tiny pair for integration and prioritize a credible smaller replacement at the next ranking. Last week accuracy used 89.4% of GPU time and size used none.",
+  "weekly": "Keep the confirmed mixed-weight Tiny recipe. Investigate the six-bit numerical mismatch before any new scoring. Check January dataset readiness and test anomaly flags on synthetic examples.",
   "monthly": "December · Check gains at deployed precision. Prepare separate January training and test groups and a detector that flags unusual review stretches for human review. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -13,14 +13,14 @@
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Recover at least 0.05% conditional grade loss without regressing on any of four Instant checks."
+    "milestone": "Retain the confirmed mixed-weight Tiny gain after the split update failed both grade and recall checks."
    },
    {
     "key": "size",
     "name": "Smaller models",
     "target": 30,
     "metric": "Weight size, state bytes and replay cost",
-    "milestone": "Check which reductions could beat six-layer Tiny at T24 while meeting both loss limits."
+    "milestone": "Require CPU and GPU agreement before comparing six-bit factors. Keep Tiny on eight-bit factors."
    },
    {
     "key": "speed",
@@ -34,7 +34,7 @@
     "name": "Confirmation and delivery",
     "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "Review both confirmed Tiny seeds, partner and deployment checks. Verify Anki defaults when a family is accepted."
+    "milestone": "Before integration, verify answer-time predictions, calibration, grade costs and default loading on the accepted pair."
    }
   ],
   "windows": [
@@ -44,7 +44,7 @@
     "end": "2026-12-14",
     "seconds": {
      "accuracy": 1258072,
-     "size": 365195,
+     "size": 365207,
      "speed": 11513,
      "delivery": 107821,
      "unassigned": 0
@@ -56,7 +56,7 @@
     "end": "2026-12-14",
     "seconds": {
      "accuracy": 46770,
-     "size": 0,
+     "size": 12,
      "speed": 0,
      "delivery": 0,
      "unassigned": 0
@@ -80,7 +80,7 @@
     "end": "2026-12-14",
     "seconds": {
      "accuracy": 782601,
-     "size": 74195,
+     "size": 74207,
      "speed": 11513,
      "delivery": 67655,
      "unassigned": 0
@@ -1008,6 +1008,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002638-sm225",
+   "id": "SM225",
+   "what": "Six-bit Tiny states (SM225): scoring rk2x at w8+lr2.16.4q6x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8",
+   "outcome": "Strict parity stop. One Instant difference was 0.000027 against a 0.000010 limit. No full comparison.",
+   "ended": "13:18",
+   "date": "12-14",
+   "exit": 1,
+   "ran": "0:00:12"
+  },
+  {
    "ticket": "002637-sm224",
    "id": "SM224",
    "what": "Separate recall and grade gradients (SM224): scoring split at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
@@ -1056,16 +1066,6 @@
    "date": "12-14",
    "exit": 0,
    "ran": "0:45:08"
-  },
-  {
-   "ticket": "002632-sm224",
-   "id": "SM224",
-   "what": "Separate recall and grade gradients (SM224): train sm224-split-p2",
-   "outcome": "",
-   "ended": "11:32",
-   "date": "12-14",
-   "exit": 0,
-   "ran": "2:28:32"
   }
  ],
  "plan": [
@@ -1116,19 +1116,39 @@
    "decides": "The saved Tiny pairs overlap confirmation. Both Big weights fitted to 0.87, giving no gain over a single weight. The Tiny effect remains unknown."
   },
   {
+   "id": "JAN-READY",
+   "track": "data readiness",
+   "kind": "cpu",
+   "state": "done",
+   "what": "January readiness (SM176) and anomaly review (DQ09). Check the public counts and synthetic examples.",
+   "when": "14 December · CPU only",
+   "decides": "Published totals exceed the target by 921 donor groups. Eligibility and a disjoint split after exclusions remain unverified. Synthetic checks passed. No automatic exclusions.",
+   "started_at": "2026-12-14T13:22:03+01:00",
+   "ended_at": "2026-12-14T13:22:58+01:00"
+  },
+  {
+   "id": "SM225",
+   "track": "size",
+   "kind": "gpu-eval",
+   "minutes": 40,
+   "what": "Six-bit Tiny states (SM225). Score the confirmed pair with six-bit factors and unchanged eight-bit shifts.",
+   "when": "14 December · stopped after 12.8 seconds",
+   "decides": "Numerical check failed before full scoring. No model-quality verdict.",
+   "state": "done",
+   "started_at": "2026-12-14T13:17:57+01:00",
+   "ended_at": "2026-12-14T13:18:10+01:00"
+  },
+  {
    "id": "SM224",
    "track": "accuracy",
    "kind": "gpu-train",
    "what": "Separate recall and grade gradients (SM224). Compare two fresh Tiny models with identical filtered training data and seed 2026.",
-   "when": "After the confirmation and worker checks. Budget of 1,000 GPU minutes including parity tests.",
-   "decides": "Can sharing the recall update across passing grades reduce conditional grade loss by at least 0.05% with no measured recall regression on all four checks?",
+   "when": "14 December · 780.49 GPU minutes",
+   "decides": "Stop this change. Recall and grade losses both rose against the matched ordinary control.",
    "minutes": 900,
    "state": "done",
-   "ended": "13:04",
-   "exit": 0,
-   "started": "00:04",
    "started_at": "2026-12-14T00:04:12+01:00",
-   "ended_at": "2026-12-14T13:04:55+01:00"
+   "ended_at": "2026-12-14T13:05:26+01:00"
   },
   {
    "id": "SM222",
@@ -4443,27 +4463,35 @@
    "since": "12-13T17:49"
   },
   {
-   "status": "next",
+   "status": "done",
    "id": "SM223-REVIEW",
    "track": "accuracy",
    "item": "Mixed-weight Tiny integration review (SM222 and SM223)",
-   "why": "Review checkpoint selection, grade cost, the fixed partner and Anki checks before any integration. Both training seeds passed.",
+   "why": "Desk review complete. Keep seed 2026 with the existing two-head partner at 0.68 Instant-Only. Answer-time, calibration and integration checks remain open. No activation.",
    "since": "12-14T00:00"
   },
   {
-   "status": "next",
+   "status": "parked",
+   "id": "SM225",
+   "track": "size",
+   "item": "Six-bit Tiny states (SM225)",
+   "why": "The first CPU/GPU check found a difference of 0.000027 against a 0.000010 limit. Reopen only with a specific repair. Do not retry unchanged.",
+   "since": "12-14T13:19"
+  },
+  {
+   "status": "done",
    "id": "ACC-SPLIT",
    "track": "accuracy",
    "item": "Separate recall and grade gradients (SM224)",
-   "why": "Test the approved idea (ACC-SPLIT) on matched filtered inputs. Require GPU parity, checkpoint recovery and both grade limits. No weight search.",
+   "why": "Stop the split update. Conditional grade loss rose 0.6660% and fixed-pair Instant loss rose 0.1219%. No second seed.",
    "since": "12-14T00:00"
   },
   {
-   "status": "next",
+   "status": "done",
    "id": "DQ08",
    "track": "data readiness",
    "item": "Verify the fixed training exclusion at launch (DQ08)",
-   "why": "Both first-pass protocols and a spawned worker resolved the fixed exports. Verify both second passes against the same filtered lineage. Keep evaluation unchanged.",
+   "why": "Both matched arms passed the filtered input, target and worker checks. Repeat these checks before any new training. Keep evaluation unchanged.",
    "since": "12-13T21:56"
   },
   {
@@ -4495,7 +4523,7 @@
    "id": "SM176",
    "track": "data readiness",
    "item": "January donation-only training feasibility (SM176)",
-   "why": "Check whether 5,000 training donors and 2,000 disjoint test donors remain after exclusions. Include the January anomaly detector (DQ09) for human review. Keep the final test group out of model selection.",
+   "why": "The 14 December summary shows 7,921 groups with reviews, 921 above the 7,000 target. Require eligible disjoint groups after deduplication and exclusions before any training. Keep the 2,000 test donors sealed.",
    "since": "12-13T10:06"
   },
   {
@@ -4503,7 +4531,7 @@
    "id": "DQ09",
    "track": "data readiness",
    "item": "January anomaly detector (DQ09)",
-   "why": "As part of January readiness (SM176), flag long stretches of near-identical ratings, very few lapses and short answer times for human review. No automatic exclusions.",
+   "why": "Synthetic windows flagged concentrated rapid responses, merged overlaps and ignored missing durations. Set real thresholds in January for human review only. No automatic exclusion.",
    "since": "12-13T21:56"
   },
   {
@@ -5049,6 +5077,96 @@
   }
  ],
  "results": [
+  {
+   "date": "12-14",
+   "kind": "gpu",
+   "id": "SM225",
+   "track": "size",
+   "name": "Six-bit Tiny states (SM225)",
+   "eval": "Three matched CPU and GPU users, 6,985 benchmark decisions",
+   "fork": "Keep the current Tiny state format (T24).",
+   "takeaway": "<strong>Stopped at the numerical check.</strong> One of three Instant differences reached 0.000027, above the 0.000010 limit. No quality comparison ran.",
+   "inputs": "show-time",
+   "started_at": "2026-12-14T13:17:57+01:00",
+   "ended_at": "2026-12-14T13:18:10+01:00",
+   "gpu_minutes": 0.22,
+   "detail": {
+    "verdict": "Blocked before full scoring. The six-bit factors have no accuracy verdict on this pair. See the parity report (93ec2b33).",
+    "notes": [
+     "Review, label and benchmark counts matched. One Instant score differed between CPU (0.101344) and GPU (0.101371).",
+     "The earlier format study (SM152) used a looser numerical rule. Six-bit factors alone passed that study. Four-bit shifts exceeded the loss budget.",
+     "Keep eight-bit factors. Require an identified fix and strict parity before revisiting the full comparison."
+    ]
+   }
+  },
+  {
+   "date": "12-14",
+   "kind": "gpu",
+   "id": "SM224",
+   "track": "accuracy",
+   "name": "Separate recall and grade gradients (SM224)",
+   "eval": "723 standard and 761 decisive users, paired 95% intervals over 2,000 user resamples",
+   "fork": "No change. Keep the ordinary mixed-weight recipe for review.",
+   "takeaway": "<strong>Stop the split update.</strong> Conditional grade loss rose 0.6660% and the fixed pair’s Instant LogLoss rose 0.1219% against the matched ordinary control. Standalone recall and grades were already worse before the extra pass.",
+   "inputs": "show-time",
+   "started_at": "2026-12-14T00:04:12+01:00",
+   "ended_at": "2026-12-14T13:05:26+01:00",
+   "gpu_minutes": 780.49,
+   "detail": {
+    "verdict": "NO GO. Both grade tests and all four recall protections failed. Curve was outside scope. See the matched comparison report (f9ce1515).",
+    "table": {
+     "head": [
+      "Split vs ordinary control",
+      "Users",
+      "Loss change",
+      "95% CI"
+     ],
+     "rows": [
+      [
+       "Instant, standard REF",
+       "723",
+       "+0.1952%",
+       "[+0.1763%, +0.2164%]"
+      ],
+      [
+       "Instant, decisive REF",
+       "761",
+       "+0.1948%",
+       "[+0.1778%, +0.2146%]"
+      ],
+      [
+       "Instant, standard T24",
+       "723",
+       "+0.1850%",
+       "[+0.1664%, +0.2057%]"
+      ],
+      [
+       "Instant, fixed T24 pair",
+       "723",
+       "+0.1219%",
+       "[+0.1090%, +0.1360%]"
+      ],
+      [
+       "Four-grade cross-entropy, standard REF",
+       "723",
+       "+0.4210%",
+       "[+0.4007%, +0.4426%]"
+      ],
+      [
+       "Grade given a pass, standard REF",
+       "723",
+       "+0.6660%",
+       "[+0.6220%, +0.7147%]"
+      ]
+     ]
+    },
+    "notes": [
+     "Both arms used seed 2026 and the fixed training exclusion (DQ08). Before the extra pass, standalone Instant loss was 0.2177% higher and conditional grade loss was 0.5163% higher.",
+     "Against stock Tiny (SM204), four-grade and conditional costs reached +0.7048% and +1.4597%, above +0.5% and +1%.",
+     "Against next-family Tiny (SM217), the ordinary filtered pair improved Instant by 0.1045%. This control gives no separate exploration credit. No export or default change."
+    ]
+   }
+  },
   {
    "date": "12-13",
    "kind": "gpu",
