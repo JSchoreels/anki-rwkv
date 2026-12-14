@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-14T13:24:28+01:00",
- "updated": "2026-12-14 13:24",
- "material": "e80a7b8fb3b75867",
+ "generated_at": "2026-12-14T15:32:43+01:00",
+ "updated": "2026-12-14 15:32",
+ "material": "72c425b6f209e155",
  "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
@@ -5077,6 +5077,46 @@
   }
  ],
  "results": [
+  {
+   "id": "JAN-READY",
+   "track": "data readiness",
+   "kind": "cpu",
+   "started_at": "2026-12-14T13:22:03+01:00",
+   "ended_at": "2026-12-14T13:22:58+01:00",
+   "date": "12-14",
+   "name": "January readiness check (JAN-READY)",
+   "eval": "Published donation totals on 14 December at 01:24 and synthetic examples",
+   "takeaway": "<strong>Eligibility remains open.</strong> The inventory exceeds the target by 921 donor groups. We still need to verify that 5,000 training donors and 2,000 separate test donors qualify after exclusions.",
+   "detail": {
+    "verdict": "The aggregate counts clear the second milestone. No real split was made.",
+    "table": {
+     "head": [
+      "Inventory",
+      "Reported",
+      "Target",
+      "Above target"
+     ],
+     "rows": [
+      [
+       "Donor groups with reviews",
+       "7,921",
+       "7,000",
+       "921"
+      ],
+      [
+       "Reviews after deduplication",
+       "877,523,164",
+       "509,418,000",
+       "368,105,164"
+      ]
+     ]
+    },
+    "notes": [
+     "Synthetic split checks covered duplicate uploads, linked groups, insufficient counts and overlap between training and test groups.",
+     "Synthetic anomaly checks (DQ09) flagged sustained rapid responses and merged overlapping windows. Missing durations did not count as evidence of speed. Flags are for human review only."
+    ]
+   }
+  },
   {
    "date": "12-14",
    "kind": "gpu",
