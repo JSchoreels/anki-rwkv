@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-14T11:32:35+01:00",
- "updated": "2026-12-14 11:32",
- "material": "4ff820845a747807",
- "summary": "running 002633, finished 002632",
+ "generated_at": "2026-12-14T12:18:03+01:00",
+ "updated": "2026-12-14 12:18",
+ "material": "72be35ff20b9b578",
+ "summary": "running 002634, finished 002633",
  "roadmap": {
   "reviewed": "2026-12-14",
   "weekly": "Test whether Separate recall and grade gradients (SM224) preserves recall while improving grade estimates. Review the confirmed Tiny pair for integration and prioritize a credible smaller replacement at the next ranking. Last week accuracy used 89.4% of GPU time and size used none.",
@@ -43,7 +43,7 @@
     "start": "2026-11-17",
     "end": "2026-12-14",
     "seconds": {
-     "accuracy": 1252527,
+     "accuracy": 1255235,
      "size": 365195,
      "speed": 11513,
      "delivery": 107821,
@@ -55,7 +55,7 @@
     "start": "2026-12-14",
     "end": "2026-12-14",
     "seconds": {
-     "accuracy": 41225,
+     "accuracy": 43933,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -79,7 +79,7 @@
     "start": "2026-12-01",
     "end": "2026-12-14",
     "seconds": {
-     "accuracy": 777056,
+     "accuracy": 779764,
      "size": 74195,
      "speed": 11513,
      "delivery": 67655,
@@ -840,15 +840,15 @@
  "now": [
   {
    "what": "Separate recall and grade gradients (SM224). Compare two fresh Tiny models with identical filtered training data and seed 2026.",
-   "id": "SM224, ticket 002633",
+   "id": "SM224, ticket 002634",
    "kind": "gpu-train",
    "decides": "Can sharing the recall update across passing grades reduce conditional grade loss by at least 0.05% with no measured recall regression on all four checks?",
    "why": "",
-   "job": "Separate recall and grade gradients (SM224): train sm224-splitx (extra pass: SM197&#x27;s Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026)",
+   "job": "Separate recall and grade gradients (SM224): scoring splitx at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
    "linked": true,
    "track": "accuracy",
-   "ticket": "002633-sm224",
-   "started": "11:32",
+   "ticket": "002634-sm224",
+   "started": "12:17",
    "elapsed": "0:00",
    "progress": null,
    "eta": "~12:32"
@@ -1024,6 +1024,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002633-sm224",
+   "id": "SM224",
+   "what": "Separate recall and grade gradients (SM224): train sm224-splitx (extra pass: SM197&#x27;s Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026)",
+   "outcome": "",
+   "ended": "12:17",
+   "date": "12-14",
+   "exit": 0,
+   "ran": "0:45:08"
+  },
+  {
    "ticket": "002632-sm224",
    "id": "SM224",
    "what": "Separate recall and grade gradients (SM224): train sm224-split-p2",
@@ -1072,16 +1082,6 @@
    "date": "12-14",
    "exit": 0,
    "ran": "0:13:58"
-  },
-  {
-   "ticket": "002627-sm224",
-   "id": "SM224",
-   "what": "Separate recall and grade gradients (SM224): scoring mixx at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
-   "outcome": "",
-   "ended": "05:57",
-   "date": "12-14",
-   "exit": 0,
-   "ran": "0:09:58"
   }
  ],
  "plan": [
@@ -1140,8 +1140,8 @@
    "decides": "Can sharing the recall update across passing grades reduce conditional grade loss by at least 0.05% with no measured recall regression on all four checks?",
    "minutes": 900,
    "state": "running",
-   "started": "11:32",
-   "ticket": "002633-sm224",
+   "started": "12:17",
+   "ticket": "002634-sm224",
    "started_at": "2026-12-14T00:04:12+01:00",
    "ends_at": "2026-12-14T15:04:12+01:00"
   },
