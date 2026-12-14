@@ -542,3 +542,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM224 HANDOFF names runbook, scoring log and outputs; per-step log records ticket) · 6 pushed: ok (main and sm224 0 ahead; report-only stray scan: 288845 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows tickets 002629–002630 sequential with no overlap)
 - notes: Scoring with dump completed at 06:25:15 Brussels time (queue elapsed 803.2 s); all 723 eligible users were scored. Training used filtered inputs and evaluation used the original inputs.
+
+## 2026-12-14 06:35 — Control scoring before the extra pass (002630-sm224)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy scoring; throughput incidental) · 2 quiet: n/a · 3 expected: ok (9 min 56.6 s vs 15 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed SM224 HANDOFF names scoring log and outputs) · 6 pushed: ok (main and SM224 0 ahead; report-only stray scan: 288846 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows tickets 002629–002630 sequential with no overlap)
+- notes: Completed at 06:35:12 Brussels time; all 723 eligible users were scored. Training used filtered inputs and evaluation used the original inputs.
