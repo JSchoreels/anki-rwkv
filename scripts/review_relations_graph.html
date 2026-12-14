@@ -33,6 +33,13 @@
 dl{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .member-list{max-height:160px;overflow:auto}
 .table-wrap{overflow:auto}
+#dq-overlay {padding:10px 12px;margin:12px 0;background:var(--bg);border-radius:8px;font-size:14px}
+#dq-overlay input {max-width:100%}
+#dq-overlay summary {cursor:pointer;color:var(--accent);font-weight:600}
+#dq-overlay select {font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:5px}
+#network .node.fast {fill:var(--orange)}
+#network .node.long {stroke:var(--c-stack_candidate);stroke-width:3}
+#network .node.selected {stroke:var(--accent);stroke-width:4}
 table{width:100%;border-collapse:collapse;font-size:14px}caption{text-align:left;margin-bottom:6px}
 th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 td,th{padding:8px;border-bottom:1px solid var(--line)}td.numeric{text-align:right;font-variant-numeric:tabular-nums}
@@ -59,9 +66,22 @@ td button:hover{border-color:var(--accent)}
   </div>
 </header>
 <main class="wrap">
+<!-- pattern-panel -->
 <section id="summary" class="cards dq-cards" aria-label="Audit summary"></section>
 <section class="panel">
 <div class="panel-head"><h2>Who shares history with whom</h2><p class="hint">Arrows point from a subset to a superset; dashed lines join histories that share a long common block; green dots are groups of users with equal histories. Drag to move, scroll to zoom, select a dot or a row for its evidence.</p></div>
+<details hidden id="dq-overlay">
+<summary>Inspect public training flags locally</summary>
+<p>Open the detector’s <code>public-flags.json</code> to mark groups on this device. The browser reads the file locally. Campaign records are never included.</p>
+<input type="file" id="flag-file" accept=".json" aria-label="Local public training flags">
+<select id="flag-filter" aria-label="Filter by local flag" hidden>
+  <option value="all">All related groups</option>
+  <option value="rapid">Rapid repeats</option>
+  <option value="long">4h+ sessions</option>
+  <option value="both">Both flags</option>
+</select>
+<p id="flag-status" class="hint" role="status"></p>
+</details>
 <div class="controls">
 <label>User ID<input id="user-search" type="search" placeholder="All related users" aria-label="Filter relations by user ID"></label>
 <label>Relation<select id="relation-filter"><option value="all">All relations</option><option value="subset">Containment</option><option value="common_segment">Common blocks</option><option value="equal">Equal histories</option></select></label>
@@ -88,6 +108,7 @@ td button:hover{border-color:var(--accent)}
 </main>
 <footer class="wrap foot"><a href="../../">anki-rwkv</a> &middot; <a href="../../factory.html">factory overview</a></footer>
 <script id="relations-data" type="application/json">__REVIEW_RELATIONS_DATA__</script>
+<!-- local-flags -->
 <script>__D3_SOURCE__</script>
 <script>
 (() => {
@@ -95,6 +116,28 @@ td button:hover{border-color:var(--accent)}
   const graph = JSON.parse(document.getElementById("relations-data").textContent);
   const summary = graph.summary;
   const byId = new Map(graph.nodes.map(n => [n.id, n]));
+  const flagSelect = document.getElementById("flag-filter");
+  const overlay = document.getElementById("dq-overlay");
+  const flags = new Map();
+  const flagged = (node,key) => node.users.some(u => {
+    const row = flags.get(u);
+    return row && (key === "both" ? row.rapid && row.long : row[key]);
+  });
+  function applyFlags(rows) {
+    if (!Array.isArray(rows) || !rows.length || rows.length > summary.users ||
+        rows.some(r => !Number.isInteger(r.user) || r.user < 1 || r.user > summary.users ||
+          typeof r.rapid !== "boolean" || typeof r.long !== "boolean") ||
+        new Set(rows.map(r => r.user)).size !== rows.length) throw Error("Unexpected flags");
+    flags.clear();
+    for (const r of rows) flags.set(r.user,r);
+    flagSelect.hidden = false;
+    flagSelect.value = "rapid";
+    overlay.open = true;
+    document.getElementById("user-search").value = "";
+    document.getElementById("flag-status").textContent = "Amber fill marks rapid repeats. Purple rings mark 4h+ sessions under the 30-minute rule. Flags include unlinked histories. Campaign data stays separate.";
+    clearSelection();
+    draw();
+  }
   const svg = d3.select("#network");
   const canvas = svg.append("g");
   const defs = svg.append("defs");
@@ -152,7 +195,9 @@ td button:hover{border-color:var(--accent)}
     const detail = document.getElementById("detail"); detail.replaceChildren();
     element("strong", label(node.id), detail);
     const list = element("dl", null, detail);
-    for (const [name, value] of [["Reviews per history", number(node.reviews)], ["Equivalent users", number(node.users.length)], ["Visible relations", number(currentEdges.filter(e => e.a === node.id || e.b === node.id).length)]]) { element("dt", name, list); element("dd", value, list); }
+    for (const [name, value] of [["Reviews per history", node.reviews == null ? "—" : number(node.reviews)], ["Equivalent users", number(node.users.length)], ["Visible relations", number(currentEdges.filter(e => e.a === node.id || e.b === node.id).length)]]) { element("dt", name, list); element("dd", value, list); }
+    if (flagged(node,"rapid")) element("p","Rapid, repetitive rating flag",detail);
+    if (flagged(node,"long")) element("p","Session of at least four hours at a 30-minute break",detail);
     element("p", "User IDs: " + node.users.join(", "), detail, "member-list");
     if (node.first_revlog_id != null) element("p", date(node.first_revlog_id) + " → " + date(node.last_revlog_id), detail, "muted");
   }
@@ -165,12 +210,20 @@ td button:hover{border-color:var(--accent)}
     const coverage = Math.min(100, Math.max(0, Number(document.getElementById("minimum-coverage").value) || 0)) / 100;
     const coverageMode = document.getElementById("coverage-mode").value;
     const limit = Number(document.getElementById("node-limit").value);
-    const matching = new Set(graph.nodes.filter(n => !query || n.users.some(u => String(u) === query)).map(n => n.id));
-    const filtered = graph.edges.filter(e => (kind === "all" || e.kind === kind) && (e.kind === "subset" || e.longest_segment >= minimum) && (!query || matching.has(e.a) || matching.has(e.b)) && (coverageMode === "either" ? Math.max(e.coverage_a ?? 0, e.coverage_b ?? 0) : Math.min(e.coverage_a ?? 0, e.coverage_b ?? 0)) >= coverage);
+    const mode = flagSelect.value;
+    const subset = mode !== "all";
+    const pool = graph.nodes.slice();
+    if (subset) {
+      const related = new Set(pool.flatMap(n => n.users));
+      for (const user of flags.keys()) if (!related.has(user)) pool.push({id:user,users:[user]});
+    }
+    const matching = new Set(pool.filter(n => (!query || n.users.some(u => String(u) === query)) && (!subset || flagged(n, mode))).map(n => n.id));
+    const filtered = graph.edges.filter(e => (kind === "all" || e.kind === kind) && (e.kind === "subset" || e.longest_segment >= minimum) && (subset ? matching.has(e.a) && matching.has(e.b) : !query || matching.has(e.a) || matching.has(e.b)) && (coverageMode === "either" ? Math.max(e.coverage_a ?? 0, e.coverage_b ?? 0) : Math.min(e.coverage_a ?? 0, e.coverage_b ?? 0)) >= coverage);
     const ids = new Set();
+    if (subset) for (const id of matching) { if (ids.size >= limit) break; ids.add(id); }
     filtered.forEach(e => { const extra = Number(!ids.has(e.a)) + Number(!ids.has(e.b)); if (ids.size + extra <= limit) { ids.add(e.a); ids.add(e.b); } });
     if (kind === "all" || kind === "equal") graph.nodes.filter(n => n.users.length > 1 && matching.has(n.id)).forEach(n => { if (ids.size < limit) ids.add(n.id); });
-    currentNodes = graph.nodes.filter(n => ids.has(n.id)).map(n => ({...n}));
+    currentNodes = pool.filter(n => ids.has(n.id)).map(n => ({...n}));
     currentEdges = filtered.filter(e => ids.has(e.a) && ids.has(e.b));
     const rect = document.getElementById("network").getBoundingClientRect();
     const width = rect.width, height = rect.height;
@@ -182,7 +235,9 @@ td button:hover{border-color:var(--accent)}
     lines.append("title").text(e => label(e.a) + " / " + label(e.b) + ": " + number(e.shared_reviews) + " shared reviews; longest block " + e.longest_segment);
     const nodes = canvas.append("g").selectAll("g").data(currentNodes).join("g");
     const shapes = nodes.append("circle").attr("class", "node").classed("selected", n => n.id === selectedId).attr("r", n => n.users.length > 1 ? 15 : 11).attr("fill", n => n.users.length > 1 ? "var(--green)" : "var(--node)").attr("stroke", "var(--line)").attr("stroke-width", 1).on("click", (_, n) => selectNode(n));
-    shapes.append("title").text(n => label(n.id) + ": " + number(n.reviews) + " reviews; " + n.users.length + " equivalent users");
+    shapes.classed("fast", n => flagged(n,"rapid")).classed("long", n => flagged(n,"long"));
+    shapes.append("title").text(n => label(n.id) + (n.reviews == null ? " · no recorded relations" : " · " + number(n.reviews) + " reviews") + (flagged(n,"rapid") ? " · rapid repeats" : "") + (flagged(n,"long") ? " · 4h+ session" : ""));
+    if (subset) document.getElementById("visible-count").textContent = number(currentNodes.length) + " of " + number(matching.size) + " flagged groups · " + number(currentEdges.length) + " links between visible groups";
     const labels = nodes.append("text").attr("y", -20).attr("text-anchor", "middle").text(n => currentNodes.length <= 80 || n.id === selectedId ? label(n.id) : "");
     simulation = d3.forceSimulation(currentNodes).force("link", d3.forceLink(links).id(n => n.id).distance(105)).force("charge", d3.forceManyBody().strength(-190)).force("center", d3.forceCenter(width / 2, height / 2)).force("collision", d3.forceCollide(24)).alphaDecay(0.07);
     function tick() {
@@ -190,6 +245,13 @@ td button:hover{border-color:var(--accent)}
       nodes.attr("transform", n => "translate(" + n.x + "," + n.y + ")");
     }
     simulation.stop(); for (let i=0;i<100;i++) simulation.tick(); tick();
+    if (subset && currentNodes.length && width && height) {
+      const [left,right] = d3.extent(currentNodes, n => n.x);
+      const [top,bottom] = d3.extent(currentNodes, n => n.y);
+      const scale = Math.max(0.15, Math.min(1, width/(right-left+110), height/(bottom-top+80)));
+      svg.call(zoom.transform, d3.zoomIdentity.translate(width/2,height/2).scale(scale)
+        .translate(-(left+right)/2,-(top+bottom)/2));
+    }
     shapes.call(d3.drag().on("start", (e, n) => {if(!e.active)simulation.alphaTarget(0.15).restart();n.fx=n.x;n.fy=n.y;}).on("drag", (e,n) => {n.fx=e.x;n.fy=e.y;}).on("end", (e,n) => {if(!e.active)simulation.alphaTarget(0);n.fx=null;n.fy=null;}));
     simulation.on("tick", tick);
     const table = document.getElementById("relation-table"); table.replaceChildren();
@@ -203,16 +265,32 @@ td button:hover{border-color:var(--accent)}
       element("td", number(edge.longest_segment), row, "numeric");
       const cell = element("td", null, row); element("button", "Inspect", cell).addEventListener("click", () => evidence(edge));
     });
-    if (!currentEdges.length) {const row=element("tr",null,table);const cell=element("td",currentNodes.length?"Equal histories are grouped; select a node for its user IDs.":"No relations to display",row);cell.colSpan=6;}
+    if (!currentEdges.length) {const row=element("tr",null,table);const cell=element("td",currentNodes.length?"Select a dot to inspect its history. No links match the current filters.":"No relations to display",row);cell.colSpan=6;}
   }
   function clearSelection() {
     selectedId = null;
     document.getElementById("detail").textContent = "Select a user or relation to inspect its matching reviews.";
   }
-  ["user-search","relation-filter","minimum-block","minimum-coverage","coverage-mode","node-limit"].forEach(id => document.getElementById(id).addEventListener("input", () => {clearSelection(); draw();}));
+  ["flag-filter","user-search","relation-filter","minimum-block","minimum-coverage","coverage-mode","node-limit"].forEach(id => document.getElementById(id).addEventListener("input", () => {clearSelection(); draw();}));
+  if (document.getElementById("pattern-data")) {
+    overlay.hidden = false;
+    document.getElementById("flag-file").addEventListener("change", async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        if (file.size > 1000000) throw Error();
+        applyFlags(JSON.parse(await file.text()).publicFlags);
+      } catch {
+        document.getElementById("flag-status").textContent = "Choose a valid public-flags.json file. The graph has not changed.";
+      }
+    });
+    flagSelect.addEventListener("input", () => { if (flagSelect.value === "all") svg.call(zoom.transform,d3.zoomIdentity); });
+    document.getElementById("reset-view").addEventListener("click", () => { flagSelect.value = "all"; });
+  }
   document.getElementById("reset-view").addEventListener("click",()=>{document.getElementById("user-search").value="";document.getElementById("relation-filter").value="all";document.getElementById("minimum-block").value=summary.min_segment;document.getElementById("minimum-coverage").value="0";document.getElementById("coverage-mode").value="both";clearSelection();svg.call(zoom.transform,d3.zoomIdentity);draw();});
   new ResizeObserver(draw).observe(document.getElementById("network"));
-  draw();
+  const local = document.getElementById("local-flags");
+  if (local) applyFlags(JSON.parse(local.textContent)); else draw();
 })();
 </script>
 <script src="../../common.js"></script>

@@ -1,0 +1,208 @@
+<style>
+#patterns {--pub:var(--accent);--cam:var(--c-stack_candidate);font-variant-numeric:tabular-nums}
+#patterns section,#distribution,#relations {scroll-margin-top:72px}
+.dq-jump {display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 20px;font-size:14px}
+.dq-jump a,.dq-link {font-weight:550;text-decoration:none}
+.dq-jump a:hover,.dq-link:hover {text-decoration:underline}
+#patterns .panel {padding:20px}
+#patterns h2 {font-size:1.25rem}
+#patterns .dq-split {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+#patterns .dq-stat {border-left:3px solid var(--tone);padding:0 12px}
+#patterns .dq-stat strong {display:block;font-size:clamp(23px,3vw,30px);letter-spacing:-.03em;line-height:1.3}
+#patterns .dq-stat b {font-weight:600;font-size:14px;color:var(--tone)}
+#patterns .dq-stat small {display:block;color:var(--muted);font-size:14px;line-height:1.45}
+.dq-pub {--tone:var(--pub)}
+.dq-cam {--tone:var(--cam)}
+#patterns .dq-choice {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#patterns .dq-choice span {font-size:13px;color:var(--muted);margin-right:5px}
+#patterns .dq-choice button {border-radius:8px;font-size:13px;padding:6px 12px}
+#patterns .dq-choice button[aria-pressed=true] {border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:650}
+#patterns button:focus-visible,#patterns select:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+#patterns .dq-note {padding:10px 14px;border-radius:8px;background:var(--bg);font-size:14px;margin:12px 0 0}
+#patterns .dq-chart-head {display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#patterns select {min-width:0;max-width:100%;font-size:15px;font-weight:600;color:var(--ink)}
+#patterns .dq-legend {gap:16px;align-items:center}
+#patterns .dq-legend b {font-weight:600;font-size:13px;color:var(--ink)}
+#patterns .dq-legend b:before {display:inline-block;content:"";width:10px;height:10px;background:var(--tone);margin-right:6px;border-radius:3px}
+#patterns .dq-bars {margin:14px 0 0}
+#patterns .dq-bin {display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
+#patterns .dq-bin>span {font-weight:550;white-space:nowrap}
+#patterns .dq-pair {display:grid;gap:2px}
+#patterns .dq-line {display:grid;align-items:center;gap:10px;grid-template-columns:1fr 72px 64px;text-align:right}
+#patterns .dq-line div {background:var(--bg);border-radius:2px}
+#patterns .dq-line i {display:block;height:10px;background:var(--tone);min-width:2px;border-radius:2px}
+#patterns .dq-line small {font-size:13px;color:var(--muted)}
+#patterns .dq-line b {color:var(--tone);font-weight:600}
+#patterns .dq-title {font-size:14px;font-weight:600;margin:0}
+#patterns .dq-row {display:flex;gap:10px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#patterns .dq-sub {margin:16px 0 0;border-top:1px solid var(--line);padding-top:16px}
+#patterns details {margin-top:14px;font-size:14px}
+#patterns summary {cursor:pointer;color:var(--accent);font-weight:600}
+#patterns details p {margin:8px 0 0}
+#patterns th:not(:first-child), #patterns td:not(:first-child){text-align:right}
+#patterns td small {display:block;font-size:12px;color:var(--muted)}
+#patterns .dq-meta {margin:0 0 16px}
+#patterns .dq-muted {color:var(--muted)}
+@media(max-width:600px){
+ #patterns .panel{padding:14px} #patterns .dq-split{gap:10px}
+ #patterns .dq-stat{padding:0 0 0 9px} #patterns .dq-stat small{font-size:12px}
+ #patterns .dq-bin{grid-template-columns:75px minmax(0,1fr);gap:4px;font-size:12px}
+ #patterns .dq-line{grid-template-columns:1fr 41px 50px;gap:6px} #patterns .dq-line small{font-size:12px}
+ #patterns .dq-choice button{padding:5px 8px} #patterns th,#patterns td {font-size:12px;padding:7px 3px}
+ #patterns th {letter-spacing:normal;text-transform:none} #patterns select{width:100%}
+}
+</style>
+<div id="patterns">
+<nav class="dq-jump" aria-label="Data quality sections">
+  <a href="#sessions">Long sessions</a><a href="#distribution">Distributions</a>
+  <a href="#review-flags">Rapid rating flags</a><a href="#relations">Shared histories</a>
+</nav>
+<section id="sessions" class="panel">
+  <div class="dq-row">
+    <h2>Sessions lasting 4 hours or more</h2>
+    <div class="dq-choice" role="group" aria-label="Break length">
+      <span>New session after</span>
+      <button class="btn" type="button" data-break="5">5 min</button>
+      <button class="btn" type="button" data-break="10">10 min</button>
+      <button class="btn" type="button" data-break="30" aria-pressed="true">30 min</button>
+    </div>
+  </div>
+  <p class="hint">Share of histories with at least one such session. Short pauses count toward elapsed time.</p>
+  <div id="long-stats" class="dq-split" aria-live="polite"></div>
+  <p class="dq-note" id="long-note"></p>
+  <div class="dq-sub" id="distribution">
+    <div class="dq-chart-head">
+      <h2>Distribution by history</h2>
+      <select class="btn" id="dq-metric" aria-label="Distribution metric">
+        <option value="longest">Longest session</option>
+        <option value="frequency">Number of 4h+ sessions</option>
+        <option value="speed">Share answered within 1 second</option>
+        <option value="dominance">Share with the most common rating</option>
+      </select>
+    </div>
+    <p id="dq-definition" class="hint"></p>
+    <div class="dq-row">
+      <div class="dq-legend"><b class="dq-pub">Public training</b><b class="dq-cam">Campaign</b></div>
+      <span class="hint">Histories · share of group</span>
+    </div>
+    <div id="dq-bars" class="dq-bars" role="list" aria-live="polite"></div>
+    <p id="dq-coverage" class="hint"></p>
+  </div>
+  <details><summary>Session rules and coverage</summary>
+    <p>Each session starts when the first card is shown and ends at the last answer. A gap at least as long as the chosen break between an answer and the next card starts a new session. The factory uses 30 minutes. Missing timers and timers as long as the break contribute zero duration.</p>
+    <p>Each history counts once. Long-running collections have more opportunities to record an extreme session. Compare the 5, 10 and 30 minute cutoffs before interpreting a long span as sustained activity. A long session alone does not establish automation.</p>
+    <p class="dq-muted" id="dq-source"></p>
+  </details>
+</section>
+<section class="panel" id="review-flags">
+  <h2>Rapid, repetitive rating flags</h2>
+  <p class="hint">A history counts once if any window meets all three checks. Only histories with at least 10,000 reviews qualify.</p>
+  <div class="dq-split" id="rapid-stats"></div>
+  <p class="dq-note" id="rapid-note"></p>
+  <div class="table-wrap">
+    <table><thead><tr><th>Window size</th><th>Public training</th><th>Campaign</th></tr></thead><tbody id="dq-window-rows"></tbody></table>
+  </div>
+  <p class="hint">Flagged histories out of those eligible at each window size. The same history can appear in several rows. Small campaign counts are withheld.</p>
+  <details><summary>What triggers a flag?</summary>
+    <p>At least 99.9% of reviews have the same rating, at most 0.01% are Again and more than half have a positive duration of one second or less. Windows advance by one fifth of their length, including a final check at the end of each history.</p>
+    <p>These are exploratory thresholds. Missing times, rounding and collection imports can affect the measurements. The detector flags stretches for review and never removes data. Individual reports stay local.</p>
+    <p><a href="https://github.com/JSchoreels/anki-rwkv/blob/main/docs/DATA_QUALITY.md#dq09-public-training-screen">Read the public screening evidence</a></p>
+  </details>
+</section>
+</div>
+<script id="pattern-data" type="application/json">__PATTERN_DATA__</script>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const data = JSON.parse(el("pattern-data").textContent);
+  const cohorts = [["public", "Public training", "dq-pub"], ["campaign", "Campaign", "dq-cam"]];
+  const num = n => n.toLocaleString("en-US");
+  const pct = (n, d, places = 1) => (100 * n / d).toFixed(places) + "%";
+  let gap = "30";
+  function node(parent, tag, text, cls) {
+    const n = document.createElement(tag);
+    if (text != null) n.textContent = text;
+    if (cls) n.className = cls;
+    parent.append(n);
+    return n;
+  }
+  function stats(parent, sessions) {
+    parent.replaceChildren();
+    for (const [key,label,cls] of cohorts) {
+      const row = data[key], step = row.breaks[gap];
+      const n = sessions ? step.long : row.rapid;
+      const total = sessions ? row.histories : row.eligible;
+      const group = node(parent, "div", null, "dq-stat " + cls);
+      node(group,"b",label);
+      node(group,"strong",n == null ? "Withheld" : pct(n,total,sessions ? 1 : 2));
+      if (n != null) node(group,"small",num(n)+" of "+num(total)+" histories");
+      if (sessions) node(group,"small",num(step.longSessions)+" of "+num(step.sessions)+" sessions ("+pct(step.longSessions,step.sessions,3)+")");
+    }
+  }
+  function bucket(metric, from, to) {
+    if (metric === "frequency") {
+      if (to == null) return from + "+";
+      return to === from+1 ? String(from) : from+"–"+(to-1);
+    }
+    if (metric === "longest" && to <= 1) return from === 0 ? "< "+to*60+" min" : from*60+"–"+to*60+" min";
+    const unit = metric === "longest" ? " h" : "%";
+    if (to == null) return "≥ " + from + unit;
+    if (from === 0) return "< " + to + unit;
+    return from+"–"+to+unit;
+  }
+  function draw() {
+    stats(el("long-stats"),true);
+    const desc = (key,n) => pct(data[key].breaks[n].long, data[key].histories);
+    el("long-note").textContent = "With a five-minute break, "+desc("campaign",5)+" of campaign histories reach four hours. With a 30-minute break, that rises to "+desc("campaign",30)+". A long session alone does not establish automation.";
+    const metric = el("dq-metric").value;
+    const timing = metric === "longest" || metric === "frequency";
+    const series = data.bins[metric + (timing ? gap : "")];
+    const totals = cohorts.map(([key]) => data[key][timing ? "histories" : "eligible"]);
+    const peak = Math.max(...cohorts.map(([key],j) => Math.max(...series[key]) / totals[j]));
+    el("dq-definition").textContent = ({
+      longest:"Longest elapsed session in each history, using a "+gap+"-minute break.",
+      frequency:"How often each history reaches four hours, using a "+gap+"-minute break.",
+      speed:"Share of all reviews with a positive duration of one second or less. Missing times stay in the denominator.",
+      dominance:"Share of all reviews using the most frequent of the four ratings in that history."
+    })[metric];
+    const chart = el("dq-bars");
+    chart.replaceChildren();
+    series.lower.forEach((start, i) => {
+      const title = bucket(metric, start, series.lower[i+1]);
+      const row = node(chart, "div", null, "dq-bin");
+      row.setAttribute("role","listitem");
+      node(row, "span", title);
+      const pair = node(row, "div", null, "dq-pair");
+      cohorts.forEach(([key, label, cls], j) => {
+        const n = series[key][i], ratio = n / totals[j];
+        const part = node(pair,"div",null,"dq-line "+cls);
+        const description = label+" · "+title+" · "+num(n)+" histories ("+pct(n,totals[j],2)+")";
+        part.title = description;
+        part.setAttribute("aria-label", description);
+        node(node(part,"div"),"i").style.width = 100 * ratio / peak + "%";
+        node(part,"small",num(n));
+        node(part,"b",pct(n,totals[j],2));
+      });
+    });
+    el("dq-coverage").textContent = num(totals[0])+" public and "+num(totals[1])+" campaign histories"+(timing ? "" : " with at least 10,000 reviews")+". Both series share one scale. Sparse neighbouring bins are combined."+(metric === "frequency" ? "" : " Ranges exclude their upper endpoint.");
+  }
+  el("dq-source").textContent = "Public training covers "+num(data.public.histories)+" histories after the fixed exclusion. Campaign covers "+num(data.campaign.histories)+" groups before "+data.cutoff.replace("T"," ").replace("Z"," UTC")+". We combined repeat uploads within each donor and counted campaign files separately from partner data. Training and campaign exports use different preprocessing, so compare the distributions descriptively.";
+  stats(el("rapid-stats"),false);
+  el("rapid-note").textContent = "The public screen flagged "+num(data.public.intervals)+" stretches covering "+num(data.public.covered)+" reviews ("+pct(data.public.covered,data.public.reviews,3)+"). Campaign results count affected histories only. No new exclusions were applied.";
+  data.public.windows.forEach(([w], i) => {
+    const row = node(el("dq-window-rows"),"tr");
+    node(row,"td",num(w));
+    for (const [key] of cohorts) {
+      const [, eligible, n] = data[key].windows[i];
+      node(row,"td",n == null ? "Withheld" : num(n)+" / "+num(eligible));
+    }
+  });
+  document.querySelectorAll("[data-break]").forEach(button => button.addEventListener("click", () => {
+    gap = button.dataset.break;
+    document.querySelectorAll("[data-break]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+    draw();
+  }));
+  el("dq-metric").addEventListener("change",draw);
+  draw();
+})();
+</script>

@@ -18,6 +18,7 @@ steps. GPU and training optimization tracks belong in
 | DQ07 | Deleted cards' placeholder note IDs collide at scoring time | Measured 12-02 (SM194): no fix needed | The scorer stores IDs as int32 (`rwkv/data_processing.py:498-503` in the run tree `wt/sm189-run`); the placeholder note IDs of deleted cards overflow, so all of a user's deleted cards share one note stream when scored, while training kept int64 IDs and separate streams. About 17% of reviews belong to deleted cards. Recorded in `artifacts/small-model/sm192/design.md` point 5g (branch sm192). Precise mechanism (SM194): the placeholder note id is held in float64 and rounds in steps of 64, so deleted cards fall into note groups of up to 64, which the int32 cast then gives one shared code; training had the same collision. Scoring with separate codes: -0.0015% [-0.0034, +0.0006]; one note per deleted card: +0.031% (worse, never seen in training). | None: keep the scorer as is (it matches training); the fork cannot have the collision (every scored card has a real note, i64 ids). Revisit only if the training loader changes. |
 | DQ08 | [Fixed training exclusion](#dq08-fixed-training-exclusion) | Implemented for both pinned public exports on December 13 | [Decision](decisions/DECISIONS-full.md#d-1213-12---exclude-one-fixed-training-interval-and-flag-future-anomalies-for-review-you) and [CPU checks](../scripts/check_training_exclusion.py). Removed 500,000 reviews from one history. | Verify each new factory trainer and matched control against the filtered input before dispatch. Accuracy impact unknown. |
 | DQ09 | Human anomaly review | Moved forward to December 14. CPU screen and timing checks complete. Human decision pending. | [Public screening evidence](#dq09-public-training-screen), [detector](../scripts/review_anomalies.py) and [checks](../scripts/check_review_anomalies.py). | Review the flagged intervals before the next expensive training comparison. Only the original fixed exclusion applies. January donation readiness stays separate. |
+| DQ10 | [Long sessions and campaign checks](#dq10-long-sessions-and-campaign-checks) | December 14 comparison complete. Descriptive flags only. | [Distributions](data-quality/index.html#distribution), [aggregates](data-quality/patterns.json), [screen](../scripts/review_sessions.py) and [checks](../scripts/check_review_sessions.py). | Prioritize repeated long sessions under short breaks for review. Keep the existing exclusion and donation rules unchanged. |
 
 DQ01 was originally recorded as F12 in `GPU_OPTIMIZATIONS.md` and moved here because it concerns data quality.
 
@@ -68,6 +69,29 @@ Run the synthetic checks and generate a local review under a fresh folder name w
 ```powershell
 .venv/Scripts/python.exe -B scripts/check_review_anomalies.py
 .venv/Scripts/python.exe -B scripts/review_anomalies.py --timing --out dq09-timing
+```
+
+## DQ10 Long sessions and campaign checks
+
+The [data quality page](data-quality/index.html#sessions) compares 8,000 public training histories after DQ08 (581,442,738 reviews) with 7,736 nonempty groups of campaign uploads received before 2026-12-13 15:30 UTC (855,503,333 reviews). The campaign screen used the inventory's numeric event cache. It grouped repeat backups, merged exact review IDs and applied DQ06 within each group. It preserved shared reviews across groups to keep sessions intact. The campaign-only grouping excludes partner files, so its counts can differ from the combined inventory's attribution. The two sources have different preprocessing and histories of different lengths.
+
+Sort by answer time. Measure elapsed time from the first card display to the last answer. A gap from the previous answer to the next display of at least the chosen break starts a new session. Ignore nonpositive timers and timers as long as the break when reconstructing the display time. Public answers use the timestamped export's review time plus duration. Campaign answers use the review ID. Histories with more reviews have more chances to record a long session.
+
+| Break | Public histories with a 4h+ session | Campaign histories with a 4h+ session | Public 4h+ sessions | Campaign 4h+ sessions |
+|---|---:|---:|---:|---:|
+| 30 minutes | 3,427 (42.8%) | 3,513 (45.4%) | 41,292 / 7,288,822 | 55,784 / 8,194,300 |
+| 10 minutes | 894 (11.2%) | 905 (11.7%) | 3,348 / 9,982,840 | 5,150 / 11,808,904 |
+| 5 minutes | 197 (2.5%) | 221 (2.9%) | 480 / 12,960,708 | 1,511 / 15,426,183 |
+
+With five-minute breaks, six public histories and ten campaign groups reached four hours at least ten times. Eight public histories and ten campaign groups reached eight hours at least once. Long elapsed sessions can include pauses. Duration alone cannot establish automation.
+
+The [rapid repetition screen](data-quality/index.html#review-flags) flagged 11 of 6,635 eligible public histories (0.166%) and nine of 5,907 eligible campaign groups (0.152%). It uses DQ09's three window sizes and criteria. Only histories with at least 10,000 reviews enter the rapid screen and the overall speed and rating distributions. Each history has equal weight. The public charts combine sparse neighbouring bins and withhold small campaign counts. No campaign identifiers, per-donor flags or raw reviews are exported. No new exclusions were applied.
+
+Run the following checks and local screen after DQ09 with the current inventory cache and a fresh output name. Review the aggregate `summary.json` before updating `docs/data-quality/patterns.json` and rebuilding the viewer with `scripts/publish_review_relations.py`. Keep `public-flags.json` local. Load it using **Inspect public training flags locally** in the [graph](data-quality/index.html#relations) or use the publisher's `--local-flags` option with a fresh output under `artifacts/data/`. Highlighting uses the 30-minute break and includes histories with no graph links. The original shared-history audit still covers all 10,000 public histories.
+
+```powershell
+.venv/Scripts/python.exe -B scripts/check_review_sessions.py
+.venv/Scripts/python.exe -B scripts/review_sessions.py --out dq10
 ```
 
 ## DQ06: review-level duplicates in the donations
