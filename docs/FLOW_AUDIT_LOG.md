@@ -514,3 +514,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM224 HANDOFF names runbook/logs/output paths; launcher records ticket) · 6 pushed: ok (main and sm224 0 ahead; report-only stray scan: 288841 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping GPU ticket)
 - notes: Filtered control second pass completed 8000/8000 users and 581,442,724 reviews; logged training time was 148.1 min. Filtered-input verification passed, and the launcher recorded exit 0.
+
+## 2026-12-14 05:47 — Filtered control extra pass (002626-sm224)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy training; throughput incidental) · 2 quiet: n/a · 3 expected: ok (45 min 12 s vs 60 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed SM224 HANDOFF names runbook, logs and output paths) · 6 pushed: ok (main and SM224 0 ahead; report-only stray scan: 288842 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping GPU ticket)
+- notes: Filtered control extra pass completed 5,500/5,500 scheduled users, 2,750 steps and 222,996,818 reviews in 2,705.3 s; exit 0. Filtered inputs verified; training throughput is incidental.
