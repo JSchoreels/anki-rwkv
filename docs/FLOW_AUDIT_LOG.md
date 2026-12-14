@@ -549,3 +549,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM224 HANDOFF names scoring log and outputs) · 6 pushed: ok (main and SM224 0 ahead; report-only stray scan: 288846 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows tickets 002629–002630 sequential with no overlap)
 - notes: Completed at 06:35:12 Brussels time; all 723 eligible users were scored. Training used filtered inputs and evaluation used the original inputs.
+
+## 2026-12-14 09:03 — Separate recall and grade gradients first pass (002631-sm224)
+- verdict: clean (0 violations)
+- 1 lane: ok (training; throughput incidental) · 2 quiet: n/a · 3 expected: ok (148 min 10 s vs 155 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed handoff names the launcher and output paths, and the training log records the ticket) · 6 pushed: ok (SM224 and main 0 ahead; report-only stray scan: 288847 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping GPU ticket)
+- notes: All 8,000 users and 581,442,724 filtered reviews were processed. All 22,063 updates matched the control on user order, offsets, review and label counts, seeds and learning rates. No accuracy verdict yet.
