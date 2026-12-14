@@ -528,3 +528,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM224 HANDOFF names scoring log and outputs; per-step log records ticket) · 6 pushed: ok (main and sm224 0 ahead; report-only stray scan: 288843 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows tickets 002627–002628 sequential with no overlap)
 - notes: Standard control scoring (002627-sm224) completed at 05:57:52 Brussels time with exit 0; all 723 eligible users were scored. The control used filtered training data and the original evaluation inputs. All 723 scores were finite and matched the reference users and label counts.
+
+## 2026-12-14 06:11 — Decisive control scoring (002628-sm224)
+- verdict: clean (0 violations)
+- 1 lane: ok (accuracy scoring; throughput incidental) · 2 quiet: n/a · 3 expected: ok (13 min 58 s vs 22 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed SM224 HANDOFF names runbook, scoring log and outputs; per-step log records ticket) · 6 pushed: ok (main and sm224 0 ahead; report-only stray scan: 288844 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queue history shows no overlapping GPU ticket)
+- notes: Decisive control scoring completed at 06:11:51 Brussels time. Training used filtered inputs and evaluation used the original inputs. All 761 eligible users in the 765-user pool had finite scores and matched reference counts. The launcher log and queue record both specify 22 minutes.
