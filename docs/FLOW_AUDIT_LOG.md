@@ -598,3 +598,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed SM224 handoff names the launcher, logs and outputs) · 6 pushed: ok (SM224 and main 0 ahead, report-only stray scan found 288851 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (002636 finished before 002637 started, final queued GPU step)
 - notes: All 723 eligible users had finite recall and grade scores. User IDs, review counts and label counts matched the pre-extra-pass control.
+
+## 2026-12-14 13:19 — Strict six-bit factor parity for Tiny (002638-sm225)
+- verdict: clean (0 flow violations, parity gate failed)
+- 1 lane: ok (accuracy check, throughput incidental) · 2 quiet: n/a · 3 expected: ok (12.8 s vs 20 min) · 4 exit: ok (1, strict check stopped the launcher)
+- 5 handoff: ok (committed Six-bit Tiny states handoff (SM225) names launcher, logs and outputs) · 6 pushed: ok (track and main 0 ahead, report-only stray scan found 288852 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
+- 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (previous ticket finished before launch, no successor queued)
+- notes: All three smoke rows were written. Instant log loss differed by 0.000027 (CPU 0.101344, GPU 0.101371), exceeding the 0.000010 tolerance. Full scoring never started. The launcher incorrectly labeled the stop as Separate recall and grade gradients (SM224).
