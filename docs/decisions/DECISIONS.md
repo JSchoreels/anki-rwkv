@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-14
 
+- **Agent** - [Public training anomaly checks (DQ09)](https://github.com/JSchoreels/anki-rwkv/blob/5c489f8f1e9dce17eab8d443da4e17637a490fb9/docs/DATA_QUALITY.md#december-14-review) covered 19 flagged intervals in 11 histories. CPU inspection is complete. Keep the fixed exclusion (DQ08) unchanged and await Jonathan’s decision before the next expensive training comparison.
+
 - **You** - Move human anomaly review (DQ09) to the week of 14 December. Complete CPU detection and human review of public training histories before the next expensive training comparison. Keep the fixed exclusion (DQ08) unchanged and January donation-only readiness (SM176) separate.
 
 - **Agent** - Hold [Six-bit Tiny states (SM225)](https://github.com/JSchoreels/anki-rwkv/blob/93ec2b331996736d7f4e1cbc6312925503be3f98/artifacts/small-model/sm225/sm225-result.md) after one CPU/GPU difference exceeded the strict limit. No quality verdict. January readiness (SM176) has a nominal margin of 921 donor groups. Eligibility and disjointness remain open. Human anomaly review (DQ09) tested on synthetic examples only.

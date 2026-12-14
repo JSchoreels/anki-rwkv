@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1214-05 - Keep the current training inputs pending human review (Agent)
+
+**Evidence.** The [public training screen (DQ09)](https://github.com/JSchoreels/anki-rwkv/blob/5c489f8f1e9dce17eab8d443da4e17637a490fb9/docs/DATA_QUALITY.md#december-14-review) is complete. Six synthetic tests passed. Across 8,000 public training histories, 19 merged intervals in 11 histories covered 2,304,187 distinct retained reviews (0.396% of the training input). All 19 were checked against the timestamped export. One history accounted for 90.2% of flagged reviews. The longest interval contained 1,856,738 retained reviews up to the existing cutoff, with three Again ratings and median answer spacing of 589 ms. The flag boundary does not identify an onset. Automation and any effect on model quality remain unproven.
+
+**Disposition.** CPU detection, inspection and timing checks are complete. Jonathan’s decision is still required before another expensive training comparison under the December priority (D-1214-04). Keep only the existing fixed training exclusion (DQ08). No additional exclusion, evaluation, training, donor access or change to January readiness (SM176). Keep per-history evidence local.
+
+**Next step.** Record Jonathan’s decision before clearing the hold. Any change to the exclusion requires explicit authorization and verified input lineage. An unchanged policy keeps all flagged retained reviews.
+
 ### D-1214-04 - Review public training anomalies this week (You)
 
 **Priority.** Jonathan moved human anomaly review (DQ09) forward from January to the week of 14 December. Complete CPU detection and human review of public training histories before the next expensive training comparison. This updates the timing in the original decision (D-1213-12) and supersedes the synthetic-only preparation schedule. January donation-only readiness (SM176) remains separate.
