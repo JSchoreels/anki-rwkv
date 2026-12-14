@@ -17,7 +17,7 @@ steps. GPU and training optimization tracks belong in
 | DQ06 | Review-level duplicates in the donated collections | Implemented 11-29 on request; applied to the inventory figure and the donations training data | [Detector](../scripts/review_dedup.py), [checks](../scripts/check_review_dedup.py), [section below](#dq06-review-level-duplicates-in-the-donations). 359 collections, 53,421,254 donor-union reviews: (a) 10,260 inherited copies across donors (99 donors give one up), (b) 9,385 near-duplicate rows (166 donors), (c) 7,060 whole-second copies (1 donor). 53,394,549 after review-level dedup (-0.05%). | Watch the counts as donations grow. Training impact unmeasured. The 10k dataset keeps its inherited reviews (DQ05 decision). |
 | DQ07 | Deleted cards' placeholder note IDs collide at scoring time | Measured 12-02 (SM194): no fix needed | The scorer stores IDs as int32 (`rwkv/data_processing.py:498-503` in the run tree `wt/sm189-run`); the placeholder note IDs of deleted cards overflow, so all of a user's deleted cards share one note stream when scored, while training kept int64 IDs and separate streams. About 17% of reviews belong to deleted cards. Recorded in `artifacts/small-model/sm192/design.md` point 5g (branch sm192). Precise mechanism (SM194): the placeholder note id is held in float64 and rounds in steps of 64, so deleted cards fall into note groups of up to 64, which the int32 cast then gives one shared code; training had the same collision. Scoring with separate codes: -0.0015% [-0.0034, +0.0006]; one note per deleted card: +0.031% (worse, never seen in training). | None: keep the scorer as is (it matches training); the fork cannot have the collision (every scored card has a real note, i64 ids). Revisit only if the training loader changes. |
 | DQ08 | [Fixed training exclusion](#dq08-fixed-training-exclusion) | Implemented for both pinned public exports on December 13 | [Decision](decisions/DECISIONS-full.md#d-1213-12---exclude-one-fixed-training-interval-and-flag-future-anomalies-for-review-you) and [CPU checks](../scripts/check_training_exclusion.py). Removed 500,000 reviews from one history. | Verify each new factory trainer and matched control against the filtered input before dispatch. Accuracy impact unknown. |
-| DQ09 | January anomaly detector | Planned for January readiness (SM176) | [Reported anomaly](https://github.com/JSchoreels/anki-rwkv/issues/10) and the [factory backlog](https://jschoreels.github.io/anki-rwkv/factory.html#sec-backlog). | Flag long runs of uniform ratings, rare lapses and short durations for human review. Keep other histories unchanged. |
+| DQ09 | Human anomaly review | Moved forward to December 14. CPU screen and timing checks complete. Human decision pending. | [Public screening evidence](#dq09-public-training-screen), [detector](../scripts/review_anomalies.py) and [checks](../scripts/check_review_anomalies.py). | Review the flagged intervals before the next expensive training comparison. Only the original fixed exclusion applies. January donation readiness stays separate. |
 
 DQ01 was originally recorded as F12 in `GPU_OPTIMIZATIONS.md` and moved here because it concerns data quality.
 
@@ -40,6 +40,35 @@ New full runs, accuracy tiers and cool-downs use the filtered training view when
 For a new isolated Tiny trainer, use `prepare_two_pass(protocol, decay)` on a fresh first-pass template in both arms. Derive pass two from that filtered first pass. Check each frozen protocol using `scripts/training_exclusion.py --protocol <path>` from the main checkout with absolute dataset paths. Point any separate extra-pass loader at the same filtered path before building features, even when it caps the history. Check cache keys, label bounds, effective workers' data paths, model lineage and budgets separately. Hold a launch if any path is unverified. Historical controls trained on the original reviews cannot serve as matched controls.
 
 The December 13 checks matched every retained value and the schema in both exports. All 29,933 other Parquet files per export shared the source file identity. A synthetic next-review test removed the labels crossing the cutoff. The in-memory Tiny template check changed one of 8,000 training rows. The nominal count fell to 581,442,738. After the existing 14-review trim on a different history, the schedule has 581,442,724 reviews per pass and 1,162,885,448 over both passes. These are preparation checks. No new model was trained to measure the effect.
+
+## DQ09 Public training screen
+
+On December 14, 2026, an exploratory CPU check found that the [reported pattern](https://github.com/JSchoreels/anki-rwkv/issues/10) extends well before the fixed training exclusion (DQ08). The **1,800,000 retained reviews immediately preceding the cutoff** included 1,799,928 Good and three Again ratings across 412 active days. Both public exports agree on the ratings and day offsets. Median recorded duration was 560 ms and the timestamped export gave a median 588 ms between successive answer timestamps. The last million retained reviews alone included 999,968 Good and zero Again ratings. The 1.8 million span is an inspection window, not an estimated onset. It accounts for 0.31% of a filtered full training pass. Neither automation nor an accuracy effect has been established.
+
+The screen used only the 8,000 public training histories in the original export after the fixed exclusion, in physical review order. It checked full windows every fifth of a window and included the final window. Each flag required at least 99.9% of one rating, at most 0.01% Again and more than half of all durations strictly positive and at most one second. These exploratory settings count a missing duration as no evidence of speed. Merge overlapping windows within a history and window size. The totals below overlap across sizes.
+
+| Reviews per window | Eligible histories | Histories flagged | Reviews covered by flags | Reviews in other histories |
+|---:|---:|---:|---:|---:|
+| 100,000 | 1,635 | 1 | 1,854,738 | 0 |
+| 50,000 | 2,951 | 2 | 2,018,187 | 53,449 |
+| 10,000 | 6,635 | 11 | 2,238,738 | 222,000 |
+
+### December 14 review
+
+Jonathan [brought this review forward](decisions/DECISIONS-full.md#d-1214-04---review-public-training-anomalies-this-week-you) ahead of the next expensive training comparison. The detector reproduced the exploratory counts. The union across window sizes contains 19 intervals in 11 histories, covering 2,304,187 distinct retained reviews (0.396% of the training input). The known history accounts for 2,078,738 of these reviews (90.2%). The other ten account for 225,449. The two exports matched on source index, rating and duration after aligning each interval by source index. The timing check uses consecutive differences in the [reconstructed answer timestamps](#verified-timestamp-semantics).
+
+- **Largest interval.** In the known history, the merged flag from original review 478,001 through 2,334,738 includes 1,856,738 retained reviews on 425 active days, with 1,856,664 Good and three Again ratings. Median answer spacing was 589 ms. The immediately preceding 10,000 reviews contain 6,028 Good and 3,972 Easy, zero Again and a similar median spacing of 587 ms. The boundary reflects a change in grade mix. It does not establish when the behaviour began.
+- **Very short or regular gaps.** In another history, two stretches totalling 24,000 reviews had 23,989 Hard ratings and median answer gaps of 88 and 95 ms. A separate 10,000-review stretch contained only Good ratings. Its 25th, 50th and 75th percentiles for answer gaps were 200, 200 and 201 ms. Inspect these alongside the large interval.
+- **Potential false positives.** In a 53,449-review flag, 46,758 durations were positive whole seconds and 2,274 answer gaps were nonpositive. Recording precision complicates the timing evidence. At 10,000 reviews the rating criteria alone would flag 59 histories. Requiring at least 90% of all durations to be positive and at most one second leaves seven. The flags depend on the threshold. Neither a uniform rating nor a short duration by itself proves automated reviewing.
+
+The report includes the grade and timing context for up to 10,000 reviews on each side of each flag. Keep the per-history report local. The screen reads only the pinned public training split after the fixed exclusion. It does not inspect held-out or donor histories, change any input, or establish a change in accuracy. Any new filtering requires Jonathan's decision. January donation readiness (SM176) is separate.
+
+Run the synthetic checks and generate a local review under a fresh folder name with the following commands. Omit `--timing` when only the original filtered export is available.
+
+```powershell
+.venv/Scripts/python.exe -B scripts/check_review_anomalies.py
+.venv/Scripts/python.exe -B scripts/review_anomalies.py --timing --out dq09-timing
+```
 
 ## DQ06: review-level duplicates in the donations
 
