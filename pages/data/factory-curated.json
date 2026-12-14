@@ -131,8 +131,8 @@
  },
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Keep the confirmed mixed-weight Tiny recipe. Investigate the six-bit numerical mismatch before any new scoring. Check January dataset readiness and test anomaly flags on synthetic examples.",
-  "monthly": "December · Check gains at deployed precision. Prepare separate January training and test groups and a detector that flags unusual review stretches for human review. Reassess the exploration stop on 28 December.",
+  "weekly": "First this week, review unusual stretches in public training histories (DQ09) before the next expensive training comparison. Keep the existing exclusion fixed. Six-bit Tiny scoring remains blocked on numerical agreement.",
+  "monthly": "December · Review public training anomalies now. Keep the January donation-only readiness check (SM176) separate. Check gains at deployed precision and reassess the exploration stop on 28 December.",
   "goals": [
    {
     "key": "accuracy", "name": "Prediction accuracy", "target": 40,
@@ -266,6 +266,7 @@
  ],
  "now_notes": [],
  "plan": [
+  {"id": "DQ09", "track": "data readiness", "kind": "cpu", "state": "planned", "since": "12-14T16:21", "what": "Human anomaly review (DQ09). Screen the 8,000 public training histories on CPU and inspect the strongest flags.", "when": "Week of 14 December · before the next expensive training comparison", "decides": "Which stretches warrant human review after checking timing, rating patterns and nearby activity? Keep the fixed exclusion (DQ08). Flags alone never remove reviews."},
   {"id": "SM206", "track": "big model", "kind": "gpu", "minutes": 45, "match": ["Does Big read the review type (SM206): "], "what": "Does Big read the review type (SM206): Small and Tiny zero the review-type input (learning, review, relearning, filtered); Big with session inputs (SM187) and Big Instant-Only with session inputs (SM188) still read it after each answer. Scores both with that input zeroed at evaluation only, vs their committed rows (716 users of the 732 set, REF)", "when": "Ran 20:28 to 21:05 Sun 12-06 (37 GPU minutes): Big relies heavily on it", "decides": "Report only: how much Big relies on the review type today. A small reliance would justify a Big cool-down with the input removed, so all sizes behave the same in every app", "state": "done", "started_at": "2026-12-06T20:28+01:00"},
   {"id": "SM223", "track": "accuracy", "kind": "gpu-train", "minutes": 505, "match": ["Mixed-weight Tiny confirmation (SM223): "], "what": "Mixed-weight Tiny confirmation (SM223). Repeat both cool-down passes with seed 2026 and the original recall-only extra pass.", "when": "13 December · 399.50 GPU minutes", "decides": "Both seeds passed all six checks. Review the pair for integration separately.", "state": "done", "started_at": "2026-12-13T17:05:27+01:00", "ended_at": "2026-12-13T23:45:23+01:00"},
   {"id": "ACC-REVISION", "track": "accuracy", "kind": "cpu", "state": "done", "what": "Surprising lapses (ACC-REVISION). Compare the previous Curve estimate at the actual delay with Instant just before the answer.", "when": "13 December · saved predictions", "decides": "Stop this correction. Curve LogLoss fell only 0.0071% against the grade and prior control and rose 0.1782% against the unmodified historical Curve.", "ended_at": "2026-12-13T17:45:58+01:00"},
@@ -3525,6 +3526,7 @@
   }
  ],
  "backlog": [
+  {"status": "next", "id": "DQ09", "track": "data readiness", "item": "Human anomaly review (DQ09)", "why": "Review rapid, nearly uniform ratings in public training histories this week. Check the boundaries and false positives before the next expensive training comparison. No automatic exclusions.", "since": "12-14T16:21"},
   {"status": "done", "id": "ACC-REVISION", "track": "accuracy", "item": "Surprising lapses (ACC-REVISION)", "why": "Stop the tested correction. On 50 users, historical Big Curve (SM187) changed by −0.0071% vs grade and prior probability (95% CI −0.0228% to +0.0063%). The 0.02% screen failed.", "since": "12-13T17:49"},
   {"status": "parked", "id": "ACC-RETRY", "track": "accuracy", "item": "Two weights for Tiny (ACC-RETRY)", "why": "Tiny remains untested. All saved pairs overlap confirmation. Tiny trained on the 100 alternative users. Revisit only with eligible independent T24 pairs. Keep 0.68 fixed.", "since": "12-13T17:49"},
   {"status": "done", "id": "SM223-REVIEW", "track": "accuracy", "item": "Mixed-weight Tiny integration review (SM222 and SM223)", "why": "Desk review complete. Keep seed 2026 with the existing two-head partner at 0.68 Instant-Only. Answer-time, calibration and integration checks remain open. No activation.", "since": "12-14T00:00"},
@@ -3542,7 +3544,6 @@
    "why": "The 14 December summary shows 7,921 groups with reviews, 921 above the 7,000 target. Require eligible disjoint groups after deduplication and exclusions before any training. Keep the 2,000 test donors sealed.",
    "since": "12-13T10:06"
   },
-  {"status": "next", "id": "DQ09", "track": "data readiness", "item": "January anomaly detector (DQ09)", "why": "Synthetic windows flagged concentrated rapid responses, merged overlaps and ignored missing durations. Set real thresholds in January for human review only. No automatic exclusion.", "since": "12-13T21:56"},
   {
    "status": "done",
    "id": "SM116",

@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1214-04 - Review public training anomalies this week (You)
+
+**Priority.** Jonathan moved human anomaly review (DQ09) forward from January to the week of 14 December. Complete CPU detection and human review of public training histories before the next expensive training comparison. This updates the timing in the original decision (D-1213-12) and supersedes the synthetic-only preparation schedule. January donation-only readiness (SM176) remains separate.
+
+**Reason.** The exploratory screen of 8,000 filtered public training histories flagged 1, 2 and 11 histories with windows of 100,000, 50,000 and 10,000 reviews respectively. The counts overlap. In the 1,800,000 retained reviews immediately before the existing cutoff, 1,799,928 ratings were Good and three were Again. This observation establishes neither the onset nor the cause of the pattern. Its impact on prediction quality is unknown.
+
+**Review.** Inspect the strongest stretches, pace, active days and surrounding activity. Check false positives, especially in shorter windows. Record the tested results and human disposition before the next expensive training comparison. The earlier synthetic examples alone do not complete this review. No GPU time, new training, evaluation or access to donor or private histories is authorized by this decision.
+
+**Limits and reversal.** Preserve only the fixed training exclusion (DQ08) covering the original 500,000 reviews in the verified interval. Keep the preceding 2,334,738 reviews and any later additions. A flag never removes a review. Any further exclusion requires a separate decision. Jonathan can change the priority without changing the training data.
+
 ### D-1214-03 - Hold six-bit scoring and prepare January checks (Agent)
 
 **Stop.** [Six-bit Tiny states (SM225)](https://github.com/JSchoreels/anki-rwkv/blob/93ec2b331996736d7f4e1cbc6312925503be3f98/artifacts/small-model/sm225/sm225-result.md) stopped after the first three matched CPU and GPU users. One Instant benchmark loss differed by 0.000027, above the strict 0.000010 limit. All 6,985 benchmark decisions matched. The GPU ticket took 12.8 seconds and charged 0.216 GPU minutes including overhead. Neither the full Instant-Only comparison nor the two-head ticket ran. No verdict on quality, no credit, no retry and no change to Tiny. A stale launcher stop label was corrected in the [launcher fix (f389ea82)](https://github.com/JSchoreels/anki-rwkv/commit/f389ea82aacf53b88e5a03b7251fcf3e2ee9529d). The original log is preserved.

@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-14T15:32:43+01:00",
- "updated": "2026-12-14 15:32",
- "material": "72c425b6f209e155",
+ "generated_at": "2026-12-14T16:22:46+01:00",
+ "updated": "2026-12-14 16:22",
+ "material": "235700b0338aafac",
  "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Keep the confirmed mixed-weight Tiny recipe. Investigate the six-bit numerical mismatch before any new scoring. Check January dataset readiness and test anomaly flags on synthetic examples.",
-  "monthly": "December · Check gains at deployed precision. Prepare separate January training and test groups and a detector that flags unusual review stretches for human review. Reassess the exploration stop on 28 December.",
+  "weekly": "First this week, review unusual stretches in public training histories (DQ09) before the next expensive training comparison. Keep the existing exclusion fixed. Six-bit Tiny scoring remains blocked on numerical agreement.",
+  "monthly": "December · Review public training anomalies now. Keep the January donation-only readiness check (SM176) separate. Check gains at deployed precision and reassess the exploration stop on 28 December.",
   "goals": [
    {
     "key": "accuracy",
@@ -1069,6 +1069,16 @@
   }
  ],
  "plan": [
+  {
+   "id": "DQ09",
+   "track": "data readiness",
+   "kind": "cpu",
+   "state": "planned",
+   "since": "12-14T16:21",
+   "what": "Human anomaly review (DQ09). Screen the 8,000 public training histories on CPU and inspect the strongest flags.",
+   "when": "Week of 14 December · before the next expensive training comparison",
+   "decides": "Which stretches warrant human review after checking timing, rating patterns and nearby activity? Keep the fixed exclusion (DQ08). Flags alone never remove reviews."
+  },
   {
    "id": "SM206",
    "track": "big model",
@@ -4447,6 +4457,14 @@
  },
  "backlog": [
   {
+   "status": "next",
+   "id": "DQ09",
+   "track": "data readiness",
+   "item": "Human anomaly review (DQ09)",
+   "why": "Review rapid, nearly uniform ratings in public training histories this week. Check the boundaries and false positives before the next expensive training comparison. No automatic exclusions.",
+   "since": "12-14T16:21"
+  },
+  {
    "status": "done",
    "id": "ACC-REVISION",
    "track": "accuracy",
@@ -4525,14 +4543,6 @@
    "item": "January donation-only training feasibility (SM176)",
    "why": "The 14 December summary shows 7,921 groups with reviews, 921 above the 7,000 target. Require eligible disjoint groups after deduplication and exclusions before any training. Keep the 2,000 test donors sealed.",
    "since": "12-13T10:06"
-  },
-  {
-   "status": "next",
-   "id": "DQ09",
-   "track": "data readiness",
-   "item": "January anomaly detector (DQ09)",
-   "why": "Synthetic windows flagged concentrated rapid responses, merged overlaps and ignored missing durations. Set real thresholds in January for human review only. No automatic exclusion.",
-   "since": "12-13T21:56"
   },
   {
    "status": "done",
