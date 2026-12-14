@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-14
 
+- **You** - Publish the aggregate [long-session comparison (DQ10)](https://jschoreels.github.io/anki-rwkv/docs/data-quality/#sessions) and [rapid rating flags](https://jschoreels.github.io/anki-rwkv/docs/data-quality/#review-flags). With five-minute breaks, 197 public histories and 221 campaign groups had a four-hour session. Keep individual flags local. The human decision (DQ09) remains pending.
+
 - **Agent** - [Public training anomaly checks (DQ09)](https://github.com/JSchoreels/anki-rwkv/blob/5c489f8f1e9dce17eab8d443da4e17637a490fb9/docs/DATA_QUALITY.md#december-14-review) covered 19 flagged intervals in 11 histories. CPU inspection is complete. Keep the fixed exclusion (DQ08) unchanged and await Jonathan’s decision before the next expensive training comparison.
 
 - **You** - Move human anomaly review (DQ09) to the week of 14 December. Complete CPU detection and human review of public training histories before the next expensive training comparison. Keep the fixed exclusion (DQ08) unchanged and January donation-only readiness (SM176) separate.

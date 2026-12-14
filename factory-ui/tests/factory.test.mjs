@@ -21,6 +21,21 @@ const { Filters, Tag, Text } = await vite.ssrLoadModule('/src/ui.tsx');
 const snapshot = parseSnapshot(readFileSync('../pages/data/factory.json', 'utf8'), entity => entity);
 const render = (page, data = snapshot) => renderToStaticMarkup(createElement(Dashboard, { page, data }));
 
+test('session and rapid-rating results link to the published charts on both pages', () => {
+  const charts = readFileSync('../docs/data-quality/index.html', 'utf8');
+  for (const [id, anchor] of [['DQ10', 'sessions'], ['DQ09-CPU', 'review-flags']]) {
+    const row = snapshot.results.find(r => r.id === id);
+    const href = 'docs/data-quality/#' + anchor;
+    assert.equal(row.link.href, href);
+    assert.ok(charts.includes('id="' + anchor + '"'));
+    assert.ok(resultSearchText(row).includes(row.link.text.toLowerCase()));
+    for (const [page, age] of [[overview, 1000], [archive, resultWindow + 1000]]) {
+      const results = [{ ...row, ended_at: new Date(Date.now() - age).toISOString() }];
+      assert.ok(render(page, { ...snapshot, results }).includes('href="' + href + '"'));
+    }
+  }
+});
+
 const models = [
   { id: 'SM187', size: 'Big', instant: 0.25, curve: 0.32 },
   { id: 'Big Instant', size: 'Big', instant: 0.245, curve: null },

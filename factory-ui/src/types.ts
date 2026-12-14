@@ -100,6 +100,7 @@ export interface Result extends Entry, ResultTime {
   curve_pct?: number;
   instant_pct?: number;
   takeaway?: string;
+  link?: { href: string; text: string };
   detail?: {
     verdict: string;
     table?: { head: string[]; rows: string[][] };

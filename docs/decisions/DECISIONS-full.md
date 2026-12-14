@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1214-06 - Compare long sessions and rapid ratings in the public and campaign data (You)
+
+**Request.** Jonathan asked for [session distributions](https://jschoreels.github.io/anki-rwkv/docs/data-quality/#sessions) and [review flags](https://jschoreels.github.io/anki-rwkv/docs/data-quality/#review-flags), including sessions of four hours or longer and a separate campaign comparison. Publish only aggregate evidence. Keep individual flags local.
+
+**Result.** [Long sessions and rapid ratings (DQ10)](https://github.com/JSchoreels/anki-rwkv/blob/f24e8f1eb14b558ca5194dd1532b07ba303c47f2/docs/DATA_QUALITY.md#dq10-long-sessions-and-campaign-checks) compared 8,000 public training histories after the fixed exclusion (DQ08) and 7,736 nonempty groups of campaign-only uploads before 13 December at 15:30 UTC. Deduplication was within campaign groups. Shared activity across groups was preserved. Using breaks of 30, 10 and 5 minutes, respectively, 3,427, 894 and 197 public histories reached four hours at least once. The corresponding campaign counts were 3,513, 905 and 221. With five-minute breaks, 6 public histories and 10 campaign groups reached four hours at least ten times. The rapid-rating criteria flagged 11 of 6,635 eligible public histories and 9 of 5,907 eligible campaign groups.
+
+**Interpretation.** Elapsed sessions can include pauses. Source processing and history lengths differ. These counts describe the samples and do not establish automation. The human decision (DQ09) is pending before another expensive training comparison. No new exclusion, training, evaluation or donor policy change. January donation readiness (SM176) remains separate.
+
+**Reversal.** Withdraw the charts and factory links without changing any source records or training inputs.
+
 ### D-1214-05 - Keep the current training inputs pending human review (Agent)
 
 **Evidence.** The [public training screen (DQ09)](https://github.com/JSchoreels/anki-rwkv/blob/5c489f8f1e9dce17eab8d443da4e17637a490fb9/docs/DATA_QUALITY.md#december-14-review) is complete. Six synthetic tests passed. Across 8,000 public training histories, 19 merged intervals in 11 histories covered 2,304,187 distinct retained reviews (0.396% of the training input). All 19 were checked against the timestamped export. One history accounted for 90.2% of flagged reviews. The longest interval contained 1,856,738 retained reviews up to the existing cutoff, with three Again ratings and median answer spacing of 589 ms. The flag boundary does not identify an onset. Automation and any effect on model quality remain unproven.

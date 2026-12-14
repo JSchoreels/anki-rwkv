@@ -33,7 +33,7 @@ export function resultSearchText(row: Result) {
   const { verdict, notes, table } = row.detail ?? {};
   return [
     row.id, row.name, row.track, row.eval, row.fork, row.takeaway === 'pending' ? 'Analysis pending' : row.takeaway,
-    verdict, ...(Array.isArray(notes) ? notes : [notes]), ...(table?.head ?? []), ...(table?.rows.flat() ?? []),
+    row.link?.text, verdict, ...(Array.isArray(notes) ? notes : [notes]), ...(table?.head ?? []), ...(table?.rows.flat() ?? []),
   ].join(' ').replace(/<\/?strong>/gi, '').toLowerCase();
 }
 

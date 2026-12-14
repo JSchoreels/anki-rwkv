@@ -73,6 +73,8 @@ function ResultCard({ row }: { row: Result }) {
       {row.inputs !== 'show-time' && <span className="tag" title="These inputs include the interval to the answer and differ from show-time inputs.">normal inputs</span>}
     </div>}
     {verdict && <div className="verdict">{verdict}</div>}
+    {row.link?.href?.startsWith('docs/') &&
+      <a className="section-link" href={row.link.href}>{row.link.text} →</a>}
     <details open={!verdict}>
       <summary>Evidence and evaluation</summary>
       {row.name !== title && <p>{row.name}</p>}
