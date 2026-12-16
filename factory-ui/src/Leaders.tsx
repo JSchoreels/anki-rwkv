@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { rankModels } from './data';
+import { ForkHistory, ForkStatus, forkStatus } from './ForkStatus';
 import type { Comparison, Head, Leaders, Pair, Size } from './types';
 
 const heads = ['instant', 'curve'] as const;
@@ -17,6 +18,7 @@ export function CurrentLeaders({ data }: { data?: Leaders }) {
   const best = (head: Head) => rows.reduce((a, b) => a[head].optional < b[head].optional ? a : b).size;
   const close = gap.ci[0] <= 0 && gap.ci[1] >= 0 && best('instant') !== 'Tiny';
   const base = 'https://github.com/JSchoreels/anki/blob/' + fork;
+  const family = rows.map(pair => ({ pair, status: forkStatus(pair, tinyWeights[1]) }));
   function model(pair: Pair, head: Head) {
     const id = pair.optional[head === 'curve' ? 0 : 1];
     const trial = id.toUpperCase().match(/^SM\d+/)?.[0];
@@ -30,21 +32,23 @@ export function CurrentLeaders({ data }: { data?: Leaders }) {
     </div>
     <p id="leader-note">{best('curve')} has the lowest Curve loss. {close
       ? 'Big and Small are too close to call on Instant.' : best('instant') + ' has the lowest Instant loss.'}</p>
-    <div className="leader-list" id="leader-list">{rows.map(pair =>
+    <div className="leader-list" id="leader-list">{family.map(({ pair, status }) =>
       <article className="leader" key={pair.size}>
         <h3>{pair.size} <span>{pair.format}</span></h3>
         <dl>
           <div><dt>Curve</dt><dd>{pair.curve.optional.toFixed(6)}<span>{model(pair, 'curve')}</span></dd></div>
           <div><dt>Instant{pair.size === 'Tiny' && ' blend'}</dt><dd>{pair.instant.optional.toFixed(6)}<span>{model(pair, 'instant')}</span></dd></div>
         </dl>
+        <ForkStatus status={status} />
       </article>
     )}</div>
     <details>
       <summary>Model selection, scoring and 95% confidence intervals</summary>
       <div id="leader-method">
-        <p>These are the latest integrated pairs. The <a href={base + '/qt/aqt/rwkv_model.py'}>Anki fork</a> still loads the earlier pairs by default. Tiny <a href={base + '/rslib/src/rwkv/runtime.rs'}>blends both predictions</a> with {Math.round(tinyWeights[1] * 100)}% weight on Instant-Only.</p>
+        <p>Default means the pair Anki loads for that size in two-model mode. Tiny <a href={base + '/rslib/src/rwkv/runtime.rs'}>blends both predictions</a> with {Math.round(tinyWeights[1] * 100)}% weight on Instant-Only.</p>
+        {family.map(({ pair, status }) => <ForkHistory key={pair.size} size={pair.size} status={status} />)}
         <p>The <a href="https://github.com/JSchoreels/anki-rwkv/blob/main/scripts/factory_leaders.py">benchmark</a> uses the same users and show-time inputs. Big uses reference int8 state and the corrected app curve. Small uses F6 and Tiny uses T24.</p>
-        <p>Changes from each Anki default, with 95% intervals from 2,000 paired user bootstrap samples</p>
+        <p>Changes from the <a href={base + '/qt/aqt/rwkv_model.py'}>earlier Anki defaults</a>, with 95% intervals from 2,000 paired user bootstrap samples</p>
         <ul>{rows.map(pair => <li key={pair.size}><b>{pair.size}</b> ({pair.default.join(' + ')}) · Curve {change(pair.curve)} · Instant {change(pair.instant)}</li>)}
           <li><b>Small vs Big</b> · Instant {change(gap)}</li>
         </ul>

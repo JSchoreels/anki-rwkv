@@ -57,6 +57,12 @@ try {
   for (const width of [1440, 390]) {
     frame.width = width;
     await visit('factory.html', width === 1440);
+    const cards = frame.contentDocument.querySelectorAll('#leaders .leader');
+    check(cards.length === 3, 'missing leader cards');
+    for (const card of cards) {
+      const status = card.querySelector('.fork-status');
+      check(status?.offsetHeight && status.scrollWidth <= status.clientWidth, 'hidden or clipped Anki fork status');
+    }
     find('#sec-backlog summary').click();
     find('.secnav [href="#sec-plan"]').click();
     await until(() => find('.secnav [aria-current]').hash === '#sec-plan', 'short last section');

@@ -18,6 +18,7 @@ const { Dashboard } = await vite.ssrLoadModule('/src/Page.tsx');
 const { overview } = await vite.ssrLoadModule('/src/OverviewPanels.tsx');
 const { archive } = await vite.ssrLoadModule('/src/ArchivePanels.tsx');
 const { Filters, Tag, Text } = await vite.ssrLoadModule('/src/ui.tsx');
+const { ForkStatus, forkStatus } = await vite.ssrLoadModule('/src/ForkStatus.tsx');
 const snapshot = parseSnapshot(readFileSync('../pages/data/factory.json', 'utf8'), entity => entity);
 const render = (page, data = snapshot) => renderToStaticMarkup(createElement(Dashboard, { page, data }));
 
@@ -165,6 +166,39 @@ test('the published shortlist has a baseline and a size winner for every ranked 
 
 const fromData = name => JSON.parse(readFileSync('../pages/data/' + name + '.json', 'utf8'));
 const staticPage = (component, props) => renderToStaticMarkup(createElement(component, props));
+
+test('each leader has verified fork status outside the scoring details', () => {
+  const { leaders } = snapshot;
+  const html = render(overview);
+  const cards = [...html.matchAll(/<article class="leader">(.*?)<\/article>/gs)];
+  assert.equal(cards.length, leaders.rows.length);
+  for (const [i, pair] of leaders.rows.entries()) {
+    const status = forkStatus(pair, leaders.tinyWeights[1]);
+    assert.ok(status, 'Verify the Anki fork release for ' + pair.size + ' in ForkStatus.tsx');
+    assert.ok(cards[i][1].includes(staticPage(ForkStatus, { status })));
+  }
+  assert.doesNotMatch(html, /still loads the earlier pairs|Changes from each Anki default/);
+  assert.match(html, /earlier Anki defaults/);
+});
+
+test('release labels require both exact model IDs and the Tiny blend', () => {
+  for (const pair of snapshot.leaders.rows) {
+    for (const i of [0, 1]) {
+      const changed = pair.optional.with(i, pair.optional[i] + '-new');
+      assert.equal(forkStatus({ ...pair, optional: changed }, snapshot.leaders.tinyWeights[1]), undefined);
+    }
+    if (pair.size === 'Tiny') assert.equal(forkStatus(pair, snapshot.leaders.tinyWeights[1] + .01), undefined);
+  }
+  const show = status => staticPage(ForkStatus, { status });
+  assert.match(show(undefined), /Version unverified/);
+  assert.match(show({ state: 'pending' }), /Not yet integrated/);
+  assert.match(show({ state: 'main', commit: 'abc123' }), /anki\/commit\/abc123.*Unreleased/);
+  const included = show({ state: 'released', included: 124 });
+  assert.match(included, /Included in .*anki\/releases\/tag\/26\.11b1%2Bfsrs7\.build\.124/);
+  assert.doesNotMatch(included, /Default/);
+  const activated = show({ state: 'released', included: 124, defaultSince: 125 });
+  assert.match(activated, /Default.*since .*anki\/releases\/tag\/26\.11b1%2Bfsrs7\.build\.125/);
+});
 
 test('every interactive URL has one source and one site menu entry', () => {
   const menu = JSON.parse(readFileSync('../pages/nav.json', 'utf8')).pages;

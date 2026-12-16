@@ -50,13 +50,15 @@ table.tk-table th, table.tk-table td { padding: 3px 14px 3px 0; white-space: nor
 
 #leaders a, .factory-links a { color: var(--accent); text-underline-offset: 3px; }
 .leader-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
-.leader { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+.leader { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 0; }
 .leader h3 { margin: 0 0 4px; font-size: 17px; display: flex; align-items: center; justify-content: space-between; }
 .leader h3 span { color: var(--muted); font-weight: normal; font-size: 12px; }
-.leader dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding-top: 6px; border-top: 1px solid var(--line); }
+.leader dl { display: grid; flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding-top: 6px; border-top: 1px solid var(--line); }
 .leader dl div + div { border-left: 1px solid var(--line); padding-left: 14px; }
 .leader dt, .leader dd span { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
 .leader dd { margin: 0; font-size: clamp(17px, 1.6vw, 22px); font-weight: 650; font-variant-numeric: tabular-nums; }
+.fork-status { display: flex; flex-wrap: wrap; gap: 2px 10px; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 7px; color: var(--muted); font-size: 13px; }
+.fork-default { color: var(--c-accepted); font-weight: 600; }
 #leader-note { margin: 0; font-size: 15px; }
 #leaders details { margin-top: 6px; font-size: 13px; }
 #leaders summary { cursor: pointer; color: var(--accent); }
