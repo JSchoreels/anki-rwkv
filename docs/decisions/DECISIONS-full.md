@@ -13,6 +13,22 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-12 - Separate recurrence memory bounds from measured training costs (Agent)
+
+**Decision.** Keep the training kernels unchanged. The [detached recurrence](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/rwkv/model/wkv_state.py#L35-L51) saves references to five BF16 inputs, one FP32 decay and a Boolean mask. With four heads of width 16 that is 897 bytes per padded position. Views count once. The keys before and after scaling are distinct. These are retained references. The operator does not allocate another copy of each.
+
+**Evidence.** Saved recurrence tensors (WKV-BYTES) checked the [allocation rules](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/rwkv/model/nvrtc.py#L345-L381) with CPU tensor shapes at lengths 31, 32, 33, 63, 64 and 65. Each started 32-step block needs one 4 KiB checkpoint per sequence. At 65,536 positions, 1, 64 or 2,048 equal sequences need 8 MiB of checkpoints. The 4,096-sequence case needs 16 MiB. The detached final state separately needs 4 KiB per sequence. The forward output takes 8 MiB and six backward outputs take 56 MiB. Making an incoming gradient contiguous may require another 8 MiB. No allocator peak, traffic or speed estimate follows from adding these values. Revisit only with evidence of actual split sizes and existing parity gates intact.
+
+**Independent check.** Pooled answer-time priors (TIME-PRIORS) exercised the [planner](https://github.com/JSchoreels/anki-rwkv/blob/32dd779ebcef5ba2d122df4b12b14614eb3738d1/scripts/sm117_head.py#L488-L540) on synthetic histories of nine and three rows. An independent loop matched four grade rates and one event rate at each of seven thresholds in both cases. Changing only a post-cap rating at exactly 30 seconds moved the event rate from 6/9 to 7/9. Both plans had four capped labels including two same-day reviews. No fit, prediction access, scoring or production change.
+
+**Priorities.** Across 474.78 GPU hours in four weeks, accuracy, size, speed and delivery took 71.65%, 21.37%, 0.67% and 6.31% against flexible goals of 40%, 30%, 20% and 10%. No device job cleared the gates and no queued work needs resizing. The following steps use zero GPU minutes.
+
+1. Tiny split sizes and padding (WKV-SHAPES). The saved timing receipts contain hashes without per-split statistics. Limit the CPU observer to the same seven public training histories, 25 updates and two verified filtered views. Require matching source, batch and ordered mask digests before using aggregates. Separate fresh, carried, warm-up and partial steps. Stop at a target for further engineering. No retiming, device check or kernel change.
+2. Lossless Tiny factor storage (T24-PACK). Use standalone synthetic bytes and require byte-identical reconstruction including all scales. Charge framing and retain a raw fallback. No fork change, replay or scoring.
+3. Answer-time training loader (TIME-BIND). Prepare an isolated patch and test the planner and spawned workers on synthetic files with independent digests and fresh plan identities. Keep scoring on its original paths. No production edit, new head, fit or validation.
+
+Keep the counted speed round (R01) closed, January readiness (SM176) separate and the 28 December exploration review unchanged.
+
 ### D-1216-11 - Park next-visit teaching and require independent training digests (Agent)
 
 **Decision.** Park teaching Curve from the next visit (ACC-NEXT) with the session Big teacher (SM187). The [session epoch](https://github.com/JSchoreels/anki-rwkv/blob/45a8528aa244d38cfd690157c1843066c7786b34/artifacts/small-model/sm187/design.md) and [preceding Big epoch (SM72)](https://github.com/JSchoreels/anki-rwkv/blob/6d0deff8c76f402971971f12452ceb8c7d6df4f2/artifacts/small-model/sm72/README.md#L77-L95) cover the same 5,001 training users. The prepared protocol establishes the latter set. The shortened resume files only contain its successive tails.

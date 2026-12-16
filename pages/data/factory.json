@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T16:29:52+01:00",
- "updated": "2026-12-16 16:29",
- "material": "47d5ee3fa65ad663",
+ "generated_at": "2026-12-16T17:33:44+01:00",
+ "updated": "2026-12-16 17:33",
+ "material": "93cd7aa2164a5648",
  "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Count memory held for the Tiny backward pass and check pooled answer-time priors on synthetic histories. Keep next-visit teaching parked pending complete teacher records.",
+  "weekly": "Measure actual sequence lengths and padding in the Tiny timing sample. Test lossless state storage on synthetic bytes and prepare the answer-time loader in isolation.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -20,21 +20,21 @@
     "name": "Smaller models",
     "target": 30,
     "metric": "Weight size, state bytes and replay cost",
-    "milestone": "Use 637, 925 and 1,501 bytes per paired Tiny card or note at ranks one, two and four. Keep six-bit scoring closed."
+    "milestone": "Compare complete records against 637, 925 and 1,501 bytes. Require exact byte reconstruction and a raw fallback. Keep six-bit scoring closed."
    },
    {
     "key": "speed",
     "name": "Training speed",
     "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "Separate saved tensors and temporary allocations in one Tiny recurrence call. Require long-sequence parity before any kernel change."
+    "milestone": "Use the existing timing sample to identify costly shapes and repeated padding. Require device parity before any training change."
    },
    {
     "key": "delivery",
     "name": "Confirmation and delivery",
     "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "Synthetic worker checks passed with pinned export digests. Check pooled priors and require production bindings before a fit."
+    "milestone": "Pooled priors matched synthetic controls. Check the combined planner and workers on synthetic files before any fit."
    }
   ],
   "windows": [
@@ -1070,22 +1070,51 @@
  ],
  "plan": [
   {
-   "id": "WKV-BYTES",
+   "id": "WKV-SHAPES",
    "track": "speed",
    "kind": "cpu",
    "state": "planned",
+   "what": "Tiny split sizes and padding (WKV-SHAPES).",
+   "when": "December · CPU preparation",
+   "decides": "Recover split lengths and repeated reads in the existing 25-update timing sample. Require matching training batch and mask hashes. No model run."
+  },
+  {
+   "id": "T24-PACK",
+   "track": "size",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Lossless Tiny factor storage (T24-PACK).",
+   "when": "Independent CPU fallback",
+   "decides": "Check whether synthetic eight-bit states can be stored in fewer bytes and reconstructed exactly. Include all framing and retain a raw fallback."
+  },
+  {
+   "id": "TIME-BIND",
+   "track": "delivery",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Answer-time training loader (TIME-BIND).",
+   "when": "Independent CPU fallback",
+   "decides": "Prepare an isolated patch for the planner and workers. Test stale input rejection and unchanged scoring paths on synthetic files before considering integration."
+  },
+  {
+   "id": "WKV-BYTES",
+   "track": "speed",
+   "kind": "cpu",
+   "state": "done",
    "what": "Saved recurrence tensors (WKV-BYTES).",
-   "when": "December · CPU review",
-   "decides": "Count retained and temporary buffers for one Tiny recurrence call at checkpoint boundaries. Separate aliases and avoid inferring peak memory or speed."
+   "when": "16 December · CPU checks",
+   "decides": "Checkpoint storage doubled from 8 to 16 MiB when one long sequence was replaced by 4,096 sequences of length 16 in a CPU shape calculation.",
+   "ended_at": "2026-12-16T17:29:06+01:00"
   },
   {
    "id": "TIME-PRIORS",
    "track": "delivery",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Pooled answer-time priors (TIME-PRIORS).",
-   "when": "Independent CPU fallback",
-   "decides": "Check how the planner pools two unequal synthetic histories. Verify threshold boundaries and uncapped priors independently of capped label counts."
+   "when": "16 December · CPU checks",
+   "decides": "All 35 pooled rates matched an independent calculation in both cases. Changing a rating beyond the cap changed the 30-second event rate from 6/9 to 7/9.",
+   "ended_at": "2026-12-16T17:29:51+01:00"
   },
   {
    "id": "TIME-PINS",
@@ -4681,19 +4710,43 @@
  },
  "backlog": [
   {
-   "id": "WKV-BYTES",
+   "id": "WKV-SHAPES",
    "track": "speed",
    "status": "next",
+   "item": "Tiny split sizes and padding (WKV-SHAPES)",
+   "why": "Recover split lengths and repeated reads in the existing 25-update timing sample. Require matching training batch and mask hashes. No model run.",
+   "since": "12-16T17:33"
+  },
+  {
+   "id": "T24-PACK",
+   "track": "size",
+   "status": "next",
+   "item": "Lossless Tiny factor storage (T24-PACK)",
+   "why": "Check whether synthetic eight-bit states can be stored in fewer bytes and reconstructed exactly. Include all framing and retain a raw fallback.",
+   "since": "12-16T17:33"
+  },
+  {
+   "id": "TIME-BIND",
+   "track": "delivery",
+   "status": "next",
+   "item": "Answer-time training loader (TIME-BIND)",
+   "why": "Prepare an isolated patch for the planner and workers. Test stale input rejection and unchanged scoring paths on synthetic files before considering integration.",
+   "since": "12-16T17:33"
+  },
+  {
+   "id": "WKV-BYTES",
+   "track": "speed",
+   "status": "done",
    "item": "Saved recurrence tensors (WKV-BYTES)",
-   "why": "Count retained and temporary buffers for one Tiny recurrence call at checkpoint boundaries. Separate aliases and avoid inferring peak memory or speed.",
+   "why": "Checkpoint storage doubled from 8 to 16 MiB when one long sequence was replaced by 4,096 sequences of length 16 in a CPU shape calculation.",
    "since": "12-16T16:29"
   },
   {
    "id": "TIME-PRIORS",
    "track": "delivery",
-   "status": "next",
+   "status": "done",
    "item": "Pooled answer-time priors (TIME-PRIORS)",
-   "why": "Check how the planner pools two unequal synthetic histories. Verify threshold boundaries and uncapped priors independently of capped label counts.",
+   "why": "All 35 pooled rates matched an independent calculation in both cases. Changing a rating beyond the cap changed the 30-second event rate from 6/9 to 7/9.",
    "since": "12-16T16:29"
   },
   {
@@ -5455,6 +5508,81 @@
   }
  ],
  "results": [
+  {
+   "id": "TIME-PRIORS",
+   "track": "delivery",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T17:29:51+01:00",
+   "name": "Pooled answer-time priors (TIME-PRIORS)",
+   "eval": "Two unequal synthetic histories and seven time thresholds",
+   "takeaway": "All 35 pooled rates matched an independent calculation in both cases. Changing a rating beyond the cap changed the 30-second event rate from 6/9 to 7/9.",
+   "detail": {
+    "verdict": "The training plan kept four labels, including two same-day reviews. The pooled baseline used nine labels from the full histories.",
+    "notes": [
+     "The fixture covered a missing grade, exact time boundaries, first reviews and an untimed review. No fit or scoring."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/d3a2a497e01732e138367d05e4a85eff99c80de7/docs/GPU_OPTIMIZATIONS.md",
+    "text": "Read the calculation and checks"
+   }
+  },
+  {
+   "id": "WKV-BYTES",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T17:29:06+01:00",
+   "name": "Saved recurrence tensors (WKV-BYTES)",
+   "eval": "Single Tiny recurrence call at 65,536 padded positions",
+   "takeaway": "Checkpoint storage doubled from 8 to 16 MiB when one long sequence was replaced by 4,096 sequences of length 16 in a CPU shape calculation.",
+   "detail": {
+    "verdict": "Find out how often short splits occur before changing the training kernel. The calculation measures neither peak GPU memory nor speed.",
+    "table": {
+     "head": [
+      "Sequences × length",
+      "Checkpoint storage",
+      "Final state",
+      "Saved input references"
+     ],
+     "rows": [
+      [
+       "1 × 65,536",
+       "8 MiB",
+       "4 KiB",
+       "56.0625 MiB"
+      ],
+      [
+       "64 × 1,024",
+       "8 MiB",
+       "256 KiB",
+       "56.0625 MiB"
+      ],
+      [
+       "2,048 × 32",
+       "8 MiB",
+       "8 MiB",
+       "56.0625 MiB"
+      ],
+      [
+       "4,096 × 16",
+       "16 MiB",
+       "16 MiB",
+       "56.0625 MiB"
+      ]
+     ]
+    },
+    "notes": [
+     "Each sequence requires one 4 KiB checkpoint per started block of 32 steps. A separate final state takes 4 KiB per sequence.",
+     "The backward pass references existing inputs and a Boolean mask. Its six gradient outputs take 56 MiB across these shapes. The forward output takes 8 MiB. Buffer lifetimes may overlap."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/d3a2a497e01732e138367d05e4a85eff99c80de7/docs/GPU_OPTIMIZATIONS.md",
+    "text": "Read the calculation and checks"
+   }
+  },
   {
    "id": "TIME-PINS",
    "track": "delivery",
