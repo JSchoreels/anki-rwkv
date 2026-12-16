@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-16T23:26:48+01:00",
- "updated": "2026-12-16 23:26",
- "material": "b7ca68fd970a8aec",
- "summary": "idle",
+ "generated_at": "2026-12-16T23:31:30+01:00",
+ "updated": "2026-12-16 23:31",
+ "material": "5948f321adbc9bec",
+ "summary": "running 002659",
  "roadmap": {
   "reviewed": "2026-12-14",
   "weekly": "Thursday 17 December first priority: stabilize scheduling and Ascending R while preserving live recall accuracy. Aim for a late-afternoon release-readiness recommendation.",
@@ -837,7 +837,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Small scheduling at the answer boundary (SM230). Preserve live recall and stabilize the queue.",
+   "id": "SM230, ticket 002659",
+   "kind": "gpu-score",
+   "decides": "Thursday 17 December first priority. Compare a past-only estimator, the current answer-boundary score and prior Small. Measure Ascending R, calibration, stability and inference cost. Aim for a late-afternoon recommendation.",
+   "why": "",
+   "job": "Small scheduling at the answer boundary (SM230): public paired forecasts and Ascending R on fixed pools",
+   "linked": true,
+   "track": "accuracy",
+   "ticket": "002659-sm230",
+   "started": "23:31",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~23:37"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -1077,7 +1093,11 @@
    "what": "Small scheduling at the answer boundary (SM230). Preserve live recall and stabilize the queue.",
    "when": "17 December · first priority, 15 GPU minutes maximum",
    "decides": "Thursday 17 December first priority. Compare a past-only estimator, the current answer-boundary score and prior Small. Measure Ascending R, calibration, stability and inference cost. Aim for a late-afternoon recommendation.",
-   "state": "planned"
+   "state": "running",
+   "started": "23:31",
+   "ticket": "002659-sm230",
+   "started_at": "2026-12-16T23:31:07+01:00",
+   "ends_at": "2026-12-16T23:37:07+01:00"
   },
   {
    "id": "SM229-PREFIX",
