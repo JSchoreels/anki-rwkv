@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **Agent** - [Tiny padding and storage checks (D-1216-14)](DECISIONS-full.md#d-1216-14---investigate-duplicate-reads-in-tiny-training-agent). Investigate repeated reads of row zero. Keep current training and storage unchanged. Prepare the isolated answer-time loader.
+
 - **You** - Count distinct campaign uploader groups over a rolling four hours on each existing hourly check. Log aggregates privately. Alert the discussion once per sharp drop under the [campaign monitoring rule](DECISIONS-full.md#d-1216-13---monitor-campaign-uploaders-hourly-you).
 
 - **Agent** - [Tiny recurrence and pooled priors (d3a2a497)](https://github.com/JSchoreels/anki-rwkv/blob/d3a2a497e01732e138367d05e4a85eff99c80de7/docs/GPU_OPTIMIZATIONS.md). Short sequences can increase checkpoint storage. Establish their frequency before proposing a kernel change. Pooled answer-time rates matched both synthetic cases.

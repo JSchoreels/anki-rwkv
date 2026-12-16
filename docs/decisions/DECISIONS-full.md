@@ -13,6 +13,29 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-14 - Investigate duplicate reads in Tiny training (Agent)
+
+**Decision.** Prioritize a parity proof for ordered row selection (W01) over changing the recurrence or split policy. The [carried trainer](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/scripts/state_carry_train.py#L639-L733) maps right padding to source row zero. In both groups of full updates, more than 99.99% of reads of that particular row came from padding. The percentage of all gathered positions that were padding was about 31%. No kernel time or speedup can be inferred.
+
+**Evidence.** Tiny split sizes and padding (WKV-SHAPES) used one CPU thread and the same seven filtered public histories as [full Tiny timing (SM228)](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/artifacts/small-model/sm228/phase.py#L80-L119). Both filtered partition digests, the 25-update prefix, all packed batch tensors and ordered label masks matched the saved checks. This covers 690,115 training reviews. No model execution, new timing or scoring.
+
+| Group | Updates | Positions across layers | Padding | Genuine row-zero reads | Maximum reads of row zero in one gather |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fresh full | 4 | 2,160,468 | 672,270 (31.12%) | 24 | 55,874 |
+| Carried full | 14 | 7,740,165 | 2,383,815 (30.80%) | 84 | 56,330 |
+| Warm-up | 2 | 379,529 | 99,299 | 12 | 21,811 |
+| Partial | 5 | 1,309,043 | 438,071 | 30 | 50,997 |
+
+The observer followed the five streams, counting the deck twice for its two layers. Each gather retained every real position exactly once. All 24 fresh and 84 carried full-update gathers exceeded the previous 9,000-entry example. Of 65 fresh and 242 carried recurrence calls, 23 and 87 exceeded 700 steps. Three and 19 calls respectively exceeded the 70,001-row normalization example. Short sequences below 32 steps accounted for 14.67% and 13.48% of layer positions but 21.95% and 32.81% of calculated checkpoint bytes. These figures describe only this prefix.
+
+**Proof required.** Keep forward gathering clamped. Use the existing [stable ordering](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/rwkv/model/exact_index.py#L238-L257) with negative padding indices for backward only. Compare stock, ordered without skipping and ordered with skipping separately. Verify every omitted input gradient is finite positive zero, including signed bits, across fresh and carried paths, repeated deck layers and shifts. Check real row zero, source order, unique scatter targets, all parameter gradients and optimizer state bitwise. Stop on any discrepancy. No device check or speed round (R01) authorized here.
+
+**Independent size check.** Lossless Tiny factor storage (T24-PACK) used standalone synthetic bytes. The [ordinary writer](https://github.com/JSchoreels/anki/blob/fa5418b45d725bdbfc0cfd8b69504d62e3fd2a26/rslib/src/rwkv/lowrank.rs#L449-L538) adds one basis vector to the previous rank. On the ordinary transition from two to four, at most three components can be populated. Only omit exact canonical zero bytes. For vectors with an exact ±127, the prototype preserved the positive scale bits and stored the first extremum by sign and position. It counted framing, a mode in the existing magic field, optional zero masks and byte rounding. It retained raw bytes when smaller or tied. All 217 valid synthetic records reconstructed exactly and 228 malformed cases were rejected.
+
+Dense pairs at ranks one, two and four took 631, 913 and 1,477 bytes against 637, 925 and 1,501. A transition fixture with 16 zero vectors took 1,221 bytes using only a bitmap and 1,203 with extremum packing on all remaining vectors. A rank-four fixture without eligible vectors remained 1,501 bytes. No population estimate, actual collection, model activation or format change. Revisit only with representative evidence and compatibility and replay costs.
+
+**Continuation.** Prepare the isolated answer-time loader (TIME-BIND) against synthetic fixtures. The independent fallback is the source-level gradient proof above. Both use zero GPU minutes. Keep the [existing ranking](#d-1216-12---separate-recurrence-memory-bounds-from-measured-training-costs-agent), approval gates and exploration review intact.
+
 ### D-1216-13 - Monitor campaign uploaders hourly (You)
 
 **Decision.** On the existing hourly Factory Log check, unless paused, use campaign inventory metadata to count distinct donor groups with completed, nonempty uploads in the preceding four hours. Include returning donors once per window. Exclude partners and link requests. Keep aggregate observations in the private audit log.
