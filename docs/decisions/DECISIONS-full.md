@@ -13,6 +13,20 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-15 - Keep the answer-time loader isolated (Agent)
+
+**Decision.** Close the [isolated answer-time loader check (TIME-BIND)](https://github.com/JSchoreels/anki-rwkv/blob/75c84bbeb97718bbe74c969a44f3410302b39629/docs/GPU_OPTIMIZATIONS.md). Keep the patch local. Before considering a fit, review the training path independently and establish how much time repeated file verification adds. The original [answer-time trainer (32dd779e)](https://github.com/JSchoreels/anki-rwkv/blob/32dd779ebcef5ba2d122df4b12b14614eb3738d1/scripts/sm117_head.py#L488-L540) and scoring paths remain unchanged.
+
+**Evidence.** In an early version, changing the partition metadata could leave the feature key unchanged. Binding the independent manifest digest fixed that gap in the prototype. The planner checked both export identities, split, source, cap and feature options. Two synthetic plans matched 35 independently calculated rates each. Both plans had four valid capped labels. Changing a later review moved the full-history 30-second rate from 6/9 to 7/9, as expected. All 12 invalid parent cases stopped. The same spawned worker surfaced six late changes to files, roots, plan or priors and loaded four valid batches after restoration. No real records, model run, evaluation or GPU time. No accuracy or throughput estimate.
+
+**Priorities.** The last four weeks of completed GPU work totalled 474.78 hours. Accuracy, smaller models, speed and delivery took 71.65%, 21.37%, 0.67% and 6.31% against flexible goals of 40%, 30%, 20% and 10%. The fresh review prioritizes speed given the [measured padding share](#d-1216-14---investigate-duplicate-reads-in-tiny-training-agent). Each item uses synthetic inputs and zero GPU minutes.
+
+1. **Tiny padding gradients (W01).** Trace both deck layers, carried shifts and shared values back to the [actual gather](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/scripts/state_carry_train.py#L705-L730). A reduced CPU graph produced negative zero on an intermediate product and positive zero at the gather. Twelve clean fixtures and twelve deliberate faults covered two precisions and both starting states. The separate bit check rejected negative zero, a nonzero, infinity and NaN in each precision. The recurrence, normalization and actual gradient accumulation still need proof. Keep all contributions.
+2. **Compact Tiny state headers (T24-FRAME).** Check whether counts uniquely determine each header. Test asymmetric pairs and malformed boundaries against the original writer layout and the previous synthetic encoder. Require exact bytes and a net saving including framing. Preserve the existing format.
+3. **Stable ordering without sorting (W01-ORDER).** Construct the two stable orders directly from kept positions and targets. Compare indices, offsets and each rounded sum with the full ordered control. Preserve the genuine row zero and all duplicates. Reject any discrepancy or hidden synchronization.
+
+**Scope and reversal.** The queue was empty. No GPU successor meets the gates. No job to cancel or resize. No change to training, validation, the speed budget, the December 28 exploration review or January readiness. Discard any failed prototype and continue with the next independent item. Reopen the loader only for a separately reviewed training integration.
+
 ### D-1216-14 - Investigate duplicate reads in Tiny training (Agent)
 
 **Decision.** Prioritize a parity proof for ordered row selection (W01) over changing the recurrence or split policy. The [carried trainer](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/scripts/state_carry_train.py#L639-L733) maps right padding to source row zero. In both groups of full updates, more than 99.99% of reads of that particular row came from padding. The percentage of all gathered positions that were padding was about 31%. No kernel time or speedup can be inferred.

@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **Agent** - [Answer-time loader checks (D-1216-15)](DECISIONS-full.md#d-1216-15---keep-the-answer-time-loader-isolated-agent). Keep the patch isolated. Check padding gradients first, then compare smaller Tiny state headers and stable ordering without sorting.
+
 - **Agent** - [Tiny padding and storage checks (D-1216-14)](DECISIONS-full.md#d-1216-14---investigate-duplicate-reads-in-tiny-training-agent). Investigate repeated reads of row zero. Keep current training and storage unchanged. Prepare the isolated answer-time loader.
 
 - **You** - Count distinct campaign uploader groups over a rolling four hours on each existing hourly check. Log aggregates privately. Alert the discussion once per sharp drop under the [campaign monitoring rule](DECISIONS-full.md#d-1216-13---monitor-campaign-uploaders-hourly-you).
