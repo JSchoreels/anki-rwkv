@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T23:32:06+01:00",
- "updated": "2026-12-16 23:32",
- "material": "f4258f318ba2770e",
- "summary": "idle, finished 002659",
+ "generated_at": "2026-12-16T23:37:59+01:00",
+ "updated": "2026-12-16 23:37",
+ "material": "fc560571d75eb953",
+ "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Thursday 17 December first priority: stabilize scheduling and Ascending R while preserving live recall accuracy. Aim for a late-afternoon release-readiness recommendation.",
+  "weekly": "Thursday 17 December first priority: assess stable scheduling and Ascending R. Check the cost of a second state, queue invalidation and a prospective head for a late-afternoon recommendation.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -13,7 +13,7 @@
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Compare past-only Small scheduling with a frozen answer-boundary score and prior Small. Check ranking, calibration, runtime and queue stability before a release decision."
+    "milestone": "Neither estimator beat prior Small on the three-history screen. Check whether a separate head can use existing pre-query state without future information."
    },
    {
     "key": "size",
@@ -1070,17 +1070,41 @@
  ],
  "plan": [
   {
+   "id": "SM230-STATE",
+   "track": "delivery",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Prior Small fallback cost (SM230-STATE).",
+   "when": "17 December · readiness checks",
+   "decides": "Verify prior weight and loader support. Estimate the additional state, rebuild and query cost while preserving current live prediction."
+  },
+  {
+   "id": "SM230-ORDER",
+   "track": "delivery",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Frozen eligibility and Ascending R (SM230-ORDER).",
+   "when": "17 December · readiness checks",
+   "decides": "Check stable membership and order, including ties, restart and invalidation on a changed answer, candidate set or day."
+  },
+  {
+   "id": "SM230-HEAD",
+   "track": "accuracy",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Prospective head feasibility (SM230-HEAD).",
+   "when": "17 December · readiness checks",
+   "decides": "Identify reusable pre-query inputs, operation count and training-only provenance. No fit."
+  },
+  {
    "id": "SM230",
    "track": "accuracy",
    "kind": "gpu-score",
    "minutes": 6,
    "what": "Small scheduling at the answer boundary (SM230). Preserve live recall and stabilize the queue.",
-   "when": "17 December · first priority, 15 GPU minutes maximum",
-   "decides": "Thursday 17 December first priority. Compare a past-only estimator, the current answer-boundary score and prior Small. Measure Ascending R, calibration, stability and inference cost. Aim for a late-afternoon recommendation.",
+   "when": "16 December · 30.1 seconds",
+   "decides": "Prior Small scored 0.161797 scheduling LogLoss, ahead of the past-gap mixture at 0.162851 and the frozen current model at 0.163285. Hold both new estimates.",
    "state": "done",
-   "ended": "23:31",
-   "exit": 0,
-   "started": "23:31",
    "started_at": "2026-12-16T23:31:07+01:00",
    "ended_at": "2026-12-16T23:31:37+01:00"
   },
@@ -4869,11 +4893,35 @@
  },
  "backlog": [
   {
-   "id": "SM230",
+   "id": "SM230-STATE",
+   "track": "delivery",
+   "status": "next",
+   "item": "Prior Small fallback cost (SM230-STATE)",
+   "why": "Verify prior weight and loader support. Estimate the additional state, rebuild and query cost while preserving current live prediction.",
+   "since": "12-16T23:37"
+  },
+  {
+   "id": "SM230-ORDER",
+   "track": "delivery",
+   "status": "next",
+   "item": "Frozen eligibility and Ascending R (SM230-ORDER)",
+   "why": "Check stable membership and order, including ties, restart and invalidation on a changed answer, candidate set or day.",
+   "since": "12-16T23:37"
+  },
+  {
+   "id": "SM230-HEAD",
    "track": "accuracy",
    "status": "next",
+   "item": "Prospective head feasibility (SM230-HEAD)",
+   "why": "Identify reusable pre-query inputs, operation count and training-only provenance. No fit.",
+   "since": "12-16T23:37"
+  },
+  {
+   "id": "SM230",
+   "track": "accuracy",
+   "status": "done",
    "item": "Small scheduling at the answer boundary (SM230)",
-   "why": "Thursday 17 December first priority. Compare a past-only estimator, the current answer-boundary score and prior Small. Measure Ascending R, calibration, stability and inference cost. Aim for a late-afternoon recommendation.",
+   "why": "Prior Small scored 0.161797 scheduling LogLoss, ahead of the past-gap mixture at 0.162851 and the frozen current model at 0.163285. Hold both new estimates.",
    "since": "12-16T23:23"
   },
   {
@@ -5787,6 +5835,62 @@
   }
  ],
  "results": [
+  {
+   "id": "SM230",
+   "track": "accuracy",
+   "kind": "gpu",
+   "date": "12-16",
+   "started_at": "2026-12-16T23:31:07+01:00",
+   "ended_at": "2026-12-16T23:31:37+01:00",
+   "gpu_minutes": 0.502,
+   "name": "Small scheduling at the answer boundary (SM230)",
+   "eval": "6,203 matched outcomes in three public histories and 384 prefix candidates",
+   "takeaway": "Prior Small scored 0.161797 scheduling LogLoss, ahead of the past-gap mixture at 0.162851 and the frozen current model at 0.163285. Hold both new estimates.",
+   "detail": {
+    "verdict": "No release recommendation. Investigate the prior model’s state cost and a separate scheduling head.",
+    "table": {
+     "head": [
+      "Scheduling estimate",
+      "LogLoss",
+      "Mean AUC",
+      "Calibration error",
+      "Replay seconds"
+     ],
+     "rows": [
+      [
+       "Prior Small",
+       "0.161797",
+       "0.91622",
+       "0.00409",
+       "0.113"
+      ],
+      [
+       "Frozen current Small",
+       "0.163285",
+       "0.91410",
+       "0.00400",
+       "0.273"
+      ],
+      [
+       "Past-gap mixture",
+       "0.162851",
+       "0.91489",
+       "0.00505",
+       "1.345"
+      ]
+     ]
+    },
+    "notes": [
+     "Both paired intervals include zero. One history supplied 855 of 921 lapses. Stock live predictions stayed identical. There was no positive live gain to express as a retained fraction.",
+     "Moving the gap caused eight crossings on six cards and one reopening at ten seconds. No first eligible card changed in 14 comparable transitions. Reranking a fixed set still reversed 153 pairs.",
+     "Three fixed pools of 128 known cards. Offline GPU replay times exclude preparation. Native latency, other sizes and retention under a changed schedule remain untested."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/4414680a8ac2fbf4c16444d65b374fe07623e7c2/artifacts/small-model/sm230/result.md",
+    "text": "Read the paired accuracy and ranking report"
+   }
+  },
   {
    "id": "SM229-ELIGIBILITY",
    "track": "accuracy",

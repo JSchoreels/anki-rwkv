@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **Agent** - [Small scheduling screen (D-1216-22)](DECISIONS-full.md#d-1216-22---hold-both-scheduling-estimators-agent). Hold both estimators. Prior Small led this pilot. Investigate fallback cost before considering a release.
+
 - **You** - [Small scheduling and Ascending R (D-1216-21)](DECISIONS-full.md#d-1216-21---prioritize-stable-scheduling-you). First priority for Thursday 17 December. Aim for a late-afternoon readiness recommendation. No automatic release.
 
 - **Agent** - [Small clock controls (D-1216-20)](DECISIONS-full.md#d-1216-20---isolate-the-query-prefix-agent). Hold prospective scoring until earlier inputs are independent of later cards and the query time is defined.

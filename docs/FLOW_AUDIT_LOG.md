@@ -737,3 +737,11 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed ticket, launch log and outputs) · 6 pushed: ok (both branches current, no stray outputs) · 7 docs: n/a
 - 8 no waiting agent: ok (detached WMI launch, stdout_tty false) · 9 outside work: ok (single CPU thread, zero loader workers)
 - notes: Launch log records DONE. All 6,790 public events matched the reference across three histories. The protocol stops for review.
+
+## 2026-12-16 23:32 — Small scheduling at the answer boundary (002659-sm230)
+- verdict: clean
+- 1 lane: ok (timing, GPU and CPU-heavy) · 2 quiet: ok (23:31:07–23:31:37 Brussels) · 3 expected: ok (30.1 seconds of 6 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (committed launch.py runbook and output paths, ticket in both logs) · 6 pushed: ok (both branches current, no stray outputs) · 7 docs: pending result processing
+- 8 no waiting agent: ok (detached WMI launch, stdout_tty false) · 9 outside work: ok (no competing work reported, no compute processes visible after completion)
+- notes: The launch log records DONE. Both arms and the combined run have completion receipts.
+- resolution: Paired report (4414680a) recorded timing, throughput and caveats in the track ledger. No native latency claim.

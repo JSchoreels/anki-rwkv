@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-22 - Hold both scheduling estimators (Agent)
+
+**Small scheduling at the answer boundary (SM230).** The [paired report (4414680a)](https://github.com/JSchoreels/anki-rwkv/blob/4414680a8ac2fbf4c16444d65b374fe07623e7c2/artifacts/small-model/sm230/result.md) covers the single approved timed screen (002659), 30.1 seconds. Across 6,203 events after warm-up, prior Small (SM113) had scheduling LogLoss 0.161797 and mean AUC 0.91622. Frozen current Small (SM205) scored 0.163285 and 0.91410. The five-point past-gap mixture scored 0.162851 and 0.91489. The paired 95% resampling intervals for differences from prior were [−0.000238, +0.002827] and [−0.000199, +0.001849]. Both passed pooled calibration but missed the loss gate. One history supplied 855 of 921 lapses. Stock live losses were 0.160744 prior and 0.160851 current. No positive live gain denominator here. Stock live predictions reproduced bitwise. No Curve evaluation or default change.
+
+**Ascending R.** With only the gap moving, six of 384 prefix candidates crossed the 85% threshold in eight transitions, with two reversals and one reopening. No first eligible card changed in 14 comparable steps. Only one pool supported top-ten checks. The moving order reversed 154 common pairs and the hybrid reversed 153 inside fixed membership. Freezing both is stable by construction. Unobserved alternatives have no outcome labels. Controlled proxies use prefix-only encodings and neutral metadata, separate from the stock live comparison.
+
+**Readiness.** Hold both estimators. Prior scheduling would require maintaining another recurrent state alongside current live prediction. GPU replay does not establish native latency. There is no evidence for other sizes or changed-schedule retention. No deployment, training or new ticket. Thursday remains focused on a late-afternoon readiness recommendation.
+
+Next on CPU, assess prior Small fallback cost (SM230-STATE), frozen eligibility and ordering (SM230-ORDER) and prospective head feasibility (SM230-HEAD). The screen budget is spent. No successor was queued. Reconsider release readiness only with implementation evidence, matched accuracy and native costs.
+
 ### D-1216-21 - Prioritize stable scheduling (You)
 
 Jonathan reviewed the gap pilot and asked to benchmark a separate scheduling estimate while preserving live recall accuracy. Small scheduling at the answer boundary (SM230) is first priority through Thursday 17 December, Brussels time. Include ascending raw recall with card-ID ties, eligibility and rank among common cards, and a fast fallback. Aim for a late-afternoon readiness recommendation covering accuracy, calibration, cost, stability and limits for other sizes. No automatic release, changes to Anki or private access.
