@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-16T03:54:29+01:00",
- "updated": "2026-12-16 03:54",
- "material": "51b6e36c76da1bda",
- "summary": "idle, finished 002642",
+ "generated_at": "2026-12-16T03:55:05+01:00",
+ "updated": "2026-12-16 03:55",
+ "material": "62825770b3e5d042",
+ "summary": "running 002643",
  "roadmap": {
   "reviewed": "2026-12-14",
   "weekly": "Compare the two Tiny recipes on the revised training inputs. Keep independent CPU work moving whenever one task needs a decision.",
@@ -837,7 +837,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Filtered Tiny recipe comparison (SM226). Train a four-grade control and a mixed-loss candidate on identical revised inputs.",
+   "id": "SM226, ticket 002643",
+   "kind": "gpu-train",
+   "decides": "Does keeping 20% grade weight improve Instant on its own and in the fixed pair while preserving grade accuracy?",
+   "why": "",
+   "job": "Filtered Tiny recipe comparison (SM226): train sm226-stock-p2",
+   "linked": true,
+   "track": "accuracy",
+   "ticket": "002643-sm226",
+   "started": "03:54",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~06:29"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -1077,9 +1093,11 @@
    "what": "Filtered Tiny recipe comparison (SM226). Train a four-grade control and a mixed-loss candidate on identical revised inputs.",
    "when": "16 December · 850 GPU minutes estimated, 1,000 maximum",
    "decides": "Does keeping 20% grade weight improve Instant on its own and in the fixed pair while preserving grade accuracy?",
-   "state": "partial",
-   "ended": "03:54",
-   "ended_at": "2026-12-16T03:54:08+01:00"
+   "state": "running",
+   "started": "03:54",
+   "ticket": "002643-sm226",
+   "started_at": "2026-12-16T01:25:23+01:00",
+   "ends_at": "2026-12-16T15:35:23+01:00"
   },
   {
    "id": "PAIR-PREP",
