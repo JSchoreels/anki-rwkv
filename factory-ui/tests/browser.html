@@ -41,7 +41,19 @@ async function visit(file, retry = false) {
       'heading outside viewport ' + link.hash);
   }
 }
+// Anki and FSRS Helper parse the HTTP response without executing page scripts.
+async function campaignRequest(file) {
+  const res = await fetch('/anki-rwkv/' + file);
+  check(res.ok, 'missing ' + file);
+  const raw = new DOMParser().parseFromString(await res.text(), 'text/html');
+  const urls = [...raw.querySelectorAll('a[href]')].map(a => a.getAttribute('href'))
+    .filter(url => /^https:\/\/www\.dropbox\.com\/request\/[A-Za-z0-9]+\/?$/.test(url));
+  check(urls.length === 1, file + ' must contain one Dropbox request link before JavaScript runs');
+  return urls[0];
+}
 try {
+  const request = await campaignRequest('donations.html');
+  check(request === await campaignRequest('donate.html'), 'campaign and donation guide disagree');
   for (const width of [1440, 390]) {
     frame.width = width;
     await visit('factory.html', width === 1440);
@@ -94,6 +106,8 @@ try {
     await until(() => find('#t-curve').ariaPressed === 'true', 'prediction switch');
     await visit('donations.html');
     check(find('#goals [role=progressbar]') && find('#sec-donate a[href="donate.html"]'), 'donation milestones or guide');
+    check(find('#sec-donate a[href^="https://www.dropbox.com/request/"]')?.href === request,
+      'rendered campaign request differs from the client link');
     if (find('#hist-svg')) {
       const zoom = find('#hist-zoom button:nth-child(2)');
       zoom.click();

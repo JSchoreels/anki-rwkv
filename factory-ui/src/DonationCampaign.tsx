@@ -117,7 +117,9 @@ function Card({ id, title, value, children }: { id?: string; title: string; valu
     <div className="v" id={id}>{value}</div>{children && <div className="s">{children}</div>}</div>;
 }
 
-function Summary({ stats, history }: Awaited<ReturnType<typeof readCampaign>>) {
+type CampaignProps = { requestUrl?: string };
+
+function Summary({ stats, history, requestUrl }: Awaited<ReturnType<typeof readCampaign>> & CampaignProps) {
   const { donations: a, dataset: ds, goals: g, dataset_goals: dataset } = stats;
   const rate = pace(stats, history[0]);
   const removed = Math.max(0, a.reviews_raw_sum - Math.min(a.reviews_after_review_dedup ?? a.reviews_unique, a.reviews_unique));
@@ -125,7 +127,7 @@ function Summary({ stats, history }: Awaited<ReturnType<typeof readCampaign>>) {
     { id: 'sec-donate', label: 'Donate', content: <>
           <div className="panel-head"><h2>Donate your review history</h2></div>
     <p>The campaign collects review history only, never card text. Your review history can be used to train models we publish under the MIT License. How to donate, what is shared, the optional public dataset checkbox, withdrawing and the contact are on the donation page.</p>
-    <p><a className="btn" href="donate.html">How to donate</a> <a className="btn" href="https://www.dropbox.com/request/hfrfyf6vnsapkxnfpobe" target="_blank" rel="noopener">Upload to the Dropbox file request</a></p>
+    <p><a className="btn" href="donate.html">How to donate</a> {requestUrl && <a className="btn" href={requestUrl} target="_blank" rel="noopener">Upload to the Dropbox file request</a>}</p>
     <p className="muted"><b>Changed your mind?</b> DM <b>@SoundJona</b> on Discord to have something removed. More on the <a href="donate.html#contact">donation page</a>.</p>
     <p className="muted">Building an Anki client? See the <a href="donations-integration.html">client integration spec</a>.</p>
     </> },
@@ -168,10 +170,10 @@ function Summary({ stats, history }: Awaited<ReturnType<typeof readCampaign>>) {
       <Card title="Without review history" value={fmt(a.collections_without_review_history)}/>
       <Card title="Reviews from" value={a.first_review.slice(0,4)+'–'+a.last_review.slice(0,4)}/>
     </section>
-    <p className="muted" id="updated">Updated {new Date(stats.inventory_run || stats.generated).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}.</p>
+    <p className="muted" id="updated">Donations counted through {new Date(stats.inventory_run || stats.generated).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}. Totals update after at least five new donors.</p>
   </>} />;
 }
 
-export function DonationCampaign() {
-  return <Load read={readCampaign} label="donation totals">{data => <Summary {...data}/>}</Load>;
+export function DonationCampaign({ requestUrl }: CampaignProps) {
+  return <Load read={readCampaign} label="donation totals">{data => <Summary {...data} requestUrl={requestUrl}/>}</Load>;
 }
