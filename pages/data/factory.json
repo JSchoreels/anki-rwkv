@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-16T23:37:59+01:00",
- "updated": "2026-12-16 23:37",
- "material": "fc560571d75eb953",
- "summary": "idle",
+ "generated_at": "2026-12-16T23:49:45+01:00",
+ "updated": "2026-12-16 23:49",
+ "material": "ca063b1a60673ede",
+ "summary": "running 002660",
  "roadmap": {
   "reviewed": "2026-12-14",
   "weekly": "Thursday 17 December first priority: assess stable scheduling and Ascending R. Check the cost of a second state, queue invalidation and a prospective head for a late-afternoon recommendation.",
@@ -13,7 +13,7 @@
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Neither estimator beat prior Small on the three-history screen. Check whether a separate head can use existing pre-query state without future information."
+    "milestone": "Compare prior and current Small with both states at six bits on up to 723 standard public histories. Keep live prediction and answer-boundary scheduling separate."
    },
    {
     "key": "size",
@@ -837,7 +837,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Matched six-bit Small scheduling (SM231). One overnight public comparison, up to 723 histories.",
+   "id": "SM231, ticket 002660",
+   "kind": "gpu-score",
+   "decides": "Compare the same six-bit state format across both Small generations. Check accuracy, calibration, ranking and eligibility on the public cohort before Thursday’s recommendation.",
+   "why": "",
+   "job": "Matched six-bit Small scheduling (SM231): standard public cohort, matched F6 and Ascending R",
+   "linked": true,
+   "track": "accuracy",
+   "ticket": "002660-sm231",
+   "started": "23:49",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~05:49"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -1069,6 +1085,20 @@
   }
  ],
  "plan": [
+  {
+   "id": "SM231",
+   "track": "accuracy",
+   "kind": "gpu-score",
+   "minutes": 360,
+   "what": "Matched six-bit Small scheduling (SM231). One overnight public comparison, up to 723 histories.",
+   "when": "16–17 December · maximum eight GPU hours",
+   "decides": "Compare the same six-bit state format across both Small generations. Check accuracy, calibration, ranking and eligibility on the public cohort before Thursday’s recommendation.",
+   "state": "running",
+   "started": "23:49",
+   "ticket": "002660-sm231",
+   "started_at": "2026-12-16T23:49:20+01:00",
+   "ends_at": "2026-12-17T05:49:20+01:00"
+  },
   {
    "id": "SM230-STATE",
    "track": "delivery",
@@ -4892,6 +4922,14 @@
   "label": "Breaks: no GPU work 20:00&ndash;01:00 (from 10-30; tonight from 21:04; Sunday from 16:00). Jobs that would run into a break wait for 01:00"
  },
  "backlog": [
+  {
+   "id": "SM231",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Matched six-bit Small scheduling (SM231)",
+   "why": "Compare the same six-bit state format across both Small generations. Check accuracy, calibration, ranking and eligibility on the public cohort before Thursday’s recommendation.",
+   "since": "12-16T23:44"
+  },
   {
    "id": "SM230-STATE",
    "track": "delivery",
