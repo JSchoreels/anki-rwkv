@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-16T14:55:45+01:00",
- "updated": "2026-12-16 14:55",
- "material": "41419f8bc0da1030",
- "summary": "idle",
+ "generated_at": "2026-12-16T14:57:32+01:00",
+ "updated": "2026-12-16 14:57",
+ "material": "d36226920a8aa8bb",
+ "summary": "idle, finished 002657",
  "roadmap": {
   "reviewed": "2026-12-14",
   "weekly": "Measure time inside full Tiny updates. Test whether ordered training masks detect label swaps that counts miss. Keep eight-bit factors in use.",
@@ -45,7 +45,7 @@
     "seconds": {
      "accuracy": 1224649,
      "size": 365212,
-     "speed": 11513,
+     "speed": 11537,
      "delivery": 107821,
      "unassigned": 0
     }
@@ -57,7 +57,7 @@
     "seconds": {
      "accuracy": 93505,
      "size": 17,
-     "speed": 0,
+     "speed": 24,
      "delivery": 0,
      "unassigned": 0
     }
@@ -81,7 +81,7 @@
     "seconds": {
      "accuracy": 829336,
      "size": 74212,
-     "speed": 11513,
+     "speed": 11537,
      "delivery": 67655,
      "unassigned": 0
     }
@@ -1008,6 +1008,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002657-sm228",
+   "id": "SM228",
+   "what": "Full Tiny update timing (SM228): 25 mixed training updates without evaluation",
+   "outcome": "",
+   "ended": "14:57",
+   "date": "12-16",
+   "exit": 0,
+   "ran": "0:00:24"
+  },
+  {
    "ticket": "002656-sm227",
    "id": "SM227",
    "what": "Synthetic six-bit arithmetic (SM227): frozen matrix and recurrence checks",
@@ -1056,16 +1066,6 @@
    "date": "12-16",
    "exit": 0,
    "ran": "0:09:55"
-  },
-  {
-   "ticket": "002651-sm226",
-   "id": "SM226",
-   "what": "Filtered Tiny recipe comparison (SM226): train sm226-mixx (extra pass: SM197&#x27;s Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026)",
-   "outcome": "",
-   "ended": "13:38",
-   "date": "12-16",
-   "exit": 0,
-   "ran": "0:45:27"
   }
  ],
  "plan": [
@@ -1077,7 +1077,12 @@
    "what": "Full Tiny update timing (SM228). Measure seven intervals across 25 mixed updates.",
    "when": "16 December · 2 GPU minutes estimated, 5 maximum",
    "decides": "Find the largest interval in fresh and carried full chunks. Require identical training updates before interpreting times.",
-   "state": "planned"
+   "state": "done",
+   "ended": "14:57",
+   "exit": 0,
+   "started": "14:57",
+   "started_at": "2026-12-16T14:57:07+01:00",
+   "ended_at": "2026-12-16T14:57:31+01:00"
   },
   {
    "id": "STEP-PHASES",
