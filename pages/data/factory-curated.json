@@ -131,7 +131,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Check which backward kernels could work for long Tiny histories. Verify answer-time paths in workers and test row ordering with synthetic inputs.",
+  "weekly": "Account for card and note storage in the eight-bit Tiny pair. Trace teacher eligibility from training records. Keep the current kernels and scoring paths.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -143,19 +143,19 @@
    {
     "key": "size", "name": "Smaller models", "target": 30,
     "metric": "Weight size, state bytes and replay cost",
-    "milestone": "Keep eight-bit Tiny states in use. Require a demonstrated fix before reconsidering six-bit scoring.",
+    "milestone": "Measure framing and payload bytes in the two Tiny members across the rank change. Keep six-bit scoring closed.",
     "owners": ["sm129", "sm130", "sm131", "sm134", "sm135", "sm136", "sm137", "sm141", "sm144", "sm145", "sm146", "sm148", "sm149", "sm149b", "sm150", "sm152", "sm158", "sm171", "sm180", "sm190", "sm199", "sm225", "sm227"]
    },
    {
     "key": "speed", "name": "Training speed", "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "Backward took about 68% of full-step time. Check kernel eligibility and ordering before a new speed proposal.",
+    "milestone": "Require long carried-state and gradient parity before proposing kernel changes. No further timing is scheduled.",
     "owners": ["speed0093", "speed0094", "sm228"]
    },
    {
     "key": "delivery", "name": "Confirmation and delivery", "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "Test worker failures before any answer-time fit. Keep scoring on original data and verify calibration and paired loading before integration.",
+    "milestone": "Synthetic session alignment passed. Require verified production bindings before any fit, followed by calibration and paired loading checks.",
     "owners": ["sm138", "sm139", "sm164", "sm186", "best-rescore", "rc-next-family", "sm200", "export-instant-lo", "sm214", "sm219"]
    }
   ]
@@ -266,9 +266,12 @@
  ],
  "now_notes": [],
  "plan": [
-  {"id": "W05", "track": "speed", "kind": "cpu", "state": "planned", "what": "Tiny backward path (W05). Map the active training code to earlier exact kernels and check shape coverage.", "when": "CPU only · December", "decides": "Are long carried shapes covered by prior parity checks?"},
-  {"id": "TIME-WORKER", "track": "delivery", "kind": "cpu", "state": "planned", "what": "Answer-time worker guard (TIME-WORKER). Reject stale training paths before a worker can skip a failed example.", "when": "CPU only · December", "decides": "Require worker errors to reach the parent and keep scoring on its original path."},
-  {"id": "ROW-ORDER", "track": "speed", "kind": "cpu", "state": "planned", "what": "Carried row order (ROW-ORDER). Exercise padding, repeated sources, multiple splits and a partial tail on synthetic inputs.", "when": "CPU only · December", "decides": "Require stable order, unique kept destinations and detection of a swapped duplicate."},
+  {"id": "T24-SIZE", "track": "size", "kind": "cpu", "state": "planned", "what": "Paired Tiny state accounting (T24-SIZE). Trace both eight-bit members at one, two, 15 and 16 answers.", "when": "CPU only · December", "decides": "How much storage comes from framing and which bytes are needed to replay each model?"},
+  {"id": "TEACHER-LINEAGE", "track": "accuracy", "kind": "cpu", "state": "planned", "what": "Teacher eligibility (TEACHER-LINEAGE). Trace existing training metadata for the next-visit proposal (ACC-NEXT).", "when": "Independent CPU fallback", "decides": "Is there an independent training-only subset? No predictions or fit."},
+  {"id": "TIME-FEATURE", "track": "delivery", "kind": "cpu", "state": "done", "ended_at": "2026-12-16T15:15:16+01:00", "what": "Answer-time session features (TIME-FEATURE). Check actual preprocessing on mock inputs.", "when": "16 December · synthetic files", "decides": "All 36 synthetic session values matched after timestamp rows were permuted. Planning and loading agreed on two capped labels and four full-history labels. Three bad inputs failed in the worker."},
+  {"id": "W05", "track": "speed", "kind": "cpu", "state": "done", "what": "Tiny backward path (W05). Map the active training code to earlier exact kernels and check shape coverage.", "when": "16 December · CPU only", "decides": "Keep the current Tiny kernels. Earlier carried training tests used 2,048 reviews per chunk. The current 32,768-review chunks can exceed the shapes checked for the alternatives. No speed gain was measured.", "ended_at": "2026-12-16T15:08:18+01:00"},
+  {"id": "TIME-WORKER", "track": "delivery", "kind": "cpu", "state": "done", "what": "Answer-time worker guard (TIME-WORKER). Reject stale training paths before a worker can skip a failed example.", "when": "16 December · CPU only", "decides": "Six invalid bindings failed before feature access. A forced feature error reached the parent. The valid case preserved five rows and two labels. This adapter has only been tested on synthetic files.", "ended_at": "2026-12-16T15:09:09+01:00"},
+  {"id": "ROW-ORDER", "track": "speed", "kind": "cpu", "state": "done", "what": "Carried row order (ROW-ORDER). Exercise padding, repeated sources, multiple splits and a partial tail on synthetic inputs.", "when": "16 December · CPU only", "decides": "CPU row ordering matched an independent loop up to 72,000 padded positions. Both a swapped duplicate and a repeated kept destination were detected. Device gradient rounding remains untested.", "ended_at": "2026-12-16T15:09:37+01:00"},
   {"id": "SM228", "track": "speed", "kind": "gpu-train", "minutes": 2, "match": ["Full Tiny update timing (SM228): "], "what": "Full Tiny update timing (SM228). Measure seven intervals across 25 mixed updates.", "when": "16 December · 24.7 seconds", "decides": "Backward took 68.21% of full-step time at the start of a history and 68.03% when carrying state. Investigate backward first.", "state": "done", "started_at": "2026-12-16T14:57:07+01:00", "ended_at": "2026-12-16T14:57:31+01:00"},
   {"id": "STEP-PHASES", "track": "speed", "kind": "cpu", "state": "done", "what": "Time inside full Tiny steps (STEP-PHASES).", "when": "16 December · two CPU processes", "decides": "All 25 input batches and both ordered masks match byte for byte. Historical training saved counts only.", "ended_at": "2026-12-16T14:55:33+01:00"},
   {"id": "MASK-PROOF", "track": "accuracy", "kind": "cpu", "state": "done", "what": "Ordered training masks (MASK-PROOF).", "when": "16 December · synthetic CPU check", "decides": "The hash detected both a count-preserving swap and reordered chunks. It stayed stable across seven restart points and both grade weights.", "ended_at": "2026-12-16T15:01:04+01:00"},
@@ -3541,8 +3544,10 @@
   }
  ],
  "backlog": [
-  {"id": "TIME-WORKER", "track": "delivery", "status": "next", "item": "Answer-time worker guard (TIME-WORKER)", "why": "Reject stale training paths before a worker can skip a failed example. Require worker errors to reach the parent and keep scoring on its original path.", "since": "12-16T15:02"},
-  {"id": "ROW-ORDER", "track": "speed", "status": "next", "item": "Carried row order (ROW-ORDER)", "why": "Exercise padding, repeated sources, multiple splits and a partial tail on synthetic inputs. Require stable order, unique kept destinations and detection of a swapped duplicate.", "since": "12-16T15:02"},
+  {"id": "T24-SIZE", "track": "size", "status": "next", "item": "Paired Tiny state accounting (T24-SIZE)", "why": "Separate factors, shifts and record overhead at the rank switch. Check both card and note storage.", "since": "12-16T15:14"},
+  {"id": "TIME-FEATURE", "track": "delivery", "status": "done", "item": "Answer-time session features (TIME-FEATURE)", "why": "All 36 synthetic session values matched after timestamp rows were permuted. Planning and loading agreed on two capped labels and four full-history labels. Three bad inputs failed in the worker.", "since": "12-16T15:14"},
+  {"id": "TIME-WORKER", "track": "delivery", "status": "done", "item": "Answer-time worker guard (TIME-WORKER)", "why": "Six invalid bindings failed before feature access. A forced feature error reached the parent. The valid case preserved five rows and two labels. This adapter has only been tested on synthetic files.", "since": "12-16T15:02"},
+  {"id": "ROW-ORDER", "track": "speed", "status": "done", "item": "Carried row order (ROW-ORDER)", "why": "CPU row ordering matched an independent loop up to 72,000 padded positions. Both a swapped duplicate and a repeated kept destination were detected. Device gradient rounding remains untested.", "since": "12-16T15:02"},
   {"id": "SM228", "track": "speed", "status": "done", "item": "Full Tiny update timing (SM228)", "why": "Backward took 68.21% of full-step time at the start of a history and 68.03% when carrying state. Investigate backward first.", "since": "12-16T14:55"},
   {"id": "STEP-PHASES", "track": "speed", "item": "Time inside full Tiny steps (STEP-PHASES)", "status": "done", "why": "All 25 input batches and both ordered masks match byte for byte. Historical training saved counts only.", "since": "12-16T14:46"},
   {"id": "MASK-PROOF", "track": "accuracy", "item": "Ordered training masks (MASK-PROOF)", "status": "done", "why": "The hash detected both a count-preserving swap and reordered chunks. It stayed stable across seven restart points and both grade weights.", "since": "12-16T14:46"},
@@ -3559,7 +3564,7 @@
   {"status": "parked", "id": "SM225", "track": "size", "item": "Six-bit Tiny states (SM225)", "why": "The strict Instant limit still holds. Synthetic arithmetic (SM227) found no remedy. Reopen only after a demonstrated fix.", "since": "12-14T13:19"},
   {"status": "done", "id": "ACC-SPLIT", "track": "accuracy", "item": "Separate recall and grade gradients (SM224)", "why": "Stop the split update. Conditional grade loss rose 0.6660% and fixed-pair Instant loss rose 0.1219%. No second seed.", "since": "12-14T00:00"},
   {"status": "done", "id": "DQ08", "track": "data readiness", "item": "Verify the fixed training exclusion at launch (DQ08)", "why": "Both revised exports retain the first 478,000 original reviews. Verify fresh targets, schedules and worker paths for every new arm. Keep evaluation unchanged.", "since": "12-16T01:20"},
-  {"status": "idea", "id": "ACC-NEXT", "track": "accuracy", "item": "Teach Curve from the next visit (ACC-NEXT)", "why": "Proposal only. First establish whether a teacher that never saw the users is calibrated across delays. Keep future information out of model inputs.", "since": "12-13T17:40"},
+  {"status": "idea", "id": "ACC-NEXT", "track": "accuracy", "item": "Teach Curve from the next visit (ACC-NEXT)", "why": "Proposal only. Trace the full teacher ancestry and training-only split metadata before assessing eligibility. Stop if lineage is missing or no independent users remain.", "since": "12-13T17:40"},
   {"status": "done", "id": "SM223", "track": "accuracy", "item": "Mixed-weight Tiny confirmation (SM223)", "why": "The fixed T24 pair reduced Instant LogLoss by 0.1036%. Both grade costs stayed within their limits.", "since": "12-13T23:45"},
   {"status": "done", "id": "SM222", "track": "accuracy", "item": "Mixed-weight Tiny Instant-Only (SM222)", "why": "Confirmed with a second seed. Keep the frozen-head fallback parked.", "since": "12-13T16:53"},
   {
@@ -3851,7 +3856,7 @@
    "track": "small model",
    "since": "11-01T10:45"
   },
-  {"status": "next", "item": "Tiny backward path (W05)", "id": "W05", "why": "Five saved configurations use standard row selection, normalization and stateful recurrence. Check long carried shapes and ordering before considering other kernels.", "track": "speed"},
+  {"status": "done", "item": "Tiny backward path (W05)", "id": "W05", "why": "Keep the current Tiny kernels. Earlier carried training tests used 2,048 reviews per chunk. The current 32,768-review chunks can exceed the shapes checked for the alternatives. No speed gain was measured.", "track": "speed"},
   {
    "status": "idea",
    "item": "More parallel windows at long lengths (8,192 &times; 8)",
@@ -4124,6 +4129,10 @@
   "s-w64kd-gate-ctx2048c-dec8-1ep/w8+s8"
  ],
  "results": [
+  {"id": "TIME-FEATURE", "track": "delivery", "kind": "cpu", "date": "12-16", "ended_at": "2026-12-16T15:15:16+01:00", "name": "Answer-time session features (TIME-FEATURE)", "eval": "Six synthetic reviews through the session feature code in a spawned worker", "takeaway": "All 36 synthetic session values matched after timestamp rows were permuted. Planning and loading agreed on two capped labels and four full-history labels. Three bad inputs failed in the worker. No fit or production change."},
+  {"id": "ROW-ORDER", "track": "speed", "kind": "cpu", "date": "12-16", "ended_at": "2026-12-16T15:09:37+01:00", "name": "Carried row order (ROW-ORDER)", "eval": "Four synthetic layouts across two streams", "takeaway": "CPU row ordering matched an independent loop up to 72,000 padded positions. Both a swapped duplicate and a repeated kept destination were detected. Device gradient rounding remains untested.", "link": {"href": "https://github.com/JSchoreels/anki-rwkv/blob/44ada2189ae8c67d015ccc373839ec2df885d2ec/artifacts/small-model/sm228/cpu-checks.md", "text": "Read the CPU checks"}},
+  {"id": "TIME-WORKER", "track": "delivery", "kind": "cpu", "date": "12-16", "ended_at": "2026-12-16T15:09:09+01:00", "name": "Answer-time worker guard (TIME-WORKER)", "eval": "One spawned worker and synthetic training views", "takeaway": "Six invalid bindings failed before feature access. A forced feature error reached the parent. The valid case preserved five rows and two labels. This adapter has only been tested on synthetic files.", "link": {"href": "https://github.com/JSchoreels/anki-rwkv/blob/44ada2189ae8c67d015ccc373839ec2df885d2ec/artifacts/small-model/sm228/cpu-checks.md", "text": "Read the CPU checks"}},
+  {"id": "W05", "track": "speed", "kind": "cpu", "date": "12-16", "ended_at": "2026-12-16T15:08:18+01:00", "name": "Tiny backward path (W05)", "eval": "Archived checks and synthetic split bounds", "takeaway": "Keep the current Tiny kernels. Earlier carried training tests used 2,048 reviews per chunk. The current 32,768-review chunks can exceed the shapes checked for the alternatives. No speed gain was measured.", "link": {"href": "https://github.com/JSchoreels/anki-rwkv/blob/44ada2189ae8c67d015ccc373839ec2df885d2ec/artifacts/small-model/sm228/cpu-checks.md", "text": "Read the CPU checks"}, "detail": {"verdict": "The earlier checks leave gaps for long histories.", "table": {"head": ["Check", "Saved evidence", "Current exposure or synthetic bound"], "rows": [["Carried training", "2,048 reviews per chunk", "32,768 reviews per chunk"], ["Stateful recurrence suite", "Through 700 timesteps", "Up to 65,536 positions in the user stream"], ["Group normalization", "Through 70,001 rows", "72,000 rows in one synthetic layout"]]}, "notes": ["The shape limits are possible inputs, not measured frequencies. The generic and tiled paths have not demonstrated bitwise equivalence on long carried inputs."]}},
   {"id": "MASK-PROOF", "date": "12-16", "kind": "cpu", "track": "accuracy", "ended_at": "2026-12-16T15:01:04+01:00", "name": "Ordered training masks (MASK-PROOF)", "eval": "715,570 synthetic positions, 26 chunks and seven restart boundaries", "takeaway": "The hash detected both a count-preserving swap and reordered chunks. It stayed stable across seven restart points and both grade weights. This checks CPU mask construction. It cannot verify historical device inputs."},
   {"id": "SM228", "date": "12-16", "kind": "gpu", "track": "speed", "started_at": "2026-12-16T14:57:07+01:00", "ended_at": "2026-12-16T14:57:31+01:00", "gpu_minutes": 0.41, "name": "Full Tiny update timing (SM228)", "eval": "Seven histories and 25 matched updates, two warm-ups excluded from phase shares", "takeaway": "Backward took 68.21% of full-step time at the start of a history and 68.03% when carrying state. Investigate backward first. No speedup measured.", "detail": {"verdict": "The backward pass was the largest interval on every measured step.", "table": {"head": ["Group", "Steps", "Backward", "Median backward", "Forward and loss", "Optimizer"], "rows": [["Fresh full", "4", "68.21%", "300.45 ms", "29.33%", "2.41%"], ["Carried full", "14", "68.03%", "308.88 ms", "29.50%", "2.41%"], ["Partial", "5", "64.04%", "129.59 ms", "30.93%", "4.94%"]]}, "notes": ["The trainer processed 690,115 presentations in 11.9122 seconds at 57,934 reviews/s, including warm-ups. No evaluation or change to weights in use.", "All recorded losses, gradient norms, rates, keys and counts matched the filtered Tiny reference (SM226). No paired speed benchmark or historical mask digest was available.", "The intervals include submission stalls. The small sample cannot identify specific kernels or predict whole-pass gains."]}, "link": {"href": "https://github.com/JSchoreels/anki-rwkv/blob/4659f62dc51c827635fc8b11476132278cf87b9a/artifacts/small-model/sm228/sm228-result.md", "text": "Read the timing report"}},
   {"id": "STEP-PHASES", "date": "12-16", "kind": "cpu", "track": "speed", "ended_at": "2026-12-16T14:55:33+01:00", "name": "Time inside full Tiny steps (STEP-PHASES)", "eval": "First seven training histories, 690,115 presentations", "takeaway": "All 25 input batches and both ordered masks match byte for byte. Historical training saved counts only. Both filtered training paths, starting weights and 25 learning rates were verified."},

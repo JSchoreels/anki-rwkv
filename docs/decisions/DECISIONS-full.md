@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-09 - Retain the current Tiny training kernels (Agent)
+
+**Decision.** The [Tiny backward review (W05)](https://github.com/JSchoreels/anki-rwkv/blob/44ada2189ae8c67d015ccc373839ec2df885d2ec/artifacts/small-model/sm228/cpu-checks.md) found no basis for switching kernels. Earlier carried trainer tests used 2,048 reviews per chunk. The current model processes 32,768. The standalone stateful suite tested up to 700 timesteps and separately verified zero-state and chaining properties. The current user stream can reach 65,536 positions. A synthetic padded layout reached 72,000 rows, beyond the 70,001-row normalization example. These are bounds, not frequencies or estimates of throughput. Keep the missing device cases at specification only.
+
+**CPU controls.** Carried row order (ROW-ORDER) matched the loop and rejected a swapped duplicate and a duplicated kept destination. The answer-time worker guard (TIME-WORKER) rejected six binding errors in the planner and spawned worker, passed five rows with two eligible labels and propagated a simulated feature failure. The adapter used synthetic paths. The actual loader still needs verified training receipts before any fit. No new data access, training, scoring or rollout.
+
+**Priorities.** The previous four-week split of 474.78 GPU hours was 71.65% accuracy, 21.37% size, 0.67% speed and 6.31% delivery against the flexible 40%, 30%, 20% and 10% goals. Additional timing would not close the missing parity evidence. No queued successor needed resizing. First verify answer-time session features (TIME-FEATURE) on synthetic data. Next, account for the existing eight-bit Tiny pair (T24) in the pinned serializer. Then inspect whether next-visit teaching (ACC-NEXT) could have independent training users using permitted lineage metadata only. It remains a proposal.
+
+**Follow-up and limits.** The spawned feature check matched 36 reference values across six synthetic rows with permuted timestamps. Planning and loading agreed on two labelled same-day rows inside the cap and four eligible rows for full-history priors. Duplicate and missing indices and a changed duration reached the parent as failures. The fixture initially expected different error wording. The corrected assertion and added label-count checks passed. This does not authorize fitting or deployment. Revisit only with new evidence. No new GPU comparison, training, scoring, private access, changed inputs or release.
+
+---
+
 ### D-1216-08 - Investigate Tiny backpropagation first (Agent)
 
 **Decision.** Close [full Tiny update timing (SM228)](https://github.com/JSchoreels/anki-rwkv/blob/4659f62dc51c827635fc8b11476132278cf87b9a/artifacts/small-model/sm228/sm228-result.md). Backward took 68.21% of full-step time at the start of histories and 68.03% with carried state. It was the largest interval on every measured step. The ticket used 24.7 seconds. Training took 11.9122 seconds at 57,934 reviews/s for 690,115 presentations. All 25 updates matched the filtered Tiny reference (SM226) on ten saved fields including losses and gradient norms. The historical prefix lacks a matched wall-time benchmark. No speed gain, quality verdict or exploration credit.
