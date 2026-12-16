@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-16T07:18:19+01:00",
- "updated": "2026-12-16 07:18",
- "material": "4368ef9b9dc751a1",
- "summary": "running 002646, finished 002645",
+ "generated_at": "2026-12-16T07:32:18+01:00",
+ "updated": "2026-12-16 07:32",
+ "material": "8c48a7e437a07732",
+ "summary": "running 002647, finished 002646",
  "roadmap": {
   "reviewed": "2026-12-14",
   "weekly": "Compare the two Tiny recipes on the revised training inputs. Keep independent CPU work moving whenever one task needs a decision.",
@@ -43,7 +43,7 @@
     "start": "2026-11-19",
     "end": "2026-12-16",
     "seconds": {
-     "accuracy": 1199014,
+     "accuracy": 1199849,
      "size": 365207,
      "speed": 11513,
      "delivery": 107821,
@@ -55,7 +55,7 @@
     "start": "2026-12-14",
     "end": "2026-12-16",
     "seconds": {
-     "accuracy": 67870,
+     "accuracy": 68705,
      "size": 12,
      "speed": 0,
      "delivery": 0,
@@ -79,7 +79,7 @@
     "start": "2026-12-01",
     "end": "2026-12-16",
     "seconds": {
-     "accuracy": 803701,
+     "accuracy": 804536,
      "size": 74207,
      "speed": 11513,
      "delivery": 67655,
@@ -840,18 +840,18 @@
  "now": [
   {
    "what": "Filtered Tiny recipe comparison (SM226). Train a four-grade control and a mixed-loss candidate on identical revised inputs.",
-   "id": "SM226, ticket 002646",
+   "id": "SM226, ticket 002647",
    "kind": "gpu-train",
    "decides": "Does keeping 20% grade weight improve Instant on its own and in the fixed pair while preserving grade accuracy?",
    "why": "",
-   "job": "Filtered Tiny recipe comparison (SM226): scoring stockx at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
+   "job": "Filtered Tiny recipe comparison (SM226): scoring stockx at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8",
    "linked": true,
    "track": "accuracy",
-   "ticket": "002646-sm226",
-   "started": "07:17",
+   "ticket": "002647-sm226",
+   "started": "07:31",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~07:39"
+   "eta": "~07:51"
   }
  ],
  "charts": [
@@ -1024,6 +1024,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002646-sm226",
+   "id": "SM226",
+   "what": "Filtered Tiny recipe comparison (SM226): scoring stockx at w8+s8hx8 (session inputs) on the decisive set, pass 1, cap 0.8",
+   "outcome": "",
+   "ended": "07:31",
+   "date": "12-16",
+   "exit": 0,
+   "ran": "0:13:55"
+  },
+  {
    "ticket": "002645-sm226",
    "id": "SM226",
    "what": "Filtered Tiny recipe comparison (SM226): scoring stockx at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
@@ -1072,16 +1082,6 @@
    "date": "12-16",
    "exit": 0,
    "ran": "0:00:36"
-  },
-  {
-   "ticket": "002640-sm226",
-   "id": "SM226",
-   "what": "Filtered Tiny recipe comparison (SM226): GPU stock loss and checkpoint parity on revised inputs",
-   "outcome": "",
-   "ended": "01:26",
-   "date": "12-16",
-   "exit": 0,
-   "ran": "0:00:41"
   }
  ],
  "plan": [
@@ -1094,8 +1094,8 @@
    "when": "16 December · 850 GPU minutes estimated, 1,000 maximum",
    "decides": "Does keeping 20% grade weight improve Instant on its own and in the fixed pair while preserving grade accuracy?",
    "state": "running",
-   "started": "07:17",
-   "ticket": "002646-sm226",
+   "started": "07:31",
+   "ticket": "002647-sm226",
    "started_at": "2026-12-16T01:25:23+01:00",
    "ends_at": "2026-12-16T15:35:23+01:00"
   },
