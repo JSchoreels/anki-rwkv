@@ -18,7 +18,7 @@ const { Dashboard } = await vite.ssrLoadModule('/src/Page.tsx');
 const { overview } = await vite.ssrLoadModule('/src/OverviewPanels.tsx');
 const { archive } = await vite.ssrLoadModule('/src/ArchivePanels.tsx');
 const { Filters, Tag, Text } = await vite.ssrLoadModule('/src/ui.tsx');
-const { ForkStatus, forkStatus } = await vite.ssrLoadModule('/src/ForkStatus.tsx');
+const { checkpointStatus, ForkStatus, forkStatus } = await vite.ssrLoadModule('/src/ForkStatus.tsx');
 const snapshot = parseSnapshot(readFileSync('../pages/data/factory.json', 'utf8'), entity => entity);
 const render = (page, data = snapshot) => renderToStaticMarkup(createElement(Dashboard, { page, data }));
 
@@ -198,6 +198,26 @@ test('release labels require both exact model IDs and the Tiny blend', () => {
   assert.doesNotMatch(included, /Default/);
   const activated = show({ state: 'released', included: 124, defaultSince: 125 });
   assert.match(activated, /Default.*since .*anki\/releases\/tag\/26\.11b1%2Bfsrs7\.build\.125/);
+});
+
+test('individual release evidence covers every leaderboard row by trial, size and trained heads', () => {
+  const keys = new Set();
+  for (const row of snapshot.leaders.ranking) {
+    const key = [row.id, row.size, row.curve === null ? 'instant' : 'both'].join('/');
+    assert.ok(!keys.has(key), 'ambiguous checkpoint ' + key);
+    keys.add(key);
+    assert.ok(checkpointStatus(row), 'Verify the Anki fork status of ' + key + ' in ForkStatus.tsx');
+  }
+  const small = { id: 'SM197', size: 'Small', curve: null };
+  assert.equal(checkpointStatus(small).included, 124);
+  assert.equal(checkpointStatus({ ...small, size: 'Tiny', curve: .3 }).included, 124);
+  assert.equal(checkpointStatus({ ...small, size: 'Tiny' }), undefined);
+  assert.equal(checkpointStatus({ ...small, curve: .3 }), undefined);
+  assert.equal(checkpointStatus({ ...small, id: 'SM197b' }), undefined);
+  // The Small two-head shipped one build before the pair on the leader card.
+  const twoHead = checkpointStatus({ id: 'SM195', size: 'Small', curve: .3 });
+  assert.equal(twoHead.included, 124);
+  assert.equal(twoHead.defaultSince, 125);
 });
 
 test('every interactive URL has one source and one site menu entry', () => {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { rankModels } from './data';
-import { ForkHistory, ForkStatus, forkStatus } from './ForkStatus';
+import { Availability, checkpointStatus, ForkHistory, ForkStatus, forkStatus } from './ForkStatus';
 import type { Comparison, Head, Leaders, Pair, Size } from './types';
 
 const heads = ['instant', 'curve'] as const;
@@ -69,9 +69,12 @@ function Gap({ value }: { value: number | null }) {
 export function Leaderboard({ data }: { data: Leaders }) {
   const [metric, setMetric] = useState<Head>('instant');
   const [size, setSize] = useState<Size | ''>('');
+  const [pendingOnly, setPendingOnly] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const { rows, baseline } = rankModels(data.ranking, metric, size);
-  const visible = expanded ? rows : rows.slice(0, 5);
+  const ranked = rows.map((row, i) => ({ ...row, rank: i + 1, status: checkpointStatus(row) }));
+  const pending = ranked.filter(row => row.status?.state === 'pending');
+  const visible = pendingOnly ? pending : expanded ? ranked : ranked.slice(0, 5);
   return <>
     <div className="panel-head row">
       <h2>Recent leaderboard</h2>
@@ -86,27 +89,31 @@ export function Leaderboard({ data }: { data: Leaders }) {
           onChange={event => { setSize(event.target.value as Size | ''); setExpanded(false); }}>
           <option value="">All sizes</option><option>Big</option><option>Small</option><option>Tiny</option>
         </select>
+        <button id="rank-pending" className="chip" aria-pressed={pendingOnly} aria-controls="ranking"
+          onClick={() => setPendingOnly(!pendingOnly)}>Not yet integrated ({pending.length})</button>
       </div>
     </div>
     <p className="hint" id="rank-scope">{label[metric]} · {data.users} matched users · 8-bit weights and state · individual models without blending. Lower is better.</p>
     <table id="ranking" aria-label="Recent models by LogLoss" aria-describedby="rank-scope rank-key">
-      <thead><tr>{['Rank', 'Model', 'Selected', 'LogLoss', 'vs size best', 'vs Big two-head'].map(h =>
+      <thead><tr>{['Rank', 'Model', 'Selected', 'Anki fork', 'LogLoss', 'vs size best', 'vs Big two-head'].map(h =>
         <th scope="col" key={h}>{h}</th>)}</tr></thead>
-      <tbody>{visible.map((row, i) => <tr key={`${row.id}-${row.size}-${row.curve == null}`}>
-        <td className="rank">{i + 1}</td>
+      <tbody>{visible.map(row => <tr key={`${row.id}-${row.size}-${row.curve == null}`} className={row.rank === 1 ? 'rank-one' : undefined}>
+        <td className="rank">{row.rank}</td>
         <th scope="row">{row.size} {row.curve === null ? 'Instant-Only' : 'two-head'} <small>{row.name} ({row.id})</small></th>
         <td className="selected"><time dateTime={row.date}>{selected.format(new Date(row.date))}</time></td>
+        <td className="rank-fork"><Availability status={row.status} /></td>
         <td className="loss" data-label="LogLoss">{row.loss.toFixed(6)}</td>
         <td data-label="vs size best"><Gap value={row.vsSize} /></td>
         <td data-label="vs Big two-head"><Gap value={row.vsBig} /></td>
       </tr>)}</tbody>
     </table>
+    {!visible.length && <p>No models match these filters.</p>}
     <p className="hint" id="rank-key">{baseline
       ? `Big two-head (${baseline.id}) sets 100% at ${baseline.loss.toFixed(6)} LogLoss. Both gaps use percentage points (pp) on this scale. Negative means lower loss. Size best compares within Big, Small or Tiny.`
       : 'The Big two-head reference is unavailable for this metric. Gaps are unavailable.'}</p>
     <div className="panel-head row">
-      <span className="hint" id="rank-count" aria-live="polite">{visible.length} of {rows.length} models · ranked by point estimate</span>
-      {rows.length > 5 && <button id="rank-more" className="btn" aria-expanded={expanded}
+      <span className="hint" id="rank-count" aria-live="polite">{visible.length} of {rows.length} models · {pendingOnly ? 'original ranks preserved' : 'ranked by point estimate'}</span>
+      {!pendingOnly && rows.length > 5 && <button id="rank-more" className="btn" aria-expanded={expanded}
         aria-controls="ranking" onClick={() => setExpanded(!expanded)}>
         {expanded ? 'Show top 5' : 'Show all ' + rows.length}
       </button>}

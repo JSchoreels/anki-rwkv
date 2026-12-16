@@ -51,6 +51,30 @@ async function campaignRequest(file) {
   check(urls.length === 1, file + ' must contain one Dropbox request link before JavaScript runs');
   return urls[0];
 }
+async function checkRanking() {
+  const doc = frame.contentDocument;
+  const rows = () => [...doc.querySelectorAll('#ranking tbody tr')];
+  const pending = find('#rank-pending');
+  for (const head of ['instant', 'curve']) {
+    const button = find('#leaderboard [data-head="' + head + '"]');
+    button.click();
+    await until(() => button.ariaPressed === 'true', 'leaderboard metric');
+    const more = find('#rank-more');
+    if (more) {
+      more.click();
+      await until(() => more.ariaExpanded === 'true', 'expanded leaderboard');
+    }
+    const all = rows();
+    check(all.length && all.every(row => row.querySelector('.rank-fork')?.offsetHeight), 'missing Anki fork column');
+    check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'leaderboard overflow');
+    const expected = all.filter(row => row.querySelector('.fork-pending')).map(row => row.textContent);
+    pending.click();
+    await until(() => pending.ariaPressed === 'true', 'pending filter');
+    check(JSON.stringify(rows().map(row => row.textContent)) === JSON.stringify(expected), 'changed ranks or scores');
+    pending.click();
+    await until(() => pending.ariaPressed === 'false' && rows().length === all.length, 'restore leaderboard');
+  }
+}
 try {
   const request = await campaignRequest('donations.html');
   check(request === await campaignRequest('donate.html'), 'campaign and donation guide disagree');
@@ -63,6 +87,7 @@ try {
       const status = card.querySelector('.fork-status');
       check(status?.offsetHeight && status.scrollWidth <= status.clientWidth, 'hidden or clipped Anki fork status');
     }
+    await checkRanking();
     find('#sec-backlog summary').click();
     find('.secnav [href="#sec-plan"]').click();
     await until(() => find('.secnav [aria-current]').hash === '#sec-plan', 'short last section');
