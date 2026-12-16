@@ -617,3 +617,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 1 lane: ok (GPU correctness proofs) · 2 quiet: n/a · 3 expected: ok (41.2 s of 18 min and 36.4 s of 20 min) · 4 exit: ok (both 0)
 - 5 handoff: ok (Filtered Tiny registration (5a597d23) names the launcher, logs and outputs) · 6 pushed: VIOLATION (track matches origin, main ahead by the training exclusion update (f82e4ad6) awaiting owner sync. Report-only scan found 348891 ignored, 0 tracked on another local branch, 0 redundant.)
 - 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (sequential GPU proofs, no CPU-heavy scoring or timing overlap)
+
+## 2026-12-16 03:56 — Filtered Tiny stock first pass (002642-sm226)
+- verdict: clean
+- 1 lane: ok (accuracy training, incidental throughput only) · 2 quiet: n/a · 3 expected: ok (147.4 of 155 min) · 4 exit: ok (0)
+- 5 handoff: ok (Filtered Tiny registration (5a597d23) names the launcher, logs and outputs) · 6 pushed: ok (main and track match origin, report-only scan found 0 of 348897 ignored files tracked elsewhere)
+- 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU training, no CPU-heavy scoring or timing overlap)
+- notes: The launcher recorded 579,585,986 reviews and carried the first-pass master and update offset 927204 into second-pass preparation.
