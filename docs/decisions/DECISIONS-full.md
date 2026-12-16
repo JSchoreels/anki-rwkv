@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1217-01 - Separate idle refresh from the primary comparison (Agent)
+
+Jonathan flagged [delayed reopenings in build 125 (issue 40)](https://github.com/JSchoreels/anki/issues/40). Preserve the registered six-bit Small comparison (SM231). Once its public scores and verdict are final, run a separate CPU analysis of idle refresh and timing (ISSUE40). Compare inclusive fixed 80% and 82% targets and stratify the gap effect by timing. Exact 60-second durations alone cannot identify timer caps. A failed supplement leaves the primary verdict intact.
+
+The report concerns session-aware Big (SM188) with dynamic retention. Before recommending a fix for Big, isolate the gap, the other clocks and normal advance through five and ten minutes. Check delayed reopenings and the same cards’ ranks across the browser and reviewer. A future study could compare removing the current gap with cadence from completed answers. No new ticket, training or release. To withdraw this addition, drop the supplemental analysis and retain the original protocol.
+
 ### D-1216-24 - Study campaign session inputs (You)
 
 Campaign session inputs (CAM-SESSION) is queued for a separate internal comparison. Test whether session inputs improve prediction for consenting research contributors whose histories show little evidence of prior SM-2 use. Keep the study separate from public benchmarks. No training or production changes. Keep findings private.

@@ -131,7 +131,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Thursday 17 December first priority: assess stable scheduling and Ascending R. Check the cost of a second state, queue invalidation and a prospective head for a late-afternoon recommendation.",
+  "weekly": "Thursday 17 December · Assess scheduling stability and Ascending R for the late-afternoon recommendation. Check idle refresh at 80% and 82% on finalized Small scores. Require a separate clock and rank check for session-aware Big (SM188).",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -267,6 +267,8 @@
  "now_notes": [],
  "plan": [
   {"id": "SM231", "track": "accuracy", "kind": "gpu-score", "minutes": 360, "match": ["Matched six-bit Small scheduling (SM231): "], "what": "Matched six-bit Small scheduling (SM231). One overnight public comparison, up to 723 histories.", "when": "16–17 December · maximum eight GPU hours", "decides": "Compare the same six-bit state format across both Small generations. Check accuracy, calibration, ranking and eligibility on the public cohort before Thursday’s recommendation.", "state": "planned"},
+  {"id": "ISSUE40", "track": "accuracy", "kind": "cpu", "state": "planned", "what": "Small idle refresh and timing (ISSUE40).", "when": "17 December · final public scores", "decides": "After the final six-bit comparison, check fixed 80% and 82% thresholds and isolate the query gap by timing group. Diagnostic only."},
+  {"id": "SM188-IDLE", "track": "delivery", "kind": "cpu", "state": "planned", "what": "Big idle refresh and rank (SM188-IDLE).", "when": "17 December · release checklist only", "decides": "Plan a separate check for delayed reopenings at 82% dynamic retention. Separate gap and clock effects through ten minutes. Compare browser and reviewer eligibility and rank for the same cards. No run scheduled."},
   {"id": "SM230-STATE", "track": "delivery", "kind": "cpu", "state": "planned", "what": "Prior Small fallback cost (SM230-STATE).", "when": "17 December · readiness checks", "decides": "Verify prior weight and loader support. Estimate the additional state, rebuild and query cost while preserving current live prediction."},
   {"id": "SM230-ORDER", "track": "delivery", "kind": "cpu", "state": "planned", "what": "Frozen eligibility and Ascending R (SM230-ORDER).", "when": "17 December · readiness checks", "decides": "Check stable membership and order, including ties, restart and invalidation on a changed answer, candidate set or day."},
   {"id": "SM230-HEAD", "track": "accuracy", "kind": "cpu", "state": "planned", "what": "Prospective head feasibility (SM230-HEAD).", "when": "17 December · readiness checks", "decides": "Identify reusable pre-query inputs, operation count and training-only provenance. No fit."},
@@ -3571,6 +3573,8 @@
  ],
  "backlog": [
   {"id": "SM231", "track": "accuracy", "status": "next", "item": "Matched six-bit Small scheduling (SM231)", "why": "Compare the same six-bit state format across both Small generations. Check accuracy, calibration, ranking and eligibility on the public cohort before Thursday’s recommendation.", "since": "12-16T23:44"},
+  {"id": "ISSUE40", "track": "accuracy", "status": "next", "item": "Small idle refresh and timing (ISSUE40)", "why": "After the final six-bit comparison, check fixed 80% and 82% thresholds and isolate the query gap by timing group. Diagnostic only.", "since": "12-17T00:56"},
+  {"id": "SM188-IDLE", "track": "delivery", "status": "next", "item": "Big idle refresh and rank (SM188-IDLE)", "why": "Plan a separate check for delayed reopenings at 82% dynamic retention. Separate gap and clock effects through ten minutes. Compare browser and reviewer eligibility and rank for the same cards. No run scheduled.", "since": "12-17T00:56"},
   {"id": "SM230-STATE", "track": "delivery", "status": "next", "item": "Prior Small fallback cost (SM230-STATE)", "why": "Verify prior weight and loader support. Estimate the additional state, rebuild and query cost while preserving current live prediction.", "since": "12-16T23:37"},
   {"id": "SM230-ORDER", "track": "delivery", "status": "next", "item": "Frozen eligibility and Ascending R (SM230-ORDER)", "why": "Check stable membership and order, including ties, restart and invalidation on a changed answer, candidate set or day.", "since": "12-16T23:37"},
   {"id": "SM230-HEAD", "track": "accuracy", "status": "next", "item": "Prospective head feasibility (SM230-HEAD)", "why": "Identify reusable pre-query inputs, operation count and training-only provenance. No fit.", "since": "12-16T23:37"},

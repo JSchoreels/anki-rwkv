@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-17
+
+- **Agent** - [Idle refresh and timing (D-1217-01)](DECISIONS-full.md#d-1217-01---separate-idle-refresh-from-the-primary-comparison-agent). Check finalized Small scores at two more thresholds and require separate evidence for Big.
+
 ## 2026-12-16
 
 - **You** - [Campaign session inputs (D-1216-24)](DECISIONS-full.md#d-1216-24---study-campaign-session-inputs-you). Queue a separate internal comparison by prior scheduling history.
