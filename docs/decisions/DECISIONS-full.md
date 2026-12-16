@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-13 - Monitor campaign uploaders hourly (You)
+
+**Decision.** On the existing hourly Factory Log check, unless paused, use campaign inventory metadata to count distinct donor groups with completed, nonempty uploads in the preceding four hours. Include returning donors once per window. Exclude partners and link requests. Keep aggregate observations in the private audit log.
+
+**Alert rule.** Compare against the median for the same UTC hours on up to seven comparable days in the preceding 14 days. A drop of at least 70% qualifies when at least three samples are available and the median is at least five. A separate trigger applies when the current four hours have no uploaders and the preceding four hours had at least five. Skip the known outage and allow four complete hours after restoration. If data is unavailable, check ingestion and freshness before drawing a conclusion.
+
+**Delivery.** The [hourly checker](../../scripts/donations_activity.py) runs even when all other factory checks are clear. Send the discussion one English alert per incident with the UTC window, observed count, baseline and the action being checked. Acknowledge the event only after confirmed delivery. A sustained drop remains a single incident until a normal window reaches at least half the baseline and at least one uploader. Without a baseline, one uploader in a normal window is enough to re-arm the alert. Keep routine checks and observed counts out of public files.
+
+**Reason.** The [campaign discovery repair (268ad12a)](https://github.com/JSchoreels/anki-rwkv/commit/268ad12a895170a7ea973e3a388e4b0665661868) restored the invitation link that clients read before JavaScript runs. A healthy local watcher alone cannot establish that invitations are reaching users.
+
+**Scope and reversal.** Use the existing hourly schedule. Keep the observations private. Collection, uploads, consent, donor policy, public counts and training stay unchanged. Disable this check independently if Jonathan withdraws the request.
+
 ### D-1216-12 - Separate recurrence memory bounds from measured training costs (Agent)
 
 **Decision.** Keep the training kernels unchanged. The [detached recurrence](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/rwkv/model/wkv_state.py#L35-L51) saves references to five BF16 inputs, one FP32 decay and a Boolean mask. With four heads of width 16 that is 897 bytes per padded position. Views count once. The keys before and after scaling are distinct. These are retained references. The operator does not allocate another copy of each.

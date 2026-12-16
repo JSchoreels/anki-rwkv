@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **You** - Count distinct campaign uploader groups over a rolling four hours on each existing hourly check. Log aggregates privately. Alert the discussion once per sharp drop under the [campaign monitoring rule](DECISIONS-full.md#d-1216-13---monitor-campaign-uploaders-hourly-you).
+
 - **Agent** - [Tiny recurrence and pooled priors (d3a2a497)](https://github.com/JSchoreels/anki-rwkv/blob/d3a2a497e01732e138367d05e4a85eff99c80de7/docs/GPU_OPTIMIZATIONS.md). Short sequences can increase checkpoint storage. Establish their frequency before proposing a kernel change. Pooled answer-time rates matched both synthetic cases.
 
 - **Agent** - [Teacher eligibility and input checks (41dd2d47)](https://github.com/JSchoreels/anki-rwkv/blob/41dd2d476c0d9b10458add1efd7595b1e6ee4b18/docs/GPU_OPTIMIZATIONS.md). Park teaching Curve from the next visit (ACC-NEXT) pending verified teacher ancestry. Check each filtered training export against an independently recorded digest. The synthetic worker rejected all three substitutions. Review memory held for backward and pooled answer-time priors.
