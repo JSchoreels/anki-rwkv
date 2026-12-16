@@ -16,6 +16,18 @@ F58g/mode 7 selects forward scalar/value prefetch only for T >= 32; F58h/mode 8 
 
 Start with the current reports below. This file keeps the track list and decisions; detailed measurements and diagnostics live with their runs.
 
+## Filtered Tiny recipe comparison (SM226)
+
+[Design](../artifacts/small-model/sm226/design.md). Pending, Instant and training rates —. Compare two fresh arms on the revised public inputs, seed 2026. Curve off. Check the stock and mixed losses against a common initial master. Details and limits are in the design.
+
+## Tiny training time (SM226-TIME)
+
+[CPU analysis](../artifacts/small-model/sm226/timing-review.py) of the [matched gradient trial (SM224)](https://github.com/JSchoreels/anki-rwkv/blob/f9ce151582fdbe55273da478c98dd406b38bc7b1/artifacts/small-model/sm224/sm224-result.md) and [aggregate results](../artifacts/small-model/sm226/timing-review.json). Each arm used seed 2026, BF16 computation, FP32 master, one 32,768-review chunk per update, 581,442,724 reviews, 505,258,957 Instant labels and 22,063 updates per pass. Curve off. Pinned gradient trainer (45be9f41f85a8895d8fee5b9969b89d0ecd6a34c). These are descriptive rates from accuracy jobs. No new quality or speed claim.
+
+Ordinary passes took 8,882.92 and 8,887.48 training seconds at 65,456 and 65,423 reviews/s. Split passes took 8,878.17 and 8,895.93 seconds at 65,491 and 65,361 reviews/s. The four cool-down tickets consumed 594.25 of 780.49 minutes, extra passes 90.35, scoring and capture 94.61 and proofs 1.28. Training seconds exclude launch overhead. The ticket ledger excludes queue waits. Do not sum overlap with device time.
+
+The recorded host queue wait was only about 0.05 seconds per pass. Full chunks account for about 77% of recorded device step time. Prepare a CPU fixture preserving order, seeds, masks and resume offsets before proposing any device work. Kernel-level attribution and actual speed gains remain unmeasured. No counted speed round.
+
 ## What to read
 
 - [Fast held-out evaluation (EV01)](EVAL_SPEED.md): 300 quick-validation users in 89–119 s instead of 966 s and the 2,000-user final set in 612 s instead of 5,825 s, with identical inputs and float-noise output differences; exact mode and the original path remain selectable.
