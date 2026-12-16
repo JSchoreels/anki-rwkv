@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-16T00:02:04+01:00",
- "updated": "2026-12-16 00:02",
- "material": "3e7a4d2d6e691da6",
- "summary": "idle",
+ "generated_at": "2026-12-16T01:29:03+01:00",
+ "updated": "2026-12-16 01:29",
+ "material": "120c8a58d686e8c3",
+ "summary": "running 002642",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Human anomaly review (DQ09) comes first. CPU and timing checks are complete. Await Jonathan’s decision before the next expensive training comparison. Keep the existing exclusion fixed.",
-  "monthly": "December · Review public training anomalies now. Keep the January donation-only readiness check (SM176) separate. Check gains at deployed precision and reassess the exploration stop on 28 December.",
+  "weekly": "Compare the two Tiny recipes on the revised training inputs. Keep independent CPU work moving whenever one task needs a decision.",
+  "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
     "key": "accuracy",
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Retain the confirmed mixed-weight Tiny gain after the split update failed both grade and recall checks."
+    "milestone": "Check whether 20% grade weighting improves Instant against a fresh four-grade control on the same revised inputs."
    },
    {
     "key": "size",
@@ -27,7 +27,7 @@
     "name": "Training speed",
     "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "Rank remaining bottlenecks against the current trainer. A new speed round needs approval."
+    "milestone": "Check full training chunks against a CPU reference for offsets, seeds, masks and resume order. A new counted speed round needs approval."
    },
    {
     "key": "delivery",
@@ -43,7 +43,7 @@
     "start": "2026-11-19",
     "end": "2026-12-16",
     "seconds": {
-     "accuracy": 1177914,
+     "accuracy": 1177991,
      "size": 365207,
      "speed": 11513,
      "delivery": 107821,
@@ -55,7 +55,7 @@
     "start": "2026-12-14",
     "end": "2026-12-16",
     "seconds": {
-     "accuracy": 46770,
+     "accuracy": 46847,
      "size": 12,
      "speed": 0,
      "delivery": 0,
@@ -79,7 +79,7 @@
     "start": "2026-12-01",
     "end": "2026-12-16",
     "seconds": {
-     "accuracy": 782601,
+     "accuracy": 782678,
      "size": 74207,
      "speed": 11513,
      "delivery": 67655,
@@ -837,7 +837,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Filtered Tiny recipe comparison (SM226). Train a four-grade control and a mixed-loss candidate on identical revised inputs.",
+   "id": "SM226, ticket 002642",
+   "kind": "gpu-train",
+   "decides": "Does keeping 20% grade weight improve Instant on its own and in the fixed pair while preserving grade accuracy?",
+   "why": "",
+   "job": "Filtered Tiny recipe comparison (SM226): train sm226-stock-p1",
+   "linked": true,
+   "track": "accuracy",
+   "ticket": "002642-sm226",
+   "started": "01:26",
+   "elapsed": "0:02",
+   "progress": null,
+   "eta": "~04:01"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -1008,6 +1024,26 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002641-sm226",
+   "id": "SM226",
+   "what": "Filtered Tiny recipe comparison (SM226): GPU smoke (K 0 extra pass on the longest gate user from sm217tio; scorer + dump reproduce the shipped Tiny T24 rows and dumps)",
+   "outcome": "",
+   "ended": "01:26",
+   "date": "12-16",
+   "exit": 0,
+   "ran": "0:00:36"
+  },
+  {
+   "ticket": "002640-sm226",
+   "id": "SM226",
+   "what": "Filtered Tiny recipe comparison (SM226): GPU stock loss and checkpoint parity on revised inputs",
+   "outcome": "",
+   "ended": "01:26",
+   "date": "12-16",
+   "exit": 0,
+   "ran": "0:00:41"
+  },
+  {
    "ticket": "002638-sm225",
    "id": "SM225",
    "what": "Six-bit Tiny states (SM225): scoring rk2x at w8+lr2.16.4q6x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8",
@@ -1046,38 +1082,61 @@
    "date": "12-14",
    "exit": 0,
    "ran": "0:14:02"
-  },
-  {
-   "ticket": "002634-sm224",
-   "id": "SM224",
-   "what": "Separate recall and grade gradients (SM224): scoring splitx at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
-   "outcome": "",
-   "ended": "12:27",
-   "date": "12-14",
-   "exit": 0,
-   "ran": "0:09:59"
-  },
-  {
-   "ticket": "002633-sm224",
-   "id": "SM224",
-   "what": "Separate recall and grade gradients (SM224): train sm224-splitx (extra pass: SM197&#x27;s Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026)",
-   "outcome": "",
-   "ended": "12:17",
-   "date": "12-14",
-   "exit": 0,
-   "ran": "0:45:08"
   }
  ],
  "plan": [
   {
+   "id": "SM226",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 850,
+   "what": "Filtered Tiny recipe comparison (SM226). Train a four-grade control and a mixed-loss candidate on identical revised inputs.",
+   "when": "16 December · 850 GPU minutes estimated, 1,000 maximum",
+   "decides": "Does keeping 20% grade weight improve Instant on its own and in the fixed pair while preserving grade accuracy?",
+   "state": "running",
+   "started": "01:26",
+   "ticket": "002642-sm226",
+   "started_at": "2026-12-16T01:25:23+01:00",
+   "ends_at": "2026-12-16T15:35:23+01:00"
+  },
+  {
+   "id": "PAIR-PREP",
+   "track": "delivery",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Mixed-weight Tiny integration checklist (PAIR-PREP). Inventory the frozen partner and the changed Instant-Only member.",
+   "when": "Independent CPU work during training or a decision hold",
+   "decides": "Identify reusable assets and missing calibration, answer-time and loading checks. No fitting or activation."
+  },
+  {
+   "id": "CHUNK-CHECK",
+   "track": "speed",
+   "kind": "cpu",
+   "state": "done",
+   "what": "Full-chunk training check (CHUNK-CHECK). Replay chunk boundaries on the CPU.",
+   "when": "16 December · synthetic inputs",
+   "decides": "All 26 updates and seven restart boundaries matched the reference order, masks, offsets and seeds.",
+   "ended_at": "2026-12-16T01:27:10+01:00"
+  },
+  {
+   "id": "SM226-TIME",
+   "track": "speed",
+   "kind": "cpu",
+   "state": "done",
+   "ended_at": "2026-12-16T01:17:30+01:00",
+   "what": "Tiny training time (SM226-TIME). Account for the previous two-arm run.",
+   "when": "16 December · saved timings",
+   "decides": "Full chunks account for 77% of recorded device step time. Check their correctness before proposing speed work."
+  },
+  {
    "id": "DQ09",
    "track": "data readiness",
    "kind": "cpu",
-   "state": "partial",
-   "since": "12-14T16:21",
-   "what": "Human anomaly review (DQ09). CPU detection and timing checks are complete. Jonathan’s decision is pending.",
-   "when": "Before the next expensive training comparison",
-   "decides": "Decide how to handle the flagged stretches. The current training exclusion (DQ08) stays fixed unless Jonathan explicitly changes it."
+   "state": "done",
+   "what": "Human anomaly review (DQ09). Extend the fixed training exclusion in one original public history.",
+   "when": "16 December · decision recorded",
+   "decides": "Remove 1,856,738 more reviews from training. Retain the first 478,000, later additions and all other flagged intervals.",
+   "ended_at": "2026-12-16T01:15:34+01:00"
   },
   {
    "id": "DQ10",
@@ -4478,11 +4537,35 @@
  "backlog": [
   {
    "status": "next",
+   "id": "SM226",
+   "track": "accuracy",
+   "item": "Review the filtered Tiny recipe comparison (SM226)",
+   "why": "Training is underway. Check the four Instant comparisons and both grade limits before selecting a future control.",
+   "since": "12-16T01:16"
+  },
+  {
+   "status": "next",
+   "id": "PAIR-PREP",
+   "track": "delivery",
+   "item": "Mixed-weight Tiny integration checklist (PAIR-PREP)",
+   "why": "Keep useful work moving when one item needs a decision. Map reusable assets and list the missing checks before a bounded follow-up.",
+   "since": "12-16T01:27"
+  },
+  {
+   "status": "done",
+   "id": "CHUNK-CHECK",
+   "track": "speed",
+   "item": "Full-chunk training check (CHUNK-CHECK)",
+   "why": "The pinned job generator passed the synthetic boundary checks. Full chunks account for 77% of device step time. Kernel costs remain unmeasured.",
+   "since": "12-16T01:18"
+  },
+  {
+   "status": "done",
    "id": "DQ09",
    "track": "data readiness",
    "item": "Human decision on flagged training reviews (DQ09)",
-   "why": "CPU inspection is complete. Decide how to handle the flagged intervals before the next expensive training comparison. Flags alone do not establish automation or remove reviews.",
-   "since": "12-14T16:27"
+   "why": "Jonathan approved one contiguous extension to the existing exclusion. Retain every other flagged stretch. Flags alone never remove reviews.",
+   "since": "12-16T01:15"
   },
   {
    "status": "done",
@@ -4529,8 +4612,8 @@
    "id": "DQ08",
    "track": "data readiness",
    "item": "Verify the fixed training exclusion at launch (DQ08)",
-   "why": "Both matched arms passed the filtered input, target and worker checks. Repeat these checks before any new training. Keep evaluation unchanged.",
-   "since": "12-13T21:56"
+   "why": "Both revised exports retain the first 478,000 original reviews. Verify fresh targets, schedules and worker paths for every new arm. Keep evaluation unchanged.",
+   "since": "12-16T01:20"
   },
   {
    "status": "idea",
@@ -5108,6 +5191,44 @@
  ],
  "results": [
   {
+   "id": "CHUNK-CHECK",
+   "date": "12-16",
+   "kind": "cpu",
+   "track": "speed",
+   "ended_at": "2026-12-16T01:27:10+01:00",
+   "name": "Full-chunk training check (CHUNK-CHECK)",
+   "eval": "Eight synthetic histories, 715,570 rows and 26 updates",
+   "takeaway": "The pinned training code preserved row and mask order, offsets and seeds across all seven user-boundary restarts. No GPU speed gain measured."
+  },
+  {
+   "id": "SM226-TIME",
+   "date": "12-16",
+   "kind": "cpu",
+   "track": "speed",
+   "ended_at": "2026-12-16T01:17:30+01:00",
+   "name": "Tiny training time (SM226-TIME)",
+   "eval": "Four completed passes of the gradient trial (SM224)",
+   "takeaway": "Cool-down training took 594 of 780 GPU minutes. The ordinary passes processed 65,456 and 65,423 reviews/s. Recorded host queue waits were about 0.05 seconds per pass. These timings identify where to investigate next.",
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/5a597d23942c13256d63e701e77c676dcea8c525/artifacts/small-model/sm226/timing-review.json",
+    "text": "See the timing breakdown"
+   }
+  },
+  {
+   "id": "DQ09",
+   "date": "12-16",
+   "kind": "cpu",
+   "track": "data readiness",
+   "ended_at": "2026-12-16T01:15:34+01:00",
+   "name": "Human anomaly review (DQ09)",
+   "eval": "19 intervals in 11 public training histories",
+   "takeaway": "Jonathan extended the original exclusion by 1,856,738 adjacent reviews. The revised training views retain the first 478,000 reviews and all later additions. Every other flag stays in. Evaluation is unchanged.",
+   "link": {
+    "href": "docs/data-quality/#review-flags",
+    "text": "Review the original flags"
+   }
+  },
+  {
    "id": "DQ10",
    "date": "12-14",
    "kind": "cpu",
@@ -5161,7 +5282,7 @@
    "ended_at": "2026-12-14T16:25:53+01:00",
    "name": "Public training anomaly screen (DQ09)",
    "eval": "8,000 public training histories after the fixed exclusion (DQ08)",
-   "takeaway": "<strong>Human decision pending.</strong> The screen flagged 19 intervals in 11 histories, covering 2,304,187 distinct retained reviews (0.396% of training input). Timing checks covered all 19. No additional reviews were excluded.",
+   "takeaway": "The screen flagged 19 intervals in 11 histories, covering 2,304,187 distinct retained reviews (0.396% of the earlier training input). Timing checks covered all 19. The 16 December decision covers one interval.",
    "detail": {
     "verdict": "CPU detection and inspection are complete. The flags establish neither automation nor an effect on model accuracy.",
     "table": {

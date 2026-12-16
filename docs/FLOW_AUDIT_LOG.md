@@ -605,3 +605,15 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (committed Six-bit Tiny states handoff (SM225) names launcher, logs and outputs) · 6 pushed: ok (track and main 0 ahead, report-only stray scan found 288852 ignored, 0 tracked on another local branch, 0 redundant) · 7 docs: n/a
 - 8 no waiting agent: ok (detached launcher, stdout_tty false, no agent parent) · 9 outside work: ok (previous ticket finished before launch, no successor queued)
 - notes: All three smoke rows were written. Instant log loss differed by 0.000027 (CPU 0.101344, GPU 0.101371), exceeding the 0.000010 tolerance. Full scoring never started. The launcher incorrectly labeled the stop as Separate recall and grade gradients (SM224).
+
+## 2026-12-16 01:25 — Filtered Tiny registration claim (002639-sm226)
+- verdict: 1 violation at inspection (the pending main commit is included in this coordinated publication)
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a (ledger and Git edit claim only, no command)
+- 6 pushed: VIOLATION (Filtered Tiny registration (5a597d23) matches origin/codex/sm226, main ahead by the training exclusion update (f82e4ad6) awaiting owner sync. Report-only scan found 348887 ignored, 0 tracked on another local branch, 0 redundant.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (detached claim, no compute job)
+
+## 2026-12-16 01:27 — Filtered Tiny stock parity (002640-sm226) and scoring smoke (002641-sm226)
+- verdict: 1 violation at inspection (the pending main commit is included in this coordinated publication)
+- 1 lane: ok (GPU correctness proofs) · 2 quiet: n/a · 3 expected: ok (41.2 s of 18 min and 36.4 s of 20 min) · 4 exit: ok (both 0)
+- 5 handoff: ok (Filtered Tiny registration (5a597d23) names the launcher, logs and outputs) · 6 pushed: VIOLATION (track matches origin, main ahead by the training exclusion update (f82e4ad6) awaiting owner sync. Report-only scan found 348891 ignored, 0 tracked on another local branch, 0 redundant.)
+- 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (sequential GPU proofs, no CPU-heavy scoring or timing overlap)

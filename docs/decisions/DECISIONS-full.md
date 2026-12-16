@@ -13,6 +13,32 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-03 - Establish a matched Tiny baseline on the revised training inputs (Agent)
+
+**Decision.** Prepare the filtered Tiny recipe comparison (SM226). Compare ordinary four-grade loss with 20% four-grade loss and 80% recall loss over two cool-down passes, seed 2026, followed by the same recall-only pass. Use the same starting weights, users, training schedule, frozen partner and 0.68 Instant-Only weight. The historical checkpoints cannot supply a matched control for the revised data. This tests the recipe within the new inputs. It cannot establish the effect of removing reviews.
+
+**Evidence.** Four weeks of completed GPU time through 16 December were 70.9% accuracy, 22.0% size, 0.7% speed and 6.5% delivery against targets of 40%, 30%, 20% and 10%. Six-bit Tiny states (SM225) still need a demonstrated numerical repair. A counted speed round needs approval. The previous gradient trial (SM224) used 780.49 GPU minutes including checks, 594.25 for four cool-downs, 90.35 for extra passes and 94.61 for scoring. The estimated 850 GPU minutes include new proofs and both controls. Cap all attempts together at 1,000.
+
+**Gates.** Verify both revised views, pinned sources, CPU checks and GPU parity. Require at least 0.02% lower Instant loss with a negative upper 95% limit for all three member comparisons and the fixed pair. Check four-grade and conditional costs against the fresh stock endpoint at +0.5% and +1% maximum, with the original historical safeguards retained. No exploration credit for re-beating a stock control. No broader validation, second seed, export or activation. Stop on failure and reassess.
+
+**Start.** [Registered comparison (5a597d23)](https://github.com/JSchoreels/anki-rwkv/blob/5a597d23942c13256d63e701e77c676dcea8c525/artifacts/small-model/sm226/design.md) with the [revised training views (f82e4ad6)](https://github.com/JSchoreels/anki-rwkv/commit/f82e4ad6e9f6698891ccac664285f429edc24bfd). The stock loss matched the default and the mixed checkpoint resumed exactly on 24,415 GPU reviews. The scorer reproduced the reference rows and dumps. The first stock pass started at 01:26 Brussels. Both arms have 579,585,986 reviews and 22,006 updates per pass. Earlier training of the starting checkpoint and fixed partner is unchanged.
+
+**Follow-up.** The CPU replay of the pinned job generator passed 26 synthetic updates and seven user-boundary restarts. Prepare an inventory of answer-time checks for the confirmed mixed-weight Tiny model (SM223). Cancel unstarted work if the input checks fail. Preserve completed evidence.
+
+### D-1216-02 - Keep independent work moving when one item needs a decision (You)
+
+**Decision.** On an idle queue, identify which work actually depends on a pending decision. Continue an eligible independent GPU comparison when available. Otherwise execute independent CPU work such as training-speed analysis, fixture preparation or delivery checks. Keep a concrete next task ready. Never mask idle with a processed result or pending human review.
+
+**Limits.** Explicit stops and quiet windows still apply, as do the exploration rule, quality gates, budgets, data permissions and approval for a new counted training-speed round (R01). Do not repeat unchanged checks to fill time. Revisit this order if Jonathan changes priorities.
+
+### D-1216-01 - Extend the fixed training exclusion and resume the factory (You)
+
+**Decision.** Jonathan closed the [human anomaly review (DQ09)](https://jschoreels.github.io/anki-rwkv/docs/data-quality/#review-flags) on 16 December. Extend the fixed training exclusion (DQ08) only in the original history identified in issue #10. Remove original one-based reviews 478,001 through 2,334,738 in addition to the existing final 500,000, for 2,356,738 removed through review 2,834,738 inclusive. Keep the first 478,000 and all later additions. Retain every other flagged interval.
+
+**Evidence and scope.** The added stretch had three Again ratings and median answer spacing of 589 ms. This is a human disposition of a single interval. The screen does not prove automation. Raw data, evaluation, donor policy and January readiness (SM176) stay unchanged. No automatic exclusion based on flags or session length.
+
+**Implementation and reversal.** Resume eligible work immediately. Before any new training require both verified public exports under dq08-v2, fresh targets, caches and schedules for both arms and worker path checks. Preserve the earlier views and all completed runs. Changing the fixed range again requires a new decision and versioned inputs.
+
 ### D-1214-06 - Compare long sessions and rapid ratings in the public and campaign data (You)
 
 **Request.** Jonathan asked for [session distributions](https://jschoreels.github.io/anki-rwkv/docs/data-quality/#sessions) and [review flags](https://jschoreels.github.io/anki-rwkv/docs/data-quality/#review-flags), including sessions of four hours or longer and a separate campaign comparison. Publish only aggregate evidence. Keep individual flags local.

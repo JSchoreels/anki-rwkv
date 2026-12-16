@@ -3,6 +3,14 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-16
+
+- **Agent** - Start the [filtered Tiny recipe comparison (SM226)](https://github.com/JSchoreels/anki-rwkv/blob/5a597d23942c13256d63e701e77c676dcea8c525/artifacts/small-model/sm226/design.md), 850 GPU minutes estimated and 1,000 maximum. Compare stock and 20% grade weighting on identical revised inputs. Require verified exports, matched exposures and parity before training. The timing review of the gradient trial (SM224) found 594 of 780 GPU minutes in the four cool-down passes.
+
+- **You** - Keep independent work moving while a decision is open. Check eligible GPU work first, then CPU preparation including training-speed analysis. Keep explicit stops, budgets and approval limits.
+
+- **You** - Close human anomaly review (DQ09) and resume the factory. Extend the fixed training exclusion (DQ08) in the same original history by 1,856,738 reviews. Keep its first 478,000 reviews, later additions and all other flagged intervals. Evaluation stays unchanged.
+
 ## 2026-12-14
 
 - **You** - Publish the aggregate [long-session comparison (DQ10)](https://jschoreels.github.io/anki-rwkv/docs/data-quality/#sessions) and [rapid rating flags](https://jschoreels.github.io/anki-rwkv/docs/data-quality/#review-flags). With five-minute breaks, 197 public histories and 221 campaign groups had a four-hour session. Keep individual flags local. The human decision (DQ09) remains pending.
