@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-16T14:37:16+01:00",
- "updated": "2026-12-16 14:37",
- "material": "c498b7f02217e410",
- "summary": "idle",
+ "generated_at": "2026-12-16T14:39:12+01:00",
+ "updated": "2026-12-16 14:39",
+ "material": "815955107e60b184",
+ "summary": "idle, finished 002656",
  "roadmap": {
   "reviewed": "2026-12-14",
   "weekly": "Check six-bit factor arithmetic on synthetic matrices and measure gaps between training updates. Keep eight-bit Tiny states in use.",
@@ -44,7 +44,7 @@
     "end": "2026-12-16",
     "seconds": {
      "accuracy": 1224649,
-     "size": 365207,
+     "size": 365212,
      "speed": 11513,
      "delivery": 107821,
      "unassigned": 0
@@ -56,7 +56,7 @@
     "end": "2026-12-16",
     "seconds": {
      "accuracy": 93505,
-     "size": 12,
+     "size": 17,
      "speed": 0,
      "delivery": 0,
      "unassigned": 0
@@ -80,7 +80,7 @@
     "end": "2026-12-16",
     "seconds": {
      "accuracy": 829336,
-     "size": 74207,
+     "size": 74212,
      "speed": 11513,
      "delivery": 67655,
      "unassigned": 0
@@ -1008,6 +1008,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002656-sm227",
+   "id": "SM227",
+   "what": "Synthetic six-bit arithmetic (SM227): frozen matrix and recurrence checks",
+   "outcome": "",
+   "ended": "14:38",
+   "date": "12-16",
+   "exit": 0,
+   "ran": "0:00:05"
+  },
+  {
    "ticket": "002655-sm226",
    "id": "SM226",
    "what": "Filtered Tiny recipe comparison (SM226): scoring mix at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
@@ -1056,16 +1066,6 @@
    "date": "12-16",
    "exit": 0,
    "ran": "0:45:27"
-  },
-  {
-   "ticket": "002650-sm226",
-   "id": "SM226",
-   "what": "Filtered Tiny recipe comparison (SM226): train sm226-mix-p2",
-   "outcome": "",
-   "ended": "12:52",
-   "date": "12-16",
-   "exit": 0,
-   "ran": "2:28:42"
   }
  ],
  "plan": [
@@ -1077,7 +1077,12 @@
    "what": "Synthetic six-bit arithmetic (SM227). Compare frozen matrices and recurrent states across CPU and two GPU paths.",
    "when": "16 December · one synthetic check, 2 GPU minutes estimated, 5 maximum",
    "decides": "Does the unfused path avoid a disagreement at the change from rank two to four? No user scoring.",
-   "state": "planned"
+   "state": "done",
+   "ended": "14:38",
+   "exit": 0,
+   "started": "14:38",
+   "started_at": "2026-12-16T14:38:42+01:00",
+   "ended_at": "2026-12-16T14:38:47+01:00"
   },
   {
    "id": "STEP-GAPS",
