@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T14:26:14+01:00",
- "updated": "2026-12-16 14:26",
- "material": "f4a287baf7e51d21",
- "summary": "idle, finished 002655",
+ "generated_at": "2026-12-16T14:37:16+01:00",
+ "updated": "2026-12-16 14:37",
+ "material": "c498b7f02217e410",
+ "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Compare the two Tiny recipes on the revised training inputs. Keep independent CPU work moving whenever one task needs a decision.",
+  "weekly": "Check six-bit factor arithmetic on synthetic matrices and measure gaps between training updates. Keep eight-bit Tiny states in use.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -13,21 +13,21 @@
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Check whether 20% grade weighting improves Instant against a fresh four-grade control on the same revised inputs."
+    "milestone": "Use the verified 20% grade-weight control on revised training inputs. Require gains against the best existing Tiny candidate for exploration credit."
    },
    {
     "key": "size",
     "name": "Smaller models",
     "target": 30,
     "metric": "Weight size, state bytes and replay cost",
-    "milestone": "Require CPU and GPU agreement before comparing six-bit factors. Keep Tiny on eight-bit factors."
+    "milestone": "Compare CPU and GPU reconstructions at the rank change. Keep six-bit user scoring stopped pending a demonstrated repair."
    },
    {
     "key": "speed",
     "name": "Training speed",
     "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "Check full training chunks against a CPU reference for offsets, seeds, masks and resume order. A new counted speed round needs approval."
+    "milestone": "Bound time between updates using saved device events. Full chunks account for about 77% of measured step time."
    },
    {
     "key": "delivery",
@@ -1070,28 +1070,45 @@
  ],
  "plan": [
   {
+   "id": "SM227",
+   "track": "size",
+   "kind": "gpu-score",
+   "minutes": 2,
+   "what": "Synthetic six-bit arithmetic (SM227). Compare frozen matrices and recurrent states across CPU and two GPU paths.",
+   "when": "16 December · one synthetic check, 2 GPU minutes estimated, 5 maximum",
+   "decides": "Does the unfused path avoid a disagreement at the change from rank two to four? No user scoring.",
+   "state": "planned"
+  },
+  {
+   "id": "STEP-GAPS",
+   "track": "speed",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Time between updates (STEP-GAPS). Compare device events on matched Tiny training passes.",
+   "when": "16 December · existing timings",
+   "decides": "Bound the potential gain outside training steps, separating user boundaries from full chunks."
+  },
+  {
    "id": "SM226",
    "track": "accuracy",
    "kind": "gpu-train",
    "minutes": 850,
    "what": "Filtered Tiny recipe comparison (SM226). Train a four-grade control and a mixed-loss candidate on identical revised inputs.",
-   "when": "16 December · 850 GPU minutes estimated, 1,000 maximum",
-   "decides": "Does keeping 20% grade weight improve Instant on its own and in the fixed pair while preserving grade accuracy?",
+   "when": "16 December · 780.33 GPU minutes",
+   "decides": "Use 20% grade weight as the new filtered control. The previous mixed-weight candidate (SM223) remains ahead.",
    "state": "done",
-   "ended": "14:25",
-   "exit": 0,
-   "started": "01:25",
-   "started_at": "2026-12-16T01:25:23+01:00",
-   "ended_at": "2026-12-16T14:25:52+01:00"
+   "started_at": "2026-12-16T01:25:12+01:00",
+   "ended_at": "2026-12-16T14:26:23+01:00"
   },
   {
    "id": "PAIR-PREP",
    "track": "delivery",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Mixed-weight Tiny integration checklist (PAIR-PREP). Inventory the frozen partner and the changed Instant-Only member.",
-   "when": "Independent CPU work during training or a decision hold",
-   "decides": "Identify reusable assets and missing calibration, answer-time and loading checks. No fitting or activation."
+   "when": "16 December · CPU checklist",
+   "decides": "Verified the frozen partner and mapped eight loading cases. The new member still needs its own answer-time head and calibration checks.",
+   "ended_at": "2026-12-16T04:55:00+01:00"
   },
   {
    "id": "CHUNK-CHECK",
@@ -1100,7 +1117,7 @@
    "state": "done",
    "what": "Full-chunk training check (CHUNK-CHECK). Replay chunk boundaries on the CPU.",
    "when": "16 December · synthetic inputs",
-   "decides": "All 26 updates and seven restart boundaries matched the reference order, masks, offsets and seeds.",
+   "decides": "All 26 synthetic updates matched. The state-carry trainer rejects the preprocessing cache and worker frame options.",
    "ended_at": "2026-12-16T01:27:10+01:00"
   },
   {
@@ -4521,19 +4538,43 @@
  },
  "backlog": [
   {
+   "id": "SM227",
+   "track": "size",
    "status": "next",
+   "item": "Synthetic six-bit arithmetic (SM227)",
+   "why": "CPU preflight passed at widths 16 and 32. Compare identical inputs on both GPU paths. The original user check stays closed.",
+   "since": "12-16T14:35"
+  },
+  {
+   "id": "STEP-GAPS",
+   "track": "speed",
+   "status": "next",
+   "item": "Time between updates (STEP-GAPS)",
+   "why": "Measure gaps from existing device timestamps before proposing more training speed work. No new benchmark.",
+   "since": "12-16T14:32"
+  },
+  {
+   "id": "TIME-INPUT",
+   "track": "delivery",
+   "status": "next",
+   "item": "Answer-time input separation (TIME-INPUT)",
+   "why": "Test training and scoring paths with synthetic files in separate workers. No fitting, export or activation.",
+   "since": "12-16T14:32"
+  },
+  {
+   "status": "done",
    "id": "SM226",
    "track": "accuracy",
-   "item": "Review the filtered Tiny recipe comparison (SM226)",
-   "why": "Training is underway. Check the four Instant comparisons and both grade limits before selecting a future control.",
+   "item": "Filtered Tiny recipe comparison (SM226)",
+   "why": "The mixed pair reduced Instant loss by 0.0855% against fresh stock. It trailed the previous mixed pair (SM223) by 0.0090%. Keep the recipe for future controls.",
    "since": "12-16T01:16"
   },
   {
-   "status": "next",
+   "status": "done",
    "id": "PAIR-PREP",
    "track": "delivery",
    "item": "Mixed-weight Tiny integration checklist (PAIR-PREP)",
-   "why": "Keep useful work moving when one item needs a decision. Map reusable assets and list the missing checks before a bounded follow-up.",
+   "why": "The frozen partner matches. The changed Instant-Only member needs a separate answer-time head, revised training paths, calibration and paired loading checks.",
    "since": "12-16T01:27"
   },
   {
@@ -4581,7 +4622,7 @@
    "id": "SM225",
    "track": "size",
    "item": "Six-bit Tiny states (SM225)",
-   "why": "The first CPU/GPU check found a difference of 0.000027 against a 0.000010 limit. Reopen only with a specific repair. Do not retry unchanged.",
+   "why": "One Instant difference exceeded the strict limit. No repeated scoring. The separate arithmetic check (SM227) uses only synthetic matrices.",
    "since": "12-14T13:19"
   },
   {
@@ -5175,6 +5216,84 @@
   }
  ],
  "results": [
+  {
+   "id": "SM226",
+   "date": "12-16",
+   "kind": "gpu",
+   "track": "accuracy",
+   "name": "Filtered Tiny recipe comparison (SM226)",
+   "eval": "723 standard and 761 decisive users, 2,000 paired user resamples",
+   "fork": "No activation. The earlier mixed-weight Tiny candidate (SM223) stays ahead.",
+   "takeaway": "<strong>Keep the mixed recipe as a control.</strong> The fixed pair cut Instant LogLoss by 0.0855% against stock on the revised training inputs. It scored 0.0090% worse than the earlier mixed pair (SM223).",
+   "inputs": "show-time",
+   "gpu_minutes": 780.33,
+   "started_at": "2026-12-16T01:25:12+01:00",
+   "ended_at": "2026-12-16T14:26:23+01:00",
+   "detail": {
+    "verdict": "Pass for review. The previous candidate remains ahead. Curve was off.",
+    "table": {
+     "head": [
+      "Instant vs fresh stock unless noted",
+      "Users",
+      "Loss change",
+      "95% CI"
+     ],
+     "rows": [
+      [
+       "Standard reference",
+       "723",
+       "-0.1219%",
+       "[-0.1351%, -0.1106%]"
+      ],
+      [
+       "Decisive reference",
+       "761",
+       "-0.1242%",
+       "[-0.1359%, -0.1133%]"
+      ],
+      [
+       "Eight-bit factors (T24)",
+       "723",
+       "-0.1125%",
+       "[-0.1253%, -0.1012%]"
+      ],
+      [
+       "Fixed pair (T24)",
+       "723",
+       "-0.0855%",
+       "[-0.0948%, -0.0778%]"
+      ],
+      [
+       "Pair vs previous mixed candidate (SM223)",
+       "723",
+       "+0.0090%",
+       "[+0.0065%, +0.0115%]"
+      ]
+     ]
+    },
+    "notes": [
+     "Both arms used seed 2026 and the same recall-only extra pass. The mixed arm kept 20% grade weight during the two earlier passes.",
+     "Against stock before the extra pass, four-grade and conditional losses rose 0.2709% and 0.7509%, within the 0.5% and 1% limits.",
+     "Mixed training took 20,522.56 seconds at 67,349 reviews/s. Stock took 20,392.42 seconds at 67,779 reviews/s. Each saw 1,382,168,790 reviews.",
+     "Per-update training label counts matched. Row-level training mask hashes were unavailable. Paired eight-bit predictions matched on review IDs and labels.",
+     "This experiment compares training recipes on one fixed input set. It cannot isolate the effect of removing reviews."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/164ceed28849de5b962b81250e2d2fec668c91c0/artifacts/small-model/sm226/sm226-result.md",
+    "text": "Read the matched comparison"
+   }
+  },
+  {
+   "id": "PAIR-PREP",
+   "date": "12-16",
+   "kind": "cpu",
+   "track": "delivery",
+   "ended_at": "2026-12-16T04:55:00+01:00",
+   "name": "Mixed-weight Tiny integration checklist (PAIR-PREP)",
+   "eval": "Frozen partner manifest and pinned loader review",
+   "takeaway": "The two-head partner matches the published manifest. The changed Instant-Only member needs its own time head. Eight synthetic loading cases are specified. No fit or activation."
+  },
   {
    "id": "CHUNK-CHECK",
    "date": "12-16",

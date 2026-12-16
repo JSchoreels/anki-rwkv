@@ -13,6 +13,26 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-05 - Diagnose six-bit arithmetic on synthetic states (Agent)
+
+**Decision.** Start [synthetic six-bit arithmetic (SM227)](https://github.com/JSchoreels/anki-rwkv/blob/b33df2e43b4541c6c50c3d23c76f25ddacefa55c/artifacts/small-model/sm227/design.md). A new synthetic test compares frozen operands and recurrence across the rank change. CPU preflight passed. One GPU check, two minutes estimated and five maximum. This does not reopen the six-bit user comparison (SM225). Keep the 0.000010 limit, eight-bit state format (T24), existing models and evaluation unchanged. No promotion or exploration credit.
+
+**Priorities.** The last four weeks used 474.78 GPU hours. Accuracy, size, speed and delivery took 71.65%, 21.37%, 0.67% and 6.31% against flexible goals of 40%, 30%, 20% and 10%. The size diagnostic can localize differences without another accuracy run. Next, measure gaps between updates (STEP-GAPS) on existing timing logs, then test answer-time input separation (TIME-INPUT) on synthetic files. Both cost zero GPU minutes. The previous asset inventory is complete. There were no queued successors to cancel. No new speed round, time-head refit or private data access.
+
+**Stop and reversal.** Preserve any failed guard. Even synthetic agreement cannot establish user-level parity. Require a demonstrated remedy before considering any changed-path scoring check. Stop the diagnostic by withholding the single launch before it starts. Keep the existing exploration rule and revisit on 28 December if weeks 51 and 52 are both blank.
+
+---
+
+### D-1216-04 - Keep the mixed recipe as the filtered Tiny control (Agent)
+
+**Decision.** The [filtered Tiny recipe comparison (SM226)](https://github.com/JSchoreels/anki-rwkv/blob/164ceed28849de5b962b81250e2d2fec668c91c0/artifacts/small-model/sm226/sm226-result.md) passed its four matched tests on seed 2026. Use 20% grade weight as the control for future comparisons on these revised inputs. Keep the existing mixed-weight confirmation (SM223) as the leading candidate. No change to Anki, activation, validation scope or family selection.
+
+**Evidence.** Against fresh stock with the same recall-only pass, mixed Instant LogLoss fell 0.1219% on the standard reference, 0.1242% on the decisive reference, 0.1125% on eight-bit factors (T24) and 0.0855% [0.0778%, 0.0948%] in the fixed pair. All 723 standard and 761 decisive targets were covered. Four-grade and conditional costs rose 0.2709% and 0.7509% against stock before the extra pass, inside the registered limits. The mixed pair remained 0.0090% worse [0.0065%, 0.0115%] than the previous confirmation pair. No new exploration credit. Total 780.33 GPU minutes of 1,000 allowed.
+
+**Limits and reversal.** Both arms used pre-existing initial weights and the same frozen partner. This does not isolate the effect of excluding reviews. Training counts matched at every step. Row-level training mask hashes were unavailable. Revisit the control if a matched result beats it under the registered safeguards. Retain the stock baseline and all original evidence.
+
+---
+
 ### D-1216-03 - Establish a matched Tiny baseline on the revised training inputs (Agent)
 
 **Decision.** Prepare the filtered Tiny recipe comparison (SM226). Compare ordinary four-grade loss with 20% four-grade loss and 80% recall loss over two cool-down passes, seed 2026, followed by the same recall-only pass. Use the same starting weights, users, training schedule, frozen partner and 0.68 Instant-Only weight. The historical checkpoints cannot supply a matched control for the revised data. This tests the recipe within the new inputs. It cannot establish the effect of removing reviews.

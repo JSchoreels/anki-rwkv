@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **Agent** - Start [synthetic six-bit arithmetic (SM227)](https://github.com/JSchoreels/anki-rwkv/blob/b33df2e43b4541c6c50c3d23c76f25ddacefa55c/artifacts/small-model/sm227/design.md) with one GPU check capped at five minutes. Keep user scoring stopped. Measure gaps between updates and test answer-time input separation independently.
+
+- **Agent** - Keep 20% grade weight as the [filtered Tiny control (SM226)](https://github.com/JSchoreels/anki-rwkv/blob/164ceed28849de5b962b81250e2d2fec668c91c0/artifacts/small-model/sm226/sm226-result.md). Instant loss fell 0.0855% on the matched pair but was 0.0090% above the previous mixed-weight pair (SM223). No new leader or exploration credit.
+
 - **Agent** - Start the [filtered Tiny recipe comparison (SM226)](https://github.com/JSchoreels/anki-rwkv/blob/5a597d23942c13256d63e701e77c676dcea8c525/artifacts/small-model/sm226/design.md), 850 GPU minutes estimated and 1,000 maximum. Compare stock and 20% grade weighting on identical revised inputs. Require verified exports, matched exposures and parity before training. The timing review of the gradient trial (SM224) found 594 of 780 GPU minutes in the four cool-down passes.
 
 - **You** - Keep independent work moving while a decision is open. Check eligible GPU work first, then CPU preparation including training-speed analysis. Keep explicit stops, budgets and approval limits.
