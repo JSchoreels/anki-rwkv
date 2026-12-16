@@ -1,0 +1,5 @@
+# Matched six-bit Small scheduling (SM231)
+
+Factory Log only. Jonathan authorized one timed public overnight comparison with prior and current Small at matched six-bit state. See design.md for bounds and preregistration. Both CPU preflights matched original query and answer inputs bitwise on three smoke histories and passed the smallest pool of 62. The local cohort was verified on all 723 histories.
+
+Run launch.py once from the main checkout. The ticket is recorded in gpu/launch-sm231-gpu.log and gpu/score.out. Check gpu/matched-*.json for completed blocks. STOP, a prior launch log or an active ticket blocks any repeat. On failure check history and both per-block receipts before deciding. Never dispatch a duplicate or score a new cohort. A clean completion requires exit zero, DONE, gpu/passed.json and matched per-arm outputs. Keep all generated data local. Use readout.py after completion for aggregate analysis. Record exclusions and partial coverage. Route evidence to Results once. No other GPU task, deployment, campaign access, app change or training.
