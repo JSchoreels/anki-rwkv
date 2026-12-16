@@ -652,3 +652,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (Filtered Tiny registration (5a597d23) names launcher, logs and outputs) · 6 pushed: ok (main, track and scorer match origin, no stray outputs)
 - 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU scoring, no timing overlap)
 - notes: The launcher confirmed all 761 expected stock scores on the decisive set.
+
+## 2026-12-16 07:47 — Filtered Tiny stock T24 scoring (002647-sm226)
+- verdict: clean
+- 1 lane: ok (accuracy scoring) · 2 quiet: n/a · 3 expected: ok (13.4 of 20 min) · 4 exit: ok (0)
+- 5 handoff: ok (Filtered Tiny registration (5a597d23) names launcher, logs and outputs) · 6 pushed: ok (main, track and scorer match origin, no stray outputs)
+- 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU scoring, no timing overlap)
+- notes: The launcher confirmed all 723 expected stock T24 scores in the 732 pool.
