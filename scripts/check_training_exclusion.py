@@ -22,6 +22,16 @@ if LOCAL:
 
 
 class ExclusionTests(unittest.TestCase):
+    def test_december_16_interval_and_obsolete_inputs(self):
+        self.assertEqual((dq.START, dq.STOP), (478_000, 2_834_738))
+        self.assertEqual(2_334_738 - dq.START, 1_856_738)
+        self.assertEqual(dq.STOP - dq.START, 2_356_738)
+        old = dict(dataset_revision=f"{full.REVISION}+dq08-v1", dataset_path="old")
+        with self.assertRaisesRegex(ValueError, "stale training revision"):
+            dq.training_config(dict(old, train_users=[dq.USER]))
+        with self.assertRaisesRegex(ValueError, "stale training revision"):
+            dq.check_protocol(dict(old, rows=[{"user_id": dq.USER}]))
+
     def test_fixed_interval_and_later_additions(self):
         table = pa.table({"position": range(9)})
         with patch.multiple(dq, START=3, STOP=7):
@@ -45,6 +55,10 @@ class ExclusionTests(unittest.TestCase):
             return tomllib.loads((ROOT / "configs" / f"{name}.toml").read_text())
 
         labels, train, test = map(settings, ("labels-train", "preprocess-train", "preprocess-test"))
+        self.assertEqual(Path(train["DATA_PATH"]).parent, Path("artifacts/training-data") / dq.RULE)
+        self.assertIn(Path(train["DATA_PATH"]).name, dq.EXPORTS)
+        self.assertEqual(train["LMDB_PATH"], f"artifacts/train_db-{dq.RULE}")
+        self.assertEqual(labels["LABEL_FILTER_LMDB_PATH"], f"artifacts/train_labels-{dq.RULE}")
         self.assertEqual(labels["DATA_PATH"], train["DATA_PATH"])
         self.assertNotEqual(train["DATA_PATH"], test["DATA_PATH"])
         self.assertEqual(train["LABEL_FILTER_LMDB_PATH"], labels["LABEL_FILTER_LMDB_PATH"])
@@ -106,8 +120,8 @@ class ExclusionTests(unittest.TestCase):
             dq.check_partition(source, dq.EXPORTS[revision][1])
             original = pq.ParquetFile(source / dq.FILE).read(use_threads=False)
             filtered = pq.ParquetFile(view / dq.FILE).read(use_threads=False)
-            self.assertEqual(len(original) - len(filtered), 500_000)
-            self.assertTrue(filtered.equals(original.slice(0, 2_334_738), check_metadata=True))
+            self.assertEqual(len(original) - len(filtered), 2_356_738)
+            self.assertTrue(filtered.equals(original.slice(0, 478_000), check_metadata=True))
             self.assertFalse((source / dq.FILE).samefile(view / dq.FILE))
             for path in manifest["files"]:
                 if path.endswith(".parquet") and path != dq.FILE:
@@ -118,7 +132,7 @@ class ExclusionTests(unittest.TestCase):
         tiers = dq.read_json(accuracy_loop.TIERS)
         raw = dq.read_json(Path(tiers["split"]))
         new = dq.training_config(raw)
-        self.assertEqual(new["training_reviews_per_epoch"], raw["training_reviews_per_epoch"] - 500_000)
+        self.assertEqual(new["training_reviews_per_epoch"], raw["training_reviews_per_epoch"] - 2_356_738)
         self.assertEqual(raw["review_counts"][str(dq.USER)], dq.STOP)
         self.assertIs(dq.training_config(new), new)
         with tempfile.TemporaryDirectory(dir=ROOT / "artifacts") as temp, redirect_stdout(StringIO()):
@@ -126,7 +140,7 @@ class ExclusionTests(unittest.TestCase):
             folder = full.write_protocol(run, 1, new)
             protocol = dq.read_json(folder / "protocol.json")
             self.assertTrue(dq.check_protocol(protocol))
-            self.assertEqual(sum(r["train_range"][1] for r in protocol["rows"]), 581_442_738)
+            self.assertEqual(sum(r["train_range"][1] for r in protocol["rows"]), 579_586_000)
             with self.assertRaises(ValueError):
                 dq.check_protocol(dict(protocol, dataset_revision=full.REVISION, dataset_path=full.DATASET))
             with patch.dict(os.environ, GPU_R01_SHARED_DATA_PATH=full.DATASET), self.assertRaises(ValueError):
@@ -139,14 +153,14 @@ class ExclusionTests(unittest.TestCase):
             with patch.object(expertium_decay, "source_case", return_value=(run, {"update_offset_end": 10})):
                 expertium_decay.prepare(run, 1, out, 1, "one_minus_sin", "none", 7, {}, 0)
             self.assertTrue(dq.check_protocol(dq.read_json(out / "protocol.json")))
-            self.assertEqual(dq.read_json(out / "decay.json")["training_reviews"], 581_442_738)
+            self.assertEqual(dq.read_json(out / "decay.json")["training_reviews"], 579_586_000)
             with patch.object(accuracy_loop, "BASE", Path(temp)), patch.object(accuracy_loop, "ensure_runtime_caches"), \
                     patch.object(sys, "argv", ["accuracy_loop", "prepare", "check", "--tier", "gate"]):
                 accuracy_loop.main()
                 folder = accuracy_loop.exp_dir("check")
                 experiment = dq.read_json(folder / "experiment.json")
                 gate = dq.read_json(folder / "run/run.json")
-            self.assertEqual(gate["training_reviews_per_epoch"], tiers["tiers"]["gate"]["train_reviews"] - 500_000)
+            self.assertEqual(gate["training_reviews_per_epoch"], tiers["tiers"]["gate"]["train_reviews"] - 2_356_738)
             self.assertEqual(experiment["dataset_path"], tiers["dataset_path"])
             self.assertEqual(experiment["training_dataset_path"], new["dataset_path"])
 

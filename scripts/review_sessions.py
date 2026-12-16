@@ -187,6 +187,7 @@ def totals(rows, campaign):
 
 def summarize(public, campaign, cutoff):
     result = {"cutoff": cutoff, "public": totals(public, False), "campaign": totals(campaign, True), "bins": {}}
+    result["public"]["trainingRule"] = dq.RULE
     for metric, edges in BINS.items():
         pauses = BREAKS if metric in ("longest", "frequency") else (None,)
         for pause in pauses:
@@ -199,8 +200,8 @@ def summarize(public, campaign, cutoff):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=Path.home() / "AppData/Local/anki-rwkv-donations/inventory-cache")
-    parser.add_argument("--report", type=Path, default=ROOT / "artifacts/data/dq09-timing/review.json")
-    parser.add_argument("--out", default="dq10")
+    parser.add_argument("--report", type=Path, default=ROOT / f"artifacts/data/dq09-timing-{dq.RULE}/review.json")
+    parser.add_argument("--out", default=f"dq10-{dq.RULE}")
     args = parser.parse_args()
     dest = ROOT / "artifacts/data" / args.out
     if not args.out or dest.resolve().parent != (ROOT / "artifacts/data").resolve() or dest.exists():

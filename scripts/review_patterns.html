@@ -188,7 +188,13 @@
   }
   el("dq-source").textContent = "Public training covers "+num(data.public.histories)+" histories after the fixed exclusion. Campaign covers "+num(data.campaign.histories)+" groups before "+data.cutoff.replace("T"," ").replace("Z"," UTC")+". We combined repeat uploads within each donor and counted campaign files separately from partner data. Training and campaign exports use different preprocessing, so compare the distributions descriptively.";
   stats(el("rapid-stats"),false);
-  el("rapid-note").textContent = "The public screen flagged "+num(data.public.intervals)+" stretches covering "+num(data.public.covered)+" reviews ("+pct(data.public.covered,data.public.reviews,3)+"). Campaign results count affected histories only. No new exclusions were applied.";
+  el("rapid-note").textContent = "The public screen flagged "+num(data.public.intervals)+" stretches covering "+num(data.public.covered)+" reviews ("+pct(data.public.covered,data.public.reviews,3)+"). Campaign results count affected histories only. ";
+  const policy = node(el("rapid-note"),"a","Training exclusions and screening dates");
+  policy.href = "https://github.com/JSchoreels/anki-rwkv/blob/main/docs/DATA_QUALITY.md#dq08-fixed-training-exclusion";
+  if (data.public.trainingRule === "dq08-v1") {
+    const snapshot = node(el("patterns"), "p", "These charts show the December 14 screening. On December 16, one additional stretch was excluded from future training.", "hint dq-meta");
+    el("sessions").before(snapshot);
+  }
   data.public.windows.forEach(([w], i) => {
     const row = node(el("dq-window-rows"),"tr");
     node(row,"td",num(w));

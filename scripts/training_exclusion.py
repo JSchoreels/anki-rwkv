@@ -9,9 +9,11 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RULE = "dq08-v1"
+RULE = "dq08-v2"
 USER = 8902  # Public 10k partition, never a donor ID.
-START, STOP = 2_334_738, 2_834_738  # Physical Parquet order, zero-based, half-open.
+# The December 16 decision extends the original 500k exclusion only through the
+# adjacent 1,856,738 reviews. Physical Parquet order, zero-based, half-open.
+START, STOP = 478_000, 2_834_738
 PARTITION = f"revlogs/user_id={USER}"
 FILE = f"{PARTITION}/data.parquet"
 EXPORTS = {
@@ -119,6 +121,8 @@ def training_view(source, revision):
 def public_export(path, revision):
     if revision in EXPORTS or str(revision).endswith(f"+{RULE}"):
         return True
+    if str(revision).partition("+")[0] in EXPORTS:
+        raise ValueError(f"{RULE}: stale training revision. Prepare fresh inputs from the pinned export.")
     manifest = path / "download_manifest.json"
     if (path / "training.json").exists() or path.name.startswith("anki-revlogs-10k") or (
             manifest.exists() and read_json(manifest).get("repository") in {v[0] for v in EXPORTS.values()}):

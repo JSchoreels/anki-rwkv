@@ -21,13 +21,14 @@ def check_patterns(data):
     datetime.strptime(data["cutoff"], "%Y-%m-%dT%H:%MZ")
     for key in ("public", "campaign"):
         row = data[key]
-        extra = {"intervals", "covered"} if key == "public" else set()
+        extra = {"intervals", "covered", "trainingRule"} if key == "public" else set()
         require(set(row) == {"histories", "reviews", "eligible", "rapid", "windows", "breaks"} | extra)
         n = row["histories"]
         count(n, 5)
         count(row["reviews"], n)
         count(row["eligible"], 5, n)
         if key == "public":
+            require(row["trainingRule"] in ("dq08-v1", "dq08-v2"))
             count(row["intervals"], 0, row["reviews"])
             count(row["covered"], 0, row["reviews"])
         if row["rapid"] is not None:

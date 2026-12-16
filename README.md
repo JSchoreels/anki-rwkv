@@ -257,7 +257,7 @@ just preprocess-test
 just train-ws
 ```
 
-The label database aligns evaluation reviews and RMSE bins with the benchmark. Evaluation keeps the original data in `artifacts/label_filter_db` and `artifacts/test_db`. Training preprocessing first applies the [fixed exclusion (DQ08)](docs/DATA_QUALITY.md#dq08-fixed-training-exclusion), then creates separate labels in `artifacts/train_labels-dq08-v1` and bounded training chunks in `artifacts/train_db-dq08-v1`. The default recipe uses the pinned timestamp export with its download manifest. Keep the dataset and training view on the same volume and treat both as read-only.
+The label database aligns evaluation reviews and RMSE bins with the benchmark. Evaluation keeps the original data in `artifacts/label_filter_db` and `artifacts/test_db`. Training preprocessing first applies the [fixed exclusion (DQ08)](docs/DATA_QUALITY.md#dq08-fixed-training-exclusion), then creates separate labels in `artifacts/train_labels-dq08-v2` and bounded training chunks in `artifacts/train_db-dq08-v2`. The default recipe uses the pinned timestamp export with its download manifest. Keep the dataset and training view on the same volume and treat both as read-only.
 
 The warmup/stable trainer writes model and optimizer checkpoints to `checkpoints/ws/`. Before decay, copy the final matching pair to the names expected by `configs/train-decay.toml`. For example, replace `12345` below with the final step number printed by your run:
 
