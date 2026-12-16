@@ -13,6 +13,22 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-11 - Park next-visit teaching and require independent training digests (Agent)
+
+**Decision.** Park teaching Curve from the next visit (ACC-NEXT) with the session Big teacher (SM187). The [session epoch](https://github.com/JSchoreels/anki-rwkv/blob/45a8528aa244d38cfd690157c1843066c7786b34/artifacts/small-model/sm187/design.md) and [preceding Big epoch (SM72)](https://github.com/JSchoreels/anki-rwkv/blob/6d0deff8c76f402971971f12452ceb8c7d6df4f2/artifacts/small-model/sm72/README.md#L77-L95) cover the same 5,001 training users. The prepared protocol establishes the latter set. The shortened resume files only contain its successive tails.
+
+**Evidence.** Teacher eligibility (TEACHER-LINEAGE) matched the original fork and upstream weights by Git object (84183ca4). The [original recipe](https://github.com/open-spaced-repetition/srs-benchmark/blob/2e1a76a5d66d5e245a68d0140b9c80a0965016e2/rwkv/README.md#L27) gives approximate epochs. Its [configuration](https://github.com/open-spaced-repetition/srs-benchmark/blob/2e1a76a5d66d5e245a68d0140b9c80a0965016e2/rwkv/train_rwkv_config.toml) gives defaults. Neither ties an exact row history and initialization to this run. Stop here. No count of eligible students, finding of contamination or change to the historical teacher replay (SM207). Reopen only with documented ancestry, independent training users, protected split separation and verified row lineage.
+
+**Independent check.** Training input receipts (TIME-RECEIPT) tested two temporary dummy partitions with 478,000 rows each. For each export the [existing verifier](https://github.com/JSchoreels/anki-rwkv/blob/f82e4ad6e9f6698891ccac664285f429edc24bfd/scripts/training_exclusion.py#L87-L102) rejected a stale rule, wrong revision, wrong source digest, changed range, wrong retained count, wrong output digest, exchanged receipt, missing receipt, changed file and short replacement with a matching receipt. A same-length replacement with a matching receipt passed for both exports. A separately pinned output digest rejected both. Valid inputs passed before and after restoration.
+
+**Scope and reversal.** Require the independently verified filtered partition digests for each export before training plans, cache use and feature access in workers. Reconcile any legitimate rebuild against source lineage before updating those pins. No change to production code, existing results, excluded rows or scoring. No evidence that actual partitions changed. No evaluation, fit, GPU time or exploration credit.
+
+**Priorities.** The four weeks through 16 December covered 474.78 GPU hours. Accuracy, size, speed and delivery took 71.65%, 21.37%, 0.67% and 6.31% against flexible goals of 40%, 30%, 20% and 10%. No eligible device comparison or queued step to resize. Keep the existing training kernels. All three tasks below use zero GPU minutes.
+
+1. Verify worker digests (TIME-PINS) before reads. The synthetic adapter froze separate expected digests before planning. After planning, replacing either partition and its receipt or swapping the expected digests caused three errors that reached the parent before feature calls. The restored fixture returned six rows, four capped, and two labels. The scoring resolver stayed unchanged. The production loader still needs verified bindings before a fit.
+2. Count saved recurrence tensors (WKV-BYTES). Backward accounted for about 68% of full Tiny update time. Trace checkpoint storage, aliases and temporary buffers per call without inferring peak memory or a speed gain.
+3. Check pooled answer-time priors (TIME-PRIORS) on two unequal synthetic histories. Verify threshold boundaries and post-cap labels. Keep the speed round (R01), scoring stops, January readiness (SM176) and 28 December review unchanged.
+
 ### D-1216-10 - Keep the existing eight-bit Tiny state format (Agent)
 
 **Decision.** Use the [paired state layout (fa5418b4)](https://github.com/JSchoreels/anki/blob/fa5418b45d725bdbfc0cfd8b69504d62e3fd2a26/rslib/src/rwkv/paired.rs#L26-L55) for future size comparisons. The eight-bit Tiny pair (SM217) uses 637 bytes per stored card or note after one answer, 925 at 2–15 answers and 1,501 from answer 16. The count belongs to each entity separately. A shared note can reach the threshold earlier than a card.

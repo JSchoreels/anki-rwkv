@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T15:25:36+01:00",
- "updated": "2026-12-16 15:25",
- "material": "8ddc106d3a9c2038",
+ "generated_at": "2026-12-16T16:29:52+01:00",
+ "updated": "2026-12-16 16:29",
+ "material": "47d5ee3fa65ad663",
  "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Trace the original teacher checkpoint and verify the training split before any next-visit proposal. Check how workers verify input versions. Keep the current training kernels and eight-bit Tiny format.",
+  "weekly": "Count memory held for the Tiny backward pass and check pooled answer-time priors on synthetic histories. Keep next-visit teaching parked pending complete teacher records.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -27,14 +27,14 @@
     "name": "Training speed",
     "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "Require long carried-state and gradient parity before proposing kernel changes. No further timing is scheduled."
+    "milestone": "Separate saved tensors and temporary allocations in one Tiny recurrence call. Require long-sequence parity before any kernel change."
    },
    {
     "key": "delivery",
     "name": "Confirmation and delivery",
     "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "Synthetic session alignment passed. Require verified production bindings before any fit, followed by calibration and paired loading checks."
+    "milestone": "Synthetic worker checks passed with pinned export digests. Check pooled priors and require production bindings before a fit."
    }
   ],
   "windows": [
@@ -1070,13 +1070,42 @@
  ],
  "plan": [
   {
-   "id": "TIME-RECEIPT",
+   "id": "WKV-BYTES",
+   "track": "speed",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Saved recurrence tensors (WKV-BYTES).",
+   "when": "December · CPU review",
+   "decides": "Count retained and temporary buffers for one Tiny recurrence call at checkpoint boundaries. Separate aliases and avoid inferring peak memory or speed."
+  },
+  {
+   "id": "TIME-PRIORS",
    "track": "delivery",
    "kind": "cpu",
    "state": "planned",
-   "what": "Training input receipts (TIME-RECEIPT). Review worker checks before an answer-time fit.",
+   "what": "Pooled answer-time priors (TIME-PRIORS).",
    "when": "Independent CPU fallback",
-   "decides": "Check whether training workers verify both export versions before feature access. Specify rejection cases for stale receipts and swapped paths using synthetic metadata only."
+   "decides": "Check how the planner pools two unequal synthetic histories. Verify threshold boundaries and uncapped priors independently of capped label counts."
+  },
+  {
+   "id": "TIME-PINS",
+   "track": "delivery",
+   "kind": "cpu",
+   "state": "done",
+   "what": "Spawned worker digest check (TIME-PINS).",
+   "when": "16 December · synthetic inputs",
+   "decides": "A spawned worker rejected both same-length substitutions and a digest swap before feature access. All three errors reached the parent. The restored control passed.",
+   "ended_at": "2026-12-16T16:29:45+01:00"
+  },
+  {
+   "id": "TIME-RECEIPT",
+   "track": "delivery",
+   "kind": "cpu",
+   "state": "done",
+   "what": "Training input receipts (TIME-RECEIPT). Review worker checks before an answer-time fit.",
+   "when": "16 December · CPU review",
+   "decides": "The existing verifier rejected 20 of 22 cases. A separate digest for each export caught both remaining cases.",
+   "ended_at": "2026-12-16T16:26:20+01:00"
   },
   {
    "id": "T24-SIZE",
@@ -1092,10 +1121,11 @@
    "id": "TEACHER-LINEAGE",
    "track": "accuracy",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Teacher eligibility (TEACHER-LINEAGE). Trace existing training metadata for the next-visit proposal (ACC-NEXT).",
-   "when": "December · CPU metadata review",
-   "decides": "The last two training protocols cover the same 5,001 users. Verify the original checkpoint and protected split boundaries before counting any eligible students. Stop if evidence is missing."
+   "when": "16 December · CPU review",
+   "decides": "Park the next-visit proposal (ACC-NEXT) with the session Big teacher (SM187). Its original training records do not establish which students would be independent.",
+   "ended_at": "2026-12-16T16:25:42+01:00"
   },
   {
    "id": "TIME-FEATURE",
@@ -4651,19 +4681,43 @@
  },
  "backlog": [
   {
+   "id": "WKV-BYTES",
+   "track": "speed",
+   "status": "next",
+   "item": "Saved recurrence tensors (WKV-BYTES)",
+   "why": "Count retained and temporary buffers for one Tiny recurrence call at checkpoint boundaries. Separate aliases and avoid inferring peak memory or speed.",
+   "since": "12-16T16:29"
+  },
+  {
+   "id": "TIME-PRIORS",
+   "track": "delivery",
+   "status": "next",
+   "item": "Pooled answer-time priors (TIME-PRIORS)",
+   "why": "Check how the planner pools two unequal synthetic histories. Verify threshold boundaries and uncapped priors independently of capped label counts.",
+   "since": "12-16T16:29"
+  },
+  {
+   "id": "TIME-PINS",
+   "track": "delivery",
+   "status": "done",
+   "item": "Spawned worker digest check (TIME-PINS)",
+   "why": "A spawned worker rejected both same-length substitutions and a digest swap before feature access. All three errors reached the parent. The restored control passed.",
+   "since": "12-16T16:29"
+  },
+  {
    "id": "TEACHER-LINEAGE",
    "track": "accuracy",
-   "status": "next",
+   "status": "done",
    "item": "Teacher eligibility (TEACHER-LINEAGE)",
-   "why": "The last two training protocols cover the same 5,001 users. Verify the original checkpoint and protected split boundaries before counting any eligible students. Stop if evidence is missing.",
+   "why": "Park the next-visit proposal (ACC-NEXT) with the session Big teacher (SM187). Its original training records do not establish which students would be independent.",
    "since": "12-16T15:25"
   },
   {
    "id": "TIME-RECEIPT",
    "track": "delivery",
-   "status": "next",
+   "status": "done",
    "item": "Training input receipts (TIME-RECEIPT)",
-   "why": "Check whether training workers verify both export versions before feature access. Specify rejection cases for stale receipts and swapped paths using synthetic metadata only.",
+   "why": "The existing verifier rejected 20 of 22 cases. A separate digest for each export caught both remaining cases.",
    "since": "12-16T15:25"
   },
   {
@@ -4827,11 +4881,11 @@
    "since": "12-16T01:20"
   },
   {
-   "status": "idea",
+   "status": "parked",
    "id": "ACC-NEXT",
    "track": "accuracy",
    "item": "Teach Curve from the next visit (ACC-NEXT)",
-   "why": "Proposal only. Trace the full teacher ancestry and training-only split metadata before assessing eligibility. Stop if lineage is missing or no independent users remain.",
+   "why": "The session Big teacher (SM187) lacks a complete training history. Reopen with verifiable ancestry and an independent training split. No student count or accuracy result.",
    "since": "12-13T17:40"
   },
   {
@@ -5401,6 +5455,58 @@
   }
  ],
  "results": [
+  {
+   "id": "TIME-PINS",
+   "track": "delivery",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T16:29:45+01:00",
+   "name": "Spawned worker digest check (TIME-PINS)",
+   "eval": "Two synthetic exports, one training worker",
+   "takeaway": "A spawned worker rejected both same-length substitutions and a digest swap before feature access. All three errors reached the parent. The restored control passed. Six rows, four capped, two labels. The scoring path stayed unchanged. Production integration remains open."
+  },
+  {
+   "id": "TIME-RECEIPT",
+   "track": "delivery",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T16:26:20+01:00",
+   "name": "Training input receipts (TIME-RECEIPT)",
+   "eval": "Two synthetic exports with 11 invalid cases each",
+   "takeaway": "The existing verifier rejected 20 of 22 cases. A separate digest for each export caught both remaining cases.",
+   "detail": {
+    "verdict": "The existing verifier rejected 20 of 22 cases. A separate digest for each export caught both remaining cases.",
+    "notes": [
+     "In each remaining case the partition had been replaced with a different one of the same length and its receipt updated to match. The synthetic inputs passed before and after restoring the originals.",
+     "Check each filtered export against a digest recorded separately before planning or worker feature access. Production binding remains open. There is no evidence of a change to the actual training data."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/41dd2d476c0d9b10458add1efd7595b1e6ee4b18/docs/GPU_OPTIMIZATIONS.md",
+    "text": "Read the evidence"
+   }
+  },
+  {
+   "id": "TEACHER-LINEAGE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T16:25:42+01:00",
+   "name": "Teacher eligibility (TEACHER-LINEAGE)",
+   "eval": "Public training protocols and original checkpoint history",
+   "takeaway": "Park the next-visit proposal (ACC-NEXT) with the session Big teacher (SM187). Its original training records do not establish which students would be independent.",
+   "detail": {
+    "verdict": "Park the next-visit proposal (ACC-NEXT) with the session Big teacher (SM187). Its original training records do not establish which students would be independent.",
+    "notes": [
+     "The last two training protocols cover the same 5,001 users. The original weights match the upstream Git object, but the available configuration cannot establish the exact rows or initialization used in that run.",
+     "The number of eligible students remains unknown. No predictions were read. No conclusion on accuracy or overlap."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/41dd2d476c0d9b10458add1efd7595b1e6ee4b18/docs/GPU_OPTIMIZATIONS.md",
+    "text": "Read the evidence"
+   }
+  },
   {
    "id": "T24-SIZE",
    "track": "size",

@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **Agent** - [Teacher eligibility and input checks (41dd2d47)](https://github.com/JSchoreels/anki-rwkv/blob/41dd2d476c0d9b10458add1efd7595b1e6ee4b18/docs/GPU_OPTIMIZATIONS.md). Park teaching Curve from the next visit (ACC-NEXT) pending verified teacher ancestry. Check each filtered training export against an independently recorded digest. The synthetic worker rejected all three substitutions. Review memory held for backward and pooled answer-time priors.
+
 - **Agent** - Keep the [eight-bit Tiny format (T24-SIZE)](https://github.com/JSchoreels/anki/blob/fa5418b45d725bdbfc0cfd8b69504d62e3fd2a26/rslib/src/rwkv/paired.rs#L26-L55). Each paired card or note takes 637, 925 or 1,501 bytes depending on its own answer count. No demonstrated savings.
 
 - **Agent** - [Tiny backward review (W05)](https://github.com/JSchoreels/anki-rwkv/blob/44ada2189ae8c67d015ccc373839ec2df885d2ec/artifacts/small-model/sm228/cpu-checks.md) found gaps in long-history kernel coverage. Keep the current trainer. CPU row ordering and synthetic worker guards passed. No device change.
