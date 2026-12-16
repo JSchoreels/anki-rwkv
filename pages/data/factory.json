@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T22:46:55+01:00",
- "updated": "2026-12-16 22:46",
- "material": "2b84f9820e107d92",
- "summary": "idle, finished 002658",
+ "generated_at": "2026-12-16T22:52:32+01:00",
+ "updated": "2026-12-16 22:52",
+ "material": "1b26ca68b136362c",
+ "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Make the answer-time loader consume verified bytes. Test fixed-size indices across Tiny carry boundaries and document missing delivery evidence.",
+  "weekly": "Check how the Small model uses time at review and scheduling. Test clock controls on synthetic histories and document missing Tiny delivery evidence.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -13,7 +13,7 @@
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Use the verified 20% grade-weight control on revised training inputs. Require gains against the best existing Tiny candidate for exploration credit."
+    "milestone": "Separate observed show-time accuracy from answer-boundary estimates. Preserve the verified Tiny control and existing validation gates."
    },
    {
     "key": "size",
@@ -1070,37 +1070,55 @@
  ],
  "plan": [
   {
+   "id": "SM229-CLOCK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Small clock controls (SM229-CLOCK).",
+   "when": "December · CPU preparation",
+   "decides": "Recompute all available query clocks from a fixed prefix in synthetic examples. Check overlap, window edges and rollover before any model comparison."
+  },
+  {
+   "id": "SM229-TIME",
+   "track": "accuracy",
+   "kind": "cpu",
+   "state": "done",
+   "what": "Recorded query times (SM229-TIME).",
+   "when": "16 December · CPU checks",
+   "ended_at": "2026-12-16T22:52:00+01:00",
+   "decides": "One history accounted for 1,373 of 1,461 exact zero gaps. All 22 overlaps came from another history."
+  },
+  {
    "id": "SM229",
    "track": "accuracy",
    "kind": "gpu-score",
    "minutes": 3,
    "what": "Small query-gap sensitivity (SM229). Compare observed inputs with twelve fixed gaps at identical review states.",
-   "when": "16 December · one scoring diagnostic",
-   "decides": "Measure LogLoss and 85% crossings on three public held-out histories. Review before expansion.",
+   "when": "16 December · 20.1 seconds",
+   "decides": "Across twelve fixed gaps, 138 events crossed 85%. Instant LogLoss was 0.149788 with recorded gaps, 0.151369 at zero and 0.152105 at five seconds.",
    "state": "done",
-   "ended": "22:46",
-   "exit": 0,
-   "started": "22:46",
-   "started_at": "2026-12-16T22:46:27+01:00",
-   "ended_at": "2026-12-16T22:46:47+01:00"
+   "ended_at": "2026-12-16T22:46:47+01:00",
+   "started_at": "2026-12-16T22:46:27+01:00"
   },
   {
    "id": "TIME-BYTES",
    "track": "delivery",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Verified answer-time training reads (TIME-BYTES).",
-   "when": "December · CPU preparation",
-   "decides": "Use the same captured bytes for checks, planning, features and labels. Test file replacements in the planner and a spawned worker before considering a fit."
+   "when": "16 December · CPU checks",
+   "decides": "All ten successful worker calls used the captured bytes. Twenty planner failures and two worker failures were rejected.",
+   "ended_at": "2026-12-16T22:36:24+01:00"
   },
   {
    "id": "W01-CARRY",
    "track": "speed",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Tiny stream indices with carried state (W01-CARRY).",
-   "when": "Independent CPU fallback",
-   "decides": "Compare both versions of the stream code across synthetic chunk boundaries. Require identical gradients, carry keys, stored values and next inputs."
+   "when": "16 December · CPU checks",
+   "decides": "All tested stream inputs, saved shifts, states and gradients matched through fresh, continuing and reset transitions.",
+   "ended_at": "2026-12-16T22:38:40+01:00"
   },
   {
    "id": "TIME-GATES",
@@ -4815,27 +4833,43 @@
  },
  "backlog": [
   {
-   "id": "SM229",
+   "id": "SM229-CLOCK",
    "track": "accuracy",
    "status": "next",
+   "item": "Small clock controls (SM229-CLOCK)",
+   "why": "Recompute all available query clocks from a fixed prefix in synthetic examples. Check overlap, window edges and rollover before any model comparison.",
+   "since": "12-16T22:52"
+  },
+  {
+   "id": "SM229-TIME",
+   "track": "accuracy",
+   "item": "Recorded query times (SM229-TIME)",
+   "since": "12-16T22:50",
+   "status": "done",
+   "why": "One history accounted for 1,373 of 1,461 exact zero gaps. All 22 overlaps came from another history."
+  },
+  {
+   "id": "SM229",
+   "track": "accuracy",
+   "status": "done",
    "item": "Small query-gap sensitivity (SM229)",
-   "why": "Separate sensitivity to the gap input from clock changes before testing prospective estimates.",
+   "why": "Across twelve fixed gaps, 138 events crossed 85%. Instant LogLoss was 0.149788 with recorded gaps, 0.151369 at zero and 0.152105 at five seconds.",
    "since": "12-16T22:43"
   },
   {
    "id": "TIME-BYTES",
    "track": "delivery",
-   "status": "next",
+   "status": "done",
    "item": "Verified answer-time training reads (TIME-BYTES)",
-   "why": "Use the same captured bytes for checks, planning, features and labels. Test file replacements in the planner and a spawned worker before considering a fit.",
+   "why": "All ten successful worker calls used the captured bytes. Twenty planner failures and two worker failures were rejected.",
    "since": "12-16T21:44"
   },
   {
    "id": "W01-CARRY",
    "track": "speed",
-   "status": "next",
+   "status": "done",
    "item": "Tiny stream indices with carried state (W01-CARRY)",
-   "why": "Compare both versions of the stream code across synthetic chunk boundaries. Require identical gradients, carry keys, stored values and next inputs.",
+   "why": "All tested stream inputs, saved shifts, states and gradients matched through fresh, continuing and reset transitions.",
    "since": "12-16T21:44"
   },
   {
@@ -5693,6 +5727,78 @@
   }
  ],
  "results": [
+  {
+   "id": "SM229-TIME",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T22:52:00+01:00",
+   "name": "Recorded query times (SM229-TIME)",
+   "eval": "All six session inputs on the same 6,790 events",
+   "takeaway": "One history accounted for 1,373 of 1,461 exact zero gaps. All 22 overlaps came from another history.",
+   "detail": {
+    "verdict": "Separate timing strata within each history.",
+    "notes": [
+     "All six reconstructed session features matched. The duration was exactly 60 seconds on 1,164 events. Cap status is unknown.",
+     "Recorded show times are reconstructed. Aggregate results cannot attribute threshold crossings to individual timing flags."
+    ]
+   }
+  },
+  {
+   "id": "SM229",
+   "track": "accuracy",
+   "kind": "gpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T22:46:47+01:00",
+   "name": "Small query-gap sensitivity (SM229)",
+   "eval": "Three public held-out histories and 6,790 events",
+   "takeaway": "Across twelve fixed gaps, 138 events crossed 85%. Instant LogLoss was 0.149788 with recorded gaps, 0.151369 at zero and 0.152105 at five seconds.",
+   "detail": {
+    "verdict": "The gap alone can move a prediction across the threshold.",
+    "notes": [
+     "At five seconds, 69 moved below and five above relative to zero. Ahead predictions and ratings were unchanged. Both heads matched the reference at stored precision.",
+     "The sample cannot establish prospective accuracy, causation or actual queue churn. No fixed-gap recommendation."
+    ]
+   },
+   "started_at": "2026-12-16T22:46:27+01:00",
+   "gpu_minutes": 0.335,
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/6534ccf310687b3667b80a485b1705edc426582f/artifacts/small-model/sm229/result.md",
+    "text": "Read the full gap sweep"
+   }
+  },
+  {
+   "id": "W01-CARRY",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T22:38:40+01:00",
+   "name": "Tiny stream indices with carried state (W01-CARRY)",
+   "eval": "Five layouts and 60 synthetic carry checks",
+   "takeaway": "All tested stream inputs, saved shifts, states and gradients matched through fresh, continuing and reset transitions.",
+   "detail": {
+    "verdict": "Preserve all padding contributions.",
+    "notes": [
+     "The CPU reference used deterministic projections and disabled dropout. No measured speedup or device test."
+    ]
+   }
+  },
+  {
+   "id": "TIME-BYTES",
+   "track": "delivery",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T22:36:24+01:00",
+   "name": "Verified answer-time training reads (TIME-BYTES)",
+   "eval": "Two synthetic histories and a spawned worker",
+   "takeaway": "All ten successful worker calls used the captured bytes. Twenty planner failures and two worker failures were rejected.",
+   "detail": {
+    "verdict": "Keep the loader isolated.",
+    "notes": [
+     "The control matched across features, labels, priors and 35 rates. File changes after capture did not change the loaded data. No production memory or training measurement."
+    ]
+   }
+  },
   {
    "id": "T24-SNAPSHOT",
    "track": "size",

@@ -730,3 +730,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 7 docs: pending operator review · 8 no waiting agent: ok (WMI, stdout_tty false, no agent parent) · 9 outside work: ok (operator observed CPU 4%, GPU 0%, desktop processes only before launch)
 - notes: Queue history links the launcher to this ticket. Add the ID to the track handoff when recording results.
 - resolution: Timing report (4659f62d) added the ticket ID to the committed handoff and recorded measurements in the track ledger. The original queue output gpu/check.out also names this ticket. Keep the audit finding for traceability.
+
+## 2026-12-16 22:50 — Small query-gap sensitivity (002658-sm229)
+- verdict: clean
+- 1 lane: ok (GPU scoring only) · 2 quiet: n/a · 3 expected: ok (20.1 seconds of 3 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (committed ticket, launch log and outputs) · 6 pushed: ok (both branches current, no stray outputs) · 7 docs: n/a
+- 8 no waiting agent: ok (detached WMI launch, stdout_tty false) · 9 outside work: ok (single CPU thread, zero loader workers)
+- notes: Launch log records DONE. All 6,790 public events matched the reference across three histories. The protocol stops for review.

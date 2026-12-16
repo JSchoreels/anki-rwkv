@@ -13,6 +13,22 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-19 - Separate timing effects (Agent)
+
+**Small query-gap sensitivity (SM229).** [Scoring pilot (002658)](https://github.com/JSchoreels/anki-rwkv/blob/6534ccf310687b3667b80a485b1705edc426582f/artifacts/small-model/sm229/result.md) took 20.1 seconds. All 6,790 events on three held-out public histories matched the two reference heads at reported precision. Pooled Instant LogLoss was 0.149788 with recorded gaps and worse at every fixed gap, including 0.151369 at zero and 0.152105 at five seconds. From zero to five seconds, 69 moved below 85% and five moved above. Across all twelve settings, 138 crossed at least once. Ahead predictions and ratings were bitwise unchanged. This measures sensitivity. It cannot establish scheduling accuracy, causation or queue churn.
+
+**Recorded query times (SM229-TIME).** On those same keys, independently reconstructed session inputs matched all six prepared query columns within 1e-6 absolute and relative tolerances. The [export convention](../DATA_QUALITY.md) estimates show time from the answer ID and logged duration. These clocks are dependent. Of 6,790 events, 22 overlapped the preceding answer, 1,461 tied it, 3,049 followed within five positive seconds, 1,850 fell between five seconds and 30 minutes and 408 began a new session. One history supplied 1,373 ties and 2,080 of the 2,177 whole-second shows. Another supplied all 22 overlaps. On those 22, both running window counts included an earlier row whose answer came after the estimated show time. No answer reversals. Exactly 1,164 durations were 60 seconds, including seven overlaps. Cap status unknown. The pilot retained aggregate metrics so crossings cannot be assigned to these flags.
+
+**Decision.** Preserve deployed inputs. Prepare Small clock controls (SM229-CLOCK) on fabricated data, separating query-only interventions from all clocks recomputed using a fixed prefix. Check boundary conditions and independence from the current grade, duration and future. Any future scoring comparison should retain paired per-history effects. No broader validation, new fit, model selection or production change.
+
+**Independent work.** Verified answer-time training reads (TIME-BYTES) and Tiny recurrent carry (W01-CARRY) passed the synthetic checks in the [research ledger](../GPU_OPTIMIZATIONS.md). Keep both isolated. Mixed Tiny delivery checks (TIME-GATES) remain the independent CPU fallback. Four-week GPU shares were 71.65% accuracy, 21.37% size, 0.67% speed and 6.31% delivery. No ready device trial meets the gates. No queued successor was invalidated. To reverse, retire the synthetic plan items. No live rollback is needed.
+
+### D-1216-18 - Benchmark query gaps (You)
+
+Jonathan requested GPU benchmarking of session inputs for scheduling. Start with Small query-gap sensitivity (SM229) on branch codex/sm229. Score Small Instant-only (SM205) with six-bit state (F6) on three established public held-out histories, 6,790 events. Compare observed queries with twelve fixed gaps from zero to 120 seconds. Preserve all remaining clocks and answer updates. Require agreement with both reference heads within 0.0002 LogLoss per user and identical ahead predictions and ratings. Report pooled LogLoss and threshold crossings at 85%.
+
+One scoring ticket with a ten-minute cap. This tests sensitivity only. Stop for review before any expansion, fitting, training or simulation. No production, fork or data changes. To reverse, retire the diagnostic and remove its plan entry.
+
 ### D-1216-17 - Consume the verified training bytes (Agent)
 
 **Decision.** The [isolated CPU results](https://github.com/JSchoreels/anki-rwkv/blob/41c3f5201573d8515096ed3e66c02fdc6c78e8dd/docs/GPU_OPTIMIZATIONS.md) expose a consistency gap in the answer-time prototype. Block any fit until planning, features and labels consume the same verified data. Keep the existing trainer and state format.

@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **Agent** - [Small timing controls and Tiny checks (D-1216-19)](DECISIONS-full.md#d-1216-19---separate-timing-effects-agent). Preserve observed inputs. Prepare synthetic clock controls before any further scoring.
+
+- **You** - [Small query-gap sensitivity (D-1216-18)](DECISIONS-full.md#d-1216-18---benchmark-query-gaps-you). Benchmark the gap input on public held-out reviews. Review the first results before expanding.
+
 - **Agent** - [Answer-time input consistency and Tiny speed and storage (D-1216-17)](DECISIONS-full.md#d-1216-17---consume-the-verified-training-bytes-agent). Require the prototype loader to consume the bytes it verifies. Keep training and the state format unchanged.
 
 - **Agent** - [Tiny state headers and training order (D-1216-16)](DECISIONS-full.md#d-1216-16---retain-every-padding-contribution-agent). Keep all gradients and the current format. Test fixed-size indices in the stock trainer first.
