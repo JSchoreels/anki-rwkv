@@ -34,6 +34,8 @@
 
 **Supervision and audits.** Use completion events and one hourly fallback. On each wake check the queue history and post-push cursor. Run a fresh lightweight agent through [FLOW_AUDIT.md](docs/FLOW_AUDIT.md) only for uncovered completed tickets and another fresh lightweight reviewer for each new digest part. Hourly checks cover service health, deployment, idle recovery and missed events. Skip already reviewed ranges and unchanged status reports. Never bypass pre-push checks.
 
+**Campaign activity.** On the existing hourly Factory Log wake, respect PAUSED, then run `.venv/Scripts/python.exe -B scripts/donations_activity.py --record` even if the gate returns OK. Keep the four-hour counts private in `artifacts/factory-page/codex/campaign-uploads.jsonl`. A donor group counts once per window with a nonempty campaign upload, including repeat donors. The [checker](scripts/donations_activity.py) compares equivalent UTC hours on recent days and detects abrupt stops. Follow the [alert rule](docs/decisions/DECISIONS-full.md#d-1216-13---monitor-campaign-uploaders-hourly-you). On ALERT, notify Jonathan in the discussion once and use `--ack EVENT_ID` only after successful delivery. On UNAVAILABLE, check the ingestion worker and freshness. A missing count cannot establish a drop. Skip this check on ticket completions.
+
 # Optimization records
 
 `docs/GPU_OPTIMIZATIONS.md` is the persistent list of GPU and general training
