@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **You** - [Overnight Small comparison (D-1216-23)](DECISIONS-full.md#d-1216-23---match-six-bit-state-overnight-you). Compare both Small generations with six-bit state on the standard public cohort. Keep campaign data separate.
+
 - **Agent** - [Small scheduling screen (D-1216-22)](DECISIONS-full.md#d-1216-22---hold-both-scheduling-estimators-agent). Hold both estimators. Prior Small led this pilot. Investigate fallback cost before considering a release.
 
 - **You** - [Small scheduling and Ascending R (D-1216-21)](DECISIONS-full.md#d-1216-21---prioritize-stable-scheduling-you). First priority for Thursday 17 December. Aim for a late-afternoon readiness recommendation. No automatic release.

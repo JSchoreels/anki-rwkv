@@ -137,8 +137,8 @@
    {
     "key": "accuracy", "name": "Prediction accuracy", "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Neither estimator beat prior Small on the three-history screen. Check whether a separate head can use existing pre-query state without future information.",
-    "owners": ["small-model", "sm118", "sm124", "sm132", "sm140", "sm142", "sm143", "sm160", "sm169", "sm172", "sm173", "sm174", "sm176", "sm178", "sm179", "sm181", "sm182", "sm183", "sm185", "sm187", "sm188", "sm189", "sm191", "sm192", "sm193", "sm194", "sm195", "sm196", "sm197", "sm198", "sm201", "sm202", "sm203", "sm204", "sm205", "sm206", "sm207", "sm208", "sm209", "sm210", "sm213", "sm216", "sm217", "sm220", "sm221", "sm222", "sm223", "sm224", "sm226", "sm229", "sm230"]
+    "milestone": "Compare prior and current Small with both states at six bits on up to 723 standard public histories. Keep live prediction and answer-boundary scheduling separate.",
+    "owners": ["small-model", "sm118", "sm124", "sm132", "sm140", "sm142", "sm143", "sm160", "sm169", "sm172", "sm173", "sm174", "sm176", "sm178", "sm179", "sm181", "sm182", "sm183", "sm185", "sm187", "sm188", "sm189", "sm191", "sm192", "sm193", "sm194", "sm195", "sm196", "sm197", "sm198", "sm201", "sm202", "sm203", "sm204", "sm205", "sm206", "sm207", "sm208", "sm209", "sm210", "sm213", "sm216", "sm217", "sm220", "sm221", "sm222", "sm223", "sm224", "sm226", "sm229", "sm230", "sm231"]
    },
    {
     "key": "size", "name": "Smaller models", "target": 30,
@@ -266,6 +266,7 @@
  ],
  "now_notes": [],
  "plan": [
+  {"id": "SM231", "track": "accuracy", "kind": "gpu-score", "minutes": 360, "match": ["Matched six-bit Small scheduling (SM231): "], "what": "Matched six-bit Small scheduling (SM231). One overnight public comparison, up to 723 histories.", "when": "16–17 December · maximum eight GPU hours", "decides": "Compare the same six-bit state format across both Small generations. Check accuracy, calibration, ranking and eligibility on the public cohort before Thursday’s recommendation.", "state": "planned"},
   {"id": "SM230-STATE", "track": "delivery", "kind": "cpu", "state": "planned", "what": "Prior Small fallback cost (SM230-STATE).", "when": "17 December · readiness checks", "decides": "Verify prior weight and loader support. Estimate the additional state, rebuild and query cost while preserving current live prediction."},
   {"id": "SM230-ORDER", "track": "delivery", "kind": "cpu", "state": "planned", "what": "Frozen eligibility and Ascending R (SM230-ORDER).", "when": "17 December · readiness checks", "decides": "Check stable membership and order, including ties, restart and invalidation on a changed answer, candidate set or day."},
   {"id": "SM230-HEAD", "track": "accuracy", "kind": "cpu", "state": "planned", "what": "Prospective head feasibility (SM230-HEAD).", "when": "17 December · readiness checks", "decides": "Identify reusable pre-query inputs, operation count and training-only provenance. No fit."},
@@ -3569,6 +3570,7 @@
   }
  ],
  "backlog": [
+  {"id": "SM231", "track": "accuracy", "status": "next", "item": "Matched six-bit Small scheduling (SM231)", "why": "Compare the same six-bit state format across both Small generations. Check accuracy, calibration, ranking and eligibility on the public cohort before Thursday’s recommendation.", "since": "12-16T23:44"},
   {"id": "SM230-STATE", "track": "delivery", "status": "next", "item": "Prior Small fallback cost (SM230-STATE)", "why": "Verify prior weight and loader support. Estimate the additional state, rebuild and query cost while preserving current live prediction.", "since": "12-16T23:37"},
   {"id": "SM230-ORDER", "track": "delivery", "status": "next", "item": "Frozen eligibility and Ascending R (SM230-ORDER)", "why": "Check stable membership and order, including ties, restart and invalidation on a changed answer, candidate set or day.", "since": "12-16T23:37"},
   {"id": "SM230-HEAD", "track": "accuracy", "status": "next", "item": "Prospective head feasibility (SM230-HEAD)", "why": "Identify reusable pre-query inputs, operation count and training-only provenance. No fit.", "since": "12-16T23:37"},

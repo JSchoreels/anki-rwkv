@@ -94,6 +94,8 @@ Start with the current reports below. This file keeps the track list and decisio
 - **Prior Small fallback cost (SM230-STATE), untested.** Account for the extra weights, second recurrent state, answer updates and native latency before considering separate prior scheduling.
 - **Frozen eligibility and Ascending R (SM230-ORDER), untested.** Check ties, repeated idle refreshes and invalidation on a changed answer, candidate set or known rollover using fabricated pools.
 - **Prospective head feasibility (SM230-HEAD), untested.** Identify reusable prefix state upstream of presentation inputs and check training-only lineage. No fit.
+- **Matched six-bit Small scheduling (SM231), [preregistered](https://github.com/JSchoreels/anki-rwkv/blob/b7d788e78f24513598514c43f223e7f902a8dc91/artifacts/small-model/sm231/design.md).** Compare prior Small (SM113) and current Small (SM205) with matched six-bit low-rank state on up to 723 public histories. Start with a length-balanced 512. Preserve live anchors and compare scheduling at the previous answer. Public cohort only, no tuning.
+- **Campaign session inputs (CAM-SESSION), in preparation.** Separate internal comparison of session inputs in consenting research exports by prior scheduling history. No device run scheduled.
 - **Mixed Tiny delivery checks (TIME-GATES), untested.** Use fabricated aggregate fixtures to test the delivery rules and identify missing evidence. No fit, score or activation.
 
 <!-- optimization-tracks:start -->
