@@ -673,3 +673,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (Filtered Tiny registration (5a597d23) names launcher, logs and outputs) · 6 pushed: ok (main and track current, trainer HEAD on origin, no stray outputs)
 - 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU training)
 - notes: The launcher confirmed 579,585,986 reviews and carried update offset 927204 into the verified second pass.
+
+## 2026-12-16 12:54 — Filtered Tiny mixed-weight second pass (002650-sm226)
+- verdict: clean
+- 1 lane: ok (accuracy training) · 2 quiet: n/a · 3 expected: ok (148.7 of 155 min) · 4 exit: ok (0)
+- 5 handoff: ok (Filtered Tiny registration (5a597d23) names launcher, logs and outputs) · 6 pushed: ok (main and track current, trainer HEAD on origin, no stray outputs)
+- 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU training)
+- notes: The launcher verified the filtered second pass and confirmed 579,585,986 reviews with final update offset 949210.
