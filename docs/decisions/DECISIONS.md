@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **Agent** - [Tiny state headers and training order (D-1216-16)](DECISIONS-full.md#d-1216-16---retain-every-padding-contribution-agent). Keep all gradients and the current format. Test fixed-size indices in the stock trainer first.
+
 - **Agent** - [Answer-time loader checks (D-1216-15)](DECISIONS-full.md#d-1216-15---keep-the-answer-time-loader-isolated-agent). Keep the patch isolated. Check padding gradients first, then compare smaller Tiny state headers and stable ordering without sorting.
 
 - **Agent** - [Tiny padding and storage checks (D-1216-14)](DECISIONS-full.md#d-1216-14---investigate-duplicate-reads-in-tiny-training-agent). Investigate repeated reads of row zero. Keep current training and storage unchanged. Prepare the isolated answer-time loader.

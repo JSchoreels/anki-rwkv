@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T19:41:03+01:00",
- "updated": "2026-12-16 19:41",
- "material": "09858ea731d81d1c",
+ "generated_at": "2026-12-16T20:40:14+01:00",
+ "updated": "2026-12-16 20:40",
+ "material": "b56e0abba32ad4e3",
  "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Check whether Tiny can safely skip padding gradients. Compare smaller state headers on synthetic pairs and test stable row ordering with all contributions retained.",
+  "weekly": "Test fixed-size indices in the current Tiny training path. Check input verification costs for the answer-time loader and measure the cost of restoring compact state headers.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -20,21 +20,21 @@
     "name": "Smaller models",
     "target": 30,
     "metric": "Weight size, state bytes and replay cost",
-    "milestone": "Test whether each count determines the header fields. Compare complete reconstructed records with the original eight-bit pairs and the earlier packing prototype."
+    "milestone": "Compact headers saved 68 bytes per eligible synthetic pair. Check complete snapshot sizes and reconstruction costs before compatibility review."
    },
    {
     "key": "speed",
     "name": "Training speed",
     "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "Check signed zeros at both deck layers. Keep every contribution unless all omitted gradients are proven safe. Test constructing the same order without sorting."
+    "milestone": "Check whether a stable partition can replace variable-length selections per split without changing arithmetic. Preserve all gradients."
    },
    {
     "key": "delivery",
     "name": "Confirmation and delivery",
     "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "The isolated loader rejected all 18 invalid synthetic cases. Review the binding and verify input costs before any fit."
+    "milestone": "Measure verification overhead and test for input replacement between checking and reading. Keep the answer-time fit closed."
    }
   ],
   "windows": [
@@ -1070,31 +1070,61 @@
  ],
  "plan": [
   {
-   "id": "W01",
+   "id": "W01-STREAM",
    "track": "speed",
    "kind": "cpu",
    "state": "planned",
-   "what": "Tiny padding gradients (W01).",
+   "what": "Fixed-size Tiny stream indices (W01-STREAM).",
    "when": "December · CPU preparation",
-   "decides": "Trace the signed bits at the input of each backward gather. Any unresolved path rules out skipping padding contributions."
+   "decides": "Check real row counts before replacing per-split selection with a stable partition. Require identical positions, targets and gradients. Keep the existing path for unequal windows."
+  },
+  {
+   "id": "TIME-COST",
+   "track": "delivery",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Answer-time verification costs (TIME-COST).",
+   "when": "Independent CPU fallback",
+   "decides": "Measure repeated hashing and parsing on synthetic inputs. Check that the loader consumes the same bytes it verified before considering any fit."
+  },
+  {
+   "id": "T24-SNAPSHOT",
+   "track": "size",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Complete Tiny state snapshots (T24-SNAPSHOT).",
+   "when": "Independent CPU fallback",
+   "decides": "Compare full synthetic maps including lengths, copies, temporary storage and decoding time. Require exact recovery in a streaming reader."
+  },
+  {
+   "id": "W01",
+   "track": "speed",
+   "kind": "cpu",
+   "state": "done",
+   "what": "Tiny padding gradients (W01).",
+   "when": "16 December · CPU checks",
+   "decides": "Keep every padding contribution. Causal shifts protect earlier rows, but the sign and finiteness of every padding gradient remain unproven.",
+   "ended_at": "2026-12-16T20:34:56+01:00"
   },
   {
    "id": "T24-FRAME",
    "track": "size",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Compact Tiny state headers (T24-FRAME).",
-   "when": "Independent CPU fallback",
-   "decides": "Check whether the two headers can be reconstructed from their counts on synthetic records. Require exact recovery of both byte strings and include all framing."
+   "when": "16 December · CPU checks",
+   "decides": "Compact headers saved 68 bytes per eligible pair. Dense rank-four pairs fell from 1,501 to 1,433 bytes, or 1,409 with the earlier factor encoding.",
+   "ended_at": "2026-12-16T20:35:46+01:00"
   },
   {
    "id": "W01-ORDER",
    "track": "speed",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Stable row ordering without sorting (W01-ORDER).",
-   "when": "Independent CPU fallback",
-   "decides": "Use the real row positions and their targets to build the same stable order. Preserve every padding contribution and every rounding step."
+   "when": "16 December · CPU checks",
+   "decides": "Both orders and offsets matched stable sorting. All 14,612,096 checked BF16 words matched after each addition to row zero.",
+   "ended_at": "2026-12-16T20:36:23+01:00"
   },
   {
    "id": "WKV-SHAPES",
@@ -4740,27 +4770,51 @@
  },
  "backlog": [
   {
-   "id": "W01",
+   "id": "W01-STREAM",
    "track": "speed",
    "status": "next",
+   "item": "Fixed-size Tiny stream indices (W01-STREAM)",
+   "why": "Check real row counts before replacing per-split selection with a stable partition. Require identical positions, targets and gradients. Keep the existing path for unequal windows.",
+   "since": "12-16T20:40"
+  },
+  {
+   "id": "TIME-COST",
+   "track": "delivery",
+   "status": "next",
+   "item": "Answer-time verification costs (TIME-COST)",
+   "why": "Measure repeated hashing and parsing on synthetic inputs. Check that the loader consumes the same bytes it verified before considering any fit.",
+   "since": "12-16T20:40"
+  },
+  {
+   "id": "T24-SNAPSHOT",
+   "track": "size",
+   "status": "next",
+   "item": "Complete Tiny state snapshots (T24-SNAPSHOT)",
+   "why": "Compare full synthetic maps including lengths, copies, temporary storage and decoding time. Require exact recovery in a streaming reader.",
+   "since": "12-16T20:40"
+  },
+  {
+   "id": "W01",
+   "track": "speed",
+   "status": "done",
    "item": "Tiny padding gradients (W01)",
-   "why": "Trace the signed bits at the input of each backward gather. Any unresolved path rules out skipping padding contributions.",
+   "why": "Keep every padding contribution. Causal shifts protect earlier rows, but the sign and finiteness of every padding gradient remain unproven.",
    "since": "12-16T19:40"
   },
   {
    "id": "T24-FRAME",
    "track": "size",
-   "status": "next",
+   "status": "done",
    "item": "Compact Tiny state headers (T24-FRAME)",
-   "why": "Check whether the two headers can be reconstructed from their counts on synthetic records. Require exact recovery of both byte strings and include all framing.",
+   "why": "Compact headers saved 68 bytes per eligible pair. Dense rank-four pairs fell from 1,501 to 1,433 bytes, or 1,409 with the earlier factor encoding.",
    "since": "12-16T19:40"
   },
   {
    "id": "W01-ORDER",
    "track": "speed",
-   "status": "next",
+   "status": "done",
    "item": "Stable row ordering without sorting (W01-ORDER)",
-   "why": "Use the real row positions and their targets to build the same stable order. Preserve every padding contribution and every rounding step.",
+   "why": "Both orders and offsets matched stable sorting. All 14,612,096 checked BF16 words matched after each addition to row zero.",
    "since": "12-16T19:40"
   },
   {
@@ -5562,6 +5616,69 @@
   }
  ],
  "results": [
+  {
+   "id": "W01-ORDER",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T20:36:23+01:00",
+   "name": "Stable row ordering without sorting (W01-ORDER)",
+   "eval": "2,430 synthetic layouts and eight rejection controls",
+   "takeaway": "Both orders and offsets matched stable sorting. All 14,612,096 checked BF16 words matched after each addition to row zero.",
+   "detail": {
+    "verdict": "Keep the construction as a CPU reference for future device review.",
+    "notes": [
+     "The construction keeps every contribution, including nonzero padding. Two long cases had 55,874 and 56,330 reads of row zero.",
+     "No training change or speed estimate."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/0875eda38ee0eb09057e763f270bcda292f6bdcd/docs/GPU_OPTIMIZATIONS.md",
+    "text": "Read the recorded checks"
+   }
+  },
+  {
+   "id": "T24-FRAME",
+   "track": "size",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T20:35:46+01:00",
+   "name": "Compact Tiny state headers (T24-FRAME)",
+   "eval": "361 synthetic pairs with exact byte recovery",
+   "takeaway": "Compact headers saved 68 bytes per eligible pair. Dense rank-four pairs fell from 1,501 to 1,433 bytes, or 1,409 with the earlier factor encoding.",
+   "detail": {
+    "verdict": "Keep the prototype separate from the shipping format.",
+    "notes": [
+     "All 3,702 malformed test cases were rejected. Six unsupported pairs stayed raw. Stored ranks can differ from the default schedule.",
+     "No real states, collection size estimate or replay measurement."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/0875eda38ee0eb09057e763f270bcda292f6bdcd/docs/GPU_OPTIMIZATIONS.md",
+    "text": "Read the recorded checks"
+   }
+  },
+  {
+   "id": "W01",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T20:34:56+01:00",
+   "name": "Tiny padding gradients (W01)",
+   "eval": "Pinned sources and signed-zero controls",
+   "takeaway": "Keep every padding contribution. Causal shifts protect earlier rows, but the sign and finiteness of every padding gradient remain unproven.",
+   "detail": {
+    "verdict": "Omitting padding gradients stays blocked.",
+    "notes": [
+     "On CPU, adding either zero after one real contribution preserved the accumulated bits for all 65,280 finite BF16 values. The gradient arriving at the gather still needs a separate check.",
+     "The full backward path still needs bitwise device comparisons. No speed measurement."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/0875eda38ee0eb09057e763f270bcda292f6bdcd/docs/GPU_OPTIMIZATIONS.md",
+    "text": "Read the recorded checks"
+   }
+  },
   {
    "id": "TIME-BIND",
    "track": "delivery",

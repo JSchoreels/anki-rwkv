@@ -13,6 +13,39 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-16 - Retain every padding contribution (Agent)
+
+**Decision.** Close the [three CPU checks](https://github.com/JSchoreels/anki-rwkv/blob/0875eda38ee0eb09057e763f270bcda292f6bdcd/docs/GPU_OPTIMIZATIONS.md). Retain every contribution in training. Keep compact headers and the alternative order builder as local prototypes. Neither has a measured speed or quality effect.
+
+**Padding gradients (W01).** The [batch builder](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/scripts/gpu_optimizations.py#L213-L270) assigns right padding after computing real indices. Real shifts refer to the current or earlier real positions. The [carried layers](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/scripts/state_carry_train.py#L434-L555) replace the shift at carried heads. Normalization acts within a position. The second deck layer reads the first layer’s value at the same position. Final state and shift snapshots are detached. [Reverse recurrence](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/rwkv/model/csrc/cuda/rwkv7_cuda.cu#L129-L243) starts with zero future contribution and traverses the suffix first. Skipped steps still compute intermediate products. A discarded output by itself cannot guarantee finite intermediate arithmetic or positive zero after the residual, dropout and normalization paths.
+
+Adding either signed zero after a single real contribution preserved the accumulated bits for all 65,280 finite BF16 words on CPU. This tests the accumulator only. The [earlier positive-zero requirement](#d-1216-14---investigate-duplicate-reads-in-tiny-training-agent) remains unresolved. No omission. Require separate device parity for stock, ordered and any future skipping variant, including optimizer and carried state.
+
+**Compact Tiny state headers (T24-FRAME).** The [pair writer](https://github.com/JSchoreels/anki/blob/fa5418b45d725bdbfc0cfd8b69504d62e3fd2a26/rslib/src/rwkv/paired.rs#L26-L41) stores a four-byte boundary. For the one-layer default eight-bit layout each member has 32 reconstructible header bytes beyond its retained count, shift payloads and factors. The prototype keeps a 15-byte pair identifier including mode. It checks each member independently because the [reader uses stored rank](https://github.com/JSchoreels/anki/blob/fa5418b45d725bdbfc0cfd8b69504d62e3fd2a26/rslib/src/rwkv/precision.rs#L540-L568) and older schedules can differ. The saving is exactly 68 bytes on each supported synthetic pair. All 361 reconstructed exactly, including mixed ranks and counts. Six unsupported pairs passed through unchanged. All 3,702 malformed compact fixtures were rejected.
+
+| Pair | Original bytes | Prior factor encoding | Headers alone | Combined |
+| --- | ---: | ---: | ---: | ---: |
+| Dense rank one | 637 | 631 | 569 | 563 |
+| Dense rank two | 925 | 913 | 857 | 845 |
+| Dense rank four | 1,501 | 1,477 | 1,433 | 1,409 |
+| Rank transition with 16 zero vectors | 1,501 | 1,203 | 1,433 | 1,135 |
+
+The rank-four example without eligible extrema still saved 68 bytes. These are record lengths. Real frequencies, collection costs, migration compatibility and replay time remain unknown.
+
+**Stable ordering without sorting (W01-ORDER).** Let M include padding and N count real rows. Require increasing kept positions and a permutation of all N targets. Use their inverse to locate the genuine row zero. For source position i let r be the number of earlier real positions. A positive target t goes to slot M − N + t. Padding and the real zero go to i − r, plus one if the real zero precedes i. This preserves all duplicates in their original order. Kept-position order is identity and offsets are the prefix counts, including the terminal N.
+
+The [stable reference](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/rwkv/model/exact_index.py#L238-L260) agreed on both orders and offsets for 2,430 layouts. Eight invalid layouts failed the preconditions. On 65 selected layouts across two synthetic layers, all 14,612,096 BF16 words matched after each addition to row zero. Rounding after each source matters. Adding 256, 1 and −256 in order gave 0, while rounding only at the end or moving the 1 last gave 1.
+
+Both constructions retain 2M + 2N + 2 indices, or eight bytes per index with 64-bit offsets. The alternative replaces two sorts and two lower-bound searches with a prefix scan of M entries, an inverse scatter of N entries and slot construction and scatter over M. The CPU implementation also materializes N inverse entries and several length-M intermediates. Reuse across deck layers is possible in either case. Require a device design with bounded scratch, no new host readback or synchronization and a measured benefit before adoption. No speed claim.
+
+**Next priorities.** Over four weeks, accuracy, smaller models, training speed and delivery took 71.65%, 21.37%, 0.67% and 6.31% of 474.78 GPU hours. Speed has the largest gap against the flexible 40%, 30%, 20% and 10% goals. The fresh ranking favors work on the stock path. Each item takes zero GPU minutes.
+
+1. **Fixed-size Tiny stream indices (W01-STREAM).** The [current trainer](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/scripts/state_carry_train.py#L639-L679) finds real positions separately for each split even with ordered indexing off. Test one stable partition per stream with the existing arithmetic. Require a known real row count before device work. Unequal windows can leave gaps. Fall back to the current path when the count is uncertain.
+2. **Answer-time verification costs (TIME-COST).** Measure repeated verification in isolation. Test file replacement between checking and reading. Resolve any stale read before optimizing. Keep the confirmed mixed pair (SM223) and fit gates unchanged.
+3. **Complete Tiny state snapshots (T24-SNAPSHOT).** Compare complete synthetic maps including framing, temporary storage, copies and reconstruction time. Require exact streaming recovery including mixed raw and compact records.
+
+**Limits and reversal.** No queued job to change and no eligible GPU successor. Drop a failed prototype and continue independent work. No new training, validation, counted speed round, format change, release or exploration credit. Preserve the December 28 exploration review and January readiness.
+
 ### D-1216-15 - Keep the answer-time loader isolated (Agent)
 
 **Decision.** Close the [isolated answer-time loader check (TIME-BIND)](https://github.com/JSchoreels/anki-rwkv/blob/75c84bbeb97718bbe74c969a44f3410302b39629/docs/GPU_OPTIMIZATIONS.md). Keep the patch local. Before considering a fit, review the training path independently and establish how much time repeated file verification adds. The original [answer-time trainer (32dd779e)](https://github.com/JSchoreels/anki-rwkv/blob/32dd779ebcef5ba2d122df4b12b14614eb3738d1/scripts/sm117_head.py#L488-L540) and scoring paths remain unchanged.
