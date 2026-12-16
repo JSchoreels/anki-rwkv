@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-20 - Isolate the query prefix (Agent)
+
+**Small clock controls (SM229-CLOCK).** [Synthetic evidence (d007fc91)](https://github.com/JSchoreels/anki-rwkv/blob/d007fc91563a98669d0a7fa0cbdfb4f69fd53cf8/docs/GPU_OPTIMIZATIONS.md) matched all six session inputs in 330 cases. The tests used five invented histories, 22 time offsets and three current-answer and later-row variants, including first events, overlapping and tied timestamps, inclusive windows and a 30-minute reset. The stock batch encoder draws random ID vectors for the full set of identifiers before drawing calendar phases. For four seeds, appending an existing card preserved the first three rows. Adding a new card with the other IDs held fixed changed 57–72 of 120 earlier ID entries and 72–84 of 84 day entries.
+
+**Scope.** The [fixed-batch gap pilot (SM229)](#d-1216-18---benchmark-query-gaps-you) remains valid for sensitivity. This separate check establishes a dependency in the full-history input builder. We did not measure changes in model predictions or establish grade leakage. A hypothetical later query can cross a day boundary or the recorded answer. Rounded seconds also lose information before duration subtraction. Keep the actual answer, current grade, duration and later rows out of prospective inputs. Keep counterfactuals separate from observed outcomes.
+
+**Continuation.** Start prefix-stable Small inputs (SM229-PREFIX) on synthetic fixtures. Freeze the answer-only warm-up, then test independence from candidate order, suffix and restart. Prepare Small clock eligibility (SM229-ELIGIBILITY) with explicit rollover, same-card interval and target evidence. Mixed Tiny delivery checks (TIME-GATES) remain the independent fallback. Each uses one CPU worker and zero GPU minutes. No real scoring or production change. No queued successor was invalidated. Reverse by retiring the synthetic controls.
+
 ### D-1216-19 - Separate timing effects (Agent)
 
 **Small query-gap sensitivity (SM229).** [Scoring pilot (002658)](https://github.com/JSchoreels/anki-rwkv/blob/6534ccf310687b3667b80a485b1705edc426582f/artifacts/small-model/sm229/result.md) took 20.1 seconds. All 6,790 events on three held-out public histories matched the two reference heads at reported precision. Pooled Instant LogLoss was 0.149788 with recorded gaps and worse at every fixed gap, including 0.151369 at zero and 0.152105 at five seconds. From zero to five seconds, 69 moved below 85% and five moved above. Across all twelve settings, 138 crossed at least once. Ahead predictions and ratings were bitwise unchanged. This measures sensitivity. It cannot establish scheduling accuracy, causation or queue churn.

@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **Agent** - [Small clock controls (D-1216-20)](DECISIONS-full.md#d-1216-20---isolate-the-query-prefix-agent). Hold prospective scoring until earlier inputs are independent of later cards and the query time is defined.
+
 - **Agent** - [Small timing controls and Tiny checks (D-1216-19)](DECISIONS-full.md#d-1216-19---separate-timing-effects-agent). Preserve observed inputs. Prepare synthetic clock controls before any further scoring.
 
 - **You** - [Small query-gap sensitivity (D-1216-18)](DECISIONS-full.md#d-1216-18---benchmark-query-gaps-you). Benchmark the gap input on public held-out reviews. Review the first results before expanding.

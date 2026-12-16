@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T22:52:32+01:00",
- "updated": "2026-12-16 22:52",
- "material": "1b26ca68b136362c",
+ "generated_at": "2026-12-16T22:58:46+01:00",
+ "updated": "2026-12-16 22:58",
+ "material": "6bd3f9d155426938",
  "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Check how the Small model uses time at review and scheduling. Test clock controls on synthetic histories and document missing Tiny delivery evidence.",
+  "weekly": "Keep earlier inputs stable when later cards change. Check which clock comparisons are valid and identify missing Tiny delivery evidence.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -27,14 +27,14 @@
     "name": "Training speed",
     "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "The reduced Tiny check removed 333 variable-length selections. Check the actual stream method across synthetic chunks before any device comparison."
+    "milestone": "All 60 synthetic Tiny carry checks passed. Require device parity before measuring any throughput change."
    },
    {
     "key": "delivery",
     "name": "Confirmation and delivery",
     "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "Resolve the gap between checking and reading files. Keep the fit closed and verify the delivery rules on fabricated aggregates."
+    "milestone": "The isolated loader used verified bytes throughout the synthetic checks. Keep training on hold and check delivery rules on fabricated aggregates."
    }
   ],
   "windows": [
@@ -1070,13 +1070,32 @@
  ],
  "plan": [
   {
-   "id": "SM229-CLOCK",
+   "id": "SM229-PREFIX",
    "track": "accuracy",
    "kind": "cpu",
    "state": "planned",
+   "what": "Prefix-stable Small inputs (SM229-PREFIX).",
+   "when": "December · synthetic CPU checks",
+   "decides": "Freeze ID vectors and day phases after an answer-only warm-up. Test order, restart and later-card independence in 128 synthetic comparisons."
+  },
+  {
+   "id": "SM229-ELIGIBILITY",
+   "track": "accuracy",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Small clock eligibility (SM229-ELIGIBILITY).",
+   "when": "December · synthetic CPU checks",
+   "decides": "Check rollover, interval precision and target identity in 48 invented cases. Block ambiguous comparisons."
+  },
+  {
+   "id": "SM229-CLOCK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "state": "done",
    "what": "Small clock controls (SM229-CLOCK).",
-   "when": "December · CPU preparation",
-   "decides": "Recompute all available query clocks from a fixed prefix in synthetic examples. Check overlap, window edges and rollover before any model comparison."
+   "when": "16 December · synthetic checks",
+   "decides": "All 330 session checks passed. Adding a new card later in a synthetic history changed earlier ID and calendar inputs under all four seeds.",
+   "ended_at": "2026-12-16T22:56:20+01:00"
   },
   {
    "id": "SM229-TIME",
@@ -4833,11 +4852,27 @@
  },
  "backlog": [
   {
-   "id": "SM229-CLOCK",
+   "id": "SM229-PREFIX",
    "track": "accuracy",
    "status": "next",
+   "item": "Prefix-stable Small inputs (SM229-PREFIX)",
+   "why": "Freeze ID vectors and day phases after an answer-only warm-up. Test order, restart and later-card independence in 128 synthetic comparisons.",
+   "since": "12-16T22:58"
+  },
+  {
+   "id": "SM229-ELIGIBILITY",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Small clock eligibility (SM229-ELIGIBILITY)",
+   "why": "Check rollover, interval precision and target identity in 48 invented cases. Block ambiguous comparisons.",
+   "since": "12-16T22:58"
+  },
+  {
+   "id": "SM229-CLOCK",
+   "track": "accuracy",
+   "status": "done",
    "item": "Small clock controls (SM229-CLOCK)",
-   "why": "Recompute all available query clocks from a fixed prefix in synthetic examples. Check overlap, window edges and rollover before any model comparison.",
+   "why": "All 330 session checks passed. Adding a new card later in a synthetic history changed earlier ID and calendar inputs under all four seeds.",
    "since": "12-16T22:52"
   },
   {
@@ -5727,6 +5762,27 @@
   }
  ],
  "results": [
+  {
+   "id": "SM229-CLOCK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T22:56:20+01:00",
+   "name": "Small clock controls (SM229-CLOCK)",
+   "eval": "Five invented histories, 22 offsets and three variants. Four seeds for the separate encoding check.",
+   "takeaway": "All 330 session checks passed. Adding a new card later in a synthetic history changed earlier ID and calendar inputs under all four seeds.",
+   "detail": {
+    "verdict": "Hold prospective scoring until future rows cannot change earlier inputs.",
+    "notes": [
+     "Adding another review of an existing card preserved the earlier inputs. A new card changed 57–72 of 120 ID entries and 72–84 of 84 calendar entries across the three earlier rows.",
+     "The gap pilot kept its prepared batch fixed, so the gap comparison still holds. No model was scored in these tests. The effect on predictions is unknown."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/d007fc91563a98669d0a7fa0cbdfb4f69fd53cf8/docs/GPU_OPTIMIZATIONS.md",
+    "text": "Read the synthetic evidence"
+   }
+  },
   {
    "id": "SM229-TIME",
    "track": "accuracy",

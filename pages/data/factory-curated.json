@@ -131,7 +131,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Check how the Small model uses time at review and scheduling. Test clock controls on synthetic histories and document missing Tiny delivery evidence.",
+  "weekly": "Keep earlier inputs stable when later cards change. Check which clock comparisons are valid and identify missing Tiny delivery evidence.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -149,13 +149,13 @@
    {
     "key": "speed", "name": "Training speed", "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "The reduced Tiny check removed 333 variable-length selections. Check the actual stream method across synthetic chunks before any device comparison.",
+    "milestone": "All 60 synthetic Tiny carry checks passed. Require device parity before measuring any throughput change.",
     "owners": ["speed0093", "speed0094", "sm228"]
    },
    {
     "key": "delivery", "name": "Confirmation and delivery", "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "Resolve the gap between checking and reading files. Keep the fit closed and verify the delivery rules on fabricated aggregates.",
+    "milestone": "The isolated loader used verified bytes throughout the synthetic checks. Keep training on hold and check delivery rules on fabricated aggregates.",
     "owners": ["sm138", "sm139", "sm164", "sm186", "best-rescore", "rc-next-family", "sm200", "export-instant-lo", "sm214", "sm219"]
    }
   ]
@@ -266,7 +266,9 @@
  ],
  "now_notes": [],
  "plan": [
-  {"id": "SM229-CLOCK", "track": "accuracy", "kind": "cpu", "state": "planned", "what": "Small clock controls (SM229-CLOCK).", "when": "December · CPU preparation", "decides": "Recompute all available query clocks from a fixed prefix in synthetic examples. Check overlap, window edges and rollover before any model comparison."},
+  {"id": "SM229-PREFIX", "track": "accuracy", "kind": "cpu", "state": "planned", "what": "Prefix-stable Small inputs (SM229-PREFIX).", "when": "December · synthetic CPU checks", "decides": "Freeze ID vectors and day phases after an answer-only warm-up. Test order, restart and later-card independence in 128 synthetic comparisons."},
+  {"id": "SM229-ELIGIBILITY", "track": "accuracy", "kind": "cpu", "state": "planned", "what": "Small clock eligibility (SM229-ELIGIBILITY).", "when": "December · synthetic CPU checks", "decides": "Check rollover, interval precision and target identity in 48 invented cases. Block ambiguous comparisons."},
+  {"id": "SM229-CLOCK", "track": "accuracy", "kind": "cpu", "state": "done", "what": "Small clock controls (SM229-CLOCK).", "when": "16 December · synthetic checks", "decides": "All 330 session checks passed. Adding a new card later in a synthetic history changed earlier ID and calendar inputs under all four seeds.", "ended_at": "2026-12-16T22:56:20+01:00"},
   {"id": "SM229-TIME", "track": "accuracy", "kind": "cpu", "state": "done", "what": "Recorded query times (SM229-TIME).", "when": "16 December · CPU checks", "ended_at": "2026-12-16T22:52:00+01:00", "decides": "One history accounted for 1,373 of 1,461 exact zero gaps. All 22 overlaps came from another history."},
   {"id": "SM229", "track": "accuracy", "kind": "gpu-score", "minutes": 3, "match": ["Small query-gap sensitivity (SM229): "], "what": "Small query-gap sensitivity (SM229). Compare observed inputs with twelve fixed gaps at identical review states.", "when": "16 December · 20.1 seconds", "decides": "Across twelve fixed gaps, 138 events crossed 85%. Instant LogLoss was 0.149788 with recorded gaps, 0.151369 at zero and 0.152105 at five seconds.", "state": "done", "ended_at": "2026-12-16T22:46:47+01:00", "started_at": "2026-12-16T22:46:27+01:00"},
   {"id": "TIME-BYTES", "track": "delivery", "kind": "cpu", "state": "done", "what": "Verified answer-time training reads (TIME-BYTES).", "when": "16 December · CPU checks", "decides": "All ten successful worker calls used the captured bytes. Twenty planner failures and two worker failures were rejected.", "ended_at": "2026-12-16T22:36:24+01:00"},
@@ -3563,7 +3565,9 @@
   }
  ],
  "backlog": [
-  {"id": "SM229-CLOCK", "track": "accuracy", "status": "next", "item": "Small clock controls (SM229-CLOCK)", "why": "Recompute all available query clocks from a fixed prefix in synthetic examples. Check overlap, window edges and rollover before any model comparison.", "since": "12-16T22:52"},
+  {"id": "SM229-PREFIX", "track": "accuracy", "status": "next", "item": "Prefix-stable Small inputs (SM229-PREFIX)", "why": "Freeze ID vectors and day phases after an answer-only warm-up. Test order, restart and later-card independence in 128 synthetic comparisons.", "since": "12-16T22:58"},
+  {"id": "SM229-ELIGIBILITY", "track": "accuracy", "status": "next", "item": "Small clock eligibility (SM229-ELIGIBILITY)", "why": "Check rollover, interval precision and target identity in 48 invented cases. Block ambiguous comparisons.", "since": "12-16T22:58"},
+  {"id": "SM229-CLOCK", "track": "accuracy", "status": "done", "item": "Small clock controls (SM229-CLOCK)", "why": "All 330 session checks passed. Adding a new card later in a synthetic history changed earlier ID and calendar inputs under all four seeds.", "since": "12-16T22:52"},
   {"id": "SM229-TIME", "track": "accuracy", "item": "Recorded query times (SM229-TIME)", "since": "12-16T22:50", "status": "done", "why": "One history accounted for 1,373 of 1,461 exact zero gaps. All 22 overlaps came from another history."},
   {"id": "SM229", "track": "accuracy", "status": "done", "item": "Small query-gap sensitivity (SM229)", "why": "Across twelve fixed gaps, 138 events crossed 85%. Instant LogLoss was 0.149788 with recorded gaps, 0.151369 at zero and 0.152105 at five seconds.", "since": "12-16T22:43"},
   {"id": "TIME-BYTES", "track": "delivery", "status": "done", "item": "Verified answer-time training reads (TIME-BYTES)", "why": "All ten successful worker calls used the captured bytes. Twenty planner failures and two worker failures were rejected.", "since": "12-16T21:44"},
@@ -4168,6 +4172,7 @@
   "s-w64kd-gate-ctx2048c-dec8-1ep/w8+s8"
  ],
  "results": [
+  {"id": "SM229-CLOCK", "track": "accuracy", "kind": "cpu", "date": "12-16", "ended_at": "2026-12-16T22:56:20+01:00", "name": "Small clock controls (SM229-CLOCK)", "eval": "Five invented histories, 22 offsets and three variants. Four seeds for the separate encoding check.", "takeaway": "All 330 session checks passed. Adding a new card later in a synthetic history changed earlier ID and calendar inputs under all four seeds.", "detail": {"verdict": "Hold prospective scoring until future rows cannot change earlier inputs.", "notes": ["Adding another review of an existing card preserved the earlier inputs. A new card changed 57–72 of 120 ID entries and 72–84 of 84 calendar entries across the three earlier rows.", "The gap pilot kept its prepared batch fixed, so the gap comparison still holds. No model was scored in these tests. The effect on predictions is unknown."]}, "link": {"href": "https://github.com/JSchoreels/anki-rwkv/blob/d007fc91563a98669d0a7fa0cbdfb4f69fd53cf8/docs/GPU_OPTIMIZATIONS.md", "text": "Read the synthetic evidence"}},
   {"id": "SM229-TIME", "track": "accuracy", "kind": "cpu", "date": "12-16", "ended_at": "2026-12-16T22:52:00+01:00", "name": "Recorded query times (SM229-TIME)", "eval": "All six session inputs on the same 6,790 events", "takeaway": "One history accounted for 1,373 of 1,461 exact zero gaps. All 22 overlaps came from another history.", "detail": {"verdict": "Separate timing strata within each history.", "notes": ["All six reconstructed session features matched. The duration was exactly 60 seconds on 1,164 events. Cap status is unknown.", "Recorded show times are reconstructed. Aggregate results cannot attribute threshold crossings to individual timing flags."]}},
   {"id": "SM229", "track": "accuracy", "kind": "gpu", "date": "12-16", "ended_at": "2026-12-16T22:46:47+01:00", "name": "Small query-gap sensitivity (SM229)", "eval": "Three public held-out histories and 6,790 events", "takeaway": "Across twelve fixed gaps, 138 events crossed 85%. Instant LogLoss was 0.149788 with recorded gaps, 0.151369 at zero and 0.152105 at five seconds.", "detail": {"verdict": "The gap alone can move a prediction across the threshold.", "notes": ["At five seconds, 69 moved below and five above relative to zero. Ahead predictions and ratings were unchanged. Both heads matched the reference at stored precision.", "The sample cannot establish prospective accuracy, causation or actual queue churn. No fixed-gap recommendation."]}, "started_at": "2026-12-16T22:46:27+01:00", "gpu_minutes": 0.335, "link": {"href": "https://github.com/JSchoreels/anki-rwkv/blob/6534ccf310687b3667b80a485b1705edc426582f/artifacts/small-model/sm229/result.md", "text": "Read the full gap sweep"}},
   {"id": "W01-CARRY", "track": "speed", "kind": "cpu", "date": "12-16", "ended_at": "2026-12-16T22:38:40+01:00", "name": "Tiny stream indices with carried state (W01-CARRY)", "eval": "Five layouts and 60 synthetic carry checks", "takeaway": "All tested stream inputs, saved shifts, states and gradients matched through fresh, continuing and reset transitions.", "detail": {"verdict": "Preserve all padding contributions.", "notes": ["The CPU reference used deterministic projections and disabled dropout. No measured speedup or device test."]}},
