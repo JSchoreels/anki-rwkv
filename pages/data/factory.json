@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T14:48:19+01:00",
- "updated": "2026-12-16 14:48",
- "material": "67ce33ddb7489566",
+ "generated_at": "2026-12-16T14:55:45+01:00",
+ "updated": "2026-12-16 14:55",
+ "material": "41419f8bc0da1030",
  "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Identify which parts of full Tiny updates need timing. Check ordered training masks on synthetic data. Keep eight-bit factors in use.",
+  "weekly": "Measure time inside full Tiny updates. Test whether ordered training masks detect label swaps that counts miss. Keep eight-bit factors in use.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -1070,13 +1070,24 @@
  ],
  "plan": [
   {
+   "id": "SM228",
+   "track": "speed",
+   "kind": "gpu-train",
+   "minutes": 2,
+   "what": "Full Tiny update timing (SM228). Measure seven intervals across 25 mixed updates.",
+   "when": "16 December · 2 GPU minutes estimated, 5 maximum",
+   "decides": "Find the largest interval in fresh and carried full chunks. Require identical training updates before interpreting times.",
+   "state": "planned"
+  },
+  {
    "id": "STEP-PHASES",
    "track": "speed",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Time inside full Tiny steps (STEP-PHASES).",
-   "when": "CPU preparation · 25 updates",
-   "decides": "The saved prefix matches the starting weights and all learning rates. Verify the isolated timing path before any GPU work."
+   "when": "16 December · two CPU processes",
+   "decides": "All 25 input batches and both ordered masks match byte for byte. Historical training saved counts only.",
+   "ended_at": "2026-12-16T14:55:33+01:00"
   },
   {
    "id": "MASK-PROOF",
@@ -4569,11 +4580,19 @@
  },
  "backlog": [
   {
+   "id": "SM228",
+   "track": "speed",
+   "status": "next",
+   "item": "Full Tiny update timing (SM228)",
+   "why": "Find the largest interval in fresh and carried full chunks. Require identical training updates before interpreting times.",
+   "since": "12-16T14:55"
+  },
+  {
    "id": "STEP-PHASES",
    "track": "speed",
    "item": "Time inside full Tiny steps (STEP-PHASES)",
-   "status": "next",
-   "why": "The saved prefix matches the starting weights and all learning rates. Verify the isolated timing path before any GPU work.",
+   "status": "done",
+   "why": "All 25 input batches and both ordered masks match byte for byte. Historical training saved counts only.",
    "since": "12-16T14:46"
   },
   {
@@ -5263,6 +5282,16 @@
   }
  ],
  "results": [
+  {
+   "id": "STEP-PHASES",
+   "date": "12-16",
+   "kind": "cpu",
+   "track": "speed",
+   "ended_at": "2026-12-16T14:55:33+01:00",
+   "name": "Time inside full Tiny steps (STEP-PHASES)",
+   "eval": "First seven training histories, 690,115 presentations",
+   "takeaway": "All 25 input batches and both ordered masks match byte for byte. Historical training saved counts only. Both filtered training paths, starting weights and 25 learning rates were verified."
+  },
   {
    "id": "TIME-INPUT",
    "date": "12-16",

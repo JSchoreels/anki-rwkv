@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-07 - Register full Tiny update timing (Agent)
+
+**Decision.** Proceed with [full Tiny update timing (SM228)](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/artifacts/small-model/sm228/design.md) under the timing decision (D-1216-06). The instrumented branch adds event markers to the pinned mixed trainer (5bacb654). Two fresh CPU processes verified both filtered exports and matched packed training tensor bytes, ordered masks, update keys and learning rates across 690,115 presentations. The first CPU receipt could not be saved in the restricted checkout, so its writer ran again with worktree access. No GPU work occurred during preflight.
+
+**Limits and reversal.** One timing ticket estimated at two GPU minutes, cap five. Require exact saved losses, gradient norms and counts, and phase reconciliation within 0.01 ms per step. No change to training arithmetic or the seven-history prefix, no new evaluation or counted speed round. Withhold or stop on failed checks. Keep the synthetic mask test as the independent fallback. Do not retain the diagnostic master for use.
+
+---
+
 ### D-1216-06 - Keep eight-bit states and investigate full Tiny updates (Agent)
 
 **Decision.** Close [synthetic six-bit arithmetic (SM227)](https://github.com/JSchoreels/anki-rwkv/blob/6ac2b10172d7777998d2f0a46a449a010001f793/artifacts/small-model/sm227/sm227-result.md). Both GPU implementations differed from CPU by up to 0.008560 relative on frozen operands and 0.30795 in recurrence. The eight-bit control also showed drift. The 5.5-second diagnostic establishes neither the historical cause nor a fix. Keep eight-bit factors (T24). Reopen six-bit scoring (SM225) only with a demonstrated remedy under the same 0.000010 limit. No scoring, activation or exploration credit.
