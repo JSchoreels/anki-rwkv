@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **Agent** - Keep the [eight-bit Tiny format (T24-SIZE)](https://github.com/JSchoreels/anki/blob/fa5418b45d725bdbfc0cfd8b69504d62e3fd2a26/rslib/src/rwkv/paired.rs#L26-L55). Each paired card or note takes 637, 925 or 1,501 bytes depending on its own answer count. No demonstrated savings.
+
 - **Agent** - [Tiny backward review (W05)](https://github.com/JSchoreels/anki-rwkv/blob/44ada2189ae8c67d015ccc373839ec2df885d2ec/artifacts/small-model/sm228/cpu-checks.md) found gaps in long-history kernel coverage. Keep the current trainer. CPU row ordering and synthetic worker guards passed. No device change.
 
 - **Agent** - [Full Tiny update timing (SM228)](https://github.com/JSchoreels/anki-rwkv/blob/4659f62dc51c827635fc8b11476132278cf87b9a/artifacts/small-model/sm228/sm228-result.md) put about 68% of full-step time in backward. Review existing kernels and test worker bindings and carried row order on CPU. No measured speedup.

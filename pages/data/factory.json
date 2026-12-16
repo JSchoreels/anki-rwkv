@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T15:15:52+01:00",
- "updated": "2026-12-16 15:15",
- "material": "3b8835ecf3138de3",
+ "generated_at": "2026-12-16T15:25:36+01:00",
+ "updated": "2026-12-16 15:25",
+ "material": "8ddc106d3a9c2038",
  "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Account for card and note storage in the eight-bit Tiny pair. Trace teacher eligibility from training records. Keep the current kernels and scoring paths.",
+  "weekly": "Trace the original teacher checkpoint and verify the training split before any next-visit proposal. Check how workers verify input versions. Keep the current training kernels and eight-bit Tiny format.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -20,7 +20,7 @@
     "name": "Smaller models",
     "target": 30,
     "metric": "Weight size, state bytes and replay cost",
-    "milestone": "Measure framing and payload bytes in the two Tiny members across the rank change. Keep six-bit scoring closed."
+    "milestone": "Use 637, 925 and 1,501 bytes per paired Tiny card or note at ranks one, two and four. Keep six-bit scoring closed."
    },
    {
     "key": "speed",
@@ -1070,13 +1070,23 @@
  ],
  "plan": [
   {
+   "id": "TIME-RECEIPT",
+   "track": "delivery",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Training input receipts (TIME-RECEIPT). Review worker checks before an answer-time fit.",
+   "when": "Independent CPU fallback",
+   "decides": "Check whether training workers verify both export versions before feature access. Specify rejection cases for stale receipts and swapped paths using synthetic metadata only."
+  },
+  {
    "id": "T24-SIZE",
    "track": "size",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Paired Tiny state accounting (T24-SIZE). Trace both eight-bit members at one, two, 15 and 16 answers.",
-   "when": "CPU only · December",
-   "decides": "How much storage comes from framing and which bytes are needed to replay each model?"
+   "when": "16 December · source inspection",
+   "decides": "With eight-bit factors, each paired card or note takes 637 bytes after one answer, 925 after 2–15 and 1,501 from 16 onward. The 85 bytes of metadata include fields needed for replay.",
+   "ended_at": "2026-12-16T15:25:24+01:00"
   },
   {
    "id": "TEACHER-LINEAGE",
@@ -1084,8 +1094,8 @@
    "kind": "cpu",
    "state": "planned",
    "what": "Teacher eligibility (TEACHER-LINEAGE). Trace existing training metadata for the next-visit proposal (ACC-NEXT).",
-   "when": "Independent CPU fallback",
-   "decides": "Is there an independent training-only subset? No predictions or fit."
+   "when": "December · CPU metadata review",
+   "decides": "The last two training protocols cover the same 5,001 users. Verify the original checkpoint and protected split boundaries before counting any eligible students. Stop if evidence is missing."
   },
   {
    "id": "TIME-FEATURE",
@@ -4641,11 +4651,27 @@
  },
  "backlog": [
   {
+   "id": "TEACHER-LINEAGE",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Teacher eligibility (TEACHER-LINEAGE)",
+   "why": "The last two training protocols cover the same 5,001 users. Verify the original checkpoint and protected split boundaries before counting any eligible students. Stop if evidence is missing.",
+   "since": "12-16T15:25"
+  },
+  {
+   "id": "TIME-RECEIPT",
+   "track": "delivery",
+   "status": "next",
+   "item": "Training input receipts (TIME-RECEIPT)",
+   "why": "Check whether training workers verify both export versions before feature access. Specify rejection cases for stale receipts and swapped paths using synthetic metadata only.",
+   "since": "12-16T15:25"
+  },
+  {
    "id": "T24-SIZE",
    "track": "size",
-   "status": "next",
+   "status": "done",
    "item": "Paired Tiny state accounting (T24-SIZE)",
-   "why": "Separate factors, shifts and record overhead at the rank switch. Check both card and note storage.",
+   "why": "With eight-bit factors, each paired card or note takes 637 bytes after one answer, 925 after 2–15 and 1,501 from 16 onward. The 85 bytes of metadata include fields needed for replay.",
    "since": "12-16T15:14"
   },
   {
@@ -5375,6 +5401,68 @@
   }
  ],
  "results": [
+  {
+   "id": "T24-SIZE",
+   "track": "size",
+   "kind": "cpu",
+   "date": "12-16",
+   "ended_at": "2026-12-16T15:25:24+01:00",
+   "name": "Paired Tiny state accounting (T24-SIZE)",
+   "eval": "Calculated serialized sizes for the eight-bit Tiny pair (SM217)",
+   "takeaway": "With eight-bit factors, each paired card or note takes 637 bytes after one answer, 925 after 2–15 and 1,501 from 16 onward. The 85 bytes of metadata include fields needed for replay.",
+   "detail": {
+    "verdict": "Keep the current format. At rank four, metadata accounts for 5.66% of the record. Only part of that could conceivably be removed.",
+    "table": {
+     "head": [
+      "Answers per card or note",
+      "Rank",
+      "One member (bytes)",
+      "Both with framing (bytes)",
+      "Metadata share"
+     ],
+     "rows": [
+      [
+       "1",
+       "1",
+       "309",
+       "637",
+       "13.34%"
+      ],
+      [
+       "2",
+       "2",
+       "453",
+       "925",
+       "9.19%"
+      ],
+      [
+       "15",
+       "2",
+       "453",
+       "925",
+       "9.19%"
+      ],
+      [
+       "16",
+       "4",
+       "741",
+       "1,501",
+       "5.66%"
+      ]
+     ]
+    },
+    "notes": [
+     "Count answers separately for each card and each note. A shared note can reach rank four before a particular card does.",
+     "Each member has 33 metadata bytes, 132 bytes of shifts and scales, and 144 bytes per rank for factors and their scales. The pair adds 19 bytes.",
+     "Compared with doubling the earlier single-member estimate (SM152), count an extra byte per member for the answer count plus the pair header.",
+     "These sizes exclude database overhead, caches and model weights. No collection was sampled."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki/blob/fa5418b45d725bdbfc0cfd8b69504d62e3fd2a26/rslib/src/rwkv/paired.rs#L26-L55",
+    "text": "Read the paired state writer"
+   }
+  },
   {
    "id": "TIME-FEATURE",
    "track": "delivery",
