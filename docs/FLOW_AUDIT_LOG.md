@@ -687,3 +687,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (Filtered Tiny registration (5a597d23) names launcher, logs and outputs) · 6 pushed: ok (main, track and trainer current, no stray outputs)
 - 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU training)
 - notes: The extra pass processed 222,996,818 reviews in 2,750 steps. The 5,500 visits include repeated histories.
+
+## 2026-12-16 13:50 — Filtered Tiny mixed-weight standard scoring (002652-sm226)
+- verdict: clean
+- 1 lane: ok (accuracy scoring) · 2 quiet: n/a · 3 expected: ok (9.9 of 15 min) · 4 exit: ok (0)
+- 5 handoff: ok (Filtered Tiny registration (5a597d23) names launcher, logs and outputs) · 6 pushed: ok (main, track and scoring checkout current, no stray outputs)
+- 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU scoring)
+- notes: The standard scoring pass covered all 723 expected users.
