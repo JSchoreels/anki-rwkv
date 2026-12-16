@@ -715,3 +715,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (Filtered Tiny registration (5a597d23) names launcher, logs and outputs) · 6 pushed: ok (main, track and scoring checkout current, no stray outputs)
 - 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU scoring)
 - notes: Pass one used session inputs and the registered 0.8 GPU memory cap.
+
+## 2026-12-16 14:42 — Synthetic six-bit arithmetic (002656-sm227)
+- verdict: clean
+- 1 lane: ok (numerical parity only) · 2 quiet: n/a · 3 expected: ok (5.5 seconds of 2 min) · 4 exit: ok (0)
+- 5 handoff: ok (Synthetic arithmetic registration (b33df2e4) names launch.py, gpu/check.out and outputs) · 6 pushed: ok (main, track and pinned implementation current, no stray outputs)
+- 7 docs: n/a · 8 no waiting agent: ok (detached WMI launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU diagnostic)
+- notes: The ticket log confirms 12 synthetic operand batches. No speed or quality measurement.

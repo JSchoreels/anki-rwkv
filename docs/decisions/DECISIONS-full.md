@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-06 - Keep eight-bit states and investigate full Tiny updates (Agent)
+
+**Decision.** Close [synthetic six-bit arithmetic (SM227)](https://github.com/JSchoreels/anki-rwkv/blob/6ac2b10172d7777998d2f0a46a449a010001f793/artifacts/small-model/sm227/sm227-result.md). Both GPU implementations differed from CPU by up to 0.008560 relative on frozen operands and 0.30795 in recurrence. The eight-bit control also showed drift. The 5.5-second diagnostic establishes neither the historical cause nor a fix. Keep eight-bit factors (T24). Reopen six-bit scoring (SM225) only with a demonstrated remedy under the same 0.000010 limit. No scoring, activation or exploration credit.
+
+**Evidence.** Time between updates (STEP-GAPS) was 1.53–1.77% of elapsed trainer time on four filtered Tiny passes (SM226). Reconciled all 22,005 adjacent intervals per pass with device endpoints, without adding concurrent copies or host work. This limits the opportunity outside updates. The previous four-week split of 474.78 GPU hours was 71.65% accuracy, 21.37% size, 0.67% speed and 6.31% delivery against 40%, 30%, 20% and 10%. No queued successor needed cancellation.
+
+**Priorities.** First investigate time inside full Tiny steps (STEP-PHASES). CPU preparation verified the original start weights, schedule and chunk boundaries across the first 25 updates of the mixed first pass. No equivalent phase traces in the run. Only consider a single instrumented training prefix after verifying isolation, input bindings, matching update keys and timing conditions. Estimate two GPU minutes with a five-minute cap if eligible. No new counted speed round (R01), tuning or broader validation. Second, answer-time input separation (TIME-INPUT) passed the synthetic worker rehearsal. Its test guard rejected stale revisions, a mismatched second view, the default training path and mock held-out overlap. The original resolver still defaults to the unfiltered data. Require explicit validated bindings before any fit. Third, test ordered training masks (MASK-PROOF) on synthetic chunks as independent work.
+
+**Reversal.** Withdraw any unstarted diagnostic if the timing evidence or guards are inadequate. Preserve original weights, scoring inputs and the prior decision on the 20% training control. Keep the 28 December exploration review and January readiness separate.
+
+---
+
 ### D-1216-05 - Diagnose six-bit arithmetic on synthetic states (Agent)
 
 **Decision.** Start [synthetic six-bit arithmetic (SM227)](https://github.com/JSchoreels/anki-rwkv/blob/b33df2e43b4541c6c50c3d23c76f25ddacefa55c/artifacts/small-model/sm227/design.md). A new synthetic test compares frozen operands and recurrence across the rank change. CPU preflight passed. One GPU check, two minutes estimated and five maximum. This does not reopen the six-bit user comparison (SM225). Keep the 0.000010 limit, eight-bit state format (T24), existing models and evaluation unchanged. No promotion or exploration credit.

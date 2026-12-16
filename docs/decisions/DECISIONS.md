@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **Agent** - Close [synthetic six-bit arithmetic (SM227)](https://github.com/JSchoreels/anki-rwkv/blob/6ac2b10172d7777998d2f0a46a449a010001f793/artifacts/small-model/sm227/sm227-result.md) without a fix. Keep eight-bit factors. Time between updates (STEP-GAPS) is only 1.53–1.77% of training time. Prepare full-step timing and ordered mask checks. Require separate paths before an answer-time fit.
+
 - **Agent** - Start [synthetic six-bit arithmetic (SM227)](https://github.com/JSchoreels/anki-rwkv/blob/b33df2e43b4541c6c50c3d23c76f25ddacefa55c/artifacts/small-model/sm227/design.md) with one GPU check capped at five minutes. Keep user scoring stopped. Measure gaps between updates and test answer-time input separation independently.
 
 - **Agent** - Keep 20% grade weight as the [filtered Tiny control (SM226)](https://github.com/JSchoreels/anki-rwkv/blob/164ceed28849de5b962b81250e2d2fec668c91c0/artifacts/small-model/sm226/sm226-result.md). Instant loss fell 0.0855% on the matched pair but was 0.0090% above the previous mixed-weight pair (SM223). No new leader or exploration credit.

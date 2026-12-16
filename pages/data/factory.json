@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T14:39:12+01:00",
- "updated": "2026-12-16 14:39",
- "material": "815955107e60b184",
- "summary": "idle, finished 002656",
+ "generated_at": "2026-12-16T14:48:19+01:00",
+ "updated": "2026-12-16 14:48",
+ "material": "67ce33ddb7489566",
+ "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Check six-bit factor arithmetic on synthetic matrices and measure gaps between training updates. Keep eight-bit Tiny states in use.",
+  "weekly": "Identify which parts of full Tiny updates need timing. Check ordered training masks on synthetic data. Keep eight-bit factors in use.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -20,21 +20,21 @@
     "name": "Smaller models",
     "target": 30,
     "metric": "Weight size, state bytes and replay cost",
-    "milestone": "Compare CPU and GPU reconstructions at the rank change. Keep six-bit user scoring stopped pending a demonstrated repair."
+    "milestone": "Keep eight-bit Tiny states in use. Require a demonstrated fix before reconsidering six-bit scoring."
    },
    {
     "key": "speed",
     "name": "Training speed",
     "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "Bound time between updates using saved device events. Full chunks account for about 77% of measured step time."
+    "milestone": "Separate forward, backward and optimizer time on full Tiny steps. Require matched update evidence before interpreting timings."
    },
    {
     "key": "delivery",
     "name": "Confirmation and delivery",
     "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "Before integration, verify answer-time predictions, calibration, grade costs and default loading on the accepted pair."
+    "milestone": "Enforce separate training and scoring paths before any answer-time fit. Verify calibration and paired loading before integration."
    }
   ],
   "windows": [
@@ -1070,17 +1070,42 @@
  ],
  "plan": [
   {
+   "id": "STEP-PHASES",
+   "track": "speed",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Time inside full Tiny steps (STEP-PHASES).",
+   "when": "CPU preparation · 25 updates",
+   "decides": "The saved prefix matches the starting weights and all learning rates. Verify the isolated timing path before any GPU work."
+  },
+  {
+   "id": "MASK-PROOF",
+   "track": "accuracy",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Ordered training masks (MASK-PROOF).",
+   "when": "Independent CPU fallback",
+   "decides": "Test whether ordered mask hashes catch swapped labels and reordered chunks even when counts agree."
+  },
+  {
+   "id": "TIME-INPUT",
+   "track": "delivery",
+   "kind": "cpu",
+   "state": "done",
+   "ended_at": "2026-12-16T14:44:22+01:00",
+   "what": "Answer-time input separation (TIME-INPUT). Test the pinned resolver with synthetic directories.",
+   "when": "16 December · synthetic worker",
+   "decides": "A mock worker kept the explicit training path separate from scoring. The current loader still needs a guard before reading real features."
+  },
+  {
    "id": "SM227",
    "track": "size",
    "kind": "gpu-score",
    "minutes": 2,
    "what": "Synthetic six-bit arithmetic (SM227). Compare frozen matrices and recurrent states across CPU and two GPU paths.",
-   "when": "16 December · one synthetic check, 2 GPU minutes estimated, 5 maximum",
-   "decides": "Does the unfused path avoid a disagreement at the change from rank two to four? No user scoring.",
+   "when": "16 December · 5.5 seconds",
+   "decides": "Neither GPU path prevented drift on identical synthetic inputs. Keep eight-bit factors (T24) and the existing scoring stop.",
    "state": "done",
-   "ended": "14:38",
-   "exit": 0,
-   "started": "14:38",
    "started_at": "2026-12-16T14:38:42+01:00",
    "ended_at": "2026-12-16T14:38:47+01:00"
   },
@@ -1088,10 +1113,11 @@
    "id": "STEP-GAPS",
    "track": "speed",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Time between updates (STEP-GAPS). Compare device events on matched Tiny training passes.",
    "when": "16 December · existing timings",
-   "decides": "Bound the potential gain outside training steps, separating user boundaries from full chunks."
+   "decides": "Gaps account for only 1.53% to 1.77% of training time. Look inside full steps before proposing a speed change.",
+   "ended_at": "2026-12-16T14:41:50+01:00"
   },
   {
    "id": "SM226",
@@ -4543,27 +4569,43 @@
  },
  "backlog": [
   {
+   "id": "STEP-PHASES",
+   "track": "speed",
+   "item": "Time inside full Tiny steps (STEP-PHASES)",
+   "status": "next",
+   "why": "The saved prefix matches the starting weights and all learning rates. Verify the isolated timing path before any GPU work.",
+   "since": "12-16T14:46"
+  },
+  {
+   "id": "MASK-PROOF",
+   "track": "accuracy",
+   "item": "Ordered training masks (MASK-PROOF)",
+   "status": "next",
+   "why": "Test whether ordered mask hashes catch swapped labels and reordered chunks even when counts agree.",
+   "since": "12-16T14:46"
+  },
+  {
    "id": "SM227",
    "track": "size",
-   "status": "next",
+   "status": "done",
    "item": "Synthetic six-bit arithmetic (SM227)",
-   "why": "CPU preflight passed at widths 16 and 32. Compare identical inputs on both GPU paths. The original user check stays closed.",
+   "why": "Neither GPU path prevented drift on identical synthetic inputs. Keep eight-bit factors (T24) and the existing scoring stop.",
    "since": "12-16T14:35"
   },
   {
    "id": "STEP-GAPS",
    "track": "speed",
-   "status": "next",
+   "status": "done",
    "item": "Time between updates (STEP-GAPS)",
-   "why": "Measure gaps from existing device timestamps before proposing more training speed work. No new benchmark.",
+   "why": "Gaps account for only 1.53% to 1.77% of training time. Look inside full steps before proposing a speed change.",
    "since": "12-16T14:32"
   },
   {
    "id": "TIME-INPUT",
    "track": "delivery",
-   "status": "next",
+   "status": "done",
    "item": "Answer-time input separation (TIME-INPUT)",
-   "why": "Test training and scoring paths with synthetic files in separate workers. No fitting, export or activation.",
+   "why": "A mock worker kept the explicit training path separate from scoring. The current loader still needs a guard before reading real features.",
    "since": "12-16T14:32"
   },
   {
@@ -4627,7 +4669,7 @@
    "id": "SM225",
    "track": "size",
    "item": "Six-bit Tiny states (SM225)",
-   "why": "One Instant difference exceeded the strict limit. No repeated scoring. The separate arithmetic check (SM227) uses only synthetic matrices.",
+   "why": "The strict Instant limit still holds. Synthetic arithmetic (SM227) found no remedy. Reopen only after a demonstrated fix.",
    "since": "12-14T13:19"
   },
   {
@@ -5221,6 +5263,123 @@
   }
  ],
  "results": [
+  {
+   "id": "TIME-INPUT",
+   "date": "12-16",
+   "kind": "cpu",
+   "track": "delivery",
+   "ended_at": "2026-12-16T14:44:22+01:00",
+   "name": "Answer-time input separation (TIME-INPUT)",
+   "eval": "Synthetic paths and one separate worker",
+   "takeaway": "A mock worker kept the explicit training path separate from scoring. The current loader still needs a guard before reading real features. The test guard rejected stale and mismatched views, the original training path and mock user overlap. No fit or deployment."
+  },
+  {
+   "id": "STEP-GAPS",
+   "date": "12-16",
+   "kind": "cpu",
+   "track": "speed",
+   "ended_at": "2026-12-16T14:41:50+01:00",
+   "name": "Time between updates (STEP-GAPS)",
+   "eval": "Four matched passes of filtered Tiny (SM226), 22,005 intervals per pass",
+   "takeaway": "Gaps account for only 1.53% to 1.77% of training time. Look inside full steps before proposing a speed change. This bounds the opportunity. No speed improvement was measured.",
+   "detail": {
+    "verdict": "Small gaps between updates. The timings do not identify a bottleneck inside a step.",
+    "table": {
+     "head": [
+      "Pass",
+      "New user (s)",
+      "Full (s)",
+      "Tail (s)",
+      "Net gap (s)",
+      "Share"
+     ],
+     "rows": [
+      [
+       "Stock 1",
+       "92.14",
+       "39.68",
+       "25.04",
+       "156.85",
+       "1.77%"
+      ],
+      [
+       "Mixed 1",
+       "90.82",
+       "41.94",
+       "17.44",
+       "150.19",
+       "1.69%"
+      ],
+      [
+       "Stock 2",
+       "90.02",
+       "47.16",
+       "8.61",
+       "145.79",
+       "1.65%"
+      ],
+      [
+       "Mixed 2",
+       "86.57",
+       "44.23",
+       "5.11",
+       "135.90",
+       "1.53%"
+      ]
+     ]
+    },
+    "notes": [
+     "Groups show positive intervals by the next step. Net includes less than 0.010 seconds of negative residual per pass. The denominator is elapsed trainer time per pass.",
+     "Event spans exclude startup and teardown. No overlapping transfer or host times were added."
+    ]
+   }
+  },
+  {
+   "id": "SM227",
+   "date": "12-16",
+   "kind": "gpu",
+   "track": "size",
+   "started_at": "2026-12-16T14:38:42+01:00",
+   "ended_at": "2026-12-16T14:38:47+01:00",
+   "gpu_minutes": 0.09,
+   "name": "Synthetic six-bit arithmetic (SM227)",
+   "eval": "128 synthetic sequences at widths 16 and 32. No user evaluation.",
+   "takeaway": "Neither GPU path prevented drift on identical synthetic inputs. Keep eight-bit factors (T24) and the existing scoring stop.",
+   "detail": {
+    "verdict": "No fix demonstrated. The earlier Instant loss difference remains unexplained.",
+    "table": {
+     "head": [
+      "Peak relative matrix difference",
+      "Fused",
+      "Unfused"
+     ],
+     "rows": [
+      [
+       "Six-bit frozen",
+       "0.00856",
+       "0.00856"
+      ],
+      [
+       "Six-bit recurrent",
+       "0.30795",
+       "0.30795"
+      ],
+      [
+       "Eight-bit recurrent",
+       "0.30275",
+       "0.06202"
+      ]
+     ]
+    },
+    "notes": [
+     "Both GPU implementations were compared with CPU. These are maximum relative Frobenius differences across sampled writes. The median was zero in the worst six-bit recurrent group. These numbers do not estimate prediction loss."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/6ac2b10172d7777998d2f0a46a449a010001f793/artifacts/small-model/sm227/sm227-result.md",
+    "text": "Read the synthetic comparison"
+   }
+  },
   {
    "id": "SM226",
    "date": "12-16",
