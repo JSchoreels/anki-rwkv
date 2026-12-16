@@ -631,3 +631,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (Filtered Tiny registration (5a597d23) names the launcher, logs and outputs) · 6 pushed: ok (main and track match origin, report-only scan found 0 of 348897 ignored files tracked elsewhere)
 - 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU training, no CPU-heavy scoring or timing overlap)
 - notes: The launcher verified 579,585,986 filtered reviews and recorded a final update offset of 949210.
+
+## 2026-12-16 07:09 — Filtered Tiny stock extra pass (002644-sm226)
+- verdict: clean
+- 1 lane: ok (accuracy training, incidental throughput only) · 2 quiet: n/a · 3 expected: ok (45.1 of 60 min) · 4 exit: ok (0)
+- 5 handoff: ok (Filtered Tiny registration (5a597d23) names the launcher, logs and outputs) · 6 pushed: ok (main and track match origin, report-only scan found 0 of 348898 ignored files tracked elsewhere)
+- 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU training, no CPU-heavy scoring or timing overlap)
+- notes: The launcher recorded 222,996,818 reviews across 5,500 visits and 2,750 steps.
