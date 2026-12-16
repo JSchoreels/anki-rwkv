@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-17T00:02:44+01:00",
- "updated": "2026-12-17 00:02",
- "material": "acda24006262513c",
+ "generated_at": "2026-12-17T00:58:04+01:00",
+ "updated": "2026-12-17 00:58",
+ "material": "7e6d1f487bca95e5",
  "summary": "running 002660",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Thursday 17 December first priority: assess stable scheduling and Ascending R. Check the cost of a second state, queue invalidation and a prospective head for a late-afternoon recommendation.",
+  "weekly": "Thursday 17 December · Assess scheduling stability and Ascending R for the late-afternoon recommendation. Check idle refresh at 80% and 82% on finalized Small scores. Require a separate clock and rank check for session-aware Big (SM188).",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -849,7 +849,7 @@
    "track": "accuracy",
    "ticket": "002660-sm231",
    "started": "23:49",
-   "elapsed": "0:13",
+   "elapsed": "1:08",
    "progress": null,
    "eta": "~05:49"
   }
@@ -1098,6 +1098,24 @@
    "ticket": "002660-sm231",
    "started_at": "2026-12-16T23:49:20+01:00",
    "ends_at": "2026-12-17T05:49:20+01:00"
+  },
+  {
+   "id": "ISSUE40",
+   "track": "accuracy",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Small idle refresh and timing (ISSUE40).",
+   "when": "17 December · final public scores",
+   "decides": "After the final six-bit comparison, check fixed 80% and 82% thresholds and isolate the query gap by timing group. Diagnostic only."
+  },
+  {
+   "id": "SM188-IDLE",
+   "track": "delivery",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Big idle refresh and rank (SM188-IDLE).",
+   "when": "17 December · release checklist only",
+   "decides": "Plan a separate check for delayed reopenings at 82% dynamic retention. Separate gap and clock effects through ten minutes. Compare browser and reviewer eligibility and rank for the same cards. No run scheduled."
   },
   {
    "id": "SM230-STATE",
@@ -4929,6 +4947,22 @@
    "item": "Matched six-bit Small scheduling (SM231)",
    "why": "Compare the same six-bit state format across both Small generations. Check accuracy, calibration, ranking and eligibility on the public cohort before Thursday’s recommendation.",
    "since": "12-16T23:44"
+  },
+  {
+   "id": "ISSUE40",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Small idle refresh and timing (ISSUE40)",
+   "why": "After the final six-bit comparison, check fixed 80% and 82% thresholds and isolate the query gap by timing group. Diagnostic only.",
+   "since": "12-17T00:56"
+  },
+  {
+   "id": "SM188-IDLE",
+   "track": "delivery",
+   "status": "next",
+   "item": "Big idle refresh and rank (SM188-IDLE)",
+   "why": "Plan a separate check for delayed reopenings at 82% dynamic retention. Separate gap and clock effects through ten minutes. Compare browser and reviewer eligibility and rank for the same cards. No run scheduled.",
+   "since": "12-17T00:56"
   },
   {
    "id": "SM230-STATE",
