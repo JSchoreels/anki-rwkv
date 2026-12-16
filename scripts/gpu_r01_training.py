@@ -586,6 +586,12 @@ def run_case(args):
         previous_compute = None
         origin = torch.cuda.Event(enable_timing=True)
         origin.record()
+        phase_events = [[torch.cuda.Event(enable_timing=True) for _ in range(6)] for _ in range(25)]  # phase-only
+        # Allocate the lazy CUDA events before the first timed update.
+        for markers in phase_events:
+            for marker in markers:
+                marker.record()
+        phase_spans = []  # phase-only
         coverage = {}
         pool_context = prestarted_pool(pool_stack, warm_pool) if warm_pool is not None else preparation_pool(workers)
         with limited_gpu(0, 0, path), pool_context as pool, (path / "updates.jsonl").open("w", encoding="utf-8") as log:
@@ -684,6 +690,7 @@ def run_case(args):
                     update_started = time.perf_counter()
                     timing_start = torch.cuda.Event(enable_timing=True)
                     timing_start.record()
+                    phase = phase_events[len(phase_spans)]  # phase-only
                     cache_info = getattr(item, "cache_info", None)
                     if cache_info:
                         counters = report["cache_stats"]
@@ -745,6 +752,7 @@ def run_case(args):
                     if options.get("async_transfer"):
                         compute_started = torch.cuda.Event(enable_timing=True)
                         compute_started.record()
+                    phase[0].record()  # phase-only
                     if lean_reset and active is base:
                         for parameter in lean_child:
                             parameter.grad = None
@@ -755,6 +763,7 @@ def run_case(args):
                         grouped.downcast()
                     else:
                         active.copy_downcast_(master, dtype)
+                    phase[1].record()  # phase-only
                     capture_start = time.perf_counter()
                     if isinstance(active, __import__("scripts.gpu_optimizations", fromlist=["GraphTrainingAdapter"]).GraphTrainingAdapter):
                         is_capture = active.graph is None
@@ -777,6 +786,7 @@ def run_case(args):
                         # F77a: cudaStreamQuery submits the WDDM software queue, so the GPU starts the
                         # forward while the host records the backward. Scheduling only; no arithmetic change.
                         torch.cuda.current_stream().query()
+                    phase[2].record()  # phase-only
                     if not graphs or active is base:
                         stats.average_loss.backward()
                     if wddm_flush:
@@ -784,6 +794,7 @@ def run_case(args):
                     if options.get("concurrent_splits"):
                         from expertium.model.srs_model import wait_split_streams
                         wait_split_streams()
+                    phase[3].record()  # phase-only
                     if grouped:
                         grouped.transfer_grads()
                     else:
@@ -794,7 +805,9 @@ def run_case(args):
                           if catch_up else 7e-4 * min(1.0, (report["updates"] + 1 + update_offset) / 5))
                     for group in optimizer.param_groups:
                         group["lr"] = lr
+                    phase[4].record()  # phase-only
                     optimizer.step()
+                    phase[5].record()  # phase-only
                     if options.get("async_transfer"):
                         compute_ended = torch.cuda.Event(enable_timing=True)
                         compute_ended.record()
@@ -811,6 +824,7 @@ def run_case(args):
                         record["updates"] += 1
                     timing_end = torch.cuda.Event(enable_timing=True)
                     timing_end.record()
+                    phase_spans.append([timing_start, *phase, timing_end])  # phase-only
                     update = {"step": report["updates"], "user": user, "item": item, "curve_n": curve_n,
                               "instant_n": instant_n, "lr": lr, "parts": parts,
                               "compute": (compute_started, compute_ended) if options.get("async_transfer") else None,
@@ -843,6 +857,8 @@ def run_case(args):
                 source.close()
         torch.cuda.synchronize()
         report["training_seconds"] = time.perf_counter() - train_started
+        assert len(phase_spans) == 25  # phase-only
+        report["phase_ms"] = [[a.elapsed_time(b) for a,b in zip(events,events[1:])] for events in phase_spans]  # phase-only
         if restore_affinity is not None:
             # F71: the evaluation pool would inherit the main-process cores; return to the original set.
             import psutil
