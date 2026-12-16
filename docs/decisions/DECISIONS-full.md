@@ -13,6 +13,10 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-24 - Study campaign session inputs (You)
+
+Campaign session inputs (CAM-SESSION) is queued for a separate internal comparison. Test whether session inputs improve prediction for consenting research contributors whose histories show little evidence of prior SM-2 use. Keep the study separate from public benchmarks. No training or production changes. Keep findings private.
+
 ### D-1216-23 - Match six-bit state overnight (You)
 
 Jonathan authorized a new overnight comparison on more users with both Small checkpoints at build 125 six-bit precision. Matched six-bit Small scheduling (SM231) supersedes the pilot-only scoring stop for one new public comparison. No rerun of the prior mixed-precision pilot. Target all 723 standard public histories, beginning with a length-stratified 512-user core. Both arms use the same 2/16/4 low-rank schedule, six-bit factors and compact shifts. Preserve stock live anchors and the controlled answer-boundary conventions, including the 1,000-answer warm-up. Keep prospective and live outcomes separate.
