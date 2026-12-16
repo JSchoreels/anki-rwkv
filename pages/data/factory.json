@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-16T21:44:31+01:00",
- "updated": "2026-12-16 21:44",
- "material": "05da3549411e27bc",
- "summary": "idle",
+ "generated_at": "2026-12-16T22:46:55+01:00",
+ "updated": "2026-12-16 22:46",
+ "material": "2b84f9820e107d92",
+ "summary": "idle, finished 002658",
  "roadmap": {
   "reviewed": "2026-12-14",
   "weekly": "Make the answer-time loader consume verified bytes. Test fixed-size indices across Tiny carry boundaries and document missing delivery evidence.",
@@ -43,7 +43,7 @@
     "start": "2026-11-19",
     "end": "2026-12-16",
     "seconds": {
-     "accuracy": 1224649,
+     "accuracy": 1224669,
      "size": 365212,
      "speed": 11537,
      "delivery": 107821,
@@ -55,7 +55,7 @@
     "start": "2026-12-14",
     "end": "2026-12-16",
     "seconds": {
-     "accuracy": 93505,
+     "accuracy": 93525,
      "size": 17,
      "speed": 24,
      "delivery": 0,
@@ -79,7 +79,7 @@
     "start": "2026-12-01",
     "end": "2026-12-16",
     "seconds": {
-     "accuracy": 829336,
+     "accuracy": 829356,
      "size": 74212,
      "speed": 11537,
      "delivery": 67655,
@@ -1008,6 +1008,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002658-sm229",
+   "id": "SM229",
+   "what": "Small query-gap sensitivity (SM229): three held-out public users at twelve fixed gaps",
+   "outcome": "",
+   "ended": "22:46",
+   "date": "12-16",
+   "exit": 0,
+   "ran": "0:00:20"
+  },
+  {
    "ticket": "002657-sm228",
    "id": "SM228",
    "what": "Full Tiny update timing (SM228): 25 mixed training updates without evaluation",
@@ -1056,19 +1066,24 @@
    "date": "12-16",
    "exit": 0,
    "ran": "0:13:58"
-  },
-  {
-   "ticket": "002652-sm226",
-   "id": "SM226",
-   "what": "Filtered Tiny recipe comparison (SM226): scoring mixx at w8+s8hx8 (session inputs) on the 732 set, pass 1, cap 0.8",
-   "outcome": "",
-   "ended": "13:48",
-   "date": "12-16",
-   "exit": 0,
-   "ran": "0:09:55"
   }
  ],
  "plan": [
+  {
+   "id": "SM229",
+   "track": "accuracy",
+   "kind": "gpu-score",
+   "minutes": 3,
+   "what": "Small query-gap sensitivity (SM229). Compare observed inputs with twelve fixed gaps at identical review states.",
+   "when": "16 December · one scoring diagnostic",
+   "decides": "Measure LogLoss and 85% crossings on three public held-out histories. Review before expansion.",
+   "state": "done",
+   "ended": "22:46",
+   "exit": 0,
+   "started": "22:46",
+   "started_at": "2026-12-16T22:46:27+01:00",
+   "ended_at": "2026-12-16T22:46:47+01:00"
+  },
   {
    "id": "TIME-BYTES",
    "track": "delivery",
@@ -4799,6 +4814,14 @@
   "label": "Breaks: no GPU work 20:00&ndash;01:00 (from 10-30; tonight from 21:04; Sunday from 16:00). Jobs that would run into a break wait for 01:00"
  },
  "backlog": [
+  {
+   "id": "SM229",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Small query-gap sensitivity (SM229)",
+   "why": "Separate sensitivity to the gap input from clock changes before testing prospective estimates.",
+   "since": "12-16T22:43"
+  },
   {
    "id": "TIME-BYTES",
    "track": "delivery",
