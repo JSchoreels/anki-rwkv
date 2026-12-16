@@ -722,3 +722,11 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (Synthetic arithmetic registration (b33df2e4) names launch.py, gpu/check.out and outputs) · 6 pushed: ok (main, track and pinned implementation current, no stray outputs)
 - 7 docs: n/a · 8 no waiting agent: ok (detached WMI launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU diagnostic)
 - notes: The ticket log confirms 12 synthetic operand batches. No speed or quality measurement.
+
+## 2026-12-16 14:57 — Full Tiny update timing (002657-sm228)
+- verdict: 1 violation
+- 1 lane: ok (timing, GPU and cpu-heavy) · 2 quiet: ok (14:57:07–14:57:31 Brussels) · 3 expected: ok (24.7 seconds of 2 min) · 4 exit: ok (0)
+- 5 handoff: VIOLATION (bf5c05cd names launch.py and outputs, but neither HANDOFF.md nor gpu/launch-sm228-gpu.log records the ticket ID) · 6 pushed: ok (both current, no stray outputs)
+- 7 docs: pending operator review · 8 no waiting agent: ok (WMI, stdout_tty false, no agent parent) · 9 outside work: ok (operator observed CPU 4%, GPU 0%, desktop processes only before launch)
+- notes: Queue history links the launcher to this ticket. Add the ID to the track handoff when recording results.
+- resolution: Timing report (4659f62d) added the ticket ID to the committed handoff and recorded measurements in the track ledger. The original queue output gpu/check.out also names this ticket. Keep the audit finding for traceability.

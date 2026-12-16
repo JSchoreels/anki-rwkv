@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T14:57:32+01:00",
- "updated": "2026-12-16 14:57",
- "material": "d36226920a8aa8bb",
- "summary": "idle, finished 002657",
+ "generated_at": "2026-12-16T15:04:27+01:00",
+ "updated": "2026-12-16 15:04",
+ "material": "dc23ddcea4613291",
+ "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Measure time inside full Tiny updates. Test whether ordered training masks detect label swaps that counts miss. Keep eight-bit factors in use.",
+  "weekly": "Check which backward kernels could work for long Tiny histories. Verify answer-time paths in workers and test row ordering with synthetic inputs.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -27,14 +27,14 @@
     "name": "Training speed",
     "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "Separate forward, backward and optimizer time on full Tiny steps. Require matched update evidence before interpreting timings."
+    "milestone": "Backward took about 68% of full-step time. Check kernel eligibility and ordering before a new speed proposal."
    },
    {
     "key": "delivery",
     "name": "Confirmation and delivery",
     "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "Enforce separate training and scoring paths before any answer-time fit. Verify calibration and paired loading before integration."
+    "milestone": "Test worker failures before any answer-time fit. Keep scoring on original data and verify calibration and paired loading before integration."
    }
   ],
   "windows": [
@@ -1070,17 +1070,41 @@
  ],
  "plan": [
   {
+   "id": "W05",
+   "track": "speed",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Tiny backward path (W05). Map the active training code to earlier exact kernels and check shape coverage.",
+   "when": "CPU only · December",
+   "decides": "Are long carried shapes covered by prior parity checks?"
+  },
+  {
+   "id": "TIME-WORKER",
+   "track": "delivery",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Answer-time worker guard (TIME-WORKER). Reject stale training paths before a worker can skip a failed example.",
+   "when": "CPU only · December",
+   "decides": "Require worker errors to reach the parent and keep scoring on its original path."
+  },
+  {
+   "id": "ROW-ORDER",
+   "track": "speed",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Carried row order (ROW-ORDER). Exercise padding, repeated sources, multiple splits and a partial tail on synthetic inputs.",
+   "when": "CPU only · December",
+   "decides": "Require stable order, unique kept destinations and detection of a swapped duplicate."
+  },
+  {
    "id": "SM228",
    "track": "speed",
    "kind": "gpu-train",
    "minutes": 2,
    "what": "Full Tiny update timing (SM228). Measure seven intervals across 25 mixed updates.",
-   "when": "16 December · 2 GPU minutes estimated, 5 maximum",
-   "decides": "Find the largest interval in fresh and carried full chunks. Require identical training updates before interpreting times.",
+   "when": "16 December · 24.7 seconds",
+   "decides": "Backward took 68.21% of full-step time at the start of a history and 68.03% when carrying state. Investigate backward first.",
    "state": "done",
-   "ended": "14:57",
-   "exit": 0,
-   "started": "14:57",
    "started_at": "2026-12-16T14:57:07+01:00",
    "ended_at": "2026-12-16T14:57:31+01:00"
   },
@@ -1098,10 +1122,11 @@
    "id": "MASK-PROOF",
    "track": "accuracy",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Ordered training masks (MASK-PROOF).",
-   "when": "Independent CPU fallback",
-   "decides": "Test whether ordered mask hashes catch swapped labels and reordered chunks even when counts agree."
+   "when": "16 December · synthetic CPU check",
+   "decides": "The hash detected both a count-preserving swap and reordered chunks. It stayed stable across seven restart points and both grade weights.",
+   "ended_at": "2026-12-16T15:01:04+01:00"
   },
   {
    "id": "TIME-INPUT",
@@ -4585,11 +4610,27 @@
  },
  "backlog": [
   {
-   "id": "SM228",
+   "id": "TIME-WORKER",
+   "track": "delivery",
+   "status": "next",
+   "item": "Answer-time worker guard (TIME-WORKER)",
+   "why": "Reject stale training paths before a worker can skip a failed example. Require worker errors to reach the parent and keep scoring on its original path.",
+   "since": "12-16T15:02"
+  },
+  {
+   "id": "ROW-ORDER",
    "track": "speed",
    "status": "next",
+   "item": "Carried row order (ROW-ORDER)",
+   "why": "Exercise padding, repeated sources, multiple splits and a partial tail on synthetic inputs. Require stable order, unique kept destinations and detection of a swapped duplicate.",
+   "since": "12-16T15:02"
+  },
+  {
+   "id": "SM228",
+   "track": "speed",
+   "status": "done",
    "item": "Full Tiny update timing (SM228)",
-   "why": "Find the largest interval in fresh and carried full chunks. Require identical training updates before interpreting times.",
+   "why": "Backward took 68.21% of full-step time at the start of a history and 68.03% when carrying state. Investigate backward first.",
    "since": "12-16T14:55"
   },
   {
@@ -4604,8 +4645,8 @@
    "id": "MASK-PROOF",
    "track": "accuracy",
    "item": "Ordered training masks (MASK-PROOF)",
-   "status": "next",
-   "why": "Test whether ordered mask hashes catch swapped labels and reordered chunks even when counts agree.",
+   "status": "done",
+   "why": "The hash detected both a count-preserving swap and reordered chunks. It stayed stable across seven restart points and both grade weights.",
    "since": "12-16T14:46"
   },
   {
@@ -5026,11 +5067,11 @@
    "since": "11-01T10:45"
   },
   {
-   "status": "idea",
-   "item": "Exact kernel work for the w64 width",
+   "status": "next",
+   "item": "Tiny backward path (W05)",
    "id": "W05",
-   "why": "w64 still ~21% slower than the w32 fast kernels at short windows; bit-for-bit identical",
-   "track": "small model"
+   "why": "Five saved configurations use standard row selection, normalization and stateful recurrence. Check long carried shapes and ordering before considering other kernels.",
+   "track": "speed"
   },
   {
    "status": "idea",
@@ -5287,6 +5328,76 @@
   }
  ],
  "results": [
+  {
+   "id": "MASK-PROOF",
+   "date": "12-16",
+   "kind": "cpu",
+   "track": "accuracy",
+   "ended_at": "2026-12-16T15:01:04+01:00",
+   "name": "Ordered training masks (MASK-PROOF)",
+   "eval": "715,570 synthetic positions, 26 chunks and seven restart boundaries",
+   "takeaway": "The hash detected both a count-preserving swap and reordered chunks. It stayed stable across seven restart points and both grade weights. This checks CPU mask construction. It cannot verify historical device inputs."
+  },
+  {
+   "id": "SM228",
+   "date": "12-16",
+   "kind": "gpu",
+   "track": "speed",
+   "started_at": "2026-12-16T14:57:07+01:00",
+   "ended_at": "2026-12-16T14:57:31+01:00",
+   "gpu_minutes": 0.41,
+   "name": "Full Tiny update timing (SM228)",
+   "eval": "Seven histories and 25 matched updates, two warm-ups excluded from phase shares",
+   "takeaway": "Backward took 68.21% of full-step time at the start of a history and 68.03% when carrying state. Investigate backward first. No speedup measured.",
+   "detail": {
+    "verdict": "The backward pass was the largest interval on every measured step.",
+    "table": {
+     "head": [
+      "Group",
+      "Steps",
+      "Backward",
+      "Median backward",
+      "Forward and loss",
+      "Optimizer"
+     ],
+     "rows": [
+      [
+       "Fresh full",
+       "4",
+       "68.21%",
+       "300.45 ms",
+       "29.33%",
+       "2.41%"
+      ],
+      [
+       "Carried full",
+       "14",
+       "68.03%",
+       "308.88 ms",
+       "29.50%",
+       "2.41%"
+      ],
+      [
+       "Partial",
+       "5",
+       "64.04%",
+       "129.59 ms",
+       "30.93%",
+       "4.94%"
+      ]
+     ]
+    },
+    "notes": [
+     "The trainer processed 690,115 presentations in 11.9122 seconds at 57,934 reviews/s, including warm-ups. No evaluation or change to weights in use.",
+     "All recorded losses, gradient norms, rates, keys and counts matched the filtered Tiny reference (SM226). No paired speed benchmark or historical mask digest was available.",
+     "The intervals include submission stalls. The small sample cannot identify specific kernels or predict whole-pass gains."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/4659f62dc51c827635fc8b11476132278cf87b9a/artifacts/small-model/sm228/sm228-result.md",
+    "text": "Read the timing report"
+   }
+  },
   {
    "id": "STEP-PHASES",
    "date": "12-16",

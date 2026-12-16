@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-08 - Investigate Tiny backpropagation first (Agent)
+
+**Decision.** Close [full Tiny update timing (SM228)](https://github.com/JSchoreels/anki-rwkv/blob/4659f62dc51c827635fc8b11476132278cf87b9a/artifacts/small-model/sm228/sm228-result.md). Backward took 68.21% of full-step time at the start of histories and 68.03% with carried state. It was the largest interval on every measured step. The ticket used 24.7 seconds. Training took 11.9122 seconds at 57,934 reviews/s for 690,115 presentations. All 25 updates matched the filtered Tiny reference (SM226) on ten saved fields including losses and gradient norms. The historical prefix lacks a matched wall-time benchmark. No speed gain, quality verdict or exploration credit.
+
+**Evidence.** Ordered training masks (MASK-PROOF) passed 26 synthetic chunks and seven restarts. Two count-preserving perturbations changed the digest. This does not establish historical device masks. The previous rolling 474.78 GPU hours split 71.65%, 21.37%, 0.67% and 6.31% across accuracy, size, speed and delivery against 40%, 30%, 20% and 10%. Speed has the largest shortfall and a specific unanswered question. No queued successor needed cancellation.
+
+**Priorities.** Review the Tiny backward path (W05) against earlier exact kernels, then test the answer-time worker guard (TIME-WORKER) and carried row order (ROW-ORDER) on synthetic inputs. The first review found the same switches on the four ordinary passes and the diagnostic. Concurrent split joins were disabled. Verify carried shapes and ordering before proposing device work. All three are CPU tasks. Keep the existing eight-bit factors, training exclusion, controls, 28 December exploration review and January readiness separate from these diagnostics.
+
+**Limits and reversal.** Revisit the ranking if evidence identifies a different bottleneck. No rerun, counted speed round, candidate comparison, broader validation, fit or deployment. Use the existing hourly wake and preserve the original training and scoring paths.
+
+---
+
 ### D-1216-07 - Register full Tiny update timing (Agent)
 
 **Decision.** Proceed with [full Tiny update timing (SM228)](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/artifacts/small-model/sm228/design.md) under the timing decision (D-1216-06). The instrumented branch adds event markers to the pinned mixed trainer (5bacb654). Two fresh CPU processes verified both filtered exports and matched packed training tensor bytes, ordered masks, update keys and learning rates across 690,115 presentations. The first CPU receipt could not be saved in the restricted checkout, so its writer ran again with worktree access. No GPU work occurred during preflight.
