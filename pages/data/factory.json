@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-16T06:22:49+01:00",
- "updated": "2026-12-16 06:22",
- "material": "ff814e362319a324",
- "summary": "idle, finished 002643",
+ "generated_at": "2026-12-16T06:23:25+01:00",
+ "updated": "2026-12-16 06:23",
+ "material": "dd4990b4d2c8515f",
+ "summary": "running 002644",
  "roadmap": {
   "reviewed": "2026-12-14",
   "weekly": "Compare the two Tiny recipes on the revised training inputs. Keep independent CPU work moving whenever one task needs a decision.",
@@ -837,7 +837,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Filtered Tiny recipe comparison (SM226). Train a four-grade control and a mixed-loss candidate on identical revised inputs.",
+   "id": "SM226, ticket 002644",
+   "kind": "gpu-train",
+   "decides": "Does keeping 20% grade weight improve Instant on its own and in the fixed pair while preserving grade accuracy?",
+   "why": "",
+   "job": "Filtered Tiny recipe comparison (SM226): train sm226-stockx (extra pass: SM197&#x27;s Instant-Only recipe, loss instant, kappa 0, w64-c1-d2p1u1, session inputs, 5,000 gate users, max 81920 reviews, seed 2026)",
+   "linked": true,
+   "track": "accuracy",
+   "ticket": "002644-sm226",
+   "started": "06:22",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~07:22"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -1077,9 +1093,11 @@
    "what": "Filtered Tiny recipe comparison (SM226). Train a four-grade control and a mixed-loss candidate on identical revised inputs.",
    "when": "16 December · 850 GPU minutes estimated, 1,000 maximum",
    "decides": "Does keeping 20% grade weight improve Instant on its own and in the fixed pair while preserving grade accuracy?",
-   "state": "partial",
-   "ended": "06:22",
-   "ended_at": "2026-12-16T06:22:24+01:00"
+   "state": "running",
+   "started": "06:22",
+   "ticket": "002644-sm226",
+   "started_at": "2026-12-16T01:25:23+01:00",
+   "ends_at": "2026-12-16T15:35:23+01:00"
   },
   {
    "id": "PAIR-PREP",
