@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-21 - Prioritize stable scheduling (You)
+
+Jonathan reviewed the gap pilot and asked to benchmark a separate scheduling estimate while preserving live recall accuracy. Small scheduling at the answer boundary (SM230) is first priority through Thursday 17 December, Brussels time. Include ascending raw recall with card-ID ties, eligibility and rank among common cards, and a fast fallback. Aim for a late-afternoon readiness recommendation covering accuracy, calibration, cost, stability and limits for other sizes. No automatic release, changes to Anki or private access.
+
+One public GPU screen, three existing histories only, maximum 15 GPU minutes. Compare prior Small (SM113), current Small Instant-only (SM205), a gap-zero diagnostic, a fixed boundary estimate and a mixture using completed gaps only. Preserve the live branch. Distinguish recorded next outcomes from hypothetical scheduling under different timing. Ascending R on unreviewed alternatives has no observed outcome. Do not select a fixed gap or tune on the screen. No training or broader validation under this decision.
+
+Prefix-stable inputs (SM229-PREFIX) passed 128 synthetic comparisons and the clock eligibility check (SM229-ELIGIBILITY) accepted four of 48 fabricated cases. New ID codes differ from the stock full-history builder. Keep the matched show-time restrictions. Only use information available at the last answer for scheduling. The proposed screen tests a distinct prediction endpoint. Unavailable clocks cannot be inferred. No prior ticket is reopened. To reverse, retire this screen and return to the independent delivery checklist.
+
 ### D-1216-20 - Isolate the query prefix (Agent)
 
 **Small clock controls (SM229-CLOCK).** [Synthetic evidence (d007fc91)](https://github.com/JSchoreels/anki-rwkv/blob/d007fc91563a98669d0a7fa0cbdfb4f69fd53cf8/docs/GPU_OPTIMIZATIONS.md) matched all six session inputs in 330 cases. The tests used five invented histories, 22 time offsets and three current-answer and later-row variants, including first events, overlapping and tied timestamps, inclusive windows and a 30-minute reset. The stock batch encoder draws random ID vectors for the full set of identifiers before drawing calendar phases. For four seeds, appending an existing card preserved the first three rows. Adding a new card with the other IDs held fixed changed 57–72 of 120 earlier ID entries and 72–84 of 84 day entries.
