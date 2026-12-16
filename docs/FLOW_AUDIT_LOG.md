@@ -701,3 +701,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 5 handoff: ok (Filtered Tiny registration (5a597d23) names launcher, logs and outputs) · 6 pushed: ok (main, track and scoring checkout current, no stray outputs)
 - 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU scoring)
 - notes: The decisive pass used session inputs and the registered 0.8 GPU memory cap.
+
+## 2026-12-16 14:17 — Filtered Tiny mixed-weight T24 scoring (002654-sm226)
+- verdict: clean
+- 1 lane: ok (accuracy scoring) · 2 quiet: n/a · 3 expected: ok (13.6 of 20 min) · 4 exit: ok (0)
+- 5 handoff: ok (Filtered Tiny registration (5a597d23) names launcher, logs and outputs) · 6 pushed: ok (main, track and scoring checkout current, no stray outputs)
+- 7 docs: n/a · 8 no waiting agent: ok (detached Bash launcher, stdout_tty false, no agent parent) · 9 outside work: ok (queued GPU scoring)
+- notes: The T24 pass used session inputs and the registered 0.8 GPU memory cap.
