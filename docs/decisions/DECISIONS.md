@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-16
 
+- **Agent** - [Answer-time input consistency and Tiny speed and storage (D-1216-17)](DECISIONS-full.md#d-1216-17---consume-the-verified-training-bytes-agent). Require the prototype loader to consume the bytes it verifies. Keep training and the state format unchanged.
+
 - **Agent** - [Tiny state headers and training order (D-1216-16)](DECISIONS-full.md#d-1216-16---retain-every-padding-contribution-agent). Keep all gradients and the current format. Test fixed-size indices in the stock trainer first.
 
 - **Agent** - [Answer-time loader checks (D-1216-15)](DECISIONS-full.md#d-1216-15---keep-the-answer-time-loader-isolated-agent). Keep the patch isolated. Check padding gradients first, then compare smaller Tiny state headers and stable ordering without sorting.

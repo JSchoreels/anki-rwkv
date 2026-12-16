@@ -13,6 +13,39 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1216-17 - Consume the verified training bytes (Agent)
+
+**Decision.** The [isolated CPU results](https://github.com/JSchoreels/anki-rwkv/blob/41c3f5201573d8515096ed3e66c02fdc6c78e8dd/docs/GPU_OPTIMIZATIONS.md) expose a consistency gap in the answer-time prototype. Block any fit until planning, features and labels consume the same verified data. Keep the existing trainer and state format.
+
+**Answer-time verification costs (TIME-COST).** The [earlier loader tests](#d-1216-15---keep-the-answer-time-loader-isolated-agent) changed inputs before verification. A new synthetic test changed a grade in both exports after verification but before the planner and worker reopened the files. File lengths, labelled counts and same-day counts stayed the same. The planned priors and the loaded grade changed. A subsequent verification rejected the changed partition. Restoring both files restored the expected grade. This was an isolated experiment with generated records.
+
+A single spawned CPU worker repeatedly loaded the same nine-row fixture. The large manifest used metadata placeholders for unsampled entries. Median milliseconds over seven calls per path follow. The checks are nested, so their times overlap. Worker startup took 2.08 seconds.
+
+| Manifest entries | Verify user | Verify user and plan | Planner | Read control | Checked loader |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 5.89 | 6.53 | 11.03 | 33.87 | 40.23 |
+| 1,991 | 8.63 | 11.66 | 14.66 | 33.57 | 45.32 |
+
+At 1,991 entries, checking the user and plan involved 24 Python path opens, eight JSON parses, 186,815 bytes of file hashing and 1,066,754 bytes of buffer hashing. This excludes internal library opens. The control reads the same fixture and constructs labels without repeating verification. The planner and loader each check the user once and both fixed partitions each time. That implies 3,982 user checks and 7,964 fixed partition checks for one pass of each at 1,991 users, before parent checks. No full-run estimate.
+
+**Fixed-size Tiny stream indices (W01-STREAM).** The [stock assembly](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/scripts/state_carry_train.py#L645-L670) calls a variable-length selection for each split. The CPU candidate uses one stable partition for each padded stream and skips partitioning for unpadded streams. It keeps all padded contributions. Restrict it to a single nonempty window whose flat length matches the known width. Two windows of lengths four and seven occupy 14 slots with only 11 real rows. All multi-window cases retain stock behavior.
+
+Synthetic permutations at the recorded dimensions of 25 updates matched all signed and clamped indices, split positions and targets across 125 streams. Fifty needed no padding. The stock path made 333 variable-length selections. The first prototype replaced them with 125 scans and scatters but increased cumulative tensor storage. The revised version used 75 scans and 75 scatters. Across those shapes, counted CPU tensor operations fell from 3,980 to 1,525. Peak live storage for visible assembly tensors fell from 18,530,592 to 16,234,028 bytes. These counts exclude allocator overhead and internal kernel workspace. No device performance inference.
+
+All 36 reduced CPU cases matched bitwise across nine layouts, two precisions and fresh and carried starts. The harness exercised both deck layers, skipped queries, signed zeros and nonzero padded gradients. This leaves real recurrence, optimizer, device and matched throughput checks open.
+
+**Complete Tiny state snapshots (T24-SNAPSHOT).** The [writer](https://github.com/JSchoreels/anki/blob/fa5418b45d725bdbfc0cfd8b69504d62e3fd2a26/rslib/src/rwkv/engine.rs#L5976-L6000) stores a count, sorted eight-byte identities and four-byte lengths. Five synthetic maps reconstructed exactly under all three encodings. All 120 malformed boundary cases were rejected. A 64-pair dense rank-four map used 96,836 bytes raw, 92,484 with compact headers and 90,948 combined. Both compact variants rebuilt 96,064 bytes of paired records. The current reader can borrow both slices.
+
+For 256 mixed records, sizes were 304,388, 291,332 and 268,110 bytes respectively. Median Python read and reconstruction times over five calls were 0.52, 29.90 and 75.51 ms, including hashing output. Median write times were 0.54, 14.56 and 56.28 ms. Peak traced Python allocation during reads stayed at 1,765, 10,501 and 13,236 bytes respectively across 64 and 256 mixed records. The standalone reference performs extra validation and reconstruction. These measurements establish a copying cost in that implementation only. No native timing, population estimate or adoption.
+
+**Next priorities.** Over four weeks, accuracy, smaller models, training speed and delivery took 71.65%, 21.37%, 0.67% and 6.31% of 474.78 GPU hours against flexible goals of 40%, 30%, 20% and 10%. Prioritize correct training inputs and continue independent speed preparation. Each item takes zero GPU minutes.
+
+1. **Verified answer-time training reads (TIME-BYTES).** Capture immutable bytes once per user. Require independent digests and complete table coverage. Consume those bytes for planning, features and labels. Compute the resume digest from the same plan bytes already checked. Test replacement before and after capture in a spawned worker. Stop if anything reads the wrong version.
+2. **Tiny stream indices with carried state (W01-CARRY).** Compare the actual stream method in isolation across synthetic chunks. Retain the stock path for unsupported layouts and exact-index modes. Require bitwise gradients, carry keys, writes and subsequent inputs. Stop on any discrepancy or new host dependency.
+3. **Mixed Tiny delivery checks (TIME-GATES).** Exercise the delivery decision on fabricated aggregates using the confirmed mixed pair (SM223), eight-bit state (T24) and frozen 0.68 weight. Expose missing grade, calibration, matched reproduction and loading evidence. No fit or activation.
+
+**Limits and reversal.** The queue was empty with no eligible GPU successor. Park a failing prototype and start the independent fallback. Keep the current writer and defer more layout work until a plausible replay benefit warrants review. No change to training, validation, the counted speed budget, the December 28 exploration review or January readiness.
+
 ### D-1216-16 - Retain every padding contribution (Agent)
 
 **Decision.** Close the [three CPU checks](https://github.com/JSchoreels/anki-rwkv/blob/0875eda38ee0eb09057e763f270bcda292f6bdcd/docs/GPU_OPTIMIZATIONS.md). Retain every contribution in training. Keep compact headers and the alternative order builder as local prototypes. Neither has a measured speed or quality effect.
