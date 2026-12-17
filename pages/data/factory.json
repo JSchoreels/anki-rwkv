@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T15:56:39+01:00",
- "updated": "2026-12-17 15:56",
- "material": "396dd5ebd334da61",
+ "generated_at": "2026-12-17T16:01:46+01:00",
+ "updated": "2026-12-17 16:01",
+ "material": "5cca1c0dcce11a06",
  "summary": "running 002668",
  "graph": {
   "version": 1,
@@ -44,8 +44,8 @@
     "effective": 25,
     "level": 0,
     "minutes": 20,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Test synthetic overlap chains, including indirect links through held or unassigned groups. Detect train and test contamination missed by checking pairs alone. No donor access."
    },
@@ -138,8 +138,8 @@
     "effective": 26,
     "level": 1,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Check when indivisible overlap groups and role restrictions make nominal training and test totals infeasible. Validate synthetic bounds with exhaustive small cases. Keep real eligibility sealed."
    },
@@ -435,6 +435,23 @@
     "action": "Build a synthetic trace comparator. Reject missing or duplicate cards, stale targets, mismatched clocks and rank errors even at identical counts. Test cold and restored paths."
    },
    {
+    "id": "BIG-REQUEST",
+    "title": "Prepare native replay inputs",
+    "lane": "CPU",
+    "needs": [
+     "BIG-BUILD",
+     "BIG-TARGETS"
+    ],
+    "priority": 5,
+    "effective": 5,
+    "level": 5,
+    "minutes": 30,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Generate a disposable six-card request from synthetic histories only. Validate rollover, ID references and answer versus query row order, including ties and zero-gap cases. No native run."
+   },
+   {
     "id": "W01-DEVICE",
     "title": "Tiny selector device comparison",
     "lane": "GPU",
@@ -467,21 +484,37 @@
     "action": "Use the committed verdict and fresh design review to compare calibration, live loss, queue churn and ranking. Record the selected path, cost and rejected alternatives. No dispatch."
    },
    {
-    "id": "BIG-CONNECT",
-    "title": "Connect the native test fixture",
+    "id": "BIG-THRESHOLD",
+    "title": "Resolve near-threshold target changes",
     "lane": "CPU",
     "needs": [
-     "BIG-BINARY",
      "BIG-TRACE"
     ],
-    "priority": 5,
-    "effective": 5,
+    "priority": 6,
+    "effective": 6,
     "level": 6,
-    "minutes": 40,
-    "state": "held",
-    "reason": "Needs a matching test executable, working provider and trace interface, and authorization for integration.",
+    "minutes": 20,
+    "state": "done",
+    "reason": "",
     "ticket": null,
-    "action": "Run one fabricated cold and restored input through both native surfaces. Verify full trace coverage before the clock sweep."
+    "action": "Test the pinned target update tolerance and binary32 eligibility around 80, 82 and 85 percent. Separate provider requests from the applied grade targets in native trace expectations."
+   },
+   {
+    "id": "BIG-OUTPUT",
+    "title": "Check Big prediction file integrity",
+    "lane": "CPU",
+    "needs": [
+     "BIG-REQUEST",
+     "BIG-TRACE"
+    ],
+    "priority": 6,
+    "effective": 6,
+    "level": 6,
+    "minutes": 20,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Validate fabricated binary outputs against the registered sequence, exact dimensions, finite probabilities and matching native artifact identity. Reject missing or stale outputs."
    },
    {
     "id": "SM232-CONFIRM",
@@ -516,6 +549,25 @@
     "action": "Attribute a rejected or mixed result to recorded timing, discrimination, calibration or membership changes using final paired summaries. Recommend a fallback without tuning."
    },
    {
+    "id": "BIG-CONNECT",
+    "title": "Connect the native test fixture",
+    "lane": "CPU",
+    "needs": [
+     "BIG-BINARY",
+     "BIG-TRACE",
+     "BIG-OUTPUT",
+     "BIG-THRESHOLD"
+    ],
+    "priority": 5,
+    "effective": 5,
+    "level": 7,
+    "minutes": 40,
+    "state": "held",
+    "reason": "Needs a matching test executable, working provider and trace interface, and authorization for integration.",
+    "ticket": null,
+    "action": "Run one fabricated cold and restored input through both native surfaces. Verify full trace coverage before the clock sweep."
+   },
+   {
     "id": "BIG-ENGINE",
     "title": "Big native scheduling replay",
     "lane": "CPU",
@@ -524,7 +576,7 @@
     ],
     "priority": 5,
     "effective": 5,
-    "level": 7,
+    "level": 8,
     "minutes": 60,
     "state": "held",
     "reason": "Only after native fixture parity and authorization for the replay. No production changes.",
@@ -1381,7 +1433,7 @@
    "track": "accuracy",
    "ticket": "002668-sm232score",
    "started": "15:16",
-   "elapsed": "0:40",
+   "elapsed": "0:45",
    "progress": null,
    "eta": "~17:16"
   }
