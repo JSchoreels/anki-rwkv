@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-17
 
+- **You** - [Put session inputs and stable due counts first (D-1217-11)](DECISIONS-full.md#d-1217-11---put-session-inputs-and-stable-due-counts-first-you). Prioritize accurate recall at question time and stable membership and Ascending R between answers. Keep approved grade-weight work in the background.
+
 - **Agent** - [Hold Tiny scoring and preserve the training reserve (D-1217-10)](DECISIONS-full.md#d-1217-10---hold-tiny-scoring-and-preserve-the-training-reserve-agent). Training counts matched. Grade identity is unverified. Three CPU checks are complete. Keep the approved order. The next dispatch would leave 16 hours 10 minutes in reserve.
 
 - **Agent** - [Rank the live training reserve (D-1217-09)](DECISIONS-full.md#d-1217-09---rank-the-live-training-reserve-agent). Test Tiny final-pass grade retention (SM233), live Small weighting (SM234) and Tiny loss sensitivity (SM235). Refill before reaching the 24-hour floor. No automatic scoring or release.

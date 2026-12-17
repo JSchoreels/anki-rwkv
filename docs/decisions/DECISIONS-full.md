@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1217-11 - Put session inputs and stable due counts first (You)
+
+Jonathan asked to keep this the primary research question. At every ranking, including reserve replenishment, prefer work that can preserve session-aware accuracy at question time while keeping both due membership and Ascending R stable between answers. Recompute on a completed answer or a real state change. Verify permitted timer transitions separately. Hold the build 126 rollback until the evidence covers both accuracy and queue behavior. No release or new model training follows from this priority change.
+
+The [Causal Small screen (SM232)](https://github.com/JSchoreels/anki-rwkv/blob/2019f562bb7b5ed1144868141263c65d339820b8/artifacts/small-model/sm232/result.md) found opposite effects on Instant loss at question time and at the preceding answer. The [saved policy comparison](../GPU_OPTIMIZATIONS.md) found that holding only membership left the order unstable. A fresh review ranked these next steps, all with zero GPU minutes.
+
+1. **Accuracy near the due threshold (DUE-NEAR)** · 25 CPU minutes. On the existing matched predictions, define the 80–84% band by the no-session last-answer score before reading outcomes. Compare the four trained arms on live and scheduling loss, calibration and false admissions and deferrals. Use 82% as primary, with bands of the same width around 80% and 85%, and repeat excluding overlaps. Use 2,000 paired history resamples with seed 20261217. Descriptive only. Unshown cards have no observed outcome.
+2. **Idle queue movement (DUE-MOTION)** · 25 CPU minutes. Use the same frozen candidate pools and all 14 offsets. Locate entries, exits, hidden swaps, first-card changes and reversals by starting margin. Compare with the published gap-only control separately. Training differences preclude a causal attribution to one input.
+3. **Small queue and live predictions (DUE-SMALL)** · 60 CPU minutes. Test same-prefix candidates with prior Small (SM113) for anchored membership and order and current Small (SM205) for live recall. Require unchanged live and Curve outputs through refresh, reopen, restore, undo and real guard changes. Keep the synthetic scratch limits of D-1217-06. Independently test applied targets and hidden order changes on the saved Big traces (DUE-BIG, 35 CPU minutes). The policy decision (DUE-POLICY, 20 CPU minutes) requires all four reports.
+
+The four-week GPU mix at this review was 74.7% accuracy, 18.1% size, 0.7% speed and 6.5% delivery. Preserve the active Small control (SM234-STOCK, 002717) and the existing 27 h 24 min unstarted reserve as fallback. Prefer eligible scheduling work over further grade weighting or speed experiments. Before the next 674-minute dispatch, 470 more eligible GPU minutes would be needed to maintain 24 hours ahead. Keep the refill alert open. Only separately reviewed eligible jobs count. Do not start a fit, repeat a closed comparison or broaden validation to fill the reserve. Reassess at the policy decision or on a new priority from Jonathan.
+
 ### D-1217-10 - Hold Tiny scoring and preserve the training reserve (Agent)
 
 The [Tiny grade retention review](../live-training/HANDOFF.md#tiny-grade-retention-review--december-17) found matching counts and a verified checkpoint. Neither matching counts nor the historical binary dump proves the individual grade labels. Keep Tiny grade retention (SM233) parked until independent grade evidence, a matched precision and separate scoring admission are available. No control rerun.

@@ -131,13 +131,13 @@
  },
  "roadmap": {
   "reviewed": "2026-12-17",
-  "weekly": "17–23 December · Keep scheduling on the rollback. Test how much grade information live Tiny and Small can retain. Keep a day of approved GPU work ahead while checking Small scheduling and Tiny training costs on CPU.",
+  "weekly": "First priority · Keep the gain from session inputs when a question appears and keep the due count and Ascending R stable between answers. Check cards near 82% recall, then verify the queue in Small and Big. Grade weighting is background work.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
     "key": "accuracy", "name": "Prediction accuracy", "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Preserve the live recall gain while estimating scheduling risk using only information available at the last answer. Keep the prior Small baseline and both calibration limits.",
+    "milestone": "Measure the benefit of session inputs near the due threshold. Evaluate question-time accuracy separately from recall estimated at the last answer.",
     "owners": ["small-model", "sm118", "sm124", "sm132", "sm140", "sm142", "sm143", "sm160", "sm169", "sm172", "sm173", "sm174", "sm176", "sm178", "sm179", "sm181", "sm182", "sm183", "sm185", "sm187", "sm188", "sm189", "sm191", "sm192", "sm193", "sm194", "sm195", "sm196", "sm197", "sm198", "sm201", "sm202", "sm203", "sm204", "sm205", "sm206", "sm207", "sm208", "sm209", "sm210", "sm213", "sm216", "sm217", "sm220", "sm221", "sm222", "sm223", "sm224", "sm226", "sm229", "sm230", "sm231", "sm232", "sm232score", "sm233", "sm234", "sm235", "cam-session"]
    },
    {
@@ -155,7 +155,7 @@
    {
     "key": "delivery", "name": "Confirmation and delivery", "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "Hold scheduling changes pending native Big clock, cache and rank evidence. Verify incremental state and latency before using prior Small for scheduling.",
+    "milestone": "Keep build 126 unchanged. Test a stable queue across reopen, restore and undo. Allow real learning steps and spacing timers to expire.",
     "owners": ["sm138", "sm139", "sm164", "sm186", "best-rescore", "rc-next-family", "sm200", "export-instant-lo", "sm214", "sm219"]
    }
   ]
@@ -269,6 +269,11 @@
  ],
  "now_notes": [],
  "plan": [
+  {"id": "DUE-NEAR", "track": "scheduling", "kind": "cpu", "state": "planned", "what": "Session accuracy near the due threshold (DUE-NEAR).", "when": "Priority 1 · CPU only", "decides": "Measure which cards benefit from session inputs. Use only saved matched outcomes from all four arms. Select the 80–84% band by the no-session last-answer score. Compare live and last-answer loss, calibration and threshold mistakes at 82%, then check 80% and 85%. Report paired history intervals and overlap sensitivity."},
+  {"id": "DUE-MOTION", "track": "scheduling", "kind": "cpu", "state": "planned", "what": "Which cards move during idle time? (DUE-MOTION).", "when": "Priority 2 · CPU only", "decides": "Compare the four saved Small candidate pools across 14 refresh times. Measure entries, exits, hidden swaps, first-card changes and reversals by initial margin at 82%. Contrast with the published gap-only sweep. Separate moving clocks from model differences. No new predictions."},
+  {"id": "DUE-SMALL", "track": "scheduling", "kind": "cpu", "state": "planned", "what": "Stable Small queue with live predictions (DUE-SMALL).", "when": "Priority 3 · CPU only", "decides": "Test several cards at the same completed prefix in the isolated native Small fixture. Anchor membership and Ascending R together. Compare live and Curve outputs to controls across refreshes, reopen, restore, undo and timed expiry. Require exact agreement or identify the first mismatch. Synthetic only."},
+  {"id": "DUE-BIG", "track": "scheduling", "kind": "cpu", "state": "planned", "what": "Big queue changes under dynamic targets (DUE-BIG).", "when": "Priority 4 · CPU only", "decides": "Replay saved synthetic native Big traces. Compare moving and anchored scores, ranks and applied targets. Separate intended clock and policy changes from idle drift. Test whether a stable count hides changed members or order. No new inference or desktop claims."},
+  {"id": "DUE-POLICY", "track": "scheduling", "kind": "cpu", "state": "planned", "what": "Choose the stable scheduling policy (DUE-POLICY).", "when": "After the four scheduling reports", "decides": "Decide which policy merits further testing. Report live and scheduling accuracy separately, membership and Ascending R, legitimate timer expiry, remaining native gaps and state cost. Keep build 126 unchanged. No promotion or fitting."},
   {"id": "SM233-EXTRA", "track": "accuracy", "kind": "gpu-train", "minutes": 45, "match": ["Tiny extra pass with 20% grade weight (SM233-EXTRA)"], "what": "Tiny extra pass with 20% grade weight (SM233-EXTRA).", "when": "Approved training · 45 GPU minutes estimated", "decides": "Train from the filtered mixed endpoint with K=0.2 on the same 5,500 visits. Keep the saved K=0 control and check 2,750 steps."},
   {"id": "SM234-STOCK", "track": "accuracy", "kind": "gpu-train", "minutes": 674, "match": ["Small full-grade control (SM234-STOCK)"], "what": "Small full-grade control (SM234-STOCK).", "when": "Approved training · 674 GPU minutes estimated", "decides": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order."},
   {"id": "SM234-MIX", "track": "accuracy", "kind": "gpu-train", "minutes": 674, "match": ["Small with 20% grade weight (SM234-MIX)"], "what": "Small with 20% grade weight (SM234-MIX).", "when": "Approved training · 674 GPU minutes estimated", "decides": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order."},
@@ -3583,6 +3588,11 @@
   }
  ],
  "backlog": [
+  {"id": "DUE-NEAR", "track": "scheduling", "status": "next", "item": "Session accuracy near the due threshold (DUE-NEAR)", "why": "Measure which cards benefit from session inputs. Use only saved matched outcomes from all four arms. Select the 80–84% band by the no-session last-answer score. Compare live and last-answer loss, calibration and threshold mistakes at 82%, then check 80% and 85%. Report paired history intervals and overlap sensitivity.", "since": "12-17T20:37"},
+  {"id": "DUE-MOTION", "track": "scheduling", "status": "next", "item": "Which cards move during idle time? (DUE-MOTION)", "why": "Compare the four saved Small candidate pools across 14 refresh times. Measure entries, exits, hidden swaps, first-card changes and reversals by initial margin at 82%. Contrast with the published gap-only sweep. Separate moving clocks from model differences. No new predictions.", "since": "12-17T20:37"},
+  {"id": "DUE-SMALL", "track": "scheduling", "status": "next", "item": "Stable Small queue with live predictions (DUE-SMALL)", "why": "Test several cards at the same completed prefix in the isolated native Small fixture. Anchor membership and Ascending R together. Compare live and Curve outputs to controls across refreshes, reopen, restore, undo and timed expiry. Require exact agreement or identify the first mismatch. Synthetic only.", "since": "12-17T20:37"},
+  {"id": "DUE-BIG", "track": "scheduling", "status": "next", "item": "Big queue changes under dynamic targets (DUE-BIG)", "why": "Replay saved synthetic native Big traces. Compare moving and anchored scores, ranks and applied targets. Separate intended clock and policy changes from idle drift. Test whether a stable count hides changed members or order. No new inference or desktop claims.", "since": "12-17T20:37"},
+  {"id": "DUE-POLICY", "track": "scheduling", "status": "next", "item": "Choose the stable scheduling policy (DUE-POLICY)", "why": "Decide which policy merits further testing. Report live and scheduling accuracy separately, membership and Ascending R, legitimate timer expiry, remaining native gaps and state cost. Keep build 126 unchanged. No promotion or fitting.", "since": "12-17T20:37"},
   {"id": "SM233", "track": "accuracy", "status": "parked", "item": "Tiny grade retention (SM233)", "why": "Training completed. The historical binary export cannot verify individual grades. Scoring remains on hold.", "since": "12-17T18:53"},
   {"id": "SM234", "track": "accuracy", "status": "next", "item": "Small live grade weighting (SM234)", "why": "Can the full-pass Tiny treatment improve live Small against a fresh matched control while preserving grade accuracy?", "since": "12-17T18:53"},
   {"id": "SM235", "track": "accuracy", "status": "next", "item": "Tiny live loss sensitivity (SM235)", "why": "Does K=0.1 improve recall by at least 0.05% inside both grade limits?", "since": "12-17T18:53"},

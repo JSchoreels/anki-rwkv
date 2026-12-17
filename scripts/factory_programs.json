@@ -2,6 +2,73 @@
   "version": 1,
   "tasks": [
     {
+      "id": "DUE-NEAR",
+      "title": "Session accuracy near the due threshold",
+      "priority": 1,
+      "lane": "CPU",
+      "needs": [
+        "SM232-RESULT"
+      ],
+      "minutes": 25,
+      "action": "Measure which cards benefit from session inputs. Use only saved matched outcomes from all four arms. Select the 80–84% band by the no-session last-answer score. Compare live and last-answer loss, calibration and threshold mistakes at 82%, then check 80% and 85%. Report paired history intervals and overlap sensitivity.",
+      "ref": "DUE-NEAR"
+    },
+    {
+      "id": "DUE-MOTION",
+      "title": "Which cards move during idle time?",
+      "priority": 2,
+      "lane": "CPU",
+      "needs": [
+        "SM232-RESULT",
+        "DUE-STABLE"
+      ],
+      "minutes": 25,
+      "action": "Compare the four saved Small candidate pools across 14 refresh times. Measure entries, exits, hidden swaps, first-card changes and reversals by initial margin at 82%. Contrast with the published gap-only sweep. Separate moving clocks from model differences. No new predictions.",
+      "ref": "DUE-MOTION"
+    },
+    {
+      "id": "DUE-SMALL",
+      "title": "Stable Small queue with live predictions",
+      "priority": 3,
+      "lane": "CPU",
+      "needs": [
+        "STATE-ORDER",
+        "STATE-NATIVE",
+        "DUE-STABLE"
+      ],
+      "minutes": 60,
+      "action": "Test several cards at the same completed prefix in the isolated native Small fixture. Anchor membership and Ascending R together. Compare live and Curve outputs to controls across refreshes, reopen, restore, undo and timed expiry. Require exact agreement or identify the first mismatch. Synthetic only.",
+      "ref": "DUE-SMALL"
+    },
+    {
+      "id": "DUE-BIG",
+      "title": "Big queue changes under dynamic targets",
+      "priority": 4,
+      "lane": "CPU",
+      "needs": [
+        "BIG-DECIDE",
+        "DUE-STABLE"
+      ],
+      "minutes": 35,
+      "action": "Replay saved synthetic native Big traces. Compare moving and anchored scores, ranks and applied targets. Separate intended clock and policy changes from idle drift. Test whether a stable count hides changed members or order. No new inference or desktop claims.",
+      "ref": "DUE-BIG"
+    },
+    {
+      "id": "DUE-POLICY",
+      "title": "Choose the stable scheduling policy",
+      "priority": 5,
+      "lane": "CPU",
+      "needs": [
+        "DUE-NEAR",
+        "DUE-MOTION",
+        "DUE-SMALL",
+        "DUE-BIG"
+      ],
+      "minutes": 20,
+      "action": "Decide which policy merits further testing. Report live and scheduling accuracy separately, membership and Ascending R, legitimate timer expiry, remaining native gaps and state cost. Keep build 126 unchanged. No promotion or fitting.",
+      "ref": "DUE-POLICY"
+    },
+    {
       "id": "SM233-EXTRA",
       "title": "Tiny extra pass with 20% grade weight",
       "priority": 15,
@@ -152,6 +219,87 @@
     }
   ],
   "milestones": [
+    {
+      "id": "DUE-NEAR",
+      "title": "Session accuracy near the due threshold",
+      "goal": "Scheduling",
+      "sizes": [
+        "Small"
+      ],
+      "models": [
+        "Causal Small (SM232)"
+      ],
+      "action": "Measure which cards benefit from session inputs. Use only saved matched outcomes from all four arms. Select the 80–84% band by the no-session last-answer score. Compare live and last-answer loss, calibration and threshold mistakes at 82%, then check 80% and 85%. Report paired history intervals and overlap sensitivity.",
+      "members": [
+        "DUE-NEAR"
+      ]
+    },
+    {
+      "id": "DUE-MOTION",
+      "title": "Which cards move during idle time?",
+      "goal": "Scheduling",
+      "sizes": [
+        "Small"
+      ],
+      "models": [
+        "Causal Small (SM232)",
+        "Matched six-bit Small (SM231)"
+      ],
+      "action": "Compare the four saved Small candidate pools across 14 refresh times. Measure entries, exits, hidden swaps, first-card changes and reversals by initial margin at 82%. Contrast with the published gap-only sweep. Separate moving clocks from model differences. No new predictions.",
+      "members": [
+        "DUE-MOTION"
+      ]
+    },
+    {
+      "id": "DUE-SMALL",
+      "title": "Stable Small queue with live predictions",
+      "goal": "Scheduling",
+      "sizes": [
+        "Small"
+      ],
+      "models": [
+        "Prior Small (SM113)",
+        "Session-aware Small (SM205)",
+        "Small Curve (SM195)"
+      ],
+      "action": "Test several cards at the same completed prefix in the isolated native Small fixture. Anchor membership and Ascending R together. Compare live and Curve outputs to controls across refreshes, reopen, restore, undo and timed expiry. Require exact agreement or identify the first mismatch. Synthetic only.",
+      "members": [
+        "DUE-SMALL"
+      ]
+    },
+    {
+      "id": "DUE-BIG",
+      "title": "Big queue changes under dynamic targets",
+      "goal": "Scheduling",
+      "sizes": [
+        "Big"
+      ],
+      "models": [
+        "Session-aware Big (SM188)"
+      ],
+      "action": "Replay saved synthetic native Big traces. Compare moving and anchored scores, ranks and applied targets. Separate intended clock and policy changes from idle drift. Test whether a stable count hides changed members or order. No new inference or desktop claims.",
+      "members": [
+        "DUE-BIG"
+      ]
+    },
+    {
+      "id": "DUE-POLICY",
+      "title": "Choose the stable scheduling policy",
+      "goal": "Scheduling",
+      "sizes": [
+        "Small",
+        "Big"
+      ],
+      "models": [
+        "Matched six-bit Small (SM231)",
+        "Causal Small (SM232)",
+        "Session-aware Big (SM188)"
+      ],
+      "action": "Decide which policy merits further testing. Report live and scheduling accuracy separately, membership and Ascending R, legitimate timer expiry, remaining native gaps and state cost. Keep build 126 unchanged. No promotion or fitting.",
+      "members": [
+        "DUE-POLICY"
+      ]
+    },
     {
       "id": "SM233",
       "title": "Tiny grade retention",
