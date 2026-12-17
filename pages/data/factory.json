@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T15:19:03+01:00",
- "updated": "2026-12-17 15:19",
- "material": "336bbadb26a0752b",
+ "generated_at": "2026-12-17T15:51:09+01:00",
+ "updated": "2026-12-17 15:51",
+ "material": "c93a95ff34530c50",
  "summary": "running 002668",
  "graph": {
   "version": 1,
@@ -256,20 +256,20 @@
     "action": "Check public Big fixture and native runner availability against the packaged model and clock controls. Establish an executable parity fixture or identify the exact missing dependencies. No app changes."
    },
    {
-    "id": "W01-DEVICE",
-    "title": "Tiny selector device comparison",
-    "lane": "GPU",
+    "id": "W01-SCRATCH",
+    "title": "Tiny temporary memory trade-off",
+    "lane": "CPU",
     "needs": [
      "W01-SELECT"
     ],
-    "priority": 22,
-    "effective": 22,
+    "priority": 12,
+    "effective": 12,
     "level": 3,
-    "minutes": 30,
-    "state": "held",
-    "reason": "A new counted training-speed round requires approval. CPU shape checks alone cannot prove speed.",
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "CPU already reserved",
     "ticket": null,
-    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label."
+    "action": "Use saved allocation receipts to compare the shape selector with the reference on temporary peak bytes, total allocations and operation counts. Identify regressions hidden by retained byte savings."
    },
    {
     "id": "SM232-SCORE",
@@ -290,20 +290,52 @@
     "action": "After the registered checks, score 128 held-out histories through the existing queue. One 120-minute cap."
    },
    {
-    "id": "BIG-ENGINE",
-    "title": "Big native scheduling replay",
+    "id": "BIG-BUILD",
+    "title": "Pin the Big replay harness",
     "lane": "CPU",
     "needs": [
      "BIG-PARITY"
     ],
-    "priority": 5,
-    "effective": 5,
+    "priority": 2,
+    "effective": 2,
     "level": 4,
-    "minutes": 60,
-    "state": "held",
-    "reason": "Needs the matching native engine and a dynamic-target queue fixture. The feature-only check passed.",
+    "minutes": 25,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
-    "action": "Compare browser and reviewer rankings with fixed and dynamic targets, restored state and isolated clocks through ten minutes."
+    "action": "Identify the exact build target, dependencies, input schema and missing test hooks at build 126. Decide whether an isolated build is feasible without installation or app changes."
+   },
+   {
+    "id": "BIG-TARGETS",
+    "title": "Dynamic target fixture",
+    "lane": "CPU",
+    "needs": [
+     "BIG-PARITY"
+    ],
+    "priority": 3,
+    "effective": 3,
+    "level": 4,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Create a deterministic synthetic provider with overrides, invalid returns, fallback, target changes and stale restores. Specify the exact eligible cards and Ascending R order at each clock."
+   },
+   {
+    "id": "W01-PROTOCOL",
+    "title": "Design the Tiny device comparison",
+    "lane": "CPU",
+    "needs": [
+     "W01-SCRATCH"
+    ],
+    "priority": 15,
+    "effective": 15,
+    "level": 4,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Specify representative shapes, timing controls, peak-memory gates and a stop rule for the selector. Document the evidence needed for a counted speed round. No run."
    },
    {
     "id": "SM232-RESULT",
@@ -320,12 +352,156 @@
     "reason": "Waiting for prerequisites",
     "ticket": null,
     "action": "Check matched outputs and report paired accuracy, calibration, ranking and due-count movement. Reassess the backlog."
+   },
+   {
+    "id": "SM232-INVALID",
+    "title": "Resolve missing evidence",
+    "lane": "CPU",
+    "needs": [
+     "SM232-SCORE"
+    ],
+    "priority": 2,
+    "effective": 2,
+    "level": 5,
+    "minutes": 20,
+    "state": "held",
+    "reason": "Only if the completed scoring evidence cannot support the paired verdict. A failed ticket requires separate reconciliation.",
+    "ticket": null,
+    "action": "Identify any failed pairing or provenance check and the smallest correction. Preserve the original receipts. No repeat run."
+   },
+   {
+    "id": "BIG-BINARY",
+    "title": "Build the isolated native harness",
+    "lane": "CPU",
+    "needs": [
+     "BIG-BUILD"
+    ],
+    "priority": 5,
+    "effective": 5,
+    "level": 5,
+    "minutes": 60,
+    "state": "held",
+    "reason": "Requires available build dependencies, approved isolated harness scope and a free heavy CPU lane.",
+    "ticket": null,
+    "action": "Prepare the pinned test executable outside the app, check the selected engine, payload, rollover and trace capability. No user collection."
+   },
+   {
+    "id": "BIG-TRACE",
+    "title": "Verify browser and reviewer traces",
+    "lane": "CPU",
+    "needs": [
+     "BIG-BUILD",
+     "BIG-TARGETS"
+    ],
+    "priority": 4,
+    "effective": 4,
+    "level": 5,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Build a synthetic trace comparator. Reject missing or duplicate cards, stale targets, mismatched clocks and rank errors even at identical counts. Test cold and restored paths."
+   },
+   {
+    "id": "W01-DEVICE",
+    "title": "Tiny selector device comparison",
+    "lane": "GPU",
+    "needs": [
+     "W01-PROTOCOL"
+    ],
+    "priority": 22,
+    "effective": 22,
+    "level": 5,
+    "minutes": 30,
+    "state": "held",
+    "reason": "A new counted training-speed round requires approval. CPU shape checks alone cannot prove speed.",
+    "ticket": null,
+    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label."
+   },
+   {
+    "id": "SM232-ROUTE",
+    "title": "Choose the Small follow-up",
+    "lane": "CPU",
+    "needs": [
+     "SM232-RESULT"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 6,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Use the committed verdict and fresh design review to compare calibration, live loss, queue churn and ranking. Record the selected path, cost and rejected alternatives. No dispatch."
+   },
+   {
+    "id": "BIG-CONNECT",
+    "title": "Connect the native test fixture",
+    "lane": "CPU",
+    "needs": [
+     "BIG-BINARY",
+     "BIG-TRACE"
+    ],
+    "priority": 5,
+    "effective": 5,
+    "level": 6,
+    "minutes": 40,
+    "state": "held",
+    "reason": "Needs a matching test executable, working provider and trace interface, and authorization for integration.",
+    "ticket": null,
+    "action": "Run one fabricated cold and restored input through both native surfaces. Verify full trace coverage before the clock sweep."
+   },
+   {
+    "id": "SM232-CONFIRM",
+    "title": "Design independent confirmation",
+    "lane": "CPU",
+    "needs": [
+     "SM232-ROUTE"
+    ],
+    "priority": 2,
+    "effective": 2,
+    "level": 7,
+    "minutes": 30,
+    "state": "held",
+    "reason": "Only if the primary loss and calibration gates pass and the design review selects confirmation.",
+    "ticket": null,
+    "action": "Specify a disjoint cohort, control, calibration limits and stopping rule. Keep campaign evidence separate. No validation run."
+   },
+   {
+    "id": "SM232-FAILURE",
+    "title": "Diagnose the scheduling trade-off",
+    "lane": "CPU",
+    "needs": [
+     "SM232-ROUTE"
+    ],
+    "priority": 2,
+    "effective": 2,
+    "level": 7,
+    "minutes": 25,
+    "state": "held",
+    "reason": "Only on a failed or mixed screen if selected after review.",
+    "ticket": null,
+    "action": "Attribute a rejected or mixed result to recorded timing, discrimination, calibration or membership changes using final paired summaries. Recommend a fallback without tuning."
+   },
+   {
+    "id": "BIG-ENGINE",
+    "title": "Big native scheduling replay",
+    "lane": "CPU",
+    "needs": [
+     "BIG-CONNECT"
+    ],
+    "priority": 5,
+    "effective": 5,
+    "level": 7,
+    "minutes": 60,
+    "state": "held",
+    "reason": "Only after native fixture parity and authorization for the replay. No production changes.",
+    "ticket": null,
+    "action": "Compare browser and reviewer rankings with fixed and dynamic targets, restored state and isolated clocks through ten minutes."
    }
   ],
   "ready": [],
-  "alerts": [
-   "review-backlog"
-  ]
+  "alerts": []
  },
  "roadmap": {
   "reviewed": "2026-12-14",
@@ -1173,7 +1349,7 @@
    "track": "accuracy",
    "ticket": "002668-sm232score",
    "started": "15:16",
-   "elapsed": "0:02",
+   "elapsed": "0:34",
    "progress": null,
    "eta": "~17:16"
   }

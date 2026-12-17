@@ -795,3 +795,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 7 docs: n/a · 8 no waiting agent: ok (detached, stdout noninteractive) · 9 outside work: ok (GPU and cpu-heavy held throughout)
 - All four receipts match on order, 31,962,943 reviews, 27,918,994 labels and 1,189 updates per arm.
 - The 14:28 scan found no strays. Only Pages JSON was committed across refs since then and main has no training output directory for this experiment. Repeat the full scan after timed scoring.
+
+## 2026-12-17 15:19 — Causal Small scoring page and training audit (002669-sm232-page)
+- verdict: clean on checked scope, full stray scan deferred to scoring completion
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (0 in 1.1 s) · 5 handoff: n/a (Git commit only)
+- 6 pushed: ok (main and small-model match their remotes. Commit 20ec9d14 on origin/main changed exactly the five claimed files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
+- The 14:28 full scan found zero of 349304 ignored files tracked on another branch. Repeat after timed scoring.
