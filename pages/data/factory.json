@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T16:53:46+01:00",
- "updated": "2026-12-17 16:53",
- "material": "c07d6e64c18cf6ce",
+ "generated_at": "2026-12-17T17:21:37+01:00",
+ "updated": "2026-12-17 17:21",
+ "material": "3a24bbdba882f450",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -293,6 +293,26 @@
     "milestone": "SM176"
    },
    {
+    "id": "TIME-ALIGN",
+    "title": "Align saved training timelines",
+    "lane": "CPU",
+    "needs": [
+     "SM232-CHECK"
+    ],
+    "priority": 8,
+    "effective": 8,
+    "level": 3,
+    "minutes": 20,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Verify matching exposure, update order, clock semantics and precision on the shared Small and Tiny training prefix. Keep incompatible passes separate. No rerun.",
+    "ref": "SM232-TIME",
+    "assigned_at": "2026-12-17T16:18:20+00:00",
+    "ended_at": "2026-12-17T16:19:25+00:00",
+    "milestone": "SM232-TIME"
+   },
+   {
     "id": "SM232-SAFETY",
     "title": "Scoring admission checks",
     "lane": "CPU",
@@ -371,6 +391,26 @@
     "assigned_at": "2026-12-17T14:55:05+00:00",
     "ended_at": "2026-12-17T14:55:44+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "TIME-BOUND",
+    "title": "Locate the training bottleneck",
+    "lane": "CPU",
+    "needs": [
+     "TIME-ALIGN"
+    ],
+    "priority": 8,
+    "effective": 8,
+    "level": 4,
+    "minutes": 25,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Separate elapsed update time from gaps and transfer overlap. Quantify the upper bound on eliminating gaps and decide where to focus the next optimization. No device work.",
+    "ref": "SM232-TIME",
+    "assigned_at": "2026-12-17T16:19:25+00:00",
+    "ended_at": "2026-12-17T16:20:22+00:00",
+    "milestone": "SM232-TIME"
    },
    {
     "id": "SM232-SCORE",
@@ -453,6 +493,25 @@
     "assigned_at": "2026-12-17T14:55:44+00:00",
     "ended_at": "2026-12-17T14:56:24+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "TIME-STALL",
+    "title": "Locate repeated multi-second pauses",
+    "lane": "CPU",
+    "needs": [
+     "TIME-BOUND"
+    ],
+    "priority": 8,
+    "effective": 8,
+    "level": 5,
+    "minutes": 25,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Compare long pauses across matched arms. Check whether host dispatch, staging or look-ahead boundaries account for them. Stop before changing any training code.",
+    "ref": "SM232-TIME",
+    "assigned_at": "2026-12-17T16:20:22+00:00",
+    "milestone": "SM232-TIME"
    },
    {
     "id": "SM232-RESULT",
@@ -1007,9 +1066,7 @@
    }
   ],
   "ready": [],
-  "alerts": [
-   "review-backlog"
-  ],
+  "alerts": [],
   "milestones": [
    {
     "id": "SM231",
@@ -1308,6 +1365,41 @@
     ],
     "completed": 2,
     "assigned_at": "2026-12-17T15:30:21+00:00"
+   },
+   {
+    "id": "SM232-TIME",
+    "title": "Where training time goes",
+    "action": "Decide whether the next speed improvement should target gaps between updates or work inside them, using saved training events only.",
+    "goal": "Training speed",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Causal Small (SM232)",
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "TIME-ALIGN",
+     "TIME-BOUND",
+     "TIME-STALL"
+    ],
+    "state": "claimed",
+    "priority": 8,
+    "effective": 8,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SM232"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TIME-STALL",
+    "deliverables": [
+     "TIME-STALL"
+    ],
+    "completed": 2,
+    "assigned_at": "2026-12-17T16:18:20+00:00"
    },
    {
     "id": "SM188-IDLE",
@@ -6303,6 +6395,14 @@
   "label": "Breaks: no GPU work 20:00&ndash;01:00 (from 10-30; tonight from 21:04; Sunday from 16:00). Jobs that would run into a break wait for 01:00"
  },
  "backlog": [
+  {
+   "id": "SM232-TIME",
+   "track": "speed",
+   "status": "next",
+   "item": "Training timeline (SM232-TIME)",
+   "why": "Decide whether the next speed improvement should target gaps between updates or work inside them, using saved training events only.",
+   "since": "12-17T17:18"
+  },
   {
    "id": "SM232",
    "track": "accuracy",
