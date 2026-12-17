@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T03:15:37+01:00",
- "updated": "2026-12-17 03:15",
- "material": "35abce1b4f148576",
+ "generated_at": "2026-12-17T05:56:11+01:00",
+ "updated": "2026-12-17 05:56",
+ "material": "6454f6ead3c4ad22",
  "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
@@ -5896,6 +5896,58 @@
   }
  ],
  "results": [
+  {
+   "id": "TIME-GATES",
+   "track": "delivery",
+   "kind": "cpu",
+   "date": "12-17",
+   "ended_at": "2026-12-17T03:14:54+01:00",
+   "gpu_minutes": 0,
+   "name": "Mixed Tiny delivery checks (TIME-GATES)",
+   "eval": "62 synthetic evidence sets",
+   "takeaway": "The delivery checks passed two complete cases, held 33 incomplete cases, rejected 23 and sent four for review.",
+   "detail": {
+    "verdict": "The checks worked on simulated evidence. Mixed Tiny (SM223) still needs verification.",
+    "notes": [
+     "A release requires matched predictions, grade and calibration evidence and successful loading. This test used no weights or real reviews."
+    ]
+   }
+  },
+  {
+   "id": "SM230-HEAD",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-17",
+   "ended_at": "2026-12-17T03:12:10+01:00",
+   "gpu_minutes": 0,
+   "name": "Prospective head feasibility (SM230-HEAD)",
+   "eval": "64 synthetic review histories",
+   "takeaway": "The proposed scheduling inputs used only past answers. Changing the preceding interval affected only the version that uses review cadence.",
+   "detail": {
+    "verdict": "The input design passed its synthetic checks. Prediction accuracy remains unknown.",
+    "notes": [
+     "The next checks concern training data provenance, extraction before the question appears and preservation of live updates. No model was fitted."
+    ]
+   }
+  },
+  {
+   "id": "SM230-ORDER",
+   "track": "delivery",
+   "kind": "cpu",
+   "date": "12-17",
+   "ended_at": "2026-12-17T03:08:25+01:00",
+   "gpu_minutes": 0,
+   "name": "Frozen eligibility and Ascending R (SM230-ORDER)",
+   "eval": "Seven synthetic pools of up to 128 cards",
+   "takeaway": "Freezing eligibility and rank preserved the full order across 336 refreshes. All 49 changes to the inputs triggered recomputation.",
+   "detail": {
+    "verdict": "The simulated policy passed. The app still needs a native check.",
+    "notes": [
+     "The refreshes included 48 empty queues, 144 with one to nine eligible cards and 144 with identical top tens.",
+     "Keeping membership fixed while updating scores can still change which card comes first."
+    ]
+   }
+  },
   {
    "id": "ISSUE40",
    "track": "accuracy",
