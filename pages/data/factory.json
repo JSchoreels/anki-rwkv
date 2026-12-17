@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T19:00:41+01:00",
- "updated": "2026-12-17 19:00",
- "material": "5272b88b46b11688",
+ "generated_at": "2026-12-17T19:06:35+01:00",
+ "updated": "2026-12-17 19:06",
+ "material": "006bd4ae291a7dbc",
  "summary": "running 002701",
  "graph": {
   "version": 1,
@@ -81,6 +81,60 @@
     "assigned_at": "2026-12-17T17:10:50+00:00",
     "ended_at": "2026-12-17T17:11:56+00:00",
     "milestone": "DX01"
+   },
+   {
+    "id": "W02-GRAD",
+    "title": "Wide Tiny normalization gradients",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 10,
+    "effective": 10,
+    "level": 0,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Check ordered FP32 weight and bias accumulation against a separate CPU reference with BF16 rounding and adversarial tails through 102,600 rows. Determine whether the archived wide reduction merits further work. No device run.",
+    "ref": "W02-GRAD",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "W02-GRAD"
+   },
+   {
+    "id": "LIVE-CONTRAST",
+    "title": "Live grade decision rules",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 11,
+    "effective": 11,
+    "level": 0,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Verify matched event keys, losses, denominators, paired user intervals, simultaneous Small contrasts and calibration stop conditions on invented inputs. Flag unresolved metric choices before any scoring.",
+    "ref": "LIVE-CONTRAST",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "LIVE-CONTRAST"
+   },
+   {
+    "id": "T24-RESIDENT",
+    "title": "Resident Tiny state",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 12,
+    "effective": 12,
+    "level": 0,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace ownership from loading to paired lookup and restore. Bound duplicate and temporary state bytes against the current serialized format. Source and synthetic records only. No codec change.",
+    "ref": "T24-RESIDENT",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "T24-RESIDENT"
    },
    {
     "id": "SM233-EXTRA",
@@ -186,13 +240,13 @@
     "effective": 8,
     "level": 0,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Measure retained bytes for verified reads and ordinary reads on increasing synthetic tables and one isolated worker. Verify identical masks, priors, labels and release of the payload after return. Stop before real data.",
     "ref": "TIME-PEAK",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-17T18:05:36+00:00",
     "milestone": "TIME-PEAK"
    },
    {
@@ -1134,13 +1188,14 @@
     "effective": 6,
     "level": 8,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build CPU reference cases from saved shape boundaries through 65,516 positions. Compare tiled and direct backward order, padding, skips and retained indices. Identify the first unsupported recurrence case. No device or timing study.",
     "ref": "W05-LONG",
     "path_minutes": 45,
     "assigned_at": "2026-12-17T18:00:30+00:00",
+    "ended_at": "2026-12-17T18:05:00+00:00",
     "milestone": "W05-LONG"
    },
    {
@@ -1604,13 +1659,14 @@
     "effective": 7,
     "level": 12,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Evaluate multiple invented candidate queues with ties, restore, stale model IDs and atomic update failure using the stored fixture. Separate synthetic ordering from desktop parity.",
     "ref": "STATE-ORDER",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-17T18:05:00+00:00",
+    "ended_at": "2026-12-17T18:05:36+00:00",
     "milestone": "STATE-ORDER"
    }
   ],
@@ -1757,6 +1813,96 @@
     "assigned_at": "2026-12-17T17:10:50+00:00"
    },
    {
+    "id": "W02-GRAD",
+    "title": "Wide Tiny normalization gradients",
+    "action": "Check ordered FP32 weight and bias accumulation against a separate CPU reference with BF16 rounding and adversarial tails through 102,600 rows. Determine whether the archived wide reduction merits further work. No device run.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W02-GRAD"
+    ],
+    "state": "waiting",
+    "priority": 10,
+    "effective": 10,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W02-GRAD",
+    "deliverables": [
+     "W02-GRAD"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "LIVE-CONTRAST",
+    "title": "Live grade decision rules",
+    "action": "Verify matched event keys, losses, denominators, paired user intervals, simultaneous Small contrasts and calibration stop conditions on invented inputs. Flag unresolved metric choices before any scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Tiny grade retention (SM233)",
+     "Small live weighting (SM234)",
+     "Tiny lower weight (SM235)"
+    ],
+    "members": [
+     "LIVE-CONTRAST"
+    ],
+    "state": "waiting",
+    "priority": 11,
+    "effective": 11,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "LIVE-CONTRAST",
+    "deliverables": [
+     "LIVE-CONTRAST"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "T24-RESIDENT",
+    "title": "Resident Tiny state",
+    "action": "Trace ownership from loading to paired lookup and restore. Bound duplicate and temporary state bytes against the current serialized format. Source and synthetic records only. No codec change.",
+    "goal": "Size reduction",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Recall-weighted Tiny (SM217)"
+    ],
+    "members": [
+     "T24-RESIDENT"
+    ],
+    "state": "waiting",
+    "priority": 12,
+    "effective": 12,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "T24-RESIDENT",
+    "deliverables": [
+     "T24-RESIDENT"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SM233",
     "title": "Tiny grade retention",
     "action": "Does retaining 20% grade weight on the last pass recover conditional grade quality without hurting live recall?",
@@ -1859,11 +2005,10 @@
     "members": [
      "TIME-PEAK"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 8,
     "effective": 8,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -1872,7 +2017,8 @@
     "deliverables": [
      "TIME-PEAK"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-17T18:05:36+00:00"
    },
    {
     "id": "T24-SNAPSHOT-REPLAY",
@@ -2183,11 +2329,10 @@
     "members": [
      "STATE-ORDER"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 7,
     "effective": 7,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SM230-STATE"
     ],
@@ -2198,7 +2343,9 @@
     "deliverables": [
      "STATE-ORDER"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:05:00+00:00",
+    "ended_at": "2026-12-17T18:05:36+00:00"
    },
    {
     "id": "W05",
@@ -2284,10 +2431,10 @@
     "members": [
      "W05-LONG"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 6,
     "effective": 6,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W05"
     ],
@@ -2298,8 +2445,9 @@
     "deliverables": [
      "W05-LONG"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T18:00:30+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:00:30+00:00",
+    "ended_at": "2026-12-17T18:05:00+00:00"
    }
   ],
   "reserve": {
@@ -2313,7 +2461,7 @@
     "SM234-MID",
     "SM235-LIGHT"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -3165,7 +3313,7 @@
    "track": "accuracy",
    "ticket": "002701-sm233",
    "started": "18:58",
-   "elapsed": "0:02",
+   "elapsed": "0:08",
    "progress": null,
    "eta": "~19:43"
   }
