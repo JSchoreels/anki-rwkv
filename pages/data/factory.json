@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T19:48:02+01:00",
- "updated": "2026-12-17 19:48",
- "material": "93c23dc7d0114f2a",
+ "generated_at": "2026-12-17T19:53:41+01:00",
+ "updated": "2026-12-17 19:53",
+ "material": "d1801cb5fa97daac",
  "summary": "running 002717",
  "graph": {
   "version": 1,
@@ -224,13 +224,14 @@
     "effective": 18,
     "level": 0,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide which historical Small formats and query conventions match the frozen live public screen. Document conflicts between reference and deployed precision without evaluation or selecting a new condition.",
     "ref": "SM234-PRECISION",
     "path_minutes": 25,
     "assigned_at": "2026-12-17T18:47:19+00:00",
+    "ended_at": "2026-12-17T18:49:39+00:00",
     "milestone": "SM234-PRECISION"
    },
    {
@@ -261,13 +262,14 @@
     "effective": 19,
     "level": 0,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether source, ordered visits and recorded seeds uniquely determine both training label masks. Document the first unrecoverable input or a reproducible mask proof from existing source and manifests only. No live artifacts, real rows or reruns.",
     "ref": "SM233-MASK",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-17T18:49:39+00:00",
+    "ended_at": "2026-12-17T18:51:12+00:00",
     "milestone": "SM233-MASK"
    },
    {
@@ -530,6 +532,26 @@
     "milestone": "LIVE-CALIBRATION"
    },
    {
+    "id": "T24-RESTORE",
+    "title": "Tiny checkpoint restore peak",
+    "lane": "CPU",
+    "needs": [
+     "T24-RESIDENT"
+    ],
+    "priority": 22,
+    "effective": 22,
+    "level": 1,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine how much old and new state must coexist during segmented checkpoint restore. Account for shared notes, incomplete segments and rollback using source and invented lengths only.",
+    "ref": "T24-RESTORE",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "T24-RESTORE"
+   },
+   {
     "id": "SM233-ALIGN",
     "title": "Tiny reference event alignment",
     "lane": "CPU",
@@ -761,6 +783,47 @@
     ],
     "path_minutes": 30,
     "milestone": "DX03"
+   },
+   {
+    "id": "LIVE-GRADE-SOURCE",
+    "title": "Live grade evidence",
+    "lane": "CPU",
+    "needs": [
+     "SM233-ALIGN"
+    ],
+    "priority": 20,
+    "effective": 20,
+    "level": 2,
+    "minutes": 30,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Determine which independent records can authenticate a grade total. Test conflicting final rows, wrong precision, checkpoint swaps and replaced sources with invented receipts. No scoring.",
+    "ref": "LIVE-GRADE-SOURCE",
+    "path_minutes": 30,
+    "assigned_at": "2026-12-17T18:51:12+00:00",
+    "ended_at": "2026-12-17T18:52:42+00:00",
+    "milestone": "LIVE-GRADE-SOURCE"
+   },
+   {
+    "id": "TIME-BUFFER",
+    "title": "Answer-time training buffer",
+    "lane": "CPU",
+    "needs": [
+     "TIME-WORKERS"
+    ],
+    "priority": 21,
+    "effective": 21,
+    "level": 2,
+    "minutes": 25,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Bound unique backing storage at the million-row flush with synthetic shapes, including partial batches, overshoot and leftover rows. Decide whether logical slice bytes suffice for capacity planning. No real workers.",
+    "ref": "TIME-BUFFER",
+    "path_minutes": 25,
+    "assigned_at": "2026-12-17T18:52:42+00:00",
+    "milestone": "TIME-BUFFER"
    },
    {
     "id": "TIME-ALIGN",
@@ -2228,10 +2291,10 @@
     "members": [
      "SM234-PRECISION"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 18,
     "effective": 18,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -2240,8 +2303,10 @@
     "deliverables": [
      "SM234-PRECISION"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T18:47:19+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:47:19+00:00",
+    "ended_at": "2026-12-17T18:49:39+00:00",
+    "outcome": "Historical grade safeguards used the reference format. Six-bit Small used a separate state representation. Freeze the primary condition before scoring."
    },
    {
     "id": "SM23-LANES",
@@ -2290,11 +2355,10 @@
     "members": [
      "SM233-MASK"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 19,
     "effective": 19,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -2303,7 +2367,10 @@
     "deliverables": [
      "SM233-MASK"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:49:39+00:00",
+    "ended_at": "2026-12-17T18:51:12+00:00",
+    "outcome": "Source establishes the same selection rule. Counts and seeds alone cannot authenticate the selected rows of both training runs."
    },
    {
     "id": "SM233",
@@ -2574,6 +2641,37 @@
     "outcome": "A 0.005 tolerance for absolute bias and ten-bin error was documented for answer-boundary scheduling. Its applicability to live full-pass comparisons remains unresolved."
    },
    {
+    "id": "T24-RESTORE",
+    "title": "Tiny checkpoint restore peak",
+    "action": "Determine how much old and new state must coexist during segmented checkpoint restore. Account for shared notes, incomplete segments and rollback using source and invented lengths only.",
+    "goal": "Size reduction",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Recall-weighted Tiny (SM217)"
+    ],
+    "members": [
+     "T24-RESTORE"
+    ],
+    "state": "waiting",
+    "priority": 22,
+    "effective": 22,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "T24-RESIDENT"
+    ],
+    "level": 1,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "T24-RESTORE",
+    "deliverables": [
+     "T24-RESTORE"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SM233-ALIGN",
     "title": "Tiny reference event alignment",
     "action": "Determine whether the historical event selector can bind grades without using predictions as labels. Test reordered and missing keys, changed passing grades and duplicate review indices on invented benchmark streams only. No scoring.",
@@ -2754,6 +2852,68 @@
     "assigned_at": "2026-12-17T13:20:15+00:00",
     "ended_at": "2026-12-17T17:08:44+00:00",
     "outcome": "All 2,880 synthetic backend traces matched. Ordering moved despite stable counts at 82%. Desktop parity remains open."
+   },
+   {
+    "id": "LIVE-GRADE-SOURCE",
+    "title": "Live grade evidence",
+    "action": "Determine which independent records can authenticate a grade total. Test conflicting final rows, wrong precision, checkpoint swaps and replaced sources with invented receipts. No scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Tiny grade retention (SM233)",
+     "Small live grade weighting (SM234)",
+     "Tiny lower grade weight (SM235)"
+    ],
+    "members": [
+     "LIVE-GRADE-SOURCE"
+    ],
+    "state": "done",
+    "priority": 20,
+    "effective": 20,
+    "reason": "",
+    "needs": [
+     "SM233-ALIGN"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "LIVE-GRADE-SOURCE",
+    "deliverables": [
+     "LIVE-GRADE-SOURCE"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:51:12+00:00",
+    "ended_at": "2026-12-17T18:52:42+00:00"
+   },
+   {
+    "id": "TIME-BUFFER",
+    "title": "Answer-time training buffer",
+    "action": "Bound unique backing storage at the million-row flush with synthetic shapes, including partial batches, overshoot and leftover rows. Decide whether logical slice bytes suffice for capacity planning. No real workers.",
+    "goal": "Data quality",
+    "sizes": [],
+    "models": [],
+    "members": [
+     "TIME-BUFFER"
+    ],
+    "state": "claimed",
+    "priority": 21,
+    "effective": 21,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "TIME-WORKERS"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TIME-BUFFER",
+    "deliverables": [
+     "TIME-BUFFER"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-17T18:52:42+00:00"
    },
    {
     "id": "SM230-HEAD",
@@ -3794,7 +3954,7 @@
    "track": "accuracy",
    "ticket": "002717-sm234",
    "started": "19:45",
-   "elapsed": "0:02",
+   "elapsed": "0:08",
    "progress": null,
    "eta": "~06:59"
   }
