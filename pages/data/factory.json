@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T19:19:08+01:00",
- "updated": "2026-12-17 19:19",
- "material": "9ca2bcbc9731e52b",
+ "generated_at": "2026-12-17T19:21:21+01:00",
+ "updated": "2026-12-17 19:21",
+ "material": "f21aa1c260d2182a",
  "summary": "running 002701",
  "graph": {
   "version": 1,
@@ -91,13 +91,14 @@
     "effective": 10,
     "level": 0,
     "minutes": 35,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check ordered FP32 weight and bias accumulation against a separate CPU reference with BF16 rounding and adversarial tails through 102,600 rows. Determine whether the archived wide reduction merits further work. No device run.",
     "ref": "W02-GRAD",
     "path_minutes": 35,
     "assigned_at": "2026-12-17T18:16:59+00:00",
+    "ended_at": "2026-12-17T18:21:18+00:00",
     "milestone": "W02-GRAD"
    },
    {
@@ -109,13 +110,13 @@
     "effective": 11,
     "level": 0,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Verify matched event keys, losses, denominators, paired user intervals, simultaneous Small contrasts and calibration stop conditions on invented inputs. Flag unresolved metric choices before any scoring.",
     "ref": "LIVE-CONTRAST",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-17T18:21:18+00:00",
     "milestone": "LIVE-CONTRAST"
    },
    {
@@ -1846,10 +1847,10 @@
     "members": [
      "W02-GRAD"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 10,
     "effective": 10,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -1858,8 +1859,9 @@
     "deliverables": [
      "W02-GRAD"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T18:16:59+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:16:59+00:00",
+    "ended_at": "2026-12-17T18:21:18+00:00"
    },
    {
     "id": "LIVE-CONTRAST",
@@ -1878,11 +1880,10 @@
     "members": [
      "LIVE-CONTRAST"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 11,
     "effective": 11,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -1891,7 +1892,8 @@
     "deliverables": [
      "LIVE-CONTRAST"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-17T18:21:18+00:00"
    },
    {
     "id": "T24-RESIDENT",
@@ -2519,9 +2521,9 @@
     "SM234-MID",
     "SM235-LIGHT"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -3371,7 +3373,7 @@
    "track": "accuracy",
    "ticket": "002701-sm233",
    "started": "18:58",
-   "elapsed": "0:20",
+   "elapsed": "0:23",
    "progress": null,
    "eta": "~19:43"
   }
