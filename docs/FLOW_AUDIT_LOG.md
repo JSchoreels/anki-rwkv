@@ -1108,3 +1108,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (main and origin/main contain b92aae03, zero branch copies among 382,214 ignored files)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
 - All five committed paths matched the Git claim. git show --check passed.
+
+## 2026-12-17 20:17 — Full-pass receipt checks (002721-receipt-record)
+- verdict: clean
+- 1 lane: ok (Git only) · 2 quiet: n/a · 3 expected: ok (1.3 s of 1 min) · 4 exit: ok (0)
+- 5 handoff: n/a · 6 pushed: ok (main and origin/main contain d9d19008, zero branch copies among 382,228 ignored files)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- All five committed paths matched the Git claim. git show --check passed.

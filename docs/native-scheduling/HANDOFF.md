@@ -2,6 +2,14 @@
 
 Scope follows [the synthetic authorization (D-1217-06)](../decisions/DECISIONS-full.md#d-1217-06---test-big-and-small-in-isolated-scratch-you). Only invented inputs are permitted. Test copies use the locked offline toolchain and separate build targets. Never modify or run the baseline. No production, collection, donor, training or release work.
 
+## Session inputs and stable due counts · December 17
+
+The [scheduling priority](../decisions/DECISIONS-full.md#d-1217-11---put-session-inputs-and-stable-due-counts-first-you) takes precedence. No new GPU study, fitting, deployment or scoring of new examples.
+
+- Near-threshold accuracy (DUE-NEAR, 002723) used the closed Causal Small (SM232) scores. In the 80–84% band chosen by no-session last-answer recall, six inputs versus none changed controlled question-time LogLoss by −0.001136 [−0.001638, −0.000637] and last-answer loss by +0.000480 [+0.000308, +0.000727]. The 289,367 events came from 127 histories. We resampled all 128 histories in pairs 2,000 times with seed 20261217. Both signs persisted after excluding overlapping timestamps.
+- Idle movement (DUE-MOTION, 002724) used the same saved prefix pools. With six inputs, 12 refreshes swapped members without changing the count, and 15 changed the first card without changing membership. The earlier [gap-only diagnostic](../SMALL_IDLE_TIMING.md) isolated one feature on a different checkpoint. Moving clocks here change multiple features.
+- Small anchored queue (DUE-SMALL, 002725) uses the offline isolated test target. Under the local operator directory use due-small/queue.log and queue.err. Under the build 126 scratch directory inspect ds1/report.json, passed.json, test.log and trace.json. Verify queue exit and all pins before reading outcomes. Compare the three thresholds, 14 offsets, six candidates and four recovery paths. Keep actual guard expiry separate. Big dynamic targets and the policy decision remain pending.
+
 ## Receipts
 
 All paths below are relative to the private scratch root recorded in the operator handoff. The labels identify artifacts without disclosing machine paths. The queue is authoritative. Check for an existing ticket before any transition.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T20:15:37+01:00",
- "updated": "2026-12-17 20:15",
- "material": "baa5e1c9e6ef4f87",
+ "generated_at": "2026-12-17T20:44:16+01:00",
+ "updated": "2026-12-17 20:44",
+ "material": "2f5e0667ccb702e6",
  "summary": "running 002717",
  "graph": {
   "version": 1,
@@ -1252,6 +1252,49 @@
     "milestone": "SM232"
    },
    {
+    "id": "DUE-NEAR",
+    "title": "Session accuracy near the due threshold",
+    "lane": "CPU",
+    "needs": [
+     "SM232-RESULT"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 6,
+    "minutes": 25,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Measure which cards benefit from session inputs. Use only saved matched outcomes from all four arms. Select the 80–84% band by the no-session last-answer score. Compare live and last-answer loss, calibration and threshold mistakes at 82%, then check 80% and 85%. Report paired history intervals and overlap sensitivity.",
+    "ref": "DUE-NEAR",
+    "path_minutes": 25,
+    "assigned_at": "2026-12-17T19:38:51+00:00",
+    "ended_at": "2026-12-17T19:40:57+00:00",
+    "milestone": "DUE-NEAR"
+   },
+   {
+    "id": "DUE-MOTION",
+    "title": "Which cards move during idle time?",
+    "lane": "CPU",
+    "needs": [
+     "SM232-RESULT",
+     "DUE-STABLE"
+    ],
+    "priority": 2,
+    "effective": 2,
+    "level": 6,
+    "minutes": 25,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Compare the four saved Small candidate pools across 14 refresh times. Measure entries, exits, hidden swaps, first-card changes and reversals by initial margin at 82%. Contrast with the published gap-only sweep. Separate moving clocks from model differences. No new predictions.",
+    "ref": "DUE-MOTION",
+    "path_minutes": 25,
+    "assigned_at": "2026-12-17T19:40:57+00:00",
+    "ended_at": "2026-12-17T19:42:19+00:00",
+    "milestone": "DUE-MOTION"
+   },
+   {
     "id": "BIG-THRESHOLD",
     "title": "Resolve near-threshold target changes",
     "lane": "CPU",
@@ -1872,6 +1915,27 @@
     "milestone": "SM230-STATE"
    },
    {
+    "id": "DUE-BIG",
+    "title": "Big queue changes under dynamic targets",
+    "lane": "CPU",
+    "needs": [
+     "BIG-DECIDE",
+     "DUE-STABLE"
+    ],
+    "priority": 4,
+    "effective": 4,
+    "level": 11,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Replay saved synthetic native Big traces. Compare moving and anchored scores, ranks and applied targets. Separate intended clock and policy changes from idle drift. Test whether a stable count hides changed members or order. No new inference or desktop claims.",
+    "ref": "DUE-BIG",
+    "wait_for": "lane",
+    "path_minutes": 55,
+    "milestone": "DUE-BIG"
+   },
+   {
     "id": "W01-DECIDE",
     "title": "Evaluate Tiny throughput and memory",
     "lane": "CPU",
@@ -1956,13 +2020,57 @@
     "assigned_at": "2026-12-17T18:05:00+00:00",
     "ended_at": "2026-12-17T18:05:36+00:00",
     "milestone": "STATE-ORDER"
+   },
+   {
+    "id": "DUE-SMALL",
+    "title": "Stable Small queue with live predictions",
+    "lane": "CPU",
+    "needs": [
+     "STATE-ORDER",
+     "STATE-NATIVE",
+     "DUE-STABLE"
+    ],
+    "priority": 3,
+    "effective": 3,
+    "level": 13,
+    "minutes": 60,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Test several cards at the same completed prefix in the isolated native Small fixture. Anchor membership and Ascending R together. Compare live and Curve outputs to controls across refreshes, reopen, restore, undo and timed expiry. Require exact agreement or identify the first mismatch. Synthetic only.",
+    "ref": "DUE-SMALL",
+    "path_minutes": 80,
+    "assigned_at": "2026-12-17T19:42:19+00:00",
+    "milestone": "DUE-SMALL"
+   },
+   {
+    "id": "DUE-POLICY",
+    "title": "Choose the stable scheduling policy",
+    "lane": "CPU",
+    "needs": [
+     "DUE-NEAR",
+     "DUE-MOTION",
+     "DUE-SMALL",
+     "DUE-BIG"
+    ],
+    "priority": 5,
+    "effective": 5,
+    "level": 14,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Decide which policy merits further testing. Report live and scheduling accuracy separately, membership and Ascending R, legitimate timer expiry, remaining native gaps and state cost. Keep build 126 unchanged. No promotion or fitting.",
+    "ref": "DUE-POLICY",
+    "wait_for": "dependencies",
+    "path_minutes": 20,
+    "milestone": "DUE-POLICY"
    }
   ],
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "review-backlog"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -2859,6 +2967,39 @@
     "outcome": "Focus on work inside full updates. Eliminating all gaps between updates would improve throughput by at most 1.17% for Small and 1.81% for Tiny."
    },
    {
+    "id": "DUE-NEAR",
+    "title": "Session accuracy near the due threshold",
+    "action": "Measure which cards benefit from session inputs. Use only saved matched outcomes from all four arms. Select the 80–84% band by the no-session last-answer score. Compare live and last-answer loss, calibration and threshold mistakes at 82%, then check 80% and 85%. Report paired history intervals and overlap sensitivity.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Causal Small (SM232)"
+    ],
+    "members": [
+     "DUE-NEAR"
+    ],
+    "state": "done",
+    "priority": 1,
+    "effective": 1,
+    "reason": "",
+    "needs": [
+     "SM232"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-NEAR",
+    "deliverables": [
+     "DUE-NEAR"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-17T19:38:51+00:00",
+    "ended_at": "2026-12-17T19:40:57+00:00",
+    "outcome": "Near 82%, six inputs lowered live LogLoss by 0.001136 but raised last-answer loss by 0.000480 versus no session inputs."
+   },
+   {
     "id": "SM188-IDLE",
     "title": "Big scheduling safety",
     "action": "Compare native deck browser and reviewer scores, membership and ranking under dynamic retention targets through ten minutes. Decide whether the scheduling change is safe.",
@@ -2901,6 +3042,41 @@
     "assigned_at": "2026-12-17T13:20:15+00:00",
     "ended_at": "2026-12-17T17:08:44+00:00",
     "outcome": "All 2,880 synthetic backend traces matched. Ordering moved despite stable counts at 82%. Desktop parity remains open."
+   },
+   {
+    "id": "DUE-MOTION",
+    "title": "Which cards move during idle time?",
+    "action": "Compare the four saved Small candidate pools across 14 refresh times. Measure entries, exits, hidden swaps, first-card changes and reversals by initial margin at 82%. Contrast with the published gap-only sweep. Separate moving clocks from model differences. No new predictions.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Causal Small (SM232)",
+     "Matched six-bit Small (SM231)"
+    ],
+    "members": [
+     "DUE-MOTION"
+    ],
+    "state": "done",
+    "priority": 2,
+    "effective": 2,
+    "reason": "",
+    "needs": [
+     "SM232",
+     "DUE-STABLE"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-MOTION",
+    "deliverables": [
+     "DUE-MOTION"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-17T19:40:57+00:00",
+    "ended_at": "2026-12-17T19:42:19+00:00",
+    "outcome": "With six inputs 761 cards crossed 82% and 71 reversed. Twelve refreshes swapped cards without a count change."
    },
    {
     "id": "LIVE-GRADE-SOURCE",
@@ -3078,6 +3254,38 @@
     "outcome": "Keep the current Tiny kernels. Long sequences exceed archived tests in 146 of 413 calls. Ordered indexing would add up to 12.27 MiB in the saved layouts. Speed remains unmeasured."
    },
    {
+    "id": "DUE-BIG",
+    "title": "Big queue changes under dynamic targets",
+    "action": "Replay saved synthetic native Big traces. Compare moving and anchored scores, ranks and applied targets. Separate intended clock and policy changes from idle drift. Test whether a stable count hides changed members or order. No new inference or desktop claims.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Big"
+    ],
+    "models": [
+     "Session-aware Big (SM188)"
+    ],
+    "members": [
+     "DUE-BIG"
+    ],
+    "state": "waiting",
+    "priority": 4,
+    "effective": 4,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SM188-IDLE",
+     "DUE-STABLE"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-BIG",
+    "deliverables": [
+     "DUE-BIG"
+    ],
+    "completed": 0
+   },
+   {
     "id": "HEAD-TRAIN-PARITY",
     "title": "Small training state parity",
     "action": "Compare a training-side extractor with all five shifts from the saved synthetic native fixture, 108 vectors and 82 missing states. Verify cold starts, prefix independence, cadence and restore. Decide whether a matched design is feasible. No fit.",
@@ -3111,6 +3319,41 @@
     "outcome": "Training gather matched 108 recorded synthetic vectors and 82 missing states. Independent upstream activations remain unverified."
    },
    {
+    "id": "DUE-SMALL",
+    "title": "Stable Small queue with live predictions",
+    "action": "Test several cards at the same completed prefix in the isolated native Small fixture. Anchor membership and Ascending R together. Compare live and Curve outputs to controls across refreshes, reopen, restore, undo and timed expiry. Require exact agreement or identify the first mismatch. Synthetic only.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Prior Small (SM113)",
+     "Session-aware Small (SM205)",
+     "Small Curve (SM195)"
+    ],
+    "members": [
+     "DUE-SMALL"
+    ],
+    "state": "claimed",
+    "priority": 3,
+    "effective": 3,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "STATE-ORDER",
+     "SM230-STATE",
+     "DUE-STABLE"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-SMALL",
+    "deliverables": [
+     "DUE-SMALL"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-17T19:42:19+00:00"
+   },
+   {
     "id": "W05-LONG",
     "title": "Long Tiny recurrence gradients",
     "action": "Build CPU reference cases from saved shape boundaries through 65,516 positions. Compare tiled and direct backward order, padding, skips and retained indices. Identify the first unsupported recurrence case. No device or timing study.",
@@ -3142,6 +3385,43 @@
     "assigned_at": "2026-12-17T18:00:30+00:00",
     "ended_at": "2026-12-17T18:05:00+00:00",
     "outcome": "Direct and tiled CPU gradients agreed through 65,516 positions on a synthetic head. Device rounding and speed remain open."
+   },
+   {
+    "id": "DUE-POLICY",
+    "title": "Choose the stable scheduling policy",
+    "action": "Decide which policy merits further testing. Report live and scheduling accuracy separately, membership and Ascending R, legitimate timer expiry, remaining native gaps and state cost. Keep build 126 unchanged. No promotion or fitting.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Big"
+    ],
+    "models": [
+     "Matched six-bit Small (SM231)",
+     "Causal Small (SM232)",
+     "Session-aware Big (SM188)"
+    ],
+    "members": [
+     "DUE-POLICY"
+    ],
+    "state": "waiting",
+    "priority": 5,
+    "effective": 5,
+    "reason": "Waiting for prerequisites",
+    "wait_for": "dependencies",
+    "needs": [
+     "DUE-NEAR",
+     "DUE-MOTION",
+     "DUE-SMALL",
+     "DUE-BIG"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-POLICY",
+    "deliverables": [
+     "DUE-POLICY"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -3154,7 +3434,7 @@
     "SM234-MID",
     "SM235-LIGHT"
    ],
-   "cpu_milestones": 0,
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -3162,7 +3442,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-17",
-  "weekly": "17–23 December · Keep scheduling on the rollback. Test how much grade information live Tiny and Small can retain. Keep a day of approved GPU work ahead while checking Small scheduling and Tiny training costs on CPU.",
+  "weekly": "First priority · Keep the gain from session inputs when a question appears and keep the due count and Ascending R stable between answers. Check cards near 82% recall, then verify the queue in Small and Big. Grade weighting is background work.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -3170,7 +3450,7 @@
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Preserve the live recall gain while estimating scheduling risk using only information available at the last answer. Keep the prior Small baseline and both calibration limits."
+    "milestone": "Measure the benefit of session inputs near the due threshold. Evaluate question-time accuracy separately from recall estimated at the last answer."
    },
    {
     "key": "size",
@@ -3191,7 +3471,7 @@
     "name": "Confirmation and delivery",
     "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "Hold scheduling changes pending native Big clock, cache and rank evidence. Verify incremental state and latency before using prior Small for scheduling."
+    "milestone": "Keep build 126 unchanged. Test a stable queue across reopen, restore and undo. Allow real learning steps and spacing timers to expire."
    }
   ],
   "windows": [
@@ -4006,7 +4286,7 @@
    "track": "accuracy",
    "ticket": "002717-sm234",
    "started": "19:45",
-   "elapsed": "0:30",
+   "elapsed": "0:59",
    "progress": null,
    "eta": "~06:59"
   }
@@ -4242,6 +4522,33 @@
   }
  ],
  "plan": [
+  {
+   "id": "DUE-SMALL",
+   "track": "scheduling",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Stable Small queue with live predictions (DUE-SMALL).",
+   "when": "Priority 3 · CPU only",
+   "decides": "Test several cards at the same completed prefix in the isolated native Small fixture. Anchor membership and Ascending R together. Compare live and Curve outputs to controls across refreshes, reopen, restore, undo and timed expiry. Require exact agreement or identify the first mismatch. Synthetic only."
+  },
+  {
+   "id": "DUE-BIG",
+   "track": "scheduling",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Big queue changes under dynamic targets (DUE-BIG).",
+   "when": "Priority 4 · CPU only",
+   "decides": "Replay saved synthetic native Big traces. Compare moving and anchored scores, ranks and applied targets. Separate intended clock and policy changes from idle drift. Test whether a stable count hides changed members or order. No new inference or desktop claims."
+  },
+  {
+   "id": "DUE-POLICY",
+   "track": "scheduling",
+   "kind": "cpu",
+   "state": "planned",
+   "what": "Choose the stable scheduling policy (DUE-POLICY).",
+   "when": "After the four scheduling reports",
+   "decides": "Decide which policy merits further testing. Report live and scheduling accuracy separately, membership and Ascending R, legitimate timer expiry, remaining native gaps and state cost. Keep build 126 unchanged. No promotion or fitting."
+  },
   {
    "id": "SM233-EXTRA",
    "track": "accuracy",
@@ -8196,6 +8503,46 @@
  },
  "backlog": [
   {
+   "id": "DUE-NEAR",
+   "track": "scheduling",
+   "status": "done",
+   "item": "Session accuracy near the due threshold (DUE-NEAR)",
+   "why": "Near 82%, six inputs lowered live LogLoss by 0.001136 but raised last-answer loss by 0.000480 versus no session inputs.",
+   "since": "12-17T20:37"
+  },
+  {
+   "id": "DUE-MOTION",
+   "track": "scheduling",
+   "status": "done",
+   "item": "Which cards move during idle time? (DUE-MOTION)",
+   "why": "With six inputs 761 cards crossed 82% and 71 reversed. Twelve refreshes swapped cards without a count change.",
+   "since": "12-17T20:37"
+  },
+  {
+   "id": "DUE-SMALL",
+   "track": "scheduling",
+   "status": "next",
+   "item": "Stable Small queue with live predictions (DUE-SMALL)",
+   "why": "Test several cards at the same completed prefix in the isolated native Small fixture. Anchor membership and Ascending R together. Compare live and Curve outputs to controls across refreshes, reopen, restore, undo and timed expiry. Require exact agreement or identify the first mismatch. Synthetic only.",
+   "since": "12-17T20:37"
+  },
+  {
+   "id": "DUE-BIG",
+   "track": "scheduling",
+   "status": "next",
+   "item": "Big queue changes under dynamic targets (DUE-BIG)",
+   "why": "Replay saved synthetic native Big traces. Compare moving and anchored scores, ranks and applied targets. Separate intended clock and policy changes from idle drift. Test whether a stable count hides changed members or order. No new inference or desktop claims.",
+   "since": "12-17T20:37"
+  },
+  {
+   "id": "DUE-POLICY",
+   "track": "scheduling",
+   "status": "next",
+   "item": "Choose the stable scheduling policy (DUE-POLICY)",
+   "why": "Decide which policy merits further testing. Report live and scheduling accuracy separately, membership and Ascending R, legitimate timer expiry, remaining native gaps and state cost. Keep build 126 unchanged. No promotion or fitting.",
+   "since": "12-17T20:37"
+  },
+  {
    "id": "SM233",
    "track": "accuracy",
    "status": "parked",
@@ -9202,6 +9549,176 @@
   }
  ],
  "results": [
+  {
+   "id": "DUE-MOTION",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-17",
+   "gpu_minutes": 0,
+   "name": "Idle membership and order (DUE-MOTION)",
+   "eval": "16,280 candidates in 128 histories · 14 refresh times through 10 minutes",
+   "takeaway": "With six inputs 761 cards crossed 82% and 71 reversed. Twelve refreshes swapped cards without a count change.",
+   "detail": {
+    "verdict": "Anchor membership and order together. Changes also occurred without session inputs.",
+    "notes": [
+     "Entries and exits count transitions. A hidden swap is one refresh with different members at equal count. First changes compare consecutive nonempty queues.",
+     "Of 761 six-input cards crossing the threshold, 73 started within 0.5 points, 185 between 0.5 and 2, 281 between 2 and 5, and 222 beyond 5. All query clocks moved. The trained arms differ.",
+     "The separate gap-only diagnostic found 8,930 crossing cards and 1,608 reversing among 91,766 candidates across 723 histories through 120 seconds. Checkpoints, pools and horizons differ. No new outcomes were observed."
+    ],
+    "table": {
+     "head": [
+      "Small pilot",
+      "Entries",
+      "Exits",
+      "Cards crossing",
+      "Reversing cards",
+      "Hidden swaps",
+      "First changes",
+      "First changes with same set"
+     ],
+     "rows": [
+      [
+       "None",
+       "83",
+       "36",
+       "108",
+       "10",
+       "2",
+       "11",
+       "5"
+      ],
+      [
+       "Six",
+       "723",
+       "109",
+       "761",
+       "71",
+       "12",
+       "32",
+       "15"
+      ],
+      [
+       "No Gap",
+       "107",
+       "47",
+       "141",
+       "13",
+       "3",
+       "13",
+       "7"
+      ],
+      [
+       "Past Only",
+       "80",
+       "36",
+       "105",
+       "11",
+       "2",
+       "9",
+       "6"
+      ]
+     ]
+    }
+   },
+   "started_at": "2026-12-17T19:41:49+00:00",
+   "ended_at": "2026-12-17T19:41:50+00:00"
+  },
+  {
+   "id": "DUE-NEAR",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-17",
+   "gpu_minutes": 0,
+   "name": "Session accuracy near the due threshold (DUE-NEAR)",
+   "eval": "289,367 observed outcomes from 127 of 128 histories",
+   "takeaway": "Near 82%, six inputs lowered live LogLoss by 0.001136 but raised last-answer loss by 0.000480 versus no session inputs.",
+   "detail": {
+    "verdict": "Use separate live and scheduling estimates. Neither No Gap nor Past Only showed a clear boundary gain.",
+    "notes": [
+     "Selection used a fixed 80–84% band on the no-session last-answer score. Intervals use 2,000 paired history draws. All comparisons use the same event keys within each clock.",
+     "The last two columns divide recorded outcomes by all events in the band. Eligibility uses an inclusive threshold. These are descriptive errors. We cannot observe what would happen on a different review schedule.",
+     "After excluding 4,874 overlaps, the six-input differences were −0.001163 live and +0.000481 at the last answer. Both signs persisted around 80% and 85%."
+    ],
+    "table": {
+     "head": [
+      "Small pilot",
+      "LogLoss",
+      "Difference vs none [95%]",
+      "10-bin error",
+      "Due and recalled",
+      "Deferred and forgotten"
+     ],
+     "rows": [
+      [
+       "None · last answer",
+       "0.479880",
+       "Reference",
+       "0.657%",
+       "38.15%",
+       "9.24%"
+      ],
+      [
+       "Six · last answer",
+       "0.480359",
+       "+0.000480 [+0.000308, +0.000727]",
+       "0.933%",
+       "33.64%",
+       "10.35%"
+      ],
+      [
+       "No Gap · last answer",
+       "0.479846",
+       "-0.000034 [-0.000088, +0.000032]",
+       "0.600%",
+       "39.25%",
+       "8.98%"
+      ],
+      [
+       "Past Only · last answer",
+       "0.479903",
+       "+0.000023 [-0.000026, +0.000074]",
+       "0.688%",
+       "37.51%",
+       "9.39%"
+      ],
+      [
+       "None · live",
+       "0.479496",
+       "Reference",
+       "0.604%",
+       "38.34%",
+       "9.14%"
+      ],
+      [
+       "Six · live",
+       "0.478359",
+       "-0.001136 [-0.001638, -0.000637]",
+       "0.420%",
+       "38.61%",
+       "8.71%"
+      ],
+      [
+       "No Gap · live",
+       "0.479438",
+       "-0.000058 [-0.000114, +0.000009]",
+       "0.541%",
+       "39.52%",
+       "8.86%"
+      ],
+      [
+       "Past Only · live",
+       "0.479524",
+       "+0.000028 [-0.000022, +0.000080]",
+       "0.632%",
+       "37.70%",
+       "9.29%"
+      ]
+     ]
+    }
+   },
+   "started_at": "2026-12-17T19:40:35+00:00",
+   "ended_at": "2026-12-17T19:40:40+00:00"
+  },
   {
    "id": "SM233-EXTRA",
    "track": "accuracy",
