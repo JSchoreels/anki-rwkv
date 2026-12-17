@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T14:23:51+01:00",
- "updated": "2026-12-17 14:23",
- "material": "dc08c1c8c2e45fc8",
+ "generated_at": "2026-12-17T14:27:17+01:00",
+ "updated": "2026-12-17 14:27",
+ "material": "710425391e04b3d0",
  "summary": "running 002663",
  "graph": {
   "version": 1,
@@ -208,21 +208,20 @@
     "action": "Build an isolated CPU selector using only shape metadata. Check all synthetic partitions, fallback choices and exact restoration. Keep the trainer unchanged."
    },
    {
-    "id": "SM232-SCORE",
-    "title": "Causal Small scoring",
-    "lane": "GPU",
+    "id": "SM232-SAFETY",
+    "title": "Scoring admission checks",
+    "lane": "CPU",
     "needs": [
-     "SM232-CHECK",
-     "SM232-CONTROLS"
+     "SM232-READOUT"
     ],
-    "priority": 1,
-    "effective": 1,
+    "priority": 2,
+    "effective": 2,
     "level": 3,
-    "minutes": 120,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "minutes": 25,
+    "state": "done",
+    "reason": "",
     "ticket": null,
-    "action": "After the registered checks, score 128 held-out histories through the existing queue. One 120-minute cap."
+    "action": "Check budget, quiet windows, duplicate prevention and receipt failure handling on synthetic inputs before live scoring."
    },
    {
     "id": "FORK-126",
@@ -251,10 +250,60 @@
     "effective": 5,
     "level": 3,
     "minutes": 35,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check public Big fixture and native runner availability against the packaged model and clock controls. Establish an executable parity fixture or identify the exact missing dependencies. No app changes."
+   },
+   {
+    "id": "W01-DEVICE",
+    "title": "Tiny selector device comparison",
+    "lane": "GPU",
+    "needs": [
+     "W01-SELECT"
+    ],
+    "priority": 22,
+    "effective": 22,
+    "level": 3,
+    "minutes": 30,
+    "state": "held",
+    "reason": "A new counted training-speed round requires approval. CPU shape checks alone cannot prove speed.",
+    "ticket": null,
+    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label."
+   },
+   {
+    "id": "SM232-SCORE",
+    "title": "Causal Small scoring",
+    "lane": "GPU",
+    "needs": [
+     "SM232-CHECK",
+     "SM232-CONTROLS",
+     "SM232-SAFETY"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 4,
+    "minutes": 120,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "After the registered checks, score 128 held-out histories through the existing queue. One 120-minute cap."
+   },
+   {
+    "id": "BIG-ENGINE",
+    "title": "Big native scheduling replay",
+    "lane": "CPU",
+    "needs": [
+     "BIG-PARITY"
+    ],
+    "priority": 5,
+    "effective": 5,
+    "level": 4,
+    "minutes": 60,
+    "state": "held",
+    "reason": "Needs the matching native engine and a dynamic-target queue fixture. The feature-only check passed.",
+    "ticket": null,
+    "action": "Compare browser and reviewer rankings with fixed and dynamic targets, restored state and isolated clocks through ten minutes."
    },
    {
     "id": "SM232-RESULT",
@@ -265,7 +314,7 @@
     ],
     "priority": 1,
     "effective": 1,
-    "level": 4,
+    "level": 5,
     "minutes": 40,
     "state": "waiting",
     "reason": "Waiting for prerequisites",
@@ -274,7 +323,9 @@
    }
   ],
   "ready": [],
-  "alerts": []
+  "alerts": [
+   "review-backlog"
+  ]
  },
  "roadmap": {
   "reviewed": "2026-12-14",
@@ -1122,7 +1173,7 @@
    "track": "accuracy",
    "ticket": "002663-sm232",
    "started": "13:59",
-   "elapsed": "0:24",
+   "elapsed": "0:28",
    "progress": null,
    "eta": "~15:59"
   }
