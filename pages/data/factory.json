@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T16:48:23+01:00",
- "updated": "2026-12-17 16:48",
- "material": "8206decf9fab68d2",
+ "generated_at": "2026-12-17T16:53:46+01:00",
+ "updated": "2026-12-17 16:53",
+ "material": "c07d6e64c18cf6ce",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -1015,6 +1015,10 @@
     "id": "SM231",
     "title": "Matched six-bit Small",
     "action": "Compare live and last-answer accuracy at the same state precision on the full public reference.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small"
+    ],
     "models": [
      "Prior Small (SM113)",
      "Current Small (SM205)"
@@ -1043,6 +1047,10 @@
     "id": "W01",
     "title": "Tiny training speed",
     "action": "Measure throughput and memory against the same training path. Require exact carry and gradient parity before recommending the index selector.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
     "models": [
      "Filtered Tiny (SM226)"
     ],
@@ -1078,6 +1086,8 @@
     "id": "SM176",
     "title": "January data feasibility",
     "action": "Determine whether enough independent histories remain for training and evaluation after consent checks, grouping and exclusions.",
+    "goal": "Data quality",
+    "sizes": [],
     "models": [],
     "members": [
      "JAN-LINKS",
@@ -1103,6 +1113,8 @@
     "id": "DX01",
     "title": "Review log export",
     "action": "Establish whether the first export tier meets consent, privacy and memory requirements.",
+    "goal": "Data export",
+    "sizes": [],
     "models": [],
     "members": [
      "DX01"
@@ -1125,6 +1137,10 @@
     "id": "SM232",
     "title": "Causal Small",
     "action": "Decide whether completed session history preserves live accuracy and improves last-answer scheduling across four matched models.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small"
+    ],
     "models": [
      "Causal Small (SM232)"
     ],
@@ -1162,6 +1178,10 @@
     "id": "DUE-STABLE",
     "title": "Stable due counts",
     "action": "Determine which refresh policy preserves both queue membership and Ascending R between answers.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
     "models": [
      "Prior Small (SM113)",
      "Current Small (SM205)"
@@ -1194,6 +1214,8 @@
     "id": "DX03",
     "title": "Content filters",
     "action": "Evaluate privacy exclusions and false positives on a permitted labelled sample before the second export tier.",
+    "goal": "Data quality",
+    "sizes": [],
     "models": [],
     "members": [
      "DX03"
@@ -1221,6 +1243,10 @@
     "id": "SM230-STATE",
     "title": "Small fallback readiness",
     "action": "Measure paired loading, memory, restore time and scheduling latency while preserving Curve and live prediction. Decide whether this fallback can run in Anki.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
     "models": [
      "Prior Small (SM113)",
      "Current Small (SM205)"
@@ -1253,6 +1279,10 @@
     "id": "SM230-HEAD",
     "title": "Scheduling head feasibility",
     "action": "Decide whether a separate prediction head can use only information available before the question. Require matching cold starts and training inputs before any fit.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
     "models": [
      "Causal Small (SM232)"
     ],
@@ -1283,6 +1313,10 @@
     "id": "SM188-IDLE",
     "title": "Big scheduling safety",
     "action": "Compare native deck browser and reviewer scores, membership and ranking under dynamic retention targets through ten minutes. Decide whether the scheduling change is safe.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Big"
+    ],
     "models": [
      "Big Instant (SM188)"
     ],
