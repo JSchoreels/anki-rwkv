@@ -958,3 +958,12 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 7 docs: n/a · 8 no waiting agent: ok (detached WMI launcher, noninteractive stdout) · 9 outside work: ok (GPU, training-source and heavy CPU held)
 
 Operator follow-up for Untimed Tiny coverage (002695). The [committed handoff](tiny-coverage/HANDOFF.md) corrects the missing record. The original trace handler counted the same update repeatedly. CPU reproduction caught the false mismatch before the first write and verified a single callback per update after correction. The failed ticket stays in history.
+## 2026-12-17 18:46 — Tiny coverage record (002696-tiny-coverage-log) and corrected coverage (002697-w01observed)
+- verdict: 1 violation
+- Git only: 4 exit ok (0 in 0.5 s, 6aad53d1 passed git show --check). Item 6 shared below, all others n/a.
+- 1 lane: ok (untimed coverage) · 2 quiet: n/a · 3 expected: ok (26.2 s of 5 min, 52.1 s combined of 10 min)
+- 4 exit: VIOLATION (1). TorchScript reported `extra indices` in ref.log. STOP recorded before candidate launch. No retry or speed result.
+- 5 handoff: ok ([runbook](tiny-coverage/HANDOFF.md) at 6aad53d1, w01fixed.py launch and w01-observed/queue.log) · 6 pushed: ok (main and SM228 aligned with remotes, no branch copies among 382,100 ignored files)
+- 7 docs: n/a · 8 no waiting agent: ok (detached WMI launcher, noninteractive stdout) · 9 outside work: ok (GPU, training-source and cpu-heavy held)
+
+Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolated repeated list comprehension callbacks. [Observer review](tiny-coverage/HANDOFF.md) records all counts and remaining budget. Both stops are preserved pending review.

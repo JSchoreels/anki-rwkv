@@ -365,7 +365,7 @@
       "priority": 22,
       "lane": "GPU",
       "needs": [
-        "W01-OBSERVED"
+        "W01-SEMANTIC"
       ],
       "minutes": 30,
       "timing": true,
@@ -588,6 +588,28 @@
           "action": "Freeze both launcher paths against the pinned Tiny timing source in isolated scratch. Instrument training entry, selection and fallback. Review matched inputs, unchanged reference and rejection of missing or unequal outputs using synthetic CPU fixtures only. No real histories, GPU or timing run."
         }
       ]
+    },
+    {
+      "id": "W01-POINTS",
+      "title": "Check the entire Tiny observer on CPU",
+      "priority": 14,
+      "lane": "CPU",
+      "needs": [
+        "W01-PATH"
+      ],
+      "minutes": 30,
+      "action": "Reproduce repeated index observations. Instrument unique operations in the pinned source. Verify event counts and fault rejection on synthetic CPU inputs. Preserve both failed receipts. No dispatch."
+    },
+    {
+      "id": "W01-SEMANTIC",
+      "title": "Tiny coverage with reviewed probes",
+      "priority": 2,
+      "lane": "GPU",
+      "needs": [
+        "W01-POINTS"
+      ],
+      "minutes": 9,
+      "action": "Use the reviewed semantic probes once under the original Tiny coverage limit. Require exact agreement on masks, steps, gradients, carry states and final weights. Stop on mismatch or at 510 seconds. Preserve earlier failures."
     },
     {
       "id": "W01-DECIDE",
