@@ -216,7 +216,8 @@
       "action": "Compare a training-side extractor with all five shifts from the saved synthetic native fixture, 108 vectors and 82 missing states. Verify cold starts, prefix independence, cadence and restore. Decide whether a matched design is feasible. No fit.",
       "members": [
         "HEAD-TRAIN-PARITY"
-      ]
+      ],
+      "outcome": "Training gather matched 108 recorded synthetic vectors and 82 missing states. Independent upstream activations remain unverified."
     },
     {
       "id": "W05-LONG",
@@ -231,7 +232,8 @@
       "action": "Build CPU reference cases from saved shape boundaries through 65,516 positions. Compare tiled and direct backward order, padding, skips and retained indices. Identify the first unsupported recurrence case. No device or timing study.",
       "members": [
         "W05-LONG"
-      ]
+      ],
+      "outcome": "Direct and tiled CPU gradients agreed through 65,516 positions on a synthetic head. Device rounding and speed remain open."
     },
     {
       "id": "STATE-ORDER",
@@ -247,7 +249,8 @@
       "action": "Evaluate multiple invented candidate queues with ties, restore, stale model IDs and atomic update failure using the stored fixture. Separate synthetic ordering from desktop parity.",
       "members": [
         "STATE-ORDER"
-      ]
+      ],
+      "outcome": "240 synthetic queue orders passed, including ties and restore. Desktop and concurrent updates remain untested."
     },
     {
       "id": "TIME-PEAK",

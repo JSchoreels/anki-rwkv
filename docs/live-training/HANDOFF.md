@@ -15,3 +15,7 @@ For each two-pass arm read `artifacts/small-model/<lowercase-ID>-p1/` and the ma
 ## Recovery
 
 Check live claims, packet hashes, heartbeat and work identity before touching a service. A missing pulse alone never justifies a new job. Keep existing completion events and the hourly fallback. The [watchdog procedure](../FACTORY_GRAPH.md#rolling-reserve-and-automatic-dispatch) describes pauses, stops and incident handling. Do not admit scoring without separate review. No release, donor training or scheduling change.
+
+## Independent CPU reserve
+
+The answer-time loader memory check (TIME-PEAK) uses the detached runbook `artifacts/factory-page/codex/timepeak.py launch` from main. Read its one queue ticket in `timepeak/queue.log` beside the runbook. The runbook reserves the heavy CPU lane for an estimated three minutes, hides the GPU and runs one isolated synthetic case at a time. Compare ordinary and verified reads at 9, 512, 8,192, 65,536 and 262,144 rows. Accept `timepeak/receipt.json` only with matching masks, plans, priors, features and labels at every size and release of every verified bundle. Report Python allocation and process memory separately. No real inputs, training, speed measurements or changes to the active packets. Preserve failures and check the queue before any recovery.

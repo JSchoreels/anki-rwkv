@@ -728,6 +728,9 @@
       "minutes": 30,
       "ref": "SM230-HEAD",
       "action": "Freeze candidate features from invented prefixes. Check missing streams and zero prior intervals, then join only the next observed outcome. Keep native parity and any fit blocked."
-    }
+    },
+  {"id": "W02-GRAD", "title": "Wide Tiny normalization gradients", "priority": 10, "lane": "CPU", "needs": [], "minutes": 35, "action": "Check ordered FP32 weight and bias accumulation against a separate CPU reference with BF16 rounding and adversarial tails through 102,600 rows. Determine whether the archived wide reduction merits further work. No device run.", "ref": "W02-GRAD"},
+  {"id": "LIVE-CONTRAST", "title": "Live grade decision rules", "priority": 11, "lane": "CPU", "needs": [], "minutes": 30, "action": "Verify matched event keys, losses, denominators, paired user intervals, simultaneous Small contrasts and calibration stop conditions on invented inputs. Flag unresolved metric choices before any scoring.", "ref": "LIVE-CONTRAST"},
+  {"id": "T24-RESIDENT", "title": "Resident Tiny state", "priority": 12, "lane": "CPU", "needs": [], "minutes": 25, "action": "Trace ownership from loading to paired lookup and restore. Bound duplicate and temporary state bytes against the current serialized format. Source and synthetic records only. No codec change.", "ref": "T24-RESIDENT"}
   ]
 }
