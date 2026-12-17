@@ -18,7 +18,7 @@ const { Dashboard } = await vite.ssrLoadModule('/src/Page.tsx');
 const { overview } = await vite.ssrLoadModule('/src/OverviewPanels.tsx');
 const { layout } = await vite.ssrLoadModule('/src/JobGraph.tsx');
 const { timing, status, openJobs, origin } = await vite.ssrLoadModule('/src/jobView.ts');
-const { historyEntries, historyGroups } = await vite.ssrLoadModule('/src/historyEntries.ts');
+const { historyEntries, historyGroups, historicalGraph } = await vite.ssrLoadModule('/src/historyEntries.ts');
 const { archive } = await vite.ssrLoadModule('/src/ArchivePanels.tsx');
 const { Filters, Tag, Text } = await vite.ssrLoadModule('/src/ui.tsx');
 const { checkpointStatus, ForkStatus, forkStatus } = await vite.ssrLoadModule('/src/ForkStatus.tsx');
@@ -52,12 +52,43 @@ test('history retains each source record, distinguishes IDs and filters before g
   assert.equal(historyGroups(entries,{...filter,source:'jobs'})[0][1].length,1);
 });
 
-test('the history timeline accounts for the complete public snapshot', () => {
+test('historical nodes retain the whole snapshot and only documented edges', () => {
   const all = historyEntries(snapshot.results,snapshot.plan,snapshot.graph?.milestones ?? []);
-  const records = historyGroups(all,{query:'',month:'',source:'all'}).flatMap(([,rows]) => rows);
+  const {nodes} = historicalGraph(all, snapshot.graph?.milestones ?? [], {query:'',month:'',source:'all'});
+  const records = nodes.flatMap(n => n.rows);
   assert.equal(records.filter(r => r.result).length,snapshot.results.length);
   assert.equal(records.filter(r => r.plan).length,snapshot.plan.filter(p => p.state === 'done').length);
   assert.equal(records.filter(r => r.milestone).length,snapshot.graph?.milestones?.filter(m => m.state === 'done').length ?? 0);
+  const index = new Map(nodes.map(n => [n.id,n]));
+  assert.equal(index.size,nodes.length);
+  for (const n of nodes) for (const id of n.needs) {
+    assert.ok(n.sources[id]);
+    assert.ok(index.get(id).level < n.level);
+  }
+  const grid = layout(nodes,true,true);
+  assert.equal(new Set([...grid.pos.values()].map(({x,y})=>x+','+y)).size,nodes.length);
+  assert.ok(index.get('SM205').needs.includes('SM185'));
+  assert.ok(index.get('SM231').needs.includes('SM205'));
+  assert.ok(index.get('SM232').needs.includes('SM231'));
+  assert.ok(index.get('SM57').rows.filter(r=>r.result).length > 1);
+});
+
+test('similar IDs and references do not generate links or change historical outcomes', () => {
+  const entries = historyEntries([
+    {id:'X',name:'Repeat SM185',date:'2026-10-19'},
+    {id:'X-2',name:'Repeat X',date:'2026-10-20'},
+    {id:'SM205',name:'Small Instant',date:'2026-12-06'},
+    {id:'SM185',name:'Sessions',date:'2026-11-30'},
+  ],[],[]);
+  const current = [{id:'X',title:'New work',state:'held',needs:[]}];
+  const filter = {query:'',month:'',source:'all'};
+  const all = historicalGraph(entries,current,filter);
+  assert.deepEqual(all.nodes.find(n=>n.id==='X-2').needs,[]);
+  const october = historicalGraph(entries,current,{...filter,month:'2026-10'});
+  assert.equal(october.nodes.find(n=>n.id==='X').milestone,undefined);
+  const december = historicalGraph(entries,current,{...filter,month:'2026-12'});
+  assert.deepEqual(december.nodes[0].needs,[]);
+  assert.equal(historicalGraph(entries,current,{...filter,query:'nothing-found'}).nodes.length,0);
 });
 
 test('job statuses distinguish decisions, technical gates, dependencies, and tickets', () => {

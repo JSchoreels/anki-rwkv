@@ -1,35 +1,37 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { BacklogItem, FactoryTask, Plan, Result, TaskGraph } from './types';
-import { JobHistory } from './JobHistory';
-import type { HistoryFilter } from './historyEntries';
+import { HistoryCard, HistoryControls, HistoryDetails } from './JobHistory';
+import { historyEntries, historicalGraph, type HistoryFilter, type HistoryNode } from './historyEntries';
 import { compact, jobReason, openJobs, origin, status, timing } from './jobView';
 import './jobs.css';
 
 type Scope = 'open' | 'plan' | 'steps' | 'branch' | 'all';
 const columnWidth = 235;
+const allRecords: HistoryFilter = {query:'', month:'', source:'all'};
 
-const byPriority = (a: FactoryTask, b: FactoryTask) => a.effective - b.effective || a.id.localeCompare(b.id);
+type Node = FactoryTask | HistoryNode;
+const byPriority = (a: Node, b: Node) => a.effective - b.effective || a.id.localeCompare(b.id);
 
 // Prefer the parents' rows. Leave room for an intervening route when
 // two prerequisites of a later task finish at different graph depths.
-export function layout(nodes: FactoryTask[], pack = false) {
+export function layout(nodes: Node[], pack = false, historical = false) {
   const pos = new Map<string, { x: number; y: number }>();
   const linked = new Set(nodes.flatMap(n => n.needs.length ? [n.id, ...n.needs] : []));
   const singles = new Set(pack ? nodes.filter(n => !linked.has(n.id)).sort(byPriority) : []);
-  const levels = new Map<number, FactoryTask[]>();
+  const levels = new Map<number, Node[]>();
   for (const n of nodes) {
     if (singles.has(n)) continue;
     if (!levels.has(n.level)) levels.set(n.level, []);
     levels.get(n.level)!.push(n);
   }
-  const width = Math.max(1, Math.min(3, singles.size), ...[...levels.keys()].map(x => x+1));
+  const width = Math.max(1, Math.min(historical ? 5 : 3, singles.size), ...[...levels.keys()].map(x => x+1));
   const independentRows = Math.ceil(singles.size / width);
   const firstLinked = Math.min(...nodes.filter(n => linked.has(n.id)).map(n => n.effective));
-  const independentFirst = !!singles.size && [...singles][0].effective < firstLinked;
+  const independentFirst = !historical && !!singles.size && [...singles][0].effective < firstLinked;
   let height = 0;
   for (let x = 0; x < width; x++) {
     const row = levels.get(x) ?? [];
-    const center = (node: FactoryTask) => node.needs.reduce((sum, id) => sum + pos.get(id)!.y, 0)
+    const center = (node: Node) => node.needs.reduce((sum, id) => sum + pos.get(id)!.y, 0)
       / Math.max(node.needs.length, 1);
     row.sort((a,b) => center(a)-center(b) || byPriority(a,b));
     const used = new Set<number>();
@@ -51,7 +53,7 @@ export function layout(nodes: FactoryTask[], pack = false) {
   return { pos, width, height: height + independentRows };
 }
 
-function related(nodes: FactoryTask[], root: string) {
+function related<T extends Node>(nodes: T[], root: string) {
   const edges = new Map(nodes.map(n => [n.id, [...n.needs]]));
   for (const n of nodes) for (const p of n.needs) edges.get(p)!.push(n.id);
   const seen = new Set([root]);
@@ -75,7 +77,6 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
   const milestones = graph.milestones;
   const [scope, setScope] = useState<Scope>(milestones?.length ? (milestones.some(m => m.state !== 'done') ? 'open' : 'plan') : 'all');
   const overview = scope === 'open' || scope === 'plan';
-  const rowHeight = overview ? 154 : 178;
   const nodes = overview && milestones ? milestones : jobs;
   const groupOf = (id: string) => jobs.find(n => n.id === id)?.milestone;
   const ready = overview ? graph.ready.map(groupOf).filter((key): key is string => !!key) : graph.ready;
@@ -92,8 +93,18 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
   const expanded = reservedHeight !== null;
   const [fit, setFit] = useState(false);
   const [past, setPast] = useState(false);
-  const [filter, setFilter] = useState<HistoryFilter>({query:'', month:'', source:'all'});
+  const [filter, setFilter] = useState<HistoryFilter>(allRecords);
   const [record, setRecord] = useState('');
+  const [focus, setFocus] = useState(false);
+  const entries = useMemo(() => past ? historyEntries(results, plans, milestones ?? []) : [],
+    [past, results, plans, milestones]);
+  const complete = useMemo(() => historicalGraph(entries, past ? milestones ?? [] : [], allRecords),
+    [entries, past, milestones]);
+  const archive = useMemo(() => !past || focus || (!filter.month && !filter.query && filter.source === 'all') ?
+    complete : historicalGraph(entries, milestones ?? [], filter), [complete, past, milestones, filter, focus, entries]);
+  const historic = archive.nodes.find(n => n.id === record) ?? archive.first;
+  const relatives = historic ? related(complete.nodes, historic.id) : [];
+  const rowHeight = past ? 178 : overview ? 154 : 178;
   const [detailsOpen, setDetailsOpen] = useState(false);
   const detailsId = useId();
   const heading = useId();
@@ -102,13 +113,14 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
   const group = milestones?.find(m => m.id === (overview ? selected.id : selected.milestone));
   const steps = jobs.filter(j => group?.members?.includes(j.id));
   const branch = related(nodes, selected.id);
-  const visible = scope === 'open' ? open : scope === 'branch' ? branch :
+  const visible: Node[] = past ? (focus ? relatives : archive.nodes) : scope === 'open' ? open : scope === 'branch' ? branch :
     scope === 'steps' && steps.length ? compact(steps) : nodes;
   const detail = timing(selected).detail;
   const reason = jobReason(selected);
-  const { pos, width, height } = layout(visible, overview);
-  const children = nodes.filter(n => n.needs.includes(selected.id)).map(n => n.id);
-  const neighbours = new Set([...selected.needs, ...children]);
+  const { pos, width, height } = layout(visible, overview || past, past);
+  const current = past ? historic : selected;
+  const children = (past ? archive.nodes : nodes).filter(n => n.needs.includes(current?.id ?? '')).map(n => n.id);
+  const neighbours = new Set([...(current?.needs ?? []), ...children]);
   const active = nodes.filter(n => ['running','queued','claimed'].includes(n.state));
   const decisions = jobs.filter(n => n.user_action);
   const inspectStep = (id: string) => {
@@ -117,9 +129,19 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
     setScope('steps');
   };
   const select = (id: string) => {
+    if (past) {
+      if (id === historic?.id) centerSelection(viewport.current);
+      setRecord(id);
+      return;
+    }
     if (scope === 'open' && nodes.find(n => n.id === id)?.state === 'done') setScope('plan');
     if (id === selected.id) centerSelection(viewport.current);
     setPicked(id);
+  };
+  const toggleHistory = () => {
+    if (!past && !record) setRecord(group?.id ?? selected.id);
+    setFit(false);
+    setPast(!past);
   };
   const collapse = () => {
     setFit(false);
@@ -139,7 +161,7 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
     toggle.current?.focus({ preventScroll: true });
   }, [expanded]);
   useLayoutEffect(() => {
-    if (past) return;
+    if (!height) return;
     const area = viewport.current!;
     const grid = area.querySelector<HTMLElement>('.job-grid')!;
     const resize = () => {
@@ -155,7 +177,7 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
     const observer = new ResizeObserver(resize);
     observer.observe(area);
     return () => observer.disconnect();
-  }, [expanded, scope, selected.id, width, height, fit, past]);
+  }, [expanded, scope, current?.id, width, height, rowHeight, fit, past, focus, filter]);
   const links = (ids: string[]) => ids.map(id => {
     const n = nodes.find(v => v.id === id);
     if (!n) return null;
@@ -167,10 +189,10 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
   </select></label>;
   const content = <>
     <div className="panel-head row job-toolbar">
-      <h2 id={heading}>{past ? 'Job history' : 'Job graph'}</h2>
+      <h2 id={heading}>Job graph</h2>
       {expanded && !past && search}
       <div role="group" aria-label="Graph scope" className="filters">
-        {past ? <button type="button" className="chip" data-scope="return" onClick={() => setPast(false)}>← Back to graph</button> : <>
+        {past ? <button type="button" className="chip" data-scope="return" onClick={toggleHistory}>Current plan</button> : <>
         {milestones?.length ? <button className="chip" data-scope="open" aria-pressed={overview} onClick={() => {
           setPicked(group?.id ?? '');
           setScope((!overview && group?.state === 'done') || !milestones.some(m => m.state !== 'done') ? 'plan' : 'open');
@@ -189,12 +211,12 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
         }}>All jobs · {jobs.length}</button>
         </>}
         {(results.length > 0 || plans.length > 0) && <button type="button" className="chip" data-scope="past"
-          aria-pressed={past} onClick={() => setPast(!past)}>History</button>}
+          aria-pressed={past} onClick={toggleHistory}>History</button>}
       </div>
       <div className="job-view-actions">
-        {expanded && !past && <button type="button" className="btn job-inspect" aria-controls={detailsId}
+        {expanded && <button type="button" className="btn job-inspect" aria-controls={detailsId}
           aria-expanded={detailsOpen} onClick={() => setDetailsOpen(!detailsOpen)}>Details</button>}
-        {expanded && !past && <button type="button" className="btn job-fit" onClick={() => setFit(!fit)}>
+        {expanded && <button type="button" className="btn job-fit" disabled={!height} onClick={() => setFit(!fit)}>
           {fit ? 'Actual size' : 'Fit graph'}
         </button>}
         <button type="button" className="btn job-expand" ref={toggle}
@@ -208,13 +230,10 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
         </button>
       </div>
     </div>
-    {past ? <JobHistory results={results} plans={plans} milestones={milestones ?? []}
-      filter={filter} setFilter={setFilter} picked={record} setPicked={setRecord} onLocate={target => {
-      setPicked(target.id);
-      setScope(target.state === 'done' ? 'plan' : 'open');
-      setPast(false);
-      setDetailsOpen(true);
-    }} /> : <>
+    {past ? <HistoryControls entries={entries} filter={filter} count={visible.length}
+      edges={visible.reduce((sum,n) => sum + n.needs.length,0)} linked={relatives.length > 1}
+      focus={focus} onFocus={() => { setRecord(historic?.id ?? ''); setFocus(!focus); setFit(false); }}
+      update={patch => { setRecord(''); setFit(false); setFocus(false); setFilter({...filter,...patch}); }} /> : <>
     {!expanded && <div className="job-strip">
       {graph.paused && <strong>Factory paused</strong>}
       {active.length ? links(active.map(n => n.id)) : <span>No active assignment</span>}
@@ -240,7 +259,9 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
       <span><b>Queued</b> has a ticket</span>
       <span>Brussels time</span>
     </div>
+    </>}
     <div className="job-map" ref={viewport} role="group" aria-label="Job dependencies, from left to right">
+      {!visible.length ? <p className="hint">No matching records. Try another ID or month.</p> :
       <div className="job-grid" style={{ minWidth: width * columnWidth, maxWidth: width * 310,
         gridTemplateColumns: 'repeat(' + width + ', 1fr)', gridTemplateRows: 'repeat(' + height + ', ' + rowHeight + 'px)' }}>
         <svg aria-hidden="true" viewBox={'0 0 ' + width*240 + ' ' + height*rowHeight} preserveAspectRatio="none">
@@ -253,12 +274,19 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
             const y1 = (a.y+.5)*rowHeight, y2 = (b.y+.5)*rowHeight;
             const path = b.x - a.x === 1 ? ' C' + (x1+25)+' '+y1+' '+(x2-25)+' '+y2+' '+x2+' '+y2
               : ' H'+ (x1+18) +' V'+ (a.y+1)*rowHeight +' H'+(x2-18)+' V'+y2+' H'+x2;
-            return <path key={d+'>'+n.id} className={'job-edge' + ([d,n.id].includes(selected.id) ? ' nearby' : '')}
+            return <path key={d+'>'+n.id} data-from={d} data-to={n.id}
+              className={'job-edge' + ([d,n.id].includes(current?.id ?? '') ? ' nearby' : '')}
               d={'M'+x1+' '+y1+path} markerEnd={'url(#'+marker+')'} />;
           }))}
         </svg>
         {visible.map(n => {
           const point = pos.get(n.id)!;
+          if ('rows' in n) return <button type="button" key={n.id} data-job-id={n.id}
+            data-state={n.milestone?.state ?? 'reported'} aria-pressed={historic?.id === n.id}
+            className={'job-node job-archive-node' + (neighbours.has(n.id) ? ' neighbour' : '')}
+            style={{gridColumn: point.x+1, gridRow:point.y+1}} onClick={() => select(n.id)}>
+            <HistoryCard node={n} />
+          </button>;
           const time = timing(n);
           const parent = overview ? n : milestones?.find(m => m.id === n.milestone);
           const refs = parent?.models?.map(m => m.match(/\(([^)]+)\)$/)?.[1] ?? m)
@@ -279,9 +307,15 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
             {time.compact && <span className="job-time" title={time.detail + ' · Brussels time'}>{time.compact}</span>}
           </button>;
         })}
-      </div>
+      </div>}
     </div>
     <div className="job-detail" id={detailsId} aria-live="polite" hidden={expanded && !detailsOpen}>
+      {past ? historic && <HistoryDetails node={historic} nodes={archive.nodes} onSelect={select} onLocate={target => {
+        setPicked(target.id);
+        setScope(target.state === 'done' ? 'plan' : 'open');
+        setPast(false);
+        setFit(false);
+      }} /> : <>
       <div><b>{selected.title} ({selected.id})</b> · {status(selected)}{!overview && ' · ' + selected.lane}
         {selected.ticket && ' · Ticket ' + selected.ticket} · Priority {selected.effective}
         {selected.priority !== selected.effective && ' (inherited)'}</div>
@@ -316,8 +350,8 @@ function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) 
           Lower priority numbers go first. Steps inherit the priority of work they unlock.
           Ties favor the longest remaining chain, then the original priority and job ID.</p>
       </details>
+      </>}
     </div>
-    </>}
   </>;
   // Keep the original space in the page while the single graph occupies the top layer.
   return <>

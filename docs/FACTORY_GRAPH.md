@@ -4,7 +4,11 @@
 
 **Expand** uses the whole browser window. The top toolbar controls the view, selection and scale. **Details** opens the selected job's evidence and dependencies above the graph. Use **Close** or Escape to return to the page.
 
-**History** shows published results, completed plan jobs and closed milestones, newest first. Search by model, ID or outcome, or select a month and record type. Matching records share a row only when their original IDs agree exactly. Open the row to read each report and job separately. Rows without IDs stay separate. A matching milestone links back to the current graph. The timeline preserves the original 15–19 October 2026 date-only entries without inventing exact times. Older reports have no recorded dependency edges.
+**History** extends the same graph with earlier work. Search by model, ID or outcome, or select a month and record type. Choose **Branch** to trace all documented connections across dates for the selected card. **Back to history** restores the filters. **Current plan** returns to the original graph selection.
+
+Each card groups exact matching IDs. The inspector keeps each report and completed job separate, including repeated runs. Entries without IDs remain separate. The original 15–19 October 2026 entries specify dates only. The unfiltered view includes current milestones and preserves their live status.
+
+Arrows trace registered prerequisites or [documented inputs](../factory-ui/src/historyEntries.ts) used by a later study. Select a card to read each link's reason. Add a historical edge only when the target protocol or report identifies the input explicitly. ID order, shared prefixes and timing cannot establish a dependency. Cards without a verified connection appear below the connected branches, newest first. Historical links are for browsing only and have no scheduling effect.
 
 ## What belongs on the graph
 
