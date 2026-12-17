@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T18:36:05+01:00",
- "updated": "2026-12-17 18:36",
- "material": "636adb21cbb961f9",
+ "generated_at": "2026-12-17T18:39:21+01:00",
+ "updated": "2026-12-17 18:39",
+ "material": "d27441edbcca9a86",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -1177,13 +1177,14 @@
     "effective": 14,
     "level": 10,
     "minutes": 10,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
-    "ticket": null,
+    "state": "running",
+    "reason": "",
+    "ticket": "002695",
     "action": "Run the approved untimed Tiny coverage once on seven filtered public training histories. Match 25 updates per arm. Require 22 compact calls and three fallbacks. Stop on mismatch or at ten minutes. No speed round.",
     "ref": null,
     "path_minutes": 10,
-    "assigned_at": "2026-12-17T17:34:30+00:00",
+    "started_at": "2026-12-17T17:38:58+00:00",
+    "eta_at": "2026-12-17T17:43:58+00:00",
     "milestone": "W01"
    },
    {
@@ -1355,14 +1356,14 @@
      "W01-MATCH",
      "W01-LAUNCHER"
     ],
-    "state": "claimed",
+    "state": "running",
     "priority": 14,
     "effective": 14,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "GPU",
-    "ticket": null,
+    "ticket": "002695",
     "focus": "W01-ELIGIBLE",
     "deliverables": [
      "W01-DECIDE"
@@ -1730,7 +1731,17 @@
     "ended_at": "2026-12-17T16:30:56+00:00",
     "outcome": "Keep the current Tiny kernels. Long sequences exceed archived tests in 146 of 413 calls. Ordered indexing would add up to 12.27 MiB in the saved layouts. Speed remains unmeasured."
    }
-  ]
+  ],
+  "reserve": {
+   "gpu_minutes": 0,
+   "target_minutes": 1440,
+   "refill_minutes": 1800,
+   "shortfall_minutes": 1440,
+   "gpu_jobs": [],
+   "cpu_milestones": 0,
+   "cpu_target": 3,
+   "needs_refill": true
+  }
  },
  "roadmap": {
   "reviewed": "2026-12-14",
