@@ -17,6 +17,24 @@ def task(name, priority=10, deps=(), lane="CPU", **kwargs):
                 lane=lane, minutes=10, **kwargs)
 
 
+class FactoryQueueDisplayTest(unittest.TestCase):
+    def test_scoring_owner_is_displayed_without_exposing_other_jobs(self):
+        from unittest.mock import patch
+        import publish_factory_page as page
+
+        output = """  000001-sm232score running 0:00:05 (sm232score: Causal Small (SM232) matched F6); holds gpu
+  1. 000002-sm233score waiting (sm233score: Next score); needs gpu
+  000003-sm232-plan running 0:00:01 (sm232-plan: Git); holds git
+  000004-cam-session running 0:00:01 (cam-session: Private); holds gpu
+"""
+        with patch.object(page.subprocess, "run") as run, patch.object(page, "read_json", return_value={}):
+            run.return_value.stdout = output
+            running, waiting = page.queue_state()
+        self.assertEqual([x["ticket"] for x in running], ["000001-sm232score"])
+        self.assertEqual([x["ticket"] for x in waiting], ["000002-sm233score"])
+        self.assertTrue(all(page.OWNERS.fullmatch(k) for k in ("small-model", "sm232", "sm118a")))
+
+
 class FactoryTest(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()

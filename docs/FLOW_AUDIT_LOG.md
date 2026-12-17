@@ -781,3 +781,17 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (0 in 0.6 s) · 5 handoff: n/a (Git commit only)
 - 6 pushed: ok (main matches origin/main and contains the four claimed files in 0a9790e0. Of 349291 ignored files, zero were tracked on another local branch.)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
+
+## 2026-12-17 14:28 — Causal Small scoring admission (002667-sm232-guards)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (0 in 0.6 s) · 5 handoff: n/a (Git commit only)
+- 6 pushed: ok (main matches origin/main. The scoring guard commit (1f7f375a) changed only the two claimed files. Of 349304 ignored files, zero were tracked on another local branch.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
+
+## 2026-12-17 15:17 — Causal Small training (002663-sm232)
+- verdict: clean on checked scope, full stray scan deferred to scoring completion
+- 1 lane: ok (accuracy only) · 2 quiet: n/a · 3 expected: ok (76m09s of 120 min reserved, 85 min design estimate) · 4 exit: ok (0)
+- 5 handoff: ok (training registration ec4e62b4 names launch.py and outputs, ticket in both logs) · 6 pushed: ok (main and track current)
+- 7 docs: n/a · 8 no waiting agent: ok (detached, stdout noninteractive) · 9 outside work: ok (GPU and cpu-heavy held throughout)
+- All four receipts match on order, 31,962,943 reviews, 27,918,994 labels and 1,189 updates per arm.
+- The 14:28 scan found no strays. Only Pages JSON was committed across refs since then and main has no training output directory for this experiment. Repeat the full scan after timed scoring.

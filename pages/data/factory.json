@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-17T15:16:51+01:00",
- "updated": "2026-12-17 15:16",
- "material": "f18d4b2141c99283",
- "summary": "idle",
+ "generated_at": "2026-12-17T15:19:03+01:00",
+ "updated": "2026-12-17 15:19",
+ "material": "336bbadb26a0752b",
+ "summary": "running 002668",
  "graph": {
   "version": 1,
   "paused": false,
@@ -1161,7 +1161,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Causal Small (SM232). Compare live and last-answer predictions on 128 held-out public histories.",
+   "id": "SM232, ticket 002668",
+   "kind": "gpu-score",
+   "decides": "Does Past Only improve last-answer LogLoss over the matched no-session control without degrading calibration? Check Ascending R and due counts through ten idle minutes. Exploratory only.",
+   "why": "",
+   "job": "Causal Small (SM232) matched F6 live and boundary scoring, 128 histories",
+   "linked": true,
+   "track": "accuracy",
+   "ticket": "002668-sm232score",
+   "started": "15:16",
+   "elapsed": "0:02",
+   "progress": null,
+   "eta": "~17:16"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -1335,7 +1351,7 @@
    "ticket": "002663-sm232",
    "id": "SM232",
    "what": "Causal Small (SM232): matched Past Only, no sessions, six sessions and No Gap training",
-   "outcome": "",
+   "outcome": "All four arms matched on 31,962,943 reviews, 27,918,994 labels and 1,189 updates each. Training checks passed.",
    "ended": "15:15",
    "date": "12-17",
    "exit": 0,
@@ -1396,15 +1412,26 @@
   {
    "id": "SM232",
    "track": "accuracy",
+   "kind": "gpu-score",
+   "minutes": 120,
+   "what": "Causal Small (SM232). Compare live and last-answer predictions on 128 held-out public histories.",
+   "when": "17 December - up to 120 GPU minutes",
+   "decides": "Does Past Only improve last-answer LogLoss over the matched no-session control without degrading calibration? Check Ascending R and due counts through ten idle minutes. Exploratory only.",
+   "state": "running",
+   "started": "15:16",
+   "ticket": "002668-sm232score",
+   "started_at": "2026-12-17T15:16:21+01:00",
+   "ends_at": "2026-12-17T17:16:21+01:00"
+  },
+  {
+   "id": "SM232",
+   "track": "accuracy",
    "kind": "gpu-train",
    "minutes": 85,
    "what": "Causal Small (SM232). Train Past Only, no sessions, all six and No Gap.",
-   "when": "17 December · 120 GPU minutes maximum for training",
-   "decides": "Can completed answers preserve live prediction gains and stabilize scheduling? Four matched runs on 400 public histories. Require matching inputs and labels before a separate 128-history scoring pilot.",
+   "when": "17 December - 76 minutes",
+   "decides": "All four runs passed the input and label checks on 400 public histories. Compare the resulting models on held-out histories.",
    "state": "done",
-   "ended": "15:15",
-   "exit": 0,
-   "started": "13:59",
    "started_at": "2026-12-17T13:59:16+01:00",
    "ended_at": "2026-12-17T15:15:25+01:00"
   },
@@ -5273,7 +5300,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Causal Small (SM232) paired scoring",
-   "why": "After training checks, compare live and last-answer accuracy, calibration, ranking and due counts through ten idle minutes. Limit scoring to 120 GPU minutes. No release decision from the pilot.",
+   "why": "All four training runs passed. Compare live and last-answer accuracy, calibration, ranking and due counts through ten idle minutes. Limit scoring to 120 GPU minutes. No release decision from the pilot.",
    "since": "12-17T13:52"
   },
   {
