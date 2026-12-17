@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T18:53:40+01:00",
- "updated": "2026-12-17 18:53",
- "material": "6e5a918011b0a122",
+ "generated_at": "2026-12-17T18:54:15+01:00",
+ "updated": "2026-12-17 18:54",
+ "material": "f7e8c5d4bac0613c",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -1344,13 +1344,14 @@
     "effective": 2,
     "level": 9,
     "minutes": 9,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
-    "ticket": null,
+    "state": "running",
+    "reason": "",
+    "ticket": "002699",
     "action": "Use the reviewed semantic probes once under the original Tiny coverage limit. Require exact agreement on masks, steps, gradients, carry states and final weights. Stop on mismatch or at 510 seconds. Preserve earlier failures.",
     "ref": null,
     "path_minutes": 9,
-    "assigned_at": "2026-12-17T17:52:12+00:00",
+    "started_at": "2026-12-17T17:53:41+00:00",
+    "eta_at": "2026-12-17T17:58:41+00:00",
     "milestone": "W01"
    },
    {
@@ -1675,14 +1676,14 @@
      "W01-MATCH",
      "W01-LAUNCHER"
     ],
-    "state": "claimed",
+    "state": "running",
     "priority": 2,
     "effective": 2,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "GPU",
-    "ticket": null,
+    "ticket": "002699",
     "focus": "W01-SEMANTIC",
     "deliverables": [
      "W01-ELIGIBLE",
@@ -2313,8 +2314,8 @@
   }
  },
  "roadmap": {
-  "reviewed": "2026-12-14",
-  "weekly": "Thursday 17 December · Past Only missed the accuracy target. Separate live prediction from stable scheduling. Check Ascending R and calibration before considering another model. Require native evidence for Big.",
+  "reviewed": "2026-12-17",
+  "weekly": "17–23 December · Keep scheduling on the rollback. Test how much grade information live Tiny and Small can retain. Keep a day of approved GPU work ahead while checking Small scheduling and Tiny training costs on CPU.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -3378,6 +3379,56 @@
   }
  ],
  "plan": [
+  {
+   "id": "SM233-EXTRA",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 45,
+   "what": "Tiny extra pass with 20% grade weight (SM233-EXTRA).",
+   "when": "Approved training · 45 GPU minutes estimated",
+   "decides": "Train from the filtered mixed endpoint with K=0.2 on the same 5,500 visits. Keep the saved K=0 control and check 2,750 steps.",
+   "state": "planned"
+  },
+  {
+   "id": "SM234-STOCK",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 674,
+   "what": "Small full-grade control (SM234-STOCK).",
+   "when": "Approved training · 674 GPU minutes estimated",
+   "decides": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
+   "state": "planned"
+  },
+  {
+   "id": "SM234-MIX",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 674,
+   "what": "Small with 20% grade weight (SM234-MIX).",
+   "when": "Approved training · 674 GPU minutes estimated",
+   "decides": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
+   "state": "planned"
+  },
+  {
+   "id": "SM234-MID",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 674,
+   "what": "Small with 50% grade weight (SM234-MID).",
+   "when": "Approved training · 674 GPU minutes estimated",
+   "decides": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
+   "state": "planned"
+  },
+  {
+   "id": "SM235-LIGHT",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 296,
+   "what": "Tiny with 10% grade weight (SM235-LIGHT).",
+   "when": "Approved training · 296 GPU minutes estimated",
+   "decides": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure.",
+   "state": "planned"
+  },
   {
    "id": "SM232-TIME",
    "track": "speed",
@@ -7272,6 +7323,30 @@
   "label": "Breaks: no GPU work 20:00&ndash;01:00 (from 10-30; tonight from 21:04; Sunday from 16:00). Jobs that would run into a break wait for 01:00"
  },
  "backlog": [
+  {
+   "id": "SM233",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Tiny grade retention (SM233)",
+   "why": "Does retaining 20% grade weight on the last pass recover conditional grade quality without hurting live recall?",
+   "since": "12-17T18:53"
+  },
+  {
+   "id": "SM234",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Small live grade weighting (SM234)",
+   "why": "Can the full-pass Tiny treatment improve live Small against a fresh matched control while preserving grade accuracy?",
+   "since": "12-17T18:53"
+  },
+  {
+   "id": "SM235",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Tiny live loss sensitivity (SM235)",
+   "why": "Does K=0.1 improve recall by at least 0.05% inside both grade limits?",
+   "since": "12-17T18:53"
+  },
   {
    "id": "SM232-TIME",
    "track": "speed",
