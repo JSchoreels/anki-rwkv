@@ -75,6 +75,25 @@ async function checkRanking() {
     await until(() => pending.ariaPressed === 'false' && rows().length === all.length, 'restore leaderboard');
   }
 }
+// Compare the drawn SVG endpoints to the actual card borders in viewport
+// coordinates. A correct path in graph coordinates can still stretch in a dialog.
+function checkGraphEdges(stage) {
+  const grid = find('#jobs .job-grid');
+  const cards = new Map([...grid.querySelectorAll('.job-node')].map(card =>
+    [card.dataset.jobId, card.getBoundingClientRect()]));
+  const edges = grid.querySelectorAll('.job-edge');
+  check(edges.length > 0, stage + ' has no test edges');
+  for (const edge of edges) {
+    const {from, to} = edge.dataset;
+    const transform = edge.getScreenCTM();
+    for (const [id, side, distance] of [[from, 'right', 0], [to, 'left', edge.getTotalLength()]]) {
+      const card = cards.get(id);
+      const point = edge.getPointAtLength(distance).matrixTransform(transform);
+      const error = Math.hypot(point.x - card[side], point.y - (card.top + card.bottom) / 2);
+      check(error < 2, stage + ' ' + from + ' → ' + to + ' detached at ' + id + ' by ' + error.toFixed(1) + 'px');
+    }
+  }
+}
 try {
   const request = await campaignRequest('donations.html');
   check(request === await campaignRequest('donate.html'), 'campaign and donation guide disagree');
@@ -111,6 +130,23 @@ try {
         selectedCard.top >= graphBox.top - 1 && selectedCard.bottom <= graphBox.bottom + 1, 'initial selection outside viewport');
       check(!find('#jobs [data-scope=past]') && !find('#jobs .job-history input'), 'obsolete scope control');
       await choose('Time window', 'all');
+      await until(() => find('#jobs .job-edge[data-from="SM63"][data-to="SM57"]'), 'historical milestone edges');
+      checkGraphEdges('inline milestones');
+      if (width === 1440) {
+        find('#jobs .job-expand').click();
+        await until(() => find('#jobs dialog:modal'), 'expand milestones');
+        frame.width = 3840;
+        await until(() => find('dialog .job-map').clientWidth > 3700, 'ultrawide graph');
+        checkGraphEdges('expanded milestones');
+        find('dialog [aria-label="Zoom out"]').click();
+        await until(() => find('dialog .job-zoom').textContent === '80%', 'zoom out wide graph');
+        checkGraphEdges('wide milestones after zoom out');
+        find('dialog [aria-label="Zoom in"]').click();
+        await until(() => find('dialog .job-zoom').textContent === '100%', 'reset wide graph zoom');
+        frame.width = width;
+        find('dialog .job-expand').click();
+        await until(() => !find('#jobs dialog').open, 'close wide graph');
+      }
       await search('SM232');
       await until(() => find('#jobs .job-node[data-job-id="SM232"]'), 'find Causal Small milestone');
       find('#jobs .job-node[data-job-id="SM232"]').click();
@@ -158,12 +194,14 @@ try {
       check(find('dialog [aria-label="Zoom in"]') && find('dialog .job-fit'), 'full-window toolbox');
       check(find('dialog .job-detail').hidden, 'full-window inspector starts closed');
       check(find('dialog .job-map').getBoundingClientRect().height > frame.clientHeight * .45, 'full-window graph too small');
+      checkGraphEdges('expanded tasks after zoom');
       find('dialog .job-node').click();
       await until(() => !find('dialog .job-detail').hidden, 'card selection opens inspector');
       find('dialog .job-inspect').click();
       await until(() => find('dialog .job-detail').hidden, 'close inspector');
       find('dialog .job-fit').click();
       await until(() => find('dialog .job-zoom').textContent !== zoom, 'fit graph');
+      checkGraphEdges('expanded tasks after fit');
       find('dialog .job-expand').click();
       await until(() => !expanded.open && find('#jobs .job-expand') === doc.activeElement, 'close and restore focus');
       find('#jobs .job-expand').click();

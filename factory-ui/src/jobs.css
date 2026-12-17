@@ -23,7 +23,8 @@
 .job-dialog::backdrop { background: rgb(5 10 18 / 68%); }
 html:has(.job-dialog[open]) { overflow: hidden; }
 .job-dialog .job-map { display: flex; flex: 1 1 0; min-height: 0; max-height: none; overscroll-behavior: contain; border-radius: 0; border-width: 1px 0 0; }
-.job-dialog .job-grid { flex: 1 0 0px; margin-block: auto; }
+/* The SVG and fixed grid tracks must share the same width, even on wide screens. */
+.job-dialog .job-grid { flex: none; margin-block: auto; }
 .job-dialog .job-detail { order: -1; margin: 0; padding: 8px 16px; max-height: 35dvh; overflow: auto; border-top: 1px solid var(--line); }
 .job-dialog .job-toolbar { order: -2; padding: 10px 14px; margin: 0; flex-shrink: 0; }
 .job-dialog .job-inspect[aria-expanded=true] { color: var(--accent); background: var(--accent-soft); }
