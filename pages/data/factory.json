@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T18:39:57+01:00",
- "updated": "2026-12-17 18:39",
- "material": "7168efad43b7039a",
+ "generated_at": "2026-12-17T18:43:53+01:00",
+ "updated": "2026-12-17 18:43",
+ "material": "26eb775f64ce3e25",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -994,6 +994,26 @@
     "milestone": "SM188-IDLE"
    },
    {
+    "id": "W01-OBSERVED",
+    "title": "Corrected Tiny coverage",
+    "lane": "GPU",
+    "needs": [
+     "W01-PATH"
+    ],
+    "priority": 14,
+    "effective": 14,
+    "level": 8,
+    "minutes": 9,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Use the repaired observer once on the same two Tiny training prefixes. Match all 25 updates and the final digest. Require 22 compact calls, three fallbacks and no allocation retries. Preserve the first failure and the original combined ten-minute cap.",
+    "ref": null,
+    "path_minutes": 9,
+    "assigned_at": "2026-12-17T17:43:13+00:00",
+    "milestone": "W01"
+   },
+   {
     "id": "W01-MATCH",
     "title": "Build a matched Tiny training runner",
     "lane": "CPU",
@@ -1077,6 +1097,26 @@
     "assigned_at": "2026-12-17T16:58:26+00:00",
     "ended_at": "2026-12-17T17:03:12+00:00",
     "milestone": "SM188-IDLE"
+   },
+   {
+    "id": "W01-DEVICE",
+    "title": "Tiny selector device comparison",
+    "lane": "GPU",
+    "needs": [
+     "W01-OBSERVED"
+    ],
+    "priority": 22,
+    "effective": 22,
+    "level": 9,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
+    "ref": null,
+    "wait_for": "dependencies",
+    "path_minutes": 30,
+    "milestone": "W01"
    },
    {
     "id": "W01-LAUNCHER",
@@ -1165,6 +1205,26 @@
     "milestone": "SM188-IDLE"
    },
    {
+    "id": "W01-DECIDE",
+    "title": "Evaluate Tiny throughput and memory",
+    "lane": "CPU",
+    "needs": [
+     "W01-DEVICE"
+    ],
+    "priority": 23,
+    "effective": 23,
+    "level": 10,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs.",
+    "ref": null,
+    "wait_for": "dependencies",
+    "path_minutes": 20,
+    "milestone": "W01"
+   },
+   {
     "id": "W01-ELIGIBLE",
     "title": "Qualify a matched Tiny runner",
     "lane": "GPU",
@@ -1231,29 +1291,6 @@
     "milestone": "SM230-STATE"
    },
    {
-    "id": "W01-DEVICE",
-    "title": "Tiny selector device comparison",
-    "lane": "GPU",
-    "needs": [
-     "W01-ELIGIBLE"
-    ],
-    "priority": 22,
-    "effective": 22,
-    "level": 11,
-    "minutes": 30,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
-    "ticket": null,
-    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
-    "ref": null,
-    "wait_for": "dependencies",
-    "blocked_by": [
-     "W01-ELIGIBLE"
-    ],
-    "path_minutes": 30,
-    "milestone": "W01"
-   },
-   {
     "id": "HEAD-DESIGN",
     "title": "Decide whether a scheduling head is testable",
     "lane": "CPU",
@@ -1273,29 +1310,6 @@
     "assigned_at": "2026-12-17T17:08:44+00:00",
     "ended_at": "2026-12-17T17:08:48+00:00",
     "milestone": "SM230-HEAD"
-   },
-   {
-    "id": "W01-DECIDE",
-    "title": "Evaluate Tiny throughput and memory",
-    "lane": "CPU",
-    "needs": [
-     "W01-DEVICE"
-    ],
-    "priority": 23,
-    "effective": 23,
-    "level": 12,
-    "minutes": 20,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
-    "ticket": null,
-    "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs.",
-    "ref": null,
-    "wait_for": "dependencies",
-    "blocked_by": [
-     "W01-ELIGIBLE"
-    ],
-    "path_minutes": 20,
-    "milestone": "W01"
    }
   ],
   "ready": [],
@@ -1359,20 +1373,22 @@
      "W01-COVER",
      "W01-PATH",
      "W01-ELIGIBLE",
+     "W01-OBSERVED",
      "W01-DECIDE",
      "W01-MATCH",
      "W01-LAUNCHER"
     ],
-    "state": "failed",
+    "state": "claimed",
     "priority": 14,
     "effective": 14,
-    "reason": "Queue job ended without a clean exit",
+    "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
     "lane": "GPU",
-    "ticket": "002695",
-    "focus": "W01-ELIGIBLE",
+    "ticket": null,
+    "focus": "W01-OBSERVED",
     "deliverables": [
+     "W01-ELIGIBLE",
      "W01-DECIDE"
     ],
     "completed": 10,
@@ -1792,9 +1808,9 @@
     "seconds": {
      "accuracy": 1238010,
      "size": 300004,
-     "speed": 11537,
+     "speed": 11562,
      "delivery": 107821,
-     "unassigned": 25
+     "unassigned": 0
     }
    },
    {
@@ -1804,9 +1820,9 @@
     "seconds": {
      "accuracy": 113373,
      "size": 17,
-     "speed": 24,
+     "speed": 49,
      "delivery": 0,
-     "unassigned": 25
+     "unassigned": 0
     }
    },
    {
@@ -1828,9 +1844,9 @@
     "seconds": {
      "accuracy": 849204,
      "size": 74212,
-     "speed": 11537,
+     "speed": 11562,
      "delivery": 67655,
-     "unassigned": 25
+     "unassigned": 0
     }
    }
   ]
