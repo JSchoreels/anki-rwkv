@@ -1017,3 +1017,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (live-training runbook, queue log and receipt at b890adb7) · 6 pushed: ok (main aligned with origin/main, no separate track, zero branch copies among 382,160 ignored files)
 - 7 docs: n/a · 8 no waiting agent: ok (detached WMI launcher, redirected stdout) · 9 outside work: ok (cpu-heavy held, CUDA hidden, no timing overlap)
 - Receipt hash matched the script. All 12 synthetic cases passed 8,130 reconstruction checks and rejected 96 invalid inputs with full snapshot fallback.
+
+## 2026-12-17 19:20 — Tiny replay record (002708-replay-record)
+- verdict: clean
+- 1 lane: ok (Git only) · 2 quiet: n/a · 3 expected: ok (0.8 s of 1 min) · 4 exit: ok (0)
+- 5 handoff: n/a · 6 pushed: ok (main and origin/main contain the replay handoff commit (8f6d32e7), git show --check passed, zero branch copies among 382,162 ignored files)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- The six committed paths match the queue command. No track job ran under this claim.
+
+## 2026-12-17 19:21 — Wide Tiny gradient reference (002709-widegrad)
+- verdict: clean
+- 1 lane: ok (synthetic CPU parity) · 2 quiet: n/a · 3 expected: ok (57.6 s of 4 min) · 4 exit: ok (0)
+- 5 handoff: ok (8f6d32e7 names widegrad.py, queue log and receipt) · 6 pushed: ok (main aligned with origin/main, no separate track, preceding scan found zero branch copies)
+- 7 docs: n/a · 8 no waiting agent: ok (detached WMI, redirected stdout) · 9 outside work: ok (cpu-heavy held, concurrent SM233 untimed)
+- Receipt hash matched the script. FP32 and BF16 covered 16 row counts each, with 32 reversed-order and 22 applicable omitted-tail fault checks.
