@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1217-10 - Hold Tiny scoring and preserve the training reserve (Agent)
+
+The [Tiny grade retention review](../live-training/HANDOFF.md#tiny-grade-retention-review--december-17) found matching counts and a verified checkpoint. Neither matching counts nor the historical binary dump proves the individual grade labels. Keep Tiny grade retention (SM233) parked until independent grade evidence, a matched precision and separate scoring admission are available. No control rerun.
+
+The Small full-grade control (SM234-STOCK) started automatically. Keep the other two Small arms and Tiny lower grade weight (SM235) in order. At this transition the unstarted estimate is 1,644 GPU minutes. The next 674-minute dispatch would leave 970 minutes. Another 470 minutes of independently approved and reviewed work would protect the 24-hour floor. This is a forecast, not approval of any new device work. Keep the planning incident visible. Recompute the deficit after any packet change.
+
+The independent priority review identified three CPU tasks under the existing plan. First determine whether the score records can authenticate grade evidence across the live studies. Then bound the answer-time head buffer and the overlapping Tiny checkpoint payload during restore. Each costs zero GPU minutes. No existing job became invalid. Reverse the hold only after the missing evidence and scope checks are satisfied.
+
+At 19:56 Brussels all three CPU checks were complete. Historical grade totals lack independent event and mask records. The answer-time buffer bound depends on the maximum eligible history length. Paired Tiny restore retains the old maps until both incoming maps and runtimes decode. The approved CPU reserve is empty against a target of three. Resume when a training receipt arrives or an independent approved task becomes eligible. Keep the shortfall visible.
+
 ### D-1217-09 - Rank the live training reserve (Agent)
 
 The [frozen protocol](../FACTORY_LIVE_RESERVE.md) implements D-1213-01 and D-1217-08. A fresh ranking put Tiny final-pass grade retention (SM233) first because the earlier extra pass exchanged roughly 0.30% conditional grade loss for 0.02% recall improvement. Live Small weighting (SM234) follows to test transfer against a fresh matched control. Small training state parity (HEAD-TRAIN-PARITY) is the independent CPU priority for scheduling. Tiny loss sensitivity (SM235) probes the remaining margin against the existing grade limits. The last two weeks of results must still be reviewed at the December 28 exploration stop. Existing speed, size, data and scheduling gates remain in force.

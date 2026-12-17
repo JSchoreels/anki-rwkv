@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T19:53:41+01:00",
- "updated": "2026-12-17 19:53",
- "material": "d1801cb5fa97daac",
+ "generated_at": "2026-12-17T19:57:10+01:00",
+ "updated": "2026-12-17 19:57",
+ "material": "82fb94f59e8f2a01",
  "summary": "running 002717",
  "graph": {
   "version": 1,
@@ -542,13 +542,14 @@
     "effective": 22,
     "level": 1,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine how much old and new state must coexist during segmented checkpoint restore. Account for shared notes, incomplete segments and rollback using source and invented lengths only.",
     "ref": "T24-RESTORE",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-17T18:55:14+00:00",
+    "ended_at": "2026-12-17T18:56:20+00:00",
     "milestone": "T24-RESTORE"
    },
    {
@@ -816,13 +817,14 @@
     "effective": 21,
     "level": 2,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Bound unique backing storage at the million-row flush with synthetic shapes, including partial batches, overshoot and leftover rows. Decide whether logical slice bytes suffice for capacity planning. No real workers.",
     "ref": "TIME-BUFFER",
     "path_minutes": 25,
     "assigned_at": "2026-12-17T18:52:42+00:00",
+    "ended_at": "2026-12-17T18:55:14+00:00",
     "milestone": "TIME-BUFFER"
    },
    {
@@ -1917,7 +1919,8 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
   "reviews": [],
   "milestones": [
@@ -2654,11 +2657,10 @@
     "members": [
      "T24-RESTORE"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 22,
     "effective": 22,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "T24-RESIDENT"
     ],
@@ -2669,7 +2671,10 @@
     "deliverables": [
      "T24-RESTORE"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:55:14+00:00",
+    "ended_at": "2026-12-17T18:56:20+00:00",
+    "outcome": "Old and incoming state coexist through decoding. Two sibling cards and one shared note reached 6,588 packed bytes in the example. Process memory remains unmeasured."
    },
    {
     "id": "SM233-ALIGN",
@@ -2886,7 +2891,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-17T18:51:12+00:00",
-    "ended_at": "2026-12-17T18:52:42+00:00"
+    "ended_at": "2026-12-17T18:52:42+00:00",
+    "outcome": "The historical aggregate lacks an independent record of grades and masks. Replacing both evidence and its checksum can hide a changed grade."
    },
    {
     "id": "TIME-BUFFER",
@@ -2898,10 +2904,10 @@
     "members": [
      "TIME-BUFFER"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 21,
     "effective": 21,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TIME-WORKERS"
     ],
@@ -2912,8 +2918,10 @@
     "deliverables": [
      "TIME-BUFFER"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T18:52:42+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:52:42+00:00",
+    "ended_at": "2026-12-17T18:55:14+00:00",
+    "outcome": "A 346-column example needs 1,408 bytes per row. The flush can exceed one million rows by most of one history. The largest eligible history sets the bound."
    },
    {
     "id": "SM230-HEAD",
@@ -3102,7 +3110,7 @@
     "SM234-MID",
     "SM235-LIGHT"
    ],
-   "cpu_milestones": 1,
+   "cpu_milestones": 0,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -3954,7 +3962,7 @@
    "track": "accuracy",
    "ticket": "002717-sm234",
    "started": "19:45",
-   "elapsed": "0:08",
+   "elapsed": "0:11",
    "progress": null,
    "eta": "~06:59"
   }
@@ -8896,10 +8904,10 @@
    "track": "speed"
   },
   {
-   "status": "idea",
+   "status": "parked",
    "item": "More parallel windows at long lengths (8,192 &times; 8)",
    "id": "SM23",
-   "why": "Timing test first, then a learning-rate check",
+   "why": "Eight parallel windows change carry boundaries at 8,193 reviews and update membership at 32,769. This rules out a timing comparison with identical updates.",
    "track": "small model"
   },
   {

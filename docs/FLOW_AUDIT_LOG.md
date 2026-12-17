@@ -1087,3 +1087,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (bfe9a1a8 names the ticket and outputs) · 6 pushed: ok (main and sm195-run aligned, sm226-run source on remote branches, zero branch copies among 382,191 ignored files)
 - 7 docs: n/a · 8 no waiting agent: ok (detached watchdog, redirected stdout) · 9 outside work: ok (GPU and training-source held)
 - Start, admission, execution and completion agree. Launcher and protocol hashes matched approval. The extra pass at K=0.2 matched all 5,500 visits, 2,750 steps, 222,996,818 reviews and 186,745,172 labels. Master digest 54ce3f8c matched. Scoring remains separate.
+
+## 2026-12-17 19:49 — Tiny training review (002718-tiny-training-review)
+- verdict: clean
+- 1 lane: ok (Git only) · 2 quiet: n/a · 3 expected: ok (1 s of 1 min) · 4 exit: ok (0)
+- 5 handoff: n/a · 6 pushed: ok (main and origin/main contain 7af9e0b6, zero branch copies among 382,193 ignored files)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- All six committed paths matched the Git claim. git show --check passed.

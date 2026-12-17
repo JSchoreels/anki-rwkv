@@ -3931,10 +3931,10 @@
   },
   {"status": "done", "item": "Tiny backward path (W05)", "id": "W05", "why": "Keep the current Tiny kernels. Long sequences exceed archived tests in 146 of 413 calls. Ordered indexing would add up to 12.27 MiB in the saved layouts. Speed remains unmeasured.", "track": "speed"},
   {
-   "status": "idea",
+   "status": "parked",
    "item": "More parallel windows at long lengths (8,192 &times; 8)",
    "id": "SM23",
-   "why": "Timing test first, then a learning-rate check",
+   "why": "Eight parallel windows change carry boundaries at 8,193 reviews and update membership at 32,769. This rules out a timing comparison with identical updates.",
    "track": "small model"
   },
   {
