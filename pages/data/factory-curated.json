@@ -131,14 +131,14 @@
  },
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Thursday 17 December · Keep live Small unchanged. The current model failed both scheduling calibration limits. Require native Big clock and rank checks before recommending a fix. Assess a separate scheduling head without training.",
+  "weekly": "Thursday 17 December · Test Past Only and No Gap against matched Small controls. Compare stable due counts and Ascending R separately. Keep live prediction unchanged and require native evidence for Big.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
     "key": "accuracy", "name": "Prediction accuracy", "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
     "milestone": "Preserve the live recall gain while estimating scheduling risk using only information available at the last answer. Keep the prior Small baseline and both calibration limits.",
-    "owners": ["small-model", "sm118", "sm124", "sm132", "sm140", "sm142", "sm143", "sm160", "sm169", "sm172", "sm173", "sm174", "sm176", "sm178", "sm179", "sm181", "sm182", "sm183", "sm185", "sm187", "sm188", "sm189", "sm191", "sm192", "sm193", "sm194", "sm195", "sm196", "sm197", "sm198", "sm201", "sm202", "sm203", "sm204", "sm205", "sm206", "sm207", "sm208", "sm209", "sm210", "sm213", "sm216", "sm217", "sm220", "sm221", "sm222", "sm223", "sm224", "sm226", "sm229", "sm230", "sm231", "cam-session"]
+    "owners": ["small-model", "sm118", "sm124", "sm132", "sm140", "sm142", "sm143", "sm160", "sm169", "sm172", "sm173", "sm174", "sm176", "sm178", "sm179", "sm181", "sm182", "sm183", "sm185", "sm187", "sm188", "sm189", "sm191", "sm192", "sm193", "sm194", "sm195", "sm196", "sm197", "sm198", "sm201", "sm202", "sm203", "sm204", "sm205", "sm206", "sm207", "sm208", "sm209", "sm210", "sm213", "sm216", "sm217", "sm220", "sm221", "sm222", "sm223", "sm224", "sm226", "sm229", "sm230", "sm231", "sm232", "cam-session"]
    },
    {
     "key": "size", "name": "Smaller models", "target": 30,
@@ -266,6 +266,7 @@
  ],
  "now_notes": [],
  "plan": [
+  {"id": "SM232", "track": "accuracy", "kind": "gpu-train", "minutes": 85, "match": ["Causal Small (SM232): matched"], "what": "Causal Small (SM232). Train Past Only, no sessions, all six and No Gap.", "when": "17 December · 120 GPU minutes maximum for training", "decides": "Can completed answers preserve live prediction gains and stabilize scheduling? Four matched runs on 400 public histories. Require matching inputs and labels before a separate 128-history scoring pilot."},
   {"id": "SM231", "track": "accuracy", "kind": "gpu-score", "minutes": 360, "match": ["Matched six-bit Small scheduling (SM231): "], "what": "Matched six-bit Small scheduling (SM231). Both generations on 723 public histories.", "when": "16–17 December · 180.3 minutes", "decides": "Current Small (SM205) cut live LogLoss by 0.873% versus prior Small (SM113). At the previous answer it lost by 0.000653 and missed both calibration limits. Hold the scheduling change.", "state": "done", "started_at": "2026-12-16T23:49:20+01:00", "ended_at": "2026-12-17T02:49:35+01:00"},
   {"id": "ISSUE40", "track": "accuracy", "kind": "cpu", "state": "done", "what": "Small idle refresh and timing (ISSUE40).", "when": "17 December · saved public scores", "decides": "At a fixed 82% target, changing the gap from zero to five seconds reopened 59 of 243 empty pools. The gap still helped prediction under strict timing checks.", "started_at": "2026-12-17T03:01:36+01:00", "ended_at": "2026-12-17T03:02:02+01:00"},
   {"id": "SM188-IDLE", "track": "delivery", "kind": "cpu", "state": "hold", "what": "Big idle refresh and rank (SM188-IDLE).", "when": "17 December · CPU readiness", "decides": "360 synthetic clock cases passed. Dynamic targets, native model scores, browser and reviewer parity, cached refresh and latency still need a native comparison.", "ended_at": "2026-12-17T03:08:25+01:00"},
@@ -3572,6 +3573,7 @@
   }
  ],
  "backlog": [
+  {"id": "SM232", "track": "accuracy", "status": "next", "item": "Causal Small (SM232) paired scoring", "why": "After training checks, compare live and last-answer accuracy, calibration, ranking and due counts through ten idle minutes. Limit scoring to 120 GPU minutes. No release decision from the pilot.", "since": "12-17T13:52"},
   {"id": "SM231", "track": "accuracy", "status": "done", "item": "Matched six-bit Small scheduling (SM231)", "why": "Current Small (SM205) cut live LogLoss by 0.873% versus prior Small (SM113). At the previous answer it lost by 0.000653 and missed both calibration limits. Hold the scheduling change.", "since": "12-16T23:44"},
   {"id": "ISSUE40", "track": "accuracy", "status": "done", "item": "Small idle refresh and timing (ISSUE40)", "why": "At a fixed 82% target, changing the gap from zero to five seconds reopened 59 of 243 empty pools. The gap still helped prediction under strict timing checks.", "since": "12-17T00:56"},
   {"id": "SM188-IDLE", "track": "delivery", "status": "parked", "item": "Big idle refresh and rank (SM188-IDLE)", "why": "360 synthetic clock cases passed. Dynamic targets, native model scores, browser and reviewer parity, cached refresh and latency still need a native comparison.", "since": "12-17T00:56"},

@@ -763,3 +763,9 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a (detached Git claim only, no command)
 - 6 pushed: ok (origin/codex/sm231 contains 24338d80, neither branch ahead, report-only scan found 349239 ignored files and zero tracked on another branch)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
+
+## 2026-12-17 14:02 — Causal Small registration claim (002664-sm232-plan)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a (plan and Git claim detached immediately without a command)
+- 6 pushed: ok (main and track match their remotes, Causal Small registration (ec4e62b4) pushed, 349272 ignored files scanned and zero tracked on another branch)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)

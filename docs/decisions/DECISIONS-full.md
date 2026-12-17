@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1217-03 - Test past-only session inputs and stable due counts (You)
+
+Jonathan authorized bounded training and scoring for [Causal Small (SM232)](https://github.com/JSchoreels/anki-rwkv/blob/ec4e62b44114d8fd1ae4a1e7a47438ab51feb00f/artifacts/small-model/sm232/design.md) and a separate investigation of stable due counts. This reopens research only. Preserve the earlier scheduling verdict and unchanged live outputs. The independent policy simulation uses existing public scores. The factory owns new model runs, native Big checks and prior Small cost. No app, release, private profile or donor training changes.
+
+**Priority and scope.** Past Only uses completed answers for all session features. Compare against no sessions, all six and No Gap. Use the same historical padded Small start (SM98), fresh optimizer, no teacher and 400 public training histories from the filtered views (DQ08 v2). Pretraining predates the exclusion. Each arm gets one matched decay over 31,962,943 reviews. The initial CPU check matched labels and non-session inputs across 3,786 rows. Training (002663) started at 13:59 Brussels. Limit training to 120 GPU minutes and the gated public scoring pilot to another 120. The first 128 paired histories cannot establish general validation. Require both live and decision-time evidence, calibration, order and native cost. Stop on mismatched lineage, budget or failed controls. Reversal means stopping the pilot and retaining the previous release hold.
+
+**Continuous work.** Jonathan reinforced the continuous-work decision (D-1216-02) after the idle audit. Start the next authorized independent task in the same wake when capacity is available. If genuinely blocked, record the reason, time and restart condition. Keep a single hourly safety check and completion events. Do not repeat completed work.
+
 ### D-1217-02 - Keep live Small and hold scheduling (Agent)
 
 The [matched six-bit comparison (SM231)](https://github.com/JSchoreels/anki-rwkv/blob/24338d802a2cba46c38eb7ba777d5504719d170b/artifacts/small-model/sm231/result.md) matched all 723 public histories. Current Small (SM205) improved stock live Instant LogLoss by 0.873% versus prior Small (SM113). At the previous answer the paired difference was +0.000653 [95% interval +0.000485, +0.000881]. Both calibration limits failed. That rules out freezing the current boundary estimate. Retain the live model. Reopen scheduling only with a prospective alternative that clears accuracy, calibration, order and native cost checks.

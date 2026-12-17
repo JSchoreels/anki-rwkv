@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-17T13:59:39+01:00",
- "updated": "2026-12-17 13:59",
- "material": "2554e1e4aff18985",
+ "generated_at": "2026-12-17T14:01:53+01:00",
+ "updated": "2026-12-17 14:01",
+ "material": "6a7db85217ee40ff",
  "summary": "running 002663",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Thursday 17 December · Keep live Small unchanged. The current model failed both scheduling calibration limits. Require native Big clock and rank checks before recommending a fix. Assess a separate scheduling head without training.",
+  "weekly": "Thursday 17 December · Test Past Only and No Gap against matched Small controls. Compare stable due counts and Ascending R separately. Keep live prediction unchanged and require native evidence for Big.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -839,17 +839,17 @@
  },
  "now": [
   {
-   "what": "Causal Small (SM232): matched Past Only, no sessions, six sessions and No Gap training",
-   "id": "002663-sm232",
+   "what": "Causal Small (SM232). Train Past Only, no sessions, all six and No Gap.",
+   "id": "SM232, ticket 002663",
    "kind": "gpu-train",
-   "decides": "",
+   "decides": "Can completed answers preserve live prediction gains and stabilize scheduling? Four matched runs on 400 public histories. Require matching inputs and labels before a separate 128-history scoring pilot.",
    "why": "",
    "job": "Causal Small (SM232): matched Past Only, no sessions, six sessions and No Gap training",
-   "linked": false,
-   "track": "small model",
+   "linked": true,
+   "track": "accuracy",
    "ticket": "002663-sm232",
    "started": "13:59",
-   "elapsed": "0:00",
+   "elapsed": "0:02",
    "progress": null,
    "eta": "~15:59"
   }
@@ -1085,6 +1085,20 @@
   }
  ],
  "plan": [
+  {
+   "id": "SM232",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 85,
+   "what": "Causal Small (SM232). Train Past Only, no sessions, all six and No Gap.",
+   "when": "17 December · 120 GPU minutes maximum for training",
+   "decides": "Can completed answers preserve live prediction gains and stabilize scheduling? Four matched runs on 400 public histories. Require matching inputs and labels before a separate 128-history scoring pilot.",
+   "state": "running",
+   "started": "13:59",
+   "ticket": "002663-sm232",
+   "started_at": "2026-12-17T13:59:16+01:00",
+   "ends_at": "2026-12-17T15:24:16+01:00"
+  },
   {
    "id": "SM231",
    "track": "accuracy",
@@ -4945,6 +4959,14 @@
   "label": "Breaks: no GPU work 20:00&ndash;01:00 (from 10-30; tonight from 21:04; Sunday from 16:00). Jobs that would run into a break wait for 01:00"
  },
  "backlog": [
+  {
+   "id": "SM232",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Causal Small (SM232) paired scoring",
+   "why": "After training checks, compare live and last-answer accuracy, calibration, ranking and due counts through ten idle minutes. Limit scoring to 120 GPU minutes. No release decision from the pilot.",
+   "since": "12-17T13:52"
+  },
   {
    "id": "SM231",
    "track": "accuracy",
