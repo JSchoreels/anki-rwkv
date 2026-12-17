@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T18:58:47+01:00",
- "updated": "2026-12-17 18:58",
- "material": "c796a976a439726e",
+ "generated_at": "2026-12-17T19:00:41+01:00",
+ "updated": "2026-12-17 19:00",
+ "material": "5272b88b46b11688",
  "summary": "running 002701",
  "graph": {
   "version": 1,
@@ -98,7 +98,8 @@
     "ref": "SM233",
     "path_minutes": 90,
     "started_at": "2026-12-17T17:58:16+00:00",
-    "milestone": "SM233"
+    "milestone": "SM233",
+    "eta_at": "2026-12-17T19:43:16+01:00"
    },
    {
     "id": "SM234-STOCK",
@@ -1133,13 +1134,13 @@
     "effective": 6,
     "level": 8,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Build CPU reference cases from saved shape boundaries through 65,516 positions. Compare tiled and direct backward order, padding, skips and retained indices. Identify the first unsupported recurrence case. No device or timing study.",
     "ref": "W05-LONG",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-17T18:00:30+00:00",
     "milestone": "W05-LONG"
    },
    {
@@ -1582,13 +1583,14 @@
     "effective": 5,
     "level": 12,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare a training-side extractor with all five shifts from the saved synthetic native fixture, 108 vectors and 82 missing states. Verify cold starts, prefix independence, cadence and restore. Decide whether a matched design is feasible. No fit.",
     "ref": "HEAD-TRAIN-PARITY",
     "path_minutes": 45,
     "assigned_at": "2026-12-17T17:50:12+00:00",
+    "ended_at": "2026-12-17T18:00:30+00:00",
     "milestone": "HEAD-TRAIN-PARITY"
    },
    {
@@ -2250,10 +2252,10 @@
     "members": [
      "HEAD-TRAIN-PARITY"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 5,
     "effective": 5,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SM230-HEAD"
     ],
@@ -2264,8 +2266,9 @@
     "deliverables": [
      "HEAD-TRAIN-PARITY"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T17:50:12+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T17:50:12+00:00",
+    "ended_at": "2026-12-17T18:00:30+00:00"
    },
    {
     "id": "W05-LONG",
@@ -2281,11 +2284,10 @@
     "members": [
      "W05-LONG"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 6,
     "effective": 6,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W05"
     ],
@@ -2296,7 +2298,8 @@
     "deliverables": [
      "W05-LONG"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-17T18:00:30+00:00"
    }
   ],
   "reserve": {
@@ -2310,7 +2313,7 @@
     "SM234-MID",
     "SM235-LIGHT"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -2340,7 +2343,7 @@
     "name": "Training speed",
     "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "All 60 synthetic Tiny carry checks passed. Require device parity before measuring any throughput change."
+    "milestone": "Tiny matched all 25 training updates on the GPU. A counted speed round still needs approval."
    },
    {
     "key": "delivery",
@@ -2358,9 +2361,9 @@
     "seconds": {
      "accuracy": 1238010,
      "size": 300004,
-     "speed": 11588,
+     "speed": 11635,
      "delivery": 107821,
-     "unassigned": 47
+     "unassigned": 0
     }
    },
    {
@@ -2370,9 +2373,9 @@
     "seconds": {
      "accuracy": 113373,
      "size": 17,
-     "speed": 75,
+     "speed": 122,
      "delivery": 0,
-     "unassigned": 47
+     "unassigned": 0
     }
    },
    {
@@ -2394,9 +2397,9 @@
     "seconds": {
      "accuracy": 849204,
      "size": 74212,
-     "speed": 11588,
+     "speed": 11635,
      "delivery": 67655,
-     "unassigned": 47
+     "unassigned": 0
     }
    }
   ]
@@ -3162,9 +3165,9 @@
    "track": "accuracy",
    "ticket": "002701-sm233",
    "started": "18:58",
-   "elapsed": "0:00",
+   "elapsed": "0:02",
    "progress": null,
-   "eta": "~20:03"
+   "eta": "~19:43"
   }
  ],
  "charts": [
@@ -8353,6 +8356,42 @@
   }
  ],
  "results": [
+  {
+   "id": "W01-SEMANTIC",
+   "track": "speed",
+   "kind": "gpu-train",
+   "date": "12-17",
+   "ended_at": "2026-12-17T18:54:28+01:00",
+   "gpu_minutes": 0.8,
+   "name": "Reviewed Tiny coverage (W01-SEMANTIC)",
+   "eval": "Seven public training histories · 25 updates per arm",
+   "takeaway": "All losses, gradients, carry states and final weights matched. The selector used compact indices 22 times and fell back three times.",
+   "detail": {
+    "verdict": "Parity passed on the tested prefix. Throughput and peak memory remain unmeasured.",
+    "notes": [
+     "Each arm used 690,115 presentations and 642,510 Instant labels. No validation or model promotion.",
+     "The final reservation took 48 seconds. The total including two observer failures was 100.1 seconds against a ten-minute cap. A counted speed comparison requires separate approval."
+    ]
+   }
+  },
+  {
+   "id": "W01-POINTS",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-17",
+   "ended_at": "2026-12-17T18:50:02+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny observer review (W01-POINTS)",
+   "eval": "25 synthetic updates per arm",
+   "takeaway": "The first two attempts stopped in the control. The replacement observer counted each event once and rejected 1,459 injected faults.",
+   "detail": {
+    "verdict": "The CPU checks cleared a corrected device comparison.",
+    "notes": [
+     "The original observation code counted individual statements multiple times. The control stopped before the candidate began.",
+     "The synthetic candidate selected the compact path 22 times and used the original path three times. This does not measure throughput."
+    ]
+   }
+  },
   {
    "id": "W01-LAUNCHER",
    "track": "speed",

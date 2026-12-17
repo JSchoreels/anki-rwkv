@@ -1,0 +1,17 @@
+# Public Instant training
+
+Use the [registered protocol](../FACTORY_LIVE_RESERVE.md) and [operating rules](../FACTORY_GRAPH.md#rolling-reserve-and-automatic-dispatch). The operator activated one local watchdog on December 17. Only the automatic dispatcher can start these packets. A stop, incomplete output or ambiguous launch requires reconciliation before further action. Never manually start a second copy.
+
+## Ticket and output checks
+
+Each private packet is in the operator directory under `approved/<ID>/`. The dispatcher launches the pinned `run.py`. Read the FIFO ticket from `queue.log`. Compare it with the unique start receipt, `admitted`, `executed`, `inputs.json`, queue exit and `complete.json`. Check the payload against the approved protocol, source and starting weights. Preserve every diagnostic artifact locally. The paths below for full passes are relative to the isolated filtered training checkout.
+
+- **Tiny grade retention (SM233-EXTRA, 002701-sm233)** started automatically on December 17 at 18:58 Brussels. The operator verified the reservation and guard. Require the saved mixed two-pass Tiny weights, K=0.2, seed 2026, 5,500 visits, 2,750 steps, 222,996,818 reviews and 186,745,172 Instant labels. Check `extra/result.json` and `extra/master.pth` in the packet. Estimate 45 GPU minutes, cap 65.
+- **Small live grade weighting (SM234)** consists of full grade weight (SM234-STOCK), 20% (SM234-MIX) and 50% (SM234-MID). Estimate 674 GPU minutes each, cap 840 each. Verify the matched starting point, full order, masks and optimizer continuation on both passes. A failure holds related arms.
+- **Tiny lower grade weight (SM235-LIGHT)** uses 10% and the matched filtered order. Estimate 296 GPU minutes, cap 380. Preserve the earlier controls.
+
+For each two-pass arm read `artifacts/small-model/<lowercase-ID>-p1/` and the matching `-p2/`. Compare `protocol.json`, `decay.json`, and the files `result.json`, `updates.jsonl`, `master.pth` and `optimizer.pth` under `expertium/E89-F65e-F77a/`. Require 22,006 updates and 579,585,986 presentations per pass. Check both digests before continuing from the first pass. Do not treat training completion as an accuracy result.
+
+## Recovery
+
+Check live claims, packet hashes, heartbeat and work identity before touching a service. A missing pulse alone never justifies a new job. Keep existing completion events and the hourly fallback. The [watchdog procedure](../FACTORY_GRAPH.md#rolling-reserve-and-automatic-dispatch) describes pauses, stops and incident handling. Do not admit scoring without separate review. No release, donor training or scheduling change.

@@ -967,3 +967,18 @@ Operator follow-up for Untimed Tiny coverage (002695). The [committed handoff](t
 - 7 docs: n/a · 8 no waiting agent: ok (detached WMI launcher, noninteractive stdout) · 9 outside work: ok (GPU, training-source and cpu-heavy held)
 
 Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolated repeated list comprehension callbacks. [Observer review](tiny-coverage/HANDOFF.md) records all counts and remaining budget. Both stops are preserved pending review.
+
+## 2026-12-17 18:55 — Tiny observer record (002698-tiny-observer-log) and reviewed Tiny coverage (002699-w01semantic)
+- verdict: clean
+- Git only: 4 exit ok (0 in 0.8 s, d7b761eb passed git show --check). Item 6 shared below, all others n/a.
+- 1 lane: ok (untimed training coverage) · 2 quiet: n/a · 3 expected: ok (48 s of 5 min, 100.1 s cumulative of 10 min)
+- 4 exit: ok (0, matched 25 updates per arm, 22 compact calls and fallbacks at 14–16)
+- 5 handoff: ok ([runbook](tiny-coverage/HANDOFF.md) at d7b761eb, w01semantic.py launch and w01-semantic/queue.log) · 6 pushed: ok (main and SM228 aligned with remotes on recheck, zero branch copies among 382,130 ignored files)
+- 7 docs: n/a · 8 no waiting agent: ok (detached WMI launcher, noninteractive stdout) · 9 outside work: ok (GPU, training-source and cpu-heavy held)
+
+## 2026-12-17 18:59 — Automatic training reserve (002700-factory-reserve)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main at 66de1afa include 16e26ec8, prior 18:55 scan found zero branch copies, no track outputs from this claim)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git-only reservation recorded as detached at 18:55:43 Brussels with no command. The 17-file reserve commit passed git show --check.

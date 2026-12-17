@@ -20,3 +20,9 @@ Keep the GPU hold until the new probes are reviewed. The remaining 547.9 seconds
 ## Reviewed semantic coverage (W01-SEMANTIC)
 
 The independent review of the synthetic event counts and fault tests cleared one corrected comparison within the original cumulative limit. Preserve both failed tickets. The operator launches `w01semantic.py launch` once. The ticket is recorded in `w01-semantic/queue.log`. Check `ref.log`, `test.log`, `ref.json`, `test.json`, `preflight.json` and `passed.json` in the same folder and `artifacts/small-model/sm228/gpu/w01-semantic/{ref,test}/expertium/E89-F65e-F77a/{result.json,updates.jsonl}` in the isolated research tree. Verify the observer and source hashes alongside Git provenance. Require all earlier counts and thresholds, with 510 seconds for both children combined. Stop on any further failure. No automatic retry or speed round.
+
+### Verified result · December 17
+
+Reviewed Tiny coverage (002699-w01semantic) passed. Both arms matched on all 25 updates across seven filtered public training histories, including all 690,115 presentations and 642,510 Instant labels. The candidate selected the compact path 22 times and used the original path at indices 14–16. Gather indices, carry state, losses, gradients, per-step weights and final parameter digest agreed exactly. Both arms matched the saved reference. No allocator retries or out-of-memory events occurred.
+
+The final reservation took 48.0 seconds. The total including the two observer failures was 100.1 of 600 seconds. Instrumentation synchronized the device. These durations are for budget accounting only. Throughput and peak memory still need a separately approved comparison. Do not reuse the diagnostic weights.
