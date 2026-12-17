@@ -1,8 +1,233 @@
 {
- "generated_at": "2026-12-17T14:01:53+01:00",
- "updated": "2026-12-17 14:01",
- "material": "6a7db85217ee40ff",
+ "generated_at": "2026-12-17T14:10:57+01:00",
+ "updated": "2026-12-17 14:10",
+ "material": "ae9c31c3fb8f6f30",
  "summary": "running 002663",
+ "graph": {
+  "version": 1,
+  "paused": false,
+  "nodes": [
+   {
+    "id": "SM231",
+    "title": "Matched six-bit Small",
+    "lane": "GPU",
+    "needs": [],
+    "priority": 10,
+    "effective": 10,
+    "level": 0,
+    "minutes": 480,
+    "state": "done",
+    "reason": "",
+    "ticket": "002660",
+    "action": "Closed public comparison of live and last-answer accuracy."
+   },
+   {
+    "id": "W01-CARRY",
+    "title": "Tiny index layout",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 20,
+    "effective": 20,
+    "level": 0,
+    "minutes": 15,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Trace retained index storage and dispatch using saved training layouts."
+   },
+   {
+    "id": "SM176",
+    "title": "January data feasibility",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 30,
+    "effective": 30,
+    "level": 0,
+    "minutes": 30,
+    "state": "held",
+    "reason": "January data and permission review",
+    "ticket": null,
+    "action": "Reassess donation-only feasibility once authorized data and counts are available."
+   },
+   {
+    "id": "DX01",
+    "title": "Review log export",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 40,
+    "effective": 40,
+    "level": 0,
+    "minutes": 30,
+    "state": "held",
+    "reason": "Consent review and memory limit",
+    "ticket": null,
+    "action": "Resolve the review and memory requirements for the first export tier."
+   },
+   {
+    "id": "SM232-TRAIN",
+    "title": "Causal Small training",
+    "lane": "GPU",
+    "needs": [
+     "SM231"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 1,
+    "minutes": 120,
+    "state": "running",
+    "reason": "",
+    "ticket": "002663",
+    "action": "Run the four registered arms on the same 400 public histories. Require a separate receipt review."
+   },
+   {
+    "id": "SM232-CONTROLS",
+    "title": "Paired scorer controls",
+    "lane": "CPU",
+    "needs": [
+     "SM231"
+    ],
+    "priority": 2,
+    "effective": 2,
+    "level": 1,
+    "minutes": 60,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Prepare the paired scorer and test as-of clocks, true updates and frozen validation keys. Save the preflight evidence."
+   },
+   {
+    "id": "DUE-STABLE",
+    "title": "Stable due counts",
+    "lane": "CPU",
+    "needs": [
+     "SM231"
+    ],
+    "priority": 4,
+    "effective": 4,
+    "level": 1,
+    "minutes": 10,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Compare frozen rank, moving rank, cache and hysteresis on the saved public card pools."
+   },
+   {
+    "id": "W01-BOUNDS",
+    "title": "Tiny memory bounds",
+    "lane": "CPU",
+    "needs": [
+     "W01-CARRY"
+    ],
+    "priority": 20,
+    "effective": 20,
+    "level": 1,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Use saved layouts to derive when shared indices offset retained padding. Validate the predicted sign and byte differences on all 25 layouts. No device run."
+   },
+   {
+    "id": "DX03",
+    "title": "Content filters",
+    "lane": "CPU",
+    "needs": [
+     "DX01"
+    ],
+    "priority": 50,
+    "effective": 50,
+    "level": 1,
+    "minutes": 30,
+    "state": "held",
+    "reason": "Labelled sample and permission required",
+    "ticket": null,
+    "action": "Check the content-filter evaluation requirements after the first export tier."
+   },
+   {
+    "id": "SM232-CHECK",
+    "title": "Training receipt review",
+    "lane": "CPU",
+    "needs": [
+     "SM232-TRAIN"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 2,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Verify all four training receipts, filtered inputs, masks, order and exposure before allowing scoring."
+   },
+   {
+    "id": "IDLE-REVIEW",
+    "title": "Scheduling readiness",
+    "lane": "CPU",
+    "needs": [
+     "DUE-STABLE"
+    ],
+    "priority": 3,
+    "effective": 3,
+    "level": 2,
+    "minutes": 30,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Assess the Thursday release constraints by model, including Big clock and rank coverage. Give the recommendation independently of training. No release."
+   },
+   {
+    "id": "W01-SELECT",
+    "title": "Tiny index selection",
+    "lane": "CPU",
+    "needs": [
+     "W01-BOUNDS"
+    ],
+    "priority": 22,
+    "effective": 22,
+    "level": 2,
+    "minutes": 40,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Build an isolated CPU selector using only shape metadata. Check all synthetic partitions, fallback choices and exact restoration. Keep the trainer unchanged."
+   },
+   {
+    "id": "SM232-SCORE",
+    "title": "Causal Small scoring",
+    "lane": "GPU",
+    "needs": [
+     "SM232-CHECK",
+     "SM232-CONTROLS"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 3,
+    "minutes": 120,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "After the registered checks, score 128 held-out histories through the existing queue. One 120-minute cap."
+   },
+   {
+    "id": "SM232-RESULT",
+    "title": "Paired accuracy verdict",
+    "lane": "CPU",
+    "needs": [
+     "SM232-SCORE"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 4,
+    "minutes": 40,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Check matched outputs and report paired accuracy, calibration, ranking and due-count movement. Reassess the backlog."
+   }
+  ],
+  "ready": [],
+  "alerts": []
+ },
  "roadmap": {
   "reviewed": "2026-12-14",
   "weekly": "Thursday 17 December · Test Past Only and No Gap against matched Small controls. Compare stable due counts and Ascending R separately. Keep live prediction unchanged and require native evidence for Big.",
@@ -849,7 +1074,7 @@
    "track": "accuracy",
    "ticket": "002663-sm232",
    "started": "13:59",
-   "elapsed": "0:02",
+   "elapsed": "0:11",
    "progress": null,
    "eta": "~15:59"
   }
