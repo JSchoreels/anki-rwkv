@@ -22,3 +22,11 @@ The operator runs the synthetic test runbook one step at a time. Each step uses 
 1. For Big Instant (SM188), check matching explicit and resident native state routes, exact candidate identities, targets and restored scores on a fixed synthetic prefix. Only after this check compare the three clock modes through ten minutes. Separate these backend paths from full desktop integration.
 2. For Small, preserve independent prior Instant (SM113), current Instant (SM205) and Curve state. Check updates, restoration and missing pre-query states against controls. Keep the synthetic result distinct from training parity and prediction accuracy.
 3. Record only aggregates publicly. Preserve the existing release hold and use the standard event workflow.
+
+## Synthetic receipts · December 17
+
+Big clock sweep (002688) matched 2,880 native traces across 360 scenarios. At 82% the four eligible cards and first choice stayed fixed while four orders occurred. Exclude timing because a filesystem scan overlapped the checks. Desktop integration remains unverified.
+
+Small synthetic runtime (002692) passed after the isolated Small build (002689). Prior Small (SM113), live Small (SM205) and Small Curve (SM195) used six-bit state. The live pair stayed unchanged through 18 updates and 18 restores. An independent decoder matched 108 available vectors and 82 expected absences on 38 cold and warm reads. Matching training inputs and accuracy remain open.
+
+Adding the prior runtime cost 86,198 serialized bytes alongside 172,998 bytes for the live pair. Debug CPU medians were 2.65 ms extra per update alongside 5.12 ms for the live pair, 2.51 ms to score prior Instant, 15.13 ms to score the live pair and 2.94 ms to restore. These synthetic timings do not establish full rollback cost, multi-card ordering latency or desktop performance. No release or production change.

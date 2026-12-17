@@ -914,3 +914,30 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 7 docs: pending operator summary · 8 no waiting agent: ok (detached, redirected stdout) · 9 outside work: CPU claim held. Prior report-only scan overlapped through 17:58:50.
 - Native test passed with zero mismatches across 360 synthetic cases and 2,880 rows. The trace digest matched the receipt.
 - Follow-up. Recorded the [correctness results](native-scheduling/HANDOFF.md) with timing excluded.
+
+## 2026-12-17 18:07 — Big synthetic traces (002690-big-traces) and desktop integration hold (002691-big-hold)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (both 0 in 1.3 and 1.0 seconds) · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main include 8b681d19 and d2f2a813. Both commits match their claimed paths. No branch copies among 382,048 ignored files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (Git only)
+
+## 2026-12-17 18:08 — Small synthetic adapter compilation (002689-small1)
+- verdict: clean for compilation only
+- 1 lane: ok (build only, cpu-heavy) · 2 quiet: n/a · 3 expected: ok (207.7 s of 12 min) · 4 exit: ok (0)
+- 5 handoff: ok ([runbook](native-scheduling/HANDOFF.md) at 8b681d19, small1-queue.log and small1/report.json) · 6 pushed: ok (main matches origin/main, adjacent 002690/002691 scan found no branch copies among 382,048 ignored files)
+- 7 docs: n/a · 8 no waiting agent: ok (detached, redirected stdout) · 9 outside work: ok (cpu-heavy held, no timing overlap)
+- Locked offline build enabled the Small feature and ran no tests. All three Small model hashes were verified separately before dispatch. Runtime checks are separate.
+
+## 2026-12-17 18:08 — Small synthetic runtime (002692-smallrun)
+- verdict: clean
+- 1 lane: ok (timing, cpu-heavy) · 2 quiet: ok (18:07:48–55 Brussels) · 3 expected: ok (7.6 s of 3 min) · 4 exit: ok (0)
+- 5 handoff: ok ([runbook](native-scheduling/HANDOFF.md) at 8b681d19, smallrun-queue.log and smallrun/report.json) · 6 pushed: ok (main matches origin/main, adjacent pre-dispatch scan found no branch copies among 382,048 ignored files)
+- 7 docs: ok ([synthetic debug timings and limits](native-scheduling/HANDOFF.md)) · 8 no waiting agent: ok (detached, redirected stdout) · 9 outside work: ok (cpu-heavy held, prior scan finished before dispatch, CUDA disabled for the test)
+- Native test passed with 38 state checks, 18 updates and 18 restores. The trace digest matched the receipt.
+
+## 2026-12-17 18:16 — Automatic factory prerequisites (002693-factory-prereqs)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main and contains af64e6ec, no branch copies among 382,070 ignored files)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git-only reservation recorded as detached at 18:14:23 Brussels with no command. The 13-file graph commit passed git show --check.

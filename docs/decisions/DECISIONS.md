@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-17
 
+- **You** - [Classify factory prerequisites (D-1217-07)](DECISIONS-full.md#d-1217-07---classify-factory-prerequisites-you). Create work the factory can do at each audit. Reserve Blocked for outside dependencies and On hold for a decision you can make now.
+
 - **You** - [Test Big and Small in isolated scratch (D-1217-06)](DECISIONS-full.md#d-1217-06---test-big-and-small-in-isolated-scratch-you). Synthetic test adapters and execution approved. Preserve the unmodified baseline, production and data boundaries.
 
 - **Agent** - [Prioritize work inside training updates (D-1217-05)](DECISIONS-full.md#d-1217-05---prioritize-work-inside-training-updates-agent). The saved training timeline (SM232-TIME) caps the benefit of eliminating gaps at 1.17% for Small and 1.81% for Tiny. Keep existing Tiny kernels pending long-sequence parity. No new timing round.

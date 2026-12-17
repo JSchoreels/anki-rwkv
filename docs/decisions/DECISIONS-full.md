@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1217-07 - Classify factory prerequisites (You)
+
+Jonathan requested automatic creation of internal prerequisites at every existing audit. [Graph prerequisites (af64e6ec)](../FACTORY_GRAPH.md) uses public `factory_work` with a verifiable CPU action, or an ordered array with distinct stable IDs. A runtime block keeps `--detail` private and accepts public `--factory-work` JSON. Reserve Blocked for an external owner and restart condition (`--owner`, `--resume-when`). Use On hold for an actionable decision (`--user-action`) once previous steps finish. Pending prerequisites wait. Repeated audits reuse existing work.
+
+The review export memory check (DX01-MEMORY), Tiny runner (W01-MATCH) and paired launcher (W01-LAUNCHER) each have one creation record. Untimed public coverage (W01-ELIGIBLE) and a counted device round (W01-DEVICE) remain separate decisions. No new permission for data, training, timing or release. To revise a dependency, update the registry while preserving receipts and existing claims.
+
 ### D-1217-05 - Prioritize work inside training updates (Agent)
 
 **Decision.** Training timeline (SM232-TIME) examined eight saved runs of Causal Small (SM232) and Filtered Tiny (SM226), with zero new device time. Give work inside full updates priority over deeper prefetching. A hypothetical 1% reduction in the duration of full 32,768-review updates alone would improve overall training throughput by 0.77–0.81% across these runs. Moving long stalls one update earlier could recover at most 0.12%. Reconsider if a different loader exposes substantially larger gaps. No training change, counted speed round or new validation approved.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T18:19:45+01:00",
- "updated": "2026-12-17 18:19",
- "material": "e2f94f883acb2c5e",
+ "generated_at": "2026-12-17T18:20:22+01:00",
+ "updated": "2026-12-17 18:20",
+ "material": "6091325bc4166460",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -1519,7 +1519,8 @@
     ],
     "completed": 5,
     "assigned_at": "2026-12-17T15:32:47+00:00",
-    "ended_at": "2026-12-17T17:08:31+00:00"
+    "ended_at": "2026-12-17T17:08:31+00:00",
+    "outcome": "The extra prior runtime preserved live outputs over 18 synthetic updates and restores. Desktop latency is unverified."
    },
    {
     "id": "SM232-TIME",
@@ -1600,7 +1601,8 @@
     ],
     "completed": 12,
     "assigned_at": "2026-12-17T13:20:15+00:00",
-    "ended_at": "2026-12-17T17:08:44+00:00"
+    "ended_at": "2026-12-17T17:08:44+00:00",
+    "outcome": "All 2,880 synthetic backend traces matched. Ordering moved despite stable counts at 82%. Desktop parity remains open."
    },
    {
     "id": "SM230-HEAD",
@@ -1637,7 +1639,8 @@
     ],
     "completed": 5,
     "assigned_at": "2026-12-17T15:30:21+00:00",
-    "ended_at": "2026-12-17T17:08:48+00:00"
+    "ended_at": "2026-12-17T17:08:48+00:00",
+    "outcome": "Read-only native vectors and cold cases matched. No matching training inputs or fit yet."
    },
    {
     "id": "W05",
@@ -2816,11 +2819,11 @@
    "id": "SM230-STATE",
    "track": "delivery",
    "kind": "cpu",
-   "state": "hold",
+   "state": "done",
    "what": "Prior Small fallback cost (SM230-STATE).",
    "when": "17 December · CPU readiness",
-   "decides": "Test two Small Instant states alongside Curve in an isolated synthetic fixture. Require unchanged live outputs, correct restore and measured costs.",
-   "ended_at": "2026-12-17T03:08:25+01:00"
+   "decides": "The extra runtime passed 18 synthetic updates and restores with unchanged live outputs. Desktop latency remains unverified.",
+   "ended_at": "2026-12-17T18:07:55+01:00"
   },
   {
    "id": "SM230-ORDER",
@@ -2839,8 +2842,8 @@
    "state": "done",
    "what": "Prospective head feasibility (SM230-HEAD).",
    "when": "17 December · synthetic checks complete",
-   "decides": "Synthetic native read-only access approved. Compare cold and warm inputs and preserve live updates. Training parity and any fit remain separate.",
-   "ended_at": "2026-12-17T03:12:10+01:00"
+   "decides": "Read-only native checks matched 108 vectors and 82 missing values. Training parity and any fit remain separate.",
+   "ended_at": "2026-12-17T18:07:55+01:00"
   },
   {
    "id": "SM230",
@@ -3597,8 +3600,8 @@
    "track": "data export",
    "kind": "cpu",
    "what": "Review-log export (DX01): Tier A exporter (consent filter, per-export id re-keying, no absolute dates, k-anonymity) on the existing donations converter, plus the export scanner (gates that fail on any string, raw id, extra field or rare user) and a synthetic self-test",
-   "when": "Skeleton working 12-01: self-test passes; on a real sample build (307 users), the empty-ledger dry run is empty and passes the scanner, and a local pretend-consent run (181 users, 20.3 million reviews) passes it and loads in the training loader; next: the user&rsquo;s review, and a full build once the converter&rsquo;s donor grouping fits in 6 GB",
-   "decides": "Whether the first release path (review logs only) is technically ready once donors consent",
+   "when": "17 December · Synthetic grouping preserved membership across 13 fixtures. Export awaits verified consent.",
+   "decides": "Require consent and a full converter memory check before export. The isolated grouping check measured only temporary allocations.",
    "state": "planned"
   },
   {
@@ -6682,10 +6685,10 @@
   {
    "id": "SM230-STATE",
    "track": "delivery",
-   "status": "parked",
+   "status": "done",
    "item": "Prior Small fallback cost (SM230-STATE)",
-   "why": "Test two Small Instant states alongside Curve in an isolated synthetic fixture. Require unchanged live outputs, correct restore and measured costs.",
-   "since": "12-16T23:37"
+   "why": "The extra runtime passed 18 synthetic updates and restores with unchanged live outputs. Desktop latency remains unverified.",
+   "since": "12-17T18:08"
   },
   {
    "id": "SM230-ORDER",
@@ -6700,8 +6703,8 @@
    "track": "accuracy",
    "status": "done",
    "item": "Prospective head feasibility (SM230-HEAD)",
-   "why": "Synthetic native read-only access approved. Compare cold and warm inputs and preserve live updates. Training parity and any fit remain separate.",
-   "since": "12-16T23:37"
+   "why": "Read-only native checks matched 108 vectors and 82 missing values. Training parity and any fit remain separate.",
+   "since": "12-17T18:08"
   },
   {
    "id": "SM230",
@@ -7622,6 +7625,42 @@
   }
  ],
  "results": [
+  {
+   "id": "W01-LAUNCHER",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-17",
+   "ended_at": "2026-12-17T18:17:48+01:00",
+   "gpu_minutes": 0,
+   "name": "Paired Tiny launcher (W01-LAUNCHER)",
+   "eval": "Six synthetic CPU cases per arm",
+   "takeaway": "The candidate chose compact indices three times and fell back three times. Losses, states, outputs and gradients matched the unchanged reference.",
+   "detail": {
+    "verdict": "Synthetic checks passed. Untimed public coverage needs approval before a separate timing decision.",
+    "notes": [
+     "The matched Tiny runner (W01-MATCH) selected 22 of 25 synthetic layouts. The remaining three used the reference path.",
+     "The launcher test isolated training statements. Eight invalid receipts failed. No real training, optimizer or device timing."
+    ]
+   }
+  },
+  {
+   "id": "SM230-STATE",
+   "track": "delivery",
+   "kind": "cpu",
+   "date": "12-17",
+   "ended_at": "2026-12-17T18:07:55+01:00",
+   "gpu_minutes": 0,
+   "name": "Prior Small fallback cost (SM230-STATE)",
+   "eval": "18 synthetic updates and restores · 38 state checks",
+   "takeaway": "Prior Small (SM113) added 86,198 serialized bytes to the live pair’s 172,998. Live outputs stayed unchanged.",
+   "detail": {
+    "verdict": "The isolated adapter passed. Desktop performance and scheduling accuracy remain open.",
+    "notes": [
+     "Debug CPU medians were 2.65 ms per additional update and 5.12 ms for the live pair. Prior scoring took 2.51 ms. This does not measure a full rollback pair or multi-card latency.",
+     "The independent decoder matched 108 state vectors and 82 expected absences. Training parity remains open."
+    ]
+   }
+  },
   {
    "id": "SM188-IDLE",
    "track": "delivery",
