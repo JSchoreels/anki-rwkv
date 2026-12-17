@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T19:21:21+01:00",
- "updated": "2026-12-17 19:21",
- "material": "f21aa1c260d2182a",
+ "generated_at": "2026-12-17T19:26:28+01:00",
+ "updated": "2026-12-17 19:26",
+ "material": "c0513175b91c5cb3",
  "summary": "running 002701",
  "graph": {
   "version": 1,
@@ -110,13 +110,14 @@
     "effective": 11,
     "level": 0,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Verify matched event keys, losses, denominators, paired user intervals, simultaneous Small contrasts and calibration stop conditions on invented inputs. Flag unresolved metric choices before any scoring.",
     "ref": "LIVE-CONTRAST",
     "path_minutes": 30,
     "assigned_at": "2026-12-17T18:21:18+00:00",
+    "ended_at": "2026-12-17T18:23:20+00:00",
     "milestone": "LIVE-CONTRAST"
    },
    {
@@ -128,13 +129,14 @@
     "effective": 12,
     "level": 0,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace ownership from loading to paired lookup and restore. Bound duplicate and temporary state bytes against the current serialized format. Source and synthetic records only. No codec change.",
     "ref": "T24-RESIDENT",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-17T18:23:20+00:00",
+    "ended_at": "2026-12-17T18:26:21+00:00",
     "milestone": "T24-RESIDENT"
    },
    {
@@ -146,14 +148,51 @@
     "effective": 13,
     "level": 0,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Build an independent receipt checker on invented two-pass records. Reject swapped arms, stale optimizer or master hashes, missing updates and mismatched pass offsets before full-pass score review. No access to active outputs or change to launchers.",
     "ref": "LIVE-LINEAGE",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-17T18:26:21+00:00",
     "milestone": "LIVE-LINEAGE"
+   },
+   {
+    "id": "SM233-REFERENCE",
+    "title": "Saved Tiny control compatibility",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 14,
+    "effective": 14,
+    "level": 0,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Check the saved K=0 reference contract against the required K=0.2 screen using existing source, manifests and aggregate evidence only. Identify whether event keys, grade totals and calibration are recoverable without a new control. No predictions or scoring.",
+    "ref": "SM233-REFERENCE",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "SM233-REFERENCE"
+   },
+   {
+    "id": "TIME-PEAK",
+    "title": "Answer-time loader memory",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 8,
+    "effective": 8,
+    "level": 0,
+    "minutes": 45,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Measure retained bytes for verified reads and ordinary reads on increasing synthetic tables and one isolated worker. Verify identical masks, priors, labels and release of the payload after return. Stop before real data.",
+    "ref": "TIME-PEAK",
+    "path_minutes": 45,
+    "assigned_at": "2026-12-17T18:05:36+00:00",
+    "ended_at": "2026-12-17T18:13:07+00:00",
+    "milestone": "TIME-PEAK"
    },
    {
     "id": "SM233-EXTRA",
@@ -249,25 +288,6 @@
     "path_minutes": 405,
     "automatic": true,
     "milestone": "SM235"
-   },
-   {
-    "id": "TIME-PEAK",
-    "title": "Answer-time loader memory",
-    "lane": "CPU",
-    "needs": [],
-    "priority": 8,
-    "effective": 8,
-    "level": 0,
-    "minutes": 45,
-    "state": "done",
-    "reason": "",
-    "ticket": null,
-    "action": "Measure retained bytes for verified reads and ordinary reads on increasing synthetic tables and one isolated worker. Verify identical masks, priors, labels and release of the payload after return. Stop before real data.",
-    "ref": "TIME-PEAK",
-    "path_minutes": 45,
-    "assigned_at": "2026-12-17T18:05:36+00:00",
-    "ended_at": "2026-12-17T18:13:07+00:00",
-    "milestone": "TIME-PEAK"
    },
    {
     "id": "T24-SNAPSHOT-REPLAY",
@@ -411,6 +431,46 @@
     "resume_when": "The approved consent policy and ledger cover the intended export.",
     "path_minutes": 30,
     "milestone": "DX01"
+   },
+   {
+    "id": "LIVE-CALIBRATION",
+    "title": "Live calibration rule",
+    "lane": "CPU",
+    "needs": [
+     "LIVE-CONTRAST"
+    ],
+    "priority": 15,
+    "effective": 15,
+    "level": 1,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Resolve the missing calibration requirement from prior public Instant protocols and source. Document the metric, population and threshold or the exact unresolved decision. No new threshold, scoring or predictions.",
+    "ref": "LIVE-CALIBRATION",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "LIVE-CALIBRATION"
+   },
+   {
+    "id": "TIME-WORKERS",
+    "title": "Answer-time worker memory budget",
+    "lane": "CPU",
+    "needs": [
+     "TIME-PEAK"
+    ],
+    "priority": 16,
+    "effective": 16,
+    "level": 1,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Bound the loader memory needed at the configured worker count. Reconcile concurrent captures, queued batches and consumer ownership using the synthetic memory receipt and source. Identify any missing capacity evidence. No real inputs or new worker run.",
+    "ref": "TIME-WORKERS",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "TIME-WORKERS"
    },
    {
     "id": "SM233-REVIEW",
@@ -1861,7 +1921,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-17T18:16:59+00:00",
-    "ended_at": "2026-12-17T18:21:18+00:00"
+    "ended_at": "2026-12-17T18:21:18+00:00",
+    "outcome": "32 synthetic FP32 and BF16 cases matched through 102,600 rows. All 32 reversals and 22 applicable omissions were detected. No device or speed finding."
    },
    {
     "id": "LIVE-CONTRAST",
@@ -1880,10 +1941,10 @@
     "members": [
      "LIVE-CONTRAST"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 11,
     "effective": 11,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -1892,8 +1953,10 @@
     "deliverables": [
      "LIVE-CONTRAST"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T18:21:18+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:21:18+00:00",
+    "ended_at": "2026-12-17T18:23:20+00:00",
+    "outcome": "Synthetic checks passed. A 95% upper limit of -0.005% became +0.005% at 97.5%. Full-pass calibration still needs a documented rule."
    },
    {
     "id": "T24-RESIDENT",
@@ -1909,11 +1972,10 @@
     "members": [
      "T24-RESIDENT"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 12,
     "effective": 12,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -1922,7 +1984,9 @@
     "deliverables": [
      "T24-RESIDENT"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:23:20+00:00",
+    "ended_at": "2026-12-17T18:26:21+00:00"
    },
    {
     "id": "LIVE-LINEAGE",
@@ -1940,11 +2004,10 @@
     "members": [
      "LIVE-LINEAGE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 13,
     "effective": 13,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -1953,7 +2016,65 @@
     "deliverables": [
      "LIVE-LINEAGE"
     ],
+    "completed": 0,
+    "assigned_at": "2026-12-17T18:26:21+00:00"
+   },
+   {
+    "id": "SM233-REFERENCE",
+    "title": "Saved Tiny control compatibility",
+    "action": "Decide whether the existing K=0 control can support a matched Tiny screen. Document each recoverable field and any missing evidence for event alignment, grade losses and calibration. No predictions or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny grade retention (SM233)",
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "SM233-REFERENCE"
+    ],
+    "state": "waiting",
+    "priority": 14,
+    "effective": 14,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM233-REFERENCE",
+    "deliverables": [
+     "SM233-REFERENCE"
+    ],
     "completed": 0
+   },
+   {
+    "id": "TIME-PEAK",
+    "title": "Answer-time loader memory",
+    "action": "Measure retained bytes for verified reads and ordinary reads on increasing synthetic tables and one isolated worker. Verify identical masks, priors, labels and release of the payload after return. Stop before real data.",
+    "goal": "Data quality",
+    "sizes": [],
+    "models": [],
+    "members": [
+     "TIME-PEAK"
+    ],
+    "state": "done",
+    "priority": 8,
+    "effective": 8,
+    "reason": "",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TIME-PEAK",
+    "deliverables": [
+     "TIME-PEAK"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:05:36+00:00",
+    "ended_at": "2026-12-17T18:13:07+00:00",
+    "outcome": "All five synthetic sizes matched and released the verified bundle. At 262,144 rows, verified reads added 24.0 MiB to peak Python allocations."
    },
    {
     "id": "SM233",
@@ -2047,33 +2168,6 @@
      "SM235-REVIEW"
     ],
     "completed": 0
-   },
-   {
-    "id": "TIME-PEAK",
-    "title": "Answer-time loader memory",
-    "action": "Measure retained bytes for verified reads and ordinary reads on increasing synthetic tables and one isolated worker. Verify identical masks, priors, labels and release of the payload after return. Stop before real data.",
-    "goal": "Data quality",
-    "sizes": [],
-    "models": [],
-    "members": [
-     "TIME-PEAK"
-    ],
-    "state": "done",
-    "priority": 8,
-    "effective": 8,
-    "reason": "",
-    "needs": [],
-    "level": 0,
-    "lane": "CPU",
-    "ticket": null,
-    "focus": "TIME-PEAK",
-    "deliverables": [
-     "TIME-PEAK"
-    ],
-    "completed": 1,
-    "assigned_at": "2026-12-17T18:05:36+00:00",
-    "ended_at": "2026-12-17T18:13:07+00:00",
-    "outcome": "All five synthetic sizes matched and released the verified bundle. At 262,144 rows, verified reads added 24.0 MiB to peak Python allocations."
    },
    {
     "id": "T24-SNAPSHOT-REPLAY",
@@ -2212,6 +2306,66 @@
     "blocked_by": [
      "DX01"
     ]
+   },
+   {
+    "id": "LIVE-CALIBRATION",
+    "title": "Live calibration rule",
+    "action": "Resolve the missing calibration requirement from prior public Instant protocols and source. Document the metric, population and threshold or the exact unresolved decision. No new threshold, scoring or predictions.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small live grade weighting (SM234)",
+     "Tiny lower grade weight (SM235)"
+    ],
+    "members": [
+     "LIVE-CALIBRATION"
+    ],
+    "state": "waiting",
+    "priority": 15,
+    "effective": 15,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "LIVE-CONTRAST"
+    ],
+    "level": 1,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "LIVE-CALIBRATION",
+    "deliverables": [
+     "LIVE-CALIBRATION"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "TIME-WORKERS",
+    "title": "Answer-time worker memory budget",
+    "action": "Decide whether the configured worker count fits the available memory budget or requires a smaller limit. Reconcile concurrent captures, queued batches and consumer ownership using the synthetic memory receipt and source. Identify any missing capacity evidence. No real inputs or new worker run.",
+    "goal": "Data quality",
+    "sizes": [],
+    "models": [],
+    "members": [
+     "TIME-WORKERS"
+    ],
+    "state": "waiting",
+    "priority": 16,
+    "effective": 16,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TIME-PEAK"
+    ],
+    "level": 1,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TIME-WORKERS",
+    "deliverables": [
+     "TIME-WORKERS"
+    ],
+    "completed": 0
    },
    {
     "id": "SM230-STATE",
@@ -2521,9 +2675,9 @@
     "SM234-MID",
     "SM235-LIGHT"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -3373,7 +3527,7 @@
    "track": "accuracy",
    "ticket": "002701-sm233",
    "started": "18:58",
-   "elapsed": "0:23",
+   "elapsed": "0:28",
    "progress": null,
    "eta": "~19:43"
   }
