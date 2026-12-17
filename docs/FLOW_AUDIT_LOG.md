@@ -1066,3 +1066,24 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (4596d9df names gradejoin.py, queue log and receipt) · 6 pushed: ok (main aligned with origin/main, no separate track, preceding scan found zero branch copies)
 - 7 docs: n/a · 8 no waiting agent: ok (detached WMI, redirected stdout) · 9 outside work: ok (cpu-heavy held)
 - Script hash matched the receipt. Across 723 invented streams, 8,036,802 rows matched and 7,230 invalid joins failed. Every stream showed a grade change invisible to binary labels.
+
+## 2026-12-17 19:42 — Grade alignment and loader capacity (002715-alignment-record)
+- verdict: clean
+- 1 lane: ok (Git only) · 2 quiet: n/a · 3 expected: ok (1 s of 1 min) · 4 exit: ok (0)
+- 5 handoff: n/a · 6 pushed: ok (main and origin/main contain bfe9a1a8, zero branch copies among 382,180 ignored files)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- All five paths matched the queued commit. git show --check passed.
+
+## 2026-12-17 19:44 — Parallel window planning (002716-windowcheck)
+- verdict: clean
+- 1 lane: ok (synthetic CPU check) · 2 quiet: n/a · 3 expected: ok (6.9 s of 1 min) · 4 exit: ok (0)
+- 5 handoff: ok (bfe9a1a8 names windowcheck.py, queue log and receipt) · 6 pushed: ok (main aligned with origin/main, no separate track, preceding scan found zero branch copies)
+- 7 docs: n/a · 8 no waiting agent: ok (detached WMI, redirected stdout) · 9 outside work: ok (cpu-heavy held)
+- The receipt matched the launcher hash and pinned planner 5bacb654. Across 176 synthetic lengths, the first observed changes to carry, update membership and ordering occurred at 8,193, 32,769 and 73,729 reviews respectively.
+
+## 2026-12-17 19:46 — Tiny grade retention training (002701-sm233)
+- verdict: clean
+- 1 lane: ok (accuracy training) · 2 quiet: n/a · 3 expected: ok (46 min 57 s against 45 estimated and 65 reserved) · 4 exit: ok (0)
+- 5 handoff: ok (bfe9a1a8 names the ticket and outputs) · 6 pushed: ok (main and sm195-run aligned, sm226-run source on remote branches, zero branch copies among 382,191 ignored files)
+- 7 docs: n/a · 8 no waiting agent: ok (detached watchdog, redirected stdout) · 9 outside work: ok (GPU and training-source held)
+- Start, admission, execution and completion agree. Launcher and protocol hashes matched approval. The extra pass at K=0.2 matched all 5,500 visits, 2,750 steps, 222,996,818 reviews and 186,745,172 labels. Master digest 54ce3f8c matched. Scoring remains separate.

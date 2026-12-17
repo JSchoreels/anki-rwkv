@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-17T19:45:44+01:00",
- "updated": "2026-12-17 19:45",
- "material": "f6992446680dd9db",
- "summary": "running 002717, finished 002701",
+ "generated_at": "2026-12-17T19:48:02+01:00",
+ "updated": "2026-12-17 19:48",
+ "material": "93c23dc7d0114f2a",
+ "summary": "running 002717",
  "graph": {
   "version": 1,
   "paused": false,
@@ -205,13 +205,14 @@
     "effective": 17,
     "level": 0,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide whether the saved pre-extra mixed and stock Tiny endpoints support a matched 0.68 pair. Verify partner, precision and split identities from source and manifests only. Document missing artifacts without scoring or reading predictions.",
     "ref": "SM235-PAIR",
     "path_minutes": 25,
     "assigned_at": "2026-12-17T18:44:24+00:00",
+    "ended_at": "2026-12-17T18:46:00+00:00",
     "milestone": "SM235-PAIR"
    },
    {
@@ -223,13 +224,13 @@
     "effective": 18,
     "level": 0,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Decide which historical Small formats and query conventions match the frozen live public screen. Document conflicts between reference and deployed precision without evaluation or selecting a new condition.",
     "ref": "SM234-PRECISION",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-17T18:47:19+00:00",
     "milestone": "SM234-PRECISION"
    },
    {
@@ -581,13 +582,14 @@
     "effective": 15,
     "level": 1,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Verify training exposure, pins, optimizer lineage and ordered counts. Decide whether to admit separately scoped scoring. No outcome from training alone.",
     "ref": "SM233",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-17T18:46:00+00:00",
+    "ended_at": "2026-12-17T18:47:19+00:00",
     "milestone": "SM233"
    },
    {
@@ -2194,10 +2196,10 @@
     "members": [
      "SM235-PAIR"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 17,
     "effective": 17,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -2206,8 +2208,10 @@
     "deliverables": [
      "SM235-PAIR"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T18:44:24+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:44:24+00:00",
+    "ended_at": "2026-12-17T18:46:00+00:00",
+    "outcome": "Both pre-extra checkpoints exist. Only the post-extra Tiny arms had the matching T24 exports, so the 0.68 pre-extra pair remains unverified."
    },
    {
     "id": "SM234-PRECISION",
@@ -2224,11 +2228,10 @@
     "members": [
      "SM234-PRECISION"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 18,
     "effective": 18,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -2237,7 +2240,8 @@
     "deliverables": [
      "SM234-PRECISION"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-17T18:47:19+00:00"
    },
    {
     "id": "SM23-LANES",
@@ -2268,7 +2272,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-17T18:40:36+00:00",
-    "ended_at": "2026-12-17T18:44:24+00:00"
+    "ended_at": "2026-12-17T18:44:24+00:00",
+    "outcome": "Eight windows changed carry boundaries from 8,193 reviews, update membership from 32,769 and ordering from 73,729. No speed claim."
    },
    {
     "id": "SM233-MASK",
@@ -2315,11 +2320,10 @@
      "SM233-EXTRA",
      "SM233-REVIEW"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 15,
     "effective": 15,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -2328,8 +2332,10 @@
     "deliverables": [
      "SM233-REVIEW"
     ],
-    "completed": 1,
-    "started_at": "2026-12-17T17:58:16+00:00"
+    "completed": 2,
+    "started_at": "2026-12-17T17:58:16+00:00",
+    "ended_at": "2026-12-17T18:47:19+00:00",
+    "outcome": "Training completed. The historical binary export cannot verify individual grades. Scoring remains on hold."
    },
    {
     "id": "SM234",
@@ -2936,7 +2942,7 @@
     "SM234-MID",
     "SM235-LIGHT"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -3788,7 +3794,7 @@
    "track": "accuracy",
    "ticket": "002717-sm234",
    "started": "19:45",
-   "elapsed": "0:00",
+   "elapsed": "0:02",
    "progress": null,
    "eta": "~06:59"
   }
@@ -3966,7 +3972,7 @@
    "ticket": "002701-sm233",
    "id": "SM233-EXTRA",
    "what": "Tiny extra pass with 20% grade weight (SM233-EXTRA)",
-   "outcome": "",
+   "outcome": "Training completed. The historical binary export cannot verify individual grades. Scoring remains on hold.",
    "ended": "19:45",
    "date": "12-17",
    "exit": 0,
@@ -7980,9 +7986,9 @@
   {
    "id": "SM233",
    "track": "accuracy",
-   "status": "next",
+   "status": "parked",
    "item": "Tiny grade retention (SM233)",
-   "why": "Does retaining 20% grade weight on the last pass recover conditional grade quality without hurting live recall?",
+   "why": "Training completed. The historical binary export cannot verify individual grades. Scoring remains on hold.",
    "since": "12-17T18:53"
   },
   {
@@ -8984,6 +8990,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SM233-EXTRA",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "date": "12-17",
+   "ended_at": "2026-12-17T19:45:13+01:00",
+   "gpu_minutes": 46.95,
+   "name": "Tiny grade retention (SM233)",
+   "eval": "Filtered public training only · 5,500 visits · 2,750 updates",
+   "takeaway": "Training completed. The historical binary export cannot verify individual grades. Scoring remains on hold.",
+   "detail": {
+    "verdict": "Training checks passed. Recall and grade quality remain unknown.",
+    "notes": [
+     "The 20% grade arm matched the saved recall-only control on base weights, 222,996,818 reviews and 186,745,172 labels. Mask equality is unverified.",
+     "The synthetic grade check (SM233-ALIGN) rejected 7,230 invalid joins. A passing-grade swap left binary evidence unchanged in all 723 invented streams."
+    ]
+   }
+  },
   {
    "id": "W01-SEMANTIC",
    "track": "speed",

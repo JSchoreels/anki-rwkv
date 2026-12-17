@@ -12,6 +12,14 @@ Each private packet is in the operator directory under `approved/<ID>/`. The dis
 
 For each two-pass arm read `artifacts/small-model/<lowercase-ID>-p1/` and the matching `-p2/`. Compare `protocol.json`, `decay.json`, and the files `result.json`, `updates.jsonl`, `master.pth` and `optimizer.pth` under `expertium/E89-F65e-F77a/`. Require 22,006 updates and 579,585,986 presentations per pass. Check both digests before continuing from the first pass. Do not treat training completion as an accuracy result.
 
+## Tiny grade retention review · December 17
+
+Tiny grade retention (SM233-EXTRA, 002701-sm233) completed in 46m57s. The automatic dispatcher started the Small full-grade control (SM234-STOCK, 002717-sm234) at 19:45 Brussels. The GPU and training-source reservation, launch pins, start, admission, execution and input receipts match the Small packet. Read its pass-one and pass-two artifacts using the paths above. Estimate 674 GPU minutes with an 840-minute cap. Preserve ordinary automatic dispatch and separate score admission.
+
+For Tiny the base, wrapper and output digests matched, with fresh AdamW on the pinned extra-pass source, seed 2026 and 55 ordered progress marks. The saved K=0 control and K=0.2 candidate had 500 then 5,000 training visits, 2,750 updates, 222,996,818 presentations and 186,745,172 labels each. The recorded counts do not prove equality of training masks. The grade alignment check demonstrates why saved binary labels alone cannot authenticate grade loss. Hold scoring pending authenticated per-event grade evidence and a separate scoring decision. No final accuracy comparison, promotion or control rerun.
+
+The parallel-window planner (SM23-LANES, 002716) preserved all indices across 176 invented lengths. Eight lanes of 8,192 versus one of 32,768 introduce another carry boundary at 8,193, change update membership at 32,769 and reorder indices at 73,729. Four lanes preserve update counts but first change membership at 40,961. These layouts cannot serve as drop-in speed comparisons.
+
 ## Recovery
 
 Check live claims, packet hashes, heartbeat and work identity before touching a service. A missing pulse alone never justifies a new job. Keep existing completion events and the hourly fallback. The [watchdog procedure](../FACTORY_GRAPH.md#rolling-reserve-and-automatic-dispatch) describes pauses, stops and incident handling. Do not admit scoring without separate review. No release, donor training or scheduling change.
