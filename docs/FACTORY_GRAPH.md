@@ -1,6 +1,10 @@
 # Factory job graph
 
-[Job graph](https://jschoreels.github.io/anki-rwkv/factory.html#jobs) opens on milestones with unfinished work. **Show done** restores completed milestones. **View steps** opens the selected milestone's jobs. **All jobs** shows the [task plan](../scripts/factory_tasks.json) including the short checks. Use the backlog for longer-term ideas. Every backlog item marked next needs a graph task with the same ID or an explicit ref. Split training, receipt checks, scoring and interpretation when they have separate dependencies or stop conditions.
+[Job graph](https://jschoreels.github.io/anki-rwkv/factory.html#jobs) opens on milestones with unfinished work. **Done in plan** restores completed milestones in the current plan. **View steps** opens the selected milestone's jobs. **All jobs** shows the [task plan](../scripts/factory_tasks.json) including the short checks. Use the backlog for longer-term ideas. Every backlog item marked next needs a graph task with the same ID or an explicit ref. Split training, receipt checks, scoring and interpretation when they have separate dependencies or stop conditions.
+
+**Expand** uses the whole browser window. The top toolbar controls the view, selection and scale. **Details** opens the selected job's evidence and dependencies above the graph. Use **Close** or Escape to return to the page.
+
+**History** shows published results, completed plan jobs and closed milestones, newest first. Search by model, ID or outcome, or select a month and record type. Matching records share a row only when their original IDs agree exactly. Open the row to read each report and job separately. Rows without IDs stay separate. A matching milestone links back to the current graph. The timeline preserves the original 15–19 October 2026 date-only entries without inventing exact times. Older reports have no recorded dependency edges.
 
 ## What belongs on the graph
 

@@ -18,11 +18,47 @@ const { Dashboard } = await vite.ssrLoadModule('/src/Page.tsx');
 const { overview } = await vite.ssrLoadModule('/src/OverviewPanels.tsx');
 const { layout } = await vite.ssrLoadModule('/src/JobGraph.tsx');
 const { timing, status, openJobs, origin } = await vite.ssrLoadModule('/src/jobView.ts');
+const { historyEntries, historyGroups } = await vite.ssrLoadModule('/src/historyEntries.ts');
 const { archive } = await vite.ssrLoadModule('/src/ArchivePanels.tsx');
 const { Filters, Tag, Text } = await vite.ssrLoadModule('/src/ui.tsx');
 const { checkpointStatus, ForkStatus, forkStatus } = await vite.ssrLoadModule('/src/ForkStatus.tsx');
 const snapshot = parseSnapshot(readFileSync('../pages/data/factory.json', 'utf8'), entity => entity);
 const render = (page, data = snapshot) => renderToStaticMarkup(createElement(Dashboard, { page, data }));
+
+test('history retains each source record, distinguishes IDs and filters before grouping', () => {
+  const rows = [
+    {id:'SM20',name:'Earlier test',date:'10-15',takeaway:'Uncertain'},
+    {id:'SM20',name:'Another round',ended_at:'2026-10-31T23:45:00Z'},
+    {id:'SM205',name:'Small Instant',ended_at:'2026-12-03T08:30:01+01:00'},
+    {name:'Untitled',date:'10-15'}, {name:'Untitled',date:'10-15'},
+  ];
+  const jobs = [{id:'SM20',what:'Compare scores',state:'done',ended_at:'2026-11-02T18:00+01:00'},
+    {id:'PENDING',state:'hold'}];
+  const entries = historyEntries(rows,jobs,[{id:'PENDING',state:'held'},{id:'SM20',state:'done',title:'Review'}]);
+  const filter = {query:'',month:'',source:'all'};
+  const all = historyGroups(entries,filter);
+  assert.equal(entries.length,7);
+  assert.equal(all.length,4);
+  assert.equal(all[0][0],'SM205');
+  assert.equal(all[1][1].length,4);
+  assert.equal(historyGroups(entries,{...filter,query:'sm20'})[0][0],'SM20');
+  const november = historyGroups(entries,{...filter,month:'2026-11',source:'results'});
+  assert.equal(november.length,1);
+  assert.equal(november[0][1].length,1);
+  assert.equal(november[0][1][0].day,'2026-11-01');
+  const earlier = historyGroups(entries,{...filter,query:'uncertain'})[0][1][0];
+  assert.equal(earlier.day,'2026-10-15');
+  assert.ok(Number.isNaN(earlier.stamp));
+  assert.equal(historyGroups(entries,{...filter,source:'jobs'})[0][1].length,1);
+});
+
+test('the history timeline accounts for the complete public snapshot', () => {
+  const all = historyEntries(snapshot.results,snapshot.plan,snapshot.graph?.milestones ?? []);
+  const records = historyGroups(all,{query:'',month:'',source:'all'}).flatMap(([,rows]) => rows);
+  assert.equal(records.filter(r => r.result).length,snapshot.results.length);
+  assert.equal(records.filter(r => r.plan).length,snapshot.plan.filter(p => p.state === 'done').length);
+  assert.equal(records.filter(r => r.milestone).length,snapshot.graph?.milestones?.filter(m => m.state === 'done').length ?? 0);
+});
 
 test('job statuses distinguish decisions, technical gates, dependencies, and tickets', () => {
   assert.equal(status({state:'held'}), 'Blocked');

@@ -58,7 +58,7 @@ function Evidence({ row }: { row: Result }) {
   </>;
 }
 
-function ResultCard({ row }: { row: Result }) {
+export function ResultCard({ row }: { row: Result }) {
   const title = row.name.split(': ')[0];
   const verdict = row.detail?.verdict || (row.takeaway === 'pending' ? 'Analysis pending' : '');
   const date = Number.isFinite(resultTime(row)) ? row.ended_at : undefined;

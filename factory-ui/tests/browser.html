@@ -129,7 +129,36 @@ try {
       check(find('dialog .job-node[aria-pressed=true] small').textContent === selectedId, 'lost expanded job');
       check(doc.querySelectorAll('dialog .job-node').length === jobs.length, 'lost graph scope');
       check(expanded.scrollWidth <= expanded.clientWidth && expanded.scrollHeight <= expanded.clientHeight, 'dialog overflow');
-      check(find('dialog .job-map').clientHeight > 450, 'expanded graph height');
+      const bounds = expanded.getBoundingClientRect();
+      const graphArea = () => find('dialog .job-map').getBoundingClientRect();
+      check(bounds.left === 0 && bounds.top === 0 && bounds.width === doc.documentElement.clientWidth &&
+        bounds.height === frame.clientHeight, 'graph does not cover viewport');
+      check(find('dialog .job-detail').hidden && graphArea().bottom === bounds.bottom &&
+        graphArea().height > bounds.height * .75, 'closed inspector reserves space');
+      find('dialog .job-inspect').click();
+      await until(() => !find('dialog .job-detail').hidden, 'open graph details');
+      check(find('dialog .job-detail').getBoundingClientRect().bottom <= graphArea().top, 'details below graph');
+      find('dialog .job-inspect').click();
+      await until(() => find('dialog .job-detail').hidden, 'close graph details');
+      find('dialog [data-scope=past]').click();
+      await until(() => find('dialog .job-history-row'), 'missing job history');
+      const month = find('dialog [aria-label="History month"]');
+      month.value = '2026-10';
+      month.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));
+      await until(() => find('dialog .job-history-day')?.textContent.includes('Oct 2026'), 'missing archived results');
+      const query = find('dialog [aria-label="Search job history"]');
+      Object.getOwnPropertyDescriptor(frame.contentWindow.HTMLInputElement.prototype, 'value').set.call(query, 'SM57');
+      query.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));
+      await until(() => !find('dialog .job-history-row'), 'history month and search');
+      month.value = '2026-11';
+      month.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));
+      await until(() => find('dialog .job-history-row')?.textContent.includes('SM57'), 'matching ID');
+      find('dialog .job-history-row').click();
+      await until(() => find('dialog .job-history-body .result'), 'historical evidence');
+      check(find('dialog .job-timeline').scrollWidth <= find('dialog .job-timeline').clientWidth, 'history overflow');
+      find('dialog [data-scope=return]').click();
+      await until(() => find('dialog .job-map') && selectedVisible() &&
+        find('dialog .job-node[aria-pressed=true] small').textContent === selectedId, 'return to graph');
       find('dialog .job-fit').click();
       const map = find('dialog .job-map');
       await until(() => map.scrollWidth <= map.clientWidth && map.scrollHeight <= map.clientHeight, 'fit complete graph');

@@ -1,9 +1,11 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
-import type { BacklogItem, FactoryTask, TaskGraph } from './types';
+import type { BacklogItem, FactoryTask, Plan, Result, TaskGraph } from './types';
+import { JobHistory } from './JobHistory';
+import type { HistoryFilter } from './historyEntries';
 import { compact, jobReason, openJobs, origin, status, timing } from './jobView';
 import './jobs.css';
 
-type Scope = 'open' | 'history' | 'steps' | 'branch' | 'all';
+type Scope = 'open' | 'plan' | 'steps' | 'branch' | 'all';
 const columnWidth = 235;
 
 const byPriority = (a: FactoryTask, b: FactoryTask) => a.effective - b.effective || a.id.localeCompare(b.id);
@@ -66,13 +68,13 @@ function centerSelection(area: HTMLDivElement | null) {
   area.scrollTop += node.top - box.top - area.clientTop + (node.height - area.clientHeight) / 2;
 }
 
-interface GraphProps { graph: TaskGraph; backlog?: BacklogItem[] }
+interface GraphProps { graph: TaskGraph; backlog?: BacklogItem[]; results?: Result[]; plans?: Plan[] }
 
-function TaskMap({ graph, backlog = [] }: GraphProps) {
+function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) {
   const jobs = graph.nodes;
   const milestones = graph.milestones;
-  const [scope, setScope] = useState<Scope>(milestones?.length ? (milestones.some(m => m.state !== 'done') ? 'open' : 'history') : 'all');
-  const overview = scope === 'open' || scope === 'history';
+  const [scope, setScope] = useState<Scope>(milestones?.length ? (milestones.some(m => m.state !== 'done') ? 'open' : 'plan') : 'all');
+  const overview = scope === 'open' || scope === 'plan';
   const rowHeight = overview ? 154 : 178;
   const nodes = overview && milestones ? milestones : jobs;
   const groupOf = (id: string) => jobs.find(n => n.id === id)?.milestone;
@@ -89,6 +91,11 @@ function TaskMap({ graph, backlog = [] }: GraphProps) {
   const [reservedHeight, setReservedHeight] = useState<number | null>(null);
   const expanded = reservedHeight !== null;
   const [fit, setFit] = useState(false);
+  const [past, setPast] = useState(false);
+  const [filter, setFilter] = useState<HistoryFilter>({query:'', month:'', source:'all'});
+  const [record, setRecord] = useState('');
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const detailsId = useId();
   const heading = useId();
   const marker = useId();
   const selected = nodes.find(n => n.id === picked) ?? preferred;
@@ -105,17 +112,24 @@ function TaskMap({ graph, backlog = [] }: GraphProps) {
   const active = nodes.filter(n => ['running','queued','claimed'].includes(n.state));
   const decisions = jobs.filter(n => n.user_action);
   const inspectStep = (id: string) => {
+    setFit(false);
     setPicked(id);
     setScope('steps');
   };
   const select = (id: string) => {
-    if (scope === 'open' && nodes.find(n => n.id === id)?.state === 'done') setScope('history');
+    if (scope === 'open' && nodes.find(n => n.id === id)?.state === 'done') setScope('plan');
     if (id === selected.id) centerSelection(viewport.current);
     setPicked(id);
   };
   const collapse = () => {
     setFit(false);
+    setDetailsOpen(false);
     setReservedHeight(null);
+  };
+  const expand = () => {
+    // Enlarge a compact overview on wide screens without shrinking a dense branch on entry.
+    setFit(!past && overview && width*columnWidth < window.innerWidth && height*rowHeight+100 < window.innerHeight);
+    setReservedHeight(inline.current!.getBoundingClientRect().height);
   };
   useLayoutEffect(() => {
     const panel = dialog.current!;
@@ -125,11 +139,12 @@ function TaskMap({ graph, backlog = [] }: GraphProps) {
     toggle.current?.focus({ preventScroll: true });
   }, [expanded]);
   useLayoutEffect(() => {
+    if (past) return;
     const area = viewport.current!;
     const grid = area.querySelector<HTMLElement>('.job-grid')!;
     const resize = () => {
       if (fit) {
-        const ratio = Math.min(1, (area.clientWidth-2)/(width*columnWidth), (area.clientHeight-2)/(height*rowHeight+8));
+        const ratio = Math.min(1.6, (area.clientWidth-2)/(width*columnWidth), (area.clientHeight-2)/(height*rowHeight+8));
         grid.style.zoom = String(Math.max(0.01, ratio));
       } else {
         grid.style.removeProperty('zoom');
@@ -140,7 +155,7 @@ function TaskMap({ graph, backlog = [] }: GraphProps) {
     const observer = new ResizeObserver(resize);
     observer.observe(area);
     return () => observer.disconnect();
-  }, [expanded, scope, selected.id, width, height, fit]);
+  }, [expanded, scope, selected.id, width, height, fit, past]);
   const links = (ids: string[]) => ids.map(id => {
     const n = nodes.find(v => v.id === id);
     if (!n) return null;
@@ -152,32 +167,39 @@ function TaskMap({ graph, backlog = [] }: GraphProps) {
   </select></label>;
   const content = <>
     <div className="panel-head row job-toolbar">
-      <h2 id={heading}>Job graph</h2>
-      {expanded && search}
+      <h2 id={heading}>{past ? 'Job history' : 'Job graph'}</h2>
+      {expanded && !past && search}
       <div role="group" aria-label="Graph scope" className="filters">
+        {past ? <button type="button" className="chip" data-scope="return" onClick={() => setPast(false)}>← Back to graph</button> : <>
         {milestones?.length ? <button className="chip" data-scope="open" aria-pressed={overview} onClick={() => {
           setPicked(group?.id ?? '');
-          setScope((!overview && group?.state === 'done') || !milestones.some(m => m.state !== 'done') ? 'history' : 'open');
+          setScope((!overview && group?.state === 'done') || !milestones.some(m => m.state !== 'done') ? 'plan' : 'open');
           if (overview && selected.state === 'done') setPicked(preferred.id);
         }}>Milestones · {milestones.filter(m => m.state !== 'done').length} open</button> : null}
-        {overview ? <label className="job-history"><input type="checkbox" checked={scope === 'history'} disabled={!open.length}
+        {overview ? <label className="job-history"><input type="checkbox" checked={scope === 'plan'} disabled={!open.length}
           onChange={event => {
             if (!event.target.checked && selected.state === 'done') setPicked(preferred.id);
-            setScope(event.target.checked ? 'history' : 'open');
-          }} />Show done · {nodes.length-open.length}</label>
+            setScope(event.target.checked ? 'plan' : 'open');
+          }} /><span>Done<span className="job-qualifier"> in plan</span> · {nodes.length-open.length}</span></label>
           : <button className="chip" data-scope="branch" aria-pressed={scope === 'branch'} onClick={() => setScope('branch')}>Branch · {branch.length}</button>}
         <button className="chip" data-scope="all" aria-pressed={scope === 'all'} onClick={() => {
           if (overview) setPicked(group?.focus ?? '');
+          setFit(false);
           setScope('all');
         }}>All jobs · {jobs.length}</button>
+        </>}
+        {(results.length > 0 || plans.length > 0) && <button type="button" className="chip" data-scope="past"
+          aria-pressed={past} onClick={() => setPast(!past)}>History</button>}
       </div>
       <div className="job-view-actions">
-        {expanded && <button type="button" className="btn job-fit" onClick={() => setFit(!fit)}>
+        {expanded && !past && <button type="button" className="btn job-inspect" aria-controls={detailsId}
+          aria-expanded={detailsOpen} onClick={() => setDetailsOpen(!detailsOpen)}>Details</button>}
+        {expanded && !past && <button type="button" className="btn job-fit" onClick={() => setFit(!fit)}>
           {fit ? 'Actual size' : 'Fit graph'}
         </button>}
         <button type="button" className="btn job-expand" ref={toggle}
-          aria-haspopup={expanded ? undefined : 'dialog'} title={expanded ? 'Close expanded graph (Esc)' : 'Expand job graph'}
-          onClick={() => expanded ? collapse() : setReservedHeight(inline.current!.getBoundingClientRect().height)}>
+          aria-haspopup={expanded ? undefined : 'dialog'} title={expanded ? 'Close expanded view (Esc)' : past ? 'Expand job history' : 'Expand job graph'}
+          onClick={expanded ? collapse : expand}>
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
             strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" aria-hidden="true">
             <path d={expanded ? 'M4 4L16 16M16 4L4 16' : 'M3 8V3H8M12 3H17V8M17 12V17H12M8 17H3V12'} />
@@ -186,6 +208,13 @@ function TaskMap({ graph, backlog = [] }: GraphProps) {
         </button>
       </div>
     </div>
+    {past ? <JobHistory results={results} plans={plans} milestones={milestones ?? []}
+      filter={filter} setFilter={setFilter} picked={record} setPicked={setRecord} onLocate={target => {
+      setPicked(target.id);
+      setScope(target.state === 'done' ? 'plan' : 'open');
+      setPast(false);
+      setDetailsOpen(true);
+    }} /> : <>
     {!expanded && <div className="job-strip">
       {graph.paused && <strong>Factory paused</strong>}
       {active.length ? links(active.map(n => n.id)) : <span>No active assignment</span>}
@@ -252,7 +281,7 @@ function TaskMap({ graph, backlog = [] }: GraphProps) {
         })}
       </div>
     </div>
-    <div className="job-detail" aria-live="polite">
+    <div className="job-detail" id={detailsId} aria-live="polite" hidden={expanded && !detailsOpen}>
       <div><b>{selected.title} ({selected.id})</b> · {status(selected)}{!overview && ' · ' + selected.lane}
         {selected.ticket && ' · Ticket ' + selected.ticket} · Priority {selected.effective}
         {selected.priority !== selected.effective && ' (inherited)'}</div>
@@ -260,7 +289,7 @@ function TaskMap({ graph, backlog = [] }: GraphProps) {
         {overview ? <button className="job-link" onClick={() => inspectStep(group.focus!)}>
           View {steps.length} {steps.length === 1 ? 'step' : 'steps'} · {group.completed} done</button> :
           <button className="job-link" onClick={() => {
-            setPicked(group.id); setScope(group.state === 'done' ? 'history' : 'open');
+            setPicked(group.id); setScope(group.state === 'done' ? 'plan' : 'open');
           }}>Milestone · {group.title} ({group.id})</button>}
         {group.models?.join(' · ')}
       </div>}
@@ -288,6 +317,7 @@ function TaskMap({ graph, backlog = [] }: GraphProps) {
           Ties favor the longest remaining chain, then the original priority and job ID.</p>
       </details>
     </div>
+    </>}
   </>;
   // Keep the original space in the page while the single graph occupies the top layer.
   return <>
@@ -299,9 +329,10 @@ function TaskMap({ graph, backlog = [] }: GraphProps) {
   </>;
 }
 
-export function JobGraph({ graph, backlog }: GraphProps) {
+export function JobGraph(props: GraphProps) {
+  const { graph } = props;
   if (graph.version !== 1 || !graph.nodes?.length) {
     return <><h2>Job graph</h2><p role="status">Dependency data is unavailable for this snapshot.</p></>;
   }
-  return <TaskMap graph={graph} backlog={backlog} />;
+  return <TaskMap {...props} />;
 }

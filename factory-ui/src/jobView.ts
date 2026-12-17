@@ -75,7 +75,7 @@ function valid(raw?: string) {
   return raw && /(?:Z|[+-]\d\d:\d\d)$/.test(raw) && Number.isFinite(Date.parse(raw)) ? new Date(raw) : null;
 }
 
-export function timing(node: FactoryTask, now = Date.now()) {
+export function timing(node: Pick<FactoryTask, 'started_at'|'assigned_at'|'ended_at'|'queued_at'|'eta_at'|'members'|'state'>, now = Date.now()) {
   const started = valid(node.started_at);
   const assigned = valid(node.assigned_at);
   const first = started ?? assigned ?? valid(node.queued_at);

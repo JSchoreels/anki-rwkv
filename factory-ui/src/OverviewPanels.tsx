@@ -112,7 +112,7 @@ export const overview: Page = {
     const panels: Panel[] = [{ id: 'leaders', label: 'Current leaders', content: <CurrentLeaders data={data.leaders} /> }];
     if (data.leaders?.ranking?.length) panels.push({ id: 'leaderboard', label: 'Leaderboard', content: <Leaderboard data={data.leaders} /> });
     panels.push({ id: 'sec-now', label: "What's going on", content: <LiveWork data={data} /> });
-    if (data.graph) panels.push({ id: 'jobs', label: 'Job graph', content: <JobGraph graph={data.graph} backlog={data.backlog} /> });
+    if (data.graph) panels.push({ id: 'jobs', label: 'Job graph', content: <JobGraph graph={data.graph} backlog={data.backlog} results={data.results} plans={data.plan} /> });
     panels.push({ id: 'recent-results', label: 'Results · 48h', content: <RecentResults rows={data.results} /> });
     if (data.roadmap) panels.push({ id: 'sec-roadmap', label: "What's the plan", content: <RoadmapPanel road={data.roadmap} data={data} /> });
     panels.push(
