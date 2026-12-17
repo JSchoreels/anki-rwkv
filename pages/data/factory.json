@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T18:44:38+01:00",
- "updated": "2026-12-17 18:44",
- "material": "5f960661a5180bb0",
+ "generated_at": "2026-12-17T18:49:44+01:00",
+ "updated": "2026-12-17 18:49",
+ "material": "799743c032e577d4",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -81,6 +81,132 @@
     "assigned_at": "2026-12-17T17:10:50+00:00",
     "ended_at": "2026-12-17T17:11:56+00:00",
     "milestone": "DX01"
+   },
+   {
+    "id": "SM233-EXTRA",
+    "title": "Tiny extra pass with 20% grade weight",
+    "lane": "GPU",
+    "needs": [],
+    "priority": 15,
+    "effective": 15,
+    "level": 0,
+    "minutes": 65,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Train from the filtered mixed endpoint with K=0.2 on the same 5,500 visits. Keep the saved K=0 control and check 2,750 steps.",
+    "ref": "SM233",
+    "path_minutes": 90,
+    "automatic": true,
+    "milestone": "SM233"
+   },
+   {
+    "id": "SM234-STOCK",
+    "title": "Small full-grade control",
+    "lane": "GPU",
+    "needs": [],
+    "priority": 16,
+    "effective": 16,
+    "level": 0,
+    "minutes": 840,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
+    "ref": "SM234",
+    "path_minutes": 865,
+    "automatic": true,
+    "milestone": "SM234"
+   },
+   {
+    "id": "SM234-MIX",
+    "title": "Small with 20% grade weight",
+    "lane": "GPU",
+    "needs": [],
+    "priority": 17,
+    "effective": 16,
+    "level": 0,
+    "minutes": 840,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
+    "ref": "SM234",
+    "path_minutes": 865,
+    "automatic": true,
+    "milestone": "SM234"
+   },
+   {
+    "id": "SM234-MID",
+    "title": "Small with 50% grade weight",
+    "lane": "GPU",
+    "needs": [],
+    "priority": 18,
+    "effective": 16,
+    "level": 0,
+    "minutes": 840,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
+    "ref": "SM234",
+    "path_minutes": 865,
+    "automatic": true,
+    "milestone": "SM234"
+   },
+   {
+    "id": "SM235-LIGHT",
+    "title": "Tiny with 10% grade weight",
+    "lane": "GPU",
+    "needs": [],
+    "priority": 19,
+    "effective": 19,
+    "level": 0,
+    "minutes": 380,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure.",
+    "ref": "SM235",
+    "path_minutes": 405,
+    "automatic": true,
+    "milestone": "SM235"
+   },
+   {
+    "id": "TIME-PEAK",
+    "title": "Answer-time loader memory",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 8,
+    "effective": 8,
+    "level": 0,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Measure retained bytes for verified reads and ordinary reads on increasing synthetic tables and one isolated worker. Verify identical masks, priors, labels and release of the payload after return. Stop before real data.",
+    "ref": "TIME-PEAK",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "TIME-PEAK"
+   },
+   {
+    "id": "T24-SNAPSHOT-REPLAY",
+    "title": "Tiny snapshot replay cost",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 9,
+    "effective": 9,
+    "level": 0,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Use invented state records and saved format evidence to derive the break-even fraction of changed entities for incremental lossless snapshot updates. Verify round trips, fallback and worst-case byte costs. Do not change the format or use real collections.",
+    "ref": "T24-SNAPSHOT-REPLAY",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "T24-SNAPSHOT-REPLAY"
    },
    {
     "id": "SM232-TRAIN",
@@ -205,6 +331,68 @@
     "resume_when": "The approved consent policy and ledger cover the intended export.",
     "path_minutes": 30,
     "milestone": "DX01"
+   },
+   {
+    "id": "SM233-REVIEW",
+    "title": "Review tiny grade retention",
+    "lane": "CPU",
+    "needs": [
+     "SM233-EXTRA"
+    ],
+    "priority": 15,
+    "effective": 15,
+    "level": 1,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Verify training exposure, pins, optimizer lineage and ordered counts. Decide whether to admit separately scoped scoring. No outcome from training alone.",
+    "ref": "SM233",
+    "wait_for": "dependencies",
+    "path_minutes": 25,
+    "milestone": "SM233"
+   },
+   {
+    "id": "SM234-REVIEW",
+    "title": "Review small live grade weighting",
+    "lane": "CPU",
+    "needs": [
+     "SM234-STOCK",
+     "SM234-MIX",
+     "SM234-MID"
+    ],
+    "priority": 16,
+    "effective": 16,
+    "level": 1,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Verify training exposure, pins, optimizer lineage and ordered counts. Decide whether to admit separately scoped scoring. No outcome from training alone.",
+    "ref": "SM234",
+    "wait_for": "dependencies",
+    "path_minutes": 25,
+    "milestone": "SM234"
+   },
+   {
+    "id": "SM235-REVIEW",
+    "title": "Review tiny live loss sensitivity",
+    "lane": "CPU",
+    "needs": [
+     "SM235-LIGHT"
+    ],
+    "priority": 19,
+    "effective": 19,
+    "level": 1,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Verify training exposure, pins, optimizer lineage and ordered counts. Decide whether to admit separately scoped scoring. No outcome from training alone.",
+    "ref": "SM235",
+    "wait_for": "dependencies",
+    "path_minutes": 25,
+    "milestone": "SM235"
    },
    {
     "id": "SM232-CHECK",
@@ -931,6 +1119,26 @@
     "milestone": "W01"
    },
    {
+    "id": "W05-LONG",
+    "title": "Long Tiny recurrence gradients",
+    "lane": "CPU",
+    "needs": [
+     "W03-TILES"
+    ],
+    "priority": 6,
+    "effective": 6,
+    "level": 8,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Build CPU reference cases from saved shape boundaries through 65,516 positions. Compare tiled and direct backward order, padding, skips and retained indices. Identify the first unsupported recurrence case. No device or timing study.",
+    "ref": "W05-LONG",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "W05-LONG"
+   },
+   {
     "id": "HEAD-ACCESS",
     "title": "Check scheduling state access",
     "lane": "CPU",
@@ -1012,6 +1220,26 @@
     "path_minutes": 9,
     "started_at": "2026-12-17T17:44:07+00:00",
     "ended_at": "2026-12-17T17:44:33+00:00",
+    "milestone": "W01"
+   },
+   {
+    "id": "W01-POINTS",
+    "title": "Check the entire Tiny observer on CPU",
+    "lane": "CPU",
+    "needs": [
+     "W01-PATH"
+    ],
+    "priority": 14,
+    "effective": 14,
+    "level": 8,
+    "minutes": 30,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Reproduce repeated index observations. Instrument unique operations in the pinned source. Verify event counts and fault rejection on synthetic CPU inputs. Preserve both failed receipts. No dispatch.",
+    "ref": null,
+    "path_minutes": 30,
+    "assigned_at": "2026-12-17T17:46:11+00:00",
     "milestone": "W01"
    },
    {
@@ -1317,13 +1545,59 @@
     "assigned_at": "2026-12-17T17:08:44+00:00",
     "ended_at": "2026-12-17T17:08:48+00:00",
     "milestone": "SM230-HEAD"
+   },
+   {
+    "id": "HEAD-TRAIN-PARITY",
+    "title": "Small training state parity",
+    "lane": "CPU",
+    "needs": [
+     "HEAD-PARITY"
+    ],
+    "priority": 5,
+    "effective": 5,
+    "level": 12,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare a training-side extractor with all five shifts from the saved synthetic native fixture, 108 vectors and 82 missing states. Verify cold starts, prefix independence, cadence and restore. Decide whether a matched design is feasible. No fit.",
+    "ref": "HEAD-TRAIN-PARITY",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "HEAD-TRAIN-PARITY"
+   },
+   {
+    "id": "STATE-ORDER",
+    "title": "Small fallback ordering",
+    "lane": "CPU",
+    "needs": [
+     "STATE-DECIDE"
+    ],
+    "priority": 7,
+    "effective": 7,
+    "level": 12,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Evaluate multiple invented candidate queues with ties, restore, stale model IDs and atomic update failure using the stored fixture. Separate synthetic ordering from desktop parity.",
+    "ref": "STATE-ORDER",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "STATE-ORDER"
    }
   ],
-  "ready": [],
+  "ready": [
+   "SM233-EXTRA",
+   "SM234-STOCK",
+   "SM234-MIX",
+   "SM234-MID",
+   "SM235-LIGHT"
+  ],
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "review-backlog"
+   "unclaimed:SM233-EXTRA"
   ],
   "reviews": [],
   "milestones": [
@@ -1382,21 +1656,23 @@
      "W01-PATH",
      "W01-ELIGIBLE",
      "W01-OBSERVED",
+     "W01-POINTS",
      "W01-DECIDE",
      "W01-MATCH",
      "W01-LAUNCHER"
     ],
-    "state": "failed",
+    "state": "claimed",
     "priority": 14,
     "effective": 14,
-    "reason": "Queue job ended without a clean exit",
+    "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
-    "lane": "GPU",
-    "ticket": "002695",
-    "focus": "W01-ELIGIBLE",
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W01-POINTS",
     "deliverables": [
      "W01-ELIGIBLE",
+     "W01-POINTS",
      "W01-DECIDE"
     ],
     "completed": 10,
@@ -1458,6 +1734,150 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-17T17:10:50+00:00"
+   },
+   {
+    "id": "SM233",
+    "title": "Tiny grade retention",
+    "action": "Does retaining 20% grade weight on the last pass recover conditional grade quality without hurting live recall?",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "SM233-EXTRA",
+     "SM233-REVIEW"
+    ],
+    "state": "ready",
+    "priority": 15,
+    "effective": 15,
+    "reason": "",
+    "needs": [],
+    "level": 0,
+    "lane": "GPU",
+    "ticket": null,
+    "focus": "SM233-EXTRA",
+    "deliverables": [
+     "SM233-REVIEW"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SM234",
+    "title": "Small live grade weighting",
+    "action": "Can the full-pass Tiny treatment improve live Small against a fresh matched control while preserving grade accuracy?",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Labels only Small (SM205)",
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "SM234-STOCK",
+     "SM234-MIX",
+     "SM234-MID",
+     "SM234-REVIEW"
+    ],
+    "state": "ready",
+    "priority": 18,
+    "effective": 16,
+    "reason": "",
+    "needs": [],
+    "level": 0,
+    "lane": "GPU",
+    "ticket": null,
+    "focus": "SM234-MID",
+    "deliverables": [
+     "SM234-REVIEW"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SM235",
+    "title": "Tiny live loss sensitivity",
+    "action": "Does K=0.1 improve recall by at least 0.05% inside both grade limits?",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "SM235-LIGHT",
+     "SM235-REVIEW"
+    ],
+    "state": "ready",
+    "priority": 19,
+    "effective": 19,
+    "reason": "",
+    "needs": [],
+    "level": 0,
+    "lane": "GPU",
+    "ticket": null,
+    "focus": "SM235-LIGHT",
+    "deliverables": [
+     "SM235-REVIEW"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "TIME-PEAK",
+    "title": "Answer-time loader memory",
+    "action": "Measure retained bytes for verified reads and ordinary reads on increasing synthetic tables and one isolated worker. Verify identical masks, priors, labels and release of the payload after return. Stop before real data.",
+    "goal": "Data quality",
+    "sizes": [],
+    "models": [],
+    "members": [
+     "TIME-PEAK"
+    ],
+    "state": "waiting",
+    "priority": 8,
+    "effective": 8,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TIME-PEAK",
+    "deliverables": [
+     "TIME-PEAK"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "T24-SNAPSHOT-REPLAY",
+    "title": "Tiny snapshot replay cost",
+    "action": "Determine whether incremental snapshots can save bytes after accounting for reconstruction and fallback. Require round-trip evidence on invented records.",
+    "goal": "Size reduction",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Recall-weighted Tiny (SM217)"
+    ],
+    "members": [
+     "T24-SNAPSHOT-REPLAY"
+    ],
+    "state": "waiting",
+    "priority": 9,
+    "effective": 9,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "T24-SNAPSHOT-REPLAY",
+    "deliverables": [
+     "T24-SNAPSHOT-REPLAY"
+    ],
+    "completed": 0
    },
    {
     "id": "SM232",
@@ -1725,6 +2145,38 @@
     "outcome": "Read-only native vectors and cold cases matched. No matching training inputs or fit yet."
    },
    {
+    "id": "STATE-ORDER",
+    "title": "Small fallback ordering",
+    "action": "Evaluate multiple invented candidate queues with ties, restore, stale model IDs and atomic update failure using the stored fixture. Separate synthetic ordering from desktop parity.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Prior Small (SM113)",
+     "Live Small (SM205)"
+    ],
+    "members": [
+     "STATE-ORDER"
+    ],
+    "state": "waiting",
+    "priority": 7,
+    "effective": 7,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SM230-STATE"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "STATE-ORDER",
+    "deliverables": [
+     "STATE-ORDER"
+    ],
+    "completed": 0
+   },
+   {
     "id": "W05",
     "title": "Which Tiny kernels fit full updates?",
     "action": "Identify the first unsupported shape or memory constraint for exact alternatives on 25 saved training layouts. No device tests.",
@@ -1761,17 +2213,85 @@
     "assigned_at": "2026-12-17T16:28:56+00:00",
     "ended_at": "2026-12-17T16:30:56+00:00",
     "outcome": "Keep the current Tiny kernels. Long sequences exceed archived tests in 146 of 413 calls. Ordered indexing would add up to 12.27 MiB in the saved layouts. Speed remains unmeasured."
+   },
+   {
+    "id": "HEAD-TRAIN-PARITY",
+    "title": "Small training state parity",
+    "action": "Compare a training-side extractor with all five shifts from the saved synthetic native fixture, 108 vectors and 82 missing states. Verify cold starts, prefix independence, cadence and restore. Decide whether a matched design is feasible. No fit.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Small scheduling (SM230)"
+    ],
+    "members": [
+     "HEAD-TRAIN-PARITY"
+    ],
+    "state": "waiting",
+    "priority": 5,
+    "effective": 5,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SM230-HEAD"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "HEAD-TRAIN-PARITY",
+    "deliverables": [
+     "HEAD-TRAIN-PARITY"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "W05-LONG",
+    "title": "Long Tiny recurrence gradients",
+    "action": "Build CPU reference cases from saved shape boundaries through 65,516 positions. Compare tiled and direct backward order, padding, skips and retained indices. Identify the first unsupported recurrence case. No device or timing study.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny timing (SM228)"
+    ],
+    "members": [
+     "W05-LONG"
+    ],
+    "state": "waiting",
+    "priority": 6,
+    "effective": 6,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W05"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W05-LONG",
+    "deliverables": [
+     "W05-LONG"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
-   "gpu_minutes": 0,
+   "gpu_minutes": 2363,
    "target_minutes": 1440,
-   "refill_minutes": 1800,
-   "shortfall_minutes": 1440,
-   "gpu_jobs": [],
-   "cpu_milestones": 0,
+   "refill_minutes": 2114,
+   "shortfall_minutes": 0,
+   "gpu_jobs": [
+    "SM233-EXTRA",
+    "SM234-STOCK",
+    "SM234-MIX",
+    "SM234-MID",
+    "SM235-LIGHT"
+   ],
+   "cpu_milestones": 5,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "off"
   }
  },
