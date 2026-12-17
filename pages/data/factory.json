@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T18:54:15+01:00",
+ "generated_at": "2026-12-17T18:54:51+01:00",
  "updated": "2026-12-17 18:54",
- "material": "f7e8c5d4bac0613c",
+ "material": "986f7b856976bfb6",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -91,12 +91,11 @@
     "effective": 15,
     "level": 0,
     "minutes": 65,
-    "state": "waiting",
-    "reason": "GPU already reserved",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Train from the filtered mixed endpoint with K=0.2 on the same 5,500 visits. Keep the saved K=0 control and check 2,750 steps.",
     "ref": "SM233",
-    "wait_for": "lane",
     "path_minutes": 90,
     "automatic": true,
     "milestone": "SM233"
@@ -110,12 +109,11 @@
     "effective": 16,
     "level": 0,
     "minutes": 840,
-    "state": "waiting",
-    "reason": "GPU already reserved",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
     "ref": "SM234",
-    "wait_for": "lane",
     "path_minutes": 865,
     "automatic": true,
     "milestone": "SM234"
@@ -129,12 +127,11 @@
     "effective": 16,
     "level": 0,
     "minutes": 840,
-    "state": "waiting",
-    "reason": "GPU already reserved",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
     "ref": "SM234",
-    "wait_for": "lane",
     "path_minutes": 865,
     "automatic": true,
     "milestone": "SM234"
@@ -148,12 +145,11 @@
     "effective": 16,
     "level": 0,
     "minutes": 840,
-    "state": "waiting",
-    "reason": "GPU already reserved",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
     "ref": "SM234",
-    "wait_for": "lane",
     "path_minutes": 865,
     "automatic": true,
     "milestone": "SM234"
@@ -167,12 +163,11 @@
     "effective": 19,
     "level": 0,
     "minutes": 380,
-    "state": "waiting",
-    "reason": "GPU already reserved",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure.",
     "ref": "SM235",
-    "wait_for": "lane",
     "path_minutes": 405,
     "automatic": true,
     "milestone": "SM235"
@@ -1344,14 +1339,14 @@
     "effective": 2,
     "level": 9,
     "minutes": 9,
-    "state": "running",
+    "state": "done",
     "reason": "",
     "ticket": "002699",
     "action": "Use the reviewed semantic probes once under the original Tiny coverage limit. Require exact agreement on masks, steps, gradients, carry states and final weights. Stop on mismatch or at 510 seconds. Preserve earlier failures.",
     "ref": null,
     "path_minutes": 9,
     "started_at": "2026-12-17T17:53:41+00:00",
-    "eta_at": "2026-12-17T17:58:41+00:00",
+    "ended_at": "2026-12-17T17:54:28+00:00",
     "milestone": "W01"
    },
    {
@@ -1451,12 +1446,14 @@
     "effective": 22,
     "level": 10,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "held",
+    "reason": "Counted device timing requires approval after runner qualification.",
     "ticket": null,
     "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
     "ref": null,
-    "wait_for": "dependencies",
+    "user_action": "Approve a counted Tiny speed round with the qualified runner.",
+    "owner": "Jonathan",
+    "resume_when": "Approve a counted Tiny speed round with the qualified runner.",
     "path_minutes": 30,
     "milestone": "W01"
    },
@@ -1543,6 +1540,9 @@
     "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs.",
     "ref": null,
     "wait_for": "dependencies",
+    "blocked_by": [
+     "W01-DEVICE"
+    ],
     "path_minutes": 20,
     "milestone": "W01"
    },
@@ -1608,10 +1608,17 @@
     "milestone": "STATE-ORDER"
    }
   ],
-  "ready": [],
+  "ready": [
+   "SM233-EXTRA",
+   "SM234-STOCK",
+   "SM234-MIX",
+   "SM234-MID",
+   "SM235-LIGHT"
+  ],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "unclaimed:SM233-EXTRA"
   ],
   "reviews": [],
   "milestones": [
@@ -1676,21 +1683,21 @@
      "W01-MATCH",
      "W01-LAUNCHER"
     ],
-    "state": "running",
-    "priority": 2,
-    "effective": 2,
-    "reason": "",
+    "state": "failed",
+    "priority": 14,
+    "effective": 14,
+    "reason": "Queue job ended without a clean exit",
     "needs": [],
     "level": 0,
     "lane": "GPU",
-    "ticket": "002699",
-    "focus": "W01-SEMANTIC",
+    "ticket": "002695",
+    "focus": "W01-ELIGIBLE",
     "deliverables": [
      "W01-ELIGIBLE",
      "W01-OBSERVED",
      "W01-DECIDE"
     ],
-    "completed": 11,
+    "completed": 12,
     "assigned_at": "2026-12-17T13:13:38+00:00"
    },
    {
@@ -1765,11 +1772,10 @@
      "SM233-EXTRA",
      "SM233-REVIEW"
     ],
-    "state": "waiting",
+    "state": "ready",
     "priority": 15,
     "effective": 15,
-    "reason": "GPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "GPU",
@@ -1798,11 +1804,10 @@
      "SM234-MID",
      "SM234-REVIEW"
     ],
-    "state": "waiting",
+    "state": "ready",
     "priority": 18,
     "effective": 16,
-    "reason": "GPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "GPU",
@@ -1828,11 +1833,10 @@
      "SM235-LIGHT",
      "SM235-REVIEW"
     ],
-    "state": "waiting",
+    "state": "ready",
     "priority": 19,
     "effective": 19,
-    "reason": "GPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "GPU",
@@ -2357,7 +2361,7 @@
      "size": 300004,
      "speed": 11588,
      "delivery": 107821,
-     "unassigned": 0
+     "unassigned": 47
     }
    },
    {
@@ -2369,7 +2373,7 @@
      "size": 17,
      "speed": 75,
      "delivery": 0,
-     "unassigned": 0
+     "unassigned": 47
     }
    },
    {
@@ -2393,7 +2397,7 @@
      "size": 74212,
      "speed": 11588,
      "delivery": 67655,
-     "unassigned": 0
+     "unassigned": 47
     }
    }
   ]
