@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-17T00:58:04+01:00",
- "updated": "2026-12-17 00:58",
- "material": "7e6d1f487bca95e5",
- "summary": "running 002660",
+ "generated_at": "2026-12-17T02:50:00+01:00",
+ "updated": "2026-12-17 02:50",
+ "material": "415c2995aaea9051",
+ "summary": "idle, finished 002660",
  "roadmap": {
   "reviewed": "2026-12-14",
   "weekly": "Thursday 17 December · Assess scheduling stability and Ascending R for the late-afternoon recommendation. Check idle refresh at 80% and 82% on finalized Small scores. Require a separate clock and rank check for session-aware Big (SM188).",
@@ -43,7 +43,7 @@
     "start": "2026-11-20",
     "end": "2026-12-17",
     "seconds": {
-     "accuracy": 1218192,
+     "accuracy": 1229007,
      "size": 300004,
      "speed": 11537,
      "delivery": 107821,
@@ -55,7 +55,7 @@
     "start": "2026-12-14",
     "end": "2026-12-17",
     "seconds": {
-     "accuracy": 93555,
+     "accuracy": 104370,
      "size": 17,
      "speed": 24,
      "delivery": 0,
@@ -79,7 +79,7 @@
     "start": "2026-12-01",
     "end": "2026-12-17",
     "seconds": {
-     "accuracy": 829386,
+     "accuracy": 840201,
      "size": 74212,
      "speed": 11537,
      "delivery": 67655,
@@ -837,23 +837,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Matched six-bit Small scheduling (SM231). One overnight public comparison, up to 723 histories.",
-   "id": "SM231, ticket 002660",
-   "kind": "gpu-score",
-   "decides": "Compare the same six-bit state format across both Small generations. Check accuracy, calibration, ranking and eligibility on the public cohort before Thursday’s recommendation.",
-   "why": "",
-   "job": "Matched six-bit Small scheduling (SM231): standard public cohort, matched F6 and Ascending R",
-   "linked": true,
-   "track": "accuracy",
-   "ticket": "002660-sm231",
-   "started": "23:49",
-   "elapsed": "1:08",
-   "progress": null,
-   "eta": "~05:49"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -1024,6 +1008,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002660-sm231",
+   "id": "SM231",
+   "what": "Matched six-bit Small scheduling (SM231): standard public cohort, matched F6 and Ascending R",
+   "outcome": "",
+   "ended": "02:49",
+   "date": "12-17",
+   "exit": 0,
+   "ran": "3:00:15"
+  },
+  {
    "ticket": "002659-sm230",
    "id": "SM230",
    "what": "Small scheduling at the answer boundary (SM230): public paired forecasts and Ascending R on fixed pools",
@@ -1072,16 +1066,6 @@
    "date": "12-16",
    "exit": 0,
    "ran": "0:09:55"
-  },
-  {
-   "ticket": "002654-sm226",
-   "id": "SM226",
-   "what": "Filtered Tiny recipe comparison (SM226): scoring mixx at w8+lr2.16.4q8x8 (session inputs) on the 732 set with dump, pass 1, cap 0.8",
-   "outcome": "",
-   "ended": "14:15",
-   "date": "12-16",
-   "exit": 0,
-   "ran": "0:13:37"
   }
  ],
  "plan": [
@@ -1093,11 +1077,12 @@
    "what": "Matched six-bit Small scheduling (SM231). One overnight public comparison, up to 723 histories.",
    "when": "16–17 December · maximum eight GPU hours",
    "decides": "Compare the same six-bit state format across both Small generations. Check accuracy, calibration, ranking and eligibility on the public cohort before Thursday’s recommendation.",
-   "state": "running",
+   "state": "done",
+   "ended": "02:49",
+   "exit": 0,
    "started": "23:49",
-   "ticket": "002660-sm231",
    "started_at": "2026-12-16T23:49:20+01:00",
-   "ends_at": "2026-12-17T05:49:20+01:00"
+   "ended_at": "2026-12-17T02:49:35+01:00"
   },
   {
    "id": "ISSUE40",
