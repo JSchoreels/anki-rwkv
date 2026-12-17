@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T17:36:31+01:00",
- "updated": "2026-12-17 17:36",
- "material": "b0bf1f39c51083f0",
+ "generated_at": "2026-12-17T17:41:37+01:00",
+ "updated": "2026-12-17 17:41",
+ "material": "f7fe241465d67317",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -536,7 +536,7 @@
    },
    {
     "id": "BIG-BINARY",
-    "title": "Build the isolated native harness",
+    "title": "Compile the isolated Big library tests",
     "lane": "CPU",
     "needs": [
      "BIG-BUILD"
@@ -545,11 +545,12 @@
     "effective": 5,
     "level": 5,
     "minutes": 60,
-    "state": "held",
-    "reason": "Requires available build dependencies, approved isolated harness scope and a free heavy CPU lane.",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
-    "action": "Prepare the pinned test executable outside the app, check the selected engine, payload, rollover and trace capability. No user collection.",
+    "action": "Use the verified build 126 source, locked offline dependencies, Rust 1.99 and protobuf 31.1 under a heavy CPU claim. Check the Big selection and test artifact only. No execution, replay or adapter.",
     "ref": null,
+    "assigned_at": "2026-12-17T16:39:48+00:00",
     "milestone": "SM188-IDLE"
    },
    {
@@ -834,9 +835,6 @@
     "ticket": null,
     "action": "Capture independent row identities, effective targets and exact score bits on the browser and reviewer paths in an isolated test harness. Reject a missing or stale trace. No profile access.",
     "ref": null,
-    "blocked_by": [
-     "BIG-BINARY"
-    ],
     "milestone": "SM188-IDLE"
    },
    {
@@ -916,7 +914,7 @@
     "action": "Run one fabricated cold and restored input through both native surfaces. Verify full trace coverage before the clock sweep.",
     "ref": null,
     "blocked_by": [
-     "BIG-BINARY"
+     "BIG-ADAPTER"
     ],
     "milestone": "SM188-IDLE"
    },
@@ -993,7 +991,7 @@
     "action": "Compare browser and reviewer rankings with fixed and dynamic targets, restored state and isolated clocks through ten minutes.",
     "ref": null,
     "blocked_by": [
-     "BIG-BINARY"
+     "BIG-ADAPTER"
     ],
     "milestone": "SM188-IDLE"
    },
@@ -1095,7 +1093,7 @@
     "ref": null,
     "wait_for": "dependencies",
     "blocked_by": [
-     "BIG-BINARY"
+     "BIG-ADAPTER"
     ],
     "milestone": "SM188-IDLE"
    },
@@ -1167,9 +1165,7 @@
    }
   ],
   "ready": [],
-  "alerts": [
-   "review-backlog"
-  ],
+  "alerts": [],
   "reviews": [],
   "milestones": [
    {
@@ -1535,10 +1531,10 @@
      "BIG-ENGINE",
      "BIG-DECIDE"
     ],
-    "state": "held",
+    "state": "claimed",
     "priority": 5,
     "effective": 5,
-    "reason": "Requires available build dependencies, approved isolated harness scope and a free heavy CPU lane.",
+    "reason": "Taken by Factory Log",
     "needs": [
      "DUE-STABLE"
     ],
