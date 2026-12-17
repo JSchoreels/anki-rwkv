@@ -143,6 +143,13 @@ def main():
         pass
     line, code = verdict()
     print(line, flush=True)
+    if __package__:
+        from .factory_tasks import audit_flag
+    else:
+        from factory_tasks import audit_flag
+    graph = audit_flag()
+    if graph:
+        print("ATTENTION: " + graph, flush=True)
     for attention in waiting_items():
         print(attention, flush=True)
     return code

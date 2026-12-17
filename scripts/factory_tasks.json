@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "SM231",
+      "title": "Matched six-bit Small",
+      "priority": 10,
+      "lane": "GPU",
+      "needs": [],
+      "minutes": 480,
+      "action": "Closed public comparison of live and last-answer accuracy.",
+      "ticket": "002660-sm231"
+    },
+    {
+      "id": "SM232-TRAIN",
+      "title": "Causal Small training",
+      "priority": 1,
+      "lane": "GPU",
+      "needs": [
+        "SM231"
+      ],
+      "minutes": 120,
+      "action": "Run the four registered arms on the same 400 public histories. Require a separate receipt review.",
+      "ticket": "002663-sm232",
+      "ref": "SM232"
+    },
+    {
+      "id": "SM232-CONTROLS",
+      "title": "Paired scorer controls",
+      "priority": 2,
+      "lane": "CPU",
+      "needs": [
+        "SM231"
+      ],
+      "minutes": 60,
+      "action": "Prepare the paired scorer and test as-of clocks, true updates and frozen validation keys. Save the preflight evidence.",
+      "ref": "SM232"
+    },
+    {
+      "id": "SM232-CHECK",
+      "title": "Training receipt review",
+      "priority": 1,
+      "lane": "CPU",
+      "needs": [
+        "SM232-TRAIN"
+      ],
+      "minutes": 25,
+      "action": "Verify all four training receipts, filtered inputs, masks, order and exposure before allowing scoring.",
+      "ref": "SM232"
+    },
+    {
+      "id": "SM232-SCORE",
+      "title": "Causal Small scoring",
+      "priority": 1,
+      "lane": "GPU",
+      "needs": [
+        "SM232-CHECK",
+        "SM232-CONTROLS"
+      ],
+      "minutes": 120,
+      "action": "After the registered checks, score 128 held-out histories through the existing queue. One 120-minute cap.",
+      "ref": "SM232"
+    },
+    {
+      "id": "SM232-RESULT",
+      "title": "Paired accuracy verdict",
+      "priority": 1,
+      "lane": "CPU",
+      "needs": [
+        "SM232-SCORE"
+      ],
+      "minutes": 40,
+      "action": "Check matched outputs and report paired accuracy, calibration, ranking and due-count movement. Reassess the backlog.",
+      "ref": "SM232"
+    },
+    {
+      "id": "DUE-STABLE",
+      "title": "Stable due counts",
+      "priority": 4,
+      "lane": "CPU",
+      "needs": [
+        "SM231"
+      ],
+      "minutes": 10,
+      "action": "Compare frozen rank, moving rank, cache and hysteresis on the saved public card pools.",
+      "done": "Stable due counts aggregate report, December 17"
+    },
+    {
+      "id": "IDLE-REVIEW",
+      "title": "Scheduling readiness",
+      "priority": 3,
+      "lane": "CPU",
+      "needs": [
+        "DUE-STABLE"
+      ],
+      "minutes": 30,
+      "action": "Assess the Thursday release constraints by model, including Big clock and rank coverage. Give the recommendation independently of training. No release."
+    },
+    {
+      "id": "W01-CARRY",
+      "title": "Tiny index layout",
+      "priority": 20,
+      "lane": "CPU",
+      "needs": [],
+      "minutes": 15,
+      "action": "Trace retained index storage and dispatch using saved training layouts.",
+      "done": "Tiny carried index dispatch, December 17"
+    },
+    {
+      "id": "W01-BOUNDS",
+      "title": "Tiny memory bounds",
+      "priority": 20,
+      "lane": "CPU",
+      "needs": [
+        "W01-CARRY"
+      ],
+      "minutes": 30,
+      "action": "Use saved layouts to derive when shared indices offset retained padding. Validate the predicted sign and byte differences on all 25 layouts. No device run."
+    },
+    {
+      "id": "W01-SELECT",
+      "title": "Tiny index selection",
+      "priority": 22,
+      "lane": "CPU",
+      "needs": [
+        "W01-BOUNDS"
+      ],
+      "minutes": 40,
+      "action": "Build an isolated CPU selector using only shape metadata. Check all synthetic partitions, fallback choices and exact restoration. Keep the trainer unchanged."
+    },
+    {
+      "id": "SM176",
+      "title": "January data feasibility",
+      "priority": 30,
+      "lane": "CPU",
+      "needs": [],
+      "minutes": 30,
+      "action": "Reassess donation-only feasibility once authorized data and counts are available.",
+      "hold": "January data and permission review",
+      "ref": "SM176"
+    },
+    {
+      "id": "DX01",
+      "title": "Review log export",
+      "priority": 40,
+      "lane": "CPU",
+      "needs": [],
+      "minutes": 30,
+      "action": "Resolve the review and memory requirements for the first export tier.",
+      "hold": "Consent review and memory limit",
+      "ref": "DX01"
+    },
+    {
+      "id": "DX03",
+      "title": "Content filters",
+      "priority": 50,
+      "lane": "CPU",
+      "needs": [
+        "DX01"
+      ],
+      "minutes": 30,
+      "action": "Check the content-filter evaluation requirements after the first export tier.",
+      "hold": "Labelled sample and permission required",
+      "ref": "DX03"
+    }
+  ]
+}

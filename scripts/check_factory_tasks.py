@@ -1,0 +1,176 @@
+"""Exercise the production scheduler with isolated databases and a synthetic queue."""
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from datetime import datetime, timedelta, timezone
+from graphlib import CycleError
+import json
+from pathlib import Path
+import sqlite3
+from tempfile import TemporaryDirectory
+import unittest
+
+from factory_tasks import init, transact
+
+
+def task(name, priority=10, deps=(), lane="CPU", **kwargs):
+    return dict(id=name, title=name, needs=list(deps), priority=priority, action="Check "+name,
+                lane=lane, minutes=10, **kwargs)
+
+
+class FactoryTest(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.db = Path(temp.name)/"test.sqlite"
+        self.path = self.db.with_suffix(".json")
+        self.env = dict(now=datetime.now(timezone.utc), paused=False, live={}, history={},
+                        windows=[], gpu_busy=False)
+        self.ticket = "008001-test"
+        self.job = dict(created=self.env["now"].isoformat(), claims=["gpu"], state="running",
+                        command="private", owner="private",purpose="private")
+        init(self.db)
+
+    def plan(self, *rows):
+        self.path.write_text(json.dumps(dict(version=1, tasks=rows)),encoding="utf-8")
+
+    def op(self, op="view", *args):
+        return transact(op,*args, db=self.db,source=self.path,clock=lambda:self.env)
+
+    def test_graph_integrity(self):
+        for rows in ([task("AA")]*2,[task("AA", deps=["XX"])],
+                     [task("AA",deps=["AA"])],[task("AA",deps=["BB"]),task("BB",deps=["AA"])],
+                     [task("AA",lane="unknown")],[task("AA",priority=0)]):
+            self.plan(*rows)
+            with self.assertRaises((ValueError,CycleError)):
+                self.op("take")
+
+    def test_priority_and_parallel_independent_fallback(self):
+        self.plan(task("AA",20),task("BB",5),task("CC",1,["AA"],lane="GPU"),
+                  task("DD",1,hold="Approval"),task("EE",1,["DD"]))
+        self.assertEqual(self.op()["ready"],["AA","BB"])
+        take = self.op("take")
+        self.assertEqual(take["claim"],"AA")
+        result = self.op("finish","AA",take["token"],"receipt one")
+        self.assertEqual(result["claim"],"CC")
+        self.assertEqual(result["next"],"BB")
+        self.assertIn("unclaimed:BB",result["alerts"])
+        self.assertEqual(self.op("take")["claim"],"BB")
+
+    def test_hard_blocker_does_not_inherit_priority(self):
+        self.plan(task("AA",20),task("BB",5),task("CC",1,["AA","DD"]),task("DD",hold="Permission"))
+        self.assertEqual(self.op()["ready"],["BB","AA"])
+
+    def test_deterministic_critical_path(self):
+        self.plan(task("BB"),task("AA"),task("CC",deps=["BB"]),task("DD"))
+        self.assertEqual(self.op()["ready"],["BB","AA","DD"])
+
+    def test_diamond_and_block(self):
+        self.plan(task("AA"),task("BB"),task("CC",1,["AA","BB"]),task("DD"))
+        r = self.op("take")
+        s = self.op("block","AA",r["token"],"private blocker")
+        self.assertEqual(s["claim"],"BB")
+        self.assertNotIn("private",json.dumps(self.op()))
+        t = self.op("finish","BB",s["token"],"private evidence")
+        self.assertEqual(t["claim"],"DD")
+        self.op("finish","DD",t["token"],"proof")
+        w = self.op("resume","AA",None,"resolved")
+        self.assertEqual(w["claim"],"AA")
+        with self.assertRaises(ValueError):
+            self.op("finish","AA",r["token"],"old response")
+        self.assertEqual(self.op("finish","AA",w["token"],"proof")["claim"],"CC")
+
+    def test_contending_workers_and_restart(self):
+        self.plan(task("AA"),task("BB"))
+        with ThreadPoolExecutor(8) as pool:
+            claims = list(pool.map(lambda _:self.op("take").get("claim"),range(12)))
+        self.assertEqual(claims.count("AA"),1)
+        self.assertEqual(claims.count(None),11)
+        init(self.db)
+        self.assertEqual(self.op("audit")["taken"],["AA=claimed"])
+        self.assertFalse(self.op()["ready"])
+
+    def test_stale_reservation_never_relaunched(self):
+        self.plan(task("AA"),task("BB"))
+        r = self.op("take")
+        self.env["now"] += timedelta(minutes=11)
+        self.assertIn("stale:AA",self.op("audit")["alerts"])
+        self.assertNotIn("claim",self.op("take"))
+        with self.assertRaises(ValueError):
+            self.op("finish","AA",r["token"],"expired")
+        self.op("renew","AA",r["token"],"verified unfinished work")
+        self.assertEqual(self.op("audit")["taken"],["AA=claimed"])
+
+    def test_external_queue_and_drift(self):
+        self.plan(task("AA",lane="GPU"),task("BB"))
+        self.env["live"][self.ticket] = self.job
+        self.env["planned"] = {"AA","CC"}
+        report = self.op("audit")
+        self.assertEqual(report["alerts"],["missing-plan","unclaimed:BB","unlinked-gpu"])
+        self.assertEqual(report["next"],"BB")
+
+    def test_bound_receipt_and_privacy(self):
+        self.plan(task("AA",lane="GPU"),task("BB",deps=["AA"]))
+        r = self.op("take")
+        with self.assertRaises(ValueError):
+            self.op("finish","AA",r["token"],"fake")
+        with self.assertRaises(ValueError):
+            self.op("attach","AA",r["token"],self.ticket)
+        self.env["live"][self.ticket] = self.job
+        self.op("attach","AA",r["token"],self.ticket)
+        view = json.dumps(self.op())
+        self.assertNotIn("private",view)
+        self.assertNotIn(r["token"],view)
+        self.assertEqual(self.op("audit")["taken"],["AA=running"])
+        self.env["live"].clear()
+        self.assertIn("stale:AA",self.op()["alerts"])
+        self.env["history"][self.ticket] = dict(self.job,state="finished",exit_code=1)
+        self.assertFalse(self.op()["ready"])
+        self.assertIn("failed:AA",self.op()["alerts"])
+        self.env["history"][self.ticket]["exit_code"] = 0
+        self.assertEqual(self.op()["ready"],["BB"])
+
+    def test_pause_quiet_windows_and_gpu_claim(self):
+        self.plan(task("AA",1,lane="GPU"),task("BB",4))
+        self.env["paused"] = True
+        self.assertNotIn("claim",self.op("take"))
+        self.env["paused"] = False
+        self.env["gpu_busy"] = True
+        self.assertEqual(self.op()["ready"],["BB"])
+        self.env["gpu_busy"] = False
+        local = self.env["now"].astimezone().replace(tzinfo=None)
+        self.env["windows"] = [(local+timedelta(minutes=5),local+timedelta(minutes=20),"all")]
+        self.assertFalse(self.op()["ready"])
+        self.env["windows"][0] = (*self.env["windows"][0][:2],"timing")
+        self.assertEqual(self.op()["ready"],["AA","BB"])
+
+    def test_running_gpu_does_not_hide_exhausted_cpu_backlog(self):
+        self.plan(task("AA", lane="GPU", ticket=self.ticket), task("BB",deps=["AA"]))
+        self.env["live"][self.ticket] = self.job
+        self.assertIn("review-backlog", self.op("audit")["alerts"])
+        self.assertEqual(self.op("audit")["taken"], ["AA=running"])
+        self.env["now"] += timedelta(minutes=5)
+        self.assertIn("stale:AA",self.op("audit")["alerts"])
+
+    def test_invalid_graph_audit_survives_validation_failure(self):
+        self.plan(task("AA",deps=["MISSING"]))
+        with self.assertRaises(ValueError):
+            self.op("audit")
+        with closing(sqlite3.connect(self.db)) as con:
+            self.assertEqual(con.execute("select op from events").fetchone()[0],"invalid")
+
+    def test_failed_write_rolls_back_and_audit_persists(self):
+        self.plan(task("AA"),task("BB",deps=["AA"]))
+        r = self.op("take")
+        with self.assertRaises(ValueError):
+            self.op("finish","AA",r["token"],"")
+        for _ in range(2):
+            self.assertEqual(self.op("audit")["taken"],["AA=claimed"])
+        with closing(sqlite3.connect(self.db)) as con:
+            self.assertEqual(con.execute("select count(*) from events where op='audit'").fetchone()[0],2)
+        self.plan(task("AA",lane="GPU"))
+        with self.assertRaises(ValueError):
+            self.op("take")
+
+
+if __name__=="__main__":
+    unittest.main()

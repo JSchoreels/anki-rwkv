@@ -16,11 +16,32 @@ const { isRecent, resultWindow, isOpenItem, isPastPlan, parseSnapshot, rankModel
   await vite.ssrLoadModule('/src/data.ts');
 const { Dashboard } = await vite.ssrLoadModule('/src/Page.tsx');
 const { overview } = await vite.ssrLoadModule('/src/OverviewPanels.tsx');
+const { layout } = await vite.ssrLoadModule('/src/JobGraph.tsx');
 const { archive } = await vite.ssrLoadModule('/src/ArchivePanels.tsx');
 const { Filters, Tag, Text } = await vite.ssrLoadModule('/src/ui.tsx');
 const { checkpointStatus, ForkStatus, forkStatus } = await vite.ssrLoadModule('/src/ForkStatus.tsx');
 const snapshot = parseSnapshot(readFileSync('../pages/data/factory.json', 'utf8'), entity => entity);
 const render = (page, data = snapshot) => renderToStaticMarkup(createElement(Dashboard, { page, data }));
+
+test('job graph renders a diamond with a ready task and the complete dependency menu', () => {
+  const task = (id, level, needs, state) => ({
+    id, level, needs, state, title: 'Test ' + id, action: 'Inspect <proof>',
+    lane: 'CPU', priority: 2, effective: 1, minutes: 5, ticket: null, reason: '',
+  });
+  const nodes = [task('ROOT',0,[],'done'), task('LEFT',1,['ROOT'],'ready'),
+    task('RIGHT',1,['ROOT'],'held'), task('END',2,['LEFT','RIGHT'],'waiting')];
+  const graph = {version:1, nodes, ready:['LEFT'], alerts:['unclaimed:LEFT'], paused:false};
+  const html = render(overview, {...snapshot,graph});
+  assert.match(html, /href="#jobs"/);
+  assert.equal((html.match(/class="job-node/g) ?? []).length, 4);
+  assert.equal((html.match(/class="job-edge/g) ?? []).length, 4);
+  assert.match(html, /Available, awaiting pickup/);
+  assert.match(html, /Inspect &lt;proof&gt;/);
+  assert.equal(layout(nodes).height, 2);
+  assert.equal(layout(nodes).width, 3);
+  assert.doesNotMatch(render(overview,{...snapshot,graph:undefined}), /href="#jobs"/);
+  assert.match(render(overview,{...snapshot,graph:{...graph,nodes:[]}}), /Dependency data is unavailable/);
+});
 
 test('session and rapid-rating results link to the published charts on both pages', () => {
   const charts = readFileSync('../docs/data-quality/index.html', 'utf8');

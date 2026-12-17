@@ -28,6 +28,11 @@ import re
 import subprocess
 import sys
 
+if __package__:
+    from .factory_tasks import public_graph
+else:
+    from factory_tasks import public_graph
+
 EPOCH_TICKET = re.compile(r"epoch \d+/\d+")  # training tickets that run one epoch of several
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -414,7 +419,9 @@ def build(previous):
 
     results = new_result_rows(curated, previous) + curated["results"]
     charts = now_charts(curated)
+    graph = public_graph()
     material_src = {
+        "graph": graph,
         "roadmap": strategy,
         "charts": [(c.get("title"), c["points"]) for c in charts],
         "running": [(t["ticket"], "running") for t in running], "waiting": [(t["ticket"], "waiting") for t in waiting],
@@ -431,6 +438,8 @@ def build(previous):
 
     if any(w["seconds"]["unassigned"] for w in strategy["windows"]):
         sync.append("GPU time is unassigned. Check the roadmap owner lists against the queue ledger.")
+    if "graph-unavailable" in graph["alerts"] or "missing-plan" in graph["alerts"]:
+        sync.append("Job graph needs review. Run scripts/factory_tasks.py audit from the main checkout.")
     parts = [f"running {t['ticket'][:6]}" for t in running] or ["idle"]
     auto = [r for r in results if r.get("auto")]
     if auto:
@@ -441,6 +450,7 @@ def build(previous):
     return {
         "generated_at": stamp.isoformat(timespec="seconds"), "updated": stamp.strftime("%Y-%m-%d %H:%M"),
         "material": material, "summary": ", ".join(parts),
+        "graph": graph,
         "roadmap": strategy, "leaders": curated["leaders"],
         "headline": curated.get("headline", []), "family": curated.get("family"), "now": now_rows, "charts": charts, "waiting": waiting_rows,
         "recent": recent, "plan": plan, "gpu_break": curated.get("gpu_break"), "backlog": curated["backlog"], "results": results,

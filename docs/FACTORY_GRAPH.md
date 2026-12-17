@@ -1,0 +1,36 @@
+# Factory job graph
+
+[Job graph](https://jschoreels.github.io/anki-rwkv/factory.html#jobs) shows the work registered in the [task plan](../scripts/factory_tasks.json). Use the backlog for longer-term ideas. Every backlog item marked next needs a graph task with the same ID or an explicit ref. Split training, receipt checks, scoring and interpretation when they have separate dependencies or stop conditions.
+
+## Scheduling
+
+Factory Log is the sole executor. The [scheduler](../scripts/factory_dag.py) validates unique task IDs and exact queue bindings, rejects missing prerequisites and cycles, then walks the topological order. Each task requires every parent. A held or failed branch cannot elevate the priority of its prerequisites. A reverse pass passes the most urgent viable downstream priority to its prerequisites and calculates the longest remaining path in minutes. Among ready tasks the smallest effective priority wins. Ties use the longest path, the task's own priority and finally its stable ID. A task waiting for an occupied lane, pause, quiet window or unsatisfied dependency is ineligible. A ready CPU task can proceed alongside training.
+
+The CPU lane is for one light operator task. Heavy CPU work must still use the real resource queue and requires a separately reviewed plan. The GPU lane admits one dispatch reservation. Only the existing queue can run a GPU command. A graph claim conveys ownership, never new permissions. Respect the project's quiet windows, exploration limits, data rules, timing exclusions and experiment caps. Review the real queue and active protocol before every launch. The public action text is descriptive and is never executed as a command.
+
+## Operating the graph
+
+Run the following from the main checkout through the project Python interpreter. The local database lives in the operator directory alongside the handoff. Initialize it once on a new installation. If an existing database disappears, reconcile the queue and saved work before recovery.
+
+```powershell
+.venv/Scripts/python.exe -B scripts/factory_tasks.py init
+.venv/Scripts/python.exe -B scripts/factory_tasks.py audit
+.venv/Scripts/python.exe -B scripts/factory_tasks.py view
+.venv/Scripts/python.exe -B scripts/factory_tasks.py take
+```
+
+- When the status gate flags unclaimed work, take it and start it in the same wake. Each transition returns the next reservation if an eligible task exists. Check other free lanes too. The graph enforces one live reservation per lane. Never wait for the hourly check to progress a list of short tasks.
+- For a CPU task use `finish KEY --token TOKEN --detail "verified evidence reference"` only after completing the stated action. For a GPU task check queue and protocol, submit once and use `attach KEY --token TOKEN --detail EXACT-TICKET`. A clean queue exit unlocks receipt review. An explicit successful review gates scoring. Neither an exit nor a claim is a quality decision.
+- For a real blocker use `block KEY --token TOKEN --detail "cause and restart condition"`. Use `resume KEY --detail "resolution"` when resolved. Re-rank after each verdict or stop. Refresh the registered fallback before it runs out. When nothing is eligible, record the reason and restart condition in the local idle log. No idle polling or repeated audits.
+- Use `claims` locally to recover a reservation after a restart. A lease is valid for the specified minutes. Use `renew KEY --token TOKEN --detail "evidence of progress"` after verifying ownership and progress. Never replay a launch on timeout. A stale claim holds its lane until reconciled with the actual worker. Inspect missing, stale or failed tickets before recovery. Record a replacement attempt as a new task after authorization and explicitly rewire pending successors. Keep historical evidence.
+- Keep the task ID, prerequisites, action and lane of claimed or completed work immutable. Reprioritization is supported. Preserve unresolved entries. Remove completed branches from the active plan together with their edges when archiving. Add new work to the JSON plan using the existing schema, a unique ID, descriptive title, public completion criteria, priority, lane, minutes and prerequisites. An explicit hold describes the outside requirement. A pre-existing ticket or documented completed prerequisite may seed a migration. Verify with `view` before committing a plan. The plan is public. Keep personal data, local paths and raw commands out of it.
+
+## Audit and recovery
+
+The [operator CLI](../scripts/factory_tasks.py) uses a local SQLite database. A write transaction locks before reading assignments and covers validation, advancement, successor selection, private evidence and an event record with the plan digest. A failure rolls back the transition. A second writer sees the committed state. Queue binding checks the exact ticket and its creation time. The queue remains independently locked. A crash between submission and binding produces an unlinked ticket for reconciliation. The GPU stays occupied. No launch occurs on the dashboard or in an audit.
+
+The scheduled and completion gate imports `audit_flag()` after the pause check. Append any returned flags to the gate result before allowing an OK return. The detailed status reader calls `transact("audit")` and the tracked idle checker uses the same audit. Preserve both hooks on a supervisor rebuild. Each audit records active assignments, the first available job and alerts for each free lane, expired leases, missing queue receipts, failed jobs, missing planned work or an exhausted graph. Audit failures require inspection. A lease is evidence of ownership. Validate actual progress before renewal.
+
+The page publisher projects the graph from the same scheduling function without reserving jobs. Only public task fields, abbreviated tickets, states and alert codes go to Pages. An unavailable graph has an explicit fallback. The page reflects the latest published material change. Lease tokens, private notes and raw ticket records stay local.
+
+Run `.venv/Scripts/python.exe -B scripts/check_factory_tasks.py` for isolated scheduler, race and restart tests. In `factory-ui` run `npm test`, `npm run build` and `npm run test:browser`.

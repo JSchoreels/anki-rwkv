@@ -1,0 +1,179 @@
+"""Factory task DAG. Pure validation, priority propagation and scheduling.
+
+The graph contains no executable instructions. The operator owns execution
+and r01_queue is the sole authority for the GPU.
+"""
+from datetime import datetime, timedelta
+from graphlib import TopologicalSorter
+import hashlib
+import json
+import re
+
+TICKET = re.compile(r"[0-9]{6}-[A-Za-z0-9_-]+")
+KEY = re.compile(r"[A-Z][A-Z0-9-]{1,39}")
+LANES = ("GPU", "CPU")
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+def validate(plan):
+    require(set(plan) == {"version", "tasks"} and plan["version"] == 1, "Unknown plan version")
+    require(isinstance(plan["tasks"], list) and plan["tasks"], "No registered tasks")
+    tasks = {}
+    required = {"id", "title", "priority", "lane", "needs", "minutes", "action"}
+    for task in plan["tasks"]:
+        require(required <= task.keys() <= required | {"hold", "ticket", "done", "timing", "ref"}, "Invalid task fields")
+        key = task["id"]
+        require(KEY.fullmatch(key) and key not in tasks, f"Bad or repeated ID {key}")
+        require(task["lane"] in LANES and type(task.get("timing", False)) is bool, f"Invalid lane {key}")
+        for field in ("priority", "minutes"):
+            require(type(task[field]) is int and 1 <= task[field] <= 10080, f"Invalid {field} {key}")
+        for field in ("title", "action", "hold", "ref", "done"):
+            if field in task:
+                require(isinstance(task[field], str) and task[field].strip(), f"Empty {field} at {key}")
+        require(len(task.keys() & {"ticket", "done", "hold"}) <= 1, f"Conflicting state at {key}")
+        if "ticket" in task:
+            require(task["lane"] == "GPU" and TICKET.fullmatch(task["ticket"]), f"Invalid ticket {key}")
+        deps = task["needs"]
+        require(isinstance(deps, list) and len(deps) == len(set(deps)), f"Invalid edges {key}")
+        tasks[key] = task
+    for key, task in tasks.items():
+        require(set(task["needs"]) <= tasks.keys(), f"Missing dependency at {key}")
+    order = list(TopologicalSorter({k: t["needs"] for k, t in tasks.items()}).static_order())
+    return tasks, order
+
+
+def identity(task):
+    # Reordering the queue is allowed. Reusing an old receipt for new work is not.
+    return digest({k: v for k, v in task.items() if k != "priority"})
+
+
+def ticket_status(ticket, env):
+    if ticket in env["live"]:
+        row = env["live"][ticket]
+        require("gpu" in row["claims"], "Ticket lacks GPU claim")
+        beat = datetime.fromisoformat(row.get("heartbeat") or row["created"])
+        if (env["now"] - beat).total_seconds() > 240 and row["state"] in ("running","waiting"):
+            return "stale", "Queue heartbeat overdue"
+        return ("running", "") if row["state"] == "running" else ("queued", "Waiting in the GPU queue")
+    row = env["history"].get(ticket)
+    if row is None:
+        return "stale", "Missing queue receipt"
+    require("gpu" in row["claims"], "Receipt lacks GPU claim")
+    if row["state"] == "finished" and row.get("exit_code") == 0:
+        return "done", ""
+    return "failed", "Queue job ended without a clean exit"
+
+
+def quiet(task, env):
+    now = env["now"].astimezone().replace(tzinfo=None)
+    for start, end, scope in env["windows"]:
+        if scope == "timing" and not task.get("timing"):
+            continue
+        if scope != "all" and task["lane"] != "GPU":
+            continue
+        if now < end and now + timedelta(minutes=task["minutes"]) > start:
+            return True
+    return False
+
+
+def schedule(plan, records, env):
+    tasks, order = validate(plan)
+    nodes, tickets, occupied, alerts = {}, set(), set(), []
+    for key, rec in records.items():
+        if key not in tasks:
+            resolved = rec["state"] == "done"
+            if rec["state"] == "bound":
+                resolved = ticket_status(rec["ticket"], env)[0] == "done"
+            require(resolved, f"Unresolved task removed: {key}")
+        else:
+            require(rec["identity"] == identity(tasks[key]), f"Task changed under a receipt: {key}")
+    for key in order:
+        task = tasks[key]
+        lane, deps = task["lane"], task["needs"]
+        rec = records.get(key, {})
+        ticket = rec.get("ticket") or task.get("ticket")
+        state, reason = "pending", ""
+        if ticket:
+            require(ticket not in tickets, "Duplicate ticket binding")
+            tickets.add(ticket)
+            state, reason = ticket_status(ticket, env)
+        elif rec.get("state") == "claimed":
+            if rec["expires"] <= env["now"].timestamp():
+                state, reason = "stale", "Claim expired. Check the original work."
+            else:
+                state, reason = "claimed", "Taken by Factory Log"
+        elif rec.get("state") == "blocked" or "hold" in task:
+            state, reason = "held", task.get("hold", "Waiting for operator review")
+        elif rec.get("state") == "done" or "done" in task:
+            state = "done"
+        unmet = [d for d in deps if nodes[d]["state"] != "done"]
+        if unmet and state not in ("pending", "held"):
+            raise ValueError(f"{key} taken before prerequisites")
+        if state in ("running", "queued", "claimed", "stale"):
+            occupied.add(lane)
+        if state in ("stale", "failed"):
+            alerts.append(f"{state}:{key}")
+        nodes[key] = dict(id=key, title=task["title"], lane=lane, needs=deps,
+                          priority=task["priority"], effective=task["priority"],
+                          level=1+max((nodes[d]["level"] for d in deps), default=-1),
+                          minutes=task["minutes"], state=state, reason=reason,
+                          ticket=ticket[:6] if ticket else None, action=task["action"])
+    for ticket, row in env["live"].items():
+        if "gpu" in row["claims"]:
+            occupied.add("GPU")
+            if ticket not in tickets:
+                alerts.append("unlinked-gpu")
+    if env["gpu_busy"]:
+        occupied.add("GPU")
+    if env.get("planned",set()) - {t.get("ref", k) for k,t in tasks.items()
+                                   if nodes[k]["state"] != "done"}:
+        alerts.append("missing-plan")
+    # Propagate priority and remaining critical path through viable ancestors.
+    # A branch with a hard blocker cannot monopolize an unrelated lane.
+    blocked, length = set(), {}
+    for key, node in nodes.items():
+        if node["state"] in ("held", "failed", "stale") or blocked.intersection(node["needs"]):
+            blocked.add(key)
+        length[key] = node["minutes"]
+    for key in reversed(order):
+        if key in blocked or nodes[key]["state"] == "done":
+            continue
+        for parent in nodes[key]["needs"]:
+            if nodes[parent]["state"] == "done":
+                continue
+            nodes[parent]["effective"] = min(nodes[parent]["effective"], nodes[key]["effective"])
+            length[parent] = max(length[parent], nodes[parent]["minutes"] + length[key])
+    ready = []
+    for key, node in nodes.items():
+        if node["state"] != "pending":
+            continue
+        if any(nodes[d]["state"] != "done" for d in node["needs"]):
+            node.update(state="waiting", reason="Waiting for prerequisites")
+        elif env["paused"]:
+            node.update(state="held", reason="Factory paused")
+        elif quiet(tasks[key], env):
+            node.update(state="held", reason="Quiet window")
+        elif node["lane"] in occupied:
+            node.update(state="waiting", reason=f'{node["lane"]} already reserved')
+        else:
+            node.update(state="ready")
+            ready.append(key)
+    ready.sort(key=lambda k: (nodes[k]["effective"], -length[k], nodes[k]["priority"], k))
+    for lane in LANES:
+        first = next((k for k in ready if nodes[k]["lane"] == lane), None)
+        if first:
+            alerts.append("unclaimed:" + first)
+    # A running GPU must not hide an exhausted independent work list.
+    if not ready and not env["paused"] and "CPU" not in occupied:
+        if not any(n["reason"] == "Quiet window" and n["lane"] == "CPU" for n in nodes.values()):
+            alerts.append("review-backlog")
+    return dict(version=1, paused=env["paused"], nodes=list(nodes.values()),
+                ready=ready, alerts=sorted(set(alerts)))

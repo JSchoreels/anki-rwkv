@@ -4,6 +4,7 @@ import { CurrentLeaders, Leaderboard } from './Leaders';
 import { Backlog, ExperimentPlan } from './Work';
 import { RecentResults } from './Results';
 import { Charts } from './Charts';
+import { JobGraph } from './JobGraph';
 import { Tag, Name } from './ui';
 import { isOpenItem, isPastPlan } from './data';
 import type { Roadmap, Running, Snapshot } from './types';
@@ -39,7 +40,7 @@ function LiveWork({ data }: { data: Snapshot }) {
       <p className="hint" id="now-asof">Queue snapshot · {data.updated} Brussels time</p></div>
     <div className="now" id="now">
       {data.now.length ? data.now.map(row => <Job key={row.ticket ?? JSON.stringify([row.id, row.what, row.started])} row={row} />)
-        : <div className="card"><div className="v">No job is running</div></div>}
+        : <div className="card"><div className="v">No running queue ticket</div></div>}
       <Charts data={data} archive={false} />
       {data.waiting.length > 0 && <>
         <h3>Waiting in the queue ({data.waiting.length})</h3>
@@ -110,10 +111,9 @@ export const overview: Page = {
   panels(data) {
     const panels: Panel[] = [{ id: 'leaders', label: 'Current leaders', content: <CurrentLeaders data={data.leaders} /> }];
     if (data.leaders?.ranking?.length) panels.push({ id: 'leaderboard', label: 'Leaderboard', content: <Leaderboard data={data.leaders} /> });
-    panels.push(
-      { id: 'sec-now', label: "What's going on", content: <LiveWork data={data} /> },
-      { id: 'recent-results', label: 'Results · 48h', content: <RecentResults rows={data.results} /> },
-    );
+    panels.push({ id: 'sec-now', label: "What's going on", content: <LiveWork data={data} /> });
+    if (data.graph) panels.push({ id: 'jobs', label: 'Job graph', content: <JobGraph graph={data.graph} /> });
+    panels.push({ id: 'recent-results', label: 'Results · 48h', content: <RecentResults rows={data.results} /> });
     if (data.roadmap) panels.push({ id: 'sec-roadmap', label: "What's the plan", content: <RoadmapPanel road={data.roadmap} data={data} /> });
     panels.push(
       { id: 'sec-plan', label: 'Experiment plan', summary: 'Experiment plan', content: <ExperimentPlan data={data} archive={false} /> },

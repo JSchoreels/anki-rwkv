@@ -88,6 +88,19 @@ try {
       check(status?.offsetHeight && status.scrollWidth <= status.clientWidth, 'hidden or clipped Anki fork status');
     }
     await checkRanking();
+    if (find('#jobs .job-map')) {
+      const scope = find('#jobs button[aria-pressed=false]');
+      scope.click();
+      await until(() => scope.ariaPressed === 'true', 'full graph');
+      const doc = frame.contentDocument;
+      const jobs = [...doc.querySelectorAll('.job-node')];
+      check(jobs.length === find('#jobs select').options.length, 'incomplete graph');
+      check(jobs.every(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight), 'clipped job');
+      const last = jobs.at(-1);
+      last.click();
+      await until(() => last.ariaPressed === 'true' && find('.job-detail').textContent.includes(last.querySelector('small').textContent), 'inspect job');
+      check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'job graph overflow');
+    }
     find('#sec-backlog summary').click();
     find('.secnav [href="#sec-plan"]').click();
     await until(() => find('.secnav [aria-current]').hash === '#sec-plan', 'short last section');

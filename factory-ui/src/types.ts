@@ -170,7 +170,30 @@ export interface Family {
   rows: Variant[];
   gen?: { title: string; prev: string; cur: string; eval: string; note: string; rows: GenerationRow[] };
 }
+export type TaskState = 'done' | 'held' | 'running' | 'queued' | 'claimed' | 'waiting' | 'ready' | 'failed' | 'stale';
+export interface FactoryTask {
+  id: string;
+  title: string;
+  lane: 'CPU' | 'GPU';
+  needs: string[];
+  priority: number;
+  effective: number;
+  level: number;
+  minutes: number;
+  state: TaskState;
+  reason: string;
+  ticket: string | null;
+  action: string;
+}
+export interface TaskGraph {
+  version: 1;
+  paused: boolean;
+  nodes: FactoryTask[];
+  ready: string[];
+  alerts: string[];
+}
 export interface Snapshot {
+  graph?: TaskGraph;
   updated: string;
   generated_at: string;
   leaders?: Leaders;
