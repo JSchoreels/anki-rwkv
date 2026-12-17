@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T19:36:20+01:00",
- "updated": "2026-12-17 19:36",
- "material": "f6d66060b550e9db",
+ "generated_at": "2026-12-17T19:38:50+01:00",
+ "updated": "2026-12-17 19:38",
+ "material": "251caf2c3db432b6",
  "summary": "running 002701",
  "graph": {
   "version": 1,
@@ -502,13 +502,14 @@
     "effective": 14,
     "level": 1,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether the historical event selector can bind grades without using predictions as labels. Test reordered and missing keys, changed passing grades and duplicate review indices on invented benchmark streams only. No scoring.",
     "ref": "SM233-ALIGN",
     "path_minutes": 25,
     "assigned_at": "2026-12-17T18:35:32+00:00",
+    "ended_at": "2026-12-17T18:38:40+00:00",
     "milestone": "SM233-ALIGN"
    },
    {
@@ -522,13 +523,13 @@
     "effective": 16,
     "level": 1,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Bound the loader memory needed at the configured worker count. Reconcile concurrent captures, queued batches and consumer ownership using the synthetic memory receipt and source. Identify any missing capacity evidence. No real inputs or new worker run.",
     "ref": "TIME-WORKERS",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-17T18:38:40+00:00",
     "milestone": "TIME-WORKERS"
    },
    {
@@ -2480,10 +2481,10 @@
     "members": [
      "SM233-ALIGN"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 14,
     "effective": 14,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SM233-REFERENCE"
     ],
@@ -2494,8 +2495,9 @@
     "deliverables": [
      "SM233-ALIGN"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T18:35:32+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:35:32+00:00",
+    "ended_at": "2026-12-17T18:38:40+00:00"
    },
    {
     "id": "TIME-WORKERS",
@@ -2507,11 +2509,10 @@
     "members": [
      "TIME-WORKERS"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 16,
     "effective": 16,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "TIME-PEAK"
     ],
@@ -2522,7 +2523,8 @@
     "deliverables": [
      "TIME-WORKERS"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-17T18:38:40+00:00"
    },
    {
     "id": "SM230-STATE",
@@ -2832,9 +2834,9 @@
     "SM234-MID",
     "SM235-LIGHT"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -3684,7 +3686,7 @@
    "track": "accuracy",
    "ticket": "002701-sm233",
    "started": "18:58",
-   "elapsed": "0:38",
+   "elapsed": "0:40",
    "progress": null,
    "eta": "~19:43"
   }
