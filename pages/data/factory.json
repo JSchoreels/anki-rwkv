@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T18:07:40+01:00",
- "updated": "2026-12-17 18:07",
- "material": "d860fd9120cd88a0",
+ "generated_at": "2026-12-17T18:13:19+01:00",
+ "updated": "2026-12-17 18:13",
+ "material": "df13fbf2605e7e16",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -68,13 +68,14 @@
     "effective": 40,
     "level": 0,
     "minutes": 40,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check the current grouping implementation against the 6 GB limit. Use existing evidence if sufficient. Otherwise demonstrate bounded grouping on synthetic duplicate histories with exact membership and counts. No donor files or export.",
     "ref": null,
-    "wait_for": "lane",
     "prepares": "DX01",
+    "assigned_at": "2026-12-17T17:10:50+00:00",
+    "ended_at": "2026-12-17T17:11:56+00:00",
     "milestone": "DX01"
    },
    {
@@ -186,12 +187,13 @@
     "effective": 40,
     "level": 1,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "held",
+    "reason": "Review log export requires verified consent.",
     "ticket": null,
     "action": "Resolve the review and memory requirements for the first export tier.",
     "ref": "DX01",
-    "wait_for": "dependencies",
+    "owner": "Consent review",
+    "resume_when": "The approved consent policy and ledger cover the intended export.",
     "milestone": "DX01"
    },
    {
@@ -311,6 +313,9 @@
     "action": "Check the content-filter evaluation requirements after the first export tier.",
     "ref": "DX03",
     "wait_for": "dependencies",
+    "blocked_by": [
+     "DX01"
+    ],
     "milestone": "DX03"
    },
    {
@@ -952,13 +957,14 @@
     "effective": 14,
     "level": 8,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Instrument the pinned Tiny training path in isolated scratch on synthetic CPU inputs. Prove both arms reach carry assembly, count selector calls, verify unchanged reference outputs and exercise fallbacks 14–16. No real histories, GPU or timing run.",
     "ref": null,
-    "wait_for": "lane",
     "prepares": "W01-ELIGIBLE",
+    "assigned_at": "2026-12-17T17:08:48+00:00",
+    "ended_at": "2026-12-17T17:10:50+00:00",
     "milestone": "W01"
    },
    {
@@ -1022,8 +1028,8 @@
     "milestone": "SM188-IDLE"
    },
    {
-    "id": "W01-ELIGIBLE",
-    "title": "Qualify a matched Tiny runner",
+    "id": "W01-LAUNCHER",
+    "title": "Prepare and review the paired Tiny launcher",
     "lane": "CPU",
     "needs": [
      "W01-PATH",
@@ -1032,13 +1038,13 @@
     "priority": 14,
     "effective": 14,
     "level": 9,
-    "minutes": 35,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "minutes": 45,
+    "state": "ready",
+    "reason": "",
     "ticket": null,
-    "action": "Require a reviewed runner, exact unchanged reference, real untimed branch receipts and identical exposure. Stop on a missing fallback or unequal updates.",
+    "action": "Freeze both launcher paths against the pinned Tiny timing source in isolated scratch. Instrument training entry, selection and fallback. Review matched inputs, unchanged reference and rejection of missing or unequal outputs using synthetic CPU fixtures only. No real histories, GPU or timing run.",
     "ref": null,
-    "wait_for": "dependencies",
+    "prepares": "W01-ELIGIBLE",
     "milestone": "W01"
    },
    {
@@ -1072,12 +1078,13 @@
     "effective": 2,
     "level": 10,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check actual restore, candidate scoring and update cost for prior scheduling alongside current live Small in an isolated compatible build.",
     "ref": null,
     "assigned_at": "2026-12-17T17:07:32+00:00",
+    "ended_at": "2026-12-17T17:08:26+00:00",
     "milestone": "SM230-STATE"
    },
    {
@@ -1091,29 +1098,32 @@
     "effective": 6,
     "level": 10,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare the two native surfaces on identical cards, targets and restored states. Report any mismatch, five and ten minute reopening, and actual cost. No release.",
     "ref": null,
-    "wait_for": "lane",
+    "assigned_at": "2026-12-17T17:08:40+00:00",
+    "ended_at": "2026-12-17T17:08:44+00:00",
     "milestone": "SM188-IDLE"
    },
    {
-    "id": "W01-DEVICE",
-    "title": "Tiny selector device comparison",
-    "lane": "GPU",
+    "id": "W01-ELIGIBLE",
+    "title": "Qualify a matched Tiny runner",
+    "lane": "CPU",
     "needs": [
-     "W01-ELIGIBLE"
+     "W01-PATH",
+     "W01-MATCH",
+     "W01-LAUNCHER"
     ],
-    "priority": 22,
-    "effective": 22,
+    "priority": 14,
+    "effective": 14,
     "level": 10,
-    "minutes": 30,
+    "minutes": 35,
     "state": "waiting",
     "reason": "Waiting for prerequisites",
     "ticket": null,
-    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
+    "action": "Require a reviewed runner, exact unchanged reference, real untimed branch receipts and identical exposure. Stop on a missing fallback or unequal updates.",
     "ref": null,
     "wait_for": "dependencies",
     "milestone": "W01"
@@ -1130,12 +1140,13 @@
     "effective": 6,
     "level": 11,
     "minutes": 40,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check five native pre-query shifts against an independent synthetic reference, including missing states, and untouched live updates. Keep real training parity and any fit separate.",
     "ref": null,
-    "wait_for": "lane",
+    "assigned_at": "2026-12-17T17:08:31+00:00",
+    "ended_at": "2026-12-17T17:08:40+00:00",
     "milestone": "SM230-HEAD"
    },
    {
@@ -1149,29 +1160,30 @@
     "effective": 4,
     "level": 11,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Reject wrong ordering, changed live predictions or stale state. Compare paired update, restore and memory costs against the rollback. Escalate real trade-offs. No release.",
     "ref": null,
-    "wait_for": "dependencies",
+    "assigned_at": "2026-12-17T17:08:26+00:00",
+    "ended_at": "2026-12-17T17:08:31+00:00",
     "milestone": "SM230-STATE"
    },
    {
-    "id": "W01-DECIDE",
-    "title": "Evaluate Tiny throughput and memory",
-    "lane": "CPU",
+    "id": "W01-DEVICE",
+    "title": "Tiny selector device comparison",
+    "lane": "GPU",
     "needs": [
-     "W01-DEVICE"
+     "W01-ELIGIBLE"
     ],
-    "priority": 23,
-    "effective": 23,
+    "priority": 22,
+    "effective": 22,
     "level": 11,
-    "minutes": 20,
+    "minutes": 30,
     "state": "waiting",
     "reason": "Waiting for prerequisites",
     "ticket": null,
-    "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs.",
+    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
     "ref": null,
     "wait_for": "dependencies",
     "milestone": "W01"
@@ -1187,17 +1199,41 @@
     "effective": 6,
     "level": 12,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Require prefix parity, candidate coverage, a training-only fit split and untouched evaluation. Record cost and gates before seeking any fitting scope. No model run.",
     "ref": null,
-    "wait_for": "dependencies",
+    "assigned_at": "2026-12-17T17:08:44+00:00",
+    "ended_at": "2026-12-17T17:08:48+00:00",
     "milestone": "SM230-HEAD"
+   },
+   {
+    "id": "W01-DECIDE",
+    "title": "Evaluate Tiny throughput and memory",
+    "lane": "CPU",
+    "needs": [
+     "W01-DEVICE"
+    ],
+    "priority": 23,
+    "effective": 23,
+    "level": 12,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs.",
+    "ref": null,
+    "wait_for": "dependencies",
+    "milestone": "W01"
    }
   ],
-  "ready": [],
-  "alerts": [],
+  "ready": [
+   "W01-LAUNCHER"
+  ],
+  "alerts": [
+   "unclaimed:W01-LAUNCHER"
+  ],
   "reviews": [],
   "milestones": [
    {
@@ -1255,22 +1291,22 @@
      "W01-PATH",
      "W01-ELIGIBLE",
      "W01-DECIDE",
-     "W01-MATCH"
+     "W01-MATCH",
+     "W01-LAUNCHER"
     ],
-    "state": "waiting",
+    "state": "ready",
     "priority": 14,
     "effective": 14,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
     "ticket": null,
-    "focus": "W01-MATCH",
+    "focus": "W01-LAUNCHER",
     "deliverables": [
      "W01-DECIDE"
     ],
-    "completed": 8,
+    "completed": 9,
     "assigned_at": "2026-12-17T13:13:38+00:00"
    },
    {
@@ -1313,20 +1349,22 @@
      "DX01",
      "DX01-MEMORY"
     ],
-    "state": "waiting",
+    "state": "held",
     "priority": 40,
     "effective": 40,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Review log export requires verified consent.",
+    "owner": "Consent review",
+    "resume_when": "The approved consent policy and ledger cover the intended export.",
     "needs": [],
     "level": 0,
     "lane": "CPU",
     "ticket": null,
-    "focus": "DX01-MEMORY",
+    "focus": "DX01",
     "deliverables": [
      "DX01"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-17T17:10:50+00:00"
    },
    {
     "id": "SM232",
@@ -1430,7 +1468,10 @@
     "deliverables": [
      "DX03"
     ],
-    "completed": 0
+    "completed": 0,
+    "blocked_by": [
+     "DX01"
+    ]
    },
    {
     "id": "SM230-STATE",
@@ -1451,22 +1492,23 @@
      "STATE-BUILD",
      "STATE-DECIDE"
     ],
-    "state": "claimed",
-    "priority": 2,
-    "effective": 2,
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "priority": 4,
+    "effective": 4,
+    "reason": "",
     "needs": [
      "SM232"
     ],
     "level": 2,
     "lane": "CPU",
     "ticket": null,
-    "focus": "STATE-NATIVE",
+    "focus": "STATE-DECIDE",
     "deliverables": [
      "STATE-DECIDE"
     ],
-    "completed": 3,
-    "assigned_at": "2026-12-17T15:32:47+00:00"
+    "completed": 5,
+    "assigned_at": "2026-12-17T15:32:47+00:00",
+    "ended_at": "2026-12-17T17:08:31+00:00"
    },
    {
     "id": "SM232-TIME",
@@ -1531,11 +1573,10 @@
      "BIG-ENGINE",
      "BIG-DECIDE"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 6,
     "effective": 6,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "DUE-STABLE"
     ],
@@ -1546,8 +1587,9 @@
     "deliverables": [
      "BIG-DECIDE"
     ],
-    "completed": 11,
-    "assigned_at": "2026-12-17T13:20:15+00:00"
+    "completed": 12,
+    "assigned_at": "2026-12-17T13:20:15+00:00",
+    "ended_at": "2026-12-17T17:08:44+00:00"
    },
    {
     "id": "SM230-HEAD",
@@ -1567,11 +1609,10 @@
      "HEAD-COLD",
      "HEAD-DESIGN"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 6,
     "effective": 6,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SM232",
      "SM230-STATE"
@@ -1579,12 +1620,13 @@
     "level": 3,
     "lane": "CPU",
     "ticket": null,
-    "focus": "HEAD-PARITY",
+    "focus": "HEAD-DESIGN",
     "deliverables": [
      "HEAD-DESIGN"
     ],
-    "completed": 3,
-    "assigned_at": "2026-12-17T15:30:21+00:00"
+    "completed": 5,
+    "assigned_at": "2026-12-17T15:30:21+00:00",
+    "ended_at": "2026-12-17T17:08:48+00:00"
    },
    {
     "id": "W05",
