@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T18:06:24+01:00",
- "updated": "2026-12-17 18:06",
- "material": "07b615bab413bfd4",
+ "generated_at": "2026-12-17T18:07:40+01:00",
+ "updated": "2026-12-17 18:07",
+ "material": "d860fd9120cd88a0",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -992,12 +992,13 @@
     "effective": 2,
     "level": 9,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compile separate scheduling and live Instant roles plus Curve in the isolated Small scratch test. Verify weights and six-bit state. No production changes.",
     "ref": null,
     "assigned_at": "2026-12-17T17:03:12+00:00",
+    "ended_at": "2026-12-17T17:07:32+00:00",
     "milestone": "SM230-STATE"
    },
    {
@@ -1071,12 +1072,12 @@
     "effective": 2,
     "level": 10,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Check actual restore, candidate scoring and update cost for prior scheduling alongside current live Small in an isolated compatible build.",
     "ref": null,
-    "wait_for": "dependencies",
+    "assigned_at": "2026-12-17T17:07:32+00:00",
     "milestone": "SM230-STATE"
    },
    {
@@ -1130,11 +1131,11 @@
     "level": 11,
     "minutes": 40,
     "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "reason": "CPU already reserved",
     "ticket": null,
     "action": "Check five native pre-query shifts against an independent synthetic reference, including missing states, and untouched live updates. Keep real training parity and any fit separate.",
     "ref": null,
-    "wait_for": "dependencies",
+    "wait_for": "lane",
     "milestone": "SM230-HEAD"
    },
    {
@@ -1460,11 +1461,11 @@
     "level": 2,
     "lane": "CPU",
     "ticket": null,
-    "focus": "STATE-BUILD",
+    "focus": "STATE-NATIVE",
     "deliverables": [
      "STATE-DECIDE"
     ],
-    "completed": 2,
+    "completed": 3,
     "assigned_at": "2026-12-17T15:32:47+00:00"
    },
    {
@@ -1569,8 +1570,8 @@
     "state": "waiting",
     "priority": 6,
     "effective": 6,
-    "reason": "Waiting for prerequisites",
-    "wait_for": "dependencies",
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
     "needs": [
      "SM232",
      "SM230-STATE"
