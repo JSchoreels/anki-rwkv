@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T17:21:37+01:00",
- "updated": "2026-12-17 17:21",
- "material": "3a24bbdba882f450",
+ "generated_at": "2026-12-17T17:24:19+01:00",
+ "updated": "2026-12-17 17:24",
+ "material": "5e30e7ab30eab74f",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -505,12 +505,13 @@
     "effective": 8,
     "level": 5,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare long pauses across matched arms. Check whether host dispatch, staging or look-ahead boundaries account for them. Stop before changing any training code.",
     "ref": "SM232-TIME",
     "assigned_at": "2026-12-17T16:20:22+00:00",
+    "ended_at": "2026-12-17T16:21:43+00:00",
     "milestone": "SM232-TIME"
    },
    {
@@ -612,6 +613,26 @@
     "assigned_at": "2026-12-17T15:03:15+00:00",
     "ended_at": "2026-12-17T15:04:42+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "TIME-LEAD",
+    "title": "Bound earlier history preparation",
+    "lane": "CPU",
+    "needs": [
+     "TIME-STALL"
+    ],
+    "priority": 8,
+    "effective": 8,
+    "level": 6,
+    "minutes": 20,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Replay the saved order with a hypothetical earlier start for long pauses. Cap overlap by the actual preceding update spans and never count the same time twice. Compare with a one-percent cut inside full updates. No code change or timing run.",
+    "ref": "SM232-TIME",
+    "assigned_at": "2026-12-17T16:21:43+00:00",
+    "ended_at": "2026-12-17T16:22:49+00:00",
+    "milestone": "SM232-TIME"
    },
    {
     "id": "SM232-ROUTE",
@@ -1066,7 +1087,9 @@
    }
   ],
   "ready": [],
-  "alerts": [],
+  "alerts": [
+   "review-backlog"
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -1382,24 +1405,27 @@
     "members": [
      "TIME-ALIGN",
      "TIME-BOUND",
-     "TIME-STALL"
+     "TIME-STALL",
+     "TIME-LEAD"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 8,
     "effective": 8,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SM232"
     ],
     "level": 2,
     "lane": "CPU",
     "ticket": null,
-    "focus": "TIME-STALL",
+    "focus": "TIME-LEAD",
     "deliverables": [
-     "TIME-STALL"
+     "TIME-LEAD"
     ],
-    "completed": 2,
-    "assigned_at": "2026-12-17T16:18:20+00:00"
+    "completed": 4,
+    "assigned_at": "2026-12-17T16:18:20+00:00",
+    "ended_at": "2026-12-17T16:22:49+00:00",
+    "outcome": "Focus on work inside full updates. Eliminating all gaps between updates would improve throughput by at most 1.17% for Small and 1.81% for Tiny."
    },
    {
     "id": "SM188-IDLE",
@@ -2511,6 +2537,16 @@
   }
  ],
  "plan": [
+  {
+   "id": "SM232-TIME",
+   "track": "speed",
+   "kind": "cpu",
+   "state": "done",
+   "what": "Training timeline (SM232-TIME).",
+   "when": "17 December · saved training events",
+   "decides": "Focus on work inside full updates. Eliminating all gaps between updates would improve throughput by at most 1.17% for Small and 1.81% for Tiny.",
+   "ended_at": "2026-12-17T17:22:49+01:00"
+  },
   {
    "id": "SM232",
    "track": "accuracy",
@@ -6398,9 +6434,9 @@
   {
    "id": "SM232-TIME",
    "track": "speed",
-   "status": "next",
+   "status": "done",
    "item": "Training timeline (SM232-TIME)",
-   "why": "Decide whether the next speed improvement should target gaps between updates or work inside them, using saved training events only.",
+   "why": "Focus on work inside full updates. Eliminating all gaps between updates would improve throughput by at most 1.17% for Small and 1.81% for Tiny.",
    "since": "12-17T17:18"
   },
   {
@@ -7378,6 +7414,96 @@
   }
  ],
  "results": [
+  {
+   "id": "SM232-TIME",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-17",
+   "ended_at": "2026-12-17T17:22:49+01:00",
+   "gpu_minutes": 0,
+   "name": "Training timeline (SM232-TIME)",
+   "eval": "Eight saved runs · 92,780 updates · zero new GPU minutes",
+   "takeaway": "Focus on work inside full updates. Eliminating all gaps between updates would improve throughput by at most 1.17% for Small and 1.81% for Tiny.",
+   "detail": {
+    "verdict": "Deprioritize a deeper input queue. A one-update head start could recover at most 0.12%.",
+    "table": {
+     "head": [
+      "Run",
+      "Reviews/s",
+      "Gaps (s)",
+      "All gaps removed",
+      "One update earlier"
+     ],
+     "rows": [
+      [
+       "Small · No sessions",
+       "28,274",
+       "9.4",
+       "0.84%",
+       "0.000%"
+      ],
+      [
+       "Small · Past Only",
+       "27,731",
+       "10.0",
+       "0.87%",
+       "0.000%"
+      ],
+      [
+       "Small · No Gap",
+       "28,649",
+       "12.9",
+       "1.17%",
+       "0.116%"
+      ],
+      [
+       "Small · Six inputs",
+       "28,682",
+       "12.9",
+       "1.17%",
+       "0.116%"
+      ],
+      [
+       "Tiny · Stock pass 1",
+       "65,586",
+       "156.9",
+       "1.81%",
+       "0.111%"
+      ],
+      [
+       "Tiny · Mixed pass 1",
+       "65,155",
+       "150.2",
+       "1.72%",
+       "0.107%"
+      ],
+      [
+       "Tiny · Stock pass 2",
+       "65,453",
+       "145.8",
+       "1.67%",
+       "0.079%"
+      ],
+      [
+       "Tiny · Mixed pass 2",
+       "65,087",
+       "135.9",
+       "1.55%",
+       "0.054%"
+      ]
+     ]
+    },
+    "notes": [
+     "The final two columns are hypothetical throughput gains at unchanged update times. The last column moves pauses of at least half a second into spare time during the previous update. No change was benchmarked.",
+     "All 89 long pauses coincided with prefetching a new history. The event logs do not identify which part of preparation caused the delay.",
+     "The first 1,189 updates of Small and the first Tiny pass matched on 31,962,943 reviews and labels. Seeds and model sizes differed. Each rate describes its own complete training run."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/main/docs/decisions/DECISIONS-full.md#d-1217-05---prioritize-work-inside-training-updates-agent",
+    "text": "Read the timing analysis"
+   }
+  },
   {
    "id": "SM232",
    "track": "accuracy",

@@ -579,6 +579,54 @@
       ],
       "minutes": 20,
       "action": "Compare the two native surfaces on identical cards, targets and restored states. Report any mismatch, five and ten minute reopening, and actual cost. No release."
+    },
+    {
+      "id": "TIME-ALIGN",
+      "title": "Align saved training timelines",
+      "lane": "CPU",
+      "priority": 8,
+      "minutes": 20,
+      "needs": [
+        "SM232-CHECK"
+      ],
+      "ref": "SM232-TIME",
+      "action": "Verify matching exposure, update order, clock semantics and precision on the shared Small and Tiny training prefix. Keep incompatible passes separate. No rerun."
+    },
+    {
+      "id": "TIME-BOUND",
+      "title": "Locate the training bottleneck",
+      "lane": "CPU",
+      "priority": 8,
+      "minutes": 25,
+      "needs": [
+        "TIME-ALIGN"
+      ],
+      "ref": "SM232-TIME",
+      "action": "Separate elapsed update time from gaps and transfer overlap. Quantify the upper bound on eliminating gaps and decide where to focus the next optimization. No device work."
+    },
+    {
+      "id": "TIME-STALL",
+      "title": "Locate repeated multi-second pauses",
+      "lane": "CPU",
+      "priority": 8,
+      "minutes": 25,
+      "needs": [
+        "TIME-BOUND"
+      ],
+      "ref": "SM232-TIME",
+      "action": "Compare long pauses across matched arms. Check whether host dispatch, staging or look-ahead boundaries account for them. Stop before changing any training code."
+    },
+    {
+      "id": "TIME-LEAD",
+      "title": "Bound earlier history preparation",
+      "lane": "CPU",
+      "priority": 8,
+      "minutes": 20,
+      "needs": [
+        "TIME-STALL"
+      ],
+      "ref": "SM232-TIME",
+      "action": "Replay the saved order with a hypothetical earlier start for long pauses. Cap overlap by the actual preceding update spans and never count the same time twice. Compare with a one-percent cut inside full updates. No code change or timing run."
     }
   ]
 }

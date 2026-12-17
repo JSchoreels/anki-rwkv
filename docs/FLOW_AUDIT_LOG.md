@@ -837,3 +837,20 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a (Git claim detached at 16:29, no command or exit code) · 5 handoff: n/a
 - 6 pushed: ok (main current with origin/main, graph expansion commit bf781f51 covers only the four UI and test files. No branch copies among 350,412 ignored files.)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (Git only)
+
+## 2026-12-17 16:39 — Causal Small closure (002674-sm232-close)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (0 in 0.5 s) · 5 handoff: n/a (Git only)
+- 6 pushed: ok (72569fc1 on origin/main changed exactly the six claimed files. Main, codex/sm232 and small-model current. No branch copies among 350,420 ignored files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
+
+## 2026-12-17 16:55 — Factory milestones (002675-factory-milestones, 002676-milestone-data)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a (002675 detached without command), ok (002676 exit 0 in 0.7 s) · 5 handoff: n/a
+- 6 pushed: ok (main current with origin/main. 8d190231 covers 13 milestone, UI, test and documentation files. f1ebe01d changes only pages/data/factory.json. No branch copies among 350,422 ignored files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (Git only)
+## 2026-12-17 17:13 — Factory fullscreen graph and searchable history (002677-factory-history)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a (detached without command) · 5 handoff: n/a
+- 6 pushed: ok (main current with origin/main. Graph and history update (915a1541) covers ten UI, test and documentation files. No branch copies among 350,433 ignored files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (Git only)

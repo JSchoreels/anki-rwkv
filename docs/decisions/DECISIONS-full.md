@@ -13,6 +13,29 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1217-05 - Prioritize work inside training updates (Agent)
+
+**Decision.** Training timeline (SM232-TIME) examined eight saved runs of Causal Small (SM232) and Filtered Tiny (SM226), with zero new device time. Give work inside full updates priority over deeper prefetching. A hypothetical 1% reduction in the duration of full 32,768-review updates alone would improve overall training throughput by 0.77–0.81% across these runs. Moving long stalls one update earlier could recover at most 0.12%. Reconsider if a different loader exposes substantially larger gaps. No training change, counted speed round or new validation approved.
+
+| Run | Reviews/s | Gaps (s) | All gaps removed | One update earlier |
+| --- | ---: | ---: | ---: | ---: |
+| Small · No sessions | 28,274 | 9.4 | 0.84% | 0.000% |
+| Small · Past Only | 27,731 | 10.0 | 0.87% | 0.000% |
+| Small · No Gap | 28,649 | 12.9 | 1.17% | 0.116% |
+| Small · Six inputs | 28,682 | 12.9 | 1.17% | 0.116% |
+| Tiny · Stock pass 1 | 65,586 | 156.9 | 1.81% | 0.111% |
+| Tiny · Mixed pass 1 | 65,155 | 150.2 | 1.72% | 0.107% |
+| Tiny · Stock pass 2 | 65,453 | 145.8 | 1.67% | 0.079% |
+| Tiny · Mixed pass 2 | 65,087 | 135.9 | 1.55% | 0.054% |
+
+**Denominators.** Whole-run reviews per training second, including setup inside the trainer clock. Stock Tiny and no-session Small are the within-family references. The 1,189-update prefix in all four Small runs and both first Tiny passes had identical history order, offsets, review and label counts (400 histories, 31,962,943 reviews). The Tiny second pass used a different order. Seeds differed across families. The rates above are descriptive. No replication-based uncertainty or speed win can be inferred.
+
+**Calculation.** Both trainer copies used identical timing code. Over 92,780 update spans, subtract the sum of CUDA event durations from the interval between the first start and last end in each run. Keep signed differences to avoid bias from rounding event starts, which resolved to 0.125 ms or 1 ms near the end. Separate the residual time before the first start and after the last end. Never add transfer durations to gaps because transfers overlap other work. Device event spans can include host stalls and are not kernel utilization. With elapsed training time T and removed seconds S, the throughput gain is S / (T − S) if all other work stays fixed.
+
+**Why investigate loading.** In the [trainer](https://github.com/JSchoreels/anki-rwkv/blob/ec4e62b44114d8fd1ae4a1e7a47438ab51feb00f/scripts/gpu_r01_training.py#L597-L601), five workers give ten queued preparations. The [transfer loop](https://github.com/JSchoreels/anki-rwkv/blob/ec4e62b44114d8fd1ae4a1e7a47438ab51feb00f/scripts/gpu_b01.py#L188-L200) waits on the next batch before yielding the current one. The [preparation loop](https://github.com/JSchoreels/anki-rwkv/blob/ec4e62b44114d8fd1ae4a1e7a47438ab51feb00f/scripts/gpu_r01_prefetch.py#L92-L110) replenishes before yielding. Every gap of 500 ms or longer (89 of 92,772 gaps) aligned with a new history 11 updates ahead of the upcoming update. All 89 also showed at least half a second between host dispatches. Only 18 long-pause positions recurred across the two matched Tiny arm pairs. The recorded worker wait excludes refill. The saved events cannot separate file loading, feature work, staging and other host delays.
+
+**Sensitivity.** The final column treats long pauses as fully movable and allocates only the preceding update duration. With four earlier updates the maximum rises to 0.39%, with ten to 0.74%. These are optimistic simulations, using one ideal preparation lane, no contention or extra memory cost and no double counting of available time. The allocation matched exhaustive optima in 3,888 small fixtures. Neither the attribution nor the hypothetical gains justify changing the training path without matched device evidence.
+
 ### D-1217-04 - Keep scheduling on the rollback (Agent)
 
 [Paired results for Causal Small (SM232)](https://github.com/JSchoreels/anki-rwkv/blob/2019f562bb7b5ed1144868141263c65d339820b8/artifacts/small-model/sm232/result.md) closed the authorized pilot on all 128 public histories and 5,672,294 outcomes. Past Only minus matched no sessions at the previous answer was +0.0000086 Instant LogLoss [−0.0000051, +0.0000223]. Calibration passed, accuracy failed. No Gap was inconclusive. Six inputs helped controlled live LogLoss by 0.0006094 but hurt at the boundary by 0.0002859. No Curve comparison. Keep the build 126 rollback. Retire confirmation and evidence repair. No release, rerun or expansion.
