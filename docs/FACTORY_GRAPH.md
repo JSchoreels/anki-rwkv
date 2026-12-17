@@ -20,9 +20,9 @@ The [projection](../scripts/factory_milestones.py) assigns each task exactly onc
 
 ## Status and time
 
-- **Blocked** means a technical, operational or evidence requirement is missing. **Blocked upstream** links to the original blocker, including through other blocked steps.
+- **Blocked** means the factory needs something external, such as a new authorized dataset. Set `hold` to the public reason, `owner` to the outside party and `resume_when` to the evidence that will allow work to continue. The inspector shows the owner and condition.
 - **On hold** means Jonathan has a specific decision to make now. Only set `user_action` alongside a `hold` that states the requirement. The request appears after prerequisites finish. Keep future approval conditions in the requirement until they become actionable.
-- **Needs prior jobs** indicates ordinary dependencies. **Waiting for CPU** or **Waiting for GPU** indicates a reserved resource. **Queued** requires a real waiting ticket.
+- **Waiting** covers unfinished prerequisites, pauses, quiet windows and operator review. Links point to the original cause of a wait, including through multiple levels. **Waiting for CPU** or **Waiting for GPU** indicates a reserved resource. **Queued** requires a real waiting ticket. **Ready** means available to take. **Assigned** means the operator has claimed the work.
 - CPU assignment and finish times come from operator records. GPU queue, start and finish times come from the matching ticket. The page shows Brussels time. A milestone starts at its first recorded step and ends when all final steps have finish records.
 - Supply `eta_at` as an ISO timestamp with an offset only for a supported estimate. A running ticket's expected duration may supply an estimate if it is below the job cap. Ignore elapsed estimates, leases and caps. Only the last remaining step can supply a milestone ETA.
 
@@ -31,6 +31,27 @@ The [projection](../scripts/factory_milestones.py) assigns each task exactly onc
 Factory Log is the sole executor. The [scheduler](../scripts/factory_dag.py) validates unique task IDs and exact queue bindings, rejects missing prerequisites and cycles, then walks the topological order. Each task requires every parent. A held or failed branch cannot elevate the priority of its prerequisites. A reverse pass passes the most urgent viable downstream priority to its prerequisites and calculates the longest remaining path in minutes. Among ready tasks the smallest effective priority wins. Ties use the longest path, the task's own priority and finally its stable ID. A task waiting for an occupied lane, pause, quiet window or unsatisfied dependency is ineligible. A ready CPU task can proceed alongside training.
 
 The CPU lane is for one light operator task. Heavy CPU work must still use the real resource queue and requires a separately reviewed plan. The GPU lane admits one dispatch reservation. Only the existing queue can run a GPU command. A graph claim conveys ownership, never new permissions. Respect the project's quiet windows, exploration limits, data rules, timing exclusions and experiment caps. Review the real queue and active protocol before every launch. The public action text is descriptive and is never executed as a command.
+
+## Resolving factory prerequisites
+
+At each status audit, check what the factory can resolve within its existing authority, including independent preparation for work that still needs outside approval. Take the highest-ranked eligible work on each free lane. Preserve separate approval and resource gates.
+
+For work the factory can do, put `factory_work` on the dependent step in the [task registry](../scripts/factory_tasks.json). Give the work a verifiable outcome and a public title. Use an action string for a short definition, or an object like this one.
+
+```json
+{
+  "factory_work": {
+    "id": "RUNNER-CHECK",
+    "title": "Verify the matched runner",
+    "action": "Run both paths on synthetic inputs and compare calls and output digests.",
+    "minutes": 30
+  }
+}
+```
+
+The [prerequisite builder](../scripts/factory_prerequisites.py) inserts a CPU step before the dependent, inherits its original prerequisites, priority and milestone, then validates the resulting graph. Each audit and operator transition reconciles these steps under the same database lock. The first write records a single creation event. `view` previews the same graph without writing. Repeated checks and restarts reuse the ID and evidence. Keep registered definitions stable. For successive outcomes use an ordered array of work objects, each with a distinct ID. Append new steps in order so completed work keeps its receipts. Generated tasks belong to the operator database and must stay out of the manual milestone member lists.
+
+If work remains subject to consent or a decision after preparation, keep its separate typed gate on the dependent. The gate appears once all prerequisites finish. Without a gate, successful prerequisite evidence returns the dependent to the normal eligibility checks. A legacy hold without a classification triggers one resolution task. It stays closed until the operator explicitly clears or classifies the original condition. A `classify` alert flags a missing decision about that condition. Never infer permission from a note.
 
 ## Operating the graph
 
@@ -45,7 +66,8 @@ Run the following from the main checkout through the project Python interpreter.
 
 - When the status gate flags unclaimed work, take it and start it in the same wake. Each transition returns the next reservation if an eligible task exists. Check other free lanes too. The graph enforces one live reservation per lane. Never wait for the hourly check to progress a list of short tasks.
 - For a CPU task use `finish KEY --token TOKEN --detail "verified evidence reference"` only after completing the stated action. For a GPU task check queue and protocol, submit once and use `attach KEY --token TOKEN --detail EXACT-TICKET`. A clean queue exit unlocks receipt review. An explicit successful review gates scoring. Neither an exit nor a claim is a quality decision.
-- For a real blocker use `block KEY --token TOKEN --detail "cause and restart condition"`. Use `resume KEY --detail "resolution"` when resolved. Re-rank after each verdict or stop. Refresh the registered fallback before it runs out. When nothing is eligible, record the reason and restart condition in the local idle log. No idle polling or repeated audits.
+- For an internal obstacle during execution use `block KEY --token TOKEN --detail "private description of obstacle"`. This revokes the reservation and creates a CPU prerequisite. Use `--factory-work` with a public JSON definition for a specific deliverable. A nested obstacle requires an explicit new ID. Recover private details with `claims`. Complete the prerequisite with evidence. The scheduler reconsiders the original work automatically.
+- For an external dependency, add `--owner "Data provider" --resume-when "Authorized snapshot available"` to the block command. For a current decision use `--user-action "Approve the specified comparison"` instead. These fields are public. Use `resume KEY --detail "resolution"` only after verifying the external condition or decision. For gates declared directly in the registry, update the registry with the resolution. Re-rank after each verdict or stop. Refresh the registered fallback before it runs out. When nothing is eligible, record the reason and restart condition in the local idle log. No idle polling or repeated audits.
 - Before taking the last independent fallback, inspect the next decision and the other lane. Split a blocked task only where a prerequisite has its own verifiable output. Keep mutually exclusive branches on hold until the result and review select one. A `review-backlog` alert while a timed job runs calls for checking useful light work against the roadmap. Leave the alert visible if every remaining path needs evidence, resources or permission. Record the restart condition and resume on the next existing event.
 - Use `claims` locally to recover a reservation after a restart. A lease is valid for the specified minutes. Use `renew KEY --token TOKEN --detail "evidence of progress"` after verifying ownership and progress. Never replay a launch on timeout. A stale claim holds its lane until reconciled with the actual worker. Inspect missing, stale or failed tickets before recovery. Record a replacement attempt as a new task after authorization and explicitly rewire pending successors. Keep historical evidence.
 - Keep the task ID, prerequisites, action and lane of claimed or completed work immutable. Reprioritization is supported. Preserve unresolved entries. Remove completed branches from the active plan together with their edges when archiving. Add new work to the JSON plan using the existing schema, a unique ID, descriptive title, public completion criteria, priority, lane, minutes and prerequisites. An explicit hold describes the outside requirement. A pre-existing ticket or documented completed prerequisite may seed a migration. Verify with `view` before committing a plan. The plan is public. Keep personal data, local paths and raw commands out of it.

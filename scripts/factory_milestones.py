@@ -82,11 +82,15 @@ def project(graph, definitions):
         internal = {p for n in steps for p in n["needs"] if owners[p] == key}
         deliverables = [n for n in steps if n["id"] not in internal]
         # A downstream wait is not runnable when the upstream gate is closed.
-        frontier = [n for n in remaining if not n.get("blocked_by")] or remaining or deliverables
+        # A later approval or dependent step cannot mask the work that would
+        # unlock it. Pick among unfinished steps with no unfinished local parent.
+        open_ids = {n["id"] for n in remaining}
+        frontier = [n for n in remaining if open_ids.isdisjoint(n["needs"])] or deliverables
         leader = min(frontier, key=lambda n: (ORDER.index(n["state"]), not n.get("user_action"),
                                                n["effective"], n["id"]))
         data = {field: spec[field] for field in ("id", "title", "action", "goal", "sizes", "models", "members")}
-        data.update({field: leader[field] for field in ("state", "priority", "effective", "reason", "wait_for", "user_action")
+        data.update({field: leader[field] for field in ("state", "priority", "effective", "reason", "wait_for",
+                                                       "user_action", "owner", "resume_when")
                      if field in leader})
         data.update(needs=edges[key], level=1+max((result[p]["level"] for p in edges[key]), default=-1),
                     lane=leader["lane"], ticket=leader["ticket"] if remaining else None,

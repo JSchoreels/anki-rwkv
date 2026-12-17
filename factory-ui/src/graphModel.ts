@@ -1,7 +1,7 @@
 import type { FactoryTask, Plan, Result, TaskGraph } from './types';
 import { historyEntries, historicalGraph, type Entry } from './historyEntries';
 import { historicalMilestones, initiatives, registeredHistory, registeredInitiative } from './graphMapping';
-import { status as taskStatus } from './jobView';
+import { statusKey, statusNames } from './jobView';
 
 export type Granularity = 'milestones' | 'tasks';
 export type Period = 'open' | '24h' | '7d' | '30d' | 'all';
@@ -134,18 +134,13 @@ function matches(node: GraphNode, filter: GraphFilters, now: number, extra: Grap
   if (filter.size !== 'all' && !node.sizes.includes(filter.size)) return false;
   if (filter.status === 'open' && node.state === 'done' || filter.status === 'done' && node.state !== 'done') return false;
   if (filter.status === 'active' && !['running','claimed','queued'].includes(node.state)) return false;
-  const state = node.task ? taskStatus(node.task) : 'Reported';
-  if (filter.status === 'ready' && state !== 'Ready') return false;
-  if (filter.status === 'running' && state !== 'Running') return false;
-  if (filter.status === 'queued' && state !== 'Queued') return false;
-  if (filter.status === 'assigned' && state !== 'Assigned') return false;
-  if (filter.status === 'blocked' && !['Blocked','Blocked upstream'].includes(state)) return false;
-  if (filter.status === 'held' && state !== 'On hold') return false;
-  if (filter.status === 'waiting' && !['Needs prior jobs','Waiting for CPU','Waiting for GPU'].includes(state)) return false;
+  const state = node.task ? statusKey(node.task) : 'done';
+  if (Object.hasOwn(statusNames,filter.status) && filter.status !== state) return false;
   const query = filter.query.trim().toLowerCase();
   if (!query) return true;
   const text = [node, ...extra].flatMap(n => [
     n.id, n.title, n.goal, initiatives[n.initiative ?? ''], ...n.sizes, n.task?.action, n.task?.ref,
+    n.task?.owner, n.task?.resume_when, n.task?.user_action, n.task?.prepares,
     ...(n.task?.models ?? []), ...n.rows.map(r => r.text),
   ]).join(' ').toLowerCase();
   return query.split(/\s+/).every(term => text.includes(term));

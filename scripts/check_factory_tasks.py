@@ -9,7 +9,7 @@ import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
 
-from factory_tasks import init, transact
+from factory_tasks import init, private_claims, transact
 from factory_milestones import project, review_milestones
 
 
@@ -52,8 +52,8 @@ class FactoryTest(unittest.TestCase):
     def plan(self, *rows):
         self.path.write_text(json.dumps(dict(version=1, tasks=rows)),encoding="utf-8")
 
-    def op(self, op="view", *args):
-        return transact(op,*args, db=self.db,source=self.path,clock=lambda:self.env)
+    def op(self, op="view", *args, **kwargs):
+        return transact(op,*args, db=self.db,source=self.path,clock=lambda:self.env, **kwargs)
 
     def test_graph_integrity(self):
         for rows in ([task("AA")]*2,[task("AA", deps=["XX"])],
@@ -65,7 +65,7 @@ class FactoryTest(unittest.TestCase):
 
     def test_priority_and_parallel_independent_fallback(self):
         self.plan(task("AA",20),task("BB",5),task("CC",1,["AA"],lane="GPU"),
-                  task("DD",1,hold="Approval"),task("EE",1,["DD"]))
+                  task("DD",1,hold="Approval",user_action="Approve delivery"),task("EE",1,["DD"]))
         self.assertEqual(self.op()["ready"],["AA","BB"])
         take = self.op("take")
         self.assertEqual(take["claim"],"AA")
@@ -76,7 +76,8 @@ class FactoryTest(unittest.TestCase):
         self.assertEqual(self.op("take")["claim"],"BB")
 
     def test_hard_blocker_does_not_inherit_priority(self):
-        self.plan(task("AA",20),task("BB",5),task("CC",1,["AA","DD"]),task("DD",hold="Permission"))
+        self.plan(task("AA",20),task("BB",5),task("CC",1,["AA","DD"]),
+                  task("DD",hold="Permission",user_action="Approve coverage"))
         self.assertEqual(self.op()["ready"],["BB","AA"])
 
     def test_deterministic_critical_path(self):
@@ -86,8 +87,10 @@ class FactoryTest(unittest.TestCase):
     def test_diamond_and_block(self):
         self.plan(task("AA"),task("BB"),task("CC",1,["AA","BB"]),task("DD"))
         r = self.op("take")
-        s = self.op("block","AA",r["token"],"private blocker")
+        s = self.op("block","AA",r["token"],"private blocker",
+                    gate=dict(owner="Provider",resume_when="New snapshot available"))
         self.assertEqual(s["claim"],"BB")
+        self.assertEqual(self.op()["nodes"][0]["owner"],"Provider")
         self.assertNotIn("private",json.dumps(self.op()))
         t = self.op("finish","BB",s["token"],"private evidence")
         self.assertEqual(t["claim"],"DD")
@@ -97,6 +100,157 @@ class FactoryTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.op("finish","AA",r["token"],"old response")
         self.assertEqual(self.op("finish","AA",w["token"],"proof")["claim"],"CC")
+
+    def test_concurrent_audits_create_one_step_with_real_dependencies(self):
+        self.plan(task("AA",20),task("BB",2,["AA"],lane="GPU",
+                  factory_work=dict(id="PREP",title="Build runner",action="Verify selection",minutes=15)))
+        self.assertEqual(self.op()["ready"],["AA"])
+        with closing(sqlite3.connect(self.db)) as con:
+            self.assertFalse(con.execute("select 1 from sqlite_master where name='prerequisites'").fetchall())
+        with ThreadPoolExecutor(8) as pool:
+            audits = list(pool.map(lambda _:self.op("audit"),range(12)))
+        self.assertEqual([a["created"] for a in audits if "created" in a],[[{"id":"PREP","target":"BB"}]])
+        self.assertTrue(all(not a["taken"] and a["next"]=="AA" for a in audits))
+        init(self.db)
+        self.assertNotIn("created", self.op("audit"))
+        with closing(sqlite3.connect(self.db)) as con:
+            self.assertEqual(con.execute("select count(*) from events where op='prerequisite'").fetchone()[0],1)
+            self.assertEqual(con.execute("select id,target from prerequisites").fetchall(),[("PREP","BB")])
+        a,p,b = self.op()["nodes"]
+        self.assertEqual((a["effective"],p["lane"],p["prepares"],p["needs"]),(2,"CPU","BB",["AA"]))
+        self.assertEqual(b["needs"],["AA","PREP"])
+        token = self.op("take")["token"]
+        step = self.op("finish","AA",token,"confirmed")
+        self.assertEqual(step["claim"],"PREP")
+        self.assertEqual(self.op("finish","PREP",step["token"],"proof")["claim"],"BB")
+        self.assertNotIn("created", self.op("audit"))
+
+    def test_factory_owned_runtime_obstacle_replaces_claim_and_protects_notes(self):
+        self.plan(task("AA",1),task("BB",3))
+        old = self.op("take")["token"]
+        step = self.op("block","AA",old,"private path")
+        self.assertEqual(step["claim"],"FIX-AA")
+        self.assertEqual(private_claims(self.db)["FIX-AA"]["obstacle"],"private path")
+        with self.assertRaises(ValueError):
+            self.op("finish","AA",old,"stale worker")
+        with self.assertRaises(ValueError):
+            self.op("resume","AA",None,"skip")
+        with self.assertRaises(ValueError):
+            self.op("block","FIX-AA",step["token"],"loop")
+        self.assertNotIn("private",json.dumps([step,self.op(),self.op("audit")]))
+        child = self.op("block","FIX-AA",step["token"],"reason",
+                        work=dict(id="TOOL",action="Use pinned build"))
+        self.assertEqual(child["claim"],"TOOL")
+        retry = self.op("finish","TOOL",child["token"],"verified")
+        self.assertEqual(retry["claim"],"FIX-AA")
+        self.assertEqual(self.op("finish","FIX-AA",retry["token"],"proof")["claim"],"AA")
+
+    def test_later_decision_waits_for_generated_work_in_same_milestone(self):
+        from unittest.mock import patch
+        import factory_tasks
+        self.plan(task("AA",factory_work="Check synthetic parity",hold="Real data",
+                       user_action="Allow real data"),task("BB",deps=["AA"]))
+        definitions = [dict(id="ONE",title="Test",action="Decide",goal="Accuracy",
+                            sizes=["Small"],models=[],members=["AA","BB"])]
+        path = self.path.with_name("milestones.json")
+        path.write_text(json.dumps(definitions),encoding="utf-8")
+        with patch.object(factory_tasks,"PLAN",self.path),patch.object(factory_tasks,"MILESTONES",path):
+            self.assertEqual(self.op("audit")["next"],"PRE-AA")
+            view = self.op()
+            group, = view["milestones"]
+            self.assertEqual((group["focus"],group["deliverables"]),("PRE-AA",["BB"]))
+            self.assertNotIn("user_action",json.dumps(view))
+            self.assertEqual(group["members"].count("PRE-AA"),1)
+            step = self.op("take")
+            self.assertNotIn("claim",self.op("finish","PRE-AA",step["token"],"proof"))
+            view = self.op()
+            self.assertEqual(view["milestones"][0]["user_action"],"Allow real data")
+            self.assertEqual(view["nodes"][-1]["state"],"waiting")
+            self.assertEqual(view["nodes"][-1]["blocked_by"],["AA"])
+
+    def test_untyped_requirement_gets_one_safe_resolution_step(self):
+        self.plan(task("AA",hold="Unknown requirement"))
+        self.assertEqual(self.op("audit")["next"],"PRE-AA")
+        step = self.op("take")
+        report = self.op("finish","PRE-AA",step["token"],"evidence")
+        self.assertIn("classify:AA",report["alerts"])
+        self.assertNotIn("claim",report)
+        self.assertNotIn("created",self.op("audit"))
+        self.plan(task("AA"))
+        self.assertEqual(self.op("take")["claim"],"AA")
+
+    def test_existing_unclassified_receipt_stays_closed_after_recovery(self):
+        self.plan(task("AA",1),task("BB",2))
+        self.op("take")
+        # Simulate the old local format with a private note and no gate type.
+        with closing(sqlite3.connect(self.db)) as con, con:
+            row = json.loads(con.execute("SELECT payload FROM tasks WHERE id='AA'").fetchone()[0])
+            row.update(state="blocked",note="private condition")
+            con.execute("UPDATE tasks SET payload=? WHERE id='AA'",(json.dumps(row),))
+        self.assertEqual(self.op("audit")["created"],[dict(id="PRE-AA",target="AA")])
+        self.assertNotIn("private",json.dumps(self.op()))
+        step = self.op("take")
+        result = self.op("finish","PRE-AA",step["token"],"needs confirmation")
+        self.assertEqual(result["claim"],"BB")
+        self.assertIn("classify:AA",result["alerts"])
+        self.op("block","BB",result["token"],"private issue")
+        self.assertEqual(private_claims(self.db)["AA"],row)
+        self.assertNotIn("created",self.op("audit"))
+
+    def test_pause_and_existing_reservations_cannot_be_bypassed(self):
+        self.plan(task("AA"))
+        active = self.op("take")
+        self.plan(task("AA",factory_work="Extra work"))
+        with self.assertRaises(ValueError):
+            self.op("audit")
+        self.plan(task("AA"),task("BB",factory_work="Prepare"))
+        self.env["paused"] = True
+        report = self.op("audit")
+        self.assertEqual(report["created"],[dict(id="PRE-BB",target="BB")])
+        self.assertIsNone(report["next"])
+        self.assertEqual(private_claims(self.db)["AA"]["token"],active["token"])
+        self.assertEqual(next(n for n in self.op()["nodes"] if n["id"]=="PRE-BB")["wait_for"],"pause")
+
+    def test_extend_preparation_after_first_receipt_without_repeating_it(self):
+        first = dict(id="BUILD",action="Verify path")
+        second = dict(id="REVIEW",action="Inspect launcher")
+        def declare(work):
+            self.plan(task("AA",factory_work=work,hold="Scope",user_action="Approve coverage"))
+        declare(first)
+        step = self.op("take")
+        self.op("finish","BUILD",step["token"],"paths match")
+        declare([first,second])
+        report = self.op("audit")
+        self.assertEqual(report["created"],[dict(id="REVIEW",target="AA")])
+        self.assertEqual(report["next"],"REVIEW")
+        self.assertNotIn("user_action",json.dumps(self.op()))
+        build,review,parent = self.op()["nodes"]
+        self.assertEqual((build["state"],review["needs"],parent["needs"]),
+                         ("done",["BUILD"],["BUILD","REVIEW"]))
+        for invalid in ([second,first],[first,first],[]):
+            declare(invalid)
+            with self.assertRaises(ValueError):
+                self.op("audit")
+        declare([first,second])
+        self.assertNotIn("created",self.op("audit"))
+
+    def test_bad_gate_or_conflicting_definition_rolls_back(self):
+        for gate in (dict(owner="Provider"),dict(owner="Factory",resume_when="Build"),
+                     dict(owner="Provider",resume_when="Done",user_action="Approve")):
+            self.plan(task("AA",hold="test",**gate))
+            with self.assertRaises(ValueError):
+                self.op("audit")
+        self.plan(task("AA",factory_work="Build"),task("BB",factory_work=dict(id="AA",action="Check")))
+        with self.assertRaises(ValueError):
+            self.op("audit")
+        self.plan(task("AA",factory_work=dict(action="Build",lane="GPU")))
+        with self.assertRaises(ValueError):
+            self.op("audit")
+        self.plan(task("AA",factory_work="Build"))
+        self.assertEqual(len(self.op("audit")["created"]),1)
+        self.plan(task("AA",factory_work="Change"))
+        with self.assertRaises(ValueError):
+            self.op("audit")
 
     def test_contending_workers_and_restart(self):
         self.plan(task("AA"),task("BB"))
@@ -178,12 +332,15 @@ class FactoryTest(unittest.TestCase):
             self.assertEqual(con.execute("select op from events").fetchone()[0],"invalid")
 
     def test_upstream_and_user_holds(self):
-        self.plan(task("AA",hold="needs compiler"),task("BB",deps=["AA"],hold="needs binary"),
+        self.plan(task("AA",hold="needs data",owner="Campaign",resume_when="Counts available"),
+                  task("BB",deps=["AA"],hold="needs access",owner="Provider",resume_when="Permitted"),
                   task("CC",deps=["AA","BB"]), task("DD",hold="decision",user_action="Choose A or B"),
                   task("EE",deps=["AA"],hold="review",user_action="Approve delivery"))
         nodes = {n["id"]:n for n in self.op()["nodes"]}
         self.assertEqual(nodes["CC"]["blocked_by"],["AA"])
         self.assertEqual(nodes["BB"]["blocked_by"],["AA"])
+        self.assertEqual(nodes["BB"]["state"],"waiting")
+        self.assertNotIn("owner",nodes["BB"])
         self.assertEqual(nodes["CC"]["wait_for"],"dependencies")
         self.assertNotIn("user_action",nodes["EE"])
         self.assertEqual(nodes["DD"]["user_action"],"Choose A or B")
@@ -230,7 +387,8 @@ class FactoryTest(unittest.TestCase):
         self.assertNotIn("eta_at",done)
 
     def test_milestones_require_the_decision_and_unique_coverage(self):
-        self.plan(task("AA",done="proof"), task("BB",deps=["AA"],hold="missing binary"),
+        self.plan(task("AA",done="proof"), task("BB",deps=["AA"],hold="missing data",
+                  owner="Provider",resume_when="Dataset available"),
                   task("CC",deps=["BB"]))
         graph = self.op()
         a = dict(id="ONE",title="Review",action="Verify",goal="Data quality",sizes=[],models=[],members=["AA"])

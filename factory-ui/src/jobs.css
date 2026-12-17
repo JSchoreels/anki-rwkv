@@ -68,10 +68,10 @@ html:has(.job-dialog[open]) { overflow: hidden; }
 .job-label b { display: flex; align-items: center; gap: 5px; }
 .job-label b::before { content: ''; background: currentColor; width: 6px; height: 6px; border-radius: 50%; }
 .job-node[data-state=done] b { color: var(--c-go, #24b88a); }
-.job-node:is([data-state=running],[data-state=claimed],[data-state=queued]) b { color: var(--accent); }
-.job-node:is([data-state=held],[data-state=ready]) b { color: var(--c-extend, #d59a45); }
+.job-node:is([data-state=running],[data-state=assigned],[data-state=queued],[data-state=ready]) b { color: var(--accent); }
+.job-node[data-state=blocked] b { color: var(--c-extend, #d59a45); }
 .job-node:is([data-state=failed],[data-state=stale]) b { color: var(--c-fail, #e76674); }
-.job-node[data-decision=yes] b { color: var(--c-rejected); }
+.job-node[data-state=held] b { color: var(--c-rejected); }
 .job-node.neighbour { border-color: var(--muted); }
 .job-node:is(:hover,[aria-pressed=true]) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .job-node[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }

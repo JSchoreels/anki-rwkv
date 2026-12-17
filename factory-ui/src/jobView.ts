@@ -1,16 +1,26 @@
-import type { BacklogItem, FactoryTask, TaskState } from './types';
+import type { BacklogItem, FactoryTask } from './types';
 
-const names: Record<TaskState, string> = {
-  done: 'Done', held: 'Blocked', running: 'Running', queued: 'Queued', claimed: 'Assigned',
-  waiting: 'Waiting', ready: 'Ready', failed: 'Failed', stale: 'Check owner',
+export const statusNames = {
+  ready: 'Ready', running: 'Running', queued: 'Queued', assigned: 'Assigned',
+  blocked: 'Blocked', held: 'On hold', waiting: 'Waiting', failed: 'Failed',
+  stale: 'Check owner', done: 'Done',
 };
 
+// Use the same classification for filters, cards and the decision indicator.
+// Older snapshots can contain a future gate or a hold without an outside owner.
+export function statusKey(n: FactoryTask): keyof typeof statusNames {
+  if (n.blocked_by?.length || n.wait_for) return 'waiting';
+  if (n.state === 'held') {
+    if (n.user_action) return 'held';
+    return n.owner && n.resume_when ? 'blocked' : 'waiting';
+  }
+  if (n.state === 'queued' && !n.ticket) return 'waiting';
+  return n.state === 'claimed' ? 'assigned' : n.state;
+}
+
 export function status(n: FactoryTask) {
-  if (n.blocked_by?.length) return 'Blocked upstream';
-  if (n.state === 'held' && n.user_action) return 'On hold';
   if (n.wait_for === 'lane') return 'Waiting for ' + n.lane;
-  if (n.wait_for === 'dependencies') return 'Needs prior jobs';
-  return names[n.state];
+  return statusNames[statusKey(n)];
 }
 
 // Only an exact experiment ID or explicit ref establishes membership.
@@ -38,13 +48,14 @@ export function origin(task: FactoryTask, nodes: FactoryTask[], backlog: Backlog
 }
 
 export function jobReason(n: FactoryTask) {
-  if (n.blocked_by?.length) return n.state === 'held' ? 'Additional requirement · ' + n.reason : '';
-  if (n.user_action) return 'Needs your input · ' + n.user_action;
-  switch (n.state) {
-    case 'held': return n.reason;
+  switch (statusKey(n)) {
+    case 'held': return 'Needs your input · ' + n.user_action;
+    case 'waiting':
+      if (n.blocked_by?.length || n.wait_for === 'dependencies') return 'Waiting for prerequisites.';
+      return n.reason || 'Waiting for review.';
     case 'queued': return 'Ticket submitted. Waiting in the GPU queue.';
     case 'ready': return 'Prerequisites met. Available for assignment.';
-    case 'claimed': return 'Factory Log has taken this job.';
+    case 'assigned': return 'Factory Log has taken this job.';
     default: return n.reason;
   }
 }

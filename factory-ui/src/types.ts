@@ -183,8 +183,11 @@ export interface FactoryTask {
   models?: string[];
   outcome?: string;
   ref?: string | null;
-  wait_for?: 'dependencies' | 'lane';
+  wait_for?: 'dependencies' | 'lane' | 'pause' | 'window' | 'review';
   blocked_by?: string[];
+  prepares?: string;
+  owner?: string;
+  resume_when?: string;
   user_action?: string;
   queued_at?: string;
   assigned_at?: string;

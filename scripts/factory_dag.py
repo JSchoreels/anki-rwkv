@@ -23,13 +23,27 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
+def validate_gate(task):
+    """Public external and decision gates must have a concrete exit condition."""
+    for field in ("owner", "resume_when", "user_action"):
+        if field in task:
+            require(isinstance(task[field], str) and task[field].strip(), f"Empty {field}")
+    if "user_action" in task:
+        require("owner" not in task and "resume_when" not in task, "Choose one gate type")
+    else:
+        require("owner" in task and "resume_when" in task, "Give the external owner and restart condition")
+        require(task["owner"].strip().lower() not in ("factory", "factory log", "operator", "internal"),
+                "Use factory_work for a factory-owned requirement")
+
+
 def validate(plan):
     require(set(plan) == {"version", "tasks"} and plan["version"] == 1, "Unknown plan version")
     require(isinstance(plan["tasks"], list) and plan["tasks"], "No registered tasks")
     tasks = {}
     required = {"id", "title", "priority", "lane", "needs", "minutes", "action"}
     for task in plan["tasks"]:
-        require(required <= task.keys() <= required | {"hold", "ticket", "done", "timing", "ref", "eta_at", "user_action"}, "Invalid task fields")
+        require(required <= task.keys() <= required | {"hold", "ticket", "done", "timing", "ref", "eta_at",
+                                                      "user_action", "owner", "resume_when"}, "Invalid task fields")
         key = task["id"]
         require(KEY.fullmatch(key) and key not in tasks, f"Bad or repeated ID {key}")
         require(task["lane"] in LANES and type(task.get("timing", False)) is bool, f"Invalid lane {key}")
@@ -39,7 +53,9 @@ def validate(plan):
             if field in task:
                 require(isinstance(task[field], str) and task[field].strip(), f"Empty {field} at {key}")
         require(len(task.keys() & {"ticket", "done", "hold"}) <= 1, f"Conflicting state at {key}")
-        require("user_action" not in task or "hold" in task, f"Decision requires an explicit hold at {key}")
+        if task.keys() & {"owner", "resume_when", "user_action"}:
+            require("hold" in task, f"Gate requires an explicit hold at {key}")
+            validate_gate(task)
         if "ticket" in task:
             require(task["lane"] == "GPU" and TICKET.fullmatch(task["ticket"]), f"Invalid ticket {key}")
         if "eta_at" in task:
@@ -129,8 +145,21 @@ def schedule(plan, records, env):
                           level=1+max((nodes[d]["level"] for d in deps), default=-1),
                           minutes=task["minutes"], state=state, reason=reason,
                           ticket=ticket[:6] if ticket else None, action=task["action"], ref=task.get("ref"))
-        if not unmet and state == "held" and task.get("user_action"):
-            nodes[key]["user_action"] = task["user_action"]
+        if state == "held":
+            node = nodes[key]
+            gate = rec.get("gate", task)
+            if unmet:
+                # Surface only the first actionable gate in a chain.
+                node.update(state="waiting", wait_for="dependencies", reason="Waiting for prerequisites")
+            elif gate.get("user_action"):
+                node.update(user_action=gate["user_action"], owner="Jonathan", resume_when=gate["user_action"])
+            elif gate.get("owner"):
+                node.update(owner=gate["owner"], resume_when=gate["resume_when"])
+                if "gate" in rec:
+                    node["reason"] = "Waiting for an external requirement"
+            else:
+                node.update(state="waiting", wait_for="review", reason="Unclassified requirement")
+                alerts.append("classify:" + key)
     for ticket, row in env["live"].items():
         if "gpu" in row["claims"]:
             occupied.add("GPU")
@@ -145,7 +174,7 @@ def schedule(plan, records, env):
     # A branch with a hard blocker cannot monopolize an unrelated lane.
     blocked, length = set(), {}
     for key, node in nodes.items():
-        if node["state"] in ("held", "failed", "stale") or blocked.intersection(node["needs"]):
+        if node["state"] in ("held", "failed", "stale", "waiting") or blocked.intersection(node["needs"]):
             blocked.add(key)
         length[key] = node["minutes"]
     for key in reversed(order):
@@ -163,9 +192,9 @@ def schedule(plan, records, env):
         if any(nodes[d]["state"] != "done" for d in node["needs"]):
             node.update(state="waiting", wait_for="dependencies", reason="Waiting for prerequisites")
         elif env["paused"]:
-            node.update(state="held", reason="Factory paused")
+            node.update(state="waiting", wait_for="pause", reason="Factory paused")
         elif quiet(tasks[key], env):
-            node.update(state="held", reason="Quiet window")
+            node.update(state="waiting", wait_for="window", reason="Quiet window")
         elif node["lane"] in occupied:
             node.update(state="waiting", wait_for="lane", reason=f'{node["lane"]} already reserved')
         else:
@@ -179,7 +208,7 @@ def schedule(plan, records, env):
             previous = nodes[parent]
             if previous.get("blocked_by"):
                 roots.update(dict.fromkeys(previous["blocked_by"]))
-            elif previous["state"] in ("held", "failed", "stale"):
+            elif previous["state"] in ("held", "failed", "stale") or previous.get("wait_for") == "review":
                 roots[parent] = None
         if roots:
             node["blocked_by"] = list(roots)

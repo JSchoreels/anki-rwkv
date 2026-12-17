@@ -180,11 +180,14 @@ test('time windows respect exact timestamps and date-only Brussels records acros
   assert.equal(ids('all').length,results.length);
 });
 
-test('status filters distinguish a technical block, a user hold, and a queued ticket', () => {
+test('only external requirements count as blocked, and only real tickets count as queued', () => {
   const task=(id,state,extra={})=>({id,title:id,action:'Action',state,needs:[],level:0,effective:1,priority:1,lane:'CPU',ticket:null,reason:'',...extra});
   const graph={version:1,ready:[],alerts:[],paused:false,nodes:[
-    task('READY','ready'),task('RUN','running'),task('QUEUED','queued'),task('BLOCK','held'),
-    task('HOLD','held',{user_action:'Approve'}),task('DEPENDENCY','waiting',{wait_for:'dependencies'}),
+    task('READY','ready'),task('RUN','running'),task('QUEUED','queued',{ticket:'123456'}),
+    task('BLOCK','held',{owner:'Data provider',resume_when:'Data available'}),
+    task('HOLD','held',{user_action:'Approve'}),task('DEPENDENCY','waiting',{wait_for:'dependencies',blocked_by:['BLOCK']}),
+    task('PAUSE','waiting',{wait_for:'pause'}),task('QUIET','waiting',{wait_for:'window'}),
+    task('NO-TICKET','queued'),task('FAILED','failed'),task('STALE','stale'),
   ]};
   const model=buildGraph(graph,[],[]);
   const ids=status=>projectGraph(model,{...defaultFilters,view:'tasks',status},Date.now()).map(n=>n.id);
@@ -193,16 +196,19 @@ test('status filters distinguish a technical block, a user hold, and a queued ti
   assert.deepEqual(ids('queued'),['QUEUED']);
   assert.deepEqual(ids('blocked'),['BLOCK']);
   assert.deepEqual(ids('held'),['HOLD']);
-  assert.deepEqual(ids('waiting'),['DEPENDENCY']);
+  assert.deepEqual(ids('waiting'),['DEPENDENCY','PAUSE','QUIET','NO-TICKET']);
+  assert.deepEqual(ids('failed'),['FAILED']);
+  assert.deepEqual(ids('stale'),['STALE']);
 });
 
-test('job statuses distinguish decisions, technical gates, dependencies, and tickets', () => {
-  assert.equal(status({state:'held'}), 'Blocked');
+test('job statuses distinguish decisions, external gates, dependencies, and tickets', () => {
+  assert.equal(status({state:'held'}), 'Waiting');
+  assert.equal(status({state:'held',owner:'Data provider',resume_when:'Data available'}), 'Blocked');
   assert.equal(status({state:'held',user_action:'Approve a new round'}), 'On hold');
-  assert.equal(status({state:'waiting',blocked_by:['UPSTREAM']}), 'Blocked upstream');
-  assert.equal(status({state:'waiting',wait_for:'dependencies'}), 'Needs prior jobs');
+  assert.equal(status({state:'waiting',blocked_by:['UPSTREAM']}), 'Waiting');
+  assert.equal(status({state:'waiting',wait_for:'dependencies'}), 'Waiting');
   assert.equal(status({state:'waiting',wait_for:'lane',lane:'CPU'}), 'Waiting for CPU');
-  assert.equal(status({state:'queued'}), 'Queued');
+  assert.equal(status({state:'queued',ticket:'123456'}), 'Queued');
   const nodes = [{id:'AA',needs:[],state:'done',level:0},{id:'BB',needs:['AA'],level:1},
     {id:'CC',needs:['AA','BB'],level:2}];
   assert.deepEqual(openJobs(nodes).map(n => [n.id,n.level,n.needs]), [['BB',0,[]],['CC',1,['BB']]]);
@@ -242,17 +248,37 @@ test('milestones keep tasks out of the overview and retain a way to inspect them
   assert.match(render(overview,{...snapshot,graph:{...graph,milestones:[dataset]},results:[],plan:[]}),/Data quality<\/span><span>Dataset/);
 });
 
-test('inspector preserves user decisions and upstream blockers even when filtered out', () => {
+test('inspector shows only actionable decisions and links to the cause of a wait', () => {
   const task=(id,state,extra={})=>({id,title:'Task '+id,action:'Inspect',state,needs:[],level:0,
     effective:1,priority:1,lane:'CPU',ticket:null,reason:'',...extra});
   const graph={version:1,ready:[],alerts:[],paused:false,nodes:[
     task('OLD','done',{ended_at:'2026-01-01T10:00:00Z'}),
-    task('WAIT','held',{needs:['OLD'],level:1,blocked_by:['OLD'],user_action:'Approve a specific comparison'}),
+    task('WAIT','held',{needs:['OLD'],level:1,user_action:'Approve a specific comparison'}),
   ]};
   const html=render(overview,{...snapshot,graph,results:[],plan:[]});
   assert.match(html,/Needs your input · Approve a specific comparison/);
-  assert.match(html,/Blocked by.*Task OLD/);
+  assert.match(html,/Requires.*Task OLD/);
   assert.doesNotMatch(html,/data-job-id="OLD"/);
+  graph.nodes[1].blocked_by=['OLD'];
+  const pending=render(overview,{...snapshot,graph,results:[],plan:[]});
+  assert.match(pending,/Waiting on.*Task OLD/);
+  assert.doesNotMatch(pending,/Approve a specific comparison/);
+  graph.nodes=[task('EXT','held',{owner:'Data provider',resume_when:'Data available'})];
+  const external=render(overview,{...snapshot,graph,results:[],plan:[]});
+  assert.match(external,/External owner · Data provider/);
+  assert.match(external,/To resume · Data available/);
+});
+
+test('the milestone inspector names the generated prerequisite and its dependent', () => {
+  const step={id:'PREP',title:'Build runner',lane:'CPU',prepares:'TEST',needs:[],level:0,
+    effective:1,priority:1,state:'ready',reason:'',action:'Compare outputs'};
+  const dependent={...step,id:'TEST',title:'Test',prepares:undefined,needs:['PREP'],level:1,state:'waiting'};
+  const graph={version:1,ready:['PREP'],alerts:[],paused:false,nodes:[step,dependent]};
+  const milestone={...step,id:'TRIAL',prepares:undefined,title:'Qualification',members:['PREP','TEST'],
+    focus:'PREP',goal:'Training speed',sizes:['Tiny']};
+  const inspect=graph=>render(overview,{...snapshot,graph,results:[],plan:[]});
+  assert.match(inspect({...graph,milestones:[milestone]}),/Factory prerequisite .*Build runner \(PREP\)/);
+  assert.match(inspect(graph),/Factory prerequisite for .*Test \(TEST\)/);
 });
 
 test('job graph renders a diamond with a ready task and the complete dependency menu', () => {

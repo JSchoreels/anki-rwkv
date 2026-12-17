@@ -2,7 +2,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 're
 import type { BacklogItem, Plan, Result, TaskGraph } from './types';
 import { buildGraph, defaultFilters, projectGraph, type GraphFilters, type GraphNode, type Granularity, type Period } from './graphModel';
 import { initiatives } from './graphMapping';
-import { jobReason, status, timing } from './jobView';
+import { jobReason, status, statusKey, statusNames, timing } from './jobView';
 import { Text } from './ui';
 import './jobs.css';
 
@@ -104,7 +104,8 @@ function TaskMap({graph,results=[],plans=[]}:GraphProps) {
   const children = current ? allNodes.filter(n=>n.needs.includes(current.id)) : [];
   const neighbors = new Set([...(current?.needs ?? []),...children.map(n=>n.id)]);
   const active = graph.nodes.filter(n=>['running','queued','claimed'].includes(n.state));
-  const decisions = graph.nodes.filter(n=>n.user_action);
+  const decisions = graph.nodes.filter(n=>statusKey(n)==='held');
+  const prerequisite = graph.nodes.find(n=>n.id===current?.task?.focus && n.prepares && n.state!=='done');
   const availableGoals = [...new Set([...model.tasks,...model.milestones].map(n=>n.goal))].sort();
 
   useEffect(()=>{
@@ -203,7 +204,10 @@ function TaskMap({graph,results=[],plans=[]}:GraphProps) {
       </select></label>
       <label>Objective <select aria-label="Objective" value={filters.goal} onChange={e=>change({goal:e.target.value})}><option value="all">All objectives</option>{availableGoals.map(v=><option key={v}>{v}</option>)}</select></label>
       <label>Size <select aria-label="Model size" value={filters.size} onChange={e=>change({size:e.target.value})}><option value="all">All sizes</option>{['Big','Medium','Small','Tiny','Dataset'].map(v=><option key={v}>{v}</option>)}</select></label>
-      <label>Status <select aria-label="Status" value={filters.status} onChange={e=>change({status:e.target.value})}><option value="all">All statuses</option><option value="open">Open</option><option value="ready">Ready</option><option value="running">Running</option><option value="queued">Queued</option><option value="assigned">Assigned</option><option value="blocked">Blocked</option><option value="held">On hold</option><option value="waiting">Waiting</option><option value="done">Done</option></select></label>
+      <label>Status <select aria-label="Status" value={filters.status} onChange={e=>change({status:e.target.value})}>
+        <option value="all">All statuses</option><option value="open">Open</option>
+        {Object.entries(statusNames).map(([key,name])=><option key={key} value={key}>{name}{key==='blocked'?' · external':key==='held'?' · your input':''}</option>)}
+      </select></label>
       <label className="job-query">Search <input type="search" aria-label="Search graph" value={filters.query} placeholder="Name or ID" onChange={e=>change({query:e.target.value})}/></label>
     </div>
     <div className="job-context">
@@ -228,7 +232,7 @@ function TaskMap({graph,results=[],plans=[]}:GraphProps) {
             return <path key={id+'>'+n.id} data-from={id} data-to={n.id} className={'job-edge'+([id,n.id].includes(current?.id ?? '')?' nearby':'')} d={edgePath(a,b)} markerEnd={`url(#${marker})`}/>;
           }))}
         </svg>
-        {visible.map(n=>{const p=pos.get(n.id)!; const references=refs(n); const group=initiatives[n.initiative ?? '']; return <button type="button" key={n.id} data-job-id={n.id} data-kind={n.kind} data-state={n.state} aria-pressed={current?.id===n.id}
+        {visible.map(n=>{const p=pos.get(n.id)!; const references=refs(n); const group=initiatives[n.initiative ?? '']; return <button type="button" key={n.id} data-job-id={n.id} data-kind={n.kind} data-state={n.task ? statusKey(n.task) : n.state} aria-pressed={current?.id===n.id}
           className={'job-node'+(neighbors.has(n.id)?' neighbour':'')} style={{gridColumn:p.x+1,gridRow:p.y+1}} onClick={()=>{setPicked(n.id);setDetailsOpen(true);}}>
           <span className="job-category" data-goal={n.goal}><span>{n.kind==='unassigned'?'Needs assignment':n.goal}</span><span>{n.sizes.join(' + ') || 'Unspecified'}</span></span>
           <strong><Text value={n.title}/></strong><small>{n.kind==='unassigned'?'Browsing group':displayId(n)}{references.length>0 && <span className="job-models"> · {references.join(' + ')}</span>}</small>
@@ -248,8 +252,14 @@ function TaskMap({graph,results=[],plans=[]}:GraphProps) {
         {current.task?.outcome && <p><Text value={current.task.outcome}/></p>}
         {current.rows.find(r=>r.result?.takeaway && r.result.takeaway!=='pending')?.result?.takeaway &&
           <p className="job-outcome"><Text value={current.rows.find(r=>r.result?.takeaway && r.result.takeaway!=='pending')!.result!.takeaway}/></p>}
-        {current.task?.user_action && <p className="hint">Needs your input · {current.task.user_action}</p>}
-        {current.task && jobReason(current.task) && !current.task.user_action && <p className="hint">{jobReason(current.task)}</p>}
+        {current.task && jobReason(current.task) && <p className="hint">{jobReason(current.task)}</p>}
+        {current.task && statusKey(current.task)==='blocked' && <>
+          <div>External owner · {current.task.owner}</div>
+          <div>To resume · {current.task.resume_when}</div>
+        </>}
+        {prerequisite && <div>Factory prerequisite <button className="job-link" onClick={()=>drill({
+          filters:{...defaultFilters,view:'tasks',period:'all'},picked:prerequisite.id,focus:current.id,
+        })}>{prerequisite.title} ({prerequisite.id})</button></div>}
         {current.kind==='unassigned' && <p>These recorded results have no verified milestone assignment. They remain searchable as individual tasks.</p>}
         <div className="job-inspector-actions">
           {current.kind!=='task' && <button className="job-link" onClick={()=>drill({filters:{...filters,view:'tasks'},focus:current.id})}>View tasks</button>}
@@ -257,8 +267,8 @@ function TaskMap({graph,results=[],plans=[]}:GraphProps) {
           {current.rows.find(r=>r.result?.link?.href && safeLink(r.result.link.href))?.result?.link && (()=>{const link=current.rows.find(r=>r.result?.link?.href && safeLink(r.result.link.href))!.result!.link!; return <a className="job-link" href={link.href}>Read report →</a>;})()}
         </div>
         {fullCurrent.needs.length>0 && <div>Requires {fullCurrent.needs.map(nodeLink)}</div>}
-        {!!current.task?.blocked_by?.length && <div>Blocked by {current.task.blocked_by.map(nodeLink)}</div>}
-        {children.length>0 && <div>Unlocks {children.map(n=>nodeLink(n.id))}</div>}
+        {!!current.task?.blocked_by?.length && <div>Waiting on {current.task.blocked_by.map(nodeLink)}</div>}
+        {children.length>0 && <div>{current.task?.prepares?'Factory prerequisite for ':'Unlocks '}{children.map(n=>nodeLink(n.id))}</div>}
         {Object.entries(current.sources).map(([id,why])=><div className="hint" key={id}>{id}: {why}</div>)}
         {current.rows.length>0 && <details className="job-evidence"><summary>{current.rows.length} {current.rows.length===1?'record':'records'} and results</summary>
           {current.rows.map((r,i)=><div className="job-evidence-row" key={i}><b><Text value={r.title}/></b> <span className="hint">{r.day || 'Date unknown'}{r.result?.gpu_minutes != null && ' · '+r.result.gpu_minutes+' GPU minutes'}</span>

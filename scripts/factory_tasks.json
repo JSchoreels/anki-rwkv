@@ -359,7 +359,8 @@
       "minutes": 30,
       "timing": true,
       "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
-      "hold": "The accepted runner bypasses Tiny carry assembly. Require a reviewed matching runner with selector coverage and explicit approval for a counted speed round."
+      "hold": "Counted device timing requires approval after runner qualification.",
+      "user_action": "Approve a counted Tiny speed round with the qualified runner."
     },
     {
       "id": "JAN-LINKS",
@@ -392,6 +393,8 @@
       "minutes": 30,
       "action": "Reassess donation-only feasibility once authorized data and counts are available.",
       "hold": "January data and permission review",
+      "owner": "Data campaign",
+      "resume_when": "The January snapshot and authorized eligibility counts are available for the agreed split.",
       "ref": "SM176"
     },
     {
@@ -402,7 +405,15 @@
       "needs": [],
       "minutes": 30,
       "action": "Resolve the review and memory requirements for the first export tier.",
-      "hold": "Consent review and memory limit",
+      "factory_work": {
+        "id": "DX01-MEMORY",
+        "title": "Bound review grouping memory",
+        "minutes": 40,
+        "action": "Check the current grouping implementation against the 6 GB limit. Use existing evidence if sufficient. Otherwise demonstrate bounded grouping on synthetic duplicate histories with exact membership and counts. No donor files or export."
+      },
+      "hold": "Review log export requires verified consent.",
+      "owner": "Consent review",
+      "resume_when": "The approved consent policy and ledger cover the intended export.",
       "ref": "DX01"
     },
     {
@@ -415,7 +426,9 @@
       ],
       "minutes": 30,
       "action": "Check the content-filter evaluation requirements after the first export tier.",
-      "hold": "Labelled sample and permission required",
+      "hold": "Content filter validation requires a permitted labelled sample.",
+      "owner": "Data campaign",
+      "resume_when": "At least 500 labelled medical notes with the required consent are available.",
       "ref": "DX03"
     },
     {
@@ -550,7 +563,22 @@
       ],
       "minutes": 35,
       "action": "Require a reviewed runner, exact unchanged reference, real untimed branch receipts and identical exposure. Stop on a missing fallback or unequal updates.",
-      "hold": "Needs an approved matching runner and scope for real untimed coverage. Synthetic receipts do not qualify."
+      "factory_work": [
+        {
+          "id": "W01-MATCH",
+          "title": "Build a matched Tiny training runner",
+          "minutes": 45,
+          "action": "Instrument the pinned Tiny training path in isolated scratch on synthetic CPU inputs. Prove both arms reach carry assembly, count selector calls, verify unchanged reference outputs and exercise fallbacks 14–16. No real histories, GPU or timing run."
+        },
+        {
+          "id": "W01-LAUNCHER",
+          "title": "Prepare and review the paired Tiny launcher",
+          "minutes": 45,
+          "action": "Freeze both launcher paths against the pinned Tiny timing source in isolated scratch. Instrument training entry, selection and fallback. Review matched inputs, unchanged reference and rejection of missing or unequal outputs using synthetic CPU fixtures only. No real histories, GPU or timing run."
+        }
+      ],
+      "hold": "Real untimed coverage requires a reviewed runner and authorization.",
+      "user_action": "Approve untimed Tiny coverage on public training inputs after the paired launcher passes review."
     },
     {
       "id": "W01-DECIDE",

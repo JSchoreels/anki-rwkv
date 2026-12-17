@@ -8,10 +8,12 @@ import secrets
 import sqlite3
 
 if __package__:
-    from .factory_dag import TICKET, digest, identity, require, schedule, validate
+    from .factory_dag import TICKET, digest, identity, require, schedule, validate, validate_gate
+    from .factory_prerequisites import expand, include_prerequisites
     from .factory_milestones import project, review_milestones
 else:
-    from factory_dag import TICKET, digest, identity, require, schedule, validate
+    from factory_dag import TICKET, digest, identity, require, schedule, validate, validate_gate
+    from factory_prerequisites import expand, include_prerequisites
     from factory_milestones import project, review_milestones
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,11 +69,6 @@ def init(db=DB):
         """)
 
 
-def inspect_graph(con, plan, env):
-    rows = {k:json.loads(v) for k,v in con.execute("SELECT id,payload FROM tasks")}
-    return rows, schedule(plan, rows, env)
-
-
 def graph_times(con, graph, plan, records, env):
     """Project public clocks from this snapshot. Never expose private evidence or claim deadlines."""
     definitions = {task["id"]: task for task in plan["tasks"]}
@@ -122,24 +119,38 @@ def summary(graph):
     return result
 
 
-def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock=environment):
+def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock=environment,
+             gate=None, work=None):
     """Changes, their evidence and successor reservation commit atomically."""
     with closing(sqlite3.connect(db.as_uri()+"?mode=rw", uri=True, timeout=8)) as con, con:
         con.execute("BEGIN" if op=="view" else "BEGIN IMMEDIATE")
-        plan = read(source)
+        original = read(source)
         env = clock()
+        now = env["now"]
+        require(op=="block" or (gate is None and work is None), "Blocker fields require block")
+        require(gate is None or work is None, "Choose an outside dependency or factory work")
+        def read_records():
+            return {k:json.loads(v) for k,v in con.execute("SELECT id,payload FROM tasks")}
+        records = read_records()
+        con.execute("SAVEPOINT prepare_graph")
         try:
-            records, graph = inspect_graph(con, plan, env)
+            plan, links, created = expand(con, original, records, now=None if op=="view" else now)
+            graph = schedule(plan, records, env)
+            for node in graph["nodes"]:
+                if node["id"] in links:
+                    node["prepares"] = links[node["id"]]
         except (ValueError, KeyError, TypeError) as error:
             if op == "audit":
-                audit_event(con, env["now"], plan, "invalid", None, str(error))
+                con.execute("ROLLBACK TO prepare_graph")
+                audit_event(con, now, original, "invalid", None, str(error))
                 con.commit()
             raise
+        con.execute("RELEASE prepare_graph")
         if source == PLAN and op in ("audit","view"):
             try:
                 if op=="view":
                     graph_times(con, graph, plan, records, env)
-                definitions = read(MILESTONES)
+                definitions = include_prerequisites(read(MILESTONES), links)
                 graph["reviews"] = review_milestones(graph, definitions)
                 graph["milestones"] = project(graph, definitions)
             except (OSError, ValueError, TypeError, KeyError, IndexError):
@@ -149,11 +160,18 @@ def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock
             graph_times(con, graph, plan, records, env)
         if op=="view":
             return graph
-        now = env["now"]
         def log(action, task, data):
             audit_event(con, now, plan, action, task, data)
-        if op=="audit":
+        def report():
+            require(digest(read(source)) == digest(original), "Plan changed, retry")
             result = summary(graph)
+            if created:
+                for item in created:
+                    log("prerequisite", item["id"], item)
+                result["created"] = created
+            return result
+        if op=="audit":
+            result = report()
             log(op, None, result)
             return result
         tasks,_ = validate(plan)
@@ -190,10 +208,27 @@ def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock
                 elif op=="block":
                     require(not (tasks[key]["lane"]=="GPU" and graph["alerts"].count("unlinked-gpu")),
                             "Reconcile the live GPU before blocking its reservation")
-                    rec.update(state="blocked",note=detail)
+                    if gate is not None:
+                        require(isinstance(gate,dict) and set(gate) <= {"owner","resume_when","user_action"},
+                                "Invalid public gate fields")
+                        validate_gate(gate)
+                        rec.update(state="blocked", note=detail, gate=gate)
+                    else:
+                        # Revoke the old claim before the new edge is added. A
+                        # dependency may never be inserted under a live receipt.
+                        require(key not in links or isinstance(work, dict) and work.get("id"),
+                                "Give a distinct named prerequisite for nested factory work")
+                        con.execute("DELETE FROM tasks WHERE id=?", (key,))
+                        records = read_records()
+                        log("block", key, {"note":detail, "owner":"Factory Log"})
+                        plan, links, extra = expand(con, original, records, now=now,
+                                                   addition=(key, work if work is not None else {}, detail))
+                        created.extend(extra)
+                        tasks,_ = validate(plan)
                 else:
                     raise ValueError("Unknown transition")
-                save(op,key,rec)
+                if key in records:
+                    save(op,key,rec)
             graph = schedule(plan,records,env)
         result = {}
         # Renewals extend existing work. No unrelated reservation on a renewal.
@@ -205,10 +240,22 @@ def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock
             save("take",name,rec)
             result.update(claim=name,token=rec["token"],action=task["action"])
             graph = schedule(plan,records,env)
-        require(digest(read(source)) == digest(plan), "Plan changed, retry")
-        result.update(summary(graph))
+        result.update(report())
         log("check",key,summary(graph))
         return result
+
+
+def private_claims(db=DB):
+    """Make the original obstacle available to a replacement operator only."""
+    with closing(sqlite3.connect(db.as_uri()+"?mode=ro", uri=True)) as con:
+        con.execute("BEGIN")
+        claims = {k:r for k,v in con.execute("SELECT id,payload FROM tasks")
+                  if (r:=json.loads(v))["state"] in ("claimed","blocked")}
+        if con.execute("SELECT 1 FROM sqlite_master WHERE name='prerequisites'").fetchone():
+            for name, note in con.execute("SELECT id,note FROM prerequisites WHERE note IS NOT NULL"):
+                if name in claims:
+                    claims[name]["obstacle"] = note
+        return claims
 
 
 def audit_flag():
@@ -234,17 +281,20 @@ def main():
     parser.add_argument("key",nargs="?")
     parser.add_argument("--token")
     parser.add_argument("--detail")
+    parser.add_argument("--factory-work", type=json.loads, help="Public CPU prerequisite as JSON")
+    parser.add_argument("--owner", help="Public external owner")
+    parser.add_argument("--resume-when", help="Public condition for resuming")
+    parser.add_argument("--user-action", help="Public decision needed from Jonathan")
     args = parser.parse_args()
     if args.op=="init":
-        validate(read(PLAN))
         init()
         args.op="audit"
     if args.op=="claims":
-        with closing(sqlite3.connect(DB.as_uri()+"?mode=ro",uri=True)) as con:
-            print(json.dumps({k:r for k,v in con.execute("SELECT id,payload FROM tasks")
-                  if (r:=json.loads(v))["state"] in ("claimed","blocked")}, indent=2))
+        print(json.dumps(private_claims(), indent=2))
         return
-    print(json.dumps(transact(args.op,args.key,args.token,args.detail),indent=2))
+    gate = {k:v for k,v in vars(args).items() if k in ("owner","resume_when","user_action") and v is not None}
+    print(json.dumps(transact(args.op,args.key,args.token,args.detail,gate=gate or None,
+                              work=args.factory_work),indent=2))
 
 
 if __name__=="__main__":
