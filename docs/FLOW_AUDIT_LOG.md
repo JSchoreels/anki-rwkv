@@ -745,3 +745,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 8 no waiting agent: ok (detached WMI launch, stdout_tty false) · 9 outside work: ok (no competing work reported, no compute processes visible after completion)
 - notes: The launch log records DONE. Both arms and the combined run have completion receipts.
 - resolution: Paired report (4414680a) recorded timing, throughput and caveats in the track ledger. No native latency claim.
+
+## 2026-12-17 02:51 — Matched six-bit Small scheduling (002660-sm231)
+- verdict: clean
+- 1 lane: ok (timing, GPU and CPU-heavy) · 2 quiet: ok (Dec 16 23:49:20 to Dec 17 02:49:35 Brussels) · 3 expected: ok (180.3 of 360 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (committed launch.py runbook and output paths, ticket in both logs) · 6 pushed: ok (both branches current, no stray outputs) · 7 docs: pending result processing
+- 8 no waiting agent: ok (detached WMI launch, stdout_tty false) · 9 outside work: ok (no competing work reported)
+- notes: The launch log records DONE. The final receipt, 23 matched blocks, 23 pass receipts per arm and 723 output pairs are present.
