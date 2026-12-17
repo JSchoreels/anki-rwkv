@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from factory_tasks import init, transact
-from factory_milestones import project
+from factory_milestones import project, review_milestones
 
 
 def task(name, priority=10, deps=(), lane="CPU", **kwargs):
@@ -256,6 +256,39 @@ class FactoryTest(unittest.TestCase):
             project(graph,[a,dict(b,members=["AA","BB","CC"])])
         with self.assertRaises(CycleError):
             project(graph,[dict(a,members=["AA","CC"]),dict(b,members=["BB"])])
+
+    def test_graph_structure_review_is_advisory_and_evidence_based(self):
+        graph = dict(nodes=[dict(id="AA", needs=[]), dict(id="BB", needs=[]),
+                            dict(id="CC", needs=["MISSING"]), dict(id="DD", needs=[])])
+        definitions = [dict(id="ONE", title="Prepare fixture", action="Check the inputs", members=["AA"]),
+                       dict(id="TWO", title="Independent comparison", action="Decide the next step", members=["BB","DD"])]
+        reviews = review_milestones(graph, definitions)
+        kinds = {(r["kind"], r["id"]) for r in reviews}
+        self.assertIn(("missing-assignment", "CC"), kinds)
+        self.assertIn(("orphaned-task", "CC"), kinds)
+        self.assertIn(("isolated-task", "BB"), kinds)
+        self.assertIn(("possible-superficial-milestone", "ONE"), kinds)
+        self.assertNotIn(("possible-superficial-milestone", "TWO"), kinds)
+        definitions[0]["action"] = "Decide whether the fixture is ready"
+        self.assertNotIn(("possible-superficial-milestone", "ONE"),
+                         {(r["kind"], r["id"]) for r in review_milestones(graph, definitions)})
+
+    def test_missing_assignment_does_not_block_independent_work(self):
+        from unittest.mock import patch
+        import factory_tasks
+        self.plan(task("AA"), task("BB"))
+        definitions = [dict(id="ONE", title="Decision", action="Decide", goal="Accuracy",
+                            sizes=["Small"], models=[], members=["AA"])]
+        milestones = self.path.with_name("milestones.json")
+        milestones.write_text(json.dumps(definitions), encoding="utf-8")
+        with patch.object(factory_tasks, "PLAN", self.path), patch.object(factory_tasks, "MILESTONES", milestones):
+            audit = self.op("audit")
+            self.assertIn("BB", [r["id"] for r in audit["reviews"] if r["kind"] == "missing-assignment"])
+            self.assertIn("missing-milestone", audit["alerts"])
+            view = self.op()
+            self.assertEqual({n["id"] for n in view["nodes"]}, {"AA", "BB"})
+            self.assertNotIn("milestones", view)
+            self.assertEqual(self.op("take")["claim"], "AA")
 
     def test_failed_write_rolls_back_and_audit_persists(self):
         self.plan(task("AA"),task("BB",deps=["AA"]))

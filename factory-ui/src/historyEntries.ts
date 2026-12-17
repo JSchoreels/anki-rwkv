@@ -40,17 +40,42 @@ export function historyEntries(results: Result[], plans: Plan[], milestones: Fac
     (Number.isFinite(b.stamp) ? b.stamp : 0) - (Number.isFinite(a.stamp) ? a.stamp : 0));
 }
 
+// Anonymous archive rows have no source ID. A canonical content fingerprint
+// keeps their graph identity stable when newer rows are inserted or filtered.
+// Identical anonymous records receive a deterministic occurrence suffix.
+function canonical(value: unknown): string {
+  if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
+  if (value && typeof value === 'object') {
+    const row = value as Record<string,unknown>;
+    return '{' + Object.keys(row).sort().map(key=>JSON.stringify(key)+':'+canonical(row[key])).join(',') + '}';
+  }
+  return JSON.stringify(value) ?? 'null';
+}
+function fingerprint(entry: Entry) {
+  const text = canonical(entry.result ? ['result',entry.result] : entry.plan ? ['plan',entry.plan] : ['milestone',entry.milestone]);
+  let hash = 0xcbf29ce484222325n;
+  for (let i=0;i<text.length;i++) hash=BigInt.asUintN(64,(hash ^ BigInt(text.charCodeAt(i))) * 0x100000001b3n);
+  return hash.toString(16).padStart(16,'0');
+}
+
 export function historyGroups(entries: Entry[], filter: HistoryFilter) {
   const groups = new Map<string, Entry[]>();
+  const anonymous = new Map<string,number>();
   const query = filter.query.toLowerCase().trim();
   const terms = query.split(/\s+/);
   // Group by exact original ID only. Similar names and adjacent dates do not
   // establish dependencies. Unnumbered reports stay separate.
-  entries.forEach((entry, i) => {
+  entries.forEach(entry => {
+    let key = entry.id;
+    if (!key) {
+      const digest = fingerprint(entry);
+      const occurrence = anonymous.get(digest) ?? 0;
+      anonymous.set(digest,occurrence+1);
+      key = '@record-' + digest + '-' + occurrence;
+    }
     if (filter.source === 'results' && !entry.result || filter.source === 'jobs' && !entry.plan) return;
     if (filter.month && !entry.day.startsWith(filter.month)) return;
     if (!terms.every(t => entry.text.includes(t))) return;
-    const key = entry.id || '#' + i;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(entry);
   });

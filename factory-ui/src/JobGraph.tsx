@@ -1,372 +1,279 @@
-import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { BacklogItem, FactoryTask, Plan, Result, TaskGraph } from './types';
-import { HistoryCard, HistoryControls, HistoryDetails } from './JobHistory';
-import { historyEntries, historicalGraph, type HistoryFilter, type HistoryNode } from './historyEntries';
-import { compact, jobReason, openJobs, origin, status, timing } from './jobView';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { BacklogItem, Plan, Result, TaskGraph } from './types';
+import { buildGraph, defaultFilters, projectGraph, type GraphFilters, type GraphNode, type Granularity, type Period } from './graphModel';
+import { initiatives } from './graphMapping';
+import { jobReason, status, timing } from './jobView';
+import { Text } from './ui';
 import './jobs.css';
 
-type Scope = 'open' | 'plan' | 'steps' | 'branch' | 'all';
-const columnWidth = 235;
-const allRecords: HistoryFilter = {query:'', month:'', source:'all'};
+const columnWidth = 240, rowHeight = 158;
+type LayoutNode = {id:string; needs:string[]; level:number; effective:number; state?:string};
 
-type Node = FactoryTask | HistoryNode;
-const byPriority = (a: Node, b: Node) => a.effective - b.effective || a.id.localeCompare(b.id);
-
-// Prefer the parents' rows. Leave room for an intervening route when
-// two prerequisites of a later task finish at different graph depths.
-export function layout(nodes: Node[], pack = false, historical = false) {
-  const pos = new Map<string, { x: number; y: number }>();
-  const linked = new Set(nodes.flatMap(n => n.needs.length ? [n.id, ...n.needs] : []));
-  const singles = new Set(pack ? nodes.filter(n => !linked.has(n.id)).sort(byPriority) : []);
-  const levels = new Map<number, Node[]>();
-  for (const n of nodes) {
-    if (singles.has(n)) continue;
-    if (!levels.has(n.level)) levels.set(n.level, []);
-    levels.get(n.level)!.push(n);
-  }
-  const width = Math.max(1, Math.min(historical ? 5 : 3, singles.size), ...[...levels.keys()].map(x => x+1));
-  const independentRows = Math.ceil(singles.size / width);
-  const firstLinked = Math.min(...nodes.filter(n => linked.has(n.id)).map(n => n.effective));
-  const independentFirst = !historical && !!singles.size && [...singles][0].effective < firstLinked;
-  let height = 0;
-  for (let x = 0; x < width; x++) {
+// Pack disconnected work in a bounded grid. Connected work remains in
+// dependency order, with children aligned close to their real parents.
+export function layout(nodes: LayoutNode[], pack = false, historical = false) {
+  const pos = new Map<string,{x:number;y:number}>();
+  const linked = new Set(nodes.flatMap(n => n.needs.length ? [n.id,...n.needs] : []));
+  const singles = pack ? nodes.filter(n => !linked.has(n.id)).sort((a,b)=>a.effective-b.effective || a.id.localeCompare(b.id)) : [];
+  const levels = new Map<number,LayoutNode[]>();
+  for (const n of nodes) if (!singles.includes(n)) levels.set(n.level,[...(levels.get(n.level) ?? []),n]);
+  const width = Math.max(1,Math.min(historical ? 7 : 4,singles.length),...[...levels.keys()].map(x=>x+1));
+  const openSingles = singles.filter(n=>n.state && n.state!=='done');
+  const pastSingles = singles.filter(n=>!n.state || n.state==='done');
+  const firstRows = Math.ceil(openSingles.length/width);
+  for (const [i,n] of openSingles.entries()) pos.set(n.id,{x:i%width,y:Math.floor(i/width)});
+  let height = firstRows;
+  for (let x=0;x<width;x++) {
     const row = levels.get(x) ?? [];
-    const center = (node: Node) => node.needs.reduce((sum, id) => sum + pos.get(id)!.y, 0)
-      / Math.max(node.needs.length, 1);
-    row.sort((a,b) => center(a)-center(b) || byPriority(a,b));
+    const center = (n:LayoutNode) => n.needs.reduce((sum,id)=>sum+(pos.get(id)?.y ?? 0),0)/Math.max(n.needs.length,1);
+    row.sort((a,b)=>center(a)-center(b) || a.effective-b.effective || a.id.localeCompare(b.id));
     const used = new Set<number>();
     for (const n of row) {
-      let y = Math.round(center(n));
+      let y=Math.max(firstRows,Math.round(center(n)));
       while (used.has(y)) y++;
-      used.add(y);
-      pos.set(n.id, { x, y });
-      height = Math.max(height, y + 1);
+      used.add(y); pos.set(n.id,{x,y}); height=Math.max(height,y+1);
     }
   }
-  // Independent milestones fill their own rows without drawing artificial edges.
-  if (independentFirst) for (const point of pos.values()) point.y += independentRows;
-  let i = 0;
-  for (const n of singles) {
-    pos.set(n.id, { x: i % width, y: (independentFirst ? 0 : height) + Math.floor(i / width) });
-    i++;
-  }
-  return { pos, width, height: height + independentRows };
+  for (const [i,n] of pastSingles.entries()) pos.set(n.id,{x:i%width,y:height+Math.floor(i/width)});
+  return {pos,width,height:height+Math.ceil(pastSingles.length/width)};
 }
 
-function related<T extends Node>(nodes: T[], root: string) {
-  const edges = new Map(nodes.map(n => [n.id, [...n.needs]]));
-  for (const n of nodes) for (const p of n.needs) edges.get(p)!.push(n.id);
-  const seen = new Set([root]);
-  for (const id of seen) for (const neighbor of edges.get(id)!) seen.add(neighbor);
-  return nodes.filter(n => seen.has(n.id));
+export function edgePath(a:{x:number;y:number}, b:{x:number;y:number}) {
+  const x1=a.x*columnWidth+220, x2=b.x*columnWidth+20, y1=(a.y+.5)*rowHeight, y2=(b.y+.5)*rowHeight;
+  if (b.x-a.x===1) return `M${x1} ${y1} C${x1+25} ${y1} ${x2-25} ${y2} ${x2} ${y2}`;
+  // Use the row gutter for long and backward edges, keeping intermediate
+  // cards readable. Short edges use a gentle curve in the column gutter.
+  const gutter=(Math.max(a.y,b.y)+1)*rowHeight;
+  return `M${x1} ${y1} H${x1+8} V${gutter} H${x2-8} V${y2} H${x2}`;
 }
 
-function centerSelection(area: HTMLDivElement | null) {
-  const item = area?.querySelector<HTMLButtonElement>('.job-node[aria-pressed=true]');
-  if (!area || !item) return;
-  const box = area.getBoundingClientRect();
-  const node = item.getBoundingClientRect();
-  area.scrollLeft += node.left - box.left - area.clientLeft + (node.width - area.clientWidth) / 2;
-  area.scrollTop += node.top - box.top - area.clientTop + (node.height - area.clientHeight) / 2;
+const fields = ['view','period','goal','size','status','query'] as const;
+function readUrl(hasMilestones: boolean) {
+  const params = typeof window === 'undefined' ? new URLSearchParams() : new URLSearchParams(window.location.search);
+  const filters = {...defaultFilters};
+  const view = params.get('g-view'), period = params.get('g-period');
+  filters.view = view === 'tasks' || !hasMilestones ? 'tasks' : 'milestones';
+  if (period && ['open','24h','7d','30d','all'].includes(period)) filters.period = period as Period;
+  for (const key of ['goal','size','status','query'] as const) filters[key] = params.get('g-'+key) ?? filters[key];
+  return {filters, picked:params.get('g-node') ?? '', focus:params.get('g-focus') ?? '', branch:params.get('g-branch') ?? '',
+    scale:Math.max(.05,Math.min(2,Number(params.get('g-scale')) || 1))};
+}
+type ViewState = ReturnType<typeof readUrl> & {left:number;top:number};
+interface GraphProps {graph:TaskGraph; backlog?:BacklogItem[]; results?:Result[]; plans?:Plan[]}
+
+function label(n:GraphNode) { return n.task ? status(n.task) : n.kind === 'unassigned' ? 'Unassigned' : 'Reported'; }
+function day(n:GraphNode) {
+  if (n.task) { const result = timing(n.task).compact; if (result) return result; }
+  const value = n.rows.find(r=>r.day)?.day;
+  return value ? new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z')) : '';
+}
+function countTasks(count:number) { return count+' '+(count===1?'task':'tasks'); }
+function displayId(n:GraphNode) { return n.id.startsWith('@record-') ? 'No recorded ID' : n.id; }
+function refs(n:GraphNode) {
+  return (n.task?.models ?? []).map(m=>m.match(/\(([^)]+)\)$/)?.[1] ?? m).filter(id=>id!==n.id);
+}
+function safeLink(url: string) {
+  if (!url || url !== url.trim() || url.startsWith('//') || url.startsWith('\\')) return false;
+  return /^[a-z][a-z0-9+.-]*:/i.test(url) ? /^https?:\/\//i.test(url) : true;
 }
 
-interface GraphProps { graph: TaskGraph; backlog?: BacklogItem[]; results?: Result[]; plans?: Plan[] }
-
-function TaskMap({ graph, backlog = [], results = [], plans = [] }: GraphProps) {
-  const jobs = graph.nodes;
-  const milestones = graph.milestones;
-  const [scope, setScope] = useState<Scope>(milestones?.length ? (milestones.some(m => m.state !== 'done') ? 'open' : 'plan') : 'all');
-  const overview = scope === 'open' || scope === 'plan';
-  const nodes = overview && milestones ? milestones : jobs;
-  const groupOf = (id: string) => jobs.find(n => n.id === id)?.milestone;
-  const ready = overview ? graph.ready.map(groupOf).filter((key): key is string => !!key) : graph.ready;
-  const open = openJobs(nodes);
-  const preferred = nodes.find(n => n.id === ready[0])
-    ?? nodes.find(n => ['stale','failed','running','claimed','queued'].includes(n.state))
-    ?? open.find(n => n.user_action) ?? open.filter(n => !n.blocked_by?.length).sort(byPriority)[0] ?? open[0] ?? nodes[0];
-  const [picked, setPicked] = useState(preferred.id);
-  const viewport = useRef<HTMLDivElement>(null);
-  const inline = useRef<HTMLDivElement>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const [reservedHeight, setReservedHeight] = useState<number | null>(null);
+function TaskMap({graph,results=[],plans=[]}:GraphProps) {
+  const model = useMemo(()=>buildGraph(graph,results,plans),[graph,results,plans]);
+  const initial = useMemo(()=>readUrl(!!graph.milestones?.length),[]);
+  const [filters,setFilters] = useState(initial.filters);
+  const [picked,setPicked] = useState(initial.picked);
+  const [focus,setFocus] = useState(initial.focus);
+  const [branch,setBranch] = useState(initial.branch);
+  const [scale,setScale] = useState(initial.scale);
+  const [stack,setStack] = useState<ViewState[]>([]);
+  const [detailsOpen,setDetailsOpen] = useState(true);
+  const [reservedHeight,setReservedHeight] = useState<number|null>(null);
   const expanded = reservedHeight !== null;
-  const [fit, setFit] = useState(false);
-  const [past, setPast] = useState(false);
-  const [filter, setFilter] = useState<HistoryFilter>(allRecords);
-  const [record, setRecord] = useState('');
-  const [focus, setFocus] = useState(false);
-  const entries = useMemo(() => past ? historyEntries(results, plans, milestones ?? []) : [],
-    [past, results, plans, milestones]);
-  const complete = useMemo(() => historicalGraph(entries, past ? milestones ?? [] : [], allRecords),
-    [entries, past, milestones]);
-  const archive = useMemo(() => !past || focus || (!filter.month && !filter.query && filter.source === 'all') ?
-    complete : historicalGraph(entries, milestones ?? [], filter), [complete, past, milestones, filter, focus, entries]);
-  const historic = archive.nodes.find(n => n.id === record) ?? archive.first;
-  const relatives = historic ? related(complete.nodes, historic.id) : [];
-  const rowHeight = past ? 178 : overview ? 154 : 178;
-  const [detailsOpen, setDetailsOpen] = useState(false);
-  const detailsId = useId();
-  const heading = useId();
-  const marker = useId();
-  const selected = nodes.find(n => n.id === picked) ?? preferred;
-  const group = milestones?.find(m => m.id === (overview ? selected.id : selected.milestone));
-  const steps = jobs.filter(j => group?.members?.includes(j.id));
-  const branch = related(nodes, selected.id);
-  const visible: Node[] = past ? (focus ? relatives : archive.nodes) : scope === 'open' ? open : scope === 'branch' ? branch :
-    scope === 'steps' && steps.length ? compact(steps) : nodes;
-  const detail = timing(selected).detail;
-  const reason = jobReason(selected);
-  const { pos, width, height } = layout(visible, overview || past, past);
-  const current = past ? historic : selected;
-  const children = (past ? archive.nodes : nodes).filter(n => n.needs.includes(current?.id ?? '')).map(n => n.id);
-  const neighbours = new Set([...(current?.needs ?? []), ...children]);
-  const active = nodes.filter(n => ['running','queued','claimed'].includes(n.state));
-  const decisions = jobs.filter(n => n.user_action);
-  const inspectStep = (id: string) => {
-    setFit(false);
-    setPicked(id);
-    setScope('steps');
-  };
-  const select = (id: string) => {
-    if (past) {
-      if (id === historic?.id) centerSelection(viewport.current);
-      setRecord(id);
+  const viewport = useRef<HTMLDivElement>(null), inline = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null), toggle = useRef<HTMLButtonElement>(null);
+  const restore = useRef<{left:number;top:number}|null>(null);
+  const heading = useId(), marker = useId(), detailsId = useId();
+  const visible = useMemo(()=>projectGraph(model,filters,Date.now(),focus,branch),[model,filters,focus,branch]);
+  const current = visible.find(n=>n.id===picked) ?? visible.find(n=>['running','claimed','queued'].includes(n.state))
+    ?? visible.find(n=>n.state==='ready') ?? visible.find(n=>n.state!=='done') ?? visible[0];
+  const allNodes = filters.view === 'tasks' ? model.tasks : model.milestones;
+  const fullCurrent = allNodes.find(n=>n.id===current?.id) ?? current;
+  const {pos,width,height} = layout(visible,true,true);
+  const parent = current?.milestone ? model.milestones.find(n=>n.id===current.milestone) : undefined;
+  const initiative = initiatives[(current?.initiative ?? parent?.initiative) ?? ''];
+  const children = current ? allNodes.filter(n=>n.needs.includes(current.id)) : [];
+  const neighbors = new Set([...(current?.needs ?? []),...children.map(n=>n.id)]);
+  const active = graph.nodes.filter(n=>['running','queued','claimed'].includes(n.state));
+  const decisions = graph.nodes.filter(n=>n.user_action);
+  const availableGoals = [...new Set([...model.tasks,...model.milestones].map(n=>n.goal))].sort();
+
+  useEffect(()=>{
+    const url = new URL(window.location.href);
+    for (const key of fields) {
+      const value=filters[key];
+      if (value === defaultFilters[key]) url.searchParams.delete('g-'+key); else url.searchParams.set('g-'+key,value);
+    }
+    for (const [key,value] of Object.entries({node:picked,focus,branch,scale:scale===1?'':String(Number(scale.toFixed(3)))})) {
+      if (value) url.searchParams.set('g-'+key,value); else url.searchParams.delete('g-'+key);
+    }
+    window.history.replaceState(window.history.state,'',url);
+  },[filters,picked,focus,branch,scale]);
+  useEffect(()=>{
+    const pop = () => { const s=readUrl(!!model.milestones.length); setFilters(s.filters); setPicked(s.picked); setFocus(s.focus); setBranch(s.branch); setScale(s.scale); };
+    window.addEventListener('popstate',pop); return ()=>window.removeEventListener('popstate',pop);
+  },[model.milestones.length]);
+  useLayoutEffect(()=>{
+    const panel=dialog.current!;
+    if (expanded && !panel.open) panel.showModal(); else if (!expanded && panel.open) panel.close(); else return;
+    toggle.current?.focus({preventScroll:true});
+  },[expanded]);
+  useLayoutEffect(()=>{
+    const area = viewport.current;
+    if (!area) return;
+    if (restore.current) {
+      area.scrollLeft = restore.current.left;
+      area.scrollTop = restore.current.top;
+      restore.current = null;
       return;
     }
-    if (scope === 'open' && nodes.find(n => n.id === id)?.state === 'done') setScope('plan');
-    if (id === selected.id) centerSelection(viewport.current);
+    // Reveal the selection in this scroll container only. On a phone the
+    // current job can be several columns to the right of its prerequisites.
+    const card = area.querySelector<HTMLElement>('.job-node[aria-pressed=true]')?.getBoundingClientRect();
+    if (!card) return;
+    const box = area.getBoundingClientRect();
+    if (card.left < box.left || card.right > box.left + area.clientWidth)
+      area.scrollLeft += card.left - box.left + (card.width - area.clientWidth) / 2;
+    if (card.top < box.top || card.bottom > box.top + area.clientHeight)
+      area.scrollTop += card.top - box.top + (card.height - area.clientHeight) / 2;
+  },[filters,focus,branch,expanded,current?.id,detailsOpen]);
+
+  function snapshot():ViewState { return {filters:{...filters},picked:current?.id ?? picked,focus,branch,scale,
+    left:viewport.current?.scrollLeft ?? 0,top:viewport.current?.scrollTop ?? 0}; }
+  function drill(next:Partial<ViewState>) {
+    setStack(previous=>[...previous,snapshot()]);
+    if (next.filters) setFilters(next.filters);
+    setPicked(next.picked ?? ''); setFocus(next.focus ?? ''); setBranch(next.branch ?? '');
+    restore.current=null;
+  }
+  function back() {
+    const state=stack.at(-1); if (!state) return;
+    setStack(stack.slice(0,-1)); setFilters(state.filters); setPicked(state.picked); setFocus(state.focus); setBranch(state.branch); setScale(state.scale);
+    restore.current={left:state.left,top:state.top};
+  }
+  function switchView(view:Granularity) {
+    setFilters({...filters,view}); setFocus(''); setBranch('');
+    setPicked(view===filters.view ? current?.id ?? '' : view==='milestones'
+      ? current?.milestone ?? '__unassigned' : current?.task?.focus ?? current?.members[0] ?? '');
+  }
+  function change(patch:Partial<GraphFilters>) { setFilters({...filters,...patch}); setFocus(''); setBranch(''); }
+  function fit() {
+    const area=viewport.current;
+    if (area && height) setScale(Math.max(.05,Math.min(2,(area.clientWidth-4)/(width*columnWidth),(area.clientHeight-4)/(height*rowHeight+8))));
+  }
+  function locate(id:string) {
+    if (!visible.some(n=>n.id===id)) { drill({picked:id,branch:id}); return; }
     setPicked(id);
+  }
+  function rememberPosition() { restore.current={left:viewport.current?.scrollLeft ?? 0,top:viewport.current?.scrollTop ?? 0}; }
+  function close() { rememberPosition(); setReservedHeight(null); }
+  function expand() { rememberPosition(); setDetailsOpen(false); setReservedHeight(inline.current!.getBoundingClientRect().height); }
+  const nodeLink=(id:string)=>{
+    const n=allNodes.find(v=>v.id===id);
+    return n ? <button className="job-link" key={id} onClick={()=>locate(id)}>{n.title} ({id})</button> : <span key={id}>{id}</span>;
   };
-  const toggleHistory = () => {
-    if (!past && !record) setRecord(group?.id ?? selected.id);
-    setFit(false);
-    setPast(!past);
-  };
-  const collapse = () => {
-    setFit(false);
-    setDetailsOpen(false);
-    setReservedHeight(null);
-  };
-  const expand = () => {
-    // Enlarge a compact overview on wide screens without shrinking a dense branch on entry.
-    setFit(!past && overview && width*columnWidth < window.innerWidth && height*rowHeight+100 < window.innerHeight);
-    setReservedHeight(inline.current!.getBoundingClientRect().height);
-  };
-  useLayoutEffect(() => {
-    const panel = dialog.current!;
-    if (expanded) panel.showModal();
-    else if (panel.open) panel.close();
-    else return;
-    toggle.current?.focus({ preventScroll: true });
-  }, [expanded]);
-  useLayoutEffect(() => {
-    if (!height) return;
-    const area = viewport.current!;
-    const grid = area.querySelector<HTMLElement>('.job-grid')!;
-    const resize = () => {
-      if (fit) {
-        const ratio = Math.min(1.6, (area.clientWidth-2)/(width*columnWidth), (area.clientHeight-2)/(height*rowHeight+8));
-        grid.style.zoom = String(Math.max(0.01, ratio));
-      } else {
-        grid.style.removeProperty('zoom');
-      }
-      centerSelection(area);
-    };
-    resize();
-    const observer = new ResizeObserver(resize);
-    observer.observe(area);
-    return () => observer.disconnect();
-  }, [expanded, scope, current?.id, width, height, rowHeight, fit, past, focus, filter]);
-  const links = (ids: string[]) => ids.map(id => {
-    const n = nodes.find(v => v.id === id);
-    if (!n) return null;
-    return <button type="button" className="job-link" key={id} onClick={() => select(id)}>
-      {n.title} ({n.id}) · {status(n)}</button>;
-  });
-  const search = <label className="job-search">{overview ? 'Milestone' : 'Find a job'} <select value={selected.id} onChange={event => select(event.target.value)}>
-    {nodes.map(n => <option key={n.id} value={n.id}>{n.title} ({n.id}) · {status(n)}</option>)}
-  </select></label>;
-  const content = <>
+  const content=<>
     <div className="panel-head row job-toolbar">
       <h2 id={heading}>Job graph</h2>
-      {expanded && !past && search}
-      <div role="group" aria-label="Graph scope" className="filters">
-        {past ? <button type="button" className="chip" data-scope="return" onClick={toggleHistory}>Current plan</button> : <>
-        {milestones?.length ? <button className="chip" data-scope="open" aria-pressed={overview} onClick={() => {
-          setPicked(group?.id ?? '');
-          setScope((!overview && group?.state === 'done') || !milestones.some(m => m.state !== 'done') ? 'plan' : 'open');
-          if (overview && selected.state === 'done') setPicked(preferred.id);
-        }}>Milestones · {milestones.filter(m => m.state !== 'done').length} open</button> : null}
-        {overview ? <label className="job-history"><input type="checkbox" checked={scope === 'plan'} disabled={!open.length}
-          onChange={event => {
-            if (!event.target.checked && selected.state === 'done') setPicked(preferred.id);
-            setScope(event.target.checked ? 'plan' : 'open');
-          }} /><span>Done<span className="job-qualifier"> in plan</span> · {nodes.length-open.length}</span></label>
-          : <button className="chip" data-scope="branch" aria-pressed={scope === 'branch'} onClick={() => setScope('branch')}>Branch · {branch.length}</button>}
-        <button className="chip" data-scope="all" aria-pressed={scope === 'all'} onClick={() => {
-          if (overview) setPicked(group?.focus ?? '');
-          setFit(false);
-          setScope('all');
-        }}>All jobs · {jobs.length}</button>
-        </>}
-        {(results.length > 0 || plans.length > 0) && <button type="button" className="chip" data-scope="past"
-          aria-pressed={past} onClick={toggleHistory}>History</button>}
+      <div role="group" aria-label="Graph detail" className="filters job-levels">
+        <button className="chip" aria-pressed={filters.view==='milestones'} disabled={!model.milestones.length} onClick={()=>switchView('milestones')}>Milestones</button>
+        <button className="chip" aria-pressed={filters.view==='tasks'} onClick={()=>switchView('tasks')}>Tasks</button>
       </div>
       <div className="job-view-actions">
-        {expanded && <button type="button" className="btn job-inspect" aria-controls={detailsId}
-          aria-expanded={detailsOpen} onClick={() => setDetailsOpen(!detailsOpen)}>Details</button>}
-        {expanded && <button type="button" className="btn job-fit" disabled={!height} onClick={() => setFit(!fit)}>
-          {fit ? 'Actual size' : 'Fit graph'}
-        </button>}
-        <button type="button" className="btn job-expand" ref={toggle}
-          aria-haspopup={expanded ? undefined : 'dialog'} title={expanded ? 'Close expanded view (Esc)' : past ? 'Expand job history' : 'Expand job graph'}
-          onClick={expanded ? collapse : expand}>
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
-            strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" aria-hidden="true">
-            <path d={expanded ? 'M4 4L16 16M16 4L4 16' : 'M3 8V3H8M12 3H17V8M17 12V17H12M8 17H3V12'} />
-          </svg>
-          {expanded ? 'Close' : 'Expand'}
-        </button>
+        <button type="button" className="btn" aria-label="Zoom out" onClick={()=>setScale(Math.max(.05,scale/1.25))}>−</button>
+        <span className="job-zoom" aria-live="polite">{Math.round(scale*100)}%</span>
+        <button type="button" className="btn" aria-label="Zoom in" onClick={()=>setScale(Math.min(2,scale*1.25))}>+</button>
+        <button type="button" className="btn job-fit" disabled={!height} onClick={fit}>Fit graph</button>
+        {expanded && <button type="button" className="btn job-inspect" aria-controls={detailsId} aria-expanded={detailsOpen} onClick={()=>setDetailsOpen(!detailsOpen)}>Inspector</button>}
+        <button type="button" className="btn job-expand" ref={toggle} aria-haspopup={expanded?undefined:'dialog'} title={expanded?'Close expanded view (Esc)':'Expand job graph'} onClick={()=>expanded?close():expand()}>{expanded?'Close':'Expand'}</button>
       </div>
     </div>
-    {past ? <HistoryControls entries={entries} filter={filter} count={visible.length}
-      edges={visible.reduce((sum,n) => sum + n.needs.length,0)} linked={relatives.length > 1}
-      focus={focus} onFocus={() => { setRecord(historic?.id ?? ''); setFocus(!focus); setFit(false); }}
-      update={patch => { setRecord(''); setFit(false); setFocus(false); setFilter({...filter,...patch}); }} /> : <>
-    {!expanded && <div className="job-strip">
-      {graph.paused && <strong>Factory paused</strong>}
-      {active.length ? links(active.map(n => n.id)) : <span>No active assignment</span>}
-      {ready.length > 0 && <span>Next unclaimed {links(ready.slice(0, 1))}</span>}
-      {decisions.length ? <span>Needs you {decisions.map(n =>
-        <button key={n.id} className="job-link" onClick={() => inspectStep(n.id)}>{n.title} ({n.id})</button>
-      )}</span> : <span>No decision needed from you</span>}
-      {search}
-    </div>}
-    {!expanded && graph.alerts.length > 0 && <p className="job-warning" role="status">
-      {graph.alerts.map(alert => {
-        const [type, key] = alert.split(':');
-        if (key) return <span key={alert}>{type === 'unclaimed' ? 'Available, awaiting pickup' : 'Needs review'} {links([overview ? groupOf(key) ?? key : key])}</span>;
-        return <span key={alert}>{type === 'unlinked-gpu' ? 'GPU ticket awaiting a graph match'
-          : type === 'missing-plan' ? 'Planned work missing from graph'
-          : type === 'missing-milestone' ? 'Milestone mapping needs review. Showing individual jobs.' : 'Backlog review due'}</span>;
-      })}
-    </p>}
-    {scope === 'steps' && group && <div className="job-origin">{group.title} ({group.id}) · {steps.length} {steps.length === 1 ? 'step' : 'steps'}</div>}
-    <div className="job-key">
-      <span><b>On hold</b> needs your input</span>
-      <span><b>Blocked</b> needs a prerequisite</span>
-      <span><b>Queued</b> has a ticket</span>
-      <span>Brussels time</span>
+    <div className="job-controls">
+      <label>Time <select aria-label="Time window" value={filters.period} onChange={e=>change({period:e.target.value as Period})}>
+        <option value="open">Open only</option><option value="24h">Last 24 hours</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="all">All time</option>
+      </select></label>
+      <label>Objective <select aria-label="Objective" value={filters.goal} onChange={e=>change({goal:e.target.value})}><option value="all">All objectives</option>{availableGoals.map(v=><option key={v}>{v}</option>)}</select></label>
+      <label>Size <select aria-label="Model size" value={filters.size} onChange={e=>change({size:e.target.value})}><option value="all">All sizes</option>{['Big','Medium','Small','Tiny','Dataset'].map(v=><option key={v}>{v}</option>)}</select></label>
+      <label>Status <select aria-label="Status" value={filters.status} onChange={e=>change({status:e.target.value})}><option value="all">All statuses</option><option value="open">Open</option><option value="ready">Ready</option><option value="running">Running</option><option value="queued">Queued</option><option value="assigned">Assigned</option><option value="blocked">Blocked</option><option value="held">On hold</option><option value="waiting">Waiting</option><option value="done">Done</option></select></label>
+      <label className="job-query">Search <input type="search" aria-label="Search graph" value={filters.query} placeholder="Name or ID" onChange={e=>change({query:e.target.value})}/></label>
     </div>
-    </>}
+    <div className="job-context">
+      {stack.length>0 && <button className="job-link" onClick={back}>← Back</button>}
+      <span>{focus ? (focus==='__unassigned'?'Unassigned historical work':model.milestones.find(n=>n.id===focus)?.title) + ' · Tasks' : branch ? 'Connected branch · All dates' : 'All initiatives'}</span>
+      <span>{visible.length} {visible.length===1?'node':'nodes'} · {visible.reduce((sum,n)=>sum+n.needs.length,0)} documented links</span>
+      <span>{model.assigned} results assigned · {model.unassigned} unassigned</span>
+    </div>
+    {!expanded && <div className="job-strip"><span>{graph.paused?'Factory paused':active.length?active.map(n=>n.title+' ('+n.id+')').join(' · '):'No active assignment'}</span><span>{decisions.length?'Decision needed from you':'No decision needed from you'}</span>
+      {graph.alerts.map(a=><span className="job-warning" key={a}>{a.startsWith('unclaimed:')?'Available, awaiting pickup':a==='missing-milestone'?'Milestone mapping needs review':a.replaceAll('-',' ')}</span>)}
+    </div>}
+    {!!((graph.reviews?.length ?? 0)+model.mappingReviews.length) && <details className="job-reviews"><summary>{(graph.reviews?.length ?? 0)+model.mappingReviews.length} graph items to review</summary>
+      {[...(graph.reviews ?? []),...model.mappingReviews].map((r,i)=><div key={i}>{r.id} · {r.detail}</div>)}
+    </details>}
     <div className="job-map" ref={viewport} role="group" aria-label="Job dependencies, from left to right">
-      {!visible.length ? <p className="hint">No matching records. Try another ID or month.</p> :
-      <div className="job-grid" style={{ minWidth: width * columnWidth, maxWidth: width * 310,
-        gridTemplateColumns: 'repeat(' + width + ', 1fr)', gridTemplateRows: 'repeat(' + height + ', ' + rowHeight + 'px)' }}>
-        <svg aria-hidden="true" viewBox={'0 0 ' + width*240 + ' ' + height*rowHeight} preserveAspectRatio="none">
-          <defs><marker id={marker} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-            <path d="M0 0L8 4L0 8Z" fill="currentColor" /></marker></defs>
-          {visible.flatMap(n => n.needs.map(d => {
-            const a = pos.get(d)!;
-            const b = pos.get(n.id)!;
-            const x1 = a.x*240 + 221, x2 = b.x*240 + 18;
-            const y1 = (a.y+.5)*rowHeight, y2 = (b.y+.5)*rowHeight;
-            const path = b.x - a.x === 1 ? ' C' + (x1+25)+' '+y1+' '+(x2-25)+' '+y2+' '+x2+' '+y2
-              : ' H'+ (x1+18) +' V'+ (a.y+1)*rowHeight +' H'+(x2-18)+' V'+y2+' H'+x2;
-            return <path key={d+'>'+n.id} data-from={d} data-to={n.id}
-              className={'job-edge' + ([d,n.id].includes(current?.id ?? '') ? ' nearby' : '')}
-              d={'M'+x1+' '+y1+path} markerEnd={'url(#'+marker+')'} />;
+      {!visible.length?<p className="hint">No matching work. Change the filters or choose All time.</p>:
+      <div className="job-grid" style={{width:width*columnWidth,gridTemplateColumns:`repeat(${width}, ${columnWidth}px)`,gridTemplateRows:`repeat(${height}, ${rowHeight}px)`,zoom:scale}}>
+        <svg aria-hidden="true" viewBox={`0 0 ${width*columnWidth} ${height*rowHeight}`} preserveAspectRatio="none">
+          <defs><marker id={marker} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs>
+          {visible.flatMap(n=>n.needs.map(id=>{
+            const a=pos.get(id)!,b=pos.get(n.id)!;
+            return <path key={id+'>'+n.id} data-from={id} data-to={n.id} className={'job-edge'+([id,n.id].includes(current?.id ?? '')?' nearby':'')} d={edgePath(a,b)} markerEnd={`url(#${marker})`}/>;
           }))}
         </svg>
-        {visible.map(n => {
-          const point = pos.get(n.id)!;
-          if ('rows' in n) return <button type="button" key={n.id} data-job-id={n.id}
-            data-state={n.milestone?.state ?? 'reported'} aria-pressed={historic?.id === n.id}
-            className={'job-node job-archive-node' + (neighbours.has(n.id) ? ' neighbour' : '')}
-            style={{gridColumn: point.x+1, gridRow:point.y+1}} onClick={() => select(n.id)}>
-            <HistoryCard node={n} />
-          </button>;
-          const time = timing(n);
-          const parent = overview ? n : milestones?.find(m => m.id === n.milestone);
-          const refs = parent?.models?.map(m => m.match(/\(([^)]+)\)$/)?.[1] ?? m)
-            .filter(id => id !== n.id && id !== n.milestone).join(' + ');
-          return <button type="button" key={n.id} data-job-id={n.id} data-state={n.state} data-decision={n.user_action ? 'yes' : undefined} aria-pressed={selected.id === n.id}
-            className={'job-node' + (neighbours.has(n.id) ? ' neighbour' : '')}
-            style={{gridColumn: point.x+1, gridRow:point.y+1}} onClick={() => select(n.id)}>
-            {parent?.goal && <span className="job-category" data-goal={parent.goal}>
-              <span>{parent.goal}</span><span>{parent.sizes?.join(' + ') || 'Dataset'}</span>
-            </span>}
-            <strong>{n.title}</strong>
-            <small>{n.id}{n.milestone && n.milestone !== n.id ? ' · ' + n.milestone : ''}
-              {refs && <span className="job-models"> · {refs}</span>}
-            </small>
-            <span className="job-label"><b>{status(n)}</b>
-              {n.members ? <span>{n.completed}/{n.members.length} {n.members.length === 1 ? 'step' : 'steps'}</span>
-                : n.wait_for !== 'lane' && <span>{n.lane}</span>}</span>
-            {time.compact && <span className="job-time" title={time.detail + ' · Brussels time'}>{time.compact}</span>}
-          </button>;
-        })}
+        {visible.map(n=>{const p=pos.get(n.id)!; const references=refs(n); const group=initiatives[n.initiative ?? '']; return <button type="button" key={n.id} data-job-id={n.id} data-kind={n.kind} data-state={n.state} aria-pressed={current?.id===n.id}
+          className={'job-node'+(neighbors.has(n.id)?' neighbour':'')} style={{gridColumn:p.x+1,gridRow:p.y+1}} onClick={()=>{setPicked(n.id);setDetailsOpen(true);}}>
+          <span className="job-category" data-goal={n.goal}><span>{n.kind==='unassigned'?'Needs assignment':n.goal}</span><span>{n.sizes.join(' + ') || 'Unspecified'}</span></span>
+          <strong><Text value={n.title}/></strong><small>{n.kind==='unassigned'?'Browsing group':displayId(n)}{references.length>0 && <span className="job-models"> · {references.join(' + ')}</span>}</small>
+          {group && group.toLowerCase()!==n.goal.toLowerCase() && <span className="job-initiative">{group}</span>}
+          <span className="job-label"><b>{label(n)}</b><span>{n.kind==='unassigned'||n.kind==='milestone'?countTasks(n.members.length):n.task?.lane ?? 'Historical'}</span></span>
+          {day(n) && <span className="job-time">{day(n)}</span>}
+        </button>;})}
       </div>}
     </div>
     <div className="job-detail" id={detailsId} aria-live="polite" hidden={expanded && !detailsOpen}>
-      {past ? historic && <HistoryDetails node={historic} nodes={archive.nodes} onSelect={select} onLocate={target => {
-        setPicked(target.id);
-        setScope(target.state === 'done' ? 'plan' : 'open');
-        setPast(false);
-        setFit(false);
-      }} /> : <>
-      <div><b>{selected.title} ({selected.id})</b> · {status(selected)}{!overview && ' · ' + selected.lane}
-        {selected.ticket && ' · Ticket ' + selected.ticket} · Priority {selected.effective}
-        {selected.priority !== selected.effective && ' (inherited)'}</div>
-      {group && <div className="job-milestone">
-        {overview ? <button className="job-link" onClick={() => inspectStep(group.focus!)}>
-          View {steps.length} {steps.length === 1 ? 'step' : 'steps'} · {group.completed} done</button> :
-          <button className="job-link" onClick={() => {
-            setPicked(group.id); setScope(group.state === 'done' ? 'plan' : 'open');
-          }}>Milestone · {group.title} ({group.id})</button>}
-        {group.models?.join(' · ')}
-      </div>}
-      {!overview && <div className="job-origin">{origin(selected, nodes, backlog)}</div>}
-      <p>{selected.action}</p>
-      {overview && selected.outcome && <p>{selected.outcome}</p>}
-      {detail && <div className="job-timing">{detail}</div>}
-      {overview && steps.length > 1 && selected.state !== 'done' &&
-        <div>{selected.state === 'held' ? 'Blocked at' : 'Current step'} <button className="job-link"
-          onClick={() => inspectStep(selected.focus!)}>{steps.find(n => n.id === selected.focus)?.title} ({selected.focus})</button></div>}
-      {!!selected.blocked_by?.length && <div>Blocked by {links(selected.blocked_by)}</div>}
-      {reason && <div className="hint">{reason}</div>}
-      {overview && steps.length > 1 && selected.deliverables?.map(id =>
-        <div key={id}>Final step <button className="job-link" onClick={() => inspectStep(id)}>
-          {steps.find(n => n.id === id)?.title} ({id})</button></div>)}
-      {selected.needs.length > 0 && <div>Requires {links(selected.needs)}</div>}
-      {children.length > 0 && <div>Unlocks {links(children)}</div>}
-      <details className="job-rules">
-        <summary>How jobs are chosen</summary>
-        <p>Factory Log uses results and the roadmap to choose a decision or deliverable for each milestone.
-          A numbered experiment can have several steps, including short checks.
-          Blue IDs identify related models or experiments. A follow-up can use earlier results without creating a new model.</p>
-        <p>The scheduler checks prerequisites, permissions and free resources first.
-          Lower priority numbers go first. Steps inherit the priority of work they unlock.
-          Ties favor the longest remaining chain, then the original priority and job ID.</p>
-      </details>
+      {current && <>
+        <div className="job-breadcrumb">{initiative && <span>{initiative} › </span>}{parent && <button className="job-link" onClick={()=>drill({filters:{...filters,view:'milestones'},picked:parent.id})}>{parent.title}</button>}{parent && ' › '}<b><Text value={current.title}/> {current.kind!=='unassigned'&&'('+displayId(current)+')'}</b></div>
+        <div>{label(current)}{current.task?.ticket && ' · Ticket '+current.task.ticket}</div>
+        {(current.task ? timing(current.task).detail : day(current)) && <div className="job-timing">{current.task ? timing(current.task).detail : day(current)}</div>}
+        {!!current.task?.models?.length && <div className="job-models">Related: {current.task.models.join(' · ')}</div>}
+        {current.task?.action && <p><Text value={current.task.action}/></p>}
+        {current.task?.outcome && <p><Text value={current.task.outcome}/></p>}
+        {current.rows.find(r=>r.result?.takeaway && r.result.takeaway!=='pending')?.result?.takeaway &&
+          <p className="job-outcome"><Text value={current.rows.find(r=>r.result?.takeaway && r.result.takeaway!=='pending')!.result!.takeaway}/></p>}
+        {current.task?.user_action && <p className="hint">Needs your input · {current.task.user_action}</p>}
+        {current.task && jobReason(current.task) && !current.task.user_action && <p className="hint">{jobReason(current.task)}</p>}
+        {current.kind==='unassigned' && <p>These recorded results have no verified milestone assignment. They remain searchable as individual tasks.</p>}
+        <div className="job-inspector-actions">
+          {current.kind!=='task' && <button className="job-link" onClick={()=>drill({filters:{...filters,view:'tasks'},focus:current.id})}>View tasks</button>}
+          {current.kind!=='unassigned' && <button className="job-link" onClick={()=>drill({picked:current.id,branch:current.id})}>Explore branch</button>}
+          {current.rows.find(r=>r.result?.link?.href && safeLink(r.result.link.href))?.result?.link && (()=>{const link=current.rows.find(r=>r.result?.link?.href && safeLink(r.result.link.href))!.result!.link!; return <a className="job-link" href={link.href}>Read report →</a>;})()}
+        </div>
+        {fullCurrent.needs.length>0 && <div>Requires {fullCurrent.needs.map(nodeLink)}</div>}
+        {!!current.task?.blocked_by?.length && <div>Blocked by {current.task.blocked_by.map(nodeLink)}</div>}
+        {children.length>0 && <div>Unlocks {children.map(n=>nodeLink(n.id))}</div>}
+        {Object.entries(current.sources).map(([id,why])=><div className="hint" key={id}>{id}: {why}</div>)}
+        {current.rows.length>0 && <details className="job-evidence"><summary>{current.rows.length} {current.rows.length===1?'record':'records'} and results</summary>
+          {current.rows.map((r,i)=><div className="job-evidence-row" key={i}><b><Text value={r.title}/></b> <span className="hint">{r.day || 'Date unknown'}{r.result?.gpu_minutes != null && ' · '+r.result.gpu_minutes+' GPU minutes'}</span>
+            {r.result?.ended_at && <div className="job-timing">{timing({state:'done',started_at:r.result.started_at,ended_at:r.result.ended_at}).detail}</div>}
+            {r.result?.takeaway && <p><Text value={r.result.takeaway}/></p>}{r.plan?.decides && <p><Text value={r.plan.decides}/></p>}
+            {r.result?.link?.href && safeLink(r.result.link.href) && <a href={r.result.link.href}>{r.result.link.text || 'Read report'} →</a>}</div>)}
+        </details>}
       </>}
     </div>
   </>;
-  // Keep the original space in the page while the single graph occupies the top layer.
-  return <>
-    <div ref={inline} style={{ height: reservedHeight ?? undefined }}>{!expanded && content}</div>
-    <dialog className="job-dialog" ref={dialog} aria-labelledby={heading} onCancel={event => {
-      event.preventDefault();
-      collapse();
-    }}>{expanded && content}</dialog>
-  </>;
+  return <><div ref={inline} style={{height:reservedHeight ?? undefined}}>{!expanded && content}</div>
+    <dialog className="job-dialog" ref={dialog} aria-labelledby={heading} onCancel={e=>{e.preventDefault();close();}}>{expanded && content}</dialog></>;
 }
 
-export function JobGraph(props: GraphProps) {
-  const { graph } = props;
-  if (graph.version !== 1 || !graph.nodes?.length) {
-    return <><h2>Job graph</h2><p role="status">Dependency data is unavailable for this snapshot.</p></>;
-  }
-  return <TaskMap {...props} />;
+export function JobGraph(props:GraphProps) {
+  if (props.graph.version!==1 || !props.graph.nodes?.length) return <><h2>Job graph</h2><p role="status">Dependency data is unavailable for this snapshot.</p></>;
+  return <TaskMap {...props}/>;
 }

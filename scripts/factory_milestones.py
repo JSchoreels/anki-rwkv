@@ -1,9 +1,50 @@
 """Group task receipts into decision-level milestones for the public dashboard."""
 from graphlib import TopologicalSorter
+import re
 
 # This projection never grants permission to run a task or advances a gate.
 ORDER = ("running", "claimed", "queued", "ready", "waiting", "failed", "stale", "held", "done")
 SIZES = {"Big", "Medium", "Small", "Tiny"}
+
+
+def review_milestones(graph, definitions):
+    """Return advisory, evidence-based review items; never change scheduling.
+
+    An isolated task can be legitimate independent work. Likewise a check can
+    deliver a decision. These observations request review rather than rejecting
+    either and deliberately make no inference from estimated duration.
+    """
+    tasks = {n["id"]: n for n in graph["nodes"]}
+    specs = {m["id"]: m for m in definitions}
+    owners = {}
+    for spec in definitions:
+        for member in spec.get("members", []):
+            owners.setdefault(member, []).append(spec["id"])
+    reviews = []
+    for key, task in tasks.items():
+        membership = owners.get(key, [])
+        if not membership:
+            reviews.append(dict(kind="missing-assignment", id=key, detail="No registered milestone."))
+        elif len(membership) > 1:
+            reviews.append(dict(kind="duplicate-assignment", id=key, detail="Assigned to more than one milestone."))
+        missing = [p for p in task.get("needs", []) if p not in tasks]
+        if missing:
+            reviews.append(dict(kind="orphaned-task", id=key, detail="Missing prerequisite: " + ", ".join(missing)))
+        elif len(membership) == 1 and len(specs[membership[0]].get("members", [])) > 1:
+            connected = task.get("needs") or any(key in other.get("needs", []) for other in tasks.values())
+            if not connected:
+                reviews.append(dict(kind="isolated-task", id=key,
+                                    detail="No registered dependencies; confirm independent work belongs here."))
+    check = re.compile(r"\b(check|verify|fixture|preflight|receipt|prepare|setup|instrument)\b", re.I)
+    deliver = re.compile(r"\b(decide|decision|deliver|publish|release|evaluate|assess|compare|measure|determine|review|verdict|readiness)\b", re.I)
+    for key, spec in specs.items():
+        members = spec.get("members", [])
+        description = " ".join(str(spec.get(field, "")) for field in ("title", "action"))
+        if (len(members) == 1 and not spec.get("outcome") and check.search(description)
+                and not deliver.search(description)):
+            reviews.append(dict(kind="possible-superficial-milestone", id=key,
+                                detail="Single setup or check without a stated decision or deliverable; review its grouping."))
+    return reviews
 
 
 def project(graph, definitions):

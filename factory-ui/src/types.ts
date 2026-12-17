@@ -210,6 +210,7 @@ export interface TaskGraph {
   milestones?: FactoryTask[];
   ready: string[];
   alerts: string[];
+  reviews?: { kind: string; id: string; detail: string }[];
 }
 export interface Snapshot {
   graph?: TaskGraph;

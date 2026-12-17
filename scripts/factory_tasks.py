@@ -9,10 +9,10 @@ import sqlite3
 
 if __package__:
     from .factory_dag import TICKET, digest, identity, require, schedule, validate
-    from .factory_milestones import project
+    from .factory_milestones import project, review_milestones
 else:
     from factory_dag import TICKET, digest, identity, require, schedule, validate
-    from factory_milestones import project
+    from factory_milestones import project, review_milestones
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "scripts/factory_tasks.json"
@@ -116,7 +116,10 @@ def audit_event(con, now, plan, action, task, data):
 def summary(graph):
     active = [n["id"]+"="+n["state"] for n in graph["nodes"]
               if n["state"] in ("running","queued","claimed")]
-    return {"taken":active, "next":next(iter(graph["ready"]),None), "alerts":graph["alerts"]}
+    result = {"taken":active, "next":next(iter(graph["ready"]),None), "alerts":graph["alerts"]}
+    if graph.get("reviews"):
+        result["reviews"] = graph["reviews"]
+    return result
 
 
 def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock=environment):
@@ -136,7 +139,9 @@ def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock
             try:
                 if op=="view":
                     graph_times(con, graph, plan, records, env)
-                graph["milestones"] = project(graph, read(MILESTONES))
+                definitions = read(MILESTONES)
+                graph["reviews"] = review_milestones(graph, definitions)
+                graph["milestones"] = project(graph, definitions)
             except (OSError, ValueError, TypeError, KeyError, IndexError):
                 # The queue and the full job list remain available during a plan edit.
                 graph["alerts"].append("missing-milestone")
