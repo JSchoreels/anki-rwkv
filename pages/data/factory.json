@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T17:24:19+01:00",
- "updated": "2026-12-17 17:24",
- "material": "5e30e7ab30eab74f",
+ "generated_at": "2026-12-17T17:30:24+01:00",
+ "updated": "2026-12-17 17:30",
+ "material": "d50e5b916b5449d3",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -716,6 +716,64 @@
     "milestone": "W01"
    },
    {
+    "id": "W03-TILES",
+    "title": "Check carried state through the last tile",
+    "lane": "CPU",
+    "needs": [
+     "TIME-LEAD"
+    ],
+    "priority": 10,
+    "effective": 10,
+    "level": 7,
+    "minutes": 30,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Trace both recurrence paths and checkpoint offsets for long sequences. Identify missing stateful test cases.",
+    "ref": "W05",
+    "assigned_at": "2026-12-17T16:28:56+00:00",
+    "ended_at": "2026-12-17T16:30:01+00:00",
+    "milestone": "W05"
+   },
+   {
+    "id": "W02-REDUCE",
+    "title": "Check normalization coverage",
+    "lane": "CPU",
+    "needs": [
+     "TIME-LEAD"
+    ],
+    "priority": 11,
+    "effective": 11,
+    "level": 7,
+    "minutes": 20,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Map archived cases and saved splits to normalization reductions and identify uncovered tails.",
+    "ref": "W05",
+    "assigned_at": "2026-12-17T16:30:01+00:00",
+    "milestone": "W05"
+   },
+   {
+    "id": "W01-ORDERED",
+    "title": "Bound retained memory for ordered rows",
+    "lane": "CPU",
+    "needs": [
+     "TIME-LEAD"
+    ],
+    "priority": 12,
+    "effective": 12,
+    "level": 7,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Count unique index storage across shared layers and separate temporary allocations from retained buffers.",
+    "ref": "W05",
+    "wait_for": "lane",
+    "milestone": "W05"
+   },
+   {
     "id": "SM232-FAILURE",
     "title": "Diagnose the scheduling trade-off",
     "lane": "CPU",
@@ -1087,9 +1145,7 @@
    }
   ],
   "ready": [],
-  "alerts": [
-   "review-backlog"
-  ],
+  "alerts": [],
   "milestones": [
    {
     "id": "SM231",
@@ -1468,6 +1524,42 @@
     ],
     "completed": 7,
     "assigned_at": "2026-12-17T13:20:15+00:00"
+   },
+   {
+    "id": "W05",
+    "title": "Which Tiny kernels fit full updates?",
+    "action": "Identify the first unsupported shape or memory constraint for exact alternatives on 25 saved training layouts. No device tests.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)",
+     "Tiny timing (SM228)"
+    ],
+    "members": [
+     "W03-TILES",
+     "W02-REDUCE",
+     "W01-ORDERED"
+    ],
+    "state": "claimed",
+    "priority": 11,
+    "effective": 11,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SM232-TIME"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W02-REDUCE",
+    "deliverables": [
+     "W03-TILES",
+     "W02-REDUCE",
+     "W01-ORDERED"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-17T16:28:56+00:00"
    }
   ]
  },
