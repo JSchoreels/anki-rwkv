@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1217-02 - Keep live Small and hold scheduling (Agent)
+
+The [matched six-bit comparison (SM231)](https://github.com/JSchoreels/anki-rwkv/blob/24338d802a2cba46c38eb7ba777d5504719d170b/artifacts/small-model/sm231/result.md) matched all 723 public histories. Current Small (SM205) improved stock live Instant LogLoss by 0.873% versus prior Small (SM113). At the previous answer the paired difference was +0.000653 [95% interval +0.000485, +0.000881]. Both calibration limits failed. That rules out freezing the current boundary estimate. Retain the live model. Reopen scheduling only with a prospective alternative that clears accuracy, calibration, order and native cost checks.
+
+The [idle timing diagnostic (ISSUE40)](../SMALL_IDLE_TIMING.md) used the same saved scores after the primary verdict. At 82%, 59 of 243 initially empty Small pools reopened at five seconds. The gap still helped prediction under strict timing filters. Source and synthetic checks covered Big clock boundaries and stable ordering, but native dynamic targets, cache parity and incremental state cost are unresolved. Hold release. Assess whether a separate scheduling head can use pre-query information, without fitting or opening another ticket. The private Campaign session inputs comparison (CAM-SESSION) completed separately. No app, release or default changes.
+
 ### D-1217-01 - Separate idle refresh from the primary comparison (Agent)
 
 Jonathan flagged [delayed reopenings in build 125 (issue 40)](https://github.com/JSchoreels/anki/issues/40). Preserve the registered six-bit Small comparison (SM231). Once its public scores and verdict are final, run a separate CPU analysis of idle refresh and timing (ISSUE40). Compare inclusive fixed 80% and 82% targets and stratify the gap effect by timing. Exact 60-second durations alone cannot identify timer caps. A failed supplement leaves the primary verdict intact.

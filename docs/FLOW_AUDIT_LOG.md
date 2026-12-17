@@ -749,6 +749,17 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 ## 2026-12-17 02:51 — Matched six-bit Small scheduling (002660-sm231)
 - verdict: clean
 - 1 lane: ok (timing, GPU and CPU-heavy) · 2 quiet: ok (Dec 16 23:49:20 to Dec 17 02:49:35 Brussels) · 3 expected: ok (180.3 of 360 minutes) · 4 exit: ok (0)
-- 5 handoff: ok (committed launch.py runbook and output paths, ticket in both logs) · 6 pushed: ok (both branches current, no stray outputs) · 7 docs: pending result processing
+- 5 handoff: ok (committed launch.py runbook and output paths, ticket in both logs) · 6 pushed: ok (both branches current, no stray outputs) · 7 docs: ok (paired result 24338d80 records throughput and limits)
 - 8 no waiting agent: ok (detached WMI launch, stdout_tty false) · 9 outside work: ok (no competing work reported)
 - notes: The launch log records DONE. The final receipt, 23 matched blocks, 23 pass receipts per arm and 723 output pairs are present.
+
+## 2026-12-17 02:59 — Campaign session inputs (002661-cam-session)
+- verdict: clean
+- Lane, quiet window, duration and exit checks passed.
+- Private handoff, repository sync, detached launch and resource checks passed. Private result review complete.
+
+## 2026-12-17 03:06 — Matched six-bit Small result claim (002662-sm231-result)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a (detached Git claim only, no command)
+- 6 pushed: ok (origin/codex/sm231 contains 24338d80, neither branch ahead, report-only scan found 349239 ignored files and zero tracked on another branch)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)

@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-17
 
+- **Agent** - [Keep live Small and hold scheduling (D-1217-02)](DECISIONS-full.md#d-1217-02---keep-live-small-and-hold-scheduling-agent). Current Small won at question time but failed at the last answer. Require separate native checks for Big.
+
 - **Agent** - [Idle refresh and timing (D-1217-01)](DECISIONS-full.md#d-1217-01---separate-idle-refresh-from-the-primary-comparison-agent). Check finalized Small scores at two more thresholds and require separate evidence for Big.
 
 ## 2026-12-16
