@@ -358,6 +358,20 @@ def now_charts(curated):
     return out
 
 
+def planned_ends(plan, graph, stamp):
+    """Share the live plan's estimate. The FIFO reserves the full cap for quiet windows."""
+    estimates = {row["ticket"]: (row.get("id"), local(row["ends_at"])) for row in plan
+                 if row.get("state") == "running" and row.get("ends_at") and row.get("ticket")}
+    for node in graph["nodes"]:
+        if node["state"] != "running" or node.get("eta_at") or not node.get("ticket"):
+            continue
+        for ticket, (key, end) in estimates.items():
+            if key == node["id"] and ticket[:6] == node["ticket"] and end > stamp:
+                node["eta_at"] = iso(end)
+                break
+    return {ticket: end for ticket, (_, end) in estimates.items()}
+
+
 def build(previous):
     curated = json.loads(CURATED.read_text(encoding="utf-8"))
     for r in curated.get("results", []):  # factory.html maps detail.notes and table rows; a string there broke the page on 11-16
@@ -372,6 +386,10 @@ def build(previous):
     strategy = roadmap(curated["roadmap"], history, now())
     finished = [t for t in history if OWNERS.match(t["owner"])]
     prog = progress() if running else None
+    graph = public_graph()
+    plan = [{k: v for k, v in row.items() if k != "match"} | plan_state(row, running, waiting, finished)
+            for row in curated["plan"]]
+    estimates = planned_ends(plan, graph, now())
 
     notes = curated.get("now_notes", [])
     now_rows = []
@@ -392,6 +410,9 @@ def build(previous):
             row["rev_s"] = prog["rev_s_avg"]
             row["rev_s_avg"] = prog["rev_s_avg"]
             end = now() + timedelta(seconds=prog["eta_seconds"])
+        elif t["ticket"] in estimates:
+            estimate = estimates[t["ticket"]]
+            end = estimate if estimate > now() else None
         elif t.get("expected_minutes"):
             end = t["started"] + timedelta(minutes=t["expected_minutes"])
         row["eta"] = "~" + clock(end) if end else ""
@@ -400,11 +421,6 @@ def build(previous):
         if n.get("manual"):
             now_rows.append({k: n.get(k, "") for k in ("what", "id", "kind", "why", "track", "started")}
                              | {"eta": n.get("eta", ""), "progress": None, "manual": True})
-
-    plan = []
-    for row in curated["plan"]:
-        item = {k: v for k, v in row.items() if k != "match"} | plan_state(row, running, waiting, finished)
-        plan.append(item)
 
     def plan_id(purpose):
         return (plan_for(purpose, curated["plan"]) or {}).get("id", "")
@@ -419,7 +435,6 @@ def build(previous):
 
     results = new_result_rows(curated, previous) + curated["results"]
     charts = now_charts(curated)
-    graph = public_graph()
     material_src = {
         "graph": graph,
         "roadmap": strategy,

@@ -19,6 +19,23 @@ def task(name, priority=10, deps=(), lane="CPU", **kwargs):
 
 
 class FactoryQueueDisplayTest(unittest.TestCase):
+    def test_running_estimate_uses_plan_instead_of_quiet_window_cap(self):
+        import publish_factory_page as page
+        from datetime import timedelta
+        start = page.now().replace(microsecond=0)
+        end = page.iso(start + timedelta(minutes=45))
+        ticket = dict(ticket="000001-sm233", purpose="Extra pass", started=start, expected_minutes=65)
+        row = dict(id="EXTRA", minutes=45, match=["Extra pass"])
+        plan = [row | page.plan_state(row, [ticket], [], [])]
+        node = dict(state="running", id=row["id"], ticket="000001")
+        others = [dict(node, id="OTHER"), dict(node, ticket="000002")]
+        times = page.planned_ends(plan, {"nodes":[node, *others]}, start)
+        self.assertEqual(page.iso(times[ticket["ticket"]]), end)
+        self.assertEqual(node.pop("eta_at"), end)
+        self.assertTrue(all("eta_at" not in other for other in others))
+        page.planned_ends(plan, {"nodes":[node]}, start + timedelta(minutes=46))
+        self.assertNotIn("eta_at", node)
+
     def test_scoring_owner_is_displayed_without_exposing_other_jobs(self):
         from unittest.mock import patch
         import publish_factory_page as page
