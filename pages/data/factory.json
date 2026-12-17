@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T16:26:53+01:00",
- "updated": "2026-12-17 16:26",
- "material": "531feafed11ace68",
+ "generated_at": "2026-12-17T16:34:30+01:00",
+ "updated": "2026-12-17 16:34",
+ "material": "bb3486b1a6bed1db",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -386,22 +386,6 @@
     "action": "Check matched outputs and report paired accuracy, calibration, ranking and due-count movement. Reassess the backlog."
    },
    {
-    "id": "SM232-INVALID",
-    "title": "Resolve missing evidence",
-    "lane": "CPU",
-    "needs": [
-     "SM232-SCORE"
-    ],
-    "priority": 2,
-    "effective": 2,
-    "level": 5,
-    "minutes": 20,
-    "state": "held",
-    "reason": "Only if the completed scoring evidence cannot support the paired verdict. A failed ticket requires separate reconciliation.",
-    "ticket": null,
-    "action": "Identify any failed pairing or provenance check and the smallest correction. Preserve the original receipts. No repeat run."
-   },
-   {
     "id": "BIG-BINARY",
     "title": "Build the isolated native harness",
     "lane": "CPU",
@@ -478,8 +462,8 @@
     "effective": 1,
     "level": 6,
     "minutes": 20,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Use the committed verdict and fresh design review to compare calibration, live loss, queue churn and ranking. Record the selected path, cost and rejected alternatives. No dispatch."
    },
@@ -517,36 +501,20 @@
     "action": "Validate fabricated binary outputs against the registered sequence, exact dimensions, finite probabilities and matching native artifact identity. Reject missing or stale outputs."
    },
    {
-    "id": "W01-DEVICE",
-    "title": "Tiny selector device comparison",
-    "lane": "GPU",
+    "id": "W01-COVER",
+    "title": "Verify Tiny selector coverage receipts",
+    "lane": "CPU",
     "needs": [
      "W01-RUNNER"
     ],
-    "priority": 22,
-    "effective": 22,
+    "priority": 16,
+    "effective": 16,
     "level": 6,
-    "minutes": 30,
-    "state": "held",
-    "reason": "The accepted runner bypasses Tiny carry assembly. Require a reviewed matching runner with selector coverage and explicit approval for a counted speed round.",
+    "minutes": 25,
+    "state": "done",
+    "reason": "",
     "ticket": null,
-    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label."
-   },
-   {
-    "id": "SM232-CONFIRM",
-    "title": "Design independent confirmation",
-    "lane": "CPU",
-    "needs": [
-     "SM232-ROUTE"
-    ],
-    "priority": 2,
-    "effective": 2,
-    "level": 7,
-    "minutes": 30,
-    "state": "held",
-    "reason": "Only if the primary loss and calibration gates pass and the design review selects confirmation.",
-    "ticket": null,
-    "action": "Specify a disjoint cohort, control, calibration limits and stopping rule. Keep campaign evidence separate. No validation run."
+    "action": "Test synthetic coverage receipts for the 25 frozen layouts. Reject missing tails, fallback drift, zero selector calls and mismatched exposure."
    },
    {
     "id": "SM232-FAILURE",
@@ -559,10 +527,26 @@
     "effective": 2,
     "level": 7,
     "minutes": 25,
-    "state": "held",
-    "reason": "Only on a failed or mixed screen if selected after review.",
+    "state": "done",
+    "reason": "",
     "ticket": null,
-    "action": "Attribute a rejected or mixed result to recorded timing, discrimination, calibration or membership changes using final paired summaries. Recommend a fallback without tuning."
+    "action": "Compare within-history ranking and the fraction of histories with count changes at 82% through ten minutes. Use final paired summaries only. Recommend a fallback without tuning."
+   },
+   {
+    "id": "STATE-PAIR",
+    "title": "Protect paired scheduling and live states",
+    "lane": "CPU",
+    "needs": [
+     "SM232-ROUTE"
+    ],
+    "priority": 4,
+    "effective": 4,
+    "level": 7,
+    "minutes": 25,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Use synthetic state identities to reject interrupted paired updates, partial restores and stale writes after undo. No app access."
    },
    {
     "id": "BIG-ADAPTER",
@@ -584,6 +568,54 @@
     "action": "Capture independent row identities, effective targets and exact score bits on the browser and reviewer paths in an isolated test harness. Reject a missing or stale trace. No profile access."
    },
    {
+    "id": "W01-PATH",
+    "title": "Locate the Tiny carry benchmark path",
+    "lane": "CPU",
+    "needs": [
+     "W01-COVER"
+    ],
+    "priority": 12,
+    "effective": 12,
+    "level": 7,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace the pinned Tiny training entry point, carry options and activation conditions. Check whether a matched reference could cover warm, partial and carried windows without changing the model. No execution."
+   },
+   {
+    "id": "HEAD-ACCESS",
+    "title": "Check scheduling state access",
+    "lane": "CPU",
+    "needs": [
+     "SM232-FAILURE"
+    ],
+    "priority": 3,
+    "effective": 3,
+    "level": 8,
+    "minutes": 30,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Trace the five pre-query shift vectors, scaling, missing states and read costs in pinned Small source. Stop at any need for live queries, mutations or future fields."
+   },
+   {
+    "id": "STATE-ROUTE",
+    "title": "Trace the Small fallback loader",
+    "lane": "CPU",
+    "needs": [
+     "STATE-PAIR"
+    ],
+    "priority": 2,
+    "effective": 2,
+    "level": 8,
+    "minutes": 20,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Check the pinned loader, answer and restore paths for simultaneous prior scheduling, current Instant and Curve. Identify the first missing route without modifying the app."
+   },
+   {
     "id": "BIG-CONNECT",
     "title": "Connect the native test fixture",
     "lane": "CPU",
@@ -600,6 +632,54 @@
     "action": "Run one fabricated cold and restored input through both native surfaces. Verify full trace coverage before the clock sweep."
    },
    {
+    "id": "W01-ELIGIBLE",
+    "title": "Qualify a matched Tiny runner",
+    "lane": "CPU",
+    "needs": [
+     "W01-PATH"
+    ],
+    "priority": 14,
+    "effective": 14,
+    "level": 8,
+    "minutes": 35,
+    "state": "held",
+    "reason": "Needs an approved matching runner and scope for real untimed coverage. Synthetic receipts do not qualify.",
+    "ticket": null,
+    "action": "Require a reviewed runner, exact unchanged reference, real untimed branch receipts and identical exposure. Stop on a missing fallback or unequal updates."
+   },
+   {
+    "id": "HEAD-LINEAGE",
+    "title": "Check training-only feature provenance",
+    "lane": "CPU",
+    "needs": [
+     "HEAD-ACCESS"
+    ],
+    "priority": 4,
+    "effective": 4,
+    "level": 9,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Review whether a frozen model can emit causal training targets and prefix states from existing filtered inputs. Separate pretraining overlap from label leakage. Stop before data access or fitting."
+   },
+   {
+    "id": "STATE-BUILD",
+    "title": "Admit an isolated Small replay",
+    "lane": "CPU",
+    "needs": [
+     "STATE-ROUTE"
+    ],
+    "priority": 3,
+    "effective": 3,
+    "level": 9,
+    "minutes": 30,
+    "state": "held",
+    "reason": "Requires isolated native scope, matching sources, toolchain and a working multi-state route.",
+    "ticket": null,
+    "action": "Check a pinned Small test build, exact packaged pairs and compatible codecs. Require separate scheduling and live outputs before measuring cost."
+   },
+   {
     "id": "BIG-ENGINE",
     "title": "Big native scheduling replay",
     "lane": "CPU",
@@ -614,6 +694,118 @@
     "reason": "Only after native fixture parity and authorization for the replay. No production changes.",
     "ticket": null,
     "action": "Compare browser and reviewer rankings with fixed and dynamic targets, restored state and isolated clocks through ten minutes."
+   },
+   {
+    "id": "W01-DEVICE",
+    "title": "Tiny selector device comparison",
+    "lane": "GPU",
+    "needs": [
+     "W01-ELIGIBLE"
+    ],
+    "priority": 22,
+    "effective": 22,
+    "level": 9,
+    "minutes": 30,
+    "state": "held",
+    "reason": "The accepted runner bypasses Tiny carry assembly. Require a reviewed matching runner with selector coverage and explicit approval for a counted speed round.",
+    "ticket": null,
+    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label."
+   },
+   {
+    "id": "HEAD-PARITY",
+    "title": "Verify read-only scheduling features",
+    "lane": "CPU",
+    "needs": [
+     "HEAD-LINEAGE"
+    ],
+    "priority": 6,
+    "effective": 6,
+    "level": 10,
+    "minutes": 40,
+    "state": "held",
+    "reason": "Requires verified extraction, an approved implementation scope and matched evidence. No fitting.",
+    "ticket": null,
+    "action": "Compare a prospective state reader with training vectors and unchanged updates on a permitted fixture before considering a fit."
+   },
+   {
+    "id": "STATE-NATIVE",
+    "title": "Measure the paired fallback",
+    "lane": "CPU",
+    "needs": [
+     "STATE-BUILD"
+    ],
+    "priority": 7,
+    "effective": 7,
+    "level": 10,
+    "minutes": 45,
+    "state": "held",
+    "reason": "Needs a separately admitted Small build, packaged pair and native scope. Big scores cannot stand in for Small.",
+    "ticket": null,
+    "action": "Check actual restore, candidate scoring and update cost for prior scheduling alongside current live Small in an isolated compatible build."
+   },
+   {
+    "id": "BIG-DECIDE",
+    "title": "Review Big scheduling safety",
+    "lane": "CPU",
+    "needs": [
+     "BIG-ENGINE"
+    ],
+    "priority": 6,
+    "effective": 6,
+    "level": 10,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Compare the two native surfaces on identical cards, targets and restored states. Report any mismatch, five and ten minute reopening, and actual cost. No release."
+   },
+   {
+    "id": "W01-DECIDE",
+    "title": "Evaluate Tiny throughput and memory",
+    "lane": "CPU",
+    "needs": [
+     "W01-DEVICE"
+    ],
+    "priority": 23,
+    "effective": 23,
+    "level": 10,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs."
+   },
+   {
+    "id": "HEAD-DESIGN",
+    "title": "Decide whether a scheduling head is testable",
+    "lane": "CPU",
+    "needs": [
+     "HEAD-PARITY"
+    ],
+    "priority": 6,
+    "effective": 6,
+    "level": 11,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Require prefix parity, candidate coverage, a training-only fit split and untouched evaluation. Record cost and gates before seeking any fitting scope. No model run."
+   },
+   {
+    "id": "STATE-DECIDE",
+    "title": "Review Small fallback readiness",
+    "lane": "CPU",
+    "needs": [
+     "STATE-NATIVE"
+    ],
+    "priority": 4,
+    "effective": 4,
+    "level": 11,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Reject wrong ordering, changed live predictions or stale state. Compare paired update, restore and memory costs against the rollback. Escalate real trade-offs. No release."
    }
   ],
   "ready": [],
@@ -621,7 +813,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Thursday 17 December · Test Past Only and No Gap against matched Small controls. Compare stable due counts and Ascending R separately. Keep live prediction unchanged and require native evidence for Big.",
+  "weekly": "Thursday 17 December · Past Only missed the accuracy target. Separate live prediction from stable scheduling. Check Ascending R and calibration before considering another model. Require native evidence for Big.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -1627,7 +1819,7 @@
    "ticket": "002668-sm232score",
    "id": "SM232",
    "what": "Causal Small (SM232) matched F6 live and boundary scoring, 128 histories",
-   "outcome": "",
+   "outcome": "Past Only missed the accuracy target. No Gap showed no clear advantage. Six session inputs helped at question time but hurt scheduling at the previous answer.",
    "ended": "16:22",
    "date": "12-17",
    "exit": 0,
@@ -1691,12 +1883,9 @@
    "kind": "gpu-score",
    "minutes": 120,
    "what": "Causal Small (SM232). Compare live and last-answer predictions on 128 held-out public histories.",
-   "when": "17 December - up to 120 GPU minutes",
-   "decides": "Does Past Only improve last-answer LogLoss over the matched no-session control without degrading calibration? Check Ascending R and due counts through ten idle minutes. Exploratory only.",
+   "when": "17 December · 66 GPU minutes",
+   "decides": "Past Only missed the accuracy target. No Gap showed no clear advantage. Six session inputs helped at question time but hurt scheduling at the previous answer.",
    "state": "done",
-   "ended": "16:22",
-   "exit": 0,
-   "started": "15:16",
    "started_at": "2026-12-17T15:16:21+01:00",
    "ended_at": "2026-12-17T16:22:02+01:00"
   },
@@ -5575,9 +5764,9 @@
   {
    "id": "SM232",
    "track": "accuracy",
-   "status": "next",
+   "status": "done",
    "item": "Causal Small (SM232) paired scoring",
-   "why": "All four training runs passed. Compare live and last-answer accuracy, calibration, ranking and due counts through ten idle minutes. Limit scoring to 120 GPU minutes. No release decision from the pilot.",
+   "why": "Past Only missed the accuracy target. No Gap showed no clear advantage. Six session inputs helped at question time but hurt scheduling at the previous answer. No promotion. Compare membership and order separately.",
    "since": "12-17T13:52"
   },
   {
@@ -5601,7 +5790,7 @@
    "track": "delivery",
    "status": "parked",
    "item": "Big idle refresh and rank (SM188-IDLE)",
-   "why": "360 synthetic clock cases passed. Dynamic targets, native model scores, browser and reviewer parity, cached refresh and latency still need a native comparison.",
+   "why": "Synthetic dynamic targets changed membership with the same count and first card. Require matching build tools, an isolated adapter, applied target traces, browser and reviewer parity, and native restore latency before release.",
    "since": "12-17T00:56"
   },
   {
@@ -6547,6 +6736,64 @@
   }
  ],
  "results": [
+  {
+   "id": "SM232",
+   "track": "accuracy",
+   "kind": "gpu",
+   "date": "12-17",
+   "started_at": "2026-12-17T15:16:21+01:00",
+   "ended_at": "2026-12-17T16:22:02+01:00",
+   "gpu_minutes": 65.683,
+   "name": "Causal Small (SM232)",
+   "eval": "128 public histories · 5,672,294 paired outcomes · six-bit state",
+   "takeaway": "Past Only missed the accuracy target. No Gap showed no clear advantage. Six session inputs helped at question time but hurt scheduling at the previous answer.",
+   "detail": {
+    "verdict": "Keep live prediction separate from scheduling. Neither candidate warrants promotion.",
+    "table": {
+     "head": [
+      "Small pilot",
+      "Live LogLoss",
+      "Last answer",
+      "Last answer vs no sessions [95%]"
+     ],
+     "rows": [
+      [
+       "No sessions",
+       "0.288181",
+       "0.288623",
+       "Reference"
+      ],
+      [
+       "Six session inputs",
+       "0.287572",
+       "0.288909",
+       "+0.000286 [+0.000206, +0.000384]"
+      ],
+      [
+       "Past Only",
+       "0.288189",
+       "0.288632",
+       "+0.000009 [−0.000005, +0.000022]"
+      ],
+      [
+       "No Gap",
+       "0.288165",
+       "0.288622",
+       "−0.000001 [−0.000029, +0.000028]"
+      ]
+     ]
+    },
+    "notes": [
+     "Controlled live predictions use the recorded question time. The matched models trained on the same 400 public histories. These Instant-only pilot weights are separate from deployed Small.",
+     "At 82%, due counts changed in 67 of 128 histories within five seconds for Six, compared with five for Past Only. Over ten minutes those counts rose to 83 and 43. The first eligible card changed in 26 and eight histories respectively.",
+     "Anchoring both the due set and Ascending R stopped movement by construction. The fixed pools cannot establish actual retention, native Big behavior or release readiness."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/2019f562bb7b5ed1144868141263c65d339820b8/artifacts/small-model/sm232/result.md",
+    "text": "Read the paired comparison"
+   }
+  },
   {
    "id": "TIME-GATES",
    "track": "delivery",
