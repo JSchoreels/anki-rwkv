@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-17T03:03:23+01:00",
- "updated": "2026-12-17 03:03",
- "material": "c3ce8b09e0d71b1f",
+ "generated_at": "2026-12-17T03:09:49+01:00",
+ "updated": "2026-12-17 03:09",
+ "material": "b8178018fe1a5c69",
  "summary": "idle",
  "roadmap": {
   "reviewed": "2026-12-14",
-  "weekly": "Thursday 17 December · Assess scheduling stability and Ascending R for the late-afternoon recommendation. Check idle refresh at 80% and 82% on finalized Small scores. Require a separate clock and rank check for session-aware Big (SM188).",
+  "weekly": "Thursday 17 December · Keep live Small unchanged. The current model failed both scheduling calibration limits. Require native Big clock and rank checks before recommending a fix. Assess a separate scheduling head without training.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -13,7 +13,7 @@
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Compare prior and current Small with both states at six bits on up to 723 standard public histories. Keep live prediction and answer-boundary scheduling separate."
+    "milestone": "Preserve the live recall gain while estimating scheduling risk using only information available at the last answer. Keep the prior Small baseline and both calibration limits."
    },
    {
     "key": "size",
@@ -34,7 +34,7 @@
     "name": "Confirmation and delivery",
     "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "The isolated loader used verified bytes throughout the synthetic checks. Keep training on hold and check delivery rules on fabricated aggregates."
+    "milestone": "Hold scheduling changes pending native Big clock, cache and rank evidence. Verify incremental state and latency before using prior Small for scheduling."
    }
   ],
   "windows": [
@@ -1074,13 +1074,10 @@
    "track": "accuracy",
    "kind": "gpu-score",
    "minutes": 360,
-   "what": "Matched six-bit Small scheduling (SM231). One overnight public comparison, up to 723 histories.",
-   "when": "16–17 December · maximum eight GPU hours",
-   "decides": "Compare the same six-bit state format across both Small generations. Check accuracy, calibration, ranking and eligibility on the public cohort before Thursday’s recommendation.",
+   "what": "Matched six-bit Small scheduling (SM231). Both generations on 723 public histories.",
+   "when": "16–17 December · 180.3 minutes",
+   "decides": "Current Small (SM205) cut live LogLoss by 0.873% versus prior Small (SM113). At the previous answer it lost by 0.000653 and missed both calibration limits. Hold the scheduling change.",
    "state": "done",
-   "ended": "02:49",
-   "exit": 0,
-   "started": "23:49",
    "started_at": "2026-12-16T23:49:20+01:00",
    "ended_at": "2026-12-17T02:49:35+01:00"
   },
@@ -1088,37 +1085,42 @@
    "id": "ISSUE40",
    "track": "accuracy",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Small idle refresh and timing (ISSUE40).",
-   "when": "17 December · final public scores",
-   "decides": "After the final six-bit comparison, check fixed 80% and 82% thresholds and isolate the query gap by timing group. Diagnostic only."
+   "when": "17 December · saved public scores",
+   "decides": "At a fixed 82% target, changing the gap from zero to five seconds reopened 59 of 243 empty pools. The gap still helped prediction under strict timing checks.",
+   "started_at": "2026-12-17T03:01:36+01:00",
+   "ended_at": "2026-12-17T03:02:02+01:00"
   },
   {
    "id": "SM188-IDLE",
    "track": "delivery",
    "kind": "cpu",
-   "state": "planned",
+   "state": "hold",
    "what": "Big idle refresh and rank (SM188-IDLE).",
-   "when": "17 December · release checklist only",
-   "decides": "Plan a separate check for delayed reopenings at 82% dynamic retention. Separate gap and clock effects through ten minutes. Compare browser and reviewer eligibility and rank for the same cards. No run scheduled."
+   "when": "17 December · CPU readiness",
+   "decides": "360 synthetic clock cases passed. Dynamic targets, native model scores, browser and reviewer parity, cached refresh and latency still need a native comparison.",
+   "ended_at": "2026-12-17T03:08:25+01:00"
   },
   {
    "id": "SM230-STATE",
    "track": "delivery",
    "kind": "cpu",
-   "state": "planned",
+   "state": "hold",
    "what": "Prior Small fallback cost (SM230-STATE).",
-   "when": "17 December · readiness checks",
-   "decides": "Verify prior weight and loader support. Estimate the additional state, rebuild and query cost while preserving current live prediction."
+   "when": "17 December · CPU readiness",
+   "decides": "Checkpoint and framing checks complete. An independent rank-four state for 10,000 card and note pairs adds about 17.8 MB serialized. Native restore cost, packaging and latency remain unresolved.",
+   "ended_at": "2026-12-17T03:08:25+01:00"
   },
   {
    "id": "SM230-ORDER",
    "track": "delivery",
    "kind": "cpu",
-   "state": "planned",
+   "state": "done",
    "what": "Frozen eligibility and Ascending R (SM230-ORDER).",
-   "when": "17 December · readiness checks",
-   "decides": "Check stable membership and order, including ties, restart and invalidation on a changed answer, candidate set or day."
+   "when": "17 December · CPU readiness",
+   "decides": "336 synthetic refreshes preserved order and 49 changed inputs forced invalidation. Moving rank still changed first choice on real saved scores.",
+   "ended_at": "2026-12-17T03:08:25+01:00"
   },
   {
    "id": "SM230-HEAD",
@@ -4928,41 +4930,41 @@
   {
    "id": "SM231",
    "track": "accuracy",
-   "status": "next",
+   "status": "done",
    "item": "Matched six-bit Small scheduling (SM231)",
-   "why": "Compare the same six-bit state format across both Small generations. Check accuracy, calibration, ranking and eligibility on the public cohort before Thursday’s recommendation.",
+   "why": "Current Small (SM205) cut live LogLoss by 0.873% versus prior Small (SM113). At the previous answer it lost by 0.000653 and missed both calibration limits. Hold the scheduling change.",
    "since": "12-16T23:44"
   },
   {
    "id": "ISSUE40",
    "track": "accuracy",
-   "status": "next",
+   "status": "done",
    "item": "Small idle refresh and timing (ISSUE40)",
-   "why": "After the final six-bit comparison, check fixed 80% and 82% thresholds and isolate the query gap by timing group. Diagnostic only.",
+   "why": "At a fixed 82% target, changing the gap from zero to five seconds reopened 59 of 243 empty pools. The gap still helped prediction under strict timing checks.",
    "since": "12-17T00:56"
   },
   {
    "id": "SM188-IDLE",
    "track": "delivery",
-   "status": "next",
+   "status": "parked",
    "item": "Big idle refresh and rank (SM188-IDLE)",
-   "why": "Plan a separate check for delayed reopenings at 82% dynamic retention. Separate gap and clock effects through ten minutes. Compare browser and reviewer eligibility and rank for the same cards. No run scheduled.",
+   "why": "360 synthetic clock cases passed. Dynamic targets, native model scores, browser and reviewer parity, cached refresh and latency still need a native comparison.",
    "since": "12-17T00:56"
   },
   {
    "id": "SM230-STATE",
    "track": "delivery",
-   "status": "next",
+   "status": "parked",
    "item": "Prior Small fallback cost (SM230-STATE)",
-   "why": "Verify prior weight and loader support. Estimate the additional state, rebuild and query cost while preserving current live prediction.",
+   "why": "Checkpoint and framing checks complete. An independent rank-four state for 10,000 card and note pairs adds about 17.8 MB serialized. Native restore cost, packaging and latency remain unresolved.",
    "since": "12-16T23:37"
   },
   {
    "id": "SM230-ORDER",
    "track": "delivery",
-   "status": "next",
+   "status": "done",
    "item": "Frozen eligibility and Ascending R (SM230-ORDER)",
-   "why": "Check stable membership and order, including ties, restart and invalidation on a changed answer, candidate set or day.",
+   "why": "336 synthetic refreshes preserved order and 49 changed inputs forced invalidation. Moving rank still changed first choice on real saved scores.",
    "since": "12-16T23:37"
   },
   {
@@ -5892,6 +5894,106 @@
   }
  ],
  "results": [
+  {
+   "id": "ISSUE40",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-17",
+   "started_at": "2026-12-17T03:01:36+01:00",
+   "ended_at": "2026-12-17T03:02:02+01:00",
+   "gpu_minutes": 0,
+   "name": "Small idle refresh and timing (ISSUE40)",
+   "eval": "723 public histories · fixed targets · saved scores only",
+   "takeaway": "At a fixed 82% target, changing the gap from zero to five seconds reopened 59 of 243 empty pools. The gap still helped prediction under strict timing checks.",
+   "detail": {
+    "verdict": "Diagnostic only. Check session-aware Big (SM188) separately at dynamic retention.",
+    "table": {
+     "head": [
+      "Target",
+      "Eligible at 0 s",
+      "Eligible at 5 s",
+      "Reopened",
+      "First card changed"
+     ],
+     "rows": [
+      [
+       "80%",
+       "14,256",
+       "19,508",
+       "55 / 262",
+       "78 / 459"
+      ],
+      [
+       "82%",
+       "15,648",
+       "21,455",
+       "59 / 243",
+       "81 / 479"
+      ]
+     ]
+    },
+    "notes": [
+     "First card comparisons require nonempty pools at both times. Eligibility uses an inclusive threshold.",
+     "Exactly 60-second durations supplied 27.65% of the gap-only loss reduction on 4.04% of outcomes. A timer cap cannot be inferred. Strict timing still favored observed gaps by 0.781% [0.567%, 1.060%]."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/main/docs/SMALL_IDLE_TIMING.md",
+    "text": "See timing groups and paired intervals"
+   }
+  },
+  {
+   "id": "SM231",
+   "track": "accuracy",
+   "kind": "gpu",
+   "date": "12-17",
+   "started_at": "2026-12-16T23:49:20+01:00",
+   "ended_at": "2026-12-17T02:49:35+01:00",
+   "gpu_minutes": 180.257,
+   "name": "Matched six-bit Small scheduling (SM231)",
+   "eval": "723 public histories · 30,476,751 paired reviews · 91,766 prefix candidates",
+   "takeaway": "Current Small (SM205) cut live LogLoss by 0.873% versus prior Small (SM113). At the previous answer it lost by 0.000653 and missed both calibration limits. Hold the scheduling change.",
+   "detail": {
+    "verdict": "Hold the current scheduling estimate. Prior Small remains a fallback to investigate. No release or default change.",
+    "table": {
+     "head": [
+      "Prediction",
+      "Prior LogLoss",
+      "Current LogLoss",
+      "Change [95% interval]"
+     ],
+     "rows": [
+      [
+       "Stock live",
+       "0.278142",
+       "0.275715",
+       "−0.002427 [−0.002914, −0.001998]"
+      ],
+      [
+       "Controlled live",
+       "0.280141",
+       "0.277784",
+       "−0.002357 [−0.002843, −0.001931]"
+      ],
+      [
+       "Previous answer",
+       "0.280603",
+       "0.281257",
+       "+0.000653 [+0.000485, +0.000881]"
+      ]
+     ]
+    },
+    "notes": [
+     "Both use six-bit low-rank state. Live scores were unchanged by interventions. At the previous answer mean within-history AUC fell from 0.83986 to 0.83940 and ten-bin calibration error rose from 0.00101 to 0.00625.",
+     "At 85%, moving just the gap caused 12,267 crossings over 120 seconds. Freezing eligibility alone still changed the first card 169 times. Freezing order as well removed churn by construction.",
+     "Observed outcomes only. No native performance, retention or Big release claim. A prior-model fallback requires an additional state."
+    ]
+   },
+   "link": {
+    "href": "https://github.com/JSchoreels/anki-rwkv/blob/24338d802a2cba46c38eb7ba777d5504719d170b/artifacts/small-model/sm231/result.md",
+    "text": "Read the paired comparison"
+   }
+  },
   {
    "id": "SM230",
    "track": "accuracy",
