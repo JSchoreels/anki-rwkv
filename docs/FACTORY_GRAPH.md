@@ -1,6 +1,22 @@
 # Factory job graph
 
-[Job graph](https://jschoreels.github.io/anki-rwkv/factory.html#jobs) shows the work registered in the [task plan](../scripts/factory_tasks.json). Use the backlog for longer-term ideas. Every backlog item marked next needs a graph task with the same ID or an explicit ref. Split training, receipt checks, scoring and interpretation when they have separate dependencies or stop conditions.
+[Job graph](https://jschoreels.github.io/anki-rwkv/factory.html#jobs) opens on milestones with unfinished work. **Show done** restores completed milestones. **View steps** opens the selected milestone's jobs. **All jobs** shows the [task plan](../scripts/factory_tasks.json) including the short checks. Use the backlog for longer-term ideas. Every backlog item marked next needs a graph task with the same ID or an explicit ref. Split training, receipt checks, scoring and interpretation when they have separate dependencies or stop conditions.
+
+## What belongs on the graph
+
+Factory Log chooses milestones from results and the roadmap. A milestone answers a research question or delivers something independently useful. Record that decision or deliverable in `action`. Keep setup, receipt verification, intermediate proofs and routine checks under the same milestone even if they have their own reservations. For example, training and scoring checks belong to Causal Small (SM232). Small fallback readiness (SM230-STATE) is a separate decision about using Prior Small (SM113) alongside Current Small (SM205). Its build and timing steps lead to the fallback review (STATE-DECIDE).
+
+Update the [milestone registry](../scripts/factory_milestones.json) with each plan change. Use existing research or backlog IDs, a short title, one goal such as training speed, size reduction or data quality, explicit model sizes and any related models or experiments with their names and IDs. Use an empty size list for dataset work. A follow-up can reference earlier evidence without producing a new checkpoint. Record a public `outcome` when closing a milestone. Done means every step finished. The outcome records whether the tested idea passed.
+
+The [projection](../scripts/factory_milestones.py) assigns each task exactly once and derives dependencies and final steps from the actual edges. Cross-milestone arrows indicate a dependency between steps. A milestone can have other independent work. Its status follows active or available steps first and traces blocked steps to their upstream causes. The scheduler always works on the individual jobs. Missing coverage, duplicate membership or cycles in the grouped graph raise a `missing-milestone` alert. The page then shows all jobs so work remains visible.
+
+## Status and time
+
+- **Blocked** means a technical, operational or evidence requirement is missing. **Blocked upstream** links to the original blocker, including through other blocked steps.
+- **On hold** means Jonathan has a specific decision to make now. Only set `user_action` alongside a `hold` that states the requirement. The request appears after prerequisites finish. Keep future approval conditions in the requirement until they become actionable.
+- **Needs prior jobs** indicates ordinary dependencies. **Waiting for CPU** or **Waiting for GPU** indicates a reserved resource. **Queued** requires a real waiting ticket.
+- CPU assignment and finish times come from operator records. GPU queue, start and finish times come from the matching ticket. The page shows Brussels time. A milestone starts at its first recorded step and ends when all final steps have finish records.
+- Supply `eta_at` as an ISO timestamp with an offset only for a supported estimate. A running ticket's expected duration may supply an estimate if it is below the job cap. Ignore elapsed estimates, leases and caps. Only the last remaining step can supply a milestone ETA.
 
 ## Scheduling
 
@@ -32,6 +48,6 @@ The [operator CLI](../scripts/factory_tasks.py) uses a local SQLite database. A 
 
 The scheduled and completion gate imports `audit_flag()` after the pause check. Append any returned flags to the gate result before allowing an OK return. The detailed status reader calls `transact("audit")` and the tracked idle checker uses the same audit. Preserve both hooks on a supervisor rebuild. Each audit records active assignments, the first available job and alerts for each free lane, expired leases, missing queue receipts, failed jobs, missing planned work or an exhausted graph. Audit failures require inspection. A lease is evidence of ownership. Validate actual progress before renewal.
 
-The page publisher projects the graph from the same scheduling function without reserving jobs. Only public task fields, abbreviated tickets, states and alert codes go to Pages. An unavailable graph has an explicit fallback. The page reflects the latest published material change. Lease tokens, private notes and raw ticket records stay local.
+The page publisher projects the graph from the same scheduling function without reserving jobs. Only public milestone and task fields, recorded times, abbreviated tickets, states and alert codes go to Pages. An unavailable graph has an explicit fallback. The page reflects the latest published material change. Lease tokens, private notes and raw ticket records stay local.
 
 Run `.venv/Scripts/python.exe -B scripts/check_factory_tasks.py` for isolated scheduler, race and restart tests. In `factory-ui` run `npm test`, `npm run build` and `npm run test:browser`.

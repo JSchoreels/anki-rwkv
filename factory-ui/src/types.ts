@@ -173,13 +173,31 @@ export interface Family {
 export type TaskState = 'done' | 'held' | 'running' | 'queued' | 'claimed' | 'waiting' | 'ready' | 'failed' | 'stale';
 export interface FactoryTask {
   id: string;
+  milestone?: string;
+  members?: string[];
+  deliverables?: string[];
+  goal?: string;
+  sizes?: ('Big' | 'Medium' | 'Small' | 'Tiny')[];
+  completed?: number;
+  focus?: string;
+  models?: string[];
+  outcome?: string;
+  ref?: string | null;
+  wait_for?: 'dependencies' | 'lane';
+  blocked_by?: string[];
+  user_action?: string;
+  queued_at?: string;
+  assigned_at?: string;
+  started_at?: string;
+  ended_at?: string;
+  eta_at?: string;
   title: string;
   lane: 'CPU' | 'GPU';
   needs: string[];
   priority: number;
   effective: number;
   level: number;
-  minutes: number;
+  minutes?: number;
   state: TaskState;
   reason: string;
   ticket: string | null;
@@ -189,6 +207,7 @@ export interface TaskGraph {
   version: 1;
   paused: boolean;
   nodes: FactoryTask[];
+  milestones?: FactoryTask[];
   ready: string[];
   alerts: string[];
 }

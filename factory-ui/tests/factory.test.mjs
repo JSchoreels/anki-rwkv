@@ -17,11 +17,57 @@ const { isRecent, resultWindow, isOpenItem, isPastPlan, parseSnapshot, rankModel
 const { Dashboard } = await vite.ssrLoadModule('/src/Page.tsx');
 const { overview } = await vite.ssrLoadModule('/src/OverviewPanels.tsx');
 const { layout } = await vite.ssrLoadModule('/src/JobGraph.tsx');
+const { timing, status, openJobs, origin } = await vite.ssrLoadModule('/src/jobView.ts');
 const { archive } = await vite.ssrLoadModule('/src/ArchivePanels.tsx');
 const { Filters, Tag, Text } = await vite.ssrLoadModule('/src/ui.tsx');
 const { checkpointStatus, ForkStatus, forkStatus } = await vite.ssrLoadModule('/src/ForkStatus.tsx');
 const snapshot = parseSnapshot(readFileSync('../pages/data/factory.json', 'utf8'), entity => entity);
 const render = (page, data = snapshot) => renderToStaticMarkup(createElement(Dashboard, { page, data }));
+
+test('job statuses distinguish decisions, technical gates, dependencies, and tickets', () => {
+  assert.equal(status({state:'held'}), 'Blocked');
+  assert.equal(status({state:'held',user_action:'Approve a new round'}), 'On hold');
+  assert.equal(status({state:'waiting',blocked_by:['UPSTREAM']}), 'Blocked upstream');
+  assert.equal(status({state:'waiting',wait_for:'dependencies'}), 'Needs prior jobs');
+  assert.equal(status({state:'waiting',wait_for:'lane',lane:'CPU'}), 'Waiting for CPU');
+  assert.equal(status({state:'queued'}), 'Queued');
+  const nodes = [{id:'AA',needs:[],state:'done',level:0},{id:'BB',needs:['AA'],level:1},
+    {id:'CC',needs:['AA','BB'],level:2}];
+  assert.deepEqual(openJobs(nodes).map(n => [n.id,n.level,n.needs]), [['BB',0,[]],['CC',1,['BB']]]);
+  assert.deepEqual(nodes[2].needs,['AA','BB']);
+  const trial = {id:'AA',ref:'SM232',needs:[]};
+  assert.match(origin(nodes[1],[trial],[]), /Downstream of Experiment \(SM232\)/);
+});
+
+test('job times use Brussels time, real receipt clocks and only known ETAs', () => {
+  const job = {state:'done',started_at:'2026-12-17T14:16:21Z',ended_at:'2026-12-17T15:22:02Z'};
+  assert.match(timing(job).compact,/15:16–16:22/);
+  assert.match(timing(job).detail,/Started .*15:16:21.*Ended .*16:22:02/);
+  assert.match(timing({state:'claimed',assigned_at:'2026-06-10T10:01:00Z'}).detail,/Assigned .*12:01:00/);
+  assert.match(timing({state:'held',members:['AA','BB'],assigned_at:'2026-06-10T10:01:00Z'}).detail,/First step assigned .*12:01:00/);
+  assert.match(timing({state:'done'}).detail,/unavailable/);
+  const eta = {state:'waiting',eta_at:'2026-12-17T12:06:00Z'};
+  assert.match(timing(eta,0).compact,/ETA .*13:06/);
+  assert.equal(timing(eta,Date.parse('2026-12-18T00:00:00Z')).compact,'');
+  assert.equal(timing({state:'held',minutes:60}).compact,'');
+});
+
+test('milestones keep short steps out of the default view and expose real IDs', () => {
+  const node = {id:'TASK',title:'Brief check',needs:[],level:0,state:'held',priority:2,effective:2,lane:'CPU'};
+  const milestone = {...node, id:'SM230-STATE',title:'Small fallback',models:['Prior Small (SM113)','Current Small (SM205)'],
+    focus:'TASK',members:['TASK'],completed:0,goal:'Scheduling',sizes:['Small']};
+  const done = {...milestone,id:'PAST',state:'done',title:'Closed milestone'};
+  const graph = {version:1,nodes:[node],milestones:[done,milestone],ready:[],alerts:[]};
+  const html = render(overview,{...snapshot,graph});
+  assert.equal((html.match(/class="job-node/g) ?? []).length,1);
+  assert.match(html,/SM113 \+ SM205/);
+  assert.match(html,/data-goal="Scheduling"><span>Scheduling<\/span><span>Small<\/span>/);
+  assert.match(html,/Small fallback \(SM230-STATE\)/);
+  assert.match(html,/View 1 step/);
+  assert.doesNotMatch(html,/Brief check/);
+  const dataset = {...milestone,goal:'Data quality',sizes:[],models:[]};
+  assert.match(render(overview,{...snapshot,graph:{...graph,milestones:[dataset]}}),/Data quality<\/span><span>Dataset/);
+});
 
 test('job graph renders a diamond with a ready task and the complete dependency menu', () => {
   const task = (id, level, needs, state) => ({

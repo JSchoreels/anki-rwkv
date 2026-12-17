@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from factory_tasks import init, transact
+from factory_milestones import project
 
 
 def task(name, priority=10, deps=(), lane="CPU", **kwargs):
@@ -175,6 +176,86 @@ class FactoryTest(unittest.TestCase):
             self.op("audit")
         with closing(sqlite3.connect(self.db)) as con:
             self.assertEqual(con.execute("select op from events").fetchone()[0],"invalid")
+
+    def test_upstream_and_user_holds(self):
+        self.plan(task("AA",hold="needs compiler"),task("BB",deps=["AA"],hold="needs binary"),
+                  task("CC",deps=["AA","BB"]), task("DD",hold="decision",user_action="Choose A or B"),
+                  task("EE",deps=["AA"],hold="review",user_action="Approve delivery"))
+        nodes = {n["id"]:n for n in self.op()["nodes"]}
+        self.assertEqual(nodes["CC"]["blocked_by"],["AA"])
+        self.assertEqual(nodes["BB"]["blocked_by"],["AA"])
+        self.assertEqual(nodes["CC"]["wait_for"],"dependencies")
+        self.assertNotIn("user_action",nodes["EE"])
+        self.assertEqual(nodes["DD"]["user_action"],"Choose A or B")
+        self.plan(task("AA",user_action="unblocked"))
+        with self.assertRaises(ValueError):
+            self.op()
+
+    def test_cpu_times_never_use_lease_as_forecast(self):
+        self.plan(task("AA"),task("BB"))
+        r = self.op("take")
+        now = self.env["now"]
+        assigned = self.op()["nodes"][0]
+        self.assertEqual(assigned["assigned_at"],now.isoformat(timespec="seconds"))
+        self.assertNotIn("eta_at",assigned)
+        self.env["now"] += timedelta(seconds=8)
+        self.op("finish","AA",r["token"],"private proof")
+        done, active = self.op()["nodes"]
+        self.assertEqual(done["ended_at"],active["assigned_at"])
+        self.assertNotIn("private",json.dumps(done))
+        future = (now+timedelta(minutes=4)).isoformat()
+        self.plan(task("AA"),task("BB",eta_at=future))
+        self.assertIn("eta_at",self.op()["nodes"][1])
+        self.env["now"] += timedelta(minutes=5)
+        self.assertNotIn("eta_at",self.op()["nodes"][1])
+
+    def test_queue_and_actual_clocks(self):
+        self.plan(task("AA",lane="GPU",ticket=self.ticket))
+        job = dict(self.job,state="waiting",expected_minutes=10)
+        self.env["live"][self.ticket] = job
+        queued = self.op()["nodes"][0]
+        self.assertEqual(queued["state"],"queued")
+        self.assertIn("queued_at",queued)
+        self.assertNotIn("started_at",queued)
+        job.update(state="running",started=job["created"])
+        self.assertNotIn("eta_at",self.op()["nodes"][0])
+        job["expected_minutes"] = 6
+        self.assertIn("eta_at",self.op()["nodes"][0])
+        self.env["live"].clear()
+        self.env["history"][self.ticket] = dict(job,state="finished",exit_code=0,
+            finished=(self.env["now"]+timedelta(minutes=5)).isoformat())
+        done = self.op()["nodes"][0]
+        self.assertIn("started_at",done)
+        self.assertIn("ended_at",done)
+        self.assertNotIn("eta_at",done)
+
+    def test_milestones_require_the_decision_and_unique_coverage(self):
+        self.plan(task("AA",done="proof"), task("BB",deps=["AA"],hold="missing binary"),
+                  task("CC",deps=["BB"]))
+        graph = self.op()
+        a = dict(id="ONE",title="Review",action="Verify",goal="Data quality",sizes=[],models=[],members=["AA"])
+        b = dict(id="TWO",title="Decision",action="Measure",goal="Size reduction",sizes=["Medium","Tiny"],
+                 models=[],members=["BB","CC"])
+        groups = project(graph,[a,b])
+        self.assertEqual(groups[1]["needs"],["ONE"])
+        self.assertEqual(groups[1]["state"],"held")
+        self.assertEqual(groups[1]["focus"],"BB")
+        self.assertEqual(groups[1]["deliverables"],["CC"])
+        self.assertEqual(groups[1]["sizes"],["Medium","Tiny"])
+        self.assertEqual(groups[1]["goal"],"Size reduction")
+        self.assertEqual(graph["nodes"][2]["milestone"],"TWO")
+        with self.assertRaises(ValueError):
+            project(graph,[a,dict(b,action=" ")])
+        with self.assertRaises(ValueError):
+            project(graph,[a,dict(b,models="unknown")])
+        with self.assertRaises(ValueError):
+            project(graph,[a,dict(b,sizes=["uncertain"])])
+        with self.assertRaises(ValueError):
+            project(graph,[a])
+        with self.assertRaises(ValueError):
+            project(graph,[a,dict(b,members=["AA","BB","CC"])])
+        with self.assertRaises(CycleError):
+            project(graph,[dict(a,members=["AA","CC"]),dict(b,members=["BB"])])
 
     def test_failed_write_rolls_back_and_audit_persists(self):
         self.plan(task("AA"),task("BB",deps=["AA"]))

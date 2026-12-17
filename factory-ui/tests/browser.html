@@ -89,16 +89,34 @@ try {
     }
     await checkRanking();
     if (find('#jobs .job-map')) {
-      const scope = find('#jobs button[aria-pressed=false]');
+      if (find('#jobs [data-scope=open]')) {
+        const checkHistory = find('.job-history input');
+        const cards = () => [...frame.contentDocument.querySelectorAll('#jobs .job-node')];
+        check(cards().every(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight), 'clipped milestone');
+        if (!checkHistory.disabled) {
+          check(!find('#jobs .job-node[data-state=done]'), 'finished jobs dominate the open view');
+          checkHistory.click();
+          await until(() => checkHistory.checked, 'show milestone history');
+        }
+        const link = find('.job-milestone button');
+        check(link, 'milestone drill down');
+        const selectedGoal = find('.job-node[aria-pressed=true] .job-category')?.textContent;
+        link.click();
+        await until(() => find('#jobs [data-scope=branch]'), 'show milestone steps');
+        if (selectedGoal) check(cards().every(el => el.querySelector('.job-category')?.textContent === selectedGoal), 'lost goal or size');
+        find('.job-milestone button').click();
+        await until(() => find('.job-history input'), 'return to milestone');
+      }
+      const scope = find('#jobs [data-scope=all]');
       scope.click();
-      await until(() => scope.ariaPressed === 'true', 'full graph');
+      await until(() => find('#jobs [data-scope=all]').ariaPressed === 'true', 'full graph');
       const doc = frame.contentDocument;
       const jobs = [...doc.querySelectorAll('.job-node')];
       check(jobs.length === find('#jobs select').options.length, 'incomplete graph');
       check(jobs.every(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight), 'clipped job');
       const last = jobs.at(-1);
       last.click();
-      await until(() => last.ariaPressed === 'true' && find('.job-detail').textContent.includes(last.querySelector('small').textContent), 'inspect job');
+      await until(() => last.ariaPressed === 'true' && find('.job-detail').textContent.includes(last.dataset.jobId), 'inspect job');
       const selectedId = last.querySelector('small').textContent;
       const selectedVisible = () => {
         const area = find('#jobs .job-map').getBoundingClientRect();

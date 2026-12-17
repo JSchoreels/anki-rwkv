@@ -1,24 +1,29 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
-import type { FactoryTask, TaskGraph, TaskState } from './types';
+import type { BacklogItem, FactoryTask, TaskGraph } from './types';
+import { compact, jobReason, openJobs, origin, status, timing } from './jobView';
 import './jobs.css';
 
-const names: Record<TaskState, string> = {
-  done: 'Done', held: 'On hold', running: 'Running', queued: 'Queued', claimed: 'Taken',
-  waiting: 'Waiting', ready: 'Ready', failed: 'Failed', stale: 'Check owner',
-};
+type Scope = 'open' | 'history' | 'steps' | 'branch' | 'all';
+const columnWidth = 235;
 
 const byPriority = (a: FactoryTask, b: FactoryTask) => a.effective - b.effective || a.id.localeCompare(b.id);
 
 // Prefer the parents' rows. Leave room for an intervening route when
 // two prerequisites of a later task finish at different graph depths.
-export function layout(nodes: FactoryTask[]) {
+export function layout(nodes: FactoryTask[], pack = false) {
   const pos = new Map<string, { x: number; y: number }>();
+  const linked = new Set(nodes.flatMap(n => n.needs.length ? [n.id, ...n.needs] : []));
+  const singles = new Set(pack ? nodes.filter(n => !linked.has(n.id)).sort(byPriority) : []);
   const levels = new Map<number, FactoryTask[]>();
   for (const n of nodes) {
+    if (singles.has(n)) continue;
     if (!levels.has(n.level)) levels.set(n.level, []);
     levels.get(n.level)!.push(n);
   }
-  const width = Math.max(...levels.keys()) + 1;
+  const width = Math.max(1, Math.min(3, singles.size), ...[...levels.keys()].map(x => x+1));
+  const independentRows = Math.ceil(singles.size / width);
+  const firstLinked = Math.min(...nodes.filter(n => linked.has(n.id)).map(n => n.effective));
+  const independentFirst = !!singles.size && [...singles][0].effective < firstLinked;
   let height = 0;
   for (let x = 0; x < width; x++) {
     const row = levels.get(x) ?? [];
@@ -34,7 +39,14 @@ export function layout(nodes: FactoryTask[]) {
       height = Math.max(height, y + 1);
     }
   }
-  return { pos, width, height };
+  // Independent milestones fill their own rows without drawing artificial edges.
+  if (independentFirst) for (const point of pos.values()) point.y += independentRows;
+  let i = 0;
+  for (const n of singles) {
+    pos.set(n.id, { x: i % width, y: (independentFirst ? 0 : height) + Math.floor(i / width) });
+    i++;
+  }
+  return { pos, width, height: height + independentRows };
 }
 
 function related(nodes: FactoryTask[], root: string) {
@@ -54,12 +66,22 @@ function centerSelection(area: HTMLDivElement | null) {
   area.scrollTop += node.top - box.top - area.clientTop + (node.height - area.clientHeight) / 2;
 }
 
-function TaskMap({ graph }: { graph: TaskGraph }) {
-  const { nodes, ready } = graph;
+interface GraphProps { graph: TaskGraph; backlog?: BacklogItem[] }
+
+function TaskMap({ graph, backlog = [] }: GraphProps) {
+  const jobs = graph.nodes;
+  const milestones = graph.milestones;
+  const [scope, setScope] = useState<Scope>(milestones?.length ? (milestones.some(m => m.state !== 'done') ? 'open' : 'history') : 'all');
+  const overview = scope === 'open' || scope === 'history';
+  const rowHeight = overview ? 154 : 178;
+  const nodes = overview && milestones ? milestones : jobs;
+  const groupOf = (id: string) => jobs.find(n => n.id === id)?.milestone;
+  const ready = overview ? graph.ready.map(groupOf).filter((key): key is string => !!key) : graph.ready;
+  const open = openJobs(nodes);
   const preferred = nodes.find(n => n.id === ready[0])
-    ?? nodes.find(n => ['stale','failed','running','claimed','queued'].includes(n.state)) ?? nodes[0];
+    ?? nodes.find(n => ['stale','failed','running','claimed','queued'].includes(n.state))
+    ?? open.find(n => n.user_action) ?? open.filter(n => !n.blocked_by?.length).sort(byPriority)[0] ?? open[0] ?? nodes[0];
   const [picked, setPicked] = useState(preferred.id);
-  const [all, setAll] = useState(false);
   const viewport = useRef<HTMLDivElement>(null);
   const inline = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -70,13 +92,24 @@ function TaskMap({ graph }: { graph: TaskGraph }) {
   const heading = useId();
   const marker = useId();
   const selected = nodes.find(n => n.id === picked) ?? preferred;
+  const group = milestones?.find(m => m.id === (overview ? selected.id : selected.milestone));
+  const steps = jobs.filter(j => group?.members?.includes(j.id));
   const branch = related(nodes, selected.id);
-  const visible = all ? nodes : branch;
-  const { pos, width, height } = layout(visible);
+  const visible = scope === 'open' ? open : scope === 'branch' ? branch :
+    scope === 'steps' && steps.length ? compact(steps) : nodes;
+  const detail = timing(selected).detail;
+  const reason = jobReason(selected);
+  const { pos, width, height } = layout(visible, overview);
   const children = nodes.filter(n => n.needs.includes(selected.id)).map(n => n.id);
   const neighbours = new Set([...selected.needs, ...children]);
   const active = nodes.filter(n => ['running','queued','claimed'].includes(n.state));
+  const decisions = jobs.filter(n => n.user_action);
+  const inspectStep = (id: string) => {
+    setPicked(id);
+    setScope('steps');
+  };
   const select = (id: string) => {
+    if (scope === 'open' && nodes.find(n => n.id === id)?.state === 'done') setScope('history');
     if (id === selected.id) centerSelection(viewport.current);
     setPicked(id);
   };
@@ -96,7 +129,7 @@ function TaskMap({ graph }: { graph: TaskGraph }) {
     const grid = area.querySelector<HTMLElement>('.job-grid')!;
     const resize = () => {
       if (fit) {
-        const ratio = Math.min(1, (area.clientWidth-2)/(width*205), (area.clientHeight-2)/(height*112+8));
+        const ratio = Math.min(1, (area.clientWidth-2)/(width*columnWidth), (area.clientHeight-2)/(height*rowHeight+8));
         grid.style.zoom = String(Math.max(0.01, ratio));
       } else {
         grid.style.removeProperty('zoom');
@@ -107,22 +140,36 @@ function TaskMap({ graph }: { graph: TaskGraph }) {
     const observer = new ResizeObserver(resize);
     observer.observe(area);
     return () => observer.disconnect();
-  }, [expanded, all, selected.id, width, height, fit]);
+  }, [expanded, scope, selected.id, width, height, fit]);
   const links = (ids: string[]) => ids.map(id => {
-    const n = nodes.find(v => v.id === id)!;
+    const n = nodes.find(v => v.id === id);
+    if (!n) return null;
     return <button type="button" className="job-link" key={id} onClick={() => select(id)}>
-      {n.title} · {names[n.state]}</button>;
+      {n.title} ({n.id}) · {status(n)}</button>;
   });
-  const search = <label className="job-search">Find a job <select value={selected.id} onChange={event => select(event.target.value)}>
-    {nodes.map(n => <option key={n.id} value={n.id}>{n.title} ({n.id})</option>)}
+  const search = <label className="job-search">{overview ? 'Milestone' : 'Find a job'} <select value={selected.id} onChange={event => select(event.target.value)}>
+    {nodes.map(n => <option key={n.id} value={n.id}>{n.title} ({n.id}) · {status(n)}</option>)}
   </select></label>;
   const content = <>
     <div className="panel-head row job-toolbar">
       <h2 id={heading}>Job graph</h2>
       {expanded && search}
       <div role="group" aria-label="Graph scope" className="filters">
-        <button className="chip" aria-pressed={!all} onClick={() => setAll(false)}>Branch · {branch.length}</button>
-        <button className="chip" aria-pressed={all} onClick={() => setAll(true)}>All jobs · {nodes.length}</button>
+        {milestones?.length ? <button className="chip" data-scope="open" aria-pressed={overview} onClick={() => {
+          setPicked(group?.id ?? '');
+          setScope((!overview && group?.state === 'done') || !milestones.some(m => m.state !== 'done') ? 'history' : 'open');
+          if (overview && selected.state === 'done') setPicked(preferred.id);
+        }}>Milestones · {milestones.filter(m => m.state !== 'done').length} open</button> : null}
+        {overview ? <label className="job-history"><input type="checkbox" checked={scope === 'history'} disabled={!open.length}
+          onChange={event => {
+            if (!event.target.checked && selected.state === 'done') setPicked(preferred.id);
+            setScope(event.target.checked ? 'history' : 'open');
+          }} />Show done · {nodes.length-open.length}</label>
+          : <button className="chip" data-scope="branch" aria-pressed={scope === 'branch'} onClick={() => setScope('branch')}>Branch · {branch.length}</button>}
+        <button className="chip" data-scope="all" aria-pressed={scope === 'all'} onClick={() => {
+          if (overview) setPicked(group?.focus ?? '');
+          setScope('all');
+        }}>All jobs · {jobs.length}</button>
       </div>
       <div className="job-view-actions">
         {expanded && <button type="button" className="btn job-fit" onClick={() => setFit(!fit)}>
@@ -143,52 +190,103 @@ function TaskMap({ graph }: { graph: TaskGraph }) {
       {graph.paused && <strong>Factory paused</strong>}
       {active.length ? links(active.map(n => n.id)) : <span>No active assignment</span>}
       {ready.length > 0 && <span>Next unclaimed {links(ready.slice(0, 1))}</span>}
+      {decisions.length ? <span>Needs you {decisions.map(n =>
+        <button key={n.id} className="job-link" onClick={() => inspectStep(n.id)}>{n.title} ({n.id})</button>
+      )}</span> : <span>No decision needed from you</span>}
       {search}
     </div>}
     {!expanded && graph.alerts.length > 0 && <p className="job-warning" role="status">
       {graph.alerts.map(alert => {
         const [type, key] = alert.split(':');
-        if (key) return <span key={alert}>{type === 'unclaimed' ? 'Available, awaiting pickup' : 'Needs review'} {links([key])}</span>;
+        if (key) return <span key={alert}>{type === 'unclaimed' ? 'Available, awaiting pickup' : 'Needs review'} {links([overview ? groupOf(key) ?? key : key])}</span>;
         return <span key={alert}>{type === 'unlinked-gpu' ? 'GPU ticket awaiting a graph match'
-          : type === 'missing-plan' ? 'Planned work missing from graph' : 'Backlog review due'}</span>;
+          : type === 'missing-plan' ? 'Planned work missing from graph'
+          : type === 'missing-milestone' ? 'Milestone mapping needs review. Showing individual jobs.' : 'Backlog review due'}</span>;
       })}
     </p>}
+    {scope === 'steps' && group && <div className="job-origin">{group.title} ({group.id}) · {steps.length} {steps.length === 1 ? 'step' : 'steps'}</div>}
+    <div className="job-key">
+      <span><b>On hold</b> needs your input</span>
+      <span><b>Blocked</b> needs a prerequisite</span>
+      <span><b>Queued</b> has a ticket</span>
+      <span>Brussels time</span>
+    </div>
     <div className="job-map" ref={viewport} role="group" aria-label="Job dependencies, from left to right">
-      <div className="job-grid" style={{ minWidth: width * 205, maxWidth: width * 310,
-        gridTemplateColumns: 'repeat(' + width + ', 1fr)', gridTemplateRows: 'repeat(' + height + ', 112px)' }}>
-        <svg aria-hidden="true" viewBox={'0 0 ' + width*240 + ' ' + height*112} preserveAspectRatio="none">
+      <div className="job-grid" style={{ minWidth: width * columnWidth, maxWidth: width * 310,
+        gridTemplateColumns: 'repeat(' + width + ', 1fr)', gridTemplateRows: 'repeat(' + height + ', ' + rowHeight + 'px)' }}>
+        <svg aria-hidden="true" viewBox={'0 0 ' + width*240 + ' ' + height*rowHeight} preserveAspectRatio="none">
           <defs><marker id={marker} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
             <path d="M0 0L8 4L0 8Z" fill="currentColor" /></marker></defs>
           {visible.flatMap(n => n.needs.map(d => {
             const a = pos.get(d)!;
             const b = pos.get(n.id)!;
             const x1 = a.x*240 + 221, x2 = b.x*240 + 18;
-            const y1 = a.y*112 + 56, y2 = b.y*112 + 56;
+            const y1 = (a.y+.5)*rowHeight, y2 = (b.y+.5)*rowHeight;
             const path = b.x - a.x === 1 ? ' C' + (x1+25)+' '+y1+' '+(x2-25)+' '+y2+' '+x2+' '+y2
-              : ' H'+ (x1+18) +' V'+ (a.y+1)*112 +' H'+(x2-18)+' V'+y2+' H'+x2;
+              : ' H'+ (x1+18) +' V'+ (a.y+1)*rowHeight +' H'+(x2-18)+' V'+y2+' H'+x2;
             return <path key={d+'>'+n.id} className={'job-edge' + ([d,n.id].includes(selected.id) ? ' nearby' : '')}
               d={'M'+x1+' '+y1+path} markerEnd={'url(#'+marker+')'} />;
           }))}
         </svg>
         {visible.map(n => {
           const point = pos.get(n.id)!;
-          return <button type="button" key={n.id} data-state={n.state} aria-pressed={selected.id === n.id}
+          const time = timing(n);
+          const parent = overview ? n : milestones?.find(m => m.id === n.milestone);
+          const refs = parent?.models?.map(m => m.match(/\(([^)]+)\)$/)?.[1] ?? m)
+            .filter(id => id !== n.id && id !== n.milestone).join(' + ');
+          return <button type="button" key={n.id} data-job-id={n.id} data-state={n.state} data-decision={n.user_action ? 'yes' : undefined} aria-pressed={selected.id === n.id}
             className={'job-node' + (neighbours.has(n.id) ? ' neighbour' : '')}
             style={{gridColumn: point.x+1, gridRow:point.y+1}} onClick={() => select(n.id)}>
-            <span className="job-label"><b>{names[n.state]}</b><span>{n.lane}</span></span>
-            <strong>{n.title}</strong><small>{n.id}</small>
+            {parent?.goal && <span className="job-category" data-goal={parent.goal}>
+              <span>{parent.goal}</span><span>{parent.sizes?.join(' + ') || 'Dataset'}</span>
+            </span>}
+            <strong>{n.title}</strong>
+            <small>{n.id}{n.milestone && n.milestone !== n.id ? ' · ' + n.milestone : ''}
+              {refs && <span className="job-models"> · {refs}</span>}
+            </small>
+            <span className="job-label"><b>{status(n)}</b>
+              {n.members ? <span>{n.completed}/{n.members.length} {n.members.length === 1 ? 'step' : 'steps'}</span>
+                : n.wait_for !== 'lane' && <span>{n.lane}</span>}</span>
+            {time.compact && <span className="job-time" title={time.detail + ' · Brussels time'}>{time.compact}</span>}
           </button>;
         })}
       </div>
     </div>
     <div className="job-detail" aria-live="polite">
-      <div><b>{selected.title} ({selected.id})</b> · {names[selected.state]} · {selected.lane}
+      <div><b>{selected.title} ({selected.id})</b> · {status(selected)}{!overview && ' · ' + selected.lane}
         {selected.ticket && ' · Ticket ' + selected.ticket} · Priority {selected.effective}
         {selected.priority !== selected.effective && ' (inherited)'}</div>
+      {group && <div className="job-milestone">
+        {overview ? <button className="job-link" onClick={() => inspectStep(group.focus!)}>
+          View {steps.length} {steps.length === 1 ? 'step' : 'steps'} · {group.completed} done</button> :
+          <button className="job-link" onClick={() => {
+            setPicked(group.id); setScope(group.state === 'done' ? 'history' : 'open');
+          }}>Milestone · {group.title} ({group.id})</button>}
+        {group.models?.join(' · ')}
+      </div>}
+      {!overview && <div className="job-origin">{origin(selected, nodes, backlog)}</div>}
       <p>{selected.action}</p>
-      {selected.reason && <div className="hint">{selected.reason}</div>}
+      {overview && selected.outcome && <p>{selected.outcome}</p>}
+      {detail && <div className="job-timing">{detail}</div>}
+      {overview && steps.length > 1 && selected.state !== 'done' &&
+        <div>{selected.state === 'held' ? 'Blocked at' : 'Current step'} <button className="job-link"
+          onClick={() => inspectStep(selected.focus!)}>{steps.find(n => n.id === selected.focus)?.title} ({selected.focus})</button></div>}
+      {!!selected.blocked_by?.length && <div>Blocked by {links(selected.blocked_by)}</div>}
+      {reason && <div className="hint">{reason}</div>}
+      {overview && steps.length > 1 && selected.deliverables?.map(id =>
+        <div key={id}>Final step <button className="job-link" onClick={() => inspectStep(id)}>
+          {steps.find(n => n.id === id)?.title} ({id})</button></div>)}
       {selected.needs.length > 0 && <div>Requires {links(selected.needs)}</div>}
       {children.length > 0 && <div>Unlocks {links(children)}</div>}
+      <details className="job-rules">
+        <summary>How jobs are chosen</summary>
+        <p>Factory Log uses results and the roadmap to choose a decision or deliverable for each milestone.
+          A numbered experiment can have several steps, including short checks.
+          Blue IDs identify related models or experiments. A follow-up can use earlier results without creating a new model.</p>
+        <p>The scheduler checks prerequisites, permissions and free resources first.
+          Lower priority numbers go first. Steps inherit the priority of work they unlock.
+          Ties favor the longest remaining chain, then the original priority and job ID.</p>
+      </details>
     </div>
   </>;
   // Keep the original space in the page while the single graph occupies the top layer.
@@ -201,9 +299,9 @@ function TaskMap({ graph }: { graph: TaskGraph }) {
   </>;
 }
 
-export function JobGraph({ graph }: { graph: TaskGraph }) {
+export function JobGraph({ graph, backlog }: GraphProps) {
   if (graph.version !== 1 || !graph.nodes?.length) {
     return <><h2>Job graph</h2><p role="status">Dependency data is unavailable for this snapshot.</p></>;
   }
-  return <TaskMap graph={graph} />;
+  return <TaskMap graph={graph} backlog={backlog} />;
 }

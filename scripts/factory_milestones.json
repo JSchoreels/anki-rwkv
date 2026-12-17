@@ -1,0 +1,172 @@
+[
+  {
+    "id": "SM231",
+    "goal": "Accuracy",
+    "sizes": ["Small"],
+    "title": "Matched six-bit Small",
+    "action": "Compare live and last-answer accuracy at the same state precision on the full public reference.",
+    "models": [
+      "Prior Small (SM113)",
+      "Current Small (SM205)"
+    ],
+    "members": [
+      "SM231"
+    ],
+    "outcome": "Current Small won live. Prior Small was more accurate at the last answer."
+  },
+  {
+    "id": "SM232",
+    "goal": "Accuracy",
+    "sizes": ["Small"],
+    "title": "Causal Small",
+    "action": "Decide whether completed session history preserves live accuracy and improves last-answer scheduling across four matched models.",
+    "models": [
+      "Causal Small (SM232)"
+    ],
+    "members": [
+      "SM232-TRAIN",
+      "SM232-CONTROLS",
+      "SM232-CHECK",
+      "SM232-SCORE",
+      "SM232-RESULT",
+      "SM232-ROUTE",
+      "SM232-FAILURE",
+      "SM232-READOUT",
+      "SM232-SAFETY"
+    ],
+    "outcome": "Neither Past Only nor No Gap earned promotion on 128 histories."
+  },
+  {
+    "id": "DUE-STABLE",
+    "goal": "Scheduling",
+    "sizes": ["Small"],
+    "title": "Stable due counts",
+    "action": "Determine which refresh policy preserves both queue membership and Ascending R between answers.",
+    "models": [
+      "Prior Small (SM113)",
+      "Current Small (SM205)"
+    ],
+    "members": [
+      "DUE-STABLE",
+      "IDLE-REVIEW",
+      "FORK-126"
+    ],
+    "outcome": "Anchor membership and order together for research. Keep the existing rollback."
+  },
+  {
+    "id": "SM230-STATE",
+    "goal": "Scheduling",
+    "sizes": ["Small"],
+    "title": "Small fallback readiness",
+    "action": "Measure paired loading, memory, restore time and scheduling latency while preserving Curve and live prediction. Decide whether this fallback can run in Anki.",
+    "models": [
+      "Prior Small (SM113)",
+      "Current Small (SM205)"
+    ],
+    "members": [
+      "STATE-PAIR",
+      "STATE-NATIVE",
+      "STATE-ROUTE",
+      "STATE-BUILD",
+      "STATE-DECIDE"
+    ]
+  },
+  {
+    "id": "SM230-HEAD",
+    "goal": "Scheduling",
+    "sizes": ["Small"],
+    "title": "Scheduling head feasibility",
+    "action": "Decide whether a separate prediction head can use only information available before the question. Require matching cold starts and training inputs before any fit.",
+    "models": [
+      "Causal Small (SM232)"
+    ],
+    "members": [
+      "HEAD-ACCESS",
+      "HEAD-PARITY",
+      "HEAD-LINEAGE",
+      "HEAD-DESIGN"
+    ]
+  },
+  {
+    "id": "SM188-IDLE",
+    "goal": "Scheduling",
+    "sizes": ["Big"],
+    "title": "Big scheduling safety",
+    "action": "Compare native deck browser and reviewer scores, membership and ranking under dynamic retention targets through ten minutes. Decide whether the scheduling change is safe.",
+    "models": [
+      "Big Instant (SM188)"
+    ],
+    "members": [
+      "BIG-PARITY",
+      "BIG-BUILD",
+      "BIG-TARGETS",
+      "BIG-TRACE",
+      "BIG-REQUEST",
+      "BIG-OUTPUT",
+      "BIG-THRESHOLD",
+      "BIG-BINARY",
+      "BIG-ADAPTER",
+      "BIG-CONNECT",
+      "BIG-ENGINE",
+      "BIG-DECIDE"
+    ]
+  },
+  {
+    "id": "W01",
+    "goal": "Training speed",
+    "sizes": ["Tiny"],
+    "title": "Tiny training speed",
+    "action": "Measure throughput and memory against the same training path. Require exact carry and gradient parity before recommending the index selector.",
+    "models": [
+      "Filtered Tiny (SM226)"
+    ],
+    "members": [
+      "W01-CARRY",
+      "W01-BOUNDS",
+      "W01-SELECT",
+      "W01-SCRATCH",
+      "W01-PROTOCOL",
+      "W01-RUNNER",
+      "W01-DEVICE",
+      "W01-COVER",
+      "W01-PATH",
+      "W01-ELIGIBLE",
+      "W01-DECIDE"
+    ]
+  },
+  {
+    "id": "SM176",
+    "goal": "Data quality",
+    "sizes": [],
+    "title": "January data feasibility",
+    "action": "Determine whether enough independent histories remain for training and evaluation after consent checks, grouping and exclusions.",
+    "models": [],
+    "members": [
+      "JAN-LINKS",
+      "JAN-CAPACITY",
+      "SM176"
+    ]
+  },
+  {
+    "id": "DX01",
+    "goal": "Data export",
+    "sizes": [],
+    "title": "Review log export",
+    "action": "Establish whether the first export tier meets consent, privacy and memory requirements.",
+    "models": [],
+    "members": [
+      "DX01"
+    ]
+  },
+  {
+    "id": "DX03",
+    "goal": "Data quality",
+    "sizes": [],
+    "title": "Content filters",
+    "action": "Evaluate privacy exclusions and false positives on a permitted labelled sample before the second export tier.",
+    "models": [],
+    "members": [
+      "DX03"
+    ]
+  }
+]

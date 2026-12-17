@@ -29,18 +29,21 @@ def validate(plan):
     tasks = {}
     required = {"id", "title", "priority", "lane", "needs", "minutes", "action"}
     for task in plan["tasks"]:
-        require(required <= task.keys() <= required | {"hold", "ticket", "done", "timing", "ref"}, "Invalid task fields")
+        require(required <= task.keys() <= required | {"hold", "ticket", "done", "timing", "ref", "eta_at", "user_action"}, "Invalid task fields")
         key = task["id"]
         require(KEY.fullmatch(key) and key not in tasks, f"Bad or repeated ID {key}")
         require(task["lane"] in LANES and type(task.get("timing", False)) is bool, f"Invalid lane {key}")
         for field in ("priority", "minutes"):
             require(type(task[field]) is int and 1 <= task[field] <= 10080, f"Invalid {field} {key}")
-        for field in ("title", "action", "hold", "ref", "done"):
+        for field in ("title", "action", "hold", "ref", "done", "user_action"):
             if field in task:
                 require(isinstance(task[field], str) and task[field].strip(), f"Empty {field} at {key}")
         require(len(task.keys() & {"ticket", "done", "hold"}) <= 1, f"Conflicting state at {key}")
+        require("user_action" not in task or "hold" in task, f"Decision requires an explicit hold at {key}")
         if "ticket" in task:
             require(task["lane"] == "GPU" and TICKET.fullmatch(task["ticket"]), f"Invalid ticket {key}")
+        if "eta_at" in task:
+            require(datetime.fromisoformat(task["eta_at"]).tzinfo is not None, f"ETA needs an offset at {key}")
         deps = task["needs"]
         require(isinstance(deps, list) and len(deps) == len(set(deps)), f"Invalid edges {key}")
         tasks[key] = task
@@ -52,7 +55,7 @@ def validate(plan):
 
 def identity(task):
     # Reordering the queue is allowed. Reusing an old receipt for new work is not.
-    return digest({k: v for k, v in task.items() if k != "priority"})
+    return digest({k: v for k, v in task.items() if k not in ("priority", "eta_at")})
 
 
 def ticket_status(ticket, env):
@@ -125,7 +128,9 @@ def schedule(plan, records, env):
                           priority=task["priority"], effective=task["priority"],
                           level=1+max((nodes[d]["level"] for d in deps), default=-1),
                           minutes=task["minutes"], state=state, reason=reason,
-                          ticket=ticket[:6] if ticket else None, action=task["action"])
+                          ticket=ticket[:6] if ticket else None, action=task["action"], ref=task.get("ref"))
+        if not unmet and state == "held" and task.get("user_action"):
+            nodes[key]["user_action"] = task["user_action"]
     for ticket, row in env["live"].items():
         if "gpu" in row["claims"]:
             occupied.add("GPU")
@@ -156,16 +161,28 @@ def schedule(plan, records, env):
         if node["state"] != "pending":
             continue
         if any(nodes[d]["state"] != "done" for d in node["needs"]):
-            node.update(state="waiting", reason="Waiting for prerequisites")
+            node.update(state="waiting", wait_for="dependencies", reason="Waiting for prerequisites")
         elif env["paused"]:
             node.update(state="held", reason="Factory paused")
         elif quiet(tasks[key], env):
             node.update(state="held", reason="Quiet window")
         elif node["lane"] in occupied:
-            node.update(state="waiting", reason=f'{node["lane"]} already reserved')
+            node.update(state="waiting", wait_for="lane", reason=f'{node["lane"]} already reserved')
         else:
             node.update(state="ready")
             ready.append(key)
+    # Keep scheduling states stable. Show the actionable roots of a blockage,
+    # even through diamonds or descendants with additional gates of their own.
+    for node in nodes.values():
+        roots = {}
+        for parent in node["needs"]:
+            previous = nodes[parent]
+            if previous.get("blocked_by"):
+                roots.update(dict.fromkeys(previous["blocked_by"]))
+            elif previous["state"] in ("held", "failed", "stale"):
+                roots[parent] = None
+        if roots:
+            node["blocked_by"] = list(roots)
     ready.sort(key=lambda k: (nodes[k]["effective"], -length[k], nodes[k]["priority"], k))
     for lane in LANES:
         first = next((k for k in ready if nodes[k]["lane"] == lane), None)

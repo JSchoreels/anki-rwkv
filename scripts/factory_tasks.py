@@ -1,7 +1,7 @@
 """Transactional Factory Log operator CLI and read-only public graph projection."""
 import argparse
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import secrets
@@ -9,11 +9,14 @@ import sqlite3
 
 if __package__:
     from .factory_dag import TICKET, digest, identity, require, schedule, validate
+    from .factory_milestones import project
 else:
     from factory_dag import TICKET, digest, identity, require, schedule, validate
+    from factory_milestones import project
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "scripts/factory_tasks.json"
+MILESTONES = ROOT / "scripts/factory_milestones.json"
 DB = ROOT / "artifacts/factory-page/codex/tasks.sqlite3"
 QUEUE = ROOT / "artifacts/coordination/queue"
 
@@ -69,6 +72,42 @@ def inspect_graph(con, plan, env):
     return rows, schedule(plan, rows, env)
 
 
+def graph_times(con, graph, plan, records, env):
+    """Project public clocks from this snapshot. Never expose private evidence or claim deadlines."""
+    definitions = {task["id"]: task for task in plan["tasks"]}
+    finishes = dict(con.execute("SELECT task,at FROM events WHERE op='finish' ORDER BY seq"))
+    for node in graph["nodes"]:
+        key = node["id"]
+        rec = records.get(key, {})
+        task = definitions[key]
+        ticket = rec.get("ticket") or task.get("ticket")
+        stamps = {}
+        if ticket:
+            row = env["live"].get(ticket) or env["history"].get(ticket, {})
+            stamps.update(started_at=row.get("started"), ended_at=row.get("finished"))
+            if node["state"] == "queued":
+                stamps["queued_at"] = row.get("created")
+            # The queue often carries the hard cap as its expected duration.
+            minutes = row.get("expected_minutes")
+            if (node["state"] == "running" and row.get("started") and
+                    isinstance(minutes, (int, float)) and 0 < minutes < task["minutes"]):
+                start = datetime.fromisoformat(row["started"])
+                stamps["eta_at"] = (start + timedelta(minutes=minutes)).isoformat()
+        elif "since" in rec:
+            stamps["assigned_at"] = datetime.fromtimestamp(rec["since"], timezone.utc).isoformat()
+            if rec["state"] == "done":
+                stamps["ended_at"] = finishes.get(key)
+        if task.get("eta_at") and node["state"] in ("running","queued","ready","claimed","waiting"):
+            stamps["eta_at"] = task["eta_at"]
+        for field, stamp in stamps.items():
+            if not stamp:
+                continue
+            moment = datetime.fromisoformat(stamp)
+            if moment.tzinfo is None or (field == "eta_at" and moment <= env["now"]):
+                continue
+            node[field] = moment.astimezone(timezone.utc).isoformat(timespec="seconds")
+
+
 def audit_event(con, now, plan, action, task, data):
     con.execute("INSERT INTO events(at,plan,op,task,detail) VALUES(?,?,?,?,?)",
                 (now.isoformat(),digest(plan),action,task,json.dumps(data)))
@@ -93,6 +132,16 @@ def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock
                 audit_event(con, env["now"], plan, "invalid", None, str(error))
                 con.commit()
             raise
+        if source == PLAN and op in ("audit","view"):
+            try:
+                if op=="view":
+                    graph_times(con, graph, plan, records, env)
+                graph["milestones"] = project(graph, read(MILESTONES))
+            except (OSError, ValueError, TypeError, KeyError, IndexError):
+                # The queue and the full job list remain available during a plan edit.
+                graph["alerts"].append("missing-milestone")
+        elif op=="view":
+            graph_times(con, graph, plan, records, env)
         if op=="view":
             return graph
         now = env["now"]
