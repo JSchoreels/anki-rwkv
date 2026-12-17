@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T20:44:16+01:00",
- "updated": "2026-12-17 20:44",
- "material": "2f5e0667ccb702e6",
+ "generated_at": "2026-12-17T20:49:49+01:00",
+ "updated": "2026-12-17 20:49",
+ "material": "5c06fa429383914c",
  "summary": "running 002717",
  "graph": {
   "version": 1,
@@ -1926,13 +1926,14 @@
     "effective": 4,
     "level": 11,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Replay saved synthetic native Big traces. Compare moving and anchored scores, ranks and applied targets. Separate intended clock and policy changes from idle drift. Test whether a stable count hides changed members or order. No new inference or desktop claims.",
     "ref": "DUE-BIG",
-    "wait_for": "lane",
-    "path_minutes": 55,
+    "path_minutes": 35,
+    "assigned_at": "2026-12-17T19:48:06+00:00",
+    "ended_at": "2026-12-17T19:48:21+00:00",
     "milestone": "DUE-BIG"
    },
    {
@@ -2034,13 +2035,14 @@
     "effective": 3,
     "level": 13,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Test several cards at the same completed prefix in the isolated native Small fixture. Anchor membership and Ascending R together. Compare live and Curve outputs to controls across refreshes, reopen, restore, undo and timed expiry. Require exact agreement or identify the first mismatch. Synthetic only.",
     "ref": "DUE-SMALL",
-    "path_minutes": 80,
+    "path_minutes": 60,
     "assigned_at": "2026-12-17T19:42:19+00:00",
+    "ended_at": "2026-12-17T19:48:06+00:00",
     "milestone": "DUE-SMALL"
    },
    {
@@ -2057,20 +2059,22 @@
     "effective": 5,
     "level": 14,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide which policy merits further testing. Report live and scheduling accuracy separately, membership and Ascending R, legitimate timer expiry, remaining native gaps and state cost. Keep build 126 unchanged. No promotion or fitting.",
     "ref": "DUE-POLICY",
-    "wait_for": "dependencies",
     "path_minutes": 20,
+    "assigned_at": "2026-12-17T19:48:21+00:00",
+    "ended_at": "2026-12-17T19:49:42+00:00",
     "milestone": "DUE-POLICY"
    }
   ],
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
   "reviews": [],
   "milestones": [
@@ -3267,11 +3271,10 @@
     "members": [
      "DUE-BIG"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 4,
     "effective": 4,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SM188-IDLE",
      "DUE-STABLE"
@@ -3283,7 +3286,10 @@
     "deliverables": [
      "DUE-BIG"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-17T19:48:06+00:00",
+    "ended_at": "2026-12-17T19:48:21+00:00",
+    "outcome": "With dynamic targets the same four cards stayed due, but their order changed seven times as all clocks advanced."
    },
    {
     "id": "HEAD-TRAIN-PARITY",
@@ -3334,10 +3340,10 @@
     "members": [
      "DUE-SMALL"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 3,
     "effective": 3,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "STATE-ORDER",
      "SM230-STATE",
@@ -3350,8 +3356,10 @@
     "deliverables": [
      "DUE-SMALL"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T19:42:19+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T19:42:19+00:00",
+    "ended_at": "2026-12-17T19:48:06+00:00",
+    "outcome": "Anchoring prior Small kept membership and order fixed. All 1,008 live and Curve comparisons matched their controls."
    },
    {
     "id": "W05-LONG",
@@ -3403,11 +3411,10 @@
     "members": [
      "DUE-POLICY"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 5,
     "effective": 5,
-    "reason": "Waiting for prerequisites",
-    "wait_for": "dependencies",
+    "reason": "",
     "needs": [
      "DUE-NEAR",
      "DUE-MOTION",
@@ -3421,7 +3428,10 @@
     "deliverables": [
      "DUE-POLICY"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-17T19:48:21+00:00",
+    "ended_at": "2026-12-17T19:49:42+00:00",
+    "outcome": "Test prior Small for membership and Ascending R at the last answer. Keep current Small for question-time recall."
    }
   ],
   "reserve": {
@@ -3434,7 +3444,7 @@
     "SM234-MID",
     "SM235-LIGHT"
    ],
-   "cpu_milestones": 1,
+   "cpu_milestones": 0,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -3442,7 +3452,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-17",
-  "weekly": "First priority · Keep the gain from session inputs when a question appears and keep the due count and Ascending R stable between answers. Check cards near 82% recall, then verify the queue in Small and Big. Grade weighting is background work.",
+  "weekly": "First priority · Keep the gain from session inputs when a question appears and keep the due count and Ascending R stable between answers. Anchored membership and order passed the Small fixture. Real timer behavior and desktop parity remain open. Grade weighting is background work.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -3450,7 +3460,7 @@
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Measure the benefit of session inputs near the due threshold. Evaluate question-time accuracy separately from recall estimated at the last answer."
+    "milestone": "Six session inputs helped live recall and hurt last-answer estimates near 82%. Test the anchored queue separately from live recall."
    },
    {
     "key": "size",
@@ -4286,7 +4296,7 @@
    "track": "accuracy",
    "ticket": "002717-sm234",
    "started": "19:45",
-   "elapsed": "0:59",
+   "elapsed": "1:04",
    "progress": null,
    "eta": "~06:59"
   }
@@ -4522,33 +4532,6 @@
   }
  ],
  "plan": [
-  {
-   "id": "DUE-SMALL",
-   "track": "scheduling",
-   "kind": "cpu",
-   "state": "planned",
-   "what": "Stable Small queue with live predictions (DUE-SMALL).",
-   "when": "Priority 3 · CPU only",
-   "decides": "Test several cards at the same completed prefix in the isolated native Small fixture. Anchor membership and Ascending R together. Compare live and Curve outputs to controls across refreshes, reopen, restore, undo and timed expiry. Require exact agreement or identify the first mismatch. Synthetic only."
-  },
-  {
-   "id": "DUE-BIG",
-   "track": "scheduling",
-   "kind": "cpu",
-   "state": "planned",
-   "what": "Big queue changes under dynamic targets (DUE-BIG).",
-   "when": "Priority 4 · CPU only",
-   "decides": "Replay saved synthetic native Big traces. Compare moving and anchored scores, ranks and applied targets. Separate intended clock and policy changes from idle drift. Test whether a stable count hides changed members or order. No new inference or desktop claims."
-  },
-  {
-   "id": "DUE-POLICY",
-   "track": "scheduling",
-   "kind": "cpu",
-   "state": "planned",
-   "what": "Choose the stable scheduling policy (DUE-POLICY).",
-   "when": "After the four scheduling reports",
-   "decides": "Decide which policy merits further testing. Report live and scheduling accuracy separately, membership and Ascending R, legitimate timer expiry, remaining native gaps and state cost. Keep build 126 unchanged. No promotion or fitting."
-  },
   {
    "id": "SM233-EXTRA",
    "track": "accuracy",
@@ -8521,25 +8504,25 @@
   {
    "id": "DUE-SMALL",
    "track": "scheduling",
-   "status": "next",
+   "status": "done",
    "item": "Stable Small queue with live predictions (DUE-SMALL)",
-   "why": "Test several cards at the same completed prefix in the isolated native Small fixture. Anchor membership and Ascending R together. Compare live and Curve outputs to controls across refreshes, reopen, restore, undo and timed expiry. Require exact agreement or identify the first mismatch. Synthetic only.",
+   "why": "Anchoring prior Small kept membership and order fixed. All 1,008 live and Curve comparisons matched their controls.",
    "since": "12-17T20:37"
   },
   {
    "id": "DUE-BIG",
    "track": "scheduling",
-   "status": "next",
+   "status": "done",
    "item": "Big queue changes under dynamic targets (DUE-BIG)",
-   "why": "Replay saved synthetic native Big traces. Compare moving and anchored scores, ranks and applied targets. Separate intended clock and policy changes from idle drift. Test whether a stable count hides changed members or order. No new inference or desktop claims.",
+   "why": "With dynamic targets the same four cards stayed due, but their order changed seven times as all clocks advanced.",
    "since": "12-17T20:37"
   },
   {
    "id": "DUE-POLICY",
    "track": "scheduling",
-   "status": "next",
+   "status": "done",
    "item": "Choose the stable scheduling policy (DUE-POLICY)",
-   "why": "Decide which policy merits further testing. Report live and scheduling accuracy separately, membership and Ascending R, legitimate timer expiry, remaining native gaps and state cost. Keep build 126 unchanged. No promotion or fitting.",
+   "why": "Test prior Small for membership and Ascending R at the last answer. Keep current Small for question-time recall.",
    "since": "12-17T20:37"
   },
   {
@@ -9549,6 +9532,121 @@
   }
  ],
  "results": [
+  {
+   "id": "DUE-POLICY",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-17",
+   "gpu_minutes": 0,
+   "name": "Stable queue policy (DUE-POLICY)",
+   "eval": "Recorded Small outcomes and synthetic Small and Big controls",
+   "takeaway": "Test prior Small for membership and Ascending R at the last answer. Keep current Small for question-time recall.",
+   "detail": {
+    "verdict": "Keep build 126 unchanged. The extra state and desktop behavior still need verification.",
+    "notes": [
+     "Recompute after a real answer or relevant state change. Respect genuine deadlines and reconstruct the same anchor on reopen.",
+     "The isolated Small test preserved live and Curve output. It does not measure achieved retention or establish desktop performance. Big and Tiny need separate evidence."
+    ]
+   },
+   "ended_at": "2026-12-17T20:49:34+01:00"
+  },
+  {
+   "id": "DUE-BIG",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-17",
+   "gpu_minutes": 0,
+   "name": "Big dynamic targets (DUE-BIG)",
+   "eval": "2,880 saved native traces · 360 cases · one synthetic prefix",
+   "takeaway": "With dynamic targets the same four cards stayed due, but their order changed seven times as all clocks advanced.",
+   "detail": {
+    "verdict": "Count alone misses reordering. The first card stayed fixed.",
+    "notes": [
+     "The two policy versions changed two applied targets without changing membership. These are repeated synthetic traces through ten minutes. Desktop behavior remains untested."
+    ],
+    "table": {
+     "head": [
+      "Clock change",
+      "Moving orders",
+      "Anchored orders",
+      "Same-set reorderings"
+     ],
+     "rows": [
+      [
+       "Gap only",
+       "5",
+       "1",
+       "5"
+      ],
+      [
+       "Other clocks only",
+       "1",
+       "1",
+       "0"
+      ],
+      [
+       "All clocks",
+       "4",
+       "1",
+       "7"
+      ]
+     ]
+    }
+   },
+   "ended_at": "2026-12-17T20:49:34+01:00"
+  },
+  {
+   "id": "DUE-SMALL",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-17",
+   "gpu_minutes": 0,
+   "name": "Anchored Small queue (DUE-SMALL)",
+   "eval": "6 synthetic cards · 3 targets · 14 refresh times · 4 recovery paths",
+   "takeaway": "Anchoring prior Small kept membership and order fixed. All 1,008 live and Curve comparisons matched their controls.",
+   "detail": {
+    "verdict": "Keep the live path separate. Real timers still need to update eligibility.",
+    "notes": [
+     "Six cards shared one 18-answer prefix. The test covered refresh, fresh reconstruction, restored snapshots and undo by restoring after one extra answer. It used the isolated native runtime, outside the app.",
+     "The invented guard held every card for two seconds and the first for five. These transitions exercise the fixture only. No desktop timer, real collection or actual retention was tested.",
+     "Prior Small adds another state. Previous synthetic measurements added 86,198 serialized bytes to 172,998 for the live pair. Desktop costs remain unknown."
+    ],
+    "table": {
+     "head": [
+      "Target",
+      "Fixed count",
+      "Live orders",
+      "Live counts",
+      "Guard at 0, 2 and 5 s"
+     ],
+     "rows": [
+      [
+       "80%",
+       "4",
+       "2",
+       "1 to 2",
+       "0 → 3 → 4"
+      ],
+      [
+       "82%",
+       "4",
+       "2",
+       "1 to 2",
+       "0 → 3 → 4"
+      ],
+      [
+       "85%",
+       "4",
+       "4",
+       "1 to 4",
+       "0 → 3 → 4"
+      ]
+     ]
+    }
+   },
+   "started_at": "2026-12-17T19:43:02+00:00",
+   "ended_at": "2026-12-17T19:47:37+00:00"
+  },
   {
    "id": "DUE-MOTION",
    "track": "scheduling",

@@ -1115,3 +1115,18 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (main and origin/main contain d9d19008, zero branch copies among 382,228 ignored files)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
 - All five committed paths matched the Git claim. git show --check passed.
+
+## 2026-12-17 20:46 — Scheduling priority and saved outcomes (002722-factory-session-focus, 002723-duenear, 002724-duemotion, 002726-due-record)
+- verdict: 1 shared handoff violation affecting both CPU tickets
+- 1 lane: ok (saved CPU analyses and Git) · 2 quiet: n/a · 3 expected: ok (5/120 s, 1.2/60 s, 1/60 s) · 4 exit: ok (all three commands exited 0)
+- 5 handoff: VIOLATION (3f726b1e names both CPU tickets but omits due-near/result.json and due-motion/result.json under the local operator directory. Both files and private handoff verified.)
+- 6 pushed: ok (main and origin/main contain d513d97f and 3f726b1e, both passed git show --check, zero branch copies among 390,750 ignored files)
+- 7 docs: n/a · 8 no waiting agent: ok (both CPU launchers marked detached with noninteractive output) · 9 outside work: ok (cpu-heavy held, no timing overlap)
+- Items 1–5 and 7–9 are n/a for the Git reservation released immediately without a command. All five paths matched the later Git commit.
+
+## 2026-12-17 20:49 — Small anchored queue (002725-duesmall)
+- verdict: clean
+- 1 lane: ok (synthetic CPU correctness) · 2 quiet: n/a · 3 expected: ok (275.5 s of 420 s) · 4 exit: ok (0)
+- 5 handoff: ok (committed native scheduling handoff names the ticket, queue logs and ds1 outputs) · 6 pushed: ok (main even with origin/main, no branch copies among 391,020 ignored files)
+- 7 docs: n/a · 8 no waiting agent: ok (Factory Log detached, noninteractive output) · 9 outside work: ok (cpu-heavy held, no timing overlap)
+- The isolated native test passed. Binary and trace hashes matched the ds1 receipt for 168 records.

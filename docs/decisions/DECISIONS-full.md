@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1217-12 - Test anchored membership and order (Agent)
+
+The [scheduling comparison](../native-scheduling/HANDOFF.md#small-replay-saved-big-traces-and-policy-decision) favors testing prior Small (SM113) for anchored membership and Ascending R with current Small (SM205) at presentation. Near 82% six session inputs helped live recall but hurt last-answer estimates. In the saved pools a stable count hid swaps and the first card sometimes changed with identical membership. The isolated Small controls matched. In the saved dynamic Big fixture membership stayed fixed while order changed seven times with advancing clocks.
+
+Keep the build 126 rollback. The proposed split adds a second Instant state and lacks end-to-end confirmation of real guards, recovery, desktop agreement, runtime cost and achieved retention. Reconsider if matched evidence favors an alternative on both clocks with stable ordering and acceptable cost. No new fit, broader validation or release. Scheduling retains first priority. Maintain the existing automatic fallback and refill alert.
+
 ### D-1217-11 - Put session inputs and stable due counts first (You)
 
 Jonathan asked to keep this the primary research question. At every ranking, including reserve replenishment, prefer work that can preserve session-aware accuracy at question time while keeping both due membership and Ascending R stable between answers. Recompute on a completed answer or a real state change. Verify permitted timer transitions separately. Hold the build 126 rollback until the evidence covers both accuracy and queue behavior. No release or new model training follows from this priority change.
