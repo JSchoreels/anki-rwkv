@@ -989,3 +989,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 6 pushed: ok (main and origin/main aligned, estimate display and test (4c267f2c) and handoffs and snapshot (3024d8cf) passed git log --check)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
 - Both claims held Git only. The 18:55 scan found no branch copies and neither claim produced track outputs.
+
+## 2026-12-17 19:12 — CPU reserve (002704-cpu-reserve)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: ok (1.3 s of 1 min) · 4 exit: ok (0) · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main both contain the six-file CPU reserve commit (ed48c5a7), git show --check passed, zero branch copies among 382,155 ignored files)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git-only commit in the main checkout. No benchmark or track job ran under this claim.
+
+## 2026-12-17 19:13 — Answer-time loader memory (002705-timepeak)
+- verdict: clean
+- 1 lane: ok (synthetic memory and parity only) · 2 quiet: n/a · 3 expected: ok (55.9 s of 3 min) · 4 exit: ok (0)
+- 5 handoff: ok (live-training runbook, queue log and receipt named at ed48c5a7) · 6 pushed: ok (main aligned with origin/main, 19:12 stray scan clean, no separate track)
+- 7 docs: n/a · 8 no waiting agent: ok (detached WMI launch, stdout redirected) · 9 outside work: ok (cpu-heavy held, CUDA hidden, no timing overlap)
+- All five paired fingerprints matched from 9 through 262,144 rows. Each verified bundle was released.

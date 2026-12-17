@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T19:10:40+01:00",
- "updated": "2026-12-17 19:10",
- "material": "f253f5f053b44eb9",
+ "generated_at": "2026-12-17T19:14:29+01:00",
+ "updated": "2026-12-17 19:14",
+ "material": "b7cb5c8623ef7b21",
  "summary": "running 002701",
  "graph": {
   "version": 1,
@@ -240,13 +240,14 @@
     "effective": 8,
     "level": 0,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Measure retained bytes for verified reads and ordinary reads on increasing synthetic tables and one isolated worker. Verify identical masks, priors, labels and release of the payload after return. Stop before real data.",
     "ref": "TIME-PEAK",
     "path_minutes": 45,
     "assigned_at": "2026-12-17T18:05:36+00:00",
+    "ended_at": "2026-12-17T18:13:07+00:00",
     "milestone": "TIME-PEAK"
    },
    {
@@ -258,13 +259,13 @@
     "effective": 9,
     "level": 0,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Use invented state records and saved format evidence to derive the break-even fraction of changed entities for incremental lossless snapshot updates. Verify round trips, fallback and worst-case byte costs. Do not change the format or use real collections.",
     "ref": "T24-SNAPSHOT-REPLAY",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-17T18:13:07+00:00",
     "milestone": "T24-SNAPSHOT-REPLAY"
    },
    {
@@ -2005,10 +2006,10 @@
     "members": [
      "TIME-PEAK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 8,
     "effective": 8,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -2017,8 +2018,10 @@
     "deliverables": [
      "TIME-PEAK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T18:05:36+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:05:36+00:00",
+    "ended_at": "2026-12-17T18:13:07+00:00",
+    "outcome": "All five synthetic sizes matched and released the verified bundle. At 262,144 rows, verified reads added 24.0 MiB to peak Python allocations."
    },
    {
     "id": "T24-SNAPSHOT-REPLAY",
@@ -2034,11 +2037,10 @@
     "members": [
      "T24-SNAPSHOT-REPLAY"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 9,
     "effective": 9,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -2047,7 +2049,8 @@
     "deliverables": [
      "T24-SNAPSHOT-REPLAY"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-17T18:13:07+00:00"
    },
    {
     "id": "SM232",
@@ -2464,7 +2467,7 @@
     "SM234-MID",
     "SM235-LIGHT"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -3316,7 +3319,7 @@
    "track": "accuracy",
    "ticket": "002701-sm233",
    "started": "18:58",
-   "elapsed": "0:12",
+   "elapsed": "0:16",
    "progress": null,
    "eta": "~19:43"
   }
