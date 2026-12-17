@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T18:49:44+01:00",
- "updated": "2026-12-17 18:49",
- "material": "799743c032e577d4",
+ "generated_at": "2026-12-17T18:53:40+01:00",
+ "updated": "2026-12-17 18:53",
+ "material": "6e5a918011b0a122",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -91,11 +91,12 @@
     "effective": 15,
     "level": 0,
     "minutes": 65,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Train from the filtered mixed endpoint with K=0.2 on the same 5,500 visits. Keep the saved K=0 control and check 2,750 steps.",
     "ref": "SM233",
+    "wait_for": "lane",
     "path_minutes": 90,
     "automatic": true,
     "milestone": "SM233"
@@ -109,11 +110,12 @@
     "effective": 16,
     "level": 0,
     "minutes": 840,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
     "ref": "SM234",
+    "wait_for": "lane",
     "path_minutes": 865,
     "automatic": true,
     "milestone": "SM234"
@@ -127,11 +129,12 @@
     "effective": 16,
     "level": 0,
     "minutes": 840,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
     "ref": "SM234",
+    "wait_for": "lane",
     "path_minutes": 865,
     "automatic": true,
     "milestone": "SM234"
@@ -145,11 +148,12 @@
     "effective": 16,
     "level": 0,
     "minutes": 840,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
     "ref": "SM234",
+    "wait_for": "lane",
     "path_minutes": 865,
     "automatic": true,
     "milestone": "SM234"
@@ -163,11 +167,12 @@
     "effective": 19,
     "level": 0,
     "minutes": 380,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure.",
     "ref": "SM235",
+    "wait_for": "lane",
     "path_minutes": 405,
     "automatic": true,
     "milestone": "SM235"
@@ -1233,13 +1238,14 @@
     "effective": 14,
     "level": 8,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Reproduce repeated index observations. Instrument unique operations in the pinned source. Verify event counts and fault rejection on synthetic CPU inputs. Preserve both failed receipts. No dispatch.",
     "ref": null,
     "path_minutes": 30,
     "assigned_at": "2026-12-17T17:46:11+00:00",
+    "ended_at": "2026-12-17T17:50:12+00:00",
     "milestone": "W01"
    },
    {
@@ -1328,26 +1334,23 @@
     "milestone": "SM188-IDLE"
    },
    {
-    "id": "W01-DEVICE",
-    "title": "Tiny selector device comparison",
+    "id": "W01-SEMANTIC",
+    "title": "Tiny coverage with reviewed probes",
     "lane": "GPU",
     "needs": [
-     "W01-OBSERVED"
+     "W01-POINTS"
     ],
-    "priority": 22,
-    "effective": 22,
+    "priority": 2,
+    "effective": 2,
     "level": 9,
-    "minutes": 30,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "minutes": 9,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
-    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
+    "action": "Use the reviewed semantic probes once under the original Tiny coverage limit. Require exact agreement on masks, steps, gradients, carry states and final weights. Stop on mismatch or at 510 seconds. Preserve earlier failures.",
     "ref": null,
-    "wait_for": "dependencies",
-    "blocked_by": [
-     "W01-OBSERVED"
-    ],
-    "path_minutes": 30,
+    "path_minutes": 9,
+    "assigned_at": "2026-12-17T17:52:12+00:00",
     "milestone": "W01"
    },
    {
@@ -1437,26 +1440,23 @@
     "milestone": "SM188-IDLE"
    },
    {
-    "id": "W01-DECIDE",
-    "title": "Evaluate Tiny throughput and memory",
-    "lane": "CPU",
+    "id": "W01-DEVICE",
+    "title": "Tiny selector device comparison",
+    "lane": "GPU",
     "needs": [
-     "W01-DEVICE"
+     "W01-SEMANTIC"
     ],
-    "priority": 23,
-    "effective": 23,
+    "priority": 22,
+    "effective": 22,
     "level": 10,
-    "minutes": 20,
+    "minutes": 30,
     "state": "waiting",
     "reason": "Waiting for prerequisites",
     "ticket": null,
-    "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs.",
+    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
     "ref": null,
     "wait_for": "dependencies",
-    "blocked_by": [
-     "W01-OBSERVED"
-    ],
-    "path_minutes": 20,
+    "path_minutes": 30,
     "milestone": "W01"
    },
    {
@@ -1526,6 +1526,26 @@
     "milestone": "SM230-STATE"
    },
    {
+    "id": "W01-DECIDE",
+    "title": "Evaluate Tiny throughput and memory",
+    "lane": "CPU",
+    "needs": [
+     "W01-DEVICE"
+    ],
+    "priority": 23,
+    "effective": 23,
+    "level": 11,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs.",
+    "ref": null,
+    "wait_for": "dependencies",
+    "path_minutes": 20,
+    "milestone": "W01"
+   },
+   {
     "id": "HEAD-DESIGN",
     "title": "Decide whether a scheduling head is testable",
     "lane": "CPU",
@@ -1557,13 +1577,13 @@
     "effective": 5,
     "level": 12,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare a training-side extractor with all five shifts from the saved synthetic native fixture, 108 vectors and 82 missing states. Verify cold starts, prefix independence, cadence and restore. Decide whether a matched design is feasible. No fit.",
     "ref": "HEAD-TRAIN-PARITY",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-17T17:50:12+00:00",
     "milestone": "HEAD-TRAIN-PARITY"
    },
    {
@@ -1587,17 +1607,10 @@
     "milestone": "STATE-ORDER"
    }
   ],
-  "ready": [
-   "SM233-EXTRA",
-   "SM234-STOCK",
-   "SM234-MIX",
-   "SM234-MID",
-   "SM235-LIGHT"
-  ],
+  "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "unclaimed:SM233-EXTRA"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -1657,25 +1670,26 @@
      "W01-ELIGIBLE",
      "W01-OBSERVED",
      "W01-POINTS",
+     "W01-SEMANTIC",
      "W01-DECIDE",
      "W01-MATCH",
      "W01-LAUNCHER"
     ],
     "state": "claimed",
-    "priority": 14,
-    "effective": 14,
+    "priority": 2,
+    "effective": 2,
     "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
-    "lane": "CPU",
+    "lane": "GPU",
     "ticket": null,
-    "focus": "W01-POINTS",
+    "focus": "W01-SEMANTIC",
     "deliverables": [
      "W01-ELIGIBLE",
-     "W01-POINTS",
+     "W01-OBSERVED",
      "W01-DECIDE"
     ],
-    "completed": 10,
+    "completed": 11,
     "assigned_at": "2026-12-17T13:13:38+00:00"
    },
    {
@@ -1750,10 +1764,11 @@
      "SM233-EXTRA",
      "SM233-REVIEW"
     ],
-    "state": "ready",
+    "state": "waiting",
     "priority": 15,
     "effective": 15,
-    "reason": "",
+    "reason": "GPU already reserved",
+    "wait_for": "lane",
     "needs": [],
     "level": 0,
     "lane": "GPU",
@@ -1782,10 +1797,11 @@
      "SM234-MID",
      "SM234-REVIEW"
     ],
-    "state": "ready",
+    "state": "waiting",
     "priority": 18,
     "effective": 16,
-    "reason": "",
+    "reason": "GPU already reserved",
+    "wait_for": "lane",
     "needs": [],
     "level": 0,
     "lane": "GPU",
@@ -1811,10 +1827,11 @@
      "SM235-LIGHT",
      "SM235-REVIEW"
     ],
-    "state": "ready",
+    "state": "waiting",
     "priority": 19,
     "effective": 19,
-    "reason": "",
+    "reason": "GPU already reserved",
+    "wait_for": "lane",
     "needs": [],
     "level": 0,
     "lane": "GPU",
@@ -2228,11 +2245,10 @@
     "members": [
      "HEAD-TRAIN-PARITY"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 5,
     "effective": 5,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SM230-HEAD"
     ],
@@ -2243,7 +2259,8 @@
     "deliverables": [
      "HEAD-TRAIN-PARITY"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-17T17:50:12+00:00"
    },
    {
     "id": "W05-LONG",
@@ -2289,7 +2306,7 @@
     "SM234-MID",
     "SM235-LIGHT"
    ],
-   "cpu_milestones": 5,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "off"
