@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T20:04:04+01:00",
- "updated": "2026-12-17 20:04",
- "material": "334b4b2975e8ae31",
+ "generated_at": "2026-12-17T20:14:47+01:00",
+ "updated": "2026-12-17 20:14",
+ "material": "35ac76eae7f46383",
  "summary": "running 002717",
  "graph": {
   "version": 1,
@@ -805,6 +805,26 @@
     ],
     "path_minutes": 30,
     "milestone": "DX03"
+   },
+   {
+    "id": "LIVE-RECEIPT",
+    "title": "Full-pass receipt reader",
+    "lane": "CPU",
+    "needs": [
+     "LIVE-ORDER"
+    ],
+    "priority": 24,
+    "effective": 24,
+    "level": 2,
+    "minutes": 30,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Connect the frozen order reference to the actual receipt layout. Test queue completion, admission, file digests and pass continuity on temporary fixtures. No live outputs, scoring or changes to the dispatcher.",
+    "ref": "LIVE-RECEIPT",
+    "path_minutes": 30,
+    "assigned_at": "2026-12-17T19:12:52+00:00",
+    "milestone": "LIVE-LINEAGE"
    },
    {
     "id": "LIVE-GRADE-SOURCE",
@@ -1940,8 +1960,7 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "review-backlog"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -2191,24 +2210,23 @@
     ],
     "members": [
      "LIVE-LINEAGE",
-     "LIVE-ORDER"
+     "LIVE-ORDER",
+     "LIVE-RECEIPT"
     ],
-    "state": "done",
-    "priority": 23,
-    "effective": 23,
-    "reason": "",
+    "state": "claimed",
+    "priority": 24,
+    "effective": 24,
+    "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
     "lane": "CPU",
     "ticket": null,
-    "focus": "LIVE-ORDER",
+    "focus": "LIVE-RECEIPT",
     "deliverables": [
-     "LIVE-ORDER"
+     "LIVE-RECEIPT"
     ],
     "completed": 2,
-    "assigned_at": "2026-12-17T18:26:21+00:00",
-    "ended_at": "2026-12-17T19:03:28+00:00",
-    "outcome": "Four synthetic two-pass arms matched, rejecting 188 injected receipt and update errors. Both archived Tiny arms matched the schedule across 88,024 updates. Live checkpoints still need independent verification."
+    "assigned_at": "2026-12-17T18:26:21+00:00"
    },
    {
     "id": "SM233-REFERENCE",
@@ -3984,7 +4002,7 @@
    "track": "accuracy",
    "ticket": "002717-sm234",
    "started": "19:45",
-   "elapsed": "0:18",
+   "elapsed": "0:29",
    "progress": null,
    "eta": "~06:59"
   }
