@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1217-04 - Keep scheduling on the rollback (Agent)
+
+[Paired results for Causal Small (SM232)](https://github.com/JSchoreels/anki-rwkv/blob/2019f562bb7b5ed1144868141263c65d339820b8/artifacts/small-model/sm232/result.md) closed the authorized pilot on all 128 public histories and 5,672,294 outcomes. Past Only minus matched no sessions at the previous answer was +0.0000086 Instant LogLoss [−0.0000051, +0.0000223]. Calibration passed, accuracy failed. No Gap was inconclusive. Six inputs helped controlled live LogLoss by 0.0006094 but hurt at the boundary by 0.0002859. No Curve comparison. Keep the build 126 rollback. Retire confirmation and evidence repair. No release, rerun or expansion.
+
+**Ranking and stability.** In a descriptive follow-up on final summaries, 10,000 paired history draws with seed 20261217 gave a Past Only boundary AUC change of −0.000025 [−0.000065, +0.000012] against no sessions. Six gained 0.001162 live but lost 0.000302 at the boundary. At 82% over ten minutes Past Only and no sessions each changed counts in 43 histories, two unique to each. The difference was 0 percentage points [−3.125, +3.125]. No Gap increased that fraction by 9.375 points [+3.125, +15.625]. Freezing both order and membership prevents movement on fixed pools. It cannot establish recall on unobserved cards.
+
+**Next steps.** The fresh ranking selected the paired trade-off analysis, then pre-query state access and paired restore integrity. The first cold stream defaults to the current query. A scheduler needs an independently verified missing-state representation. Both Small Instant models require the same single Instant slot in the existing paired loader. Require a reviewed isolated path, native cost and parity before considering that fallback. Big still needs native build and adapter admission. Tiny carry coverage checks used synthetic receipts only. The Tiny path rejects a native kernel used on the accepted speed path. Require a matched runner and explicit counted-round permission. Keep January data access separate. Reopen scheduling only on a scoped alternative that passes accuracy, calibration, order and native checks.
+
 ### D-1217-03 - Test past-only session inputs and stable due counts (You)
 
 Jonathan authorized bounded training and scoring for [Causal Small (SM232)](https://github.com/JSchoreels/anki-rwkv/blob/ec4e62b44114d8fd1ae4a1e7a47438ab51feb00f/artifacts/small-model/sm232/design.md) and a separate investigation of stable due counts. This reopens research only. Preserve the earlier scheduling verdict and unchanged live outputs. The independent policy simulation uses existing public scores. The factory owns new model runs, native Big checks and prior Small cost. No app, release, private profile or donor training changes.

@@ -88,18 +88,6 @@
       "ref": "SM232"
     },
     {
-      "id": "SM232-CONFIRM",
-      "title": "Design independent confirmation",
-      "priority": 2,
-      "lane": "CPU",
-      "needs": [
-        "SM232-ROUTE"
-      ],
-      "minutes": 30,
-      "action": "Specify a disjoint cohort, control, calibration limits and stopping rule. Keep campaign evidence separate. No validation run.",
-      "hold": "Only if the primary loss and calibration gates pass and the design review selects confirmation."
-    },
-    {
       "id": "SM232-FAILURE",
       "title": "Diagnose the scheduling trade-off",
       "priority": 2,
@@ -108,20 +96,7 @@
         "SM232-ROUTE"
       ],
       "minutes": 25,
-      "action": "Attribute a rejected or mixed result to recorded timing, discrimination, calibration or membership changes using final paired summaries. Recommend a fallback without tuning.",
-      "hold": "Only on a failed or mixed screen if selected after review."
-    },
-    {
-      "id": "SM232-INVALID",
-      "title": "Resolve missing evidence",
-      "priority": 2,
-      "lane": "CPU",
-      "needs": [
-        "SM232-SCORE"
-      ],
-      "minutes": 20,
-      "action": "Identify any failed pairing or provenance check and the smallest correction. Preserve the original receipts. No repeat run.",
-      "hold": "Only if the completed scoring evidence cannot support the paired verdict. A failed ticket requires separate reconciliation."
+      "action": "Compare within-history ranking and the fraction of histories with count changes at 82% through ten minutes. Use final paired summaries only. Recommend a fallback without tuning."
     },
     {
       "id": "DUE-STABLE",
@@ -383,7 +358,7 @@
       "priority": 22,
       "lane": "GPU",
       "needs": [
-        "W01-RUNNER"
+        "W01-ELIGIBLE"
       ],
       "minutes": 30,
       "timing": true,
@@ -446,6 +421,164 @@
       "action": "Check the content-filter evaluation requirements after the first export tier.",
       "hold": "Labelled sample and permission required",
       "ref": "DX03"
+    },
+    {
+      "id": "HEAD-ACCESS",
+      "title": "Check scheduling state access",
+      "priority": 3,
+      "lane": "CPU",
+      "needs": [
+        "SM232-FAILURE"
+      ],
+      "minutes": 30,
+      "action": "Trace the five pre-query shift vectors, scaling, missing states and read costs in pinned Small source. Stop at any need for live queries, mutations or future fields."
+    },
+    {
+      "id": "STATE-PAIR",
+      "title": "Protect paired scheduling and live states",
+      "priority": 4,
+      "lane": "CPU",
+      "needs": [
+        "SM232-ROUTE"
+      ],
+      "minutes": 25,
+      "action": "Use synthetic state identities to reject interrupted paired updates, partial restores and stale writes after undo. No app access."
+    },
+    {
+      "id": "W01-COVER",
+      "title": "Verify Tiny selector coverage receipts",
+      "priority": 16,
+      "lane": "CPU",
+      "needs": [
+        "W01-RUNNER"
+      ],
+      "minutes": 25,
+      "action": "Test synthetic coverage receipts for the 25 frozen layouts. Reject missing tails, fallback drift, zero selector calls and mismatched exposure."
+    },
+    {
+      "id": "HEAD-PARITY",
+      "title": "Verify read-only scheduling features",
+      "priority": 6,
+      "lane": "CPU",
+      "needs": [
+        "HEAD-LINEAGE"
+      ],
+      "minutes": 40,
+      "action": "Compare a prospective state reader with training vectors and unchanged updates on a permitted fixture before considering a fit.",
+      "hold": "Requires verified extraction, an approved implementation scope and matched evidence. No fitting."
+    },
+    {
+      "id": "STATE-NATIVE",
+      "title": "Measure the paired fallback",
+      "priority": 7,
+      "lane": "CPU",
+      "needs": [
+        "STATE-BUILD"
+      ],
+      "minutes": 45,
+      "action": "Check actual restore, candidate scoring and update cost for prior scheduling alongside current live Small in an isolated compatible build.",
+      "hold": "Needs a separately admitted Small build, packaged pair and native scope. Big scores cannot stand in for Small."
+    },
+    {
+      "id": "STATE-ROUTE",
+      "title": "Trace the Small fallback loader",
+      "priority": 2,
+      "lane": "CPU",
+      "needs": [
+        "STATE-PAIR"
+      ],
+      "minutes": 20,
+      "action": "Check the pinned loader, answer and restore paths for simultaneous prior scheduling, current Instant and Curve. Identify the first missing route without modifying the app."
+    },
+    {
+      "id": "STATE-BUILD",
+      "title": "Admit an isolated Small replay",
+      "priority": 3,
+      "lane": "CPU",
+      "needs": [
+        "STATE-ROUTE"
+      ],
+      "minutes": 30,
+      "action": "Check a pinned Small test build, exact packaged pairs and compatible codecs. Require separate scheduling and live outputs before measuring cost.",
+      "hold": "Requires isolated native scope, matching sources, toolchain and a working multi-state route."
+    },
+    {
+      "id": "STATE-DECIDE",
+      "title": "Review Small fallback readiness",
+      "priority": 4,
+      "lane": "CPU",
+      "needs": [
+        "STATE-NATIVE"
+      ],
+      "minutes": 20,
+      "action": "Reject wrong ordering, changed live predictions or stale state. Compare paired update, restore and memory costs against the rollback. Escalate real trade-offs. No release."
+    },
+    {
+      "id": "HEAD-LINEAGE",
+      "title": "Check training-only feature provenance",
+      "priority": 4,
+      "lane": "CPU",
+      "needs": [
+        "HEAD-ACCESS"
+      ],
+      "minutes": 20,
+      "action": "Review whether a frozen model can emit causal training targets and prefix states from existing filtered inputs. Separate pretraining overlap from label leakage. Stop before data access or fitting."
+    },
+    {
+      "id": "HEAD-DESIGN",
+      "title": "Decide whether a scheduling head is testable",
+      "priority": 6,
+      "lane": "CPU",
+      "needs": [
+        "HEAD-PARITY"
+      ],
+      "minutes": 20,
+      "action": "Require prefix parity, candidate coverage, a training-only fit split and untouched evaluation. Record cost and gates before seeking any fitting scope. No model run."
+    },
+    {
+      "id": "W01-PATH",
+      "title": "Locate the Tiny carry benchmark path",
+      "priority": 12,
+      "lane": "CPU",
+      "needs": [
+        "W01-COVER"
+      ],
+      "minutes": 20,
+      "action": "Trace the pinned Tiny training entry point, carry options and activation conditions. Check whether a matched reference could cover warm, partial and carried windows without changing the model. No execution."
+    },
+    {
+      "id": "W01-ELIGIBLE",
+      "title": "Qualify a matched Tiny runner",
+      "priority": 14,
+      "lane": "CPU",
+      "needs": [
+        "W01-PATH"
+      ],
+      "minutes": 35,
+      "action": "Require a reviewed runner, exact unchanged reference, real untimed branch receipts and identical exposure. Stop on a missing fallback or unequal updates.",
+      "hold": "Needs an approved matching runner and scope for real untimed coverage. Synthetic receipts do not qualify."
+    },
+    {
+      "id": "W01-DECIDE",
+      "title": "Evaluate Tiny throughput and memory",
+      "priority": 23,
+      "lane": "CPU",
+      "needs": [
+        "W01-DEVICE"
+      ],
+      "minutes": 20,
+      "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs."
+    },
+    {
+      "id": "BIG-DECIDE",
+      "title": "Review Big scheduling safety",
+      "priority": 6,
+      "lane": "CPU",
+      "needs": [
+        "BIG-ENGINE"
+      ],
+      "minutes": 20,
+      "action": "Compare the two native surfaces on identical cards, targets and restored states. Report any mismatch, five and ten minute reopening, and actual cost. No release."
     }
   ]
 }

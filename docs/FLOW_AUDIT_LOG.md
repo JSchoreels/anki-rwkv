@@ -809,3 +809,31 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 6 pushed: ok (main and small-model match their remotes. Commit af57d965 on origin/main changed exactly the three claimed files.)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
 - The 14:28 full scan found zero of 349304 ignored files tracked on another branch. Repeat after timed scoring.
+
+## 2026-12-17 16:05 — Native replay and January prerequisites (002671-graph-controls)
+- verdict: clean on checked scope, full stray scan deferred to scoring completion
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (0 in 0.7 s) · 5 handoff: n/a (Git commit only)
+- 6 pushed: ok (main and small-model match their remotes. The replay controls commit (e35cc7db) on origin/main changed exactly the four claimed files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
+- The 14:28 full scan found zero of 349304 ignored files tracked on another branch. Repeat after timed scoring.
+
+## 2026-12-17 16:24 — Causal Small scoring (002668-sm232score)
+- verdict: 1 violation
+- 1 lane: ok (timing) · 2 quiet: ok (15:16–16:22 Brussels) · 3 expected: ok (65.7 of 120 min) · 4 exit: ok (0)
+- 5 handoff: VIOLATION. Training registration (ec4e62b4) leaves scoring for separate registration. Only local operator notes identify the scoring ticket, launcher, log and output paths. Add these to the committed track handoff.
+- 6 pushed: ok (main, codex/sm232 and small-model current) · 7 docs: pending readout
+- 8 no waiting agent: ok (detached WMI launcher, noninteractive stdout) · 9 outside work: ok (both compute lanes held, only Git overlapped, no compute processes visible afterward)
+- One full report-only scan found zero of 350,404 ignored files tracked on another local branch. This closes scoring and deferred scans for training (002663), scoring page (002669), graph plan (002670) and replay controls (002671).
+
+## 2026-12-17 16:28 — Causal Small result (002672-sm232-result)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (0 in 1 s) · 5 handoff: n/a (Git only)
+- 6 pushed: ok (main, codex/sm232 and small-model current. Commit 2019f562 on origin/codex/sm232 changed exactly the three claimed files. No branch copies among 350,409 ignored files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
+- Scoring (002668-sm232score) follow-up only, 5 handoff: resolved (committed ticket, launcher, log and output paths) · 7 docs: ok (track ledger links paired result, failed Past Only screen and inconclusive No Gap, no speed claim).
+
+## 2026-12-17 16:30 — Factory graph expansion (002673-factory-graph-ui)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a (Git claim detached at 16:29, no command or exit code) · 5 handoff: n/a
+- 6 pushed: ok (main current with origin/main, graph expansion commit bf781f51 covers only the four UI and test files. No branch copies among 350,412 ignored files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (Git only)
