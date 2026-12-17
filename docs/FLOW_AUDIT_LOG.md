@@ -1031,3 +1031,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (8f6d32e7 names widegrad.py, queue log and receipt) · 6 pushed: ok (main aligned with origin/main, no separate track, preceding scan found zero branch copies)
 - 7 docs: n/a · 8 no waiting agent: ok (detached WMI, redirected stdout) · 9 outside work: ok (cpu-heavy held, concurrent SM233 untimed)
 - Receipt hash matched the script. FP32 and BF16 covered 16 row counts each, with 32 reversed-order and 22 applicable omitted-tail fault checks.
+
+## 2026-12-17 19:29 — Tiny gradient record (002710-gradient-record)
+- verdict: clean
+- 1 lane: ok (Git only) · 2 quiet: n/a · 3 expected: ok (0.4 s of 1 min) · 4 exit: ok (0)
+- 5 handoff: n/a · 6 pushed: ok (main and origin/main contain the gradient record (15111331), zero branch copies among 382,170 ignored files)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- All five committed paths match the queue command. git show --check passed.
+
+## 2026-12-17 19:29 — Synthetic two-pass lineage (002711-lineage)
+- verdict: clean
+- 1 lane: ok (synthetic CPU check) · 2 quiet: n/a · 3 expected: ok (12.3 s of 3 min) · 4 exit: ok (0)
+- 5 handoff: ok (15111331 names lineage.py, queue log and receipt) · 6 pushed: ok (main aligned with origin/main, no separate track, preceding scan found zero branch copies)
+- 7 docs: n/a · 8 no waiting agent: ok (detached WMI, redirected stdout) · 9 outside work: ok (cpu-heavy held alongside untimed Tiny training)
+- Script hash matched the receipt. All four arms shared both pass order hashes and rejected 47 faults each across two synthetic 22,006-update streams. Real optimizer use remains unverified.

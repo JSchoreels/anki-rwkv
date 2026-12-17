@@ -128,6 +128,13 @@ try {
       const graphBox = find('#jobs .job-map').getBoundingClientRect();
       if (selectedCard) check(selectedCard.left >= graphBox.left - 1 && selectedCard.right <= graphBox.right + 1 &&
         selectedCard.top >= graphBox.top - 1 && selectedCard.bottom <= graphBox.bottom + 1, 'initial selection outside viewport');
+      // A milestone may reference several models even if today's selection has none.
+      const related = doc.createElement('div');
+      related.className = 'job-models';
+      related.textContent = 'Related: Tiny grade retention (SM233) · Small live grade weighting (SM234) · Tiny lower grade weight (SM235)';
+      find('#jobs .job-detail').append(related);
+      check(related.clientWidth > 0 && related.scrollWidth <= related.clientWidth, 'related models overflow job details');
+      related.remove();
       check(!find('#jobs [data-scope=past]') && !find('#jobs .job-history input'), 'obsolete scope control');
       await choose('Time window', 'all');
       await until(() => find('#jobs .job-edge[data-from="SM63"][data-to="SM57"]'), 'historical milestone edges');

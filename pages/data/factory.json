@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T19:27:53+01:00",
- "updated": "2026-12-17 19:27",
- "material": "33d8a1c5075ce2f4",
+ "generated_at": "2026-12-17T19:31:36+01:00",
+ "updated": "2026-12-17 19:31",
+ "material": "24cd3a556352e74d",
  "summary": "running 002701",
  "graph": {
   "version": 1,
@@ -148,13 +148,14 @@
     "effective": 13,
     "level": 0,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build an independent receipt checker on invented two-pass records. Reject swapped arms, stale optimizer or master hashes, missing updates and mismatched pass offsets before full-pass score review. No access to active outputs or change to launchers.",
     "ref": "LIVE-LINEAGE",
     "path_minutes": 30,
     "assigned_at": "2026-12-17T18:26:21+00:00",
+    "ended_at": "2026-12-17T18:31:16+00:00",
     "milestone": "LIVE-LINEAGE"
    },
    {
@@ -166,13 +167,13 @@
     "effective": 14,
     "level": 0,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Check the saved K=0 reference contract against the required K=0.2 screen using existing source, manifests and aggregate evidence only. Identify whether event keys, grade totals and calibration are recoverable without a new control. No predictions or scoring.",
     "ref": "SM233-REFERENCE",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-17T18:31:16+00:00",
     "milestone": "SM233-REFERENCE"
    },
    {
@@ -193,6 +194,24 @@
     "assigned_at": "2026-12-17T18:05:36+00:00",
     "ended_at": "2026-12-17T18:13:07+00:00",
     "milestone": "TIME-PEAK"
+   },
+   {
+    "id": "SM235-PAIR",
+    "title": "Pre-extra Tiny pair eligibility",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 17,
+    "effective": 17,
+    "level": 0,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Decide whether the saved pre-extra mixed and stock Tiny endpoints support a matched 0.68 pair. Verify partner, precision and split identities from source and manifests only. Document missing artifacts without scoring or reading predictions.",
+    "ref": "SM235-PAIR",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "SM235-PAIR"
    },
    {
     "id": "SM233-EXTRA",
@@ -2005,10 +2024,10 @@
     "members": [
      "LIVE-LINEAGE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 13,
     "effective": 13,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -2017,8 +2036,10 @@
     "deliverables": [
      "LIVE-LINEAGE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T18:26:21+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:26:21+00:00",
+    "ended_at": "2026-12-17T18:31:16+00:00",
+    "outcome": "Four synthetic two-pass arms matched, rejecting 188 injected receipt and update errors. Live checkpoints still need independent verification."
    },
    {
     "id": "SM233-REFERENCE",
@@ -2035,11 +2056,10 @@
     "members": [
      "SM233-REFERENCE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 14,
     "effective": 14,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -2048,7 +2068,8 @@
     "deliverables": [
      "SM233-REFERENCE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-17T18:31:16+00:00"
    },
    {
     "id": "TIME-PEAK",
@@ -2076,6 +2097,36 @@
     "assigned_at": "2026-12-17T18:05:36+00:00",
     "ended_at": "2026-12-17T18:13:07+00:00",
     "outcome": "All five synthetic sizes matched and released the verified bundle. At 262,144 rows, verified reads added 24.0 MiB to peak Python allocations."
+   },
+   {
+    "id": "SM235-PAIR",
+    "title": "Pre-extra Tiny pair eligibility",
+    "action": "Decide whether the saved pre-extra mixed and stock Tiny endpoints support a matched 0.68 pair. Verify partner, precision and split identities from source and manifests only. Document missing artifacts without scoring or reading predictions.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny lower grade weight (SM235)",
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "SM235-PAIR"
+    ],
+    "state": "waiting",
+    "priority": 17,
+    "effective": 17,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM235-PAIR",
+    "deliverables": [
+     "SM235-PAIR"
+    ],
+    "completed": 0
    },
    {
     "id": "SM233",
@@ -3528,7 +3579,7 @@
    "track": "accuracy",
    "ticket": "002701-sm233",
    "started": "18:58",
-   "elapsed": "0:29",
+   "elapsed": "0:33",
    "progress": null,
    "eta": "~19:43"
   }
