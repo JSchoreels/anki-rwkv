@@ -1052,3 +1052,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (main and origin/main contain mobile graph fix (7ae5024b), zero branch copies among 382,172 ignored files)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
 - All six committed paths match the queue command. git show --check passed.
+
+## 2026-12-17 19:38 — Tiny reference alignment (002713-reference-record)
+- verdict: clean
+- 1 lane: ok (Git only) · 2 quiet: n/a · 3 expected: ok (0.7 s of 1 min) · 4 exit: ok (0)
+- 5 handoff: n/a · 6 pushed: ok (main and origin/main at 4596d9df, zero branch copies among 382,175 ignored files)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- All five paths matched the queued commit. git show --check passed.
+
+## 2026-12-17 19:38 — Tiny synthetic grade alignment (002714-gradejoin)
+- verdict: clean
+- 1 lane: ok (synthetic CPU check) · 2 quiet: n/a · 3 expected: ok (36.8 s of 3 min) · 4 exit: ok (0)
+- 5 handoff: ok (4596d9df names gradejoin.py, queue log and receipt) · 6 pushed: ok (main aligned with origin/main, no separate track, preceding scan found zero branch copies)
+- 7 docs: n/a · 8 no waiting agent: ok (detached WMI, redirected stdout) · 9 outside work: ok (cpu-heavy held)
+- Script hash matched the receipt. Across 723 invented streams, 8,036,802 rows matched and 7,230 invalid joins failed. Every stream showed a grade change invisible to binary labels.

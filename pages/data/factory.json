@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T19:38:50+01:00",
- "updated": "2026-12-17 19:38",
- "material": "251caf2c3db432b6",
+ "generated_at": "2026-12-17T19:41:51+01:00",
+ "updated": "2026-12-17 19:41",
+ "material": "4bd02d6fe07854db",
  "summary": "running 002701",
  "graph": {
   "version": 1,
@@ -231,6 +231,42 @@
     "wait_for": "lane",
     "path_minutes": 25,
     "milestone": "SM234-PRECISION"
+   },
+   {
+    "id": "SM23-LANES",
+    "title": "Parallel window feasibility",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 15,
+    "effective": 15,
+    "level": 0,
+    "minutes": 25,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Determine how eight 8,192-row windows would change carry continuity and update boundaries versus one 32,768-row window. Use the pinned planner and invented indices only. Stop before training or timing.",
+    "ref": "SM23-LANES",
+    "path_minutes": 25,
+    "assigned_at": "2026-12-17T18:40:36+00:00",
+    "milestone": "SM23-LANES"
+   },
+   {
+    "id": "SM233-MASK",
+    "title": "Tiny training mask provenance",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 19,
+    "effective": 19,
+    "level": 0,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether source, ordered visits and recorded seeds uniquely determine both training label masks. Document the first unrecoverable input or a reproducible mask proof from existing source and manifests only. No live artifacts, real rows or reruns.",
+    "ref": "SM233-MASK",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "SM233-MASK"
    },
    {
     "id": "SM233-EXTRA",
@@ -523,13 +559,14 @@
     "effective": 16,
     "level": 1,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Bound the loader memory needed at the configured worker count. Reconcile concurrent captures, queued batches and consumer ownership using the synthetic memory receipt and source. Identify any missing capacity evidence. No real inputs or new worker run.",
     "ref": "TIME-WORKERS",
     "path_minutes": 25,
     "assigned_at": "2026-12-17T18:38:40+00:00",
+    "ended_at": "2026-12-17T18:40:36+00:00",
     "milestone": "TIME-WORKERS"
    },
    {
@@ -2202,6 +2239,66 @@
     "completed": 0
    },
    {
+    "id": "SM23-LANES",
+    "title": "Parallel window feasibility",
+    "action": "Determine how eight 8,192-row windows would change carry continuity and update boundaries versus one 32,768-row window. Use the pinned planner and invented indices only. Stop before training or timing.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny",
+     "Small"
+    ],
+    "models": [
+     "Parallel windows (SM23)"
+    ],
+    "members": [
+     "SM23-LANES"
+    ],
+    "state": "claimed",
+    "priority": 15,
+    "effective": 15,
+    "reason": "Taken by Factory Log",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM23-LANES",
+    "deliverables": [
+     "SM23-LANES"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-17T18:40:36+00:00"
+   },
+   {
+    "id": "SM233-MASK",
+    "title": "Tiny training mask provenance",
+    "action": "Determine whether source, ordered visits and recorded seeds uniquely determine both training label masks. Document the first unrecoverable input or a reproducible mask proof from existing source and manifests only. No live artifacts, real rows or reruns.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny grade retention (SM233)",
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "SM233-MASK"
+    ],
+    "state": "waiting",
+    "priority": 19,
+    "effective": 19,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM233-MASK",
+    "deliverables": [
+     "SM233-MASK"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SM233",
     "title": "Tiny grade retention",
     "action": "Does retaining 20% grade weight on the last pass recover conditional grade quality without hurting live recall?",
@@ -2497,7 +2594,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-17T18:35:32+00:00",
-    "ended_at": "2026-12-17T18:38:40+00:00"
+    "ended_at": "2026-12-17T18:38:40+00:00",
+    "outcome": "On 723 invented streams every passing-grade swap left the binary projection identical. All 7,230 invalid joins were rejected with an independent grade reference."
    },
    {
     "id": "TIME-WORKERS",
@@ -2509,10 +2607,10 @@
     "members": [
      "TIME-WORKERS"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 16,
     "effective": 16,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TIME-PEAK"
     ],
@@ -2523,8 +2621,10 @@
     "deliverables": [
      "TIME-WORKERS"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T18:38:40+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:38:40+00:00",
+    "ended_at": "2026-12-17T18:40:36+00:00",
+    "outcome": "Three concurrent captures would hold 75,577,884 input bytes at the largest synthetic size. Actual worker memory at the training cap remains unverified."
    },
    {
     "id": "SM230-STATE",
@@ -2834,9 +2934,9 @@
     "SM234-MID",
     "SM235-LIGHT"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -3686,7 +3786,7 @@
    "track": "accuracy",
    "ticket": "002701-sm233",
    "started": "18:58",
-   "elapsed": "0:40",
+   "elapsed": "0:43",
    "progress": null,
    "eta": "~19:43"
   }
