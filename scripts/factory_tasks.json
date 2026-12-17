@@ -55,11 +55,13 @@
       "lane": "GPU",
       "needs": [
         "SM232-CHECK",
-        "SM232-CONTROLS"
+        "SM232-CONTROLS",
+        "SM232-SAFETY"
       ],
       "minutes": 120,
       "action": "After the registered checks, score 128 held-out histories through the existing queue. One 120-minute cap.",
-      "ref": "SM232"
+      "ref": "SM232",
+      "timing": true
     },
     {
       "id": "SM232-RESULT",
@@ -161,6 +163,43 @@
       ],
       "minutes": 35,
       "action": "Check public Big fixture and native runner availability against the packaged model and clock controls. Establish an executable parity fixture or identify the exact missing dependencies. No app changes."
+    },
+    {
+      "id": "SM232-SAFETY",
+      "title": "Scoring admission checks",
+      "priority": 2,
+      "lane": "CPU",
+      "needs": [
+        "SM232-READOUT"
+      ],
+      "minutes": 25,
+      "ref": "SM232",
+      "action": "Check budget, quiet windows, duplicate prevention and receipt failure handling on synthetic inputs before live scoring."
+    },
+    {
+      "id": "BIG-ENGINE",
+      "title": "Big native scheduling replay",
+      "priority": 5,
+      "lane": "CPU",
+      "needs": [
+        "BIG-PARITY"
+      ],
+      "minutes": 60,
+      "action": "Compare browser and reviewer rankings with fixed and dynamic targets, restored state and isolated clocks through ten minutes.",
+      "hold": "Needs the matching native engine and a dynamic-target queue fixture. The feature-only check passed."
+    },
+    {
+      "id": "W01-DEVICE",
+      "title": "Tiny selector device comparison",
+      "priority": 22,
+      "lane": "GPU",
+      "needs": [
+        "W01-SELECT"
+      ],
+      "minutes": 30,
+      "timing": true,
+      "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
+      "hold": "A new counted training-speed round requires approval. CPU shape checks alone cannot prove speed."
     },
     {
       "id": "SM176",
