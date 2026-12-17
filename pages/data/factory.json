@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T17:41:37+01:00",
- "updated": "2026-12-17 17:41",
- "material": "f7fe241465d67317",
+ "generated_at": "2026-12-17T17:54:17+01:00",
+ "updated": "2026-12-17 17:54",
+ "material": "f55e69961428d51a",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -545,12 +545,13 @@
     "effective": 5,
     "level": 5,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Use the verified build 126 source, locked offline dependencies, Rust 1.99 and protobuf 31.1 under a heavy CPU claim. Check the Big selection and test artifact only. No execution, replay or adapter.",
     "ref": null,
     "assigned_at": "2026-12-17T16:39:48+00:00",
+    "ended_at": "2026-12-17T16:51:54+00:00",
     "milestone": "SM188-IDLE"
    },
    {
@@ -826,15 +827,16 @@
      "BIG-OUTPUT",
      "BIG-THRESHOLD"
     ],
-    "priority": 5,
-    "effective": 5,
+    "priority": 1,
+    "effective": 1,
     "level": 7,
     "minutes": 55,
-    "state": "held",
-    "reason": "Requires permission for an isolated test adapter and the matching build. No production changes.",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
-    "action": "Capture independent row identities, effective targets and exact score bits on the browser and reviewer paths in an isolated test harness. Reject a missing or stale trace. No profile access.",
+    "action": "Compile the isolated test adapter against pinned Big. Trace identical invented cards on independent explicit-state and warm-state paths. No production changes.",
     "ref": null,
+    "assigned_at": "2026-12-17T16:51:54+00:00",
     "milestone": "SM188-IDLE"
    },
    {
@@ -904,18 +906,16 @@
     "needs": [
      "BIG-ADAPTER"
     ],
-    "priority": 5,
-    "effective": 5,
+    "priority": 1,
+    "effective": 1,
     "level": 8,
     "minutes": 40,
-    "state": "held",
-    "reason": "Needs a matching test executable, working provider and trace interface, and authorization for integration.",
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
     "ticket": null,
     "action": "Run one fabricated cold and restored input through both native surfaces. Verify full trace coverage before the clock sweep.",
     "ref": null,
-    "blocked_by": [
-     "BIG-ADAPTER"
-    ],
+    "wait_for": "dependencies",
     "milestone": "SM188-IDLE"
    },
    {
@@ -963,15 +963,16 @@
     "needs": [
      "STATE-ROUTE"
     ],
-    "priority": 3,
-    "effective": 3,
+    "priority": 2,
+    "effective": 2,
     "level": 9,
     "minutes": 30,
-    "state": "held",
-    "reason": "Requires isolated native scope, matching sources, toolchain and a working multi-state route.",
+    "state": "waiting",
+    "reason": "CPU already reserved",
     "ticket": null,
-    "action": "Check a pinned Small test build, exact packaged pairs and compatible codecs. Require separate scheduling and live outputs before measuring cost.",
+    "action": "Compile separate scheduling and live Instant roles plus Curve in the isolated Small scratch test. Verify weights and six-bit state. No production changes.",
     "ref": null,
+    "wait_for": "lane",
     "milestone": "SM230-STATE"
    },
    {
@@ -981,18 +982,16 @@
     "needs": [
      "BIG-CONNECT"
     ],
-    "priority": 5,
-    "effective": 5,
+    "priority": 1,
+    "effective": 1,
     "level": 9,
     "minutes": 60,
-    "state": "held",
-    "reason": "Only after native fixture parity and authorization for the replay. No production changes.",
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
     "ticket": null,
     "action": "Compare browser and reviewer rankings with fixed and dynamic targets, restored state and isolated clocks through ten minutes.",
     "ref": null,
-    "blocked_by": [
-     "BIG-ADAPTER"
-    ],
+    "wait_for": "dependencies",
     "milestone": "SM188-IDLE"
    },
    {
@@ -1015,24 +1014,6 @@
      "W01-ELIGIBLE"
     ],
     "milestone": "W01"
-   },
-   {
-    "id": "HEAD-PARITY",
-    "title": "Verify read-only scheduling features",
-    "lane": "CPU",
-    "needs": [
-     "HEAD-LINEAGE"
-    ],
-    "priority": 6,
-    "effective": 6,
-    "level": 10,
-    "minutes": 40,
-    "state": "held",
-    "reason": "Requires verified extraction, an approved implementation scope and matched evidence. No fitting.",
-    "ticket": null,
-    "action": "Compare a prospective state reader with training vectors and unchanged updates on a permitted fixture before considering a fit.",
-    "ref": null,
-    "milestone": "SM230-HEAD"
    },
    {
     "id": "HEAD-COLD",
@@ -1061,18 +1042,16 @@
     "needs": [
      "STATE-BUILD"
     ],
-    "priority": 7,
-    "effective": 7,
+    "priority": 2,
+    "effective": 2,
     "level": 10,
     "minutes": 45,
-    "state": "held",
-    "reason": "Needs a separately admitted Small build, packaged pair and native scope. Big scores cannot stand in for Small.",
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
     "ticket": null,
     "action": "Check actual restore, candidate scoring and update cost for prior scheduling alongside current live Small in an isolated compatible build.",
     "ref": null,
-    "blocked_by": [
-     "STATE-BUILD"
-    ],
+    "wait_for": "dependencies",
     "milestone": "SM230-STATE"
    },
    {
@@ -1092,9 +1071,6 @@
     "action": "Compare the two native surfaces on identical cards, targets and restored states. Report any mismatch, five and ten minute reopening, and actual cost. No release.",
     "ref": null,
     "wait_for": "dependencies",
-    "blocked_by": [
-     "BIG-ADAPTER"
-    ],
     "milestone": "SM188-IDLE"
    },
    {
@@ -1120,25 +1096,23 @@
     "milestone": "W01"
    },
    {
-    "id": "HEAD-DESIGN",
-    "title": "Decide whether a scheduling head is testable",
+    "id": "HEAD-PARITY",
+    "title": "Verify read-only scheduling features",
     "lane": "CPU",
     "needs": [
-     "HEAD-PARITY"
+     "HEAD-COLD",
+     "STATE-BUILD"
     ],
     "priority": 6,
     "effective": 6,
     "level": 11,
-    "minutes": 20,
+    "minutes": 40,
     "state": "waiting",
     "reason": "Waiting for prerequisites",
     "ticket": null,
-    "action": "Require prefix parity, candidate coverage, a training-only fit split and untouched evaluation. Record cost and gates before seeking any fitting scope. No model run.",
+    "action": "Check five native pre-query shifts against an independent synthetic reference, including missing states, and untouched live updates. Keep real training parity and any fit separate.",
     "ref": null,
     "wait_for": "dependencies",
-    "blocked_by": [
-     "HEAD-PARITY"
-    ],
     "milestone": "SM230-HEAD"
    },
    {
@@ -1158,10 +1132,26 @@
     "action": "Reject wrong ordering, changed live predictions or stale state. Compare paired update, restore and memory costs against the rollback. Escalate real trade-offs. No release.",
     "ref": null,
     "wait_for": "dependencies",
-    "blocked_by": [
-     "STATE-BUILD"
-    ],
     "milestone": "SM230-STATE"
+   },
+   {
+    "id": "HEAD-DESIGN",
+    "title": "Decide whether a scheduling head is testable",
+    "lane": "CPU",
+    "needs": [
+     "HEAD-PARITY"
+    ],
+    "priority": 6,
+    "effective": 6,
+    "level": 12,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Require prefix parity, candidate coverage, a training-only fit split and untouched evaluation. Record cost and gates before seeking any fitting scope. No model run.",
+    "ref": null,
+    "wait_for": "dependencies",
+    "milestone": "SM230-HEAD"
    }
   ],
   "ready": [],
@@ -1415,10 +1405,11 @@
      "STATE-BUILD",
      "STATE-DECIDE"
     ],
-    "state": "held",
-    "priority": 3,
-    "effective": 3,
-    "reason": "Requires isolated native scope, matching sources, toolchain and a working multi-state route.",
+    "state": "waiting",
+    "priority": 2,
+    "effective": 2,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
     "needs": [
      "SM232"
     ],
@@ -1431,42 +1422,6 @@
     ],
     "completed": 2,
     "assigned_at": "2026-12-17T15:32:47+00:00"
-   },
-   {
-    "id": "SM230-HEAD",
-    "title": "Scheduling head feasibility",
-    "action": "Decide whether a separate prediction head can use only information available before the question. Require matching cold starts and training inputs before any fit.",
-    "goal": "Scheduling",
-    "sizes": [
-     "Small"
-    ],
-    "models": [
-     "Causal Small (SM232)"
-    ],
-    "members": [
-     "HEAD-ACCESS",
-     "HEAD-PARITY",
-     "HEAD-LINEAGE",
-     "HEAD-COLD",
-     "HEAD-DESIGN"
-    ],
-    "state": "held",
-    "priority": 6,
-    "effective": 6,
-    "reason": "Requires verified extraction, an approved implementation scope and matched evidence. No fitting.",
-    "needs": [
-     "SM232"
-    ],
-    "level": 2,
-    "lane": "CPU",
-    "ticket": null,
-    "focus": "HEAD-PARITY",
-    "deliverables": [
-     "HEAD-COLD",
-     "HEAD-DESIGN"
-    ],
-    "completed": 3,
-    "assigned_at": "2026-12-17T15:30:21+00:00"
    },
    {
     "id": "SM232-TIME",
@@ -1532,8 +1487,8 @@
      "BIG-DECIDE"
     ],
     "state": "claimed",
-    "priority": 5,
-    "effective": 5,
+    "priority": 1,
+    "effective": 1,
     "reason": "Taken by Factory Log",
     "needs": [
      "DUE-STABLE"
@@ -1541,12 +1496,49 @@
     "level": 2,
     "lane": "CPU",
     "ticket": null,
-    "focus": "BIG-BINARY",
+    "focus": "BIG-ADAPTER",
     "deliverables": [
      "BIG-DECIDE"
     ],
-    "completed": 7,
+    "completed": 8,
     "assigned_at": "2026-12-17T13:20:15+00:00"
+   },
+   {
+    "id": "SM230-HEAD",
+    "title": "Scheduling head feasibility",
+    "action": "Decide whether a separate prediction head can use only information available before the question. Require matching cold starts and training inputs before any fit.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Causal Small (SM232)"
+    ],
+    "members": [
+     "HEAD-ACCESS",
+     "HEAD-PARITY",
+     "HEAD-LINEAGE",
+     "HEAD-COLD",
+     "HEAD-DESIGN"
+    ],
+    "state": "waiting",
+    "priority": 6,
+    "effective": 6,
+    "reason": "Waiting for prerequisites",
+    "wait_for": "dependencies",
+    "needs": [
+     "SM232",
+     "SM230-STATE"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "HEAD-DESIGN",
+    "deliverables": [
+     "HEAD-DESIGN"
+    ],
+    "completed": 3,
+    "assigned_at": "2026-12-17T15:30:21+00:00"
    },
    {
     "id": "W05",
@@ -2717,8 +2709,8 @@
    "kind": "cpu",
    "state": "hold",
    "what": "Big idle refresh and rank (SM188-IDLE).",
-   "when": "17 December · CPU readiness",
-   "decides": "360 synthetic clock cases passed. Dynamic targets, native model scores, browser and reviewer parity, cached refresh and latency still need a native comparison.",
+   "when": "17 December · isolated build admitted",
+   "decides": "Build prerequisites recovered. Isolated synthetic adapter approved. Check native scores, effective targets, two independent traces, restore and rank. No release.",
    "ended_at": "2026-12-17T03:08:25+01:00"
   },
   {
@@ -2728,7 +2720,7 @@
    "state": "hold",
    "what": "Prior Small fallback cost (SM230-STATE).",
    "when": "17 December · CPU readiness",
-   "decides": "Checkpoint and framing checks complete. An independent rank-four state for 10,000 card and note pairs adds about 17.8 MB serialized. Native restore cost, packaging and latency remain unresolved.",
+   "decides": "Test two Small Instant states alongside Curve in an isolated synthetic fixture. Require unchanged live outputs, correct restore and measured costs.",
    "ended_at": "2026-12-17T03:08:25+01:00"
   },
   {
@@ -2748,7 +2740,7 @@
    "state": "done",
    "what": "Prospective head feasibility (SM230-HEAD).",
    "when": "17 December · synthetic checks complete",
-   "decides": "Synthetic prefixes pass after fixing the first answer. A real scheduling head still needs read-only state extraction and matching training inputs.",
+   "decides": "Synthetic native read-only access approved. Compare cold and warm inputs and preserve live updates. Training parity and any fit remain separate.",
    "ended_at": "2026-12-17T03:12:10+01:00"
   },
   {
@@ -6585,7 +6577,7 @@
    "track": "delivery",
    "status": "parked",
    "item": "Big idle refresh and rank (SM188-IDLE)",
-   "why": "Synthetic dynamic targets changed membership with the same count and first card. Require matching build tools, an isolated adapter, applied target traces, browser and reviewer parity, and native restore latency before release.",
+   "why": "Build prerequisites recovered. Isolated synthetic adapter approved. Check native scores, effective targets, two independent traces, restore and rank. No release.",
    "since": "12-17T00:56"
   },
   {
@@ -6593,7 +6585,7 @@
    "track": "delivery",
    "status": "parked",
    "item": "Prior Small fallback cost (SM230-STATE)",
-   "why": "The paired loader has one Instant slot. Keeping prior Small for scheduling plus current live Small and Curve needs another path. A synthetic pair check rejected 352 invalid combinations. Native cost and restoration remain unverified.",
+   "why": "Test two Small Instant states alongside Curve in an isolated synthetic fixture. Require unchanged live outputs, correct restore and measured costs.",
    "since": "12-16T23:37"
   },
   {
@@ -6609,7 +6601,7 @@
    "track": "accuracy",
    "status": "done",
    "item": "Prospective head feasibility (SM230-HEAD)",
-   "why": "Synthetic prefixes pass after fixing the first answer. A real scheduling head still needs read-only state extraction and matching training inputs.",
+   "why": "Synthetic native read-only access approved. Compare cold and warm inputs and preserve live updates. Training parity and any fit remain separate.",
    "since": "12-16T23:37"
   },
   {
