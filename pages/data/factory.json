@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T15:51:09+01:00",
- "updated": "2026-12-17 15:51",
- "material": "c93a95ff34530c50",
+ "generated_at": "2026-12-17T15:56:39+01:00",
+ "updated": "2026-12-17 15:56",
+ "material": "396dd5ebd334da61",
  "summary": "running 002668",
  "graph": {
   "version": 1,
@@ -36,18 +36,18 @@
     "action": "Trace retained index storage and dispatch using saved training layouts."
    },
    {
-    "id": "SM176",
-    "title": "January data feasibility",
+    "id": "JAN-LINKS",
+    "title": "January split leakage controls",
     "lane": "CPU",
     "needs": [],
-    "priority": 30,
-    "effective": 30,
+    "priority": 25,
+    "effective": 25,
     "level": 0,
-    "minutes": 30,
-    "state": "held",
-    "reason": "January data and permission review",
+    "minutes": 20,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
-    "action": "Reassess donation-only feasibility once authorized data and counts are available."
+    "action": "Test synthetic overlap chains, including indirect links through held or unassigned groups. Detect train and test contamination missed by checking pairs alone. No donor access."
    },
    {
     "id": "DX01",
@@ -126,6 +126,22 @@
     "reason": "",
     "ticket": null,
     "action": "Use saved layouts to derive when shared indices offset retained padding. Validate the predicted sign and byte differences on all 25 layouts. No device run."
+   },
+   {
+    "id": "JAN-CAPACITY",
+    "title": "January split capacity bounds",
+    "lane": "CPU",
+    "needs": [
+     "JAN-LINKS"
+    ],
+    "priority": 26,
+    "effective": 26,
+    "level": 1,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Check when indivisible overlap groups and role restrictions make nominal training and test totals infeasible. Validate synthetic bounds with exhaustive small cases. Keep real eligibility sealed."
    },
    {
     "id": "DX03",
@@ -208,6 +224,22 @@
     "action": "Build an isolated CPU selector using only shape metadata. Check all synthetic partitions, fallback choices and exact restoration. Keep the trainer unchanged."
    },
    {
+    "id": "SM176",
+    "title": "January data feasibility",
+    "lane": "CPU",
+    "needs": [
+     "JAN-CAPACITY"
+    ],
+    "priority": 30,
+    "effective": 30,
+    "level": 2,
+    "minutes": 30,
+    "state": "held",
+    "reason": "January data and permission review",
+    "ticket": null,
+    "action": "Reassess donation-only feasibility once authorized data and counts are available."
+   },
+   {
     "id": "SM232-SAFETY",
     "title": "Scoring admission checks",
     "lane": "CPU",
@@ -266,8 +298,8 @@
     "effective": 12,
     "level": 3,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Use saved allocation receipts to compare the shape selector with the reference on temporary peak bytes, total allocations and operation counts. Identify regressions hidden by retained byte savings."
    },
@@ -300,8 +332,8 @@
     "effective": 2,
     "level": 4,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Identify the exact build target, dependencies, input schema and missing test hooks at build 126. Decide whether an isolated build is feasible without installation or app changes."
    },
@@ -316,8 +348,8 @@
     "effective": 3,
     "level": 4,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Create a deterministic synthetic provider with overrides, invalid returns, fallback, target changes and stale restores. Specify the exact eligible cards and Ascending R order at each clock."
    },
@@ -332,8 +364,8 @@
     "effective": 15,
     "level": 4,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Specify representative shapes, timing controls, peak-memory gates and a stop rule for the selector. Document the evidence needed for a counted speed round. No run."
    },
@@ -397,8 +429,8 @@
     "effective": 4,
     "level": 5,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build a synthetic trace comparator. Reject missing or duplicate cards, stale targets, mismatched clocks and rank errors even at identical counts. Test cold and restored paths."
    },
@@ -1349,7 +1381,7 @@
    "track": "accuracy",
    "ticket": "002668-sm232score",
    "started": "15:16",
-   "elapsed": "0:34",
+   "elapsed": "0:40",
    "progress": null,
    "eta": "~17:16"
   }
