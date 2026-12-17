@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T14:10:57+01:00",
- "updated": "2026-12-17 14:10",
- "material": "ae9c31c3fb8f6f30",
+ "generated_at": "2026-12-17T14:18:44+01:00",
+ "updated": "2026-12-17 14:18",
+ "material": "80ea56ccc8759bb4",
  "summary": "running 002663",
  "graph": {
   "version": 1,
@@ -122,8 +122,8 @@
     "effective": 20,
     "level": 1,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Use saved layouts to derive when shared indices offset retained padding. Validate the predicted sign and byte differences on all 25 layouts. No device run."
    },
@@ -160,6 +160,22 @@
     "action": "Verify all four training receipts, filtered inputs, masks, order and exposure before allowing scoring."
    },
    {
+    "id": "SM232-READOUT",
+    "title": "Check scheduling metrics",
+    "lane": "CPU",
+    "needs": [
+     "SM232-CONTROLS"
+    ],
+    "priority": 3,
+    "effective": 3,
+    "level": 2,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Cross-check the paired readout against independent synthetic outcomes, tied ranks and timed eligibility transitions before the scoring run. No model evaluation."
+   },
+   {
     "id": "IDLE-REVIEW",
     "title": "Scheduling readiness",
     "lane": "CPU",
@@ -170,8 +186,8 @@
     "effective": 3,
     "level": 2,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Assess the Thursday release constraints by model, including Big clock and rank coverage. Give the recommendation independently of training. No release."
    },
@@ -186,8 +202,8 @@
     "effective": 22,
     "level": 2,
     "minutes": 40,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build an isolated CPU selector using only shape metadata. Check all synthetic partitions, fallback choices and exact restoration. Keep the trainer unchanged."
    },
@@ -207,6 +223,38 @@
     "reason": "Waiting for prerequisites",
     "ticket": null,
     "action": "After the registered checks, score 128 held-out histories through the existing queue. One 120-minute cap."
+   },
+   {
+    "id": "FORK-126",
+    "title": "Correct fork defaults",
+    "lane": "CPU",
+    "needs": [
+     "IDLE-REVIEW"
+    ],
+    "priority": 2,
+    "effective": 2,
+    "level": 3,
+    "minutes": 30,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Show the rollback in the leader cards and individual checkpoint statuses. Verify the release links, eligibility filter and rendered page."
+   },
+   {
+    "id": "BIG-PARITY",
+    "title": "Big native replay prerequisites",
+    "lane": "CPU",
+    "needs": [
+     "IDLE-REVIEW"
+    ],
+    "priority": 5,
+    "effective": 5,
+    "level": 3,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Check public Big fixture and native runner availability against the packaged model and clock controls. Establish an executable parity fixture or identify the exact missing dependencies. No app changes."
    },
    {
     "id": "SM232-RESULT",
@@ -1074,7 +1122,7 @@
    "track": "accuracy",
    "ticket": "002663-sm232",
    "started": "13:59",
-   "elapsed": "0:11",
+   "elapsed": "0:19",
    "progress": null,
    "eta": "~15:59"
   }
