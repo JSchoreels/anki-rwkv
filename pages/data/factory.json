@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T17:58:35+01:00",
- "updated": "2026-12-17 17:58",
- "material": "b552ea46abf524a2",
+ "generated_at": "2026-12-17T18:04:13+01:00",
+ "updated": "2026-12-17 18:04",
+ "material": "5a0d5d76c466d383",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -969,12 +969,12 @@
     "effective": 2,
     "level": 9,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compile separate scheduling and live Instant roles plus Curve in the isolated Small scratch test. Verify weights and six-bit state. No production changes.",
     "ref": null,
-    "wait_for": "lane",
+    "assigned_at": "2026-12-17T17:03:12+00:00",
     "milestone": "SM230-STATE"
    },
    {
@@ -988,12 +988,13 @@
     "effective": 1,
     "level": 9,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare browser and reviewer rankings with fixed and dynamic targets, restored state and isolated clocks through ten minutes.",
     "ref": null,
     "assigned_at": "2026-12-17T16:58:26+00:00",
+    "ended_at": "2026-12-17T17:03:12+00:00",
     "milestone": "SM188-IDLE"
    },
    {
@@ -1068,11 +1069,11 @@
     "level": 10,
     "minutes": 20,
     "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "reason": "CPU already reserved",
     "ticket": null,
     "action": "Compare the two native surfaces on identical cards, targets and restored states. Report any mismatch, five and ten minute reopening, and actual cost. No release.",
     "ref": null,
-    "wait_for": "dependencies",
+    "wait_for": "lane",
     "milestone": "SM188-IDLE"
    },
    {
@@ -1407,11 +1408,10 @@
      "STATE-BUILD",
      "STATE-DECIDE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 2,
     "effective": 2,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SM232"
     ],
@@ -1488,21 +1488,22 @@
      "BIG-ENGINE",
      "BIG-DECIDE"
     ],
-    "state": "claimed",
-    "priority": 1,
-    "effective": 1,
-    "reason": "Taken by Factory Log",
+    "state": "waiting",
+    "priority": 6,
+    "effective": 6,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
     "needs": [
      "DUE-STABLE"
     ],
     "level": 2,
     "lane": "CPU",
     "ticket": null,
-    "focus": "BIG-ENGINE",
+    "focus": "BIG-DECIDE",
     "deliverables": [
      "BIG-DECIDE"
     ],
-    "completed": 10,
+    "completed": 11,
     "assigned_at": "2026-12-17T13:20:15+00:00"
    },
    {
