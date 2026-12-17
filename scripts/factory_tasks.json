@@ -259,6 +259,41 @@
       "action": "Build a synthetic trace comparator. Reject missing or duplicate cards, stale targets, mismatched clocks and rank errors even at identical counts. Test cold and restored paths."
     },
     {
+      "id": "BIG-REQUEST",
+      "title": "Prepare native replay inputs",
+      "priority": 5,
+      "lane": "CPU",
+      "needs": [
+        "BIG-BUILD",
+        "BIG-TARGETS"
+      ],
+      "minutes": 30,
+      "action": "Generate a disposable six-card request from synthetic histories only. Validate rollover, ID references and answer versus query row order, including ties and zero-gap cases. No native run."
+    },
+    {
+      "id": "BIG-OUTPUT",
+      "title": "Check Big prediction file integrity",
+      "priority": 6,
+      "lane": "CPU",
+      "needs": [
+        "BIG-REQUEST",
+        "BIG-TRACE"
+      ],
+      "minutes": 20,
+      "action": "Validate fabricated binary outputs against the registered sequence, exact dimensions, finite probabilities and matching native artifact identity. Reject missing or stale outputs."
+    },
+    {
+      "id": "BIG-THRESHOLD",
+      "title": "Resolve near-threshold target changes",
+      "priority": 6,
+      "lane": "CPU",
+      "needs": [
+        "BIG-TRACE"
+      ],
+      "minutes": 20,
+      "action": "Test the pinned target update tolerance and binary32 eligibility around 80, 82 and 85 percent. Separate provider requests from the applied grade targets in native trace expectations."
+    },
+    {
       "id": "BIG-BINARY",
       "title": "Build the isolated native harness",
       "priority": 5,
@@ -271,13 +306,27 @@
       "hold": "Requires available build dependencies, approved isolated harness scope and a free heavy CPU lane."
     },
     {
+      "id": "BIG-ADAPTER",
+      "title": "Instrument the native test surfaces",
+      "priority": 5,
+      "lane": "CPU",
+      "needs": [
+        "BIG-BINARY",
+        "BIG-TRACE",
+        "BIG-OUTPUT",
+        "BIG-THRESHOLD"
+      ],
+      "minutes": 55,
+      "action": "Capture independent row identities, effective targets and exact score bits on the browser and reviewer paths in an isolated test harness. Reject a missing or stale trace. No profile access.",
+      "hold": "Requires permission for an isolated test adapter and the matching build. No production changes."
+    },
+    {
       "id": "BIG-CONNECT",
       "title": "Connect the native test fixture",
       "priority": 5,
       "lane": "CPU",
       "needs": [
-        "BIG-BINARY",
-        "BIG-TRACE"
+        "BIG-ADAPTER"
       ],
       "minutes": 40,
       "action": "Run one fabricated cold and restored input through both native surfaces. Verify full trace coverage before the clock sweep.",
@@ -318,24 +367,57 @@
       "action": "Specify representative shapes, timing controls, peak-memory gates and a stop rule for the selector. Document the evidence needed for a counted speed round. No run."
     },
     {
+      "id": "W01-RUNNER",
+      "title": "Check Tiny timing coverage",
+      "priority": 16,
+      "lane": "CPU",
+      "needs": [
+        "W01-PROTOCOL"
+      ],
+      "minutes": 15,
+      "action": "Trace the accepted speed runner to the training path. Identify whether the measured work can exercise the Tiny carry selector and document unsupported layouts before requesting a device round. Source only."
+    },
+    {
       "id": "W01-DEVICE",
       "title": "Tiny selector device comparison",
       "priority": 22,
       "lane": "GPU",
       "needs": [
-        "W01-PROTOCOL"
+        "W01-RUNNER"
       ],
       "minutes": 30,
       "timing": true,
       "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
-      "hold": "A new counted training-speed round requires approval. CPU shape checks alone cannot prove speed."
+      "hold": "The accepted runner bypasses Tiny carry assembly. Require a reviewed matching runner with selector coverage and explicit approval for a counted speed round."
+    },
+    {
+      "id": "JAN-LINKS",
+      "title": "January split leakage controls",
+      "priority": 25,
+      "lane": "CPU",
+      "needs": [],
+      "minutes": 20,
+      "action": "Test synthetic overlap chains, including indirect links through held or unassigned groups. Detect train and test contamination missed by checking pairs alone. No donor access."
+    },
+    {
+      "id": "JAN-CAPACITY",
+      "title": "January split capacity bounds",
+      "priority": 26,
+      "lane": "CPU",
+      "needs": [
+        "JAN-LINKS"
+      ],
+      "minutes": 25,
+      "action": "Check when indivisible overlap groups and role restrictions make nominal training and test totals infeasible. Validate synthetic bounds with exhaustive small cases. Keep real eligibility sealed."
     },
     {
       "id": "SM176",
       "title": "January data feasibility",
       "priority": 30,
       "lane": "CPU",
-      "needs": [],
+      "needs": [
+        "JAN-CAPACITY"
+      ],
       "minutes": 30,
       "action": "Reassess donation-only feasibility once authorized data and counts are available.",
       "hold": "January data and permission review",

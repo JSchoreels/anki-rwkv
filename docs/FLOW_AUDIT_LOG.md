@@ -802,3 +802,10 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 6 pushed: ok (main and small-model match their remotes. Commit 20ec9d14 on origin/main changed exactly the five claimed files.)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
 - The 14:28 full scan found zero of 349304 ignored files tracked on another branch. Repeat after timed scoring.
+
+## 2026-12-17 15:51 — Factory graph follow-ups (002670-graph-plan)
+- verdict: clean on checked scope, full stray scan deferred to scoring completion
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (0 in 0.5 s) · 5 handoff: n/a (Git commit only)
+- 6 pushed: ok (main and small-model match their remotes. Commit af57d965 on origin/main changed exactly the three claimed files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
+- The 14:28 full scan found zero of 349304 ignored files tracked on another branch. Repeat after timed scoring.

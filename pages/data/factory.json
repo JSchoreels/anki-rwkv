@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T16:01:46+01:00",
- "updated": "2026-12-17 16:01",
- "material": "5cca1c0dcce11a06",
+ "generated_at": "2026-12-17T16:05:14+01:00",
+ "updated": "2026-12-17 16:05",
+ "material": "a0041e95060706cb",
  "summary": "running 002668",
  "graph": {
   "version": 1,
@@ -138,8 +138,8 @@
     "effective": 26,
     "level": 1,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check when indivisible overlap groups and role restrictions make nominal training and test totals infeasible. Validate synthetic bounds with exhaustive small cases. Keep real eligibility sealed."
    },
@@ -452,20 +452,20 @@
     "action": "Generate a disposable six-card request from synthetic histories only. Validate rollover, ID references and answer versus query row order, including ties and zero-gap cases. No native run."
    },
    {
-    "id": "W01-DEVICE",
-    "title": "Tiny selector device comparison",
-    "lane": "GPU",
+    "id": "W01-RUNNER",
+    "title": "Check Tiny timing coverage",
+    "lane": "CPU",
     "needs": [
      "W01-PROTOCOL"
     ],
-    "priority": 22,
-    "effective": 22,
+    "priority": 16,
+    "effective": 16,
     "level": 5,
-    "minutes": 30,
-    "state": "held",
-    "reason": "A new counted training-speed round requires approval. CPU shape checks alone cannot prove speed.",
+    "minutes": 15,
+    "state": "done",
+    "reason": "",
     "ticket": null,
-    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label."
+    "action": "Trace the accepted speed runner to the training path. Identify whether the measured work can exercise the Tiny carry selector and document unsupported layouts before requesting a device round. Source only."
    },
    {
     "id": "SM232-ROUTE",
@@ -517,6 +517,22 @@
     "action": "Validate fabricated binary outputs against the registered sequence, exact dimensions, finite probabilities and matching native artifact identity. Reject missing or stale outputs."
    },
    {
+    "id": "W01-DEVICE",
+    "title": "Tiny selector device comparison",
+    "lane": "GPU",
+    "needs": [
+     "W01-RUNNER"
+    ],
+    "priority": 22,
+    "effective": 22,
+    "level": 6,
+    "minutes": 30,
+    "state": "held",
+    "reason": "The accepted runner bypasses Tiny carry assembly. Require a reviewed matching runner with selector coverage and explicit approval for a counted speed round.",
+    "ticket": null,
+    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label."
+   },
+   {
     "id": "SM232-CONFIRM",
     "title": "Design independent confirmation",
     "lane": "CPU",
@@ -549,8 +565,8 @@
     "action": "Attribute a rejected or mixed result to recorded timing, discrimination, calibration or membership changes using final paired summaries. Recommend a fallback without tuning."
    },
    {
-    "id": "BIG-CONNECT",
-    "title": "Connect the native test fixture",
+    "id": "BIG-ADAPTER",
+    "title": "Instrument the native test surfaces",
     "lane": "CPU",
     "needs": [
      "BIG-BINARY",
@@ -561,6 +577,22 @@
     "priority": 5,
     "effective": 5,
     "level": 7,
+    "minutes": 55,
+    "state": "held",
+    "reason": "Requires permission for an isolated test adapter and the matching build. No production changes.",
+    "ticket": null,
+    "action": "Capture independent row identities, effective targets and exact score bits on the browser and reviewer paths in an isolated test harness. Reject a missing or stale trace. No profile access."
+   },
+   {
+    "id": "BIG-CONNECT",
+    "title": "Connect the native test fixture",
+    "lane": "CPU",
+    "needs": [
+     "BIG-ADAPTER"
+    ],
+    "priority": 5,
+    "effective": 5,
+    "level": 8,
     "minutes": 40,
     "state": "held",
     "reason": "Needs a matching test executable, working provider and trace interface, and authorization for integration.",
@@ -576,7 +608,7 @@
     ],
     "priority": 5,
     "effective": 5,
-    "level": 8,
+    "level": 9,
     "minutes": 60,
     "state": "held",
     "reason": "Only after native fixture parity and authorization for the replay. No production changes.",
@@ -585,7 +617,9 @@
    }
   ],
   "ready": [],
-  "alerts": []
+  "alerts": [
+   "review-backlog"
+  ]
  },
  "roadmap": {
   "reviewed": "2026-12-14",
@@ -1433,7 +1467,7 @@
    "track": "accuracy",
    "ticket": "002668-sm232score",
    "started": "15:16",
-   "elapsed": "0:45",
+   "elapsed": "0:48",
    "progress": null,
    "eta": "~17:16"
   }
