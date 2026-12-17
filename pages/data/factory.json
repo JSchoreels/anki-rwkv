@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-17T15:15:55+01:00",
- "updated": "2026-12-17 15:15",
- "material": "ffce1d9fac05bee5",
- "summary": "idle, finished 002663",
+ "generated_at": "2026-12-17T15:16:51+01:00",
+ "updated": "2026-12-17 15:16",
+ "material": "f18d4b2141c99283",
+ "summary": "idle",
  "graph": {
   "version": 1,
   "paused": false,
@@ -154,7 +154,7 @@
     "effective": 1,
     "level": 2,
     "minutes": 25,
-    "state": "ready",
+    "state": "done",
     "reason": "",
     "ticket": null,
     "action": "Verify all four training receipts, filtered inputs, masks, order and exposure before allowing scoring."
@@ -284,9 +284,9 @@
     "effective": 1,
     "level": 4,
     "minutes": 120,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
-    "ticket": null,
+    "state": "running",
+    "reason": "",
+    "ticket": "002668",
     "action": "After the registered checks, score 128 held-out histories through the existing queue. One 120-minute cap."
    },
    {
@@ -322,11 +322,9 @@
     "action": "Check matched outputs and report paired accuracy, calibration, ranking and due-count movement. Reassess the backlog."
    }
   ],
-  "ready": [
-   "SM232-CHECK"
-  ],
+  "ready": [],
   "alerts": [
-   "unclaimed:SM232-CHECK"
+   "review-backlog"
   ]
  },
  "roadmap": {
