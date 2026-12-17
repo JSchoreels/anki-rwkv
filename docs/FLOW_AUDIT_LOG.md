@@ -1045,3 +1045,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (15111331 names lineage.py, queue log and receipt) · 6 pushed: ok (main aligned with origin/main, no separate track, preceding scan found zero branch copies)
 - 7 docs: n/a · 8 no waiting agent: ok (detached WMI, redirected stdout) · 9 outside work: ok (cpu-heavy held alongside untimed Tiny training)
 - Script hash matched the receipt. All four arms shared both pass order hashes and rejected 47 faults each across two synthetic 22,006-update streams. Real optimizer use remains unverified.
+
+## 2026-12-17 19:33 — Mobile model wrapping and lineage evidence (002712-models-wrap)
+- verdict: clean
+- 1 lane: ok (Git only) · 2 quiet: n/a · 3 expected: ok (1.1 s of 1 min) · 4 exit: ok (0)
+- 5 handoff: n/a · 6 pushed: ok (main and origin/main contain mobile graph fix (7ae5024b), zero branch copies among 382,172 ignored files)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- All six committed paths match the queue command. git show --check passed.

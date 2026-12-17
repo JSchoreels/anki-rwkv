@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T19:31:36+01:00",
- "updated": "2026-12-17 19:31",
- "material": "24cd3a556352e74d",
+ "generated_at": "2026-12-17T19:36:20+01:00",
+ "updated": "2026-12-17 19:36",
+ "material": "f6d66060b550e9db",
  "summary": "running 002701",
  "graph": {
   "version": 1,
@@ -167,13 +167,14 @@
     "effective": 14,
     "level": 0,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check the saved K=0 reference contract against the required K=0.2 screen using existing source, manifests and aggregate evidence only. Identify whether event keys, grade totals and calibration are recoverable without a new control. No predictions or scoring.",
     "ref": "SM233-REFERENCE",
     "path_minutes": 25,
     "assigned_at": "2026-12-17T18:31:16+00:00",
+    "ended_at": "2026-12-17T18:34:19+00:00",
     "milestone": "SM233-REFERENCE"
    },
    {
@@ -212,6 +213,24 @@
     "wait_for": "lane",
     "path_minutes": 25,
     "milestone": "SM235-PAIR"
+   },
+   {
+    "id": "SM234-PRECISION",
+    "title": "Small live precision compatibility",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 18,
+    "effective": 18,
+    "level": 0,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Decide which historical Small formats and query conventions match the frozen live public screen. Document conflicts between reference and deployed precision without evaluation or selecting a new condition.",
+    "ref": "SM234-PRECISION",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "SM234-PRECISION"
    },
    {
     "id": "SM233-EXTRA",
@@ -462,14 +481,35 @@
     "effective": 15,
     "level": 1,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Resolve the missing calibration requirement from prior public Instant protocols and source. Document the metric, population and threshold or the exact unresolved decision. No new threshold, scoring or predictions.",
     "ref": "LIVE-CALIBRATION",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-17T18:34:19+00:00",
+    "ended_at": "2026-12-17T18:35:32+00:00",
     "milestone": "LIVE-CALIBRATION"
+   },
+   {
+    "id": "SM233-ALIGN",
+    "title": "Tiny reference event alignment",
+    "lane": "CPU",
+    "needs": [
+     "SM233-REFERENCE"
+    ],
+    "priority": 14,
+    "effective": 14,
+    "level": 1,
+    "minutes": 25,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Determine whether the historical event selector can bind grades without using predictions as labels. Test reordered and missing keys, changed passing grades and duplicate review indices on invented benchmark streams only. No scoring.",
+    "ref": "SM233-ALIGN",
+    "path_minutes": 25,
+    "assigned_at": "2026-12-17T18:35:32+00:00",
+    "milestone": "SM233-ALIGN"
    },
    {
     "id": "TIME-WORKERS",
@@ -2056,10 +2096,10 @@
     "members": [
      "SM233-REFERENCE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 14,
     "effective": 14,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -2068,8 +2108,10 @@
     "deliverables": [
      "SM233-REFERENCE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T18:31:16+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:31:16+00:00",
+    "ended_at": "2026-12-17T18:34:19+00:00",
+    "outcome": "Historical T24 dumps contain binary event keys. They cannot establish four-grade alignment or reference-precision membership."
    },
    {
     "id": "TIME-PEAK",
@@ -2125,6 +2167,36 @@
     "focus": "SM235-PAIR",
     "deliverables": [
      "SM235-PAIR"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SM234-PRECISION",
+    "title": "Small live precision compatibility",
+    "action": "Decide which historical Small formats and query conventions match the frozen live public screen. Document conflicts between reference and deployed precision without evaluation or selecting a new condition.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Small live grade weighting (SM234)",
+     "Live Small (SM205)"
+    ],
+    "members": [
+     "SM234-PRECISION"
+    ],
+    "state": "waiting",
+    "priority": 18,
+    "effective": 18,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM234-PRECISION",
+    "deliverables": [
+     "SM234-PRECISION"
     ],
     "completed": 0
    },
@@ -2375,11 +2447,10 @@
     "members": [
      "LIVE-CALIBRATION"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 15,
     "effective": 15,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "LIVE-CONTRAST"
     ],
@@ -2390,7 +2461,41 @@
     "deliverables": [
      "LIVE-CALIBRATION"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:34:19+00:00",
+    "ended_at": "2026-12-17T18:35:32+00:00",
+    "outcome": "A 0.005 tolerance for absolute bias and ten-bin error was documented for answer-boundary scheduling. Its applicability to live full-pass comparisons remains unresolved."
+   },
+   {
+    "id": "SM233-ALIGN",
+    "title": "Tiny reference event alignment",
+    "action": "Determine whether the historical event selector can bind grades without using predictions as labels. Test reordered and missing keys, changed passing grades and duplicate review indices on invented benchmark streams only. No scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny grade retention (SM233)"
+    ],
+    "members": [
+     "SM233-ALIGN"
+    ],
+    "state": "claimed",
+    "priority": 14,
+    "effective": 14,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SM233-REFERENCE"
+    ],
+    "level": 1,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM233-ALIGN",
+    "deliverables": [
+     "SM233-ALIGN"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-17T18:35:32+00:00"
    },
    {
     "id": "TIME-WORKERS",
@@ -3579,7 +3684,7 @@
    "track": "accuracy",
    "ticket": "002701-sm233",
    "started": "18:58",
-   "elapsed": "0:33",
+   "elapsed": "0:38",
    "progress": null,
    "eta": "~19:43"
   }
