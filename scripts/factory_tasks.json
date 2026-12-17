@@ -129,6 +129,40 @@
       "action": "Build an isolated CPU selector using only shape metadata. Check all synthetic partitions, fallback choices and exact restoration. Keep the trainer unchanged."
     },
     {
+      "id": "FORK-126",
+      "title": "Correct fork defaults",
+      "priority": 2,
+      "lane": "CPU",
+      "needs": [
+        "IDLE-REVIEW"
+      ],
+      "minutes": 30,
+      "action": "Show the rollback in the leader cards and individual checkpoint statuses. Verify the release links, eligibility filter and rendered page."
+    },
+    {
+      "id": "SM232-READOUT",
+      "title": "Check scheduling metrics",
+      "priority": 3,
+      "lane": "CPU",
+      "needs": [
+        "SM232-CONTROLS"
+      ],
+      "minutes": 25,
+      "ref": "SM232",
+      "action": "Cross-check the paired readout against independent synthetic outcomes, tied ranks and timed eligibility transitions before the scoring run. No model evaluation."
+    },
+    {
+      "id": "BIG-PARITY",
+      "title": "Big native replay prerequisites",
+      "priority": 5,
+      "lane": "CPU",
+      "needs": [
+        "IDLE-REVIEW"
+      ],
+      "minutes": 35,
+      "action": "Check public Big fixture and native runner availability against the packaged model and clock controls. Establish an executable parity fixture or identify the exact missing dependencies. No app changes."
+    },
+    {
       "id": "SM176",
       "title": "January data feasibility",
       "priority": 30,

@@ -202,6 +202,21 @@ test('each leader has verified fork status outside the scoring details', () => {
   assert.match(html, /earlier Anki defaults/);
 });
 
+test('build 126 separates bundled leaders from the active rollback', () => {
+  const html = render(overview);
+  assert.doesNotMatch(html, /releases\/tag\/[^"]*build\.125|Default<\/span> since/);
+  for (const active of ['Legacy Big + SM99', 'SM118 + SM113', 'SM130th + SM130io']) assert.ok(html.includes(active));
+  for (const pair of snapshot.leaders.rows) {
+    const status = forkStatus(pair, snapshot.leaders.tinyWeights[1]);
+    assert.equal(status.state, 'reverted');
+    assert.match(staticPage(ForkStatus, { status }), /Bundled .*Reverted in .*build\.126/);
+  }
+  const statuses = snapshot.leaders.ranking.map(checkpointStatus);
+  assert.equal(statuses.filter(s => s.state === 'reverted').length, 6);
+  assert.equal(statuses.filter(s => s.state === 'pending').length, 6);
+  assert.equal(statuses.filter(s => s.state === 'released' && !s.defaultSince).length, 5);
+});
+
 test('release labels require both exact model IDs and the Tiny blend', () => {
   for (const pair of snapshot.leaders.rows) {
     for (const i of [0, 1]) {
@@ -217,8 +232,8 @@ test('release labels require both exact model IDs and the Tiny blend', () => {
   const included = show({ state: 'released', included: 124 });
   assert.match(included, /Included in .*anki\/releases\/tag\/26\.11b1%2Bfsrs7\.build\.124/);
   assert.doesNotMatch(included, /Default/);
-  const activated = show({ state: 'released', included: 124, defaultSince: 125 });
-  assert.match(activated, /Default.*since .*anki\/releases\/tag\/26\.11b1%2Bfsrs7\.build\.125/);
+  const activated = show({ state: 'released', included: 124, defaultSince: 126 });
+  assert.match(activated, /Default.*since .*anki\/releases\/tag\/26\.11b1%2Bfsrs7\.build\.126/);
 });
 
 test('individual release evidence covers every leaderboard row by trial, size and trained heads', () => {
@@ -238,7 +253,8 @@ test('individual release evidence covers every leaderboard row by trial, size an
   // The Small two-head shipped one build before the pair on the leader card.
   const twoHead = checkpointStatus({ id: 'SM195', size: 'Small', curve: .3 });
   assert.equal(twoHead.included, 124);
-  assert.equal(twoHead.defaultSince, 125);
+  assert.equal(twoHead.state, 'reverted');
+  assert.equal(twoHead.revertedIn, 126);
 });
 
 test('every interactive URL has one source and one site menu entry', () => {

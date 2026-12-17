@@ -769,3 +769,9 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a (plan and Git claim detached immediately without a command)
 - 6 pushed: ok (main and track match their remotes, Causal Small registration (ec4e62b4) pushed, 349272 ignored files scanned and zero tracked on another branch)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
+
+## 2026-12-17 14:16 — Factory dependency graph claim (002665-factory-graph)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a (Git claim detached immediately without a command)
+- 6 pushed: ok (main matches origin/main, which contains the dependency scheduler and dashboard commit (c3ccc02f). Of 349289 ignored files, zero were tracked on another local branch.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
