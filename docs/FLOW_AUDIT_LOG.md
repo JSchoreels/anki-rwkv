@@ -872,3 +872,17 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (0 in 0.9 s) · 5 handoff: n/a
 - 6 pushed: ok (main and origin/main contain d228051f covering exactly the seven claimed paths. No branch copies among 350,446 ignored files.)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (Git only)
+## 2026-12-17 17:37 — Cold scheduling inputs and delayed labels (002681-head-cold)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (0 in 0.9 s) · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main contain fa54aa87 covering exactly the seven claimed paths. No branch copies among 353,369 ignored files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (Git only)
+
+## 2026-12-17 17:52 — Unified graph (002683-factory-graph-ux) and isolated Big build (002682-big-binary)
+- verdict: 1 violation
+- 1 lane: ok (CPU compilation only) · 2 quiet: n/a · 3 expected: ok (15 min estimated, 209.6 s actual) · 4 exit: ok (0). Items 1–5 and 7–9 are n/a for the Git claim detached without a command.
+- 5 handoff: VIOLATION. Only the local operator handoff identifies the Big build ticket and outputs. Add a committed build handoff covering the launcher and receipt.
+- 6 pushed: ok (main matches origin/main at e61d4923 covering 13 graph files. No branch copies among 364,488 ignored files. Both tasks used main.)
+- 7 docs: n/a · 8 no waiting agent: ok (detached launcher, stdout redirected) · 9 outside work: ok (cpu-heavy claim, no timing overlap)
+- The offline build receipt pins 98489228f and records --no-run. No tests executed.
+- Follow-up. Added the missing tracked [build reference](native-scheduling/HANDOFF.md) with the verified baseline receipt and separate adapter build. The original timing of the omission remains recorded.

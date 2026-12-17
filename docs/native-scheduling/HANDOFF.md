@@ -1,0 +1,18 @@
+# Isolated scheduling checks for build 126
+
+Scope follows [the synthetic authorization (D-1217-06)](../decisions/DECISIONS-full.md#d-1217-06---test-big-and-small-in-isolated-scratch-you). Only invented inputs are permitted. Test copies use the locked offline toolchain and separate build targets. Never modify or run the baseline. No production, collection, donor, training or release work.
+
+## Receipts
+
+All paths below are relative to the private scratch root recorded in the operator handoff. The labels identify artifacts without disclosing machine paths. The queue is authoritative. Check for an existing ticket before any transition.
+
+- **Big baseline (002682-big-binary)** ran the build-only launcher `big-binary.py` under the heavy CPU claim. Check `queue.log`, `queue.err`, `b/start.json`, `b/cargo.log`, `b/messages.jsonl` and `b/report.json`. The unmodified Big test executable compiled offline in 189 seconds. All 2,918 copied blobs matched, the descriptor matched and the Small feature was absent. The executable was never invoked. The initial local handoff was missing from the tracked record. This entry corrects that omission.
+- **Big synthetic adapter (002684-big1)** runs the isolated compile launcher `big1.py` under the heavy CPU claim. Check `big1-queue.log`, `big1-queue.err`, `big1/start.json`, `big1/cargo.log`, `big1/messages.jsonl` and `big1/report.json`. Require a clean exit and unchanged baseline digest, descriptor and model identity before testing. Verify the copied adapter hash and no Small feature. No test execution as part of compilation.
+
+## Gated continuation
+
+The operator runs the synthetic test runbook one step at a time. Each step uses its own CPU claim and writes the actual ticket in `<step>-queue.log`. Check the corresponding `<step>-queue.err` and `<step>/report.json`. For compilation retain `<step>/cargo.log` and `<step>/messages.jsonl`. For synthetic executions retain `<step>/trace.json` and `<step>/test.log`. Stop on any failed check. Record the first mismatch before changing code. Do not retry an identical step.
+
+1. For Big Instant (SM188), check matching explicit and resident native state routes, exact candidate identities, targets and restored scores on a fixed synthetic prefix. Only after this check compare the three clock modes through ten minutes. Separate these backend paths from full desktop integration.
+2. For Small, preserve independent prior Instant (SM113), current Instant (SM205) and Curve state. Check updates, restoration and missing pre-query states against controls. Keep the synthetic result distinct from training parity and prediction accuracy.
+3. Record only aggregates publicly. Preserve the existing release hold and use the standard event workflow.

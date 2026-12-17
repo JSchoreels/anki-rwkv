@@ -5,11 +5,13 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-17
 
+- **You** - [Test Big and Small in isolated scratch (D-1217-06)](DECISIONS-full.md#d-1217-06---test-big-and-small-in-isolated-scratch-you). Synthetic test adapters and execution approved. Preserve the unmodified baseline, production and data boundaries.
+
 - **Agent** - [Prioritize work inside training updates (D-1217-05)](DECISIONS-full.md#d-1217-05---prioritize-work-inside-training-updates-agent). The saved training timeline (SM232-TIME) caps the benefit of eliminating gaps at 1.17% for Small and 1.81% for Tiny. Keep existing Tiny kernels pending long-sequence parity. No new timing round.
 
 - **Agent** - [Keep scheduling on the rollback (D-1217-04)](DECISIONS-full.md#d-1217-04---keep-scheduling-on-the-rollback-agent). Causal Small (SM232) missed the prospective accuracy target. Keep the live gain as research evidence. Synthetic cold states and delayed labels passed after a first-answer fix. Hold native changes, confirmation and new training.
 
-- **You** - [Test past-only session inputs and stable due counts (D-1217-03)](DECISIONS-full.md#d-1217-03---test-past-only-session-inputs-and-stable-due-counts-you). Start Causal Small (SM232) with four matched arms. Continue eligible work within the same wake.
+- **You** - [Test past-only session inputs and stable due counts (D-1217-03)](DECISIONS-full.md#d-1217-03---test-past-only-session-inputs-and-stable-due-counts-you). Start Causal Small (SM232) with four matched arms. Continue eligible work within the same wake. Source and compiler recovered for the isolated Big build (BIG-BINARY). Compilation only.
 
 - **Agent** - [Keep live Small and hold scheduling (D-1217-02)](DECISIONS-full.md#d-1217-02---keep-live-small-and-hold-scheduling-agent). Current Small won at question time but failed at the last answer. Require separate native checks for Big.
 
