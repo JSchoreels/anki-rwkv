@@ -122,6 +122,37 @@ def state_values(state):
             "sm179_st_relearn": (s == 3).astype(np.int64), "sm179_st_other": (s >= 4).astype(np.int64)}
 
 
+def causal_columns(show, duration, rating, arm):
+    """Match the historical scaler and leave the first linear projection at width 98."""
+    if arm not in ("past","none","six","nogap"):
+        raise ValueError("unknown causal comparison arm")
+    n = len(show)
+    if not n or arm == "none":
+        return {key: np.zeros(n) for key in SESSION}
+    if arm == "past":
+        # Complete events only. Even the session reset uses two previous answers.
+        a = np.asarray(show, np.int64)[:-1] + np.asarray(duration, np.int64)[:-1]
+        a = np.maximum.accumulate(a)
+        k = np.arange(len(a))
+        delta = np.diff(a, prepend=a[:1]) / 1000.
+        first = np.maximum.accumulate(np.where(delta >= SESSION_GAP_SECONDS, k, 0))
+        length = k - first + 1
+        m = np.minimum(length, AGAIN_WINDOW)
+        c = np.r_[0, np.cumsum(np.asarray(rating)[:-1] == 1)]
+        def count(ms):
+            return k + 1 - np.searchsorted(a, a - ms, side="left")
+        raw = [np.log1p(v) for v in (delta, count(600000), count(3600000),
+                                     (a-a[first])/60000., length)]
+        raw.append((c[k+1]-c[k+1-m])/m)
+        values = {key: np.r_[0., v] for key,v in zip(SESSION,raw,strict=True)}
+    else:
+        values = session_values(show, duration, rating)
+    result = {key: (values[key]-SCALE[key][0])/SCALE[key][1] for key in SESSION}
+    if arm == "nogap":
+        result[SESSION[0]] = np.zeros(n)
+    return result
+
+
 def add_columns(df, data_path, user_id):
     """The mode's columns on get_rwkv_data's frame (one row per revlog row, review_th = row + 1)."""
     if not COLUMNS:
@@ -133,12 +164,9 @@ def add_columns(df, data_path, user_id):
         show, duration = _time_frame(data_path, user_id)
         if len(show) != len(df) or not (duration == df["duration"].to_numpy()).all():
             raise ValueError(f"SM179: user {user_id}: frame and time export differ")
-        values = session_values(show, duration, df["rating"].to_numpy())
-        for name in SESSION:
-            mean, std = SCALE[name]
-            if mean is None:
-                raise RuntimeError("SM179: session scale constants are not set")
-            df[name] = (values[name] - mean) / std
+        arm = os.environ.get("SM232_ARM", "six")
+        for name, value in causal_columns(show, duration, df["rating"].to_numpy(), arm).items():
+            df[name] = value
     else:
         for name, value in state_values(df["state"].to_numpy()).items():
             df[name] = value
