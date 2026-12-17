@@ -349,12 +349,23 @@
       "action": "Trace the accepted speed runner to the training path. Identify whether the measured work can exercise the Tiny carry selector and document unsupported layouts before requesting a device round. Source only."
     },
     {
+      "id": "W01-OBSERVED",
+      "title": "Corrected Tiny coverage",
+      "priority": 14,
+      "lane": "GPU",
+      "needs": [
+        "W01-PATH"
+      ],
+      "minutes": 9,
+      "action": "Use the repaired observer once on the same two Tiny training prefixes. Match all 25 updates and the final digest. Require 22 compact calls, three fallbacks and no allocation retries. Preserve the first failure and the original combined ten-minute cap."
+    },
+    {
       "id": "W01-DEVICE",
       "title": "Tiny selector device comparison",
       "priority": 22,
       "lane": "GPU",
       "needs": [
-        "W01-ELIGIBLE"
+        "W01-OBSERVED"
       ],
       "minutes": 30,
       "timing": true,
@@ -557,12 +568,12 @@
       "id": "W01-ELIGIBLE",
       "title": "Qualify a matched Tiny runner",
       "priority": 14,
-      "lane": "CPU",
+      "lane": "GPU",
       "needs": [
         "W01-PATH"
       ],
-      "minutes": 35,
-      "action": "Require a reviewed runner, exact unchanged reference, real untimed branch receipts and identical exposure. Stop on a missing fallback or unequal updates.",
+      "minutes": 10,
+      "action": "Run the approved untimed Tiny coverage once on seven filtered public training histories. Match 25 updates per arm. Require 22 compact calls and three fallbacks. Stop on mismatch or at ten minutes. No speed round.",
       "factory_work": [
         {
           "id": "W01-MATCH",
@@ -576,9 +587,7 @@
           "minutes": 45,
           "action": "Freeze both launcher paths against the pinned Tiny timing source in isolated scratch. Instrument training entry, selection and fallback. Review matched inputs, unchanged reference and rejection of missing or unequal outputs using synthetic CPU fixtures only. No real histories, GPU or timing run."
         }
-      ],
-      "hold": "Real untimed coverage requires a reviewed runner and authorization.",
-      "user_action": "Approve untimed Tiny coverage on public training inputs after the paired launcher passes review."
+      ]
     },
     {
       "id": "W01-DECIDE",

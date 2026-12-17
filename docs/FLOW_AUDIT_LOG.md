@@ -941,3 +941,20 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 6 pushed: ok (main matches origin/main and contains af64e6ec, no branch copies among 382,070 ignored files)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
 - Git-only reservation recorded as detached at 18:14:23 Brussels with no command. The 13-file graph commit passed git show --check.
+
+## 2026-12-17 18:22 — Factory receipts (002694-factory-receipts)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (0 in 0.4 s) · 5 handoff: n/a (Git commit only)
+- 6 pushed: ok (main matches origin/main at 91b49399, zero branch copies among 382,082 ignored files)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (no compute job)
+- The commit matched all seven claimed paths and passed git show --check.
+
+## 2026-12-17 18:41 — Untimed Tiny coverage (002695-w01coverage)
+- verdict: 2 violations
+- 1 lane: ok (untimed coverage only) · 2 quiet: n/a · 3 expected: ok (25.9 s of 5 min)
+- 4 exit: VIOLATION (1). The reference observer rejected update 1 on pinned loss. STOP recorded, no candidate arm, no retry or speed result.
+- 5 handoff: VIOLATION (ticket and outputs in local handoff only, no committed ticket or launcher handoff)
+- 6 pushed: ok (main and SM228 match remotes, zero branch copies among 382,091 ignored files)
+- 7 docs: n/a · 8 no waiting agent: ok (detached WMI launcher, noninteractive stdout) · 9 outside work: ok (GPU, training-source and heavy CPU held)
+
+Operator follow-up for Untimed Tiny coverage (002695). The [committed handoff](tiny-coverage/HANDOFF.md) corrects the missing record. The original trace handler counted the same update repeatedly. CPU reproduction caught the false mismatch before the first write and verified a single callback per update after correction. The failed ticket stays in history.

@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1217-08 - Maintain a day of eligible GPU work (You)
+
+Jonathan requested a 24-hour reserve of eligible GPU work, automatic dispatch within existing approvals and an independent local watchdog. Count only eligible unstarted work toward the reserve. Preserve the single queue, explicit stops, budgets, data and quality gates. Check for an existing claim and completion before starting anything. The policy is approved. Implementation and activation require a coordinated handoff to prevent duplicate dispatch. Reverse by disabling automatic dispatch and watchdog recovery while preserving receipts and the live queue.
+
+Jonathan also approved one **untimed Tiny coverage check (W01-ELIGIBLE)**. Compare the unchanged carry implementation with the frozen selector on the same seven filtered public training histories as the mixed first pass of Filtered Tiny (SM226), using the prefix from Full Tiny update timing (SM228). Each arm gets 25 updates, 690,115 presentations and 642,510 Instant labels. Match masks, batches, seeds, initialization, optimizer, gradients and weights. Require 22 compact calls and three fallbacks on the candidate. Estimate 2–5 GPU minutes with a ten-minute combined cap. Stop on mismatch. No training beyond the prefix, validation, donor data, model reuse or release. A counted Tiny speed round (W01-DEVICE) remains a separate decision.
+
+**Coverage correction.** The first reference stopped after 25.9 seconds because the observer counted one update multiple times. A CPU reproduction ruled out a measured loss difference. The [corrected check (W01-OBSERVED)](../tiny-coverage/HANDOFF.md) uses the remaining budget once, with identical thresholds. Preserve the failed receipt and stop on any further error.
+
 ### D-1217-07 - Classify factory prerequisites (You)
 
 Jonathan requested automatic creation of internal prerequisites at every existing audit. [Graph prerequisites (af64e6ec)](../FACTORY_GRAPH.md) uses public `factory_work` with a verifiable CPU action, or an ordered array with distinct stable IDs. A runtime block keeps `--detail` private and accepts public `--factory-work` JSON. Reserve Blocked for an external owner and restart condition (`--owner`, `--resume-when`). Use On hold for an actionable decision (`--user-action`) once previous steps finish. Pending prerequisites wait. Repeated audits reuse existing work.

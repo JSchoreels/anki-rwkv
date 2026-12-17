@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-17
 
+- **You** - [Maintain a day of eligible GPU work (D-1217-08)](DECISIONS-full.md#d-1217-08---maintain-a-day-of-eligible-gpu-work-you). Keep 24 hours ready, dispatch approved work automatically and add an independent local watchdog. Approve one untimed Tiny coverage check (W01-ELIGIBLE).
+
 - **You** - [Classify factory prerequisites (D-1217-07)](DECISIONS-full.md#d-1217-07---classify-factory-prerequisites-you). Create work the factory can do at each audit. Reserve Blocked for outside dependencies and On hold for a decision you can make now.
 
 - **You** - [Test Big and Small in isolated scratch (D-1217-06)](DECISIONS-full.md#d-1217-06---test-big-and-small-in-isolated-scratch-you). Synthetic test adapters and execution approved. Preserve the unmodified baseline, production and data boundaries.
