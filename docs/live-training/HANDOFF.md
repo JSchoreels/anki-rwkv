@@ -12,6 +12,12 @@ Each private packet is in the operator directory under `approved/<ID>/`. The dis
 
 For each two-pass arm read `artifacts/small-model/<lowercase-ID>-p1/` and the matching `-p2/`. Compare `protocol.json`, `decay.json`, and the files `result.json`, `updates.jsonl`, `master.pth` and `optimizer.pth` under `expertium/E89-F65e-F77a/`. Require 22,006 updates and 579,585,986 presentations per pass. Check both digests before continuing from the first pass. Do not treat training completion as an accuracy result.
 
+## Archived order reference (LIVE-ORDER)
+
+On December 17 both archived Filtered Tiny (SM226) arms matched the public training schedule across 88,024 update records. Each pass had 8,000 histories, 22,006 updates, 579,585,986 presentations and 503,568,522 Instant labels. Both archives agreed on the seven order fields in the launcher. Independent checks reconstructed the second shuffle, chunk starts and lengths, seeds and continuous learning rates.
+
+Before accepting each finished arm, recompute each pass order from its update log and compare with both the frozen local reference and the launcher receipt. Stop on a changed reference or mismatch. Agreement only covers the logged fields. Verify checkpoint and optimizer continuity separately. Label counts cannot establish mask identity.
+
 ## Tiny grade retention review · December 17
 
 Tiny grade retention (SM233-EXTRA, 002701-sm233) completed in 46m57s. The automatic dispatcher started the Small full-grade control (SM234-STOCK, 002717-sm234) at 19:45 Brussels. The GPU and training-source reservation, launch pins, start, admission, execution and input receipts match the Small packet. Read its pass-one and pass-two artifacts using the paths above. Estimate 674 GPU minutes with an 840-minute cap. Preserve ordinary automatic dispatch and separate score admission.

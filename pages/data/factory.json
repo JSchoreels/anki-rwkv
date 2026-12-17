@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T20:02:58+01:00",
- "updated": "2026-12-17 20:02",
- "material": "1e5d3c81476b9cc4",
+ "generated_at": "2026-12-17T20:04:04+01:00",
+ "updated": "2026-12-17 20:04",
+ "material": "334b4b2975e8ae31",
  "summary": "running 002717",
  "graph": {
   "version": 1,
@@ -563,14 +563,15 @@
     "effective": 23,
     "level": 1,
     "minutes": 20,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Freeze both pass digests from the archived filtered Tiny training logs. Require the stock and mixed orders to agree with the protocol, schedule and each other. Save a reference for later receipt checks without accessing active outputs or scoring.",
     "ref": "LIVE-ORDER",
     "path_minutes": 20,
     "assigned_at": "2026-12-17T19:02:31+00:00",
-    "milestone": "LIVE-ORDER"
+    "ended_at": "2026-12-17T19:03:28+00:00",
+    "milestone": "LIVE-LINEAGE"
    },
    {
     "id": "SM233-ALIGN",
@@ -1939,15 +1940,10 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "LIVE-ORDER",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -2183,7 +2179,7 @@
    {
     "id": "LIVE-LINEAGE",
     "title": "Two-pass checkpoint verification",
-    "action": "Build an independent receipt checker on invented two-pass records. Reject swapped arms, stale optimizer or master hashes, missing updates and mismatched pass offsets before full-pass score review. No access to active outputs or change to launchers.",
+    "action": "Build an independent receipt checker on invented two-pass records and freeze the archived training order for both passes. Reject swapped arms, stale optimizer or master hashes, missing updates and mismatched pass offsets before full-pass score review. No access to active outputs or change to launchers.",
     "goal": "Accuracy",
     "sizes": [
      "Small",
@@ -2194,24 +2190,25 @@
      "Tiny lower grade weight (SM235)"
     ],
     "members": [
-     "LIVE-LINEAGE"
+     "LIVE-LINEAGE",
+     "LIVE-ORDER"
     ],
     "state": "done",
-    "priority": 13,
-    "effective": 13,
+    "priority": 23,
+    "effective": 23,
     "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
     "ticket": null,
-    "focus": "LIVE-LINEAGE",
+    "focus": "LIVE-ORDER",
     "deliverables": [
-     "LIVE-LINEAGE"
+     "LIVE-ORDER"
     ],
-    "completed": 1,
+    "completed": 2,
     "assigned_at": "2026-12-17T18:26:21+00:00",
-    "ended_at": "2026-12-17T18:31:16+00:00",
-    "outcome": "Four synthetic two-pass arms matched, rejecting 188 injected receipt and update errors. Live checkpoints still need independent verification."
+    "ended_at": "2026-12-17T19:03:28+00:00",
+    "outcome": "Four synthetic two-pass arms matched, rejecting 188 injected receipt and update errors. Both archived Tiny arms matched the schedule across 88,024 updates. Live checkpoints still need independent verification."
    },
    {
     "id": "SM233-REFERENCE",
@@ -2700,40 +2697,6 @@
     "assigned_at": "2026-12-17T18:55:14+00:00",
     "ended_at": "2026-12-17T18:56:20+00:00",
     "outcome": "Old and incoming state coexist through decoding. Two sibling cards and one shared note reached 6,588 packed bytes in the example. Process memory remains unmeasured."
-   },
-   {
-    "id": "LIVE-ORDER",
-    "title": "Full-pass training order reference",
-    "action": "Freeze both pass digests from the archived filtered Tiny training logs. Require the stock and mixed orders to agree with the protocol, schedule and each other. Save a reference for later receipt checks without accessing active outputs or scoring.",
-    "goal": "Accuracy",
-    "sizes": [
-     "Small",
-     "Tiny"
-    ],
-    "models": [
-     "Small live grade weighting (SM234)",
-     "Tiny lower grade weight (SM235)",
-     "Filtered Tiny (SM226)"
-    ],
-    "members": [
-     "LIVE-ORDER"
-    ],
-    "state": "claimed",
-    "priority": 23,
-    "effective": 23,
-    "reason": "Taken by Factory Log",
-    "needs": [
-     "LIVE-LINEAGE"
-    ],
-    "level": 1,
-    "lane": "CPU",
-    "ticket": null,
-    "focus": "LIVE-ORDER",
-    "deliverables": [
-     "LIVE-ORDER"
-    ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T19:02:31+00:00"
    },
    {
     "id": "SM233-ALIGN",
@@ -4021,7 +3984,7 @@
    "track": "accuracy",
    "ticket": "002717-sm234",
    "started": "19:45",
-   "elapsed": "0:17",
+   "elapsed": "0:18",
    "progress": null,
    "eta": "~06:59"
   }
