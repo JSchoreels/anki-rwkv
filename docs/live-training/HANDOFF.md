@@ -18,6 +18,8 @@ On December 17 both archived Filtered Tiny (SM226) arms matched the public train
 
 Before accepting each finished arm, recompute each pass order from its update log and compare with both the frozen local reference and the launcher receipt. Stop on a changed reference or mismatch. Agreement only covers the logged fields. Verify checkpoint and optimizer continuity separately. Label counts cannot establish mask identity.
 
+Use the template update counter when checking continuation. Small starts at 772,730 and should finish its passes at 794,736 and 816,742. Tiny starts at 905,198 and should finish at 927,204 and 949,210. The per-pass log numbers steps from one. The archived Tiny run confirms these conventions. The local receipt reader requires a unique successful queue exit before opening training outputs. It accepted four temporary packet layouts and rejected 96 injected faults including offset resets. Actual outputs still require review.
+
 ## Tiny grade retention review · December 17
 
 Tiny grade retention (SM233-EXTRA, 002701-sm233) completed in 46m57s. The automatic dispatcher started the Small full-grade control (SM234-STOCK, 002717-sm234) at 19:45 Brussels. The GPU and training-source reservation, launch pins, start, admission, execution and input receipts match the Small packet. Read its pass-one and pass-two artifacts using the paths above. Estimate 674 GPU minutes with an 840-minute cap. Preserve ordinary automatic dispatch and separate score admission.
