@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T18:13:19+01:00",
- "updated": "2026-12-17 18:13",
- "material": "df13fbf2605e7e16",
+ "generated_at": "2026-12-17T18:19:45+01:00",
+ "updated": "2026-12-17 18:19",
+ "material": "e2f94f883acb2c5e",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -1039,12 +1039,14 @@
     "effective": 14,
     "level": 9,
     "minutes": 45,
-    "state": "ready",
+    "state": "done",
     "reason": "",
     "ticket": null,
     "action": "Freeze both launcher paths against the pinned Tiny timing source in isolated scratch. Instrument training entry, selection and fallback. Review matched inputs, unchanged reference and rejection of missing or unequal outputs using synthetic CPU fixtures only. No real histories, GPU or timing run.",
     "ref": null,
     "prepares": "W01-ELIGIBLE",
+    "assigned_at": "2026-12-17T17:13:36+00:00",
+    "ended_at": "2026-12-17T17:17:56+00:00",
     "milestone": "W01"
    },
    {
@@ -1120,12 +1122,14 @@
     "effective": 14,
     "level": 10,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "held",
+    "reason": "Real untimed coverage requires a reviewed runner and authorization.",
     "ticket": null,
     "action": "Require a reviewed runner, exact unchanged reference, real untimed branch receipts and identical exposure. Stop on a missing fallback or unequal updates.",
     "ref": null,
-    "wait_for": "dependencies",
+    "user_action": "Approve untimed Tiny coverage on public training inputs after the paired launcher passes review.",
+    "owner": "Jonathan",
+    "resume_when": "Approve untimed Tiny coverage on public training inputs after the paired launcher passes review.",
     "milestone": "W01"
    },
    {
@@ -1186,6 +1190,9 @@
     "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
     "ref": null,
     "wait_for": "dependencies",
+    "blocked_by": [
+     "W01-ELIGIBLE"
+    ],
     "milestone": "W01"
    },
    {
@@ -1225,14 +1232,15 @@
     "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs.",
     "ref": null,
     "wait_for": "dependencies",
+    "blocked_by": [
+     "W01-ELIGIBLE"
+    ],
     "milestone": "W01"
    }
   ],
-  "ready": [
-   "W01-LAUNCHER"
-  ],
+  "ready": [],
   "alerts": [
-   "unclaimed:W01-LAUNCHER"
+   "review-backlog"
   ],
   "reviews": [],
   "milestones": [
@@ -1294,19 +1302,22 @@
      "W01-MATCH",
      "W01-LAUNCHER"
     ],
-    "state": "ready",
+    "state": "held",
     "priority": 14,
     "effective": 14,
-    "reason": "",
+    "reason": "Real untimed coverage requires a reviewed runner and authorization.",
+    "user_action": "Approve untimed Tiny coverage on public training inputs after the paired launcher passes review.",
+    "owner": "Jonathan",
+    "resume_when": "Approve untimed Tiny coverage on public training inputs after the paired launcher passes review.",
     "needs": [],
     "level": 0,
     "lane": "CPU",
     "ticket": null,
-    "focus": "W01-LAUNCHER",
+    "focus": "W01-ELIGIBLE",
     "deliverables": [
      "W01-DECIDE"
     ],
-    "completed": 9,
+    "completed": 10,
     "assigned_at": "2026-12-17T13:13:38+00:00"
    },
    {
