@@ -886,3 +886,31 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 7 docs: n/a · 8 no waiting agent: ok (detached launcher, stdout redirected) · 9 outside work: ok (cpu-heavy claim, no timing overlap)
 - The offline build receipt pins 98489228f and records --no-run. No tests executed.
 - Follow-up. Added the missing tracked [build reference](native-scheduling/HANDOFF.md) with the verified baseline receipt and separate adapter build. The original timing of the omission remains recorded.
+
+## 2026-12-17 17:56 — Isolated native scheduling plan (002685-native-plan)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (0 in 0.4 s) · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main contain 0450d2ac. Six claimed files changed and pages/data/factory.json stayed unchanged. No branch copies among 371,471 ignored files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (Git only)
+
+## 2026-12-17 17:59 — Big adapter build (002684-big1) and expanded graph alignment (002686-factory-arrows)
+- verdict: clean
+- 1 lane: ok (compile only) · 2 quiet: n/a · 3 expected: ok (208.3 s of 12 min) · 4 exit: ok (0) · 5 handoff: ok ([native receipts](native-scheduling/HANDOFF.md) include big1/report.json)
+- 6 pushed: ok (main matches origin/main, including the native plan at 0450d2ac and two graph files at 96c31dcc. No branch copies among 373,269 ignored files.)
+- 7 docs: n/a · 8 no waiting agent: ok (detached big1, redirected stdout) · 9 outside work: ok (cpu-heavy claim, no timing overlap during compilation)
+- Git-only claim released as detached in the same second as the commit. Items 1–5 and 7–9 are n/a for that claim.
+
+## 2026-12-17 17:59 — Big synthetic smoke check (002687-bigprobe)
+- verdict: clean for correctness only. Discard timing due to report-only scan overlap.
+- 1 lane: ok (timing, cpu-heavy) · 2 quiet: ok (17:58:13–18 Brussels) · 3 expected: ok (5.4 s of 2 min) · 4 exit: ok (0)
+- 5 handoff: ok ([runbook](native-scheduling/HANDOFF.md) at 0450d2ac, bigprobe-queue.log and bigprobe/report.json) · 6 pushed: ok (main matches origin/main, adjacent 002684/002686 scan found no branch copies)
+- 7 docs: correctness summary below, no speed claim · 8 no waiting agent: ok (detached, redirected stdout) · 9 outside work: CPU claim held. Prior report-only scan overlapped this check. No additional scan during the clock sweep.
+- Two synthetic cases, 16 rows, zero mismatches. Native test passed.
+
+## 2026-12-17 18:03 — Big synthetic clock sweep (002688-bigclock)
+- verdict: clean for correctness only. Exclude all timing results.
+- 1 lane: ok (timing, cpu-heavy) · 2 quiet: ok (17:58:35–18:01:48 Brussels) · 3 expected: ok (193.4 s of 6 min) · 4 exit: ok (0)
+- 5 handoff: ok ([runbook](native-scheduling/HANDOFF.md) at 0450d2ac, bigclock-queue.log and bigclock/report.json) · 6 pushed: ok (main matches origin/main, no branch copies among 373,284 ignored files)
+- 7 docs: pending operator summary · 8 no waiting agent: ok (detached, redirected stdout) · 9 outside work: CPU claim held. Prior report-only scan overlapped through 17:58:50.
+- Native test passed with zero mismatches across 360 synthetic cases and 2,880 rows. The trace digest matched the receipt.
+- Follow-up. Recorded the [correctness results](native-scheduling/HANDOFF.md) with timing excluded.

@@ -9,6 +9,12 @@ All paths below are relative to the private scratch root recorded in the operato
 - **Big baseline (002682-big-binary)** ran the build-only launcher `big-binary.py` under the heavy CPU claim. Check `queue.log`, `queue.err`, `b/start.json`, `b/cargo.log`, `b/messages.jsonl` and `b/report.json`. The unmodified Big test executable compiled offline in 189 seconds. All 2,918 copied blobs matched, the descriptor matched and the Small feature was absent. The executable was never invoked. The initial local handoff was missing from the tracked record. This entry corrects that omission.
 - **Big synthetic adapter (002684-big1)** runs the isolated compile launcher `big1.py` under the heavy CPU claim. Check `big1-queue.log`, `big1-queue.err`, `big1/start.json`, `big1/cargo.log`, `big1/messages.jsonl` and `big1/report.json`. Require a clean exit and unchanged baseline digest, descriptor and model identity before testing. Verify the copied adapter hash and no Small feature. No test execution as part of compilation.
 
+## Native synthetic results on December 17
+
+The Big connection check (002687-bigprobe) passed all 16 traces. The Big clock sweep (002688-bigclock) passed all 360 scenarios and 2,880 traces. The runbook step names are `bigprobe` and `bigclock`. At 82%, the same four cards remained eligible and the first card stayed first, but the eligible cards appeared in four different orders over ten minutes. Six invented cards and 18 answers. Explicit and resident native state paths matched through restores. Desktop integration and real-world recall remain unverified. Timing excluded due to a filesystem scan.
+
+The Small test build (002689-small1) uses the separate `small1` step, including `small1-queue.log`, `small1-queue.err`, `small1/cargo.log`, `small1/messages.jsonl` and `small1/report.json`. Check the Small feature and verify all three model hashes. Confirm six-bit states in the synthetic test before reporting parity.
+
 ## Gated continuation
 
 The operator runs the synthetic test runbook one step at a time. Each step uses its own CPU claim and writes the actual ticket in `<step>-queue.log`. Check the corresponding `<step>-queue.err` and `<step>/report.json`. For compilation retain `<step>/cargo.log` and `<step>/messages.jsonl`. For synthetic executions retain `<step>/trace.json` and `<step>/test.log`. Stop on any failed check. Record the first mismatch before changing code. Do not retry an identical step.
