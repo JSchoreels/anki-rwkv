@@ -130,3 +130,8 @@ html:has(.job-dialog[open]) { overflow: hidden; }
 @media (max-height: 540px) {
   .job-dialog .job-detail { max-height: 30dvh; }
 }
+.work-reserve { display:grid; gap:7px; grid-column:1/-1; min-width:0; margin:.6rem 0 1rem; }
+.reserve-top { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; }
+.reserve-top .hint { margin-left:auto; }
+.work-reserve progress { width:100%; height:.55rem; accent-color:var(--accent); }
+.work-reserve summary { color:var(--accent); cursor:pointer; }

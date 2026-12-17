@@ -11,20 +11,45 @@ if __package__:
     from .factory_dag import TICKET, digest, identity, require, schedule, validate, validate_gate
     from .factory_prerequisites import expand, include_prerequisites
     from .factory_milestones import project, review_milestones
+    from .factory_reserve import approved, reserve
 else:
     from factory_dag import TICKET, digest, identity, require, schedule, validate, validate_gate
     from factory_prerequisites import expand, include_prerequisites
     from factory_milestones import project, review_milestones
+    from factory_reserve import approved, reserve
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "scripts/factory_tasks.json"
 MILESTONES = ROOT / "scripts/factory_milestones.json"
+PROGRAMS = ROOT / "scripts/factory_programs.json"
 DB = ROOT / "artifacts/factory-page/codex/tasks.sqlite3"
 QUEUE = ROOT / "artifacts/coordination/queue"
+PACKETS = DB.parent / "approved"
 
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def registry(source):
+    plan = read(source)
+    if source.resolve()==Path(__file__).with_name("factory_tasks.json").resolve() and PROGRAMS.exists():
+        extra = read(PROGRAMS)
+        require(extra["version"]==1, "Unknown program registry")
+        plan["tasks"].extend(extra["tasks"])
+        return plan,extra["milestones"]
+    return plan,[]
+
+
+def supervision(home, now):
+    pulse = home/"watchdog-pulse"
+    if (home/"PAUSE").exists() or (home/"events-off").exists():
+        return "paused"
+    if (home/"watchdog-off").exists() or not (home/"automatic-dispatch").is_file():
+        return "off"
+    if not pulse.exists() or now.timestamp()-pulse.stat().st_mtime>150:
+        return "overdue"
+    return "active"
 
 
 def environment():
@@ -116,15 +141,19 @@ def summary(graph):
     result = {"taken":active, "next":next(iter(graph["ready"]),None), "alerts":graph["alerts"]}
     if graph.get("reviews"):
         result["reviews"] = graph["reviews"]
+    if "reserve" in graph:
+        result["reserve"] = graph["reserve"]
     return result
 
 
 def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock=environment,
-             gate=None, work=None):
+             gate=None, work=None, packets=None):
     """Changes, their evidence and successor reservation commit atomically."""
     with closing(sqlite3.connect(db.as_uri()+"?mode=rw", uri=True, timeout=8)) as con, con:
         con.execute("BEGIN" if op=="view" else "BEGIN IMMEDIATE")
-        original = read(source)
+        original,program_groups = registry(source)
+        if packets is None:
+            packets = db.parent / "approved"
         env = clock()
         now = env["now"]
         require(op=="block" or (gate is None and work is None), "Blocker fields require block")
@@ -135,7 +164,20 @@ def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock
         con.execute("SAVEPOINT prepare_graph")
         try:
             plan, links, created = expand(con, original, records, now=None if op=="view" else now)
-            graph = schedule(plan, records, env)
+            tasks,_ = validate(plan)
+            def snapshot():
+                state = schedule(plan,records,env)
+                permits, errors = approved(tasks,state["nodes"],packets,now)
+                if errors:
+                    state = schedule(plan,records,dict(env,unapproved=errors))
+                for node in state["nodes"]:
+                    name = node["id"]
+                    if name in permits:
+                        node["automatic"] = True
+                    if name in errors:
+                        state["alerts"].append("check-approval:"+name)
+                return state, permits
+            graph, permits = snapshot()
             for node in graph["nodes"]:
                 if node["id"] in links:
                     node["prepares"] = links[node["id"]]
@@ -146,13 +188,17 @@ def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock
                 con.commit()
             raise
         con.execute("RELEASE prepare_graph")
-        if source == PLAN and op in ("audit","view"):
+        if source == PLAN and op in ("audit","view","dispatch"):
             try:
                 if op=="view":
                     graph_times(con, graph, plan, records, env)
-                definitions = include_prerequisites(read(MILESTONES), links)
+                definitions = include_prerequisites(read(MILESTONES)+program_groups, links)
                 graph["reviews"] = review_milestones(graph, definitions)
                 graph["milestones"] = project(graph, definitions)
+                graph["reserve"] = reserve(graph,permits,now)
+                graph["reserve"]["watchdog"] = supervision(db.parent,now)
+                if graph["reserve"]["watchdog"]=="overdue":
+                    graph["alerts"].append("watchdog-overdue")
             except (OSError, ValueError, TypeError, KeyError, IndexError):
                 # The queue and the full job list remain available during a plan edit.
                 graph["alerts"].append("missing-milestone")
@@ -163,7 +209,7 @@ def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock
         def log(action, task, data):
             audit_event(con, now, plan, action, task, data)
         def report():
-            require(digest(read(source)) == digest(original), "Plan changed, retry")
+            require(digest(registry(source)) == digest((original,program_groups)), "Plan changed, retry")
             result = summary(graph)
             if created:
                 for item in created:
@@ -174,11 +220,22 @@ def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock
             result = report()
             log(op, None, result)
             return result
-        tasks,_ = validate(plan)
         def save(action, name, row):
             records[name] = row
             con.execute("INSERT OR REPLACE INTO tasks VALUES (?,?)",(name,json.dumps(row)))
             log(action, name, {k:v for k,v in row.items() if k != "token"})
+        if op=="dispatch":
+            # Only the independent dispatcher can request a sealed GPU task.
+            # Recheck rank under the same lock as the durable launch intent.
+            first = next((k for k in graph["ready"] if tasks[k]["lane"]=="GPU"),None)
+            require(key in permits and first==key and tasks[key]["dispatch"]==detail, "Dispatch no longer eligible")
+            require(not any(a.startswith(("unlinked-gpu","missing-","stale:"))
+                            for a in graph["alerts"]), "Reconcile graph before dispatch")
+            rec = dict(identity=identity(tasks[key]),state="claimed",token=secrets.token_hex(12),
+                       since=now.timestamp(),expires=now.timestamp()+300,dispatch=detail)
+            save("dispatch",key,rec)
+            report()
+            return dict(claim=key,token=rec["token"])
         if op!="take":
             require(key in tasks and key in records, "No matching reservation")
             rec = records[key]
@@ -200,6 +257,10 @@ def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock
                     require(ticket and "gpu" in ticket["claims"], "No corresponding GPU ticket")
                     require(datetime.fromisoformat(ticket["created"]).timestamp() >= rec["since"]-1,
                             "Ticket predates the reservation")
+                    if "dispatch" in rec:
+                        require(key in permits and ticket.get("owner")==permits[key]["owner"]
+                                and ticket.get("state")=="queued" and not env["paused"]
+                                and rec["expires"]>now.timestamp(), "Dispatch reservation mismatch")
                     rec.update(state="bound",ticket=detail)
                 elif op=="finish":
                     require(tasks[key]["lane"]=="CPU", "Attach the real GPU ticket instead")
@@ -229,17 +290,20 @@ def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock
                     raise ValueError("Unknown transition")
                 if key in records:
                     save(op,key,rec)
-            graph = schedule(plan,records,env)
+            graph, permits = snapshot()
         result = {}
         # Renewals extend existing work. No unrelated reservation on a renewal.
-        if graph["ready"] and op!="renew":
-            name = graph["ready"][0]
+        first_gpu = next((k for k in graph["ready"] if tasks[k]["lane"]=="GPU"),None)
+        manual = [n for n in graph["ready"] if "dispatch" not in tasks[n] and
+                  (tasks[n]["lane"]!="GPU" or n==first_gpu)]
+        if manual and op!="renew" and not (op=="attach" and "dispatch" in rec):
+            name = manual[0]
             task = tasks[name]
             rec = dict(identity=identity(task),state="claimed",token=secrets.token_hex(12),
                        since=now.timestamp(),expires=now.timestamp()+60*task["minutes"])
             save("take",name,rec)
             result.update(claim=name,token=rec["token"],action=task["action"])
-            graph = schedule(plan,records,env)
+            graph, permits = snapshot()
         result.update(report())
         log("check",key,summary(graph))
         return result
@@ -262,6 +326,8 @@ def audit_flag():
     """Shared by the hourly/event gate and the detailed status readers. Fail visibly."""
     try:
         report = transact("audit")
+        if report.get("reserve",{}).get("needs_refill"):
+            report["alerts"].append("refill-reserve")
         return " ".join("graph-"+flag for flag in report["alerts"])
     except Exception as error:
         return "graph-error-" + type(error).__name__

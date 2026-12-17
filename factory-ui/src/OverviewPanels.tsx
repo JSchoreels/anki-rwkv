@@ -34,13 +34,49 @@ function MiniTable({ headers, children }: { headers: string[]; children: ReactNo
   </table></div>;
 }
 
+function reserveTime(minutes: number) {
+  return [Math.floor(minutes/60)+'h',minutes%60 ? (minutes%60)+'m' : ''].join(' ').trim();
+}
+
+function WorkReserve({data}:{data:Snapshot}) {
+  const graph=data.graph, reserve=graph?.reserve;
+  if (!graph || !reserve) return null;
+  const {gpu_minutes:minutes,target_minutes:target,shortfall_minutes:gap,gpu_jobs:jobs}=reserve;
+  const cpu=graph.nodes.filter(n=>n.lane==='CPU' && n.state==='claimed');
+  const gpu=graph.nodes.find(n=>n.lane==='GPU' && n.state==='claimed');
+  const decisions=graph.nodes.filter(n=>n.user_action && n.state==='held');
+  return <div className="work-reserve">
+    <div className="reserve-top">
+      <strong>GPU reserve · {reserveTime(minutes)} of {reserveTime(target)} minimum</strong>
+      <span className={gap?'job-warning':'hint'}>{gap ? reserveTime(gap)+' short' : 'Minimum covered'}</span>
+      <span className="hint">Watchdog · {reserve.watchdog}</span>
+    </div>
+    <progress aria-label="Eligible GPU reserve in minutes" value={Math.min(target,minutes)} max={target}/>
+    <div className="hint">{jobs.length} approved GPU {jobs.length===1?'job':'jobs'} ahead · {reserve.cpu_milestones} of {reserve.cpu_target} independent CPU milestones ready{reserve.needs_refill?' · Refill due':''}</div>
+    {cpu.map(n=><div key={n.id}>CPU assigned · {n.title} ({n.id})</div>)}
+    {gpu && <div>Preparing GPU job · {gpu.title} ({gpu.id})</div>}
+    {decisions.map(n=><div key={n.id}>Needs your input · {n.user_action}</div>)}
+    <details><summary>What counts toward the reserve?</summary>
+      <p>Estimated training or scoring time for approved jobs that can run when the GPU is free. Active runs, hard caps, gated steps and proposals are excluded. Planning starts before the next dispatch would take the reserve below its minimum.</p>
+      {jobs.map(id=><div key={id}>{graph.nodes.find(n=>n.id===id)?.title} ({id})</div>)}
+    </details>
+  </div>;
+}
+
 function LiveWork({ data }: { data: Snapshot }) {
+  const graph=data.graph;
+  const active=graph?.nodes.filter(n=>n.state==='running' || n.state==='queued') ?? [];
+  const ready=graph?.ready ?? [];
+  const idle=graph?.paused ? 'Factory paused' : data.waiting.length ? 'Waiting for the GPU' :
+    graph?.nodes.some(n=>n.state==='claimed') ? 'Work assigned · no running GPU ticket' :
+    ready.length ? 'Work ready · awaiting pickup' : graph?.reserve ? 'Queue idle · no eligible jobs' : 'No running queue ticket';
   return <>
     <div className="panel-head row"><h2><span className="ordinal">2.</span> What's going on</h2>
       <p className="hint" id="now-asof">Queue snapshot · {data.updated} Brussels time</p></div>
     <div className="now" id="now">
       {data.now.length ? data.now.map(row => <Job key={row.ticket ?? JSON.stringify([row.id, row.what, row.started])} row={row} />)
-        : <div className="card"><div className="v">No running queue ticket</div></div>}
+        : <div className="card"><div className="v">{active.length ? active.map(n=>n.title+' · '+n.state).join(' · ') : idle}</div></div>}
+      <WorkReserve data={data}/>
       <Charts data={data} archive={false} />
       {data.waiting.length > 0 && <>
         <h3>Waiting in the queue ({data.waiting.length})</h3>

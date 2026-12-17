@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "SM233-EXTRA",
+      "title": "Tiny extra pass with 20% grade weight",
+      "priority": 15,
+      "lane": "GPU",
+      "needs": [],
+      "minutes": 65,
+      "action": "Train from the filtered mixed endpoint with K=0.2 on the same 5,500 visits. Keep the saved K=0 control and check 2,750 steps.",
+      "ref": "SM233",
+      "dispatch": "2338a304f030f3ea248ce21e21c3b4fa0c2002a68b1b3623c6b197b95170d65d"
+    },
+    {
+      "id": "SM234-STOCK",
+      "title": "Small full-grade control",
+      "priority": 16,
+      "lane": "GPU",
+      "needs": [],
+      "minutes": 840,
+      "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
+      "ref": "SM234",
+      "dispatch": "9e0f931f37c8052f96fc5b99c48d4aae520d3fd4649269388459aa3f252cd2e8"
+    },
+    {
+      "id": "SM234-MIX",
+      "title": "Small with 20% grade weight",
+      "priority": 17,
+      "lane": "GPU",
+      "needs": [],
+      "minutes": 840,
+      "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
+      "ref": "SM234",
+      "dispatch": "faf3d59c2b5df171df16dca16601d98ccb56f03d6908c9c858c428385bb5d625"
+    },
+    {
+      "id": "SM234-MID",
+      "title": "Small with 50% grade weight",
+      "priority": 18,
+      "lane": "GPU",
+      "needs": [],
+      "minutes": 840,
+      "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
+      "ref": "SM234",
+      "dispatch": "c3526de83d6b54f56d71c2c47df9e56043401a882746f792333852a0621b0750"
+    },
+    {
+      "id": "SM235-LIGHT",
+      "title": "Tiny with 10% grade weight",
+      "priority": 19,
+      "lane": "GPU",
+      "needs": [],
+      "minutes": 380,
+      "action": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure.",
+      "ref": "SM235",
+      "dispatch": "d39b668c48b417321a6a7364076b032520a40f0a285c9ceacd68e957425ebe77"
+    },
+    {
+      "id": "SM233-REVIEW",
+      "title": "Review tiny grade retention",
+      "priority": 15,
+      "lane": "CPU",
+      "needs": [
+        "SM233-EXTRA"
+      ],
+      "minutes": 25,
+      "action": "Verify training exposure, pins, optimizer lineage and ordered counts. Decide whether to admit separately scoped scoring. No outcome from training alone.",
+      "ref": "SM233"
+    },
+    {
+      "id": "SM234-REVIEW",
+      "title": "Review small live grade weighting",
+      "priority": 16,
+      "lane": "CPU",
+      "needs": [
+        "SM234-STOCK",
+        "SM234-MIX",
+        "SM234-MID"
+      ],
+      "minutes": 25,
+      "action": "Verify training exposure, pins, optimizer lineage and ordered counts. Decide whether to admit separately scoped scoring. No outcome from training alone.",
+      "ref": "SM234"
+    },
+    {
+      "id": "SM235-REVIEW",
+      "title": "Review tiny live loss sensitivity",
+      "priority": 19,
+      "lane": "CPU",
+      "needs": [
+        "SM235-LIGHT"
+      ],
+      "minutes": 25,
+      "action": "Verify training exposure, pins, optimizer lineage and ordered counts. Decide whether to admit separately scoped scoring. No outcome from training alone.",
+      "ref": "SM235"
+    },
+    {
+      "id": "HEAD-TRAIN-PARITY",
+      "title": "Small training state parity",
+      "priority": 5,
+      "lane": "CPU",
+      "needs": [
+        "HEAD-PARITY"
+      ],
+      "minutes": 45,
+      "action": "Compare a training-side extractor with all five shifts from the saved synthetic native fixture, 108 vectors and 82 missing states. Verify cold starts, prefix independence, cadence and restore. Decide whether a matched design is feasible. No fit.",
+      "ref": "HEAD-TRAIN-PARITY"
+    },
+    {
+      "id": "W05-LONG",
+      "title": "Long Tiny recurrence gradients",
+      "priority": 6,
+      "lane": "CPU",
+      "needs": [
+        "W03-TILES"
+      ],
+      "minutes": 45,
+      "action": "Build CPU reference cases from saved shape boundaries through 65,516 positions. Compare tiled and direct backward order, padding, skips and retained indices. Identify the first unsupported recurrence case. No device or timing study.",
+      "ref": "W05-LONG"
+    },
+    {
+      "id": "STATE-ORDER",
+      "title": "Small fallback ordering",
+      "priority": 7,
+      "lane": "CPU",
+      "needs": [
+        "STATE-DECIDE"
+      ],
+      "minutes": 45,
+      "action": "Evaluate multiple invented candidate queues with ties, restore, stale model IDs and atomic update failure using the stored fixture. Separate synthetic ordering from desktop parity.",
+      "ref": "STATE-ORDER"
+    },
+    {
+      "id": "TIME-PEAK",
+      "title": "Answer-time loader memory",
+      "priority": 8,
+      "lane": "CPU",
+      "needs": [],
+      "minutes": 45,
+      "action": "Measure retained bytes for verified reads and ordinary reads on increasing synthetic tables and one isolated worker. Verify identical masks, priors, labels and release of the payload after return. Stop before real data.",
+      "ref": "TIME-PEAK"
+    },
+    {
+      "id": "T24-SNAPSHOT-REPLAY",
+      "title": "Tiny snapshot replay cost",
+      "priority": 9,
+      "lane": "CPU",
+      "needs": [],
+      "minutes": 45,
+      "action": "Use invented state records and saved format evidence to derive the break-even fraction of changed entities for incremental lossless snapshot updates. Verify round trips, fallback and worst-case byte costs. Do not change the format or use real collections.",
+      "ref": "T24-SNAPSHOT-REPLAY"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "SM233",
+      "title": "Tiny grade retention",
+      "goal": "Accuracy",
+      "sizes": [
+        "Tiny"
+      ],
+      "models": [
+        "Filtered Tiny (SM226)"
+      ],
+      "action": "Does retaining 20% grade weight on the last pass recover conditional grade quality without hurting live recall?",
+      "members": [
+        "SM233-EXTRA",
+        "SM233-REVIEW"
+      ]
+    },
+    {
+      "id": "SM234",
+      "title": "Small live grade weighting",
+      "goal": "Accuracy",
+      "sizes": [
+        "Small"
+      ],
+      "models": [
+        "Labels only Small (SM205)",
+        "Filtered Tiny (SM226)"
+      ],
+      "action": "Can the full-pass Tiny treatment improve live Small against a fresh matched control while preserving grade accuracy?",
+      "members": [
+        "SM234-STOCK",
+        "SM234-MIX",
+        "SM234-MID",
+        "SM234-REVIEW"
+      ]
+    },
+    {
+      "id": "SM235",
+      "title": "Tiny live loss sensitivity",
+      "goal": "Accuracy",
+      "sizes": [
+        "Tiny"
+      ],
+      "models": [
+        "Filtered Tiny (SM226)"
+      ],
+      "action": "Does K=0.1 improve recall by at least 0.05% inside both grade limits?",
+      "members": [
+        "SM235-LIGHT",
+        "SM235-REVIEW"
+      ]
+    },
+    {
+      "id": "HEAD-TRAIN-PARITY",
+      "title": "Small training state parity",
+      "goal": "Scheduling",
+      "sizes": [
+        "Small"
+      ],
+      "models": [
+        "Small scheduling (SM230)"
+      ],
+      "action": "Compare a training-side extractor with all five shifts from the saved synthetic native fixture, 108 vectors and 82 missing states. Verify cold starts, prefix independence, cadence and restore. Decide whether a matched design is feasible. No fit.",
+      "members": [
+        "HEAD-TRAIN-PARITY"
+      ]
+    },
+    {
+      "id": "W05-LONG",
+      "title": "Long Tiny recurrence gradients",
+      "goal": "Training speed",
+      "sizes": [
+        "Tiny"
+      ],
+      "models": [
+        "Tiny timing (SM228)"
+      ],
+      "action": "Build CPU reference cases from saved shape boundaries through 65,516 positions. Compare tiled and direct backward order, padding, skips and retained indices. Identify the first unsupported recurrence case. No device or timing study.",
+      "members": [
+        "W05-LONG"
+      ]
+    },
+    {
+      "id": "STATE-ORDER",
+      "title": "Small fallback ordering",
+      "goal": "Scheduling",
+      "sizes": [
+        "Small"
+      ],
+      "models": [
+        "Prior Small (SM113)",
+        "Live Small (SM205)"
+      ],
+      "action": "Evaluate multiple invented candidate queues with ties, restore, stale model IDs and atomic update failure using the stored fixture. Separate synthetic ordering from desktop parity.",
+      "members": [
+        "STATE-ORDER"
+      ]
+    },
+    {
+      "id": "TIME-PEAK",
+      "title": "Answer-time loader memory",
+      "goal": "Data quality",
+      "sizes": [],
+      "models": [],
+      "action": "Measure retained bytes for verified reads and ordinary reads on increasing synthetic tables and one isolated worker. Verify identical masks, priors, labels and release of the payload after return. Stop before real data.",
+      "members": [
+        "TIME-PEAK"
+      ]
+    },
+    {
+      "id": "T24-SNAPSHOT-REPLAY",
+      "title": "Tiny snapshot replay cost",
+      "goal": "Size reduction",
+      "sizes": [
+        "Tiny"
+      ],
+      "models": [
+        "Recall-weighted Tiny (SM217)"
+      ],
+      "action": "Determine whether incremental snapshots can save bytes after accounting for reconstruction and fallback. Require round-trip evidence on invented records.",
+      "members": [
+        "T24-SNAPSHOT-REPLAY"
+      ]
+    }
+  ]
+}

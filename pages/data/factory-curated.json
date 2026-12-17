@@ -130,15 +130,15 @@
   ]
  },
  "roadmap": {
-  "reviewed": "2026-12-14",
-  "weekly": "Thursday 17 December · Past Only missed the accuracy target. Separate live prediction from stable scheduling. Check Ascending R and calibration before considering another model. Require native evidence for Big.",
+  "reviewed": "2026-12-17",
+  "weekly": "17–23 December · Keep scheduling on the rollback. Test how much grade information live Tiny and Small can retain. Keep a day of approved GPU work ahead while checking Small scheduling and Tiny training costs on CPU.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
     "key": "accuracy", "name": "Prediction accuracy", "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
     "milestone": "Preserve the live recall gain while estimating scheduling risk using only information available at the last answer. Keep the prior Small baseline and both calibration limits.",
-    "owners": ["small-model", "sm118", "sm124", "sm132", "sm140", "sm142", "sm143", "sm160", "sm169", "sm172", "sm173", "sm174", "sm176", "sm178", "sm179", "sm181", "sm182", "sm183", "sm185", "sm187", "sm188", "sm189", "sm191", "sm192", "sm193", "sm194", "sm195", "sm196", "sm197", "sm198", "sm201", "sm202", "sm203", "sm204", "sm205", "sm206", "sm207", "sm208", "sm209", "sm210", "sm213", "sm216", "sm217", "sm220", "sm221", "sm222", "sm223", "sm224", "sm226", "sm229", "sm230", "sm231", "sm232", "sm232score", "cam-session"]
+    "owners": ["small-model", "sm118", "sm124", "sm132", "sm140", "sm142", "sm143", "sm160", "sm169", "sm172", "sm173", "sm174", "sm176", "sm178", "sm179", "sm181", "sm182", "sm183", "sm185", "sm187", "sm188", "sm189", "sm191", "sm192", "sm193", "sm194", "sm195", "sm196", "sm197", "sm198", "sm201", "sm202", "sm203", "sm204", "sm205", "sm206", "sm207", "sm208", "sm209", "sm210", "sm213", "sm216", "sm217", "sm220", "sm221", "sm222", "sm223", "sm224", "sm226", "sm229", "sm230", "sm231", "sm232", "sm232score", "sm233", "sm234", "sm235", "cam-session"]
    },
    {
     "key": "size", "name": "Smaller models", "target": 30,
@@ -268,6 +268,11 @@
  ],
  "now_notes": [],
  "plan": [
+  {"id": "SM233-EXTRA", "track": "accuracy", "kind": "gpu-train", "minutes": 45, "match": ["Tiny extra pass with 20% grade weight (SM233-EXTRA)"], "what": "Tiny extra pass with 20% grade weight (SM233-EXTRA).", "when": "Approved training · 45 GPU minutes estimated", "decides": "Train from the filtered mixed endpoint with K=0.2 on the same 5,500 visits. Keep the saved K=0 control and check 2,750 steps."},
+  {"id": "SM234-STOCK", "track": "accuracy", "kind": "gpu-train", "minutes": 674, "match": ["Small full-grade control (SM234-STOCK)"], "what": "Small full-grade control (SM234-STOCK).", "when": "Approved training · 674 GPU minutes estimated", "decides": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order."},
+  {"id": "SM234-MIX", "track": "accuracy", "kind": "gpu-train", "minutes": 674, "match": ["Small with 20% grade weight (SM234-MIX)"], "what": "Small with 20% grade weight (SM234-MIX).", "when": "Approved training · 674 GPU minutes estimated", "decides": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order."},
+  {"id": "SM234-MID", "track": "accuracy", "kind": "gpu-train", "minutes": 674, "match": ["Small with 50% grade weight (SM234-MID)"], "what": "Small with 50% grade weight (SM234-MID).", "when": "Approved training · 674 GPU minutes estimated", "decides": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order."},
+  {"id": "SM235-LIGHT", "track": "accuracy", "kind": "gpu-train", "minutes": 296, "match": ["Tiny with 10% grade weight (SM235-LIGHT)"], "what": "Tiny with 10% grade weight (SM235-LIGHT).", "when": "Approved training · 296 GPU minutes estimated", "decides": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure."},
   {"id": "SM232-TIME", "track": "speed", "kind": "cpu", "state": "done", "what": "Training timeline (SM232-TIME).", "when": "17 December · saved training events", "decides": "Focus on work inside full updates. Eliminating all gaps between updates would improve throughput by at most 1.17% for Small and 1.81% for Tiny.", "ended_at": "2026-12-17T17:22:49+01:00"},
   {"id": "SM232", "track": "accuracy", "kind": "gpu-score", "minutes": 120, "match": ["Causal Small (SM232) matched F6"], "what": "Causal Small (SM232). Compare live and last-answer predictions on 128 held-out public histories.", "when": "17 December · 66 GPU minutes", "decides": "Past Only missed the accuracy target. No Gap showed no clear advantage. Six session inputs helped at question time but hurt scheduling at the previous answer.", "state": "done", "started_at": "2026-12-17T15:16:21+01:00", "ended_at": "2026-12-17T16:22:02+01:00"},
   {"id": "SM232", "track": "accuracy", "kind": "gpu-train", "minutes": 85, "match": ["Causal Small (SM232): matched"], "what": "Causal Small (SM232). Train Past Only, no sessions, all six and No Gap.", "when": "17 December - 76 minutes", "decides": "All four runs passed the input and label checks on 400 public histories. Compare the resulting models on held-out histories.", "state": "done", "started_at": "2026-12-17T13:59:16+01:00", "ended_at": "2026-12-17T15:15:25+01:00"},
@@ -3577,6 +3582,9 @@
   }
  ],
  "backlog": [
+  {"id": "SM233", "track": "accuracy", "status": "next", "item": "Tiny grade retention (SM233)", "why": "Does retaining 20% grade weight on the last pass recover conditional grade quality without hurting live recall?", "since": "12-17T18:53"},
+  {"id": "SM234", "track": "accuracy", "status": "next", "item": "Small live grade weighting (SM234)", "why": "Can the full-pass Tiny treatment improve live Small against a fresh matched control while preserving grade accuracy?", "since": "12-17T18:53"},
+  {"id": "SM235", "track": "accuracy", "status": "next", "item": "Tiny live loss sensitivity (SM235)", "why": "Does K=0.1 improve recall by at least 0.05% inside both grade limits?", "since": "12-17T18:53"},
   {"id": "SM232-TIME", "track": "speed", "status": "done", "item": "Training timeline (SM232-TIME)", "why": "Focus on work inside full updates. Eliminating all gaps between updates would improve throughput by at most 1.17% for Small and 1.81% for Tiny.", "since": "12-17T17:18"},
   {"id": "SM232", "track": "accuracy", "status": "done", "item": "Causal Small (SM232) paired scoring", "why": "Past Only missed the accuracy target. No Gap showed no clear advantage. Six session inputs helped at question time but hurt scheduling at the previous answer. No promotion. Compare membership and order separately.", "since": "12-17T13:52"},
   {"id": "SM231", "track": "accuracy", "status": "done", "item": "Matched six-bit Small scheduling (SM231)", "why": "Current Small (SM205) cut live LogLoss by 0.873% versus prior Small (SM113). At the previous answer it lost by 0.000653 and missed both calibration limits. Hold the scheduling change.", "since": "12-16T23:44"},

@@ -230,6 +230,25 @@ test('job times use Brussels time, real receipt clocks and only known ETAs', () 
   assert.equal(timing({state:'held',minutes:60}).compact,'');
 });
 
+test('reserve distinguishes assigned CPU work, available GPU time and approval gates', () => {
+  const node = {id:'TASK',title:'Replay order',needs:[],level:0,state:'claimed',priority:2,effective:2,lane:'CPU'};
+  const nodes=[node,{...node,id:'GATE',state:'held',user_action:'Approve a timed study'}];
+  const reserve={gpu_minutes:1475,target_minutes:1440,gpu_jobs:['FUTURE'],shortfall_minutes:0,
+    cpu_milestones:3,cpu_target:3,watchdog:'active',needs_refill:true};
+  const graph={version:1,nodes,ready:[],alerts:[],reserve};
+  const page=()=>render(overview,{...snapshot,graph,now:[],waiting:[],results:[],plan:[]});
+  const html=page();
+  assert.match(html,/GPU reserve · 24h 35m of 24h minimum/);
+  assert.match(html,/Watchdog · active/);
+  assert.match(html,/CPU assigned · Replay order/);
+  assert.match(html,/Refill due/);
+  assert.match(html,/Approve a timed study/);
+  assert.doesNotMatch(html,/No running queue ticket/);
+  Object.assign(reserve,{gpu_minutes:0,shortfall_minutes:1440,watchdog:'overdue',gpu_jobs:[]});
+  assert.match(page(),/24h short/);
+  assert.match(page(),/Watchdog · overdue/);
+});
+
 test('milestones keep tasks out of the overview and retain a way to inspect them', () => {
   const node = {id:'TASK',title:'Brief check',needs:[],level:0,state:'held',priority:2,effective:2,lane:'CPU'};
   const milestone = {...node, id:'SM230-STATE',title:'Small fallback',models:['Prior Small (SM113)','Current Small (SM205)'],

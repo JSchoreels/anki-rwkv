@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1217-09 - Rank the live training reserve (Agent)
+
+The [frozen protocol](../FACTORY_LIVE_RESERVE.md) implements D-1213-01 and D-1217-08. A fresh ranking put Tiny final-pass grade retention (SM233) first because the earlier extra pass exchanged roughly 0.30% conditional grade loss for 0.02% recall improvement. Live Small weighting (SM234) follows to test transfer against a fresh matched control. Small training state parity (HEAD-TRAIN-PARITY) is the independent CPU priority for scheduling. Tiny loss sensitivity (SM235) probes the remaining margin against the existing grade limits. The last two weeks of results must still be reviewed at the December 28 exploration stop. Existing speed, size, data and scheduling gates remain in force.
+
+Approve five public training packets. Expected GPU minutes and hard limits are 45/65 for the Tiny extra pass, 674/840 per Small arm at K=1, 0.2 and 0.5, and 296/380 for Tiny K=0.1. Initial eligible time is estimated at 39 h 23 min. No extra validation, scoring, installation or deployment. Freeze the launcher, inputs, starting weights, stop checks and protocol before admission. Failures quarantine related arms. Review completed receipts separately. Reverse by disabling new automatic submissions and retaining all evidence.
+
+Maintain a 24-hour eligible GPU reserve and three independent CPU milestones. Open a planning incident below the larger of 30 hours and a day plus the largest eligible arm. A second alert covers an actual shortfall. Do not count running work, gated proposals or hard limits. Keep the existing FIFO as sole resource arbiter. The [watchdog](../FACTORY_GRAPH.md#rolling-reserve-and-automatic-dispatch) owns submission of approved packets. Factory Log owns exceptions and planning.
+
+The second Tiny observer stop (002697) was reproduced as a list-comprehension instrumentation error. After checking explicit semantic hooks, 25 synthetic updates per arm and 1,459 rejected mutations, admit one corrected Tiny check (W01-SEMANTIC) within the remaining 547.9 seconds of the original shared limit. Preserve both failed receipts. No speed claim or counted round.
+
 ### D-1217-08 - Maintain a day of eligible GPU work (You)
 
 Jonathan requested a 24-hour reserve of eligible GPU work, automatic dispatch within existing approvals and an independent local watchdog. Count only eligible unstarted work toward the reserve. Preserve the single queue, explicit stops, budgets, data and quality gates. Check for an existing claim and completion before starting anything. The policy is approved. Implementation and activation require a coordinated handoff to prevent duplicate dispatch. Reverse by disabling automatic dispatch and watchdog recovery while preserving receipts and the live queue.

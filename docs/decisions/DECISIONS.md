@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-17
 
+- **Agent** - [Rank the live training reserve (D-1217-09)](DECISIONS-full.md#d-1217-09---rank-the-live-training-reserve-agent). Test Tiny final-pass grade retention (SM233), live Small weighting (SM234) and Tiny loss sensitivity (SM235). Refill before reaching the 24-hour floor. No automatic scoring or release.
+
 - **You** - [Maintain a day of eligible GPU work (D-1217-08)](DECISIONS-full.md#d-1217-08---maintain-a-day-of-eligible-gpu-work-you). Keep 24 hours ready, dispatch approved work automatically and add an independent local watchdog. Approve one untimed Tiny coverage check (W01-ELIGIBLE).
 
 - **You** - [Classify factory prerequisites (D-1217-07)](DECISIONS-full.md#d-1217-07---classify-factory-prerequisites-you). Create work the factory can do at each audit. Reserve Blocked for outside dependencies and On hold for a decision you can make now.

@@ -43,7 +43,7 @@ def validate(plan):
     required = {"id", "title", "priority", "lane", "needs", "minutes", "action"}
     for task in plan["tasks"]:
         require(required <= task.keys() <= required | {"hold", "ticket", "done", "timing", "ref", "eta_at",
-                                                      "user_action", "owner", "resume_when"}, "Invalid task fields")
+                                                      "user_action", "owner", "resume_when", "dispatch"}, "Invalid task fields")
         key = task["id"]
         require(KEY.fullmatch(key) and key not in tasks, f"Bad or repeated ID {key}")
         require(task["lane"] in LANES and type(task.get("timing", False)) is bool, f"Invalid lane {key}")
@@ -58,6 +58,9 @@ def validate(plan):
             validate_gate(task)
         if "ticket" in task:
             require(task["lane"] == "GPU" and TICKET.fullmatch(task["ticket"]), f"Invalid ticket {key}")
+        if "dispatch" in task:
+            require(task["lane"] == "GPU" and not task.keys() & {"ticket","done","hold"}
+                    and re.fullmatch("[0-9a-f]{64}",task["dispatch"]), f"Invalid dispatch {key}")
         if "eta_at" in task:
             require(datetime.fromisoformat(task["eta_at"]).tzinfo is not None, f"ETA needs an offset at {key}")
         deps = task["needs"]
@@ -185,12 +188,17 @@ def schedule(plan, records, env):
                 continue
             nodes[parent]["effective"] = min(nodes[parent]["effective"], nodes[key]["effective"])
             length[parent] = max(length[parent], nodes[parent]["minutes"] + length[key])
+    failed = {tasks[k].get("ref",k) for k,n in nodes.items() if n["state"]=="failed"}
     ready = []
     for key, node in nodes.items():
         if node["state"] != "pending":
             continue
         if any(nodes[d]["state"] != "done" for d in node["needs"]):
             node.update(state="waiting", wait_for="dependencies", reason="Waiting for prerequisites")
+        elif "dispatch" in tasks[key] and tasks[key].get("ref",key) in failed:
+            node.update(state="waiting", wait_for="review", reason="A related run failed. Review its evidence first.")
+        elif key in env.get("unapproved",()):
+            node.update(state="waiting",wait_for="review",reason="Review the launch approval and frozen inputs.")
         elif env["paused"]:
             node.update(state="waiting", wait_for="pause", reason="Factory paused")
         elif quiet(tasks[key], env):
@@ -212,6 +220,8 @@ def schedule(plan, records, env):
                 roots[parent] = None
         if roots:
             node["blocked_by"] = list(roots)
+    for key, node in nodes.items():
+        node["path_minutes"] = length[key]
     ready.sort(key=lambda k: (nodes[k]["effective"], -length[k], nodes[k]["priority"], k))
     for lane in LANES:
         first = next((k for k in ready if nodes[k]["lane"] == lane), None)

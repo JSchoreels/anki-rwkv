@@ -186,6 +186,7 @@ export interface FactoryTask {
   wait_for?: 'dependencies' | 'lane' | 'pause' | 'window' | 'review';
   blocked_by?: string[];
   prepares?: string;
+  automatic?: boolean;
   owner?: string;
   resume_when?: string;
   user_action?: string;
@@ -208,6 +209,17 @@ export interface FactoryTask {
 }
 export interface TaskGraph {
   version: 1;
+  reserve?: {
+    gpu_minutes: number;
+    target_minutes: number;
+    shortfall_minutes: number;
+    refill_minutes: number;
+    gpu_jobs: string[];
+    cpu_milestones: number;
+    cpu_target: number;
+    needs_refill: boolean;
+    watchdog: 'active' | 'off' | 'paused' | 'overdue';
+  };
   paused: boolean;
   nodes: FactoryTask[];
   milestones?: FactoryTask[];
