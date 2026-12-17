@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import type { FactoryTask, TaskGraph, TaskState } from './types';
 import './jobs.css';
 
@@ -45,6 +45,15 @@ function related(nodes: FactoryTask[], root: string) {
   return nodes.filter(n => seen.has(n.id));
 }
 
+function centerSelection(area: HTMLDivElement | null) {
+  const item = area?.querySelector<HTMLButtonElement>('.job-node[aria-pressed=true]');
+  if (!area || !item) return;
+  const box = area.getBoundingClientRect();
+  const node = item.getBoundingClientRect();
+  area.scrollLeft += node.left - box.left - area.clientLeft + (node.width - area.clientWidth) / 2;
+  area.scrollTop += node.top - box.top - area.clientTop + (node.height - area.clientHeight) / 2;
+}
+
 function TaskMap({ graph }: { graph: TaskGraph }) {
   const { nodes, ready } = graph;
   const preferred = nodes.find(n => n.id === ready[0])
@@ -52,6 +61,13 @@ function TaskMap({ graph }: { graph: TaskGraph }) {
   const [picked, setPicked] = useState(preferred.id);
   const [all, setAll] = useState(false);
   const viewport = useRef<HTMLDivElement>(null);
+  const inline = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [reservedHeight, setReservedHeight] = useState<number | null>(null);
+  const expanded = reservedHeight !== null;
+  const [fit, setFit] = useState(false);
+  const heading = useId();
   const marker = useId();
   const selected = nodes.find(n => n.id === picked) ?? preferred;
   const branch = related(nodes, selected.id);
@@ -61,38 +77,75 @@ function TaskMap({ graph }: { graph: TaskGraph }) {
   const neighbours = new Set([...selected.needs, ...children]);
   const active = nodes.filter(n => ['running','queued','claimed'].includes(n.state));
   const select = (id: string) => {
+    if (id === selected.id) centerSelection(viewport.current);
     setPicked(id);
-    requestAnimationFrame(() => {
-      const area = viewport.current;
-      const item = area?.querySelector<HTMLButtonElement>('[aria-pressed=true]');
-      if (area && item) {
-        area.scrollLeft = item.offsetLeft + (item.offsetWidth - area.clientWidth)/2;
-        area.scrollTop = item.offsetTop + (item.offsetHeight - area.clientHeight)/2;
-      }
-    });
   };
+  const collapse = () => {
+    setFit(false);
+    setReservedHeight(null);
+  };
+  useLayoutEffect(() => {
+    const panel = dialog.current!;
+    if (expanded) panel.showModal();
+    else if (panel.open) panel.close();
+    else return;
+    toggle.current?.focus({ preventScroll: true });
+  }, [expanded]);
+  useLayoutEffect(() => {
+    const area = viewport.current!;
+    const grid = area.querySelector<HTMLElement>('.job-grid')!;
+    const resize = () => {
+      if (fit) {
+        const ratio = Math.min(1, (area.clientWidth-2)/(width*205), (area.clientHeight-2)/(height*112+8));
+        grid.style.zoom = String(Math.max(0.01, ratio));
+      } else {
+        grid.style.removeProperty('zoom');
+      }
+      centerSelection(area);
+    };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(area);
+    return () => observer.disconnect();
+  }, [expanded, all, selected.id, width, height, fit]);
   const links = (ids: string[]) => ids.map(id => {
     const n = nodes.find(v => v.id === id)!;
     return <button type="button" className="job-link" key={id} onClick={() => select(id)}>
       {n.title} · {names[n.state]}</button>;
   });
-  return <>
-    <div className="panel-head row">
-      <h2>Job graph</h2>
+  const search = <label className="job-search">Find a job <select value={selected.id} onChange={event => select(event.target.value)}>
+    {nodes.map(n => <option key={n.id} value={n.id}>{n.title} ({n.id})</option>)}
+  </select></label>;
+  const content = <>
+    <div className="panel-head row job-toolbar">
+      <h2 id={heading}>Job graph</h2>
+      {expanded && search}
       <div role="group" aria-label="Graph scope" className="filters">
-        <button className="chip" aria-pressed={!all} onClick={() => {setAll(false); select(selected.id);}}>Branch · {branch.length}</button>
-        <button className="chip" aria-pressed={all} onClick={() => {setAll(true); select(selected.id);}}>All jobs · {nodes.length}</button>
+        <button className="chip" aria-pressed={!all} onClick={() => setAll(false)}>Branch · {branch.length}</button>
+        <button className="chip" aria-pressed={all} onClick={() => setAll(true)}>All jobs · {nodes.length}</button>
+      </div>
+      <div className="job-view-actions">
+        {expanded && <button type="button" className="btn job-fit" onClick={() => setFit(!fit)}>
+          {fit ? 'Actual size' : 'Fit graph'}
+        </button>}
+        <button type="button" className="btn job-expand" ref={toggle}
+          aria-haspopup={expanded ? undefined : 'dialog'} title={expanded ? 'Close expanded graph (Esc)' : 'Expand job graph'}
+          onClick={() => expanded ? collapse() : setReservedHeight(inline.current!.getBoundingClientRect().height)}>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+            strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" aria-hidden="true">
+            <path d={expanded ? 'M4 4L16 16M16 4L4 16' : 'M3 8V3H8M12 3H17V8M17 12V17H12M8 17H3V12'} />
+          </svg>
+          {expanded ? 'Close' : 'Expand'}
+        </button>
       </div>
     </div>
-    <div className="job-strip">
+    {!expanded && <div className="job-strip">
       {graph.paused && <strong>Factory paused</strong>}
       {active.length ? links(active.map(n => n.id)) : <span>No active assignment</span>}
       {ready.length > 0 && <span>Next unclaimed {links(ready.slice(0, 1))}</span>}
-      <label>Find a job <select value={selected.id} onChange={event => select(event.target.value)}>
-        {nodes.map(n => <option key={n.id} value={n.id}>{n.title} ({n.id})</option>)}
-      </select></label>
-    </div>
-    {graph.alerts.length > 0 && <p className="job-warning" role="status">
+      {search}
+    </div>}
+    {!expanded && graph.alerts.length > 0 && <p className="job-warning" role="status">
       {graph.alerts.map(alert => {
         const [type, key] = alert.split(':');
         if (key) return <span key={alert}>{type === 'unclaimed' ? 'Available, awaiting pickup' : 'Needs review'} {links([key])}</span>;
@@ -137,6 +190,14 @@ function TaskMap({ graph }: { graph: TaskGraph }) {
       {selected.needs.length > 0 && <div>Requires {links(selected.needs)}</div>}
       {children.length > 0 && <div>Unlocks {links(children)}</div>}
     </div>
+  </>;
+  // Keep the original space in the page while the single graph occupies the top layer.
+  return <>
+    <div ref={inline} style={{ height: reservedHeight ?? undefined }}>{!expanded && content}</div>
+    <dialog className="job-dialog" ref={dialog} aria-labelledby={heading} onCancel={event => {
+      event.preventDefault();
+      collapse();
+    }}>{expanded && content}</dialog>
   </>;
 }
 

@@ -33,6 +33,7 @@ test('job graph renders a diamond with a ready task and the complete dependency 
   const graph = {version:1, nodes, ready:['LEFT'], alerts:['unclaimed:LEFT'], paused:false};
   const html = render(overview, {...snapshot,graph});
   assert.match(html, /href="#jobs"/);
+  assert.match(html, /aria-haspopup="dialog"[^>]*title="Expand job graph"/);
   assert.equal((html.match(/class="job-node/g) ?? []).length, 4);
   assert.equal((html.match(/class="job-edge/g) ?? []).length, 4);
   assert.match(html, /Available, awaiting pickup/);

@@ -1,8 +1,51 @@
-.job-strip, .job-warning, .job-label, .job-strip label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.job-toolbar .filters { margin: 0 0 0 auto; align-items: center; }
+.job-view-actions, .job-expand { display: flex; gap: 7px; align-items: center; }
+.job-view-actions .btn { padding: 5px 10px; font-size: 13px; font-weight: 500; }
+.job-view-actions .job-expand { color: var(--accent); background: var(--accent-soft); }
+.job-dialog {
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  width: calc(100% - 32px); height: calc(100dvh - 32px); max-width: none; max-height: none;
+  padding: 16px; margin: auto; overflow: hidden; box-shadow: 0 15px 65px #0005;
+}
+.job-dialog[open] { display: flex; flex-direction: column; }
+.job-dialog::backdrop { background: rgb(5 10 18 / 68%); }
+html:has(.job-dialog[open]) { overflow: hidden; }
+.job-dialog .job-map { display: flex; flex: 1 1 0; min-height: 0; max-height: none; overscroll-behavior: contain; }
+.job-dialog .job-grid { flex: 1 0 0px; margin-block: auto; }
+.job-dialog .job-detail { max-height: 23dvh; overflow: auto; }
+.job-dialog .job-toolbar { flex-shrink: 0; }
+.job-dialog .job-search { margin-left: 0; }
+@media (max-width: 930px) {
+  .job-dialog .job-search { order: 2; width: 100%; }
+  .job-dialog .job-search select { flex: 1; min-width: 0; max-width: none; }
+}
+
+/* Preserve native wheel, keyboard and touch scrolling in both views. */
+.job-map, .job-dialog .job-detail {
+  --job-thumb: color-mix(in srgb, var(--muted) 72%, var(--bg));
+  scrollbar-width: thin;
+  scrollbar-color: var(--job-thumb) transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+  @media (forced-colors: none) {
+    .job-map, .job-dialog .job-detail {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+      &::-webkit-scrollbar { width: 12px; height: 12px; }
+      &::-webkit-scrollbar-track, &::-webkit-scrollbar-corner { background: transparent; }
+      &::-webkit-scrollbar-thumb {
+        border: 3px solid transparent; background: var(--job-thumb); background-clip: padding-box; border-radius: 12px;
+      }
+      &::-webkit-scrollbar-thumb:hover { background-color: var(--muted); }
+      &::-webkit-scrollbar-thumb:active { background-color: var(--accent); }
+    }
+  }
+}
+.job-strip, .job-warning, .job-label, .job-search { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 .job-strip, .job-warning { font-size: 13px; margin: 8px 0 12px; color: var(--muted); }
 .job-warning { color: var(--c-extend, #d59a45); }
-.job-strip label { margin-left: auto; min-width: 0; }
-.job-strip select { color: var(--ink); background: var(--surface); border: 1px solid var(--line); padding: 5px 8px; border-radius: 6px; max-width: min(320px, 100%); font: inherit; }
+.job-search { margin-left: auto; min-width: 0; font-size: 13px; color: var(--muted); }
+.job-search select { color: var(--ink); background: var(--surface); border: 1px solid var(--line); padding: 5px 8px; border-radius: 6px; max-width: min(320px, 100%); font: inherit; }
 .job-link { padding: 2px 6px; border: 0; border-radius: 4px; background: var(--accent-soft); font: inherit; color: var(--accent); cursor: pointer; margin: 2px; text-align: left; }
 .job-link:hover { text-decoration: underline; }
 .job-map { position: relative; overflow: auto; max-height: 450px; background-color: var(--bg); background-image: radial-gradient(var(--line) 0.8px, transparent 0.9px); background-size: 18px 18px; border: 1px solid var(--line); border-radius: 9px; }
@@ -25,6 +68,13 @@
 .job-detail { margin-top: 12px; font-size: 13px; line-height: 1.5; }
 .job-detail p { margin: 4px 0; }
 @media (max-width: 720px) {
+  .job-toolbar .filters { order: 1; width: 100%; }
+  .job-dialog { width: 100%; height: 100dvh; border: 0; border-radius: 0; padding: 12px; }
+  .job-dialog .job-toolbar { gap: 8px; }
   .job-strip label { margin: 0; }
   .job-strip select { max-width: min(100%, 55vw); }
+}
+@media (max-height: 540px) {
+  .job-dialog { height: 100dvh; width: 100%; border: 0; border-radius: 0; padding: 8px; }
+  .job-dialog .job-detail { margin-top: 6px; max-height: 18dvh; }
 }

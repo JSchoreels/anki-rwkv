@@ -99,6 +99,31 @@ try {
       const last = jobs.at(-1);
       last.click();
       await until(() => last.ariaPressed === 'true' && find('.job-detail').textContent.includes(last.querySelector('small').textContent), 'inspect job');
+      const selectedId = last.querySelector('small').textContent;
+      const selectedVisible = () => {
+        const area = find('#jobs .job-map').getBoundingClientRect();
+        const item = find('#jobs .job-node[aria-pressed=true]').getBoundingClientRect();
+        return item.left >= area.left && item.right <= area.right && item.top >= area.top && item.bottom <= area.bottom;
+      };
+      const expanded = find('#jobs dialog');
+      find('#jobs .job-expand').click();
+      await until(() => expanded.matches(':modal') && selectedVisible(), 'expanded selection');
+      check(find('dialog .job-node[aria-pressed=true] small').textContent === selectedId, 'lost expanded job');
+      check(doc.querySelectorAll('dialog .job-node').length === jobs.length, 'lost graph scope');
+      check(expanded.scrollWidth <= expanded.clientWidth && expanded.scrollHeight <= expanded.clientHeight, 'dialog overflow');
+      check(find('dialog .job-map').clientHeight > 450, 'expanded graph height');
+      find('dialog .job-fit').click();
+      const map = find('dialog .job-map');
+      await until(() => map.scrollWidth <= map.clientWidth && map.scrollHeight <= map.clientHeight, 'fit complete graph');
+      find('dialog .job-fit').click();
+      await until(() => find('dialog .job-grid').style.zoom === '' && selectedVisible(), 'restore scale');
+      find('dialog .job-expand').click();
+      await until(() => !expanded.open && find('#jobs .job-expand') === doc.activeElement && selectedVisible(), 'close and restore focus');
+      check(find('#jobs .job-node[aria-pressed=true] small').textContent === selectedId, 'lost inline job');
+      find('#jobs .job-expand').click();
+      await until(() => expanded.open, 'reopen graph');
+      expanded.requestClose();
+      await until(() => !expanded.open && find('#jobs .job-expand') === doc.activeElement, 'native dialog dismissal');
       check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'job graph overflow');
     }
     find('#sec-backlog summary').click();
