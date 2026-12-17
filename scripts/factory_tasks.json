@@ -627,6 +627,42 @@
       ],
       "ref": "SM232-TIME",
       "action": "Replay the saved order with a hypothetical earlier start for long pauses. Cap overlap by the actual preceding update spans and never count the same time twice. Compare with a one-percent cut inside full updates. No code change or timing run."
+    },
+    {
+      "id": "W03-TILES",
+      "title": "Check carried state through the last tile",
+      "lane": "CPU",
+      "priority": 10,
+      "minutes": 30,
+      "needs": [
+        "TIME-LEAD"
+      ],
+      "ref": "W05",
+      "action": "Trace both recurrence paths and checkpoint offsets for long sequences. Identify missing stateful test cases."
+    },
+    {
+      "id": "W02-REDUCE",
+      "title": "Check normalization coverage",
+      "lane": "CPU",
+      "priority": 11,
+      "minutes": 20,
+      "needs": [
+        "TIME-LEAD"
+      ],
+      "ref": "W05",
+      "action": "Map archived cases and saved splits to normalization reductions and identify uncovered tails."
+    },
+    {
+      "id": "W01-ORDERED",
+      "title": "Bound retained memory for ordered rows",
+      "lane": "CPU",
+      "priority": 12,
+      "minutes": 20,
+      "needs": [
+        "TIME-LEAD"
+      ],
+      "ref": "W05",
+      "action": "Count unique index storage across shared layers and separate temporary allocations from retained buffers."
     }
   ]
 }

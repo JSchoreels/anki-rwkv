@@ -854,3 +854,15 @@ One entry per finished queue ticket. See [FLOW_AUDIT.md](FLOW_AUDIT.md) for the 
 - 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a (detached without command) · 5 handoff: n/a
 - 6 pushed: ok (main current with origin/main. Graph and history update (915a1541) covers ten UI, test and documentation files. No branch copies among 350,433 ignored files.)
 - 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (Git only)
+
+## 2026-12-17 17:25 — Saved Small and Tiny timing evidence (002678-time-bound)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: ok (0 in 1.3 s) · 5 handoff: n/a
+- 6 pushed: ok (main current with origin/main. Commit 5e7bbd8d matches all seven claimed paths. No branch copies among 350,441 ignored files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (Git only, no timing run)
+
+## 2026-12-17 17:27 — Factory historical graph (002679-factory-archive-graph)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a (detached without command) · 5 handoff: n/a
+- 6 pushed: ok (main current with origin/main. Both contain 42c59f18 covering seven UI, test and documentation files. No branch copies among 350,441 ignored files.)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a (Git only)

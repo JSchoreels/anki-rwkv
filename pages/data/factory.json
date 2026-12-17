@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T17:30:24+01:00",
- "updated": "2026-12-17 17:30",
- "material": "d50e5b916b5449d3",
+ "generated_at": "2026-12-17T17:32:04+01:00",
+ "updated": "2026-12-17 17:32",
+ "material": "ccd4f621dcad639a",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -746,12 +746,13 @@
     "effective": 11,
     "level": 7,
     "minutes": 20,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Map archived cases and saved splits to normalization reductions and identify uncovered tails.",
     "ref": "W05",
     "assigned_at": "2026-12-17T16:30:01+00:00",
+    "ended_at": "2026-12-17T16:30:26+00:00",
     "milestone": "W05"
    },
    {
@@ -765,12 +766,13 @@
     "effective": 12,
     "level": 7,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Count unique index storage across shared layers and separate temporary allocations from retained buffers.",
     "ref": "W05",
-    "wait_for": "lane",
+    "assigned_at": "2026-12-17T16:30:26+00:00",
+    "ended_at": "2026-12-17T16:30:56+00:00",
     "milestone": "W05"
    },
    {
@@ -1145,7 +1147,9 @@
    }
   ],
   "ready": [],
-  "alerts": [],
+  "alerts": [
+   "review-backlog"
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -1542,24 +1546,26 @@
      "W02-REDUCE",
      "W01-ORDERED"
     ],
-    "state": "claimed",
-    "priority": 11,
-    "effective": 11,
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "priority": 10,
+    "effective": 10,
+    "reason": "",
     "needs": [
      "SM232-TIME"
     ],
     "level": 3,
     "lane": "CPU",
     "ticket": null,
-    "focus": "W02-REDUCE",
+    "focus": "W03-TILES",
     "deliverables": [
      "W03-TILES",
      "W02-REDUCE",
      "W01-ORDERED"
     ],
-    "completed": 1,
-    "assigned_at": "2026-12-17T16:28:56+00:00"
+    "completed": 3,
+    "assigned_at": "2026-12-17T16:28:56+00:00",
+    "ended_at": "2026-12-17T16:30:56+00:00",
+    "outcome": "Keep the current Tiny kernels. Long sequences exceed archived tests in 146 of 413 calls. Ordered indexing would add up to 12.27 MiB in the saved layouts. Speed remains unmeasured."
    }
   ]
  },
@@ -2987,7 +2993,7 @@
    "state": "done",
    "what": "Tiny backward path (W05). Map the active training code to earlier exact kernels and check shape coverage.",
    "when": "16 December · CPU only",
-   "decides": "Keep the current Tiny kernels. Earlier carried training tests used 2,048 reviews per chunk. The current 32,768-review chunks can exceed the shapes checked for the alternatives. No speed gain was measured.",
+   "decides": "Keep the current Tiny kernels. Long sequences exceed archived tests in 146 of 413 calls. Ordered indexing would add up to 12.27 MiB in the saved layouts. Speed remains unmeasured.",
    "ended_at": "2026-12-16T15:08:18+01:00"
   },
   {
@@ -7248,7 +7254,7 @@
    "status": "done",
    "item": "Tiny backward path (W05)",
    "id": "W05",
-   "why": "Keep the current Tiny kernels. Earlier carried training tests used 2,048 reviews per chunk. The current 32,768-review chunks can exceed the shapes checked for the alternatives. No speed gain was measured.",
+   "why": "Keep the current Tiny kernels. Long sequences exceed archived tests in 146 of 413 calls. Ordered indexing would add up to 12.27 MiB in the saved layouts. Speed remains unmeasured.",
    "track": "speed"
   },
   {
@@ -8491,7 +8497,7 @@
    "ended_at": "2026-12-16T15:08:18+01:00",
    "name": "Tiny backward path (W05)",
    "eval": "Archived checks and synthetic split bounds",
-   "takeaway": "Keep the current Tiny kernels. Earlier carried training tests used 2,048 reviews per chunk. The current 32,768-review chunks can exceed the shapes checked for the alternatives. No speed gain was measured.",
+   "takeaway": "Keep the current Tiny kernels. Long sequences exceed archived tests in 146 of 413 calls. Ordered indexing would add up to 12.27 MiB in the saved layouts. Speed remains unmeasured.",
    "link": {
     "href": "https://github.com/JSchoreels/anki-rwkv/blob/44ada2189ae8c67d015ccc373839ec2df885d2ec/artifacts/small-model/sm228/cpu-checks.md",
     "text": "Read the CPU checks"
@@ -8523,7 +8529,8 @@
      ]
     },
     "notes": [
-     "The shape limits are possible inputs, not measured frequencies. The generic and tiled paths have not demonstrated bitwise equivalence on long carried inputs."
+     "The shape limits are possible inputs, not measured frequencies. The generic and tiled paths have not demonstrated bitwise equivalence on long carried inputs.",
+     "17 December follow-up on 25 saved layouts. The longest sequence has 65,516 steps. Only two of 219 wide normalization tail patterns occur in the archived tests. The memory estimate counts retained order and start arrays once per stream, excluding sort workspace."
     ]
    }
   },
