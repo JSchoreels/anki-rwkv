@@ -277,7 +277,8 @@
       "action": "Determine whether incremental snapshots can save bytes after accounting for reconstruction and fallback. Require round-trip evidence on invented records.",
       "members": [
         "T24-SNAPSHOT-REPLAY"
-      ]
+      ],
+      "outcome": "8,130 synthetic round trips passed and 96 invalid changes were rejected. With an existing base and fixed record sizes, incremental writes saved bytes until every record changed. No net storage or latency claim."
     }
   ]
 }

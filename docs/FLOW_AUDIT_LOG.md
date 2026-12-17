@@ -1003,3 +1003,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (live-training runbook, queue log and receipt named at ed48c5a7) · 6 pushed: ok (main aligned with origin/main, 19:12 stray scan clean, no separate track)
 - 7 docs: n/a · 8 no waiting agent: ok (detached WMI launch, stdout redirected) · 9 outside work: ok (cpu-heavy held, CUDA hidden, no timing overlap)
 - All five paired fingerprints matched from 9 through 262,144 rows. Each verified bundle was released.
+
+## 2026-12-17 19:16 — Loader memory record (002706-loader-record)
+- verdict: clean
+- 1 lane: ok (Git only) · 2 quiet: n/a · 3 expected: ok (1 s of 1 min) · 4 exit: ok (0)
+- 5 handoff: n/a · 6 pushed: ok (main and origin/main contain the loader handoff commit (b890adb7), git show --check passed, zero branch copies among 382,157 ignored files)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- The four committed paths match the queue command. No track job ran under this claim.
+
+## 2026-12-17 19:17 — Tiny synthetic snapshot replay (002707-tinyreplay)
+- verdict: clean
+- 1 lane: ok (synthetic CPU correctness only) · 2 quiet: n/a · 3 expected: ok (38 s of 3 min) · 4 exit: ok (0)
+- 5 handoff: ok (live-training runbook, queue log and receipt at b890adb7) · 6 pushed: ok (main aligned with origin/main, no separate track, zero branch copies among 382,160 ignored files)
+- 7 docs: n/a · 8 no waiting agent: ok (detached WMI launcher, redirected stdout) · 9 outside work: ok (cpu-heavy held, CUDA hidden, no timing overlap)
+- Receipt hash matched the script. All 12 synthetic cases passed 8,130 reconstruction checks and rejected 96 invalid inputs with full snapshot fallback.

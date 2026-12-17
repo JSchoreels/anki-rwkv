@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T19:14:29+01:00",
- "updated": "2026-12-17 19:14",
- "material": "b7cb5c8623ef7b21",
+ "generated_at": "2026-12-17T19:19:08+01:00",
+ "updated": "2026-12-17 19:19",
+ "material": "9ca2bcbc9731e52b",
  "summary": "running 002701",
  "graph": {
   "version": 1,
@@ -91,13 +91,13 @@
     "effective": 10,
     "level": 0,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Check ordered FP32 weight and bias accumulation against a separate CPU reference with BF16 rounding and adversarial tails through 102,600 rows. Determine whether the archived wide reduction merits further work. No device run.",
     "ref": "W02-GRAD",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-17T18:16:59+00:00",
     "milestone": "W02-GRAD"
    },
    {
@@ -135,6 +135,24 @@
     "wait_for": "lane",
     "path_minutes": 25,
     "milestone": "T24-RESIDENT"
+   },
+   {
+    "id": "LIVE-LINEAGE",
+    "title": "Two-pass checkpoint verification",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 13,
+    "effective": 13,
+    "level": 0,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Build an independent receipt checker on invented two-pass records. Reject swapped arms, stale optimizer or master hashes, missing updates and mismatched pass offsets before full-pass score review. No access to active outputs or change to launchers.",
+    "ref": "LIVE-LINEAGE",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "LIVE-LINEAGE"
    },
    {
     "id": "SM233-EXTRA",
@@ -259,13 +277,14 @@
     "effective": 9,
     "level": 0,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Use invented state records and saved format evidence to derive the break-even fraction of changed entities for incremental lossless snapshot updates. Verify round trips, fallback and worst-case byte costs. Do not change the format or use real collections.",
     "ref": "T24-SNAPSHOT-REPLAY",
     "path_minutes": 45,
     "assigned_at": "2026-12-17T18:13:07+00:00",
+    "ended_at": "2026-12-17T18:16:59+00:00",
     "milestone": "T24-SNAPSHOT-REPLAY"
    },
    {
@@ -1827,11 +1846,10 @@
     "members": [
      "W02-GRAD"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 10,
     "effective": 10,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -1840,7 +1858,8 @@
     "deliverables": [
      "W02-GRAD"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-17T18:16:59+00:00"
    },
    {
     "id": "LIVE-CONTRAST",
@@ -1900,6 +1919,37 @@
     "focus": "T24-RESIDENT",
     "deliverables": [
      "T24-RESIDENT"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "LIVE-LINEAGE",
+    "title": "Two-pass checkpoint verification",
+    "action": "Build an independent receipt checker on invented two-pass records. Reject swapped arms, stale optimizer or master hashes, missing updates and mismatched pass offsets before full-pass score review. No access to active outputs or change to launchers.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small live grade weighting (SM234)",
+     "Tiny lower grade weight (SM235)"
+    ],
+    "members": [
+     "LIVE-LINEAGE"
+    ],
+    "state": "waiting",
+    "priority": 13,
+    "effective": 13,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "LIVE-LINEAGE",
+    "deliverables": [
+     "LIVE-LINEAGE"
     ],
     "completed": 0
    },
@@ -2037,10 +2087,10 @@
     "members": [
      "T24-SNAPSHOT-REPLAY"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 9,
     "effective": 9,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -2049,8 +2099,10 @@
     "deliverables": [
      "T24-SNAPSHOT-REPLAY"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-17T18:13:07+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-17T18:13:07+00:00",
+    "ended_at": "2026-12-17T18:16:59+00:00",
+    "outcome": "8,130 synthetic round trips passed and 96 invalid changes were rejected. With an existing base and fixed record sizes, incremental writes saved bytes until every record changed. No net storage or latency claim."
    },
    {
     "id": "SM232",
@@ -3319,7 +3371,7 @@
    "track": "accuracy",
    "ticket": "002701-sm233",
    "started": "18:58",
-   "elapsed": "0:16",
+   "elapsed": "0:20",
    "progress": null,
    "eta": "~19:43"
   }
