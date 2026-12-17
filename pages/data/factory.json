@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T18:43:53+01:00",
- "updated": "2026-12-17 18:43",
- "material": "26eb775f64ce3e25",
+ "generated_at": "2026-12-17T18:44:38+01:00",
+ "updated": "2026-12-17 18:44",
+ "material": "5f960661a5180bb0",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -1004,13 +1004,14 @@
     "effective": 14,
     "level": 8,
     "minutes": 9,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
-    "ticket": null,
+    "state": "failed",
+    "reason": "Queue job ended without a clean exit",
+    "ticket": "002697",
     "action": "Use the repaired observer once on the same two Tiny training prefixes. Match all 25 updates and the final digest. Require 22 compact calls, three fallbacks and no allocation retries. Preserve the first failure and the original combined ten-minute cap.",
     "ref": null,
     "path_minutes": 9,
-    "assigned_at": "2026-12-17T17:43:13+00:00",
+    "started_at": "2026-12-17T17:44:07+00:00",
+    "ended_at": "2026-12-17T17:44:33+00:00",
     "milestone": "W01"
    },
    {
@@ -1115,6 +1116,9 @@
     "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
     "ref": null,
     "wait_for": "dependencies",
+    "blocked_by": [
+     "W01-OBSERVED"
+    ],
     "path_minutes": 30,
     "milestone": "W01"
    },
@@ -1221,6 +1225,9 @@
     "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs.",
     "ref": null,
     "wait_for": "dependencies",
+    "blocked_by": [
+     "W01-OBSERVED"
+    ],
     "path_minutes": 20,
     "milestone": "W01"
    },
@@ -1315,6 +1322,7 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
+   "failed:W01-OBSERVED",
    "review-backlog"
   ],
   "reviews": [],
@@ -1378,15 +1386,15 @@
      "W01-MATCH",
      "W01-LAUNCHER"
     ],
-    "state": "claimed",
+    "state": "failed",
     "priority": 14,
     "effective": 14,
-    "reason": "Taken by Factory Log",
+    "reason": "Queue job ended without a clean exit",
     "needs": [],
     "level": 0,
     "lane": "GPU",
-    "ticket": null,
-    "focus": "W01-OBSERVED",
+    "ticket": "002695",
+    "focus": "W01-ELIGIBLE",
     "deliverables": [
      "W01-ELIGIBLE",
      "W01-DECIDE"
@@ -1763,7 +1771,8 @@
    "gpu_jobs": [],
    "cpu_milestones": 0,
    "cpu_target": 3,
-   "needs_refill": true
+   "needs_refill": true,
+   "watchdog": "off"
   }
  },
  "roadmap": {
@@ -1808,7 +1817,7 @@
     "seconds": {
      "accuracy": 1238010,
      "size": 300004,
-     "speed": 11562,
+     "speed": 11588,
      "delivery": 107821,
      "unassigned": 0
     }
@@ -1820,7 +1829,7 @@
     "seconds": {
      "accuracy": 113373,
      "size": 17,
-     "speed": 49,
+     "speed": 75,
      "delivery": 0,
      "unassigned": 0
     }
@@ -1844,7 +1853,7 @@
     "seconds": {
      "accuracy": 849204,
      "size": 74212,
-     "speed": 11562,
+     "speed": 11588,
      "delivery": 67655,
      "unassigned": 0
     }
