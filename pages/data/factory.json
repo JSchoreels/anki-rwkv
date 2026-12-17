@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-17T18:54:51+01:00",
- "updated": "2026-12-17 18:54",
- "material": "986f7b856976bfb6",
- "summary": "idle",
+ "generated_at": "2026-12-17T18:58:47+01:00",
+ "updated": "2026-12-17 18:58",
+ "material": "c796a976a439726e",
+ "summary": "running 002701",
  "graph": {
   "version": 1,
   "paused": false,
@@ -91,13 +91,13 @@
     "effective": 15,
     "level": 0,
     "minutes": 65,
-    "state": "ready",
+    "state": "running",
     "reason": "",
-    "ticket": null,
+    "ticket": "002701",
     "action": "Train from the filtered mixed endpoint with K=0.2 on the same 5,500 visits. Keep the saved K=0 control and check 2,750 steps.",
     "ref": "SM233",
     "path_minutes": 90,
-    "automatic": true,
+    "started_at": "2026-12-17T17:58:16+00:00",
     "milestone": "SM233"
    },
    {
@@ -109,11 +109,12 @@
     "effective": 16,
     "level": 0,
     "minutes": 840,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
     "ref": "SM234",
+    "wait_for": "lane",
     "path_minutes": 865,
     "automatic": true,
     "milestone": "SM234"
@@ -127,11 +128,12 @@
     "effective": 16,
     "level": 0,
     "minutes": 840,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
     "ref": "SM234",
+    "wait_for": "lane",
     "path_minutes": 865,
     "automatic": true,
     "milestone": "SM234"
@@ -145,11 +147,12 @@
     "effective": 16,
     "level": 0,
     "minutes": 840,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
     "ref": "SM234",
+    "wait_for": "lane",
     "path_minutes": 865,
     "automatic": true,
     "milestone": "SM234"
@@ -163,11 +166,12 @@
     "effective": 19,
     "level": 0,
     "minutes": 380,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure.",
     "ref": "SM235",
+    "wait_for": "lane",
     "path_minutes": 405,
     "automatic": true,
     "milestone": "SM235"
@@ -1608,17 +1612,10 @@
     "milestone": "STATE-ORDER"
    }
   ],
-  "ready": [
-   "SM233-EXTRA",
-   "SM234-STOCK",
-   "SM234-MIX",
-   "SM234-MID",
-   "SM235-LIGHT"
-  ],
+  "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "unclaimed:SM233-EXTRA"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -1772,19 +1769,20 @@
      "SM233-EXTRA",
      "SM233-REVIEW"
     ],
-    "state": "ready",
+    "state": "running",
     "priority": 15,
     "effective": 15,
     "reason": "",
     "needs": [],
     "level": 0,
     "lane": "GPU",
-    "ticket": null,
+    "ticket": "002701",
     "focus": "SM233-EXTRA",
     "deliverables": [
      "SM233-REVIEW"
     ],
-    "completed": 0
+    "completed": 0,
+    "started_at": "2026-12-17T17:58:16+00:00"
    },
    {
     "id": "SM234",
@@ -1804,10 +1802,11 @@
      "SM234-MID",
      "SM234-REVIEW"
     ],
-    "state": "ready",
+    "state": "waiting",
     "priority": 18,
     "effective": 16,
-    "reason": "",
+    "reason": "GPU already reserved",
+    "wait_for": "lane",
     "needs": [],
     "level": 0,
     "lane": "GPU",
@@ -1833,10 +1832,11 @@
      "SM235-LIGHT",
      "SM235-REVIEW"
     ],
-    "state": "ready",
+    "state": "waiting",
     "priority": 19,
     "effective": 19,
-    "reason": "",
+    "reason": "GPU already reserved",
+    "wait_for": "lane",
     "needs": [],
     "level": 0,
     "lane": "GPU",
@@ -2300,12 +2300,11 @@
    }
   ],
   "reserve": {
-   "gpu_minutes": 2363,
+   "gpu_minutes": 2318,
    "target_minutes": 1440,
    "refill_minutes": 2114,
    "shortfall_minutes": 0,
    "gpu_jobs": [
-    "SM233-EXTRA",
     "SM234-STOCK",
     "SM234-MIX",
     "SM234-MID",
@@ -2314,7 +2313,7 @@
    "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": false,
-   "watchdog": "off"
+   "watchdog": "active"
   }
  },
  "roadmap": {
@@ -3151,7 +3150,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Tiny extra pass with 20% grade weight (SM233-EXTRA).",
+   "id": "SM233-EXTRA, ticket 002701",
+   "kind": "gpu-train",
+   "decides": "Train from the filtered mixed endpoint with K=0.2 on the same 5,500 visits. Keep the saved K=0 control and check 2,750 steps.",
+   "why": "",
+   "job": "Tiny extra pass with 20% grade weight (SM233-EXTRA)",
+   "linked": true,
+   "track": "accuracy",
+   "ticket": "002701-sm233",
+   "started": "18:58",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~20:03"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -3391,7 +3406,11 @@
    "what": "Tiny extra pass with 20% grade weight (SM233-EXTRA).",
    "when": "Approved training · 45 GPU minutes estimated",
    "decides": "Train from the filtered mixed endpoint with K=0.2 on the same 5,500 visits. Keep the saved K=0 control and check 2,750 steps.",
-   "state": "planned"
+   "state": "running",
+   "started": "18:58",
+   "ticket": "002701-sm233",
+   "started_at": "2026-12-17T18:58:16+01:00",
+   "ends_at": "2026-12-17T19:43:16+01:00"
   },
   {
    "id": "SM234-STOCK",
