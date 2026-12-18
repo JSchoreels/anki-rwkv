@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-18T21:30:35+01:00",
- "updated": "2026-12-18 21:30",
- "material": "dc77c5e23719b289",
+ "generated_at": "2026-12-18T23:15:54+01:00",
+ "updated": "2026-12-18 23:15",
+ "material": "1b418a6a49717f84",
  "summary": "running 002737",
  "graph": {
   "version": 1,
@@ -761,6 +761,26 @@
     "assigned_at": "2026-12-17T13:09:37+00:00",
     "ended_at": "2026-12-17T13:13:38+00:00",
     "milestone": "DUE-STABLE"
+   },
+   {
+    "id": "SESSION-CADENCE",
+    "title": "Periodic Small queue refresh",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-LOCK"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 2,
+    "minutes": 60,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Verify predictions every 10, 25 and 50 answers against the opening and every-answer references on the same recorded public histories. One CPU worker, 30 minutes maximum.",
+    "ref": "SESSION-CADENCE",
+    "path_minutes": 60,
+    "assigned_at": "2026-12-18T22:15:26+00:00",
+    "milestone": "SESSION-CADENCE"
    },
    {
     "id": "W01-SELECT",
@@ -2115,8 +2135,7 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "review-backlog"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -3157,6 +3176,38 @@
     "assigned_at": "2026-12-17T19:40:57+00:00",
     "ended_at": "2026-12-17T19:42:19+00:00",
     "outcome": "With six inputs 761 cards crossed 82% and 71 reversed. Twelve refreshes swapped cards without a count change."
+   },
+   {
+    "id": "SESSION-CADENCE",
+    "title": "Refresh the queue in batches",
+    "action": "Measure how much recall accuracy periodic refreshes retain and how many unreviewed cards enter or leave the due list at 82%.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Live Small (SM205)",
+     "Session-opening freeze (SESSION-LOCK)"
+    ],
+    "members": [
+     "SESSION-CADENCE"
+    ],
+    "state": "claimed",
+    "priority": 1,
+    "effective": 1,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SESSION-LOCK"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-CADENCE",
+    "deliverables": [
+     "SESSION-CADENCE"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-18T22:15:26+00:00"
    },
    {
     "id": "LIVE-GRADE-SOURCE",
@@ -4403,7 +4454,7 @@
    "track": "accuracy",
    "ticket": "002737-sm234",
    "started": "18:13",
-   "elapsed": "3:17",
+   "elapsed": "5:02",
    "progress": null,
    "eta": "~05:27"
   }
