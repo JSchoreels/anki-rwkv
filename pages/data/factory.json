@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-18T18:13:48+01:00",
- "updated": "2026-12-18 18:13",
- "material": "1ceac81fc968c187",
- "summary": "running 002737, finished 002728",
+ "generated_at": "2026-12-18T18:17:32+01:00",
+ "updated": "2026-12-18 18:17",
+ "material": "dd2639a4d533db41",
+ "summary": "running 002737",
  "graph": {
   "version": 1,
   "paused": false,
@@ -4348,7 +4348,7 @@
    "track": "accuracy",
    "ticket": "002737-sm234",
    "started": "18:13",
-   "elapsed": "0:00",
+   "elapsed": "0:04",
    "progress": null,
    "eta": "~05:27"
   }
@@ -8600,7 +8600,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Small live grade weighting (SM234)",
-   "why": "The full-grade control passed both training checks. Verify the 20% and 50% arms against its update order and optimizer schedule before considering scoring.",
+   "why": "The full-grade control and 20% arm passed both training checks. Verify the 50% arm against the same starting weights, update order and optimizer schedule. Review label alignment separately before scoring.",
    "since": "12-17T18:53"
   },
   {
@@ -9594,6 +9594,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SM234-MIX",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "date": "12-18",
+   "ended_at": "2026-12-18T18:13:24+01:00",
+   "gpu_minutes": 672.99,
+   "name": "Small with 20% grade weight (SM234-MIX)",
+   "eval": "Filtered public training only · 8,000 histories · 44,012 updates",
+   "takeaway": "The 20% arm matched the full-grade control on starting weights and update order across both passes. Accuracy remains unmeasured.",
+   "detail": {
+    "verdict": "Training checks passed. Scoring requires a separate review.",
+    "notes": [
+     "Each pass covered 579,585,986 presentations and 503,568,522 Instant labels. The trainer revision, input protocol and 34 shared options matched the control. Both checkpoint and optimizer checks passed.",
+     "Equal label counts do not establish which reviews contributed to the loss. Individual training masks remain unverified."
+    ]
+   }
+  },
   {
    "id": "SM234-STOCK",
    "track": "accuracy",

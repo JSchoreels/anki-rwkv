@@ -32,7 +32,9 @@ The parallel-window planner (SM23-LANES, 002716) preserved all indices across 17
 
 The Small full-grade control (SM234-STOCK, 002717-sm234) completed in 11h15m09s. Both passes matched the archived update order and counts above. The source, initial weights, Muon continuation and recorded checkpoint hashes passed verification. The logs do not establish per-event mask identity or model quality.
 
-Small with 20% grade weight (SM234-MIX, 002728-sm234) started automatically at 07:00 Brussels. The input protocol, trainer revision and options matched the control except for the intended grade weight. Use the same packet logs and two-pass checks above after completion. Check the original ticket's exit and both claim releases. A dashboard check briefly retired the live ticket in error. The same process continued with restored claims. No restart or second run was needed.
+Small with 20% grade weight (SM234-MIX, 002728-sm234) finished at 18:13:24 Brussels after 11h12m59s. Both passes matched the full-grade control on starting parameters for the arm, trainer revision, input protocol, 34 common options and update order. Each arm continued from its own first-pass weights and Muon state. Both checkpoint pairs matched the recorded hashes. A dashboard check briefly retired the live ticket in error. The same process continued with restored claims and exited successfully, releasing both claims. No restart or second run was needed. Event-level mask identity remains unverified. No scoring or accuracy conclusion.
+
+Small with 50% grade weight (SM234-MID, 002737-sm234) started automatically at 18:13 Brussels. The dispatch, launch and input receipts matched the approved packet and control settings except for grade weight. Check both passes, initial parameters, order and continuation after the unique queue exit. Keep the event-mask and scoring reviews separate. The remaining Tiny 10% arm (SM235-LIGHT) stays under automatic dispatch.
 
 ## Recovery
 

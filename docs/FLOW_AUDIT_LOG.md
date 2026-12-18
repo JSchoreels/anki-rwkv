@@ -1171,3 +1171,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (9d92c46e names ticket, logs and outputs) · 6 pushed: ok (main even, no stray outputs)
 - 7 timing docs: n/a · 8 no waiting agent: ok (detached) · 9 outside work: ok (no timing overlap)
 - Trace and adapter hashes matched for 400 choices. The two forced sets shared 191 cards. The threshold paths stopped earlier.
+
+## 2026-12-18 10:11 — Dynamic replay evidence (002734-factory-due200, 002735-factory-due200, 002736-factory-due200)
+- verdict: ledger publication gap corrected
+- 1 lane: ok (ledger and Git) · 2 quiet: n/a · 3 expected: n/a (administrative claims) · 4 exit: ok (ledger detached, commits 0 in 1.0 and 0.8 s, all released)
+- 5 handoff: n/a · 6 pushed: ok (report 359c3481 and scoped ledger addition ec35afcc, main even and no stray output conflicts)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- The initial report left the ledger entry local. The follow-up claim published only that line and preserved unrelated edits.
+
+## 2026-12-18 18:13 — Small 20% grade weight (002728-sm234)
+- verdict: clean
+- 1 lane: ok (accuracy training) · 2 quiet: n/a · 3 expected: ok (672m59s, 674 estimated, 840 reserved) · 4 exit: ok (0)
+- 5 handoff: ok (7b6c21dc, packet log and both pass receipts) · 6 pushed: ok (main even, pinned source on remote branches, no stray branch copies)
+- 7 timing docs: n/a · 8 no waiting agent: ok (detached watchdog) · 9 outside work: ok (no timing or GPU overlap, separate heavy CPU claim)
+- Both 22,006-update receipts matched the completion record. The original wrapper released both restored claims. Automatic Small 50% training (002737-sm234) took both at 18:13:24 Brussels. No restart or duplicate exit.
