@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-18T21:29:01+01:00",
- "updated": "2026-12-18 21:29",
- "material": "6db9640a73d2c97f",
+ "generated_at": "2026-12-18T21:30:35+01:00",
+ "updated": "2026-12-18 21:30",
+ "material": "dc77c5e23719b289",
  "summary": "running 002737",
  "graph": {
   "version": 1,
@@ -2808,7 +2808,7 @@
     "completed": 1,
     "assigned_at": "2026-12-18T20:25:07+00:00",
     "ended_at": "2026-12-18T20:27:41+00:00",
-    "outcome": "The CPU pilot passed both reference checks for 29,517 recorded events in 14 of 32 histories. The effect of freezing scores requires separate analysis of eligible first presentations and remaining cards."
+    "outcome": "Holding opening scores fixed raised LogLoss by 6.88% versus refreshing after answers across 14 histories. After 100 answers, 8 of 25 sampled pools differed by at least ten due cards. Long-session ranking was inconclusive."
    },
    {
     "id": "DX03",
@@ -4403,7 +4403,7 @@
    "track": "accuracy",
    "ticket": "002737-sm234",
    "started": "18:13",
-   "elapsed": "3:15",
+   "elapsed": "3:17",
    "progress": null,
    "eta": "~05:27"
   }
@@ -8603,6 +8603,14 @@
  },
  "backlog": [
   {
+   "id": "SESSION-LOCK",
+   "track": "scheduling",
+   "status": "done",
+   "item": "Freeze Small at session opening (SESSION-LOCK)",
+   "why": "Updating after each answer predicted recall more accurately. Freezing the whole session raised LogLoss by 6.88%. Long-session ordering remains inconclusive.",
+   "since": "12-18T21:25"
+  },
+  {
    "id": "DUE-NEAR",
    "track": "scheduling",
    "status": "done",
@@ -9649,6 +9657,73 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-LOCK",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-18",
+   "started_at": "2026-12-18T21:25:08+01:00",
+   "ended_at": "2026-12-18T21:26:46+01:00",
+   "gpu_minutes": 0,
+   "name": "Freeze Small at session opening (SESSION-LOCK)",
+   "eval": "Small Instant (SM205) · 19,380 matched outcomes · 706 sessions · 14 histories",
+   "takeaway": "Freezing recall estimates raised LogLoss by 6.88% versus refreshing after each answer. After 100 answers, 8 of 25 pools differed by at least ten due cards.",
+   "detail": {
+    "verdict": "Keep refreshing recall estimates after answers. The pilot did not settle whether to reorder cards.",
+    "notes": [
+     "Opening means the first recorded show after a break of at least 30 minutes. Fourteen of 32 public histories had scored events within the first 5,000 answers. The comparison covers first appearances of known cards in the first 200 positions.",
+     "LogLoss was 0.347715 at opening, 0.325319 after answers and 0.321623 at question time. The relative increase versus after-answer refresh was 6.88% (paired 95% interval +2.75% to +12.36%, 2,000 history resamples). In 103 sessions reaching 100 answers, the first 100 showed a 9.47% increase. Long-session ranking was inconclusive.",
+     "At 82%, each side removed answered cards from the same 128-card pool. At 100 answers the median absolute difference was six cards. Refreshing increased the count in 16 pools and decreased it in seven. The mean signed difference was +2.60 cards (95% interval −8.23 to +11.85). Only three pools reached 200 answers.",
+     "These are recorded paths and sampled pools. Full-deck counts, outcomes under different choices and achieved retention are unknown. No release change."
+    ],
+    "table": {
+     "head": [
+      "Answers",
+      "Pools",
+      "Mean due at opening minus answered cards",
+      "Mean due after refresh",
+      "Median absolute gap"
+     ],
+     "rows": [
+      [
+       "0",
+       "25",
+       "32.32",
+       "32.32",
+       "0"
+      ],
+      [
+       "1",
+       "25",
+       "31.96",
+       "29.88",
+       "4"
+      ],
+      [
+       "10",
+       "25",
+       "28.56",
+       "23.64",
+       "6"
+      ],
+      [
+       "50",
+       "25",
+       "23.92",
+       "26.16",
+       "6"
+      ],
+      [
+       "100",
+       "25",
+       "22.12",
+       "24.72",
+       "6"
+      ]
+     ]
+    }
+   }
+  },
   {
    "id": "SM234-MIX",
    "track": "accuracy",
