@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-18T18:17:32+01:00",
- "updated": "2026-12-18 18:17",
- "material": "dd2639a4d533db41",
+ "generated_at": "2026-12-18T21:25:36+01:00",
+ "updated": "2026-12-18 21:25",
+ "material": "66e84b4ac902c576",
  "summary": "running 002737",
  "graph": {
   "version": 1,
@@ -446,6 +446,26 @@
     "ref": null,
     "path_minutes": 10,
     "milestone": "DUE-STABLE"
+   },
+   {
+    "id": "SESSION-LOCK",
+    "title": "Small recall at session opening",
+    "lane": "CPU",
+    "needs": [
+     "SM231"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 1,
+    "minutes": 60,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Check the first public block with one CPU worker for at most 30 minutes. Compare session-opening queries against archived live and last-answer controls, then verify the receipt.",
+    "ref": "SESSION-LOCK",
+    "path_minutes": 60,
+    "assigned_at": "2026-12-18T20:25:07+00:00",
+    "milestone": "SESSION-LOCK"
    },
    {
     "id": "W01-BOUNDS",
@@ -2094,8 +2114,7 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "review-backlog"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -2754,6 +2773,38 @@
     "assigned_at": "2026-12-17T13:09:37+00:00",
     "ended_at": "2026-12-17T13:19:18+00:00",
     "outcome": "Anchor membership and order together for research. Keep the existing rollback."
+   },
+   {
+    "id": "SESSION-LOCK",
+    "title": "Freeze Small at session opening",
+    "action": "Measure how holding predictions fixed from the opening question affects recall accuracy and the number of known cards due at 82% in a public pilot.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Live Small (SM205)",
+     "Matched six-bit Small (SM231)"
+    ],
+    "members": [
+     "SESSION-LOCK"
+    ],
+    "state": "claimed",
+    "priority": 1,
+    "effective": 1,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SM231"
+    ],
+    "level": 1,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-LOCK",
+    "deliverables": [
+     "SESSION-LOCK"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-18T20:25:07+00:00"
    },
    {
     "id": "DX03",
@@ -4348,7 +4399,7 @@
    "track": "accuracy",
    "ticket": "002737-sm234",
    "started": "18:13",
-   "elapsed": "0:04",
+   "elapsed": "3:12",
    "progress": null,
    "eta": "~05:27"
   }
