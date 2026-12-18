@@ -1185,3 +1185,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (7b6c21dc, packet log and both pass receipts) · 6 pushed: ok (main even, pinned source on remote branches, no stray branch copies)
 - 7 timing docs: n/a · 8 no waiting agent: ok (detached watchdog) · 9 outside work: ok (no timing or GPU overlap, separate heavy CPU claim)
 - Both 22,006-update receipts matched the completion record. The original wrapper released both restored claims. Automatic Small 50% training (002737-sm234) took both at 18:13:24 Brussels. No restart or duplicate exit.
+
+## 2026-12-18 18:17 — Small training publication (002738-factory-mix)
+- verdict: clean
+- 1 lane: ok (ledger and Git) · 2 quiet: n/a · 3 expected: ok (2.1 s of 1 min) · 4 exit: ok (0, both claims released)
+- 5 handoff: n/a · 6 pushed: ok (ea198aaa, five scoped files including one ledger addition, main even and no stray branch copies)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Pages run 50347720846 passed. The live snapshot shows one Small 20% result and the running Small 50% arm.

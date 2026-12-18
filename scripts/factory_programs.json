@@ -2,6 +2,16 @@
   "version": 1,
   "tasks": [
     {
+      "id": "SESSION-LOCK",
+      "title": "Small recall at session opening",
+      "priority": 1,
+      "lane": "CPU",
+      "needs": ["SM231"],
+      "minutes": 60,
+      "action": "Check the first public block with one CPU worker for at most 30 minutes. Compare session-opening queries against archived live and last-answer controls, then verify the receipt.",
+      "ref": "SESSION-LOCK"
+    },
+    {
       "id": "DUE-200",
       "title": "Small choices over 200 reviews",
       "priority": 1,
@@ -229,6 +239,15 @@
     }
   ],
   "milestones": [
+    {
+      "id": "SESSION-LOCK",
+      "title": "Freeze Small at session opening",
+      "goal": "Scheduling",
+      "sizes": ["Small"],
+      "models": ["Live Small (SM205)", "Matched six-bit Small (SM231)"],
+      "action": "Measure how holding predictions fixed from the opening question affects recall accuracy and the number of known cards due at 82% in a public pilot.",
+      "members": ["SESSION-LOCK"]
+    },
     {
       "id": "DUE-200",
       "title": "Small choices over 200 reviews",
