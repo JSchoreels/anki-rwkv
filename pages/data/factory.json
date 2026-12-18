@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-18T09:53:47+01:00",
- "updated": "2026-12-18 09:53",
- "material": "4d9c89e7a936231f",
+ "generated_at": "2026-12-18T10:09:08+01:00",
+ "updated": "2026-12-18 10:09",
+ "material": "31e5f887cdd7c6ca",
  "summary": "running 002728",
  "graph": {
   "version": 1,
@@ -2056,13 +2056,14 @@
     "effective": 1,
     "level": 14,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Replay two synthetic sessions with the same Small model and query gaps of zero and five seconds. Re-rank after each real model update and count replacements and position matches.",
     "ref": "DUE-200",
     "path_minutes": 60,
     "assigned_at": "2026-12-18T08:51:34+00:00",
+    "ended_at": "2026-12-18T09:08:13+00:00",
     "milestone": "DUE-200"
    },
    {
@@ -2093,7 +2094,8 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
   "reviews": [],
   "milestones": [
@@ -3427,10 +3429,10 @@
     "members": [
      "DUE-200"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 1,
     "effective": 1,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "DUE-SMALL"
     ],
@@ -3441,8 +3443,10 @@
     "deliverables": [
      "DUE-200"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-18T08:51:34+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-18T08:51:34+00:00",
+    "ended_at": "2026-12-18T09:08:13+00:00",
+    "outcome": "In one synthetic replay with all cards eligible, the two paths shared 191 of 200 cards and matched at eight positions. At 82% the queues first emptied after four and twelve answers."
    },
    {
     "id": "DUE-POLICY",
@@ -4345,7 +4349,7 @@
    "track": "accuracy",
    "ticket": "002728-sm234",
    "started": "07:00",
-   "elapsed": "2:53",
+   "elapsed": "3:08",
    "progress": null,
    "eta": "~18:14"
   }
