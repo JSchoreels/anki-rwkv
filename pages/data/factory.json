@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-18T09:14:06+01:00",
- "updated": "2026-12-18 09:14",
- "material": "6e37cce30f4ee2bd",
+ "generated_at": "2026-12-18T09:53:47+01:00",
+ "updated": "2026-12-18 09:53",
+ "material": "4d9c89e7a936231f",
  "summary": "running 002728",
  "graph": {
   "version": 1,
@@ -2046,6 +2046,26 @@
     "milestone": "DUE-SMALL"
    },
    {
+    "id": "DUE-200",
+    "title": "Small choices over 200 reviews",
+    "lane": "CPU",
+    "needs": [
+     "DUE-SMALL"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 14,
+    "minutes": 60,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Replay two synthetic sessions with the same Small model and query gaps of zero and five seconds. Re-rank after each real model update and count replacements and position matches.",
+    "ref": "DUE-200",
+    "path_minutes": 60,
+    "assigned_at": "2026-12-18T08:51:34+00:00",
+    "milestone": "DUE-200"
+   },
+   {
     "id": "DUE-POLICY",
     "title": "Choose the stable scheduling policy",
     "lane": "CPU",
@@ -2073,8 +2093,7 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "review-backlog"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -3395,6 +3414,37 @@
     "outcome": "Direct and tiled CPU gradients agreed through 65,516 positions on a synthetic head. Device rounding and speed remain open."
    },
    {
+    "id": "DUE-200",
+    "title": "Small choices over 200 reviews",
+    "action": "Measure how often different next choices change the set studied after 200 answers in a synthetic session.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Live Small (SM205)"
+    ],
+    "members": [
+     "DUE-200"
+    ],
+    "state": "claimed",
+    "priority": 1,
+    "effective": 1,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "DUE-SMALL"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-200",
+    "deliverables": [
+     "DUE-200"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-18T08:51:34+00:00"
+   },
+   {
     "id": "DUE-POLICY",
     "title": "Choose the stable scheduling policy",
     "action": "Decide which policy merits further testing. Report live and scheduling accuracy separately, membership and Ascending R, legitimate timer expiry, remaining native gaps and state cost. Keep build 126 unchanged. No promotion or fitting.",
@@ -4295,7 +4345,7 @@
    "track": "accuracy",
    "ticket": "002728-sm234",
    "started": "07:00",
-   "elapsed": "2:13",
+   "elapsed": "2:53",
    "progress": null,
    "eta": "~18:14"
   }
