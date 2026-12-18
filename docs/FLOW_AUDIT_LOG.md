@@ -1206,3 +1206,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (048d098d and f3a13ef0 on main, no stray branch copies)
 - 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
 - Pages run 50382361791 passed. Verified one aggregate result and its due-count table on the live dashboard.
+
+## 2026-12-18 23:20 — Periodic Small queue refresh (002743-sessioncadence)
+- verdict: clean
+- 1 lane: ok (CPU-heavy only) · 2 quiet: n/a · 3 expected: ok (279.8 s of 30 min) · 4 exit: ok (0, released)
+- 5 handoff: ok (aa821f40 and receipt) · 6 pushed: ok (main current, no stray outputs)
+- 7 timing docs: n/a · 8 no waiting agent: ok (detached pilot) · 9 outside work: ok (separate training lane)
+- All 14 output hashes passed. The same-pass analysis separates the earlier 82% snapshot discrepancy from refresh jumps.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-18T23:15:54+01:00",
- "updated": "2026-12-18 23:15",
- "material": "1b418a6a49717f84",
+ "generated_at": "2026-12-18T23:24:31+01:00",
+ "updated": "2026-12-18 23:24",
+ "material": "7d781cbf0a358b9c",
  "summary": "running 002737",
  "graph": {
   "version": 1,
@@ -773,13 +773,14 @@
     "effective": 1,
     "level": 2,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Verify predictions every 10, 25 and 50 answers against the opening and every-answer references on the same recorded public histories. One CPU worker, 30 minutes maximum.",
     "ref": "SESSION-CADENCE",
     "path_minutes": 60,
     "assigned_at": "2026-12-18T22:15:26+00:00",
+    "ended_at": "2026-12-18T22:20:57+00:00",
     "milestone": "SESSION-CADENCE"
    },
    {
@@ -2135,7 +2136,8 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
   "reviews": [],
   "milestones": [
@@ -3192,10 +3194,10 @@
     "members": [
      "SESSION-CADENCE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 1,
     "effective": 1,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-LOCK"
     ],
@@ -3206,8 +3208,10 @@
     "deliverables": [
      "SESSION-CADENCE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-18T22:15:26+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-18T22:15:26+00:00",
+    "ended_at": "2026-12-18T22:20:57+00:00",
+    "outcome": "Every 10 answers retained 51.1% of the LogLoss improvement over freezing at opening. Every 25 and 50 retained 43.3% and 32.0%. Median absolute jumps at 82% rose from 3 to 4 to 5 cards per refresh in 25 sampled pools. All comparisons used controls from the same pass."
    },
    {
     "id": "LIVE-GRADE-SOURCE",
@@ -4454,7 +4458,7 @@
    "track": "accuracy",
    "ticket": "002737-sm234",
    "started": "18:13",
-   "elapsed": "5:02",
+   "elapsed": "5:11",
    "progress": null,
    "eta": "~05:27"
   }
@@ -8654,6 +8658,14 @@
  },
  "backlog": [
   {
+   "id": "SESSION-CADENCE",
+   "track": "scheduling",
+   "status": "done",
+   "item": "Periodic queue refresh (SESSION-CADENCE)",
+   "why": "Every 10 answers kept the most predictive gain of the periodic schedules. Longer intervals gave fewer but larger due-count jumps.",
+   "since": "12-18T23:15"
+  },
+  {
    "id": "SESSION-LOCK",
    "track": "scheduling",
    "status": "done",
@@ -9708,6 +9720,79 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-CADENCE",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-18",
+   "started_at": "2026-12-18T23:15:26+01:00",
+   "ended_at": "2026-12-18T23:20:05+01:00",
+   "gpu_minutes": 0,
+   "name": "Periodic queue refresh (SESSION-CADENCE)",
+   "eval": "Small Instant (SM205) · 19,380 matched outcomes · 706 sessions · 14 histories",
+   "takeaway": "Refreshing every 10, 25 or 50 answers kept 51.1%, 43.3% or 32.0% of the LogLoss improvement over freezing at opening. Median jumps were 3, 4 and 5 cards per refresh.",
+   "detail": {
+    "verdict": "Every 10 answers gave the best accuracy and smallest typical jump among the three periodic schedules.",
+    "notes": [
+     "Gain measures the share of the LogLoss reduction from opening only to refreshing after every answer. The first 200 positions include short sessions. Intervals use 2,000 paired history resamples. First 100 gain covers only the 103 sessions reaching 100 answers.",
+     "At 82%, jumps measure the absolute change in cards due per refresh across 25 fixed 128-card pools through answer 100. Answered cards were removed first. A zero jump can hide swaps.",
+     "The comparison uses controls from the same pass. At 82%, 12 of 128 shared snapshot rows differed from the prior run. Eight refreshed totals differed by up to four cards. The cause remains unresolved.",
+     "This replay measures predictions on recorded answers. Full-deck counts and achieved retention remain unknown. The existing Advanced interval requires precomputation. Background behavior remains unverified. No defaults changed."
+    ],
+    "table": {
+     "head": [
+      "Refresh",
+      "LogLoss",
+      "Gain retained (95% interval)",
+      "First 100 gain",
+      "Median absolute jump",
+      "Mean absolute jump"
+     ],
+     "rows": [
+      [
+       "Every answer",
+       "0.325295",
+       "100%",
+       "100%",
+       "1",
+       "3.41"
+      ],
+      [
+       "Every 10",
+       "0.336238",
+       "51.1% (39.0–68.7%)",
+       "60.1%",
+       "3",
+       "7.00"
+      ],
+      [
+       "Every 25",
+       "0.337993",
+       "43.3% (33.6–64.4%)",
+       "47.7%",
+       "4",
+       "8.64"
+      ],
+      [
+       "Every 50",
+       "0.340521",
+       "32.0% (24.8–49.2%)",
+       "32.6%",
+       "5",
+       "11.18"
+      ],
+      [
+       "Opening only",
+       "0.347684",
+       "0%",
+       "0%",
+       "—",
+       "—"
+      ]
+     ]
+    }
+   }
+  },
   {
    "id": "SESSION-LOCK",
    "track": "scheduling",
