@@ -647,13 +647,15 @@ def run_command(command, heartbeat=60.0, record=None):
 
 # ----------------------------------------------------------------------------- commands
 
-def status():
+def status(*, read_only=False):
     for start, end, window in _quiet_windows():
         if end > datetime.now():
             print(f"[queue] GPU quiet window ({window.get('scope', 'all')}) {window.get('start')} to {window.get('end')}: {window.get('reason', '')}")
-    _ensure_dirs()
+    if not read_only:
+        _ensure_dirs()
     now = _utc()
-    live = sweep()
+    # A dashboard process may not see the host PIDs. Never retire tickets from that view.
+    live = _load() if read_only else sweep()
     running = [record for record in live if record["state"] == "running"]
     waiting = [record for record in live if record["state"] != "running"]
     print("[queue] running:" if running else "[queue] running: none")
@@ -731,10 +733,11 @@ def main():
     p.add_argument("--ticket", required=True)
     p.add_argument("--owner", required=True)
     p.add_argument("--force", action="store_true")
-    sub.add_parser("status")
+    sub.add_parser("status").add_argument("--read-only", action="store_true",
+                                          help="Report recorded tickets without pruning them or releasing claims")
     args = parser.parse_args()
     if args.action == "status":
-        status()
+        status(read_only=args.read_only)
         return
     if args.action == "cancel":
         cancel(args.ticket, args.owner, args.force)

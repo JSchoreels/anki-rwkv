@@ -28,6 +28,12 @@ For Tiny the base, wrapper and output digests matched, with fresh AdamW on the p
 
 The parallel-window planner (SM23-LANES, 002716) preserved all indices across 176 invented lengths. Eight lanes of 8,192 versus one of 32,768 introduce another carry boundary at 8,193, change update membership at 32,769 and reorder indices at 73,729. Four lanes preserve update counts but first change membership at 40,961. These layouts cannot serve as drop-in speed comparisons.
 
+## Small grade weighting · December 18
+
+The Small full-grade control (SM234-STOCK, 002717-sm234) completed in 11h15m09s. Both passes matched the archived update order and counts above. The source, initial weights, Muon continuation and recorded checkpoint hashes passed verification. The logs do not establish per-event mask identity or model quality.
+
+Small with 20% grade weight (SM234-MIX, 002728-sm234) started automatically at 07:00 Brussels. The input protocol, trainer revision and options matched the control except for the intended grade weight. Use the same packet logs and two-pass checks above after completion. Check the original ticket's exit and both claim releases. A dashboard check briefly retired the live ticket in error. The same process continued with restored claims. No restart or second run was needed.
+
 ## Recovery
 
 Check live claims, packet hashes, heartbeat and work identity before touching a service. A missing pulse alone never justifies a new job. Keep existing completion events and the hourly fallback. The [watchdog procedure](../FACTORY_GRAPH.md#rolling-reserve-and-automatic-dispatch) describes pauses, stops and incident handling. Do not admit scoring without separate review. No release, donor training or scheduling change.

@@ -3,7 +3,7 @@
 
 Inputs (all read-only):
   pages/data/factory-curated.json   headline cards, NOW notes, PLAN rows (optional `match`), BACKLOG, RESULTS, known labels
-  scripts/r01_queue.py status       running / waiting tickets of owner small-model
+  scripts/r01_queue.py status --read-only   recorded running / waiting tickets of owner small-model
   artifacts/coordination/queue/     ticket files (start time, expected minutes) and history.jsonl (finished tickets)
   <worktree>/artifacts/small-model/runbook-*.log   newest log: latest training progress line
   <worktree>/artifacts/small-model/heldout.jsonl   464-user scoring rows -> new "pending" result rows
@@ -103,10 +103,11 @@ def read_json(path):
 
 
 def queue_state():
-    """Running and waiting tickets of OWNER, from `r01_queue.py status` plus their ticket files."""
+    """Read recorded tickets without sweeping processes or releasing claims."""
     try:
-        text = subprocess.run([str(PY), "scripts/r01_queue.py", "status"], cwd=ROOT, capture_output=True, text=True,
-                              timeout=60, encoding="utf-8", errors="replace").stdout
+        text = subprocess.run([str(PY), "scripts/r01_queue.py", "status", "--read-only"], cwd=ROOT,
+                              capture_output=True, text=True, timeout=60, encoding="utf-8",
+                              errors="replace", check=True).stdout
     except (OSError, subprocess.SubprocessError):
         return None
     running, waiting = [], []

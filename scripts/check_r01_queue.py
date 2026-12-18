@@ -126,6 +126,12 @@ def check_stale_ticket(h, report):
     claim.mkdir(parents=True)
     (claim / "owner.json").write_text(json.dumps({"owner": "ghost", "purpose": "crashed", "since": "2026-01-01T00:00:00+00:00", "pid": ghost.pid, "ticket": "000001-ghost"}), encoding="utf-8")
     (tickets / "000001-ghost.json").write_text(json.dumps({"ticket": "000001-ghost", "seq": 1, "owner": "ghost", "purpose": "crashed", "claims": ["gpu"], "state": "running", "created": "2026-01-01T00:00:00+00:00", "started": "2026-01-01T00:00:00+00:00", "pid": ghost.pid, "pid_started": started, "held": ["gpu"]}), encoding="utf-8")
+    # A publisher without process visibility must leave even a dead PID to the real scheduler.
+    ticket = tickets / "000001-ghost.json"
+    original = ticket.read_bytes(), (claim / "owner.json").read_bytes()
+    snapshot = h.command("status", "--read-only")
+    assert snapshot.returncode == 0 and "000001-ghost running" in snapshot.stdout, snapshot
+    assert original == (ticket.read_bytes(), (claim / "owner.json").read_bytes())
     launched = time.time()
     h.run("F", 0.2, ["gpu"])
     h.wait("F")

@@ -1130,3 +1130,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (committed native scheduling handoff names the ticket, queue logs and ds1 outputs) · 6 pushed: ok (main even with origin/main, no branch copies among 391,020 ignored files)
 - 7 docs: n/a · 8 no waiting agent: ok (Factory Log detached, noninteractive output) · 9 outside work: ok (cpu-heavy held, no timing overlap)
 - The isolated native test passed. Binary and trace hashes matched the ds1 receipt for 168 records.
+
+## 2026-12-17 20:51 — Anchored scheduling policy (002727-due-policy)
+- verdict: clean
+- 1 lane: ok (Git only) · 2 quiet: n/a · 3 expected: ok (1.3 s of 1 min) · 4 exit: ok (0)
+- 5 handoff: n/a · 6 pushed: ok (main and origin/main contain c567d89a, zero branch copies among 391,020 ignored files)
+- 7 docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- All seven paths matched the claim and git show --check passed. The committed native scheduling handoff now names due-near/result.json and due-motion/result.json. Both files exist and contain the respective script hashes.
+
+## 2026-12-18 07:00 — Small full-grade control (002717-sm234)
+- verdict: clean
+- 1 lane: ok (accuracy training) · 2 quiet: n/a · 3 expected: ok (675m09s, 674 estimated, 840 reserved) · 4 exit: ok (0)
+- 5 handoff: ok (live training handoff d9d19008, both pass receipts and packet queue.log) · 6 pushed: ok (main even, pinned source on remote branches, no branch copies among 391,034 ignored files)
+- 7 timing docs: n/a · 8 no waiting agent: ok (detached watchdog) · 9 outside work: ok (no timing overlap)
+- Both pass orders, offsets and checkpoint digests verified. No scoring admission.
