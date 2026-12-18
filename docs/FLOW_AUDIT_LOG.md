@@ -1199,3 +1199,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (b30c264c, queue log and output receipt) · 6 pushed: ok (main even, no separate checkout or stray branch copies)
 - 7 timing docs: n/a · 8 no waiting agent: ok (detached pilot) · 9 outside work: ok (no timing overlap, separate GPU and training-source claims)
 - Both archived reference checks and all 14 output hashes passed. The operator left the frozen-score analysis to its owner.
+
+## 2026-12-18 21:31 — Session-opening publication (002741-factory-sessionlock, 002742-factory-sessionlock)
+- verdict: clean
+- 1 lane: ok (ledger and Git) · 2 quiet: n/a · 3 expected: ok (2.1 s and 1.6 s of 1 min each) · 4 exit: ok (both 0 and released)
+- 5 handoff: n/a · 6 pushed: ok (048d098d and f3a13ef0 on main, no stray branch copies)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Pages run 50382361791 passed. Verified one aggregate result and its due-count table on the live dashboard.

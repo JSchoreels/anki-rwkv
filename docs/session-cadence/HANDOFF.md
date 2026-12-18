@@ -1,0 +1,9 @@
+# Periodic queue refresh (SESSION-CADENCE)
+
+The periodic Small pilot (002743-sessioncadence) started at 23:15:26 Brussels on December 18. The detached ticket holds only the heavy CPU lane. One attempt, one thread, 30 minutes including preparation, with a 1,780-second worker limit. Stop on failure or timeout. No retry or extension. No GPU, fitting, new cohort, app changes or private data.
+
+The question is how much accuracy survives a refresh every 10, 25 or 50 answers, and how much the remaining due count changes at each refresh. Keep the existing [session-opening reference](../session-lock/HANDOFF.md) and its every-answer control. All recorded answers advance the model. The first choice affected by a refresh after N answers is choice N+1. For the 82% comparison remove answered cards first, then compare the same unreviewed candidates on both sides. The counts apply to fixed 128-card pools, not entire decks.
+
+The local runbook is `artifacts/stable-due-count/session-cadence/cadence.py`, invoked from main with the absolute virtual environment interpreter, `-B`, the absolute runbook path and `run`. The design is in the same folder. The operator directory `artifacts/factory-page/codex/session-cadence/` holds `queue.log`, `queue.err`, `status.md` and the receipt verifier. After a successful queue exit and CPU release, verify `output/passed.json` under the runbook directory and the output hashes. Preserve the prior roster of 14 contributing slots, 29,517 control keys, 19,380 primary outcomes and 25 pools. Require per-history absolute LogLoss drift at most 0.0002 for the reference forecasts. Report any threshold drift separately.
+
+The analysis owner handles the paired comparisons and jump distributions. Keep individual records local. No claim about full-deck workload, alternative answer trajectories, achieved retention or an app release.

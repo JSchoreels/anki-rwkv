@@ -2,6 +2,16 @@
   "version": 1,
   "tasks": [
     {
+      "id": "SESSION-CADENCE",
+      "title": "Periodic Small queue refresh",
+      "priority": 1,
+      "lane": "CPU",
+      "needs": ["SESSION-LOCK"],
+      "minutes": 60,
+      "action": "Verify predictions every 10, 25 and 50 answers against the opening and every-answer references on the same recorded public histories. One CPU worker, 30 minutes maximum.",
+      "ref": "SESSION-CADENCE"
+    },
+    {
       "id": "SESSION-LOCK",
       "title": "Small recall at session opening",
       "priority": 1,
@@ -239,6 +249,15 @@
     }
   ],
   "milestones": [
+    {
+      "id": "SESSION-CADENCE",
+      "title": "Refresh the queue in batches",
+      "goal": "Scheduling",
+      "sizes": ["Small"],
+      "models": ["Live Small (SM205)", "Session-opening freeze (SESSION-LOCK)"],
+      "action": "Measure how much recall accuracy periodic refreshes retain and how many unreviewed cards enter or leave the due list at 82%.",
+      "members": ["SESSION-CADENCE"]
+    },
     {
       "id": "SESSION-LOCK",
       "title": "Freeze Small at session opening",
