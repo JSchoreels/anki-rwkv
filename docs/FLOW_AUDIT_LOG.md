@@ -1144,3 +1144,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (live training handoff d9d19008, both pass receipts and packet queue.log) · 6 pushed: ok (main even, pinned source on remote branches, no branch copies among 391,034 ignored files)
 - 7 timing docs: n/a · 8 no waiting agent: ok (detached watchdog) · 9 outside work: ok (no timing overlap)
 - Both pass orders, offsets and checkpoint digests verified. No scoring admission.
+
+## 2026-12-18 07:07 — Dashboard status protection (002729-factory-status, 002730-factory-status)
+- verdict: clean
+- 1 lane: ok (plan and Git) · 2 quiet: n/a · 3 expected: n/a (administrative claims) · 4 exit: ok (plan detached, commit 0 in 0.9 s, both released)
+- 5 handoff: n/a · 6 pushed: ok (main and origin/main at 7b6c21dc, no branch copies among 391,053 ignored files)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- The isolated queue suite passed in 78.6 s. The dashboard read preserved the ticket and claim bytes. The scheduler subsequently cleared the stale fixture.

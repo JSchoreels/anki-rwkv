@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-18T07:03:54+01:00",
- "updated": "2026-12-18 07:03",
- "material": "9ecdc726277e4c89",
+ "generated_at": "2026-12-18T09:14:06+01:00",
+ "updated": "2026-12-18 09:14",
+ "material": "6e37cce30f4ee2bd",
  "summary": "running 002728",
  "graph": {
   "version": 1,
@@ -4295,7 +4295,7 @@
    "track": "accuracy",
    "ticket": "002728-sm234",
    "started": "07:00",
-   "elapsed": "0:03",
+   "elapsed": "2:13",
    "progress": null,
    "eta": "~18:14"
   }
@@ -8542,7 +8542,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Small live grade weighting (SM234)",
-   "why": "Can the full-pass Tiny treatment improve live Small against a fresh matched control while preserving grade accuracy?",
+   "why": "The full-grade control passed both training checks. Verify the 20% and 50% arms against its update order and optimizer schedule before considering scoring.",
    "since": "12-17T18:53"
   },
   {
@@ -9536,6 +9536,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SM234-STOCK",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "date": "12-18",
+   "ended_at": "2026-12-18T07:00:23+01:00",
+   "gpu_minutes": 675.16,
+   "name": "Small full-grade control (SM234-STOCK)",
+   "eval": "Filtered public training only · 8,000 histories · 44,012 updates",
+   "takeaway": "Both passes matched the archived update order. This establishes the control for testing lower grade weights. Accuracy remains unmeasured.",
+   "detail": {
+    "verdict": "Training checks passed. Scoring requires a separate review.",
+    "notes": [
+     "Each pass covered 579,585,986 presentations and 503,568,522 Instant labels. The source, starting weights, checkpoint hashes and optimizer continuation passed verification.",
+     "The logs record label counts. They cannot establish that the same individual reviews contributed to the loss across arms."
+    ]
+   }
+  },
   {
    "id": "DUE-POLICY",
    "track": "scheduling",
