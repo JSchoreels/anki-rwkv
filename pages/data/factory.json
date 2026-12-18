@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-18T21:25:36+01:00",
- "updated": "2026-12-18 21:25",
- "material": "66e84b4ac902c576",
+ "generated_at": "2026-12-18T21:29:01+01:00",
+ "updated": "2026-12-18 21:29",
+ "material": "6db9640a73d2c97f",
  "summary": "running 002737",
  "graph": {
   "version": 1,
@@ -458,13 +458,14 @@
     "effective": 1,
     "level": 1,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check the first public block with one CPU worker for at most 30 minutes. Compare session-opening queries against archived live and last-answer controls, then verify the receipt.",
     "ref": "SESSION-LOCK",
     "path_minutes": 60,
     "assigned_at": "2026-12-18T20:25:07+00:00",
+    "ended_at": "2026-12-18T20:27:41+00:00",
     "milestone": "SESSION-LOCK"
    },
    {
@@ -2114,7 +2115,8 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
   "reviews": [],
   "milestones": [
@@ -2789,10 +2791,10 @@
     "members": [
      "SESSION-LOCK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 1,
     "effective": 1,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SM231"
     ],
@@ -2803,8 +2805,10 @@
     "deliverables": [
      "SESSION-LOCK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-18T20:25:07+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-18T20:25:07+00:00",
+    "ended_at": "2026-12-18T20:27:41+00:00",
+    "outcome": "The CPU pilot passed both reference checks for 29,517 recorded events in 14 of 32 histories. The effect of freezing scores requires separate analysis of eligible first presentations and remaining cards."
    },
    {
     "id": "DX03",
@@ -4399,7 +4403,7 @@
    "track": "accuracy",
    "ticket": "002737-sm234",
    "started": "18:13",
-   "elapsed": "3:12",
+   "elapsed": "3:15",
    "progress": null,
    "eta": "~05:27"
   }
