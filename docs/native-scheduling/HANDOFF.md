@@ -2,6 +2,14 @@
 
 Scope follows [the synthetic authorization (D-1217-06)](../decisions/DECISIONS-full.md#d-1217-06---test-big-and-small-in-isolated-scratch-you). Only invented inputs are permitted. Test copies use the locked offline toolchain and separate build targets. Never modify or run the baseline. No production, collection, donor, training or release work.
 
+## Small choices over 200 reviews (DUE-200) · December 18
+
+The isolated replay (002732-due200) started at 09:53 Brussels on the heavy CPU lane with a 40-minute limit. Only the gap input on native Small Instant (SM205) queries changes between zero and five seconds. Each side ranks all remaining cards out of 320, choosing the lowest recall first with card ID as the tie break. Each answer updates its own session. The response is fixed per card and the clocks are fixed per position. All remaining cards qualify for this primary comparison. At 82%, follow each sequence only until its first empty set or the 200th answer.
+
+The local runbook and queue logs are under `artifacts/factory-page/codex/due-200/` in main. See `design.md`, `run.py`, `replay.rs`, `queue.log` and `queue.err`. Native evidence lives under `artifacts/stable-due-count/126-check/d200/` in `report.json`, `test.log`, `trace.json` and `passed.json`. Preserve the original ticket and stop on incomplete evidence.
+
+After confirming the unique successful queue exit, run `.venv/Scripts/python.exe -B artifacts/factory-page/codex/due-200/verify.py final` once. Read `result.json` beside the verifier. Report shared cards, replacements per side, exact position agreement and set convergence at 1, 10, 50, 100, 150 and 200. Separate forced eligibility from the threshold prefix. One invented session cannot estimate the frequency of these differences in real use.
+
 ## Session inputs and stable due counts · December 17
 
 The two saved-data analyses are complete. Under the local operator directory, read due-near/result.json for near-threshold accuracy (002723) and due-motion/result.json for movement (002724). Verify their source hashes against due_near.py and due_motion.py respectively. Preserve these files without another run. This corrects the missing output locations in the original publication.

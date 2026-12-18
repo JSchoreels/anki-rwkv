@@ -1151,3 +1151,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (main and origin/main at 7b6c21dc, no branch copies among 391,053 ignored files)
 - 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
 - The isolated queue suite passed in 78.6 s. The dashboard read preserved the ticket and claim bytes. The scheduler subsequently cleared the stale fixture.
+
+## 2026-12-18 09:14 — Small control dashboard publication (002731-factory-stock)
+- verdict: clean
+- 1 lane: ok (Git only) · 2 quiet: n/a · 3 expected: n/a (administrative claim) · 4 exit: ok (0 in 0.7 s, released)
+- 5 handoff: n/a · 6 pushed: ok (three scoped files in 38b88ee0 on main and origin/main, no branch copies among 391,056 ignored files)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- The missing training result was added with no accuracy claim. The dashboard sync check reported zero issues.

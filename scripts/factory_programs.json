@@ -2,6 +2,16 @@
   "version": 1,
   "tasks": [
     {
+      "id": "DUE-200",
+      "title": "Small choices over 200 reviews",
+      "priority": 1,
+      "lane": "CPU",
+      "needs": ["DUE-SMALL"],
+      "minutes": 60,
+      "action": "Replay two synthetic sessions with the same Small model and query gaps of zero and five seconds. Re-rank after each real model update and count replacements and position matches.",
+      "ref": "DUE-200"
+    },
+    {
       "id": "DUE-NEAR",
       "title": "Session accuracy near the due threshold",
       "priority": 1,
@@ -219,6 +229,15 @@
     }
   ],
   "milestones": [
+    {
+      "id": "DUE-200",
+      "title": "Small choices over 200 reviews",
+      "goal": "Scheduling",
+      "sizes": ["Small"],
+      "models": ["Live Small (SM205)"],
+      "action": "Measure how often different next choices change the set studied after 200 answers in a synthetic session.",
+      "members": ["DUE-200"]
+    },
     {
       "id": "DUE-NEAR",
       "title": "Session accuracy near the due threshold",
