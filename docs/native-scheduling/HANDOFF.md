@@ -8,7 +8,20 @@ The isolated replay (002732-due200) started at 09:53 Brussels on the heavy CPU l
 
 The local runbook and queue logs are under `artifacts/factory-page/codex/due-200/` in main. See `design.md`, `run.py`, `replay.rs`, `queue.log` and `queue.err`. Native evidence lives under `artifacts/stable-due-count/126-check/d200/` in `report.json`, `test.log`, `trace.json` and `passed.json`. Preserve the original ticket and stop on incomplete evidence.
 
-After confirming the unique successful queue exit, run `.venv/Scripts/python.exe -B artifacts/factory-page/codex/due-200/verify.py final` once. Read `result.json` beside the verifier. Report shared cards, replacements per side, exact position agreement and set convergence at 1, 10, 50, 100, 150 and 200. Separate forced eligibility from the threshold prefix. One invented session cannot estimate the frequency of these differences in real use.
+The single ticket exited successfully after 737.6 seconds including compilation. The pinned verifier (`verify.py final`) has run. Use the existing `result.json` beside it. The two paths started with 2,109 identical warm-up answers. Each path scored 44,100 candidates over 200 choices. No minimum score ties occurred.
+
+| Answers | Cards in both sets | Cards unique to each set | Same card in the same position |
+|---:|---:|---:|---:|
+| 1 | 1 | 0 | 1 |
+| 10 | 7 | 3 | 7 |
+| 50 | 33 | 17 | 8 |
+| 100 | 76 | 24 | 8 |
+| 150 | 133 | 17 | 8 |
+| 200 | 191 | 9 | 8 |
+
+The fourth choice differed. The cumulative sets never became identical again, although they shared 95.5% of cards by the end. Of the 191 shared cards, 183 moved to a different position. Nine replacements would turn one final set into the other.
+
+With the 82% threshold alone, the zero-second path started with 58 eligible cards and first emptied after four answers. The five-second path started with 108 and first emptied after twelve. Those shorter sessions shared three cards. After the first empty set, continuing requires the forced eligibility used in the primary comparison. The 200-card result applies only to that comparison. One invented session cannot establish a typical effect or achieved retention.
 
 ## Session inputs and stable due counts · December 17
 

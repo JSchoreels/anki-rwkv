@@ -1158,3 +1158,16 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (three scoped files in 38b88ee0 on main and origin/main, no branch copies among 391,056 ignored files)
 - 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
 - The missing training result was added with no accuracy claim. The dashboard sync check reported zero issues.
+
+## 2026-12-18 09:56 — Dynamic replay registration (002733-factory-due200)
+- verdict: clean
+- 1 lane: ok (Git only) · 2 quiet: n/a · 3 expected: n/a (administrative claim) · 4 exit: ok (0 in 0.5 s, released)
+- 5 handoff: n/a · 6 pushed: ok (three scoped files in 9d92c46e on main and origin/main, no stray output conflicts)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+
+## 2026-12-18 10:05 — Dynamic Small replay (002732-due200)
+- verdict: clean
+- 1 lane: ok (heavy CPU only) · 2 quiet: n/a · 3 expected: ok (737.6 s of 40 min) · 4 exit: ok (0)
+- 5 handoff: ok (9d92c46e names ticket, logs and outputs) · 6 pushed: ok (main even, no stray outputs)
+- 7 timing docs: n/a · 8 no waiting agent: ok (detached) · 9 outside work: ok (no timing overlap)
+- Trace and adapter hashes matched for 400 choices. The two forced sets shared 191 cards. The threshold paths stopped earlier.
