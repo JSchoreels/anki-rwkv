@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-19T19:39:51+01:00",
- "updated": "2026-12-19 19:39",
- "material": "67ceafebe2f265a6",
- "summary": "idle",
+ "generated_at": "2026-12-19T19:41:29+01:00",
+ "updated": "2026-12-19 19:41",
+ "material": "91a0697dd938bf81",
+ "summary": "running 002747",
  "graph": {
   "version": 1,
   "paused": false,
@@ -2022,7 +2022,8 @@
     "ref": null,
     "path_minutes": 32,
     "started_at": "2026-12-19T18:39:43+00:00",
-    "milestone": "W01"
+    "milestone": "W01",
+    "eta_at": "2026-12-19T19:51:43+01:00"
    },
    {
     "id": "W01-ELIGIBLE",
@@ -4649,7 +4650,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Tiny selector device comparison (W01-DEVICE). Measure allocator peaks separately from six paired training blocks.",
+   "id": "W01-DEVICE, ticket 002747",
+   "kind": "gpu-train",
+   "decides": "Stop on any mismatch. Require identical training updates and no repeatable allocated memory increase before considering a speed gain.",
+   "why": "",
+   "job": "Tiny selector device comparison (W01-DEVICE), clean paired timing and memory, no evaluation",
+   "linked": true,
+   "track": "speed",
+   "ticket": "002747-w01device",
+   "started": "19:39",
+   "elapsed": "0:01",
+   "progress": null,
+   "eta": "~19:51"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -4881,6 +4898,20 @@
   }
  ],
  "plan": [
+  {
+   "id": "W01-DEVICE",
+   "track": "speed",
+   "kind": "gpu-train",
+   "minutes": 12,
+   "what": "Tiny selector device comparison (W01-DEVICE). Measure allocator peaks separately from six paired training blocks.",
+   "when": "19 December · 12-minute reservation",
+   "decides": "Stop on any mismatch. Require identical training updates and no repeatable allocated memory increase before considering a speed gain.",
+   "state": "running",
+   "started": "19:39",
+   "ticket": "002747-w01device",
+   "started_at": "2026-12-19T19:39:43+01:00",
+   "ends_at": "2026-12-19T19:51:43+01:00"
+  },
   {
    "id": "SM233-EXTRA",
    "track": "accuracy",
