@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T22:01:04+01:00",
- "updated": "2026-12-19 22:01",
- "material": "a26dd5ee04763336",
+ "generated_at": "2026-12-19T22:07:05+01:00",
+ "updated": "2026-12-19 22:07",
+ "material": "ab39122461356ab8",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2232,13 +2232,14 @@
     "effective": 45,
     "level": 5,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build a shared synthetic query adapter for both sizes. Preserve card, note, deck and preset metadata across live and boundary endpoints. Check masks through the encoder input and identical true updates. Stop at unaccounted identity or clock changes. No real data, weights, scoring or device work.",
     "ref": "SESSION-ADAPTER",
     "path_minutes": 60,
     "assigned_at": "2026-12-19T20:56:55+00:00",
+    "ended_at": "2026-12-19T21:04:13+00:00",
     "milestone": "SESSION-ADAPTER"
    },
    {
@@ -3232,13 +3233,13 @@
     "effective": 46,
     "level": 13,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Trace existing round limits and completed timing receipts. Decide whether either Tiny proposal has remaining applicable budget. Exclude unused selector allowance and proposed ceilings. Stop on missing authority, no device reservation.",
     "ref": "W05-BUDGET",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-19T21:04:13+00:00",
     "milestone": "W05-BUDGET"
    },
    {
@@ -6218,10 +6219,10 @@
     "members": [
      "SESSION-ADAPTER"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 45,
     "effective": 45,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-MASK",
      "SESSION-PREFIX",
@@ -6236,8 +6237,9 @@
     "deliverables": [
      "SESSION-ADAPTER"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T20:56:55+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:56:55+00:00",
+    "ended_at": "2026-12-19T21:04:13+00:00"
    },
    {
     "id": "DUE-GUARDS",
@@ -6560,11 +6562,10 @@
     "members": [
      "W05-BUDGET"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 46,
     "effective": 46,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W03-START",
      "W02-ROUTE"
@@ -6576,7 +6577,8 @@
     "deliverables": [
      "W05-BUDGET"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T21:04:13+00:00"
    }
   ],
   "reserve": {
@@ -6591,9 +6593,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -7443,7 +7445,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "2:03",
+   "elapsed": "2:09",
    "progress": null,
    "eta": "~07:11"
   }
