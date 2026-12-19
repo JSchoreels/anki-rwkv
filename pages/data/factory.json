@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:29:45+01:00",
- "updated": "2026-12-19 23:29",
- "material": "3ecac74213a6ea89",
+ "generated_at": "2026-12-19T23:36:07+01:00",
+ "updated": "2026-12-19 23:36",
+ "material": "3cc9f5d13242bee9",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3564,13 +3564,14 @@
     "effective": 66,
     "level": 14,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Use public Small dimensions and pinned F6 serialization to derive touched module payloads. Compare an invented byte writer at rank transitions and missing streams. Stop at unsupported packing or unknown dimensions. No resident memory claim.",
     "ref": "STATE-MODULE-BYTES",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T22:32:38+00:00",
+    "ended_at": "2026-12-19T22:34:01+00:00",
     "milestone": "STATE-MODULE-BYTES"
    },
    {
@@ -3811,6 +3812,48 @@
     "milestone": "DUE-CAPACITY"
    },
    {
+    "id": "DUE-F32",
+    "title": "Compare queue decisions at float32 boundaries",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-RANK",
+     "DUE-SCOPE"
+    ],
+    "priority": 70,
+    "effective": 70,
+    "level": 18,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace bridge conversion of recall and targets. Compare invented adjacent values at 80%, 82% and 85%, ties, invalid targets and review steps against the scheduling report rules. Record any difference in eligible IDs or first choice. Stop at unverified conversion.",
+    "ref": "DUE-F32",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "DUE-F32"
+   },
+   {
+    "id": "DUE-ROLLOVER",
+    "title": "Separate day rollover from score changes",
+    "lane": "CPU",
+    "needs": [
+     "DUE-DEADLINES",
+     "DUE-ANCHOR-CLOCK"
+    ],
+    "priority": 72,
+    "effective": 72,
+    "level": 18,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace a fixed answer across rollover with and without a built queue. Identify effects of fresh limits, unburied siblings and deferred callbacks. Stop at unknown desktop timing. No app execution.",
+    "ref": "DUE-ROLLOVER",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "DUE-ROLLOVER"
+   },
+   {
     "id": "DUE-PUBLISH",
     "title": "Verify a common answer across queue updates",
     "lane": "CPU",
@@ -3822,13 +3865,13 @@
     "effective": 67,
     "level": 18,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare a complete invented rebuild with delayed and incomplete merges, rollback, same-clock branches and deadline reads. Verify score and target ownership by generation, eligible cards, ranks and first choice. Stop on stale coverage or missing anchor. No app execution.",
     "ref": "DUE-PUBLISH",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-19T22:34:01+00:00",
     "milestone": "DUE-PUBLISH"
    },
    {
@@ -3863,14 +3906,35 @@
     "effective": 65,
     "level": 19,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Resolve candidate IDs across sibling minima, equal recall, deferred lower scores, exempt repeats and a competing new slot using build 126 source and invented cards. Require exact first choice and counts. Stop at ambiguous scope or ordering.",
     "ref": "DUE-PULLS",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T22:24:45+00:00",
+    "ended_at": "2026-12-19T22:32:38+00:00",
     "milestone": "DUE-PULLS"
+   },
+   {
+    "id": "DUE-SIBLINGS",
+    "title": "Resolve competing reviews of sibling cards",
+    "lane": "CPU",
+    "needs": [
+     "DUE-PULLS"
+    ],
+    "priority": 71,
+    "effective": 71,
+    "level": 20,
+    "minutes": 50,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare shared notes across deck presets, flipped ascending ranks, new cards and interday learning against a hand-derived order and capped counts. Stop if gather order or bury flags remain unknown. No app execution.",
+    "ref": "DUE-SIBLINGS",
+    "wait_for": "lane",
+    "path_minutes": 50,
+    "milestone": "DUE-SIBLINGS"
    }
   ],
   "ready": [],
@@ -3878,13 +3942,7 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "DUE-PULLS",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -6595,11 +6653,10 @@
     "members": [
      "STATE-MODULE-BYTES"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 66,
     "effective": 66,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "STATE-UNDO-COST"
     ],
@@ -6610,7 +6667,10 @@
     "deliverables": [
      "STATE-MODULE-BYTES"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:32:38+00:00",
+    "ended_at": "2026-12-19T22:34:01+00:00",
+    "outcome": "At most 45,960 serialized module bytes per fully populated extra Small snapshot at the default six-bit ranks. No resident memory estimate."
    },
    {
     "id": "STATE-BATCH-BOUND",
@@ -7706,6 +7766,74 @@
     "outcome": "At fixed scope the synthetic display stayed at two as uncapped reviews rose from two to four. Six invalid cases rejected."
    },
    {
+    "id": "DUE-F32",
+    "title": "Compare queue decisions at float32 boundaries",
+    "action": "Trace bridge conversion of recall and targets. Compare invented adjacent values at 80%, 82% and 85%, ties, invalid targets and review steps against the scheduling report rules. Record any difference in eligible IDs or first choice. Stop at unverified conversion.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-F32"
+    ],
+    "state": "waiting",
+    "priority": 70,
+    "effective": 70,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-RANK",
+     "DUE-SCOPE"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-F32",
+    "deliverables": [
+     "DUE-F32"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "DUE-ROLLOVER",
+    "title": "Separate day rollover from score changes",
+    "action": "Trace a fixed answer across rollover with and without a built queue. Identify effects of fresh limits, unburied siblings and deferred callbacks. Stop at unknown desktop timing. No app execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-ROLLOVER"
+    ],
+    "state": "waiting",
+    "priority": 72,
+    "effective": 72,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-DEADLINES",
+     "DUE-ANCHOR-CLOCK"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-ROLLOVER",
+    "deliverables": [
+     "DUE-ROLLOVER"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-PUBLISH",
     "title": "Verify a common answer across queue updates",
     "action": "Compare a complete invented rebuild with delayed and incomplete merges, rollback, same-clock branches and deadline reads. Verify score and target ownership by generation, eligible cards, ranks and first choice. Stop on stale coverage or missing anchor. No app execution.",
@@ -7722,11 +7850,10 @@
     "members": [
      "DUE-PUBLISH"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 67,
     "effective": 67,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "DUE-ANCHOR-CLOCK",
      "DUE-PARTIAL"
@@ -7738,7 +7865,8 @@
     "deliverables": [
      "DUE-PUBLISH"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T22:34:01+00:00"
    },
    {
     "id": "DUE-RESTORE-ROLE",
@@ -7823,10 +7951,10 @@
     "members": [
      "DUE-PULLS"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 65,
     "effective": 65,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "DUE-CAPACITY",
      "DUE-GUARDS"
@@ -7838,8 +7966,43 @@
     "deliverables": [
      "DUE-PULLS"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T22:24:45+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:24:45+00:00",
+    "ended_at": "2026-12-19T22:32:38+00:00",
+    "outcome": "All 31,104 synthetic queue configurations and three worked examples agreed on order and counts. New priority can put new cards before minimum-only pulls."
+   },
+   {
+    "id": "DUE-SIBLINGS",
+    "title": "Resolve competing reviews of sibling cards",
+    "action": "Compare shared notes across deck presets, flipped ascending ranks, new cards and interday learning against a hand-derived order and capped counts. Stop if gather order or bury flags remain unknown. No app execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-SIBLINGS"
+    ],
+    "state": "waiting",
+    "priority": 71,
+    "effective": 71,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-PULLS"
+    ],
+    "level": 11,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-SIBLINGS",
+    "deliverables": [
+     "DUE-SIBLINGS"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -7854,7 +8017,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 5,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -8706,7 +8869,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:32",
+   "elapsed": "3:38",
    "progress": null,
    "eta": "~07:11"
   }
