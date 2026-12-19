@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-19T00:00:41+01:00",
- "updated": "2026-12-19 00:00",
- "material": "7dbe5516a7697282",
- "summary": "running 002737",
+ "generated_at": "2026-12-19T05:27:04+01:00",
+ "updated": "2026-12-19 05:27",
+ "material": "12b7f4b43c0f831b",
+ "summary": "running 002744, finished 002737",
  "graph": {
   "version": 1,
   "paused": false,
@@ -335,18 +335,18 @@
     "lane": "GPU",
     "needs": [],
     "priority": 18,
-    "effective": 16,
+    "effective": 18,
     "level": 0,
     "minutes": 840,
-    "state": "running",
+    "state": "done",
     "reason": "",
     "ticket": "002737",
     "action": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
     "ref": "SM234",
-    "path_minutes": 865,
+    "path_minutes": 840,
     "started_at": "2026-12-18T17:13:24+00:00",
-    "milestone": "SM234",
-    "eta_at": "2026-12-19T05:27:24+01:00"
+    "ended_at": "2026-12-19T04:26:39+00:00",
+    "milestone": "SM234"
    },
    {
     "id": "SM235-LIGHT",
@@ -357,15 +357,15 @@
     "effective": 19,
     "level": 0,
     "minutes": 380,
-    "state": "waiting",
-    "reason": "GPU already reserved",
-    "ticket": null,
+    "state": "running",
+    "reason": "",
+    "ticket": "002744",
     "action": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure.",
     "ref": "SM235",
-    "wait_for": "lane",
     "path_minutes": 405,
-    "automatic": true,
-    "milestone": "SM235"
+    "started_at": "2026-12-19T04:26:40+00:00",
+    "milestone": "SM235",
+    "eta_at": "2026-12-19T10:22:40+01:00"
    },
    {
     "id": "T24-SNAPSHOT-REPLAY",
@@ -670,12 +670,11 @@
     "effective": 16,
     "level": 1,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Verify training exposure, pins, optimizer lineage and ordered counts. Decide whether to admit separately scoped scoring. No outcome from training alone.",
     "ref": "SM234",
-    "wait_for": "dependencies",
     "path_minutes": 25,
     "milestone": "SM234"
    },
@@ -2133,11 +2132,13 @@
     "milestone": "DUE-POLICY"
    }
   ],
-  "ready": [],
+  "ready": [
+   "SM234-REVIEW"
+  ],
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "review-backlog"
+   "unclaimed:SM234-REVIEW"
   ],
   "reviews": [],
   "milestones": [
@@ -2644,19 +2645,19 @@
      "SM234-MID",
      "SM234-REVIEW"
     ],
-    "state": "running",
-    "priority": 18,
+    "state": "ready",
+    "priority": 16,
     "effective": 16,
     "reason": "",
     "needs": [],
     "level": 0,
-    "lane": "GPU",
-    "ticket": "002737",
-    "focus": "SM234-MID",
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM234-REVIEW",
     "deliverables": [
      "SM234-REVIEW"
     ],
-    "completed": 2,
+    "completed": 3,
     "started_at": "2026-12-17T18:45:14+00:00"
    },
    {
@@ -2674,20 +2675,20 @@
      "SM235-LIGHT",
      "SM235-REVIEW"
     ],
-    "state": "waiting",
+    "state": "running",
     "priority": 19,
     "effective": 19,
-    "reason": "GPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "GPU",
-    "ticket": null,
+    "ticket": "002744",
     "focus": "SM235-LIGHT",
     "deliverables": [
      "SM235-REVIEW"
     ],
-    "completed": 0
+    "completed": 0,
+    "started_at": "2026-12-19T04:26:40+00:00"
    },
    {
     "id": "T24-SNAPSHOT-REPLAY",
@@ -3599,14 +3600,12 @@
    }
   ],
   "reserve": {
-   "gpu_minutes": 296,
+   "gpu_minutes": 0,
    "target_minutes": 1440,
    "refill_minutes": 1800,
-   "shortfall_minutes": 1144,
-   "gpu_jobs": [
-    "SM235-LIGHT"
-   ],
-   "cpu_milestones": 0,
+   "shortfall_minutes": 1440,
+   "gpu_jobs": [],
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -3652,7 +3651,7 @@
     "start": "2026-11-22",
     "end": "2026-12-19",
     "seconds": {
-     "accuracy": 1312002,
+     "accuracy": 1352397,
      "size": 248968,
      "speed": 11635,
      "delivery": 84980,
@@ -3664,7 +3663,7 @@
     "start": "2026-12-14",
     "end": "2026-12-19",
     "seconds": {
-     "accuracy": 197078,
+     "accuracy": 237473,
      "size": 17,
      "speed": 122,
      "delivery": 0,
@@ -3688,7 +3687,7 @@
     "start": "2026-12-01",
     "end": "2026-12-19",
     "seconds": {
-     "accuracy": 932909,
+     "accuracy": 973304,
      "size": 74212,
      "speed": 11635,
      "delivery": 67655,
@@ -4448,19 +4447,19 @@
  },
  "now": [
   {
-   "what": "Small with 50% grade weight (SM234-MID).",
-   "id": "SM234-MID, ticket 002737",
+   "what": "Tiny with 10% grade weight (SM235-LIGHT).",
+   "id": "SM235-LIGHT, ticket 002744",
    "kind": "gpu-train",
-   "decides": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
+   "decides": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure.",
    "why": "",
-   "job": "Small with 50% grade weight (SM234-MID)",
+   "job": "Tiny with 10% grade weight (SM235-LIGHT)",
    "linked": true,
    "track": "accuracy",
-   "ticket": "002737-sm234",
-   "started": "18:13",
-   "elapsed": "5:47",
+   "ticket": "002744-sm235",
+   "started": "05:26",
+   "elapsed": "0:00",
    "progress": null,
-   "eta": "~05:27"
+   "eta": "~10:22"
   }
  ],
  "charts": [
@@ -4633,6 +4632,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002737-sm234",
+   "id": "SM234-MID",
+   "what": "Small with 50% grade weight (SM234-MID)",
+   "outcome": "",
+   "ended": "05:26",
+   "date": "12-19",
+   "exit": 0,
+   "ran": "11:13:15"
+  },
+  {
    "ticket": "002728-sm234",
    "id": "SM234-MIX",
    "what": "Small with 20% grade weight (SM234-MIX)",
@@ -4681,16 +4690,6 @@
    "date": "12-17",
    "exit": 0,
    "ran": "1:16:09"
-  },
-  {
-   "ticket": "002660-sm231",
-   "id": "SM231",
-   "what": "Matched six-bit Small scheduling (SM231): standard public cohort, matched F6 and Ascending R",
-   "outcome": "",
-   "ended": "02:49",
-   "date": "12-17",
-   "exit": 0,
-   "ran": "3:00:15"
   }
  ],
  "plan": [
@@ -4747,11 +4746,12 @@
    "what": "Small with 50% grade weight (SM234-MID).",
    "when": "Approved training · 674 GPU minutes estimated",
    "decides": "Train two matched filtered passes from the padded Small start. Check the first pass, continue Muon and verify all update keys against the frozen order.",
-   "state": "running",
+   "state": "done",
+   "ended": "05:26",
+   "exit": 0,
    "started": "18:13",
-   "ticket": "002737-sm234",
    "started_at": "2026-12-18T18:13:24+01:00",
-   "ends_at": "2026-12-19T05:27:24+01:00"
+   "ended_at": "2026-12-19T05:26:39+01:00"
   },
   {
    "id": "SM235-LIGHT",
@@ -4761,7 +4761,11 @@
    "what": "Tiny with 10% grade weight (SM235-LIGHT).",
    "when": "Approved training · 296 GPU minutes estimated",
    "decides": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure.",
-   "state": "planned"
+   "state": "running",
+   "started": "05:26",
+   "ticket": "002744-sm235",
+   "started_at": "2026-12-19T05:26:40+01:00",
+   "ends_at": "2026-12-19T10:22:40+01:00"
   },
   {
    "id": "SM232-TIME",
