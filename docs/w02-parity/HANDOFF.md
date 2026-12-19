@@ -1,0 +1,7 @@
+# Wide Tiny normalization fixtures (W02-PARITY)
+
+Factory Log owns one detached CPU-heavy reservation under D-1219-03. The private operator folder `w02-parity/` contains the protocol, fixtures.py, queue.log with the full ticket, per-size receipts and either passed.json or STOP. Check actual exit and release with `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only` and queue history. Verify the source and expected size count with `.venv/Scripts/python.exe -B artifacts/factory-page/codex/w02-parity/fixtures.py source`. Compare the aggregate with every receipt and the runner digest. Preserve any failure. No retry.
+
+Use the [pinned wide implementation](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/rwkv/model/exact_group_norm.py) to define the test domain. The CPU reference uses synthetic tensors at 64 channels, four groups and epsilon 0.00064. Cover all 219 wide reduction tails, four native lengths and the 128/129 switch in FP32 and BF16. Check forward results for shape and finite values, compare all three explicit gradients against autograd and detect a missing last-row bias contribution. Require 225 sizes and 450 cases.
+
+One CPU thread, six minutes reserved with a 335-second child limit. A pause, source change, invalid result or timeout stops the check. No GPU work, timing or training. Any future CUDA check needs native and candidate kernels on the same device with bitwise checks on the output and all three gradients.

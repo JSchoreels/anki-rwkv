@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T20:13:06+01:00",
+ "generated_at": "2026-12-19T20:13:26+01:00",
  "updated": "2026-12-19 20:13",
- "material": "74d4833bf21f7996",
+ "material": "0dc934b11b538955",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2632,11 +2632,6 @@
   "reviews": [
    {
     "kind": "possible-superficial-milestone",
-    "id": "W03-PARITY",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   },
-   {
-    "kind": "possible-superficial-milestone",
     "id": "W02-PARITY",
     "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
    }
@@ -4386,7 +4381,7 @@
    {
     "id": "W02-PARITY",
     "title": "Wide Tiny normalization parity fixtures",
-    "action": "Prepare a device comparison on CPU for all 219 distinct tail patterns and native fallback. Bind both gradient precisions. No device or timing work.",
+    "action": "Build a reproducible CPU reference for 219 wide tails, four native lengths and both sides of the switch. Check all three gradients and detect a missing last-row contribution in each precision.",
     "goal": "Training speed",
     "sizes": [
      "Tiny"
@@ -4549,7 +4544,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T19:03:26+00:00",
-    "ended_at": "2026-12-19T19:09:33+00:00"
+    "ended_at": "2026-12-19T19:09:33+00:00",
+    "outcome": "All 30 CPU lengths passed through 65,516 steps. Six gradients matched in the final window. Device parity and speed remain open."
    }
   ],
   "reserve": {
@@ -10800,6 +10796,24 @@
   }
  ],
  "results": [
+  {
+   "id": "W03-PARITY",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T20:08:47+01:00",
+   "gpu_minutes": 0,
+   "name": "Long Tiny recurrence fixtures (W03-PARITY)",
+   "eval": "30 synthetic lengths from 745 to 65,516 steps",
+   "takeaway": "Restoring the saved state reproduced every output and the final state on CPU across all 30 lengths.",
+   "detail": {
+    "verdict": "The reference cases are ready for a future device comparison.",
+    "notes": [
+     "One 16-channel head covered 1,218,231 steps per pass. The tests included skipped updates, retained outputs, reset and 29 padded lengths.",
+     "Six gradients matched the explicit skip reference in the final window only. CUDA parity and speed remain untested."
+    ]
+   }
+  },
   {
    "id": "CADENCE-SWAPS",
    "track": "scheduling",

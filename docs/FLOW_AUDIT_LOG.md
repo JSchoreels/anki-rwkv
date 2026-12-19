@@ -1255,3 +1255,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 6 pushed: ok (main and origin/main at 2b4ecbe8, no new track files since the clean scan)
 - 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
 - Released the Git and ledger claims. The scoped 16-file commit passed whitespace checks.
+
+## 2026-12-19 20:07 — Session evidence and Tiny verdict (002751-factory-session-evidence)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main at 4cd11a46, no track changes since clean scan)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git claim detached at acquisition and released. The scoped 14-file commit passed whitespace checks. Pages run 50527637859 succeeded.
+
+## 2026-12-19 20:08 — Long Tiny recurrence fixtures (002752-w03fixture)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (2.0 of 10 min) · 4 exit: ok (0)
+- 5 handoff: ok (4cd11a46, queue.log) · 6 pushed: ok (main and SM228, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 CPU-heavy: ok, no timing overlap
+- Independent review confirmed all 30 receipts and the runner hash. CPU checks covered resumed state, reset and six final-window gradients. CUDA parity and speed remain untested.
