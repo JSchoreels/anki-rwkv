@@ -1626,3 +1626,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (committed runbook and ticket in queue.log) · 6 pushed: ok (main and sm195-run current, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Synthetic restore receipt 7df0f0ba matched the runner and seven pins, 32 probes by 68 columns, five states and nine rejected faults. No production persistence or model-state claim.
+
+## 2026-12-19 23:09 Brussels — Identity rollback evidence and paired ranking preparation (002804-factory-restore-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator’s 23:07 scan found zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released without running a command. Identity rollback evidence and synthetic ranking preparation (f58083f8) matched scope and passed whitespace checks.
+
+## 2026-12-19 23:11 Brussels — Stream paired recall rankings (002805-sessionrankstream)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.2 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (f58083f8, ticket in queue.log) · 6 pushed: ok (main even, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Synthetic check matched the handoff’s four histories, 14 live and 10 boundary rows, 1,073,741,824 wide pairs and 21 faults. Receipt SHA256 matched the operator handoff.

@@ -13,6 +13,19 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-23 - Check answer clocks and queue coverage (Agent)
+
+The [displayed counts and timer review](../cadence-pack/HANDOFF.md) found that a count can hide replacements and a queue rebuild can reuse scores. Fresh review under the existing reserve decision prioritized the last answer clock (DUE-ANCHOR-CLOCK, 45 CPU minutes) and partial queue coverage (DUE-PARTIAL, 35). The two source traces establish that ordinary input reuse and rotating candidate refresh alone cannot guarantee one common anchor. Neither demonstrates a stale prediction in use.
+
+With the CPU reserve still below three, the follow-up ranking selected four independent prerequisites in order.
+
+1. Live prediction cache isolation (DUE-CACHE, 45 CPU minutes). Check identical inputs, missing timestamps, undo and delayed writes. Reject a design if its scheduling output can replace a live prediction.
+2. Minimum-pull identity (DUE-PULLS, 45). Determine cards selected under competing minimums, spacing and limits. Stop at ambiguous scope or order.
+3. Small serialized state bytes (STATE-MODULE-BYTES, 35). Resolve the module payload for touched streams where the format is known. Stop at unsupported packing. A byte count cannot settle peak memory.
+4. Atomic queue publication (DUE-PUBLISH, 60). After both source traces, compare complete and partial synthetic publication by answer, generation and scope. Stop on a stale score or target.
+
+Only pinned public source and invented evidence are in scope. Zero GPU minutes. No app execution, release, real predictions or change to the six training arms. Remove unstarted entries from the [registry](../../scripts/factory_programs.json) to reverse. Preserve any completed evidence.
+
 ### D-1219-22 - Trace queue deadlines and undo storage (Agent)
 
 Starting the identity restoration check left two independent CPU preparations. Fresh review keeps [paired rankings and displayed counts](#d-1219-21---check-paired-ranks-and-displayed-counts-agent) ahead of the following source reviews. The earlier guard examples did not establish which timers trigger refreshes. The fallback ordering work left recovery memory cost open.

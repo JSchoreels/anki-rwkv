@@ -41,3 +41,64 @@ Compare the same selected study scope at the same clock, scores, target, spacing
 The first structural divergence is scope. In the [parent minimum example](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/decks/tree.rs#L1050-L1107), two children each show one review while their parent shows one. Respecting subdeck minimums raises the parent to two. At fixed scope the [new-card capacity example](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/decks/tree.rs#L943-L995) has three review slots, minimum two, and two new cards. Giving new cards priority over minimum pulls changes available reviews from two to one and new cards from one to two. Uncapped reviews stay at two.
 
 See [reviewer slot accounting](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/scheduler/queue/builder/mod.rs#L480-L505) and [potential label](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv_review_potential.py#L11-L26). Source and existing test expectations only. No desktop execution, runtime synchronization or measured disagreement.
+
+## Project displayed review counts (DUE-CAPACITY)
+
+The [fixed-scope projection](../../scripts/check_due_capacity.py) checks examples from the pinned [build 126 tree](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/decks/tree.rs#L943-L1196). Under two slots, one interday learning card consumes the first slot and a same-day repeat is exempt. Swapping the sole eligible ordinary card leaves two displayed reviews. Growing that eligible set to three leaves two displayed and raises uncapped reviews from two to four. Eligibility alone cannot recover the displayed count.
+
+With a limit of three and minimum two, moving new cards ahead of the minimum changes reviews and new cards from 2 and 1 to 1 and 2. At limit ten, six remaining slots give potential eight with or without a pinned new card. Selecting each child can give one each while the parent gives one total, or two with child minimums. An exhausted ancestor can reduce the selected capped count to zero while three uncapped pulls remain. Six malformed inputs stopped. These examples supply the eligible set, minimum choices and scope explicitly. They do not model simultaneous desktop reads or general tree selection.
+
+## Timer-driven queue refresh (DUE-DEADLINES)
+
+The [reviewer read](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/reviewer.py#L567-L575) fetches queued cards. The [queue accessor](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/scheduler/queue/mod.rs#L496-L542) checks deadlines on access. None of these predicates schedules a redraw by itself.
+
+| Condition | Trigger on a queue read |
+| --- | --- |
+| Deferred review | The current time in seconds must reach the configured eligibility time and any required intervening review count must be met. Elapsed time alone cannot satisfy that count. |
+| Intraday learning | The front entry is due and non-new cards are ordered by retrievability. |
+| Review step | The earliest tracked review step has reached its due second. The builder queries the next step from active decks. |
+
+Rebuilding tries to preserve the shown card. A failed lookup or rebuild falls back to an ordinary build, so unconditional preservation is unproven. The [builder](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/scheduler/queue/builder/mod.rs#L295-L310) can reuse installed scores for the deck or a covering same-day scope. The deadline check does not itself run model inference. The [browser](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/deckbrowser.py#L182-L235) reads a deck tree and separately requests count preparation. That path does not establish a simultaneous reviewer read.
+
+Stop at desktop callback timing. To establish idle reopening, observe a fixed scope across a deadline with no answers, logging the first browser refresh, reviewer queue read, installed score generation, shown card and counts on both sides. A one-time score calculation cannot prove that the displayed queue stays fixed. No runtime test or app change.
+
+## Small fallback undo storage (STATE-UNDO-COST)
+
+The [rollback limit](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv_backend.py#L83-L117) is 30 entries per list. A [batch](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv/reviewer_backend.py#L294-L318) can contain many frames. Saving a new answer clears redo. Undo and redo move entries between lists and restore before or after snapshots. A single uninterrupted sequence of 30 ordinary one-frame entries therefore retains 60 snapshots. There is no 60-snapshot bound for batches.
+
+The [resident snapshot](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/rwkv/engine.rs#L5417-L5434) serializes the touched card, note, deck, preset and global modules when present. For one additional stream with at most S total serialized module bytes per touched snapshot, the extra module payload across F frames is at most 2 × F × S. Thirty single frames with all five modules on both sides would store 300 module payloads. Runtime feature snapshots, curve values and Python objects add separate costs.
+
+The [paired format](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/rwkv/paired.rs#L15-L41) adds 19 bytes per pair to the two serialized lengths. Constructing that pair from two owned buffers can temporarily hold both inputs plus the new output. The [full map writer](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/rwkv/engine.rs#L6034-L6060) instead sorts references and writes each matched pair with an eight-byte ID and four-byte length. An in-memory stash moves maps aside. The spill path covers card and note modules only. Temporary replay can still grow a second state while the original is stashed.
+
+**Open cost.** The [runtime](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/rwkv/runtime.rs#L1606-L1620) joins two streams. A third stream has no established owner or serialization route. Stop before estimating resident bytes or peak memory. Those require a defined route, actual module lengths, a batch bound and measured allocation lifetimes. No native run or fallback recommendation.
+
+## Last answer clock (DUE-ANCHOR-CLOCK)
+
+The [completed update](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv/scheduling_states.py#L825-L840) reconstructs show time from answer time and logged duration when available. [Session state](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/rwkv/session_inputs.rs#L173-L214) records the previous answer in milliseconds and separately tracks a running maximum. The [engine](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/rwkv/engine.rs#L3396-L3429) copies session state into a review snapshot and restores it on rollback. Session cache write and read also exist at lines 3695 and 3719. None of these proves that a specific reopened queue used the restored answer.
+
+Two clock inputs can still change with no new answers.
+
+- [Cached and fresh queue batches](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv/input_batches.py#L306-L393) both recalculate elapsed seconds using integer wall time. They update only cards with an elapsed origin. For new cards this also affects elapsed days. A missing per-card origin cannot identify the shared last answer.
+- The [native bridge](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/pylib/rsbridge/lib.rs#L1656-L1695) supplies wall-clock milliseconds to live queries missing a show timestamp. An input cache hit alone cannot guarantee a common scheduling timestamp across calls.
+
+A decision-time comparison must bind both clocks to the same completed answer and state generation. Preserve actual presentation timestamps for live prediction and real time for eligibility guards. Stop before claiming parity across reopen or undo. That needs the answer ID, restored session timestamp, actual input timestamps and generation observed on both sides, including cards without elapsed origins. No app or model ran.
+
+## Partial refresh coverage (DUE-PARTIAL)
+
+At fixed ascending ranks, [candidate selection](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv/queue_scores.py#L102-L166) keeps B − p leaders and rotates at most eight adjacent blocks of p = floor(B / 4) cards. The final block may overlap the previous block. Across every rotation, at most B + 7p ranked cards are reachable, plus the current card if distinct. With B = 100 and 1,000 fixed cards that is at most 275 plus the current card. A positive batch below four has no rotating block. There is no finite all-card refresh guarantee from this rotation alone.
+
+| Path | Consequence for the old map |
+| --- | --- |
+| [Synchronous](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv/queue_scores.py#L42-L100) | Copy previous scores and targets. Remove both on a missing candidate score. If a candidate gets a fresh score without a new target, the old target can remain in the merged dictionary. |
+| [Asynchronous](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv/review_queue.py#L461-L482) | Copy previous scores and targets. Remove a candidate target unless both a fresh score and a target are present. Unselected entries survive both merge paths. |
+| [Exact order](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv/review_queue.py#L125-L240) | When precomputation is off, this preparation path bypasses candidate work and requests deck inputs without the batch cache. The separate synchronous route falls through to deck scoring if no candidate result exists. |
+
+The score map lookup checks collection and deck configuration. Missing scores or disabled candidate refresh prevent a partial update. Answer count modulo the configured interval controls refresh eligibility. A current asynchronous work generation does not establish that every retained score was calculated in that generation. To verify actual persistence across answers, capture map invalidation, candidate IDs, before and after score and target generations, and the final installation. This is a source-level possibility only. No observed stale score, app change or accuracy claim.
+
+## Live prediction cache isolation (DUE-CACHE)
+
+The [input key](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv_types.py#L89-L123) includes optional show milliseconds. It has no field for a third prediction role. Within one backend the [full prediction writer](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv_backend.py#L1450-L1530) fills both the general and Curve maps. The queue cache writer at lines 726–731 updates only the general map. The [asynchronous installer](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv/review_queue.py#L775-L825) checks backend and state generations. A generation check alone cannot distinguish two roles in the same generation. A hypothetical third scorer sharing that map and key could overwrite the live result.
+
+One detached cpu-heavy [synthetic test](../../scripts/check_due_cache.py). First require an intentional collision under naive sharing. Then isolate the prior scheduling map by role and generation. Enumerate all eight-action orders for three show times including a missing time. Exercise identical keys, different show times, a same-card undo, delayed work issued before the trace and reads of each role. Require 120,960 cases, 60,480 stale rejections, 60,480 current writes and 80,640 reads of restored values. Stop on any unexpected cross-read. The candidate contract assumes atomic actions and a generation change on undo. It excludes native scheduling, card-only lookup fallback, model execution and actual callback races. No deployment claim.
+
+One numerical thread, five minutes reserved, 275-second worker limit. Stop at changed pins, pause, mismatch or timeout. Private due-cache queue.log and passed.json or STOP. Confirm terminal history and release via `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`, then compare the receipt against pins and counts. No retry.

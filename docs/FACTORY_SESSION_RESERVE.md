@@ -39,14 +39,16 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after restoring identity state
+## CPU priorities after tracing queue refresh
 
-The [December 19 review](decisions/DECISIONS-full.md#d-1219-22---trace-queue-deadlines-and-undo-storage-agent) keeps training unchanged. Each preparation uses invented inputs or pinned public source and zero GPU minutes.
+The [December 19 review](decisions/DECISIONS-full.md#d-1219-23---check-answer-clocks-and-queue-coverage-agent) keeps training unchanged. Each preparation uses invented inputs or pinned public source and zero GPU minutes.
 
-1. Stream paired recall rankings (SESSION-RANK-STREAM). Check equal weighting, ties and exclusions at both clocks.
-2. Project displayed review counts (DUE-CAPACITY). Apply deck limits to changing eligible sets and compare with source examples.
-3. Timer-driven queue refresh (DUE-DEADLINES). Check which deadlines trigger work and which need another queue read.
-4. Small fallback undo storage (STATE-UNDO-COST). Bound retained and temporary storage where the source establishes ownership.
+1. Live prediction cache isolation (DUE-CACHE). Check same-card undo, untimed inputs and late results across prediction roles.
+2. Minimum-pull identity (DUE-PULLS). Check the first selected card and counts under spacing and deck limits.
+3. Small serialized state bytes (STATE-MODULE-BYTES). Bound the payload per touched snapshot where possible.
+4. Atomic queue publication (DUE-PUBLISH). Compare all scores and targets against a single answer and generation.
+
+The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
 [Restored identities](session-selector/HANDOFF.md) matched replay through an undo and a new branch in a fresh interpreter. The test covered synthetic identity and day features only. [Prior metadata](session-selector/HANDOFF.md) flagged two later paired rows after excluded updates lacked supporting evidence in an invented history. Keep descriptive comparisons separate from causal claims.
 
