@@ -1738,3 +1738,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: VIOLATION (the design in 3d1d7a03 omitted the ticket and private output paths)
 - 6 pushed: ok · 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy, no timing overlap)
 - Corrected in the session selector handoff with the ticket, runbook, log, receipt and outcome. Include the runbook and both outputs before future launches. No rerun.
+
+## 2026-12-20 00:09 Brussels — Metadata outcome publication (002820-factory-meta-outcome)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 400,896 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Metadata publication (1c7fa481) corrected the missing handoff references and recorded the next runbook.
+
+## 2026-12-20 00:12 Brussels — Review clock identity (002821-sessiontimejoin)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (2.6 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (1c7fa481, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,904 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Receipt and source pins matched. All 24 safe arrangements aligned, 552 reassignments escaped historical checks and five other faults were rejected.

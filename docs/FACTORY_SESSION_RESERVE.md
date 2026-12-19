@@ -43,11 +43,13 @@ The Small control without session inputs (SM238-NONE, 002750-sm238) started auto
 
 The [precision finding](session-selector/HANDOFF.md#deleted-card-metadata-precision-session-meta-dtype) prompted a [new ranking](decisions/DECISIONS-full.md#d-1220-02---protect-exact-metadata-keys-agent). Use invented inputs and zero GPU minutes for each check.
 
-1. Review clock identity (SESSION-TIME-JOIN) tests whether tied grades and durations can conceal misassigned timestamps.
-2. Exact metadata joins (SESSION-META-EXACT) checks whether nullable integers preserve separate notes and intentionally shared decks.
-3. Reader eligibility (SESSION-META-ADMIT) checks the schema independently against known synthetic event identities.
+The [review clock check (SESSION-TIME-JOIN)](session-selector/HANDOFF.md#review-clock-identity-session-time-join) showed why repeated reviews of the same card need independent event identity. Matching grade and duration missed 552 deliberately reassigned arrangements. No real exports were tested.
 
-Optimizer ownership (SESSION-MUON-MAP) and state ownership across chunks (SESSION-CARRY-KEY) remain ready. None of these checks certifies a trained endpoint.
+1. The exact metadata check (SESSION-META-EXACT) tests whether nullable integers preserve separate notes and intentionally shared decks.
+2. Reader eligibility (SESSION-META-ADMIT) checks the schema independently against known synthetic event identities.
+3. Optimizer ownership (SESSION-MUON-MAP) tests whether a same-shape swap can break continuation.
+
+State ownership across chunks (SESSION-CARRY-KEY) remains ready. None of these checks certifies a trained endpoint.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
