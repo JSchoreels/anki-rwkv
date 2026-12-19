@@ -43,11 +43,13 @@ The Small control without session inputs (SM238-NONE, 002750-sm238) started auto
 
 The [December 20 review](decisions/DECISIONS-full.md#d-1220-03---trace-clock-ownership-agent) follows two synthetic findings. The [integer prototype](session-selector/HANDOFF.md#exact-metadata-joins-session-meta-exact) preserved distinct notes across 720 orders. The [clock check](session-selector/HANDOFF.md#review-clock-identity-session-time-join) missed 552 deliberately reassigned arrangements when it relied on grades and durations. No real exports were tested.
 
-1. Reader eligibility (SESSION-META-ADMIT) checks the schema independently against known synthetic event identities.
-2. Clock provenance (SESSION-TIME-SOURCE) tests which evidence can distinguish repeated events across exports.
-3. Clock ownership through preprocessing (SESSION-TIME-FRAME) traces event identity from already aligned tables to model inputs.
+The [reader test](session-selector/HANDOFF.md#reader-eligibility-session-meta-admit) isolated precision loss to the historical mixed join. All three complete rows kept their keys. Four of five mixed rows lost identity.
 
-Optimizer ownership (SESSION-MUON-MAP) and chunk ownership (SESSION-CARRY-KEY) remain available. All five use invented inputs and zero GPU minutes. None certifies a trained endpoint.
+1. Clock provenance (SESSION-TIME-SOURCE) tests which evidence can distinguish repeated events across exports.
+2. Clock ownership through preprocessing (SESSION-TIME-FRAME) traces event identity from already aligned tables to model inputs.
+3. Optimizer ownership (SESSION-MUON-MAP) tests whether a same-shape swap can break continuation.
+
+State ownership across chunks (SESSION-CARRY-KEY) remains available. All four use invented inputs and zero GPU minutes. None certifies a trained endpoint.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
