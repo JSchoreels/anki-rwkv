@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:48:31+01:00",
+ "generated_at": "2026-12-19T23:48:59+01:00",
  "updated": "2026-12-19 23:48",
- "material": "95e0aa7499d6d375",
+ "material": "6cd3e9686eff9b90",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -7867,7 +7867,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T22:40:56+00:00",
-    "ended_at": "2026-12-19T22:46:13+00:00"
+    "ended_at": "2026-12-19T22:46:13+00:00",
+    "outcome": "In 243 constructed boundary pools, float32 targets changed membership in 130 and empty status in 30. No difference at 82% or in first choice when both had cards."
    },
    {
     "id": "DUE-ROLLOVER",
@@ -14427,6 +14428,24 @@
   }
  ],
  "results": [
+  {
+   "id": "DUE-F32",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:44:30+01:00",
+   "gpu_minutes": 0,
+   "name": "Float32 eligibility (DUE-F32)",
+   "eval": "243 constructed four-card pools and 21 controls",
+   "takeaway": "Threshold rounding changed eligibility at 80% and 85%. All 81 cases at 82% matched.",
+   "detail": {
+    "verdict": "When both queues had cards, they always agreed on the first choice.",
+    "notes": [
+     "At 80% and 85%, the nearest float32 target is higher than the Python literal. Comparing in float32 included cards at equality. Across both targets 130 memberships differed, including 30 empty versus nonempty queues.",
+     "Synthetic values immediately around each threshold. This does not measure frequency in real decks or change earlier report results."
+    ]
+   }
+  },
   {
    "id": "STATE-BATCH-BOUND",
    "track": "delivery",
