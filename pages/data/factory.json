@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:56:30+01:00",
- "updated": "2026-12-19 23:56",
- "material": "58d3924972a4ee4c",
+ "generated_at": "2026-12-20T00:02:36+01:00",
+ "updated": "2026-12-20 00:02",
+ "material": "a7191334a160f35b",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3933,13 +3933,13 @@
     "effective": 77,
     "level": 18,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Trace reviewer and browser scoring with cached, resident and uncached inputs. Derive calls and candidate counts across batch boundaries for prior Small scheduling and current live prediction. Stop at unknown native batching. No latency extrapolation.",
     "ref": "STATE-REFRESH",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T22:59:57+00:00",
     "milestone": "STATE-REFRESH"
    },
    {
@@ -4019,13 +4019,14 @@
     "effective": 76,
     "level": 19,
     "minutes": 50,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare incremental and cold history after reset, ignored IDs, excluded types and out-of-order events. Identify the last event usable for both clocks or document why no anchor is available. Stop at unresolved identity or time.",
     "ref": "DUE-HISTORY",
-    "wait_for": "lane",
     "path_minutes": 50,
+    "assigned_at": "2026-12-19T22:58:39+00:00",
+    "ended_at": "2026-12-19T22:59:57+00:00",
     "milestone": "DUE-HISTORY"
    },
    {
@@ -4061,13 +4062,14 @@
     "effective": 75,
     "level": 20,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare ordinary rebuilds with preserving a shown review above target, an exempt repeat and a new card at a binding cap. Verify displayed ID, next choice, reserved slots and counts. Stop at ambiguous fallback or unavailable runtime ordering.",
     "ref": "DUE-PIN",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T22:54:17+00:00",
+    "ended_at": "2026-12-19T22:58:39+00:00",
     "milestone": "DUE-PIN"
    }
   ],
@@ -8094,11 +8096,10 @@
     "members": [
      "STATE-REFRESH"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 77,
     "effective": 77,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SM230-STATE",
      "DUE-PARTIAL"
@@ -8110,7 +8111,8 @@
     "deliverables": [
      "STATE-REFRESH"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T22:59:57+00:00"
    },
    {
     "id": "DUE-RESTORE-ROLE",
@@ -8268,11 +8270,10 @@
     "members": [
      "DUE-HISTORY"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 76,
     "effective": 76,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "DUE-ANCHOR-CLOCK",
      "DUE-RESTORE-ROLE"
@@ -8284,7 +8285,9 @@
     "deliverables": [
      "DUE-HISTORY"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:58:39+00:00",
+    "ended_at": "2026-12-19T22:59:57+00:00"
    },
    {
     "id": "DUE-SIBLINGS",
@@ -8337,10 +8340,10 @@
     "members": [
      "DUE-PIN"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 75,
     "effective": 75,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "DUE-PULLS",
      "DUE-DEADLINES"
@@ -8352,8 +8355,9 @@
     "deliverables": [
      "DUE-PIN"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T22:54:17+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:54:17+00:00",
+    "ended_at": "2026-12-19T22:58:39+00:00"
    }
   ],
   "reserve": {
@@ -8368,9 +8372,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 1,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -8411,11 +8415,11 @@
   "windows": [
    {
     "label": "Four weeks",
-    "start": "2026-11-22",
-    "end": "2026-12-19",
+    "start": "2026-11-23",
+    "end": "2026-12-20",
     "seconds": {
-     "accuracy": 1370245,
-     "size": 248968,
+     "accuracy": 1367239,
+     "size": 215793,
      "speed": 12316,
      "delivery": 84980,
      "unassigned": 0
@@ -8424,7 +8428,7 @@
    {
     "label": "This week",
     "start": "2026-12-14",
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "seconds": {
      "accuracy": 255321,
      "size": 17,
@@ -8448,7 +8452,7 @@
    {
     "label": "This month",
     "start": "2026-12-01",
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "seconds": {
      "accuracy": 991152,
      "size": 74212,
@@ -9220,7 +9224,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:59",
+   "elapsed": "4:05",
    "progress": null,
    "eta": "~07:11"
   }
