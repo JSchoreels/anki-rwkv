@@ -39,6 +39,10 @@ The Small control without session inputs (SM238-NONE, 002750-sm238) started auto
 
 ## Evidence checks before scoring
 
+The [synthetic reload check](session-mask/HANDOFF.md) confirmed that strict weight loading can succeed with the wrong mask. All six bare presets retained only column 22 in their mask. Explicit architecture dictionaries restored the intended columns at the encoder input. No deployed model or historical score was tested.
+
+The separate session training receipt reader accepted six synthetic two-pass packets and rejected 138 corruptions. It checks ticket and budget, packet hashes, architecture, order, update totals, continuation and final digests. Verify actual receipts only after each terminal success. The [Instant label trace](session-selector/HANDOFF.md) addresses review identity and selection independently of training completion.
+
 The [session history reference](session-prefix/HANDOFF.md) passed on 196,659 invented rows. The [learning guard table](../scripts/check_session_guards.py) separates eligibility from visibility at fixed scores in 14 synthetic cases. The [build 126 queue](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/scheduler/queue/rwkv.rs#L18-L115) protects the already shown card. If no other card can be selected, relaxing the intervening-review minimum still leaves the elapsed-time guard. These are source-based expectations pending native verification.
 
 The [paired discrimination check](../scripts/check_session_auc.py) matched rank calculations to explicit pair counts at both endpoints. In an invented example, pooling events reversed the direction of the within-history comparison. Report the same histories in both arms, give ties half credit and disclose single-class exclusions. With no defined histories, withhold the verdict. The [mask reload protocol](session-mask/HANDOFF.md) tests historical scorer construction separately.

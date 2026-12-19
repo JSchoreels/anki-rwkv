@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Trace queue refresh differences (D-1219-06)](DECISIONS-full.md#d-1219-06---trace-queue-refresh-differences-agent). Keep explicit feature masks. Prepare diagnostics for query packing, delayed refreshes and non-session clocks on invented inputs.
+
 - **Agent** - [Prepare session evidence before scoring (D-1219-05)](DECISIONS-full.md#d-1219-05---prepare-session-evidence-before-scoring-agent). Prioritize the two-pass receipt reader, an upstream trace of Instant labels and a matched comparison specification. Training stays unchanged.
 
 - **Agent** - [Require session masks on reload (D-1219-04)](DECISIONS-full.md#d-1219-04---require-session-masks-on-reload-agent). Verify the masks independently of weights. Prepare session history, learning guards and recall discrimination checks on synthetic inputs. Continue the existing training schedule.

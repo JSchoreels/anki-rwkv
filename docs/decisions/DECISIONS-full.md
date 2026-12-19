@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-06 - Trace queue refresh differences (Agent)
+
+The [historical scorer constructor](../session-mask/HANDOFF.md) accepted every bare preset while dropping the custom mask. Require explicit reconstruction and retain the independent checks before scoring. The six training arms remain valid. No change to their budgets or dispatch.
+
+After the CPU reserve fell below three, the independent ranking selected three deliverables, each at zero GPU minutes. First build a recorder for the earliest difference between sparse and dense refreshes (CADENCE-PACK). Saved counts alone cannot explain the earlier [periodic refresh discrepancy](../session-cadence/HANDOFF.md). Next trace whether a delayed background refresh can change selection after a newer action (DUE-ASYNC). Then isolate the influence of the other clock columns after the session inputs are masked (SESSION-CLOCK). Use source and invented inputs only. No replay, real application access, attribution of the old discrepancy, scoring or rollout. Retire a deliverable if equivalent evidence becomes available.
+
 ### D-1219-05 - Prepare session evidence before scoring (Agent)
 
 The [synthetic session history check](../session-prefix/HANDOFF.md) passed. The CPU reserve dropped below three while the Small control was training. An independent review identified three deliverables, each using zero GPU minutes.

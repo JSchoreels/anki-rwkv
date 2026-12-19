@@ -1,0 +1,7 @@
+# Instant labels before reduction (SESSION-SELECTOR)
+
+Run the pinned [Small preprocessing path](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090/scripts/sm31_inputs.py) on invented records only. Use in-memory review, card, deck and time tables. No actual file reads for these inputs. Cover first reviews, all four grades, a deleted card with neighbour substitution, tied times, repeats, a benchmark split and a 32,768-review seam. Check the original one-based review number and grade before and after query insertion and batch preparation, against an independent stream reference.
+
+Extract the Instant selector from the pinned source without running the model. Compare it to the scorer mask. Test the benchmark intersection separately using fabricated values for collection, check the zero-based grade conversion and document duplicate-key behavior. Preserve ordered identity before reducing by key. No model, predictions, checkpoint access or new scoring. This is a label trace only.
+
+One detached CPU-heavy ticket in the private session-selector directory. Use one numerical thread, a five-minute reservation and a 275-second worker limit. Stop on pause, unexpected code, missing identities, mismatches or timeout. Never retry. Verify queue.log against terminal history, exit and lane release with `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`. Check passed.json, source pins, runner and individual receipts, or preserve STOP with the earliest failed stage. Real scoring requires a separate decision.

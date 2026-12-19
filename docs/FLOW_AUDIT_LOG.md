@@ -1297,3 +1297,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (session prerequisites commit 28062742 and queue.log) · 6 pushed: ok (main current, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy held and released)
 - All three synthetic receipts matched 65,553 rows and six masks each. Runner and source digests matched. No model scoring or timing claim.
+
+## 2026-12-19 20:29 — Session history evidence and mask reload protocol (002757-factory-prefix-proof)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main at d1ea418d, zero stray copies)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. The 11-file commit passed whitespace checks. Pages run 50529894316 succeeded.
+
+## 2026-12-19 20:30 — Session mask reload (002758-sessionmask)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.6 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (d1ea418d and queue.log) · 6 pushed: ok (main current, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released)
+- All six synthetic arm receipts matched passed.json. No trained weights or real inputs.
