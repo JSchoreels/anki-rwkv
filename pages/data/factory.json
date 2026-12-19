@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:27:54+01:00",
- "updated": "2026-12-19 23:27",
- "material": "1460ab055e86afc9",
+ "generated_at": "2026-12-19T23:29:00+01:00",
+ "updated": "2026-12-19 23:29",
+ "material": "2bd5db5430cc2d3d",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3574,6 +3574,26 @@
     "milestone": "STATE-MODULE-BYTES"
    },
    {
+    "id": "STATE-BATCH-BOUND",
+    "title": "Bound rollback frames by operation",
+    "lane": "CPU",
+    "needs": [
+     "STATE-UNDO-COST"
+    ],
+    "priority": 69,
+    "effective": 69,
+    "level": 14,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace selection and chunking through batch creation in pinned build 126. Derive a supported per-operation frame bound or show an uncapped path. Retain symbolic storage cost when unresolved. No peak memory claim.",
+    "ref": "STATE-BATCH-BOUND",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "STATE-BATCH-BOUND"
+   },
+   {
     "id": "DUE-GUARDS",
     "title": "Learning guard exceptions",
     "lane": "CPU",
@@ -3810,6 +3830,26 @@
     "wait_for": "lane",
     "path_minutes": 60,
     "milestone": "DUE-PUBLISH"
+   },
+   {
+    "id": "DUE-RESTORE-ROLE",
+    "title": "Trace the restored review prediction",
+    "lane": "CPU",
+    "needs": [
+     "DUE-CACHE"
+    ],
+    "priority": 68,
+    "effective": 68,
+    "level": 18,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Follow the build 126 card-only restore lookup through review display and answer logging. Identify which prediction roles can reach each caller and where isolation is needed. Stop at unobservable callback order or missing show time provenance. No app execution.",
+    "ref": "DUE-RESTORE-ROLE",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "DUE-RESTORE-ROLE"
    },
    {
     "id": "DUE-PULLS",
@@ -6573,6 +6613,38 @@
     "completed": 0
    },
    {
+    "id": "STATE-BATCH-BOUND",
+    "title": "Bound rollback frames by operation",
+    "action": "Trace selection and chunking through batch creation in pinned build 126. Derive a supported per-operation frame bound or show an uncapped path. Retain symbolic storage cost when unresolved. No peak memory claim.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Prior Small (SM113)",
+     "Live Small (SM205)"
+    ],
+    "members": [
+     "STATE-BATCH-BOUND"
+    ],
+    "state": "waiting",
+    "priority": 69,
+    "effective": 69,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "STATE-UNDO-COST"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "STATE-BATCH-BOUND",
+    "deliverables": [
+     "STATE-BATCH-BOUND"
+    ],
+    "completed": 0
+   },
+   {
     "id": "W03-PARITY",
     "title": "Long Tiny recurrence parity fixtures",
     "action": "Prepare matched CUDA test inputs on CPU for all 30 carried tail lengths. Bind padding, reset, skips, restored state, retained indices and gradient checks. Stop before device execution.",
@@ -7525,7 +7597,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T22:19:35+00:00",
-    "ended_at": "2026-12-19T22:24:45+00:00"
+    "ended_at": "2026-12-19T22:24:45+00:00",
+    "outcome": "Shared role collision reproduced. Isolated roles passed 120,960 synthetic action orders. No runtime evidence."
    },
    {
     "id": "W03-START",
@@ -7668,6 +7741,39 @@
     "completed": 0
    },
    {
+    "id": "DUE-RESTORE-ROLE",
+    "title": "Trace the restored review prediction",
+    "action": "Follow the build 126 card-only restore lookup through review display and answer logging. Identify which prediction roles can reach each caller and where isolation is needed. Stop at unobservable callback order or missing show time provenance. No app execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-RESTORE-ROLE"
+    ],
+    "state": "waiting",
+    "priority": 68,
+    "effective": 68,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-CACHE"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-RESTORE-ROLE",
+    "deliverables": [
+     "DUE-RESTORE-ROLE"
+    ],
+    "completed": 0
+   },
+   {
     "id": "W05-BUDGET",
     "title": "Resolve Tiny speed budget applicability",
     "action": "Trace existing round limits and completed timing receipts. Decide whether either Tiny proposal has remaining applicable budget. Exclude unused selector allowance and proposed ceilings. Stop on missing authority, no device reservation.",
@@ -7748,9 +7854,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 4,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -8600,7 +8706,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:30",
+   "elapsed": "3:31",
    "progress": null,
    "eta": "~07:11"
   }
