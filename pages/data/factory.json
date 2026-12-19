@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T20:42:43+01:00",
- "updated": "2026-12-19 20:42",
- "material": "6e0879b5a6a08a0e",
+ "generated_at": "2026-12-19T20:50:23+01:00",
+ "updated": "2026-12-19 20:50",
+ "material": "082594c225ac41f8",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1441,13 +1441,13 @@
     "effective": 22,
     "level": 2,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare prospective and opening feature builders for columns 0 through 23 against invented prefix streams. Cover day rollover, ties, overlapping shows, changed future duration and new cards. Flag unidentifiable endpoints. No model or scoring.",
     "ref": "SESSION-CLOCK",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T19:50:04+00:00",
     "milestone": "SESSION-CLOCK"
    },
    {
@@ -1755,13 +1755,14 @@
     "effective": 20,
     "level": 4,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build an isolated diagnostic recorder on invented streams for sparse and dense refreshes. Compare card keys, packed inputs, state indices, update order and threshold margins. Report first divergence or limits. No replay.",
     "ref": "CADENCE-PACK",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T19:40:18+00:00",
+    "ended_at": "2026-12-19T19:46:08+00:00",
     "milestone": "CADENCE-PACK"
    },
    {
@@ -2885,13 +2886,14 @@
     "effective": 21,
     "level": 16,
     "minutes": 40,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Map build 126 precompute callbacks and invalidation on delayed completion, undo and deck changes. Use synthetic event sequences to locate the first affected choice and test for stale membership and rank. No app execution.",
     "ref": "DUE-ASYNC",
-    "wait_for": "lane",
     "path_minutes": 40,
+    "assigned_at": "2026-12-19T19:46:08+00:00",
+    "ended_at": "2026-12-19T19:50:04+00:00",
     "milestone": "DUE-ASYNC"
    }
   ],
@@ -4570,11 +4572,10 @@
     "members": [
      "SESSION-CLOCK"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 22,
     "effective": 22,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-PREFIX"
     ],
@@ -4585,7 +4586,8 @@
     "deliverables": [
      "SESSION-CLOCK"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T19:50:04+00:00"
    },
    {
     "id": "SESSION-EXPORT",
@@ -5046,10 +5048,10 @@
     "members": [
      "CADENCE-PACK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 20,
     "effective": 20,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "CADENCE-SWAPS"
     ],
@@ -5060,8 +5062,9 @@
     "deliverables": [
      "CADENCE-PACK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T19:40:18+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:40:18+00:00",
+    "ended_at": "2026-12-19T19:46:08+00:00"
    },
    {
     "id": "DUE-200",
@@ -5250,11 +5253,10 @@
     "members": [
      "DUE-ASYNC"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 21,
     "effective": 21,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "DUE-GUARDS"
     ],
@@ -5265,7 +5267,9 @@
     "deliverables": [
      "DUE-ASYNC"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:46:08+00:00",
+    "ended_at": "2026-12-19T19:50:04+00:00"
    }
   ],
   "reserve": {
@@ -5280,7 +5284,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 5,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -6132,7 +6136,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "0:45",
+   "elapsed": "0:52",
    "progress": null,
    "eta": "~07:11"
   }
