@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T00:02:36+01:00",
- "updated": "2026-12-20 00:02",
- "material": "a7191334a160f35b",
+ "generated_at": "2026-12-20T00:06:32+01:00",
+ "updated": "2026-12-20 00:06",
+ "material": "bb8a7c274e022c14",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2311,6 +2311,26 @@
     "milestone": "SESSION-FACTORIAL"
    },
    {
+    "id": "SESSION-TIME-JOIN",
+    "title": "Verify review identity across clock exports",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-JOIN"
+    ],
+    "priority": 80,
+    "effective": 80,
+    "level": 5,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Use two invented tables with tied grades and durations, reordered cards and sparse source indices. Distinguish reordering from reassignment. Stop when independent source identity cannot be verified.",
+    "ref": "SESSION-TIME-JOIN",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-TIME-JOIN"
+   },
+   {
     "id": "TIME-LEAD",
     "title": "Bound earlier history preparation",
     "lane": "CPU",
@@ -2763,6 +2783,26 @@
     "milestone": "SESSION-ID-RESTORE"
    },
    {
+    "id": "SESSION-MUON-MAP",
+    "title": "Check optimizer state ownership between passes",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ID"
+    ],
+    "priority": 81,
+    "effective": 81,
+    "level": 7,
+    "minutes": 50,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace ordered names, shapes, dtypes and groups for Small and Tiny across passes. Use synthetic sentinels and a same-shape swap. Stop at missing mappings or undetected swaps. No weights, optimizer steps or checkpoints.",
+    "ref": "SESSION-MUON-MAP",
+    "wait_for": "lane",
+    "path_minutes": 50,
+    "milestone": "SESSION-MUON-MAP"
+   },
+   {
     "id": "W05-LONG",
     "title": "Long Tiny recurrence gradients",
     "lane": "CPU",
@@ -2952,6 +2992,46 @@
     "assigned_at": "2026-12-19T21:56:15+00:00",
     "ended_at": "2026-12-19T22:00:32+00:00",
     "milestone": "SESSION-META-PREFIX"
+   },
+   {
+    "id": "SESSION-META-DTYPE",
+    "title": "Test integer precision for deleted cards",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-META"
+    ],
+    "priority": 79,
+    "effective": 79,
+    "level": 8,
+    "minutes": 45,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Check ordinary integer joins with two adjacent deleted cards and compare exact note keys through grouping and lookup. Stop on rounding, collisions or unsupported storage. Report only the tested schema.",
+    "ref": "SESSION-META-DTYPE",
+    "path_minutes": 45,
+    "assigned_at": "2026-12-19T23:04:00+00:00",
+    "milestone": "SESSION-META-DTYPE"
+   },
+   {
+    "id": "SESSION-CARRY-KEY",
+    "title": "Verify state ownership across chunk boundaries",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ID-BATCH"
+    ],
+    "priority": 82,
+    "effective": 82,
+    "level": 8,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace the trainer from exact 64-bit entity keys to carry slots across strided chunks for two invented users with shared numeric IDs. Test a chunk with no occurrence followed by reuse. Stop on lost user scope or ambiguous ownership. No model or checkpoint access.",
+    "ref": "SESSION-CARRY-KEY",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-CARRY-KEY"
    },
    {
     "id": "W03-PARITY",
@@ -3628,13 +3708,14 @@
     "effective": 78,
     "level": 15,
     "minutes": 55,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check model identity, replay key, prefix hash, snapshot and delta checks for an additional prior Small runtime. Identify when replay is necessary. Stop at missing persistence routes. No format or app changes.",
     "ref": "STATE-REOPEN",
-    "wait_for": "lane",
     "path_minutes": 55,
+    "assigned_at": "2026-12-19T23:02:54+00:00",
+    "ended_at": "2026-12-19T23:04:00+00:00",
     "milestone": "STATE-REOPEN"
    },
    {
@@ -3933,13 +4014,14 @@
     "effective": 77,
     "level": 18,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace reviewer and browser scoring with cached, resident and uncached inputs. Derive calls and candidate counts across batch boundaries for prior Small scheduling and current live prediction. Stop at unknown native batching. No latency extrapolation.",
     "ref": "STATE-REFRESH",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T22:59:57+00:00",
+    "ended_at": "2026-12-19T23:02:54+00:00",
     "milestone": "STATE-REFRESH"
    },
    {
@@ -4078,7 +4160,18 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [],
+  "reviews": [
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SESSION-MUON-MAP",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SESSION-CARRY-KEY",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   }
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -7126,6 +7219,39 @@
     "outcome": "Three synthetic histories matched the full-table reference across six contrasts and 2,000 paired draws. All 23 faulty comparisons stopped. No scoring."
    },
    {
+    "id": "SESSION-TIME-JOIN",
+    "title": "Verify review identity across clock exports",
+    "action": "Use two invented tables with tied grades and durations, reordered cards and sparse source indices. Distinguish reordering from reassignment. Stop when independent source identity cannot be verified.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-TIME-JOIN"
+    ],
+    "state": "waiting",
+    "priority": 80,
+    "effective": 80,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-JOIN"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-TIME-JOIN",
+    "deliverables": [
+     "SESSION-TIME-JOIN"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-GUARDS",
     "title": "Learning guard exceptions",
     "action": "Map build 126 source to a synthetic decision table for shown cards, empty queues, time limits and intervening answers. Report eligible and visible cards across expiry. No native execution.",
@@ -7175,11 +7301,10 @@
     "members": [
      "STATE-REOPEN"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 78,
     "effective": 78,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SM230-STATE",
      "STATE-MODULE-BYTES"
@@ -7191,7 +7316,10 @@
     "deliverables": [
      "STATE-REOPEN"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T23:02:54+00:00",
+    "ended_at": "2026-12-19T23:04:00+00:00",
+    "outcome": "The paired snapshot lacks a third stream. Previous Small needs its own verified checkpoint or replay."
    },
    {
     "id": "W03-HARNESS",
@@ -7616,6 +7744,39 @@
     "outcome": "A fresh interpreter matched five synthetic states and 32 vectors of 68 features. Undo moved the first appearance from day 8 to 11 on the new branch. Nine faults rejected."
    },
    {
+    "id": "SESSION-MUON-MAP",
+    "title": "Check optimizer state ownership between passes",
+    "action": "Trace ordered names, shapes, dtypes and groups for Small and Tiny across passes. Use synthetic sentinels and a same-shape swap. Stop at missing mappings or undetected swaps. No weights, optimizer steps or checkpoints.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-MUON-MAP"
+    ],
+    "state": "waiting",
+    "priority": 81,
+    "effective": 81,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ID"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-MUON-MAP",
+    "deliverables": [
+     "SESSION-MUON-MAP"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-INVALIDATION",
     "title": "Check stale counts after undo or a deck switch",
     "action": "Trace generation changes in build 126 source through undo, same-card reuse and deck switches. Check delayed callbacks with invented sequences. Stop at unresolved runtime behavior. No app execution.",
@@ -7901,6 +8062,72 @@
     "outcome": "Missing assignment evidence on excluded updates 4 and 6 flagged paired rows 8 and 9 in the synthetic history. Rejected 25 faulty cases. No measured model effect."
    },
    {
+    "id": "SESSION-META-DTYPE",
+    "title": "Test integer precision for deleted cards",
+    "action": "Check ordinary integer joins with two adjacent deleted cards and compare exact note keys through grouping and lookup. Stop on rounding, collisions or unsupported storage. Report only the tested schema.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-META-DTYPE"
+    ],
+    "state": "claimed",
+    "priority": 79,
+    "effective": 79,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SESSION-META"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-META-DTYPE",
+    "deliverables": [
+     "SESSION-META-DTYPE"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-19T23:04:00+00:00"
+   },
+   {
+    "id": "SESSION-CARRY-KEY",
+    "title": "Verify state ownership across chunk boundaries",
+    "action": "Trace the trainer from exact 64-bit entity keys to carry slots across strided chunks for two invented users with shared numeric IDs. Test a chunk with no occurrence followed by reuse. Stop on lost user scope or ambiguous ownership. No model or checkpoint access.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-CARRY-KEY"
+    ],
+    "state": "waiting",
+    "priority": 82,
+    "effective": 82,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ID-BATCH"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-CARRY-KEY",
+    "deliverables": [
+     "SESSION-CARRY-KEY"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-CAPACITY",
     "title": "Project displayed review counts",
     "action": "Apply fixed deck limits to synthetic changing eligibility. Separate capped, uncapped and potential counts, interday priority, exempt repeats, minimum pulls, new reservations and parent limits. Reject ambiguous scope, duplicate slots or disagreement with build 126 examples. No application execution.",
@@ -8096,10 +8323,10 @@
     "members": [
      "STATE-REFRESH"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 77,
     "effective": 77,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SM230-STATE",
      "DUE-PARTIAL"
@@ -8111,8 +8338,10 @@
     "deliverables": [
      "STATE-REFRESH"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T22:59:57+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:59:57+00:00",
+    "ended_at": "2026-12-19T23:02:54+00:00",
+    "outcome": "With 2,049 misses the resident path makes one call and default split requests make two. No latency measurement."
    },
    {
     "id": "DUE-RESTORE-ROLE",
@@ -8287,7 +8516,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T22:58:39+00:00",
-    "ended_at": "2026-12-19T22:59:57+00:00"
+    "ended_at": "2026-12-19T22:59:57+00:00",
+    "outcome": "Use the last timed update of the same retained prefix. A running maximum can differ."
    },
    {
     "id": "DUE-SIBLINGS",
@@ -8357,7 +8587,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T22:54:17+00:00",
-    "ended_at": "2026-12-19T22:58:39+00:00"
+    "ended_at": "2026-12-19T22:58:39+00:00",
+    "outcome": "All 17,010 synthetic pairs matched. Keeping an exempt repeat on screen preserved both review slots."
    }
   ],
   "reserve": {
@@ -8372,9 +8603,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 1,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -9224,7 +9455,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "4:05",
+   "elapsed": "4:09",
    "progress": null,
    "eta": "~07:11"
   }
@@ -14608,6 +14839,78 @@
   }
  ],
  "results": [
+  {
+   "id": "STATE-REOPEN",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T00:04:00+01:00",
+   "gpu_minutes": 0,
+   "name": "Fallback persistence (STATE-REOPEN)",
+   "eval": "Build 126 snapshot and delta paths",
+   "takeaway": "The current Small snapshot has no slot for previous Small (SM113).",
+   "detail": {
+    "verdict": "The additional scorer would need its own verified snapshot or a replay.",
+    "notes": [
+     "Match the model, replay key, retained prefix and answer clock before use.",
+     "No desktop restart or format change."
+    ]
+   }
+  },
+  {
+   "id": "STATE-REFRESH",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T00:02:54+01:00",
+   "gpu_minutes": 0,
+   "name": "Full refresh work (STATE-REFRESH)",
+   "eval": "Build 126 synchronous scoring paths",
+   "takeaway": "For 2,049 uncached inputs the resident path makes one request and the default split path makes two.",
+   "detail": {
+    "verdict": "One valid cache hit saves one split request in this example.",
+    "notes": [
+     "Count misses separately for each input group.",
+     "Request counts do not measure native latency."
+    ]
+   }
+  },
+  {
+   "id": "DUE-HISTORY",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:59:57+01:00",
+   "gpu_minutes": 0,
+   "name": "Last completed answer (DUE-HISTORY)",
+   "eval": "Build 126 incremental and cold replay",
+   "takeaway": "Out-of-order answers can make the latest update differ from the largest timestamp.",
+   "detail": {
+    "verdict": "Resolve the same retained history in the same order before anchoring scores.",
+    "notes": [
+     "An empty history has no completed answer.",
+     "Source and invented examples only."
+    ]
+   }
+  },
+  {
+   "id": "DUE-PIN",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:57:09+01:00",
+   "gpu_minutes": 0,
+   "name": "Shown card after refresh (DUE-PIN)",
+   "eval": "17,010 synthetic pairs at 82%",
+   "takeaway": "Keeping an exempt repeat on screen preserved both review slots in the two-slot example.",
+   "detail": {
+    "verdict": "All 34,020 orders and seven worked cases matched.",
+    "notes": [
+     "Reserving a charged review can still consume a slot after its score rises above target.",
+     "One ordinary deck with complete scores. The second entry precedes any further answer. No desktop replay."
+    ]
+   }
+  },
   {
    "id": "DUE-TARGET-FALLBACK",
    "track": "scheduling",
