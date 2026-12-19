@@ -39,16 +39,16 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after restoring query order
+## CPU priorities after preserving grade totals
 
-The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-12---bind-state-formats-and-paired-recall-agent) keeps original grade reductions (SESSION-COST) first. Then, at zero GPU minutes each,
+The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-13---align-history-order-and-grade-comparisons-agent) keeps four synthetic preparations at zero GPU minutes each.
 
-1. Make interval ranks exact (SESSION-INTERVAL). Resolve floating-point rank ambiguity and test paired history draws.
-2. Check wide normalization dispatch (W02-ROUTE). Verify the intended branching with synthetic stubs.
-3. Exercise state formats (SESSION-SLOTS). Test card and note quantizer selection across writes 15 and 16 and between arms.
-4. Assemble paired evidence (SESSION-JOIN). Bind original labels, raw recall and endpoint exclusions to one synthetic manifest.
+1. Exercise state formats (SESSION-SLOTS). Test card and note quantizer selection across writes 15 and 16 and between arms.
+2. Assemble paired evidence (SESSION-JOIN). Bind original labels, raw recall and endpoint exclusions to one synthetic manifest.
+3. Preserve roster order (SESSION-ORDER). Prove paired samples map to the intended histories in every cell.
+4. Compare paired grade limits (SESSION-GRADE). Verify strict thresholds using distinct synthetic control and candidate packets.
 
-[Original recall](session-selector/COMPARISONS.md) and clamped historical metrics require separate evidence. [Grade arithmetic](session-selector/HANDOFF.md) differed at saturation. Synthetic packed events returned to their original order. The [Tiny recurrence check](w03-parity/HANDOFF.md) distinguished the two implementations without executing kernels.
+The [grade check](session-selector/HANDOFF.md) preserved original pooled sums. The [interval reference](session-selector/COMPARISONS.md) now uses exact inverse-CDF ranks. The [wide normalization](w02-parity/HANDOFF.md) and [recurrence](w03-parity/HANDOFF.md) checks distinguished routes using stubs.
 
 The [query writer](session-selector/HANDOFF.md) reconstructed pooled grade costs on invented logits. The [development roster](session-selector/COMPARISONS.md) remains unbound. The [long Tiny dry run](w03-parity/HANDOFF.md) checks the comparator only.
 

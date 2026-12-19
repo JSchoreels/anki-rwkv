@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Align history order and grade comparisons (D-1219-13)](DECISIONS-full.md#d-1219-13---align-history-order-and-grade-comparisons-agent). Bind paired draws to roster order and test distinct grade packets against strict limits. Invented histories only.
+
 - **Agent** - [Bind state formats and paired recall (D-1219-12)](DECISIONS-full.md#d-1219-12---bind-state-formats-and-paired-recall-agent). Verify effective card and note formats and assemble paired evidence on invented histories before any scoring.
 
 - **Agent** - [Retain original loss and ranking evidence (D-1219-11)](DECISIONS-full.md#d-1219-11---retain-original-loss-and-ranking-evidence-agent). Preserve historical costs and prepare exact interval ranks and wide Tiny dispatch checks. CPU preparation only.

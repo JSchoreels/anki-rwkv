@@ -1,6 +1,8 @@
 """Synthetic references for the public session studies. No model or data access."""
 import math
+from fractions import Fraction
 from itertools import groupby, product
+from random import Random
 from statistics import fmean
 
 from check_session_evidence import reject, require
@@ -39,8 +41,56 @@ def contrasts(table, sample):
 def limits(values, coverage):
     """Two-sided empirical quantiles, using the inverse CDF."""
     ordered = sorted(values)
-    tail = (1-coverage)/2
+    require(ordered and all(math.isfinite(x) for x in ordered))
+    require(type(coverage) in (float, Fraction) and 0 < coverage < 1)
+    tail = (1 - Fraction(str(coverage))) / 2
     return tuple(ordered[math.ceil(q*len(ordered))-1] for q in (tail, 1-tail))
+
+
+def paired_intervals(arms, names, draws, seed, coverages):
+    """Caller supplies all resampling choices. Each draw uses the same indices across cells."""
+    require(type(draws) is int and draws > 0 and type(seed) is int)
+    require(tuple(names) in (("none", "history"), ("none", "history", "gap", "both")))
+    table = paired_losses(arms, names)
+    n = len(table["none"])
+    point = contrasts(table, range(n))
+    require(coverages and coverages.keys() <= point.keys())
+    samples = {key: [] for key in coverages}
+    rng = Random(seed)
+    for _ in range(draws):
+        draw = contrasts(table, [rng.randrange(n) for _ in range(n)])
+        for key in samples:
+            samples[key].append(draw[key])
+    return {key: (point[key], limits(values, coverages[key])) for key, values in samples.items()}
+
+
+def check_intervals():
+    require(limits(range(1, 2001), .975) == (25, 1975))
+    require(limits(range(1, 2001), .95) == (50, 1950))
+    require(limits([-1]*1974 + [0]*26, .975) == (-1, 0))
+    require(limits([0]*2000, .975) == (0, 0))
+    # Different history lengths, exact cancellation across cells, seeded test inputs only.
+    arms = {name: [(i, j, "live", 3, (v+i)/16) for i in range(7) for j in range(i+1)]
+            for name, v in zip(("none", "history", "gap", "both"), (2, 1, 2, 1))}
+    bounds = {"history_pct": .975, "interaction": .95}
+    args = (tuple(arms), 2000, 41, bounds)
+    result = paired_intervals(arms, *args)
+    require(result == paired_intervals(dict(reversed(list(arms.items()))), *args))
+    require(result["interaction"] == (0, (0, 0)))
+    # Independent reference, sorted percentages computed from integer sums.
+    rng = Random(41)
+    ordered = sorted(-700 / (14 + sum(rng.randrange(7) for _ in range(7))) for _ in range(2000))
+    point, interval = result["history_pct"]
+    require(point == -20 and all(math.isclose(x, y) for x, y in zip(interval, (ordered[24], ordered[1974]))))
+    tiny = ("none", "history")
+    require(paired_intervals({k: arms[k] for k in tiny}, tiny, 2000, 41,
+                             {"history_pct": .975})["history_pct"] == result["history_pct"])
+    reject(paired_intervals, {**arms, "gap": arms["gap"][1:]}, *args)
+    reject(paired_intervals, arms, tuple(arms), 0, 41, bounds)
+    reject(paired_intervals, arms, tuple(arms), 2000, None, bounds)
+    for invalid in (0., 1., math.nan):
+        reject(limits, [1.], invalid)
+    print("Exact interval ranks, deterministic paired draws and ties verified on invented histories.")
 
 
 def check():
@@ -82,3 +132,4 @@ def check():
 
 if __name__ == "__main__":
     check()
+    check_intervals()

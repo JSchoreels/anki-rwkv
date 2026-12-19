@@ -19,3 +19,7 @@ One detached CPU-heavy ticket with one numerical thread, five minutes reserved a
 ### Comparator outcome
 
 Wide Tiny comparison harness (002768-w02harness) exited successfully after 22.4 seconds. All 225 per-size receipts matched their aggregate. Independently reconstructed bytes agreed with all 1,800 field digests in 450 cases, including 10 native and 440 wide route declarations. The [collector](../../scripts/check_w02_harness.py) rejected 6,750 injected faults. Peak paired tensor storage was 105,063,424 bytes, excluding temporary allocations. Receipt SHA256 `f3c6fe6782219df5cbef96647f322478b72e7c724853e8ecbcdcffc6e9eb70b7`. These captures were invented. No kernel correctness, speed or device memory result follows. Preserve the evidence and do not repeat.
+
+## Effective wide normalization routes (W02-ROUTE)
+
+The [dispatch check](../../scripts/check_w02_route.py) isolated the pinned trainer option, fresh and carried paths, and backward branches at `bf5c05cd`. Both FP32 and BF16 controls entered ordinary GroupNorm at 64 channels. With exact normalization enabled, 128 rows still used native gradients for all three outputs. At 129 the native backward provided the input gradient only and the two wide reductions handled weight and bias. A future device comparison must separate the native fallback from actual wide cases. All calls were stubs. Numerical equality, memory use and speed remain unmeasured.

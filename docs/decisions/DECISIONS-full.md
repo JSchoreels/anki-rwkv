@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-13 - Align history order and grade comparisons (Agent)
+
+After [original cost transport](../session-selector/HANDOFF.md) and exact interval ranks passed, ready CPU work fell below three milestones. The independent ranking keeps state formats and paired recall assembly first. The four-week GPU mix remains 79.8% accuracy, 14.5% smaller models, 0.7% speed and 5.0% delivery. Keep all six approved arms unchanged.
+
+1. Roster order (SESSION-ORDER), 25 CPU minutes. The [roster reader](../../scripts/check_session_roster.py) preserves manifest order while the contrast and discrimination checks require sorted keys. Bind each original ID to its roster ordinal and verify joint draws. Reject silent sorting, duplicates or mismatches.
+2. Paired grade limits (SESSION-GRADE), 30 CPU minutes. Transport used identical inputs in both report positions. Test unequal synthetic arms against the historical pooled report, including equality at the strict 0.5% and 1% limits. Stop on mismatched evidence or invalid denominators.
+
+Both use zero GPU minutes. Withdraw either unstarted step if equivalent evidence arrives. No real roster, scoring protocol, precision, device budget or release decision.
+
 ### D-1219-12 - Bind state formats and paired recall (Agent)
 
 After [ordered evidence](../session-selector/HANDOFF.md) restored 1,949 synthetic events, preserving original costs left two independent CPU preparations ready. The fresh ranking keeps exact interval ranks and wide normalization dispatch. The four-week GPU mix was 79.8% accuracy, 14.5% smaller models, 0.7% speed and 5.0% delivery. Keep all six approved arms unchanged. The Tiny recurrence routing check covers detached starts with six gradients. Learned starts would require an additional gradient comparison.
