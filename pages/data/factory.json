@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T22:52:42+01:00",
- "updated": "2026-12-19 22:52",
- "material": "16816dd305875deb",
+ "generated_at": "2026-12-19T22:53:17+01:00",
+ "updated": "2026-12-19 22:53",
+ "material": "f8e3cbb6ecd6546c",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2459,6 +2459,28 @@
     "milestone": "W01"
    },
    {
+    "id": "SESSION-RANK-STREAM",
+    "title": "Stream paired recall rankings",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-AUC-SCALE",
+     "SESSION-JOIN",
+     "SESSION-ORDER"
+    ],
+    "priority": 58,
+    "effective": 58,
+    "level": 6,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Reduce one invented history at a time for two pinned live and boundary streams. Verify raw recall ranks, ties, equal weighting and single-class exclusions against exhaustive small cases and a wide history. Reject swapped packets, lost coverage and undefined aggregate AUC. No scoring.",
+    "ref": "SESSION-RANK-STREAM",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-RANK-STREAM"
+   },
+   {
     "id": "SESSION-REPORT",
     "title": "Assemble paired session reports",
     "lane": "CPU",
@@ -3612,6 +3634,27 @@
     "assigned_at": "2026-12-19T20:10:47+00:00",
     "ended_at": "2026-12-19T20:11:49+00:00",
     "milestone": "DUE-SCOPE"
+   },
+   {
+    "id": "DUE-CAPACITY",
+    "title": "Project displayed review counts",
+    "lane": "CPU",
+    "needs": [
+     "DUE-SCOPE",
+     "SESSION-POOL"
+    ],
+    "priority": 59,
+    "effective": 59,
+    "level": 18,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Apply fixed deck limits to synthetic changing eligibility. Separate capped, uncapped and potential counts, interday priority, exempt repeats, minimum pulls, new reservations and parent limits. Reject ambiguous scope, duplicate slots or disagreement with build 126 examples. No application execution.",
+    "ref": "DUE-CAPACITY",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "DUE-CAPACITY"
    }
   ],
   "ready": [],
@@ -3623,6 +3666,11 @@
    {
     "kind": "possible-superficial-milestone",
     "id": "SESSION-META-PREFIX",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SESSION-RANK-STREAM",
     "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
    }
   ],
@@ -6670,6 +6718,41 @@
     "outcome": "At 64 channels both entry paths used native affine gradients at 128 rows and the wide pair at 129 with stubs. No kernel results."
    },
    {
+    "id": "SESSION-RANK-STREAM",
+    "title": "Stream paired recall rankings",
+    "action": "Reduce one invented history at a time for two pinned live and boundary streams. Verify raw recall ranks, ties, equal weighting and single-class exclusions against exhaustive small cases and a wide history. Reject swapped packets, lost coverage and undefined aggregate AUC. No scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-RANK-STREAM"
+    ],
+    "state": "waiting",
+    "priority": 58,
+    "effective": 58,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-AUC-SCALE",
+     "SESSION-JOIN",
+     "SESSION-ORDER"
+    ],
+    "level": 6,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-RANK-STREAM",
+    "deliverables": [
+     "SESSION-RANK-STREAM"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-REPORT",
     "title": "Assemble paired session reports",
     "action": "Build one synthetic paired reader preserving separate live benchmark, full grade and scheduling populations. Reject denominator drift, missing identities and unsupported verdicts with unset calibration or format choices. No model, scoring or protocol selection.",
@@ -6810,7 +6893,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T21:44:04+00:00",
-    "ended_at": "2026-12-19T21:50:51+00:00"
+    "ended_at": "2026-12-19T21:50:51+00:00",
+    "outcome": "A synthetic queue kept 12 eligible cards while one replaced another. Separated score and timer reopenings. Rejected all 12 incompatible inputs."
    },
    {
     "id": "W03-ROUTE",
@@ -7123,6 +7207,40 @@
     "completed": 0
    },
    {
+    "id": "DUE-CAPACITY",
+    "title": "Project displayed review counts",
+    "action": "Apply fixed deck limits to synthetic changing eligibility. Separate capped, uncapped and potential counts, interday priority, exempt repeats, minimum pulls, new reservations and parent limits. Reject ambiguous scope, duplicate slots or disagreement with build 126 examples. No application execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-CAPACITY"
+    ],
+    "state": "waiting",
+    "priority": 59,
+    "effective": 59,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-SCOPE",
+     "SESSION-POOL"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-CAPACITY",
+    "deliverables": [
+     "DUE-CAPACITY"
+    ],
+    "completed": 0
+   },
+   {
     "id": "W05-BUDGET",
     "title": "Resolve Tiny speed budget applicability",
     "action": "Trace existing round limits and completed timing receipts. Decide whether either Tiny proposal has remaining applicable budget. Exclude unused selector allowance and proposed ceilings. Stop on missing authority, no device reservation.",
@@ -7169,9 +7287,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 4,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -13405,6 +13523,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-POOL",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T22:47:10+01:00",
+   "gpu_minutes": 0,
+   "name": "Paired idle scheduling report (SESSION-POOL)",
+   "eval": "Three invented histories, 19 clocks and three targets",
+   "takeaway": "The synthetic queue stayed at 12 eligible cards while one replaced another. The first card changed.",
+   "detail": {
+    "verdict": "The report separated membership changes from reordering among common cards.",
+    "notes": [
+     "At 82%, nine of the top ten eligible cards remained after 200 ms. All ten remained when comparing only common cards.",
+     "Separate fixtures reopened at five seconds from score changes and at 90 seconds from a timer. This tests the report on invented inputs only."
+    ]
+   }
+  },
   {
    "id": "SESSION-ID-BATCH",
    "track": "accuracy",
