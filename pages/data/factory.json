@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T22:30:36+01:00",
- "updated": "2026-12-19 22:30",
- "material": "539bd5a1eeb67a3a",
+ "generated_at": "2026-12-19T22:35:50+01:00",
+ "updated": "2026-12-19 22:35",
+ "material": "31efa06921b17b6e",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2187,13 +2187,14 @@
     "effective": 52,
     "level": 5,
     "minutes": 35,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Replace exhaustive pair enumeration with sorted ranks in a separate synthetic reader. Match the small oracle and exact integer counts exceeding 32 bits. Preserve ties, single-class exclusions, endpoint keys, original order and equal-history weighting. Stop on mismatch or quadratic fallback. No scoring or timing claims.",
     "ref": "SESSION-AUC-SCALE",
     "path_minutes": 35,
     "assigned_at": "2026-12-19T21:26:44+00:00",
+    "ended_at": "2026-12-19T21:34:29+00:00",
     "milestone": "SESSION-AUC-SCALE"
    },
    {
@@ -2685,13 +2686,13 @@
     "effective": 53,
     "level": 7,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Map invented export metadata to entities and review provenance. Exercise deleted cards, missing presets, shared notes, changed suffixes and repeated cards. Distinguish historical inputs from facts available at the boundary. Stop on unexplained drift or future dependence. No real data or scoring.",
     "ref": "SESSION-META",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T21:34:29+00:00",
     "milestone": "SESSION-META"
    },
    {
@@ -6318,10 +6319,10 @@
     "members": [
      "SESSION-AUC-SCALE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 52,
     "effective": 52,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-AUC",
      "SESSION-ORDER"
@@ -6333,8 +6334,9 @@
     "deliverables": [
      "SESSION-AUC-SCALE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T21:26:44+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T21:26:44+00:00",
+    "ended_at": "2026-12-19T21:34:29+00:00"
    },
    {
     "id": "SESSION-ISSUER",
@@ -6843,11 +6845,10 @@
     "members": [
      "SESSION-META"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 53,
     "effective": 53,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-ID",
      "SESSION-JOIN"
@@ -6859,7 +6860,8 @@
     "deliverables": [
      "SESSION-META"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T21:34:29+00:00"
    },
    {
     "id": "SESSION-ID-BATCH",
@@ -7044,7 +7046,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -7896,7 +7898,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "2:33",
+   "elapsed": "2:38",
    "progress": null,
    "eta": "~07:11"
   }
