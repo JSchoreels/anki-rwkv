@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-01 - Verify session input and continuation keys (Agent)
+
+After [the scheduling recovery review](../cadence-pack/HANDOFF.md), the CPU reserve needed independent work for Small session factorial (SM238) and Tiny session history (SM239). Following a fresh ranking under D-1219-02, use public source and invented inputs only.
+
+1. Metadata storage (SESSION-META-DTYPE, 45 CPU minutes). The earlier exact-type fixture bypassed ordinary integer joins. Check two adjacent deleted cards and stop at rounding, collision or an unsupported type.
+2. Review clock identity (SESSION-TIME-JOIN, 45 CPU minutes). Distinguish reordering from reassigned source indices when rating and duration agree. Stop if independent row identity cannot be proved.
+3. Optimizer ownership (SESSION-MUON-MAP, 50 CPU minutes). Compare ordered parameter groups and synthetic sentinels between passes. Stop on unavailable mappings or an undetected same-shape swap.
+4. State ownership across chunks (SESSION-CARRY-KEY, 45 CPU minutes). The sample builder groups by entity ID. Independently trace how exact keys stay separated across users and intervening chunks without an occurrence. Stop on ambiguous reuse.
+
+Zero GPU minutes. No real inputs, training, scoring, retries or changes to the running arms. Remove unstarted tasks if prior equivalent evidence appears. Preserve all findings and require separate evidence before applying any conclusion to real histories.
+
 ### D-1219-27 - Assess recovery and refresh costs (Agent)
 
 After [sibling and day rollover checks](../cadence-pack/HANDOFF.md), the next assignment would leave two independent CPU preparations. A fresh ranking under D-1219-02 adds three deliverables after the existing recovery checks.

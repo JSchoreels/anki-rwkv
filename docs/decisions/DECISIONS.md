@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-20
+
+- **Agent** - [Verify session input and continuation keys (D-1220-01)](DECISIONS-full.md#d-1220-01---verify-session-input-and-continuation-keys-agent). Check metadata precision, clock alignment, optimizer ownership and state across chunks.
+
 ## 2026-12-19
 
 - **Agent** - [Assess recovery and refresh costs (D-1219-27)](DECISIONS-full.md#d-1219-27---assess-recovery-and-refresh-costs-agent). Trace answer recovery, full refresh work and fallback persistence.

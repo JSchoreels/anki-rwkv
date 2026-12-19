@@ -211,3 +211,9 @@ One numerical thread, five minutes reserved, 275-second worker limit. Stop at ch
 ### Stream paired recall rankings outcome (SESSION-RANK-STREAM)
 
 Paired rankings (002805-sessionrankstream) matched exhaustive comparisons across 14 live and ten boundary rows in four invented histories. The separate large case counted 1,073,741,824 boundary pairs. All 21 faulty cases stopped. This reader trusts the supplied eligibility flags and holds one history for sorting. It does not establish a model result or constant memory usage. Preserve receipt `2095f848282e32dd799bd88d684edfd5c96167b4800d7c7e92dd7e74f6324dbc`.
+
+### Deleted card metadata precision (SESSION-META-DTYPE)
+
+One detached CPU reservation, single thread, at most five minutes. Run the [integer join check](../../scripts/check_session_meta_dtype.py) once. Use the join and grouping statements at trainer revision 5bacb654 with six invented rows. The two known cards share note 1. Two adjacent missing cards each occur twice and require distinct placeholder offsets 150 and 151. Check the nullable integer control first, with three total groups and zero-based lookup positions [1, 4] and [2, 5] for the missing cards. Repeat on ordinary signed integer columns and compare as exact integers.
+
+Report the joined types, offsets, group count and lookups. Reject a lossy schema and stop there. A failed control, unsupported type or inconsistent lookup stops the check without retry. A successful diagnostic may identify a rejected schema. No inference about exported types, affected histories or trained accuracy. No real tables, model, GPU, fixes or new scoring.

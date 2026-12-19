@@ -1710,3 +1710,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (8462e351, ticket in queue.log) · 6 pushed: ok (main matches origin/main, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Source and runner hashes matched. All 61,440 synthetic configurations and six examples passed.
+
+## 2026-12-19 23:57 Brussels — Publish sibling and recovery evidence (002816-factory-sibling-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator scan found 400,875 ignored files and zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims cleared without running a command. Recovery evidence and shown-card preparation (638e0741) matched scope and passed whitespace checks.
+
+## 2026-12-19 23:57 Brussels — Shown card after refresh (002817-duepin)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.2 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (638e0741, ticket in queue.log) · 6 pushed: ok (main matches origin/main, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Source and runner hashes matched. All 17,010 synthetic pairs, 34,020 orders and seven worked examples passed.

@@ -39,16 +39,15 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities for scheduling recovery
+## CPU priorities for session comparisons
 
-The [December 19 review](decisions/DECISIONS-full.md#d-1219-27---assess-recovery-and-refresh-costs-agent) adds three deliverables after the shown-card check. All four use public source or invented values and zero GPU minutes.
+The [December 20 review](decisions/DECISIONS-full.md#d-1220-01---verify-session-input-and-continuation-keys-agent) prioritizes three questions on invented inputs with zero GPU minutes each.
 
-1. Shown card after refresh (DUE-PIN). Verify first choice, next entry and reserved slots.
-2. Last completed answer (DUE-HISTORY). Compare incremental updates with a cold history rebuild.
-3. Full refresh work (STATE-REFRESH). Account for candidate and call counts across cache and batch boundaries.
-4. Fallback persistence (STATE-REOPEN). Identify which stored states are safe to reuse and when replay is necessary.
+1. Can ordinary integer joins preserve distinct note histories for deleted cards? [Metadata storage (SESSION-META-DTYPE)](session-selector/HANDOFF.md) checks the schema that the earlier exact-type fixture skipped.
+2. Do timestamps refer to the same event when grade and duration tie? Review clock identity (SESSION-TIME-JOIN) tests what an independent join key must prove.
+3. Does the second pass restore the right optimizer state? Optimizer ownership (SESSION-MUON-MAP) checks whether a same-shape swap is detectable.
 
-The [queue checks](cadence-pack/HANDOFF.md#sibling-suppression-due-siblings) distinguish sibling suppression, rollover, missing scores and target changes from a model change. Actual desktop timing and restart behavior remain unverified.
+The independent fallback checks user and entity separation across chunks (SESSION-CARRY-KEY). None of these checks certifies a trained endpoint.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
