@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T20:13:26+01:00",
- "updated": "2026-12-19 20:13",
- "material": "0dc934b11b538955",
+ "generated_at": "2026-12-19T20:19:34+01:00",
+ "updated": "2026-12-19 20:19",
+ "material": "167e38426c502638",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1061,13 +1061,13 @@
     "effective": 11,
     "level": 1,
     "minutes": 40,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Review the pinned scorer and training export path for all six feature masks. Use invented manifests to detect wrong state precision, silent missing masks and incompatible reloads before choosing an evaluation path. No model reads or scoring.",
     "ref": "SESSION-PRECISION",
-    "wait_for": "lane",
-    "path_minutes": 40,
+    "path_minutes": 85,
+    "assigned_at": "2026-12-19T19:18:07+00:00",
     "milestone": "SESSION-PRECISION"
    },
    {
@@ -1081,14 +1081,55 @@
     "effective": 10,
     "level": 1,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Prove a paired history resampling calculation on invented scores for the four Small cells and the Tiny primary comparison. Test unequal histories and reject mismatched rows. Keep 97.5% primary intervals separate from secondary contrasts. No scoring.",
     "ref": "SESSION-INTERACTION",
+    "path_minutes": 45,
+    "assigned_at": "2026-12-19T19:16:42+00:00",
+    "ended_at": "2026-12-19T19:18:07+00:00",
+    "milestone": "SESSION-INTERACTION"
+   },
+   {
+    "id": "SESSION-PREFIX",
+    "title": "Session history at the answer boundary",
+    "lane": "CPU",
+    "needs": [
+     "LABEL-BIND"
+    ],
+    "priority": 13,
+    "effective": 13,
+    "level": 1,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare a streaming oracle with the pinned session features on invented histories across the 10-answer window, chunk boundary, overlapping clocks and 30-minute reset. Prove prefix invariance for six masks and distinguish live resets. No scoring.",
+    "ref": "SESSION-PREFIX",
     "wait_for": "lane",
     "path_minutes": 45,
-    "milestone": "SESSION-INTERACTION"
+    "milestone": "SESSION-PREFIX"
+   },
+   {
+    "id": "SESSION-AUC",
+    "title": "Paired recall discrimination",
+    "lane": "CPU",
+    "needs": [
+     "LABEL-BIND"
+    ],
+    "priority": 15,
+    "effective": 15,
+    "level": 1,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Build an independent pair-count oracle for within-history AUC. Cover ties, reversed order, undefined histories and pooled reversals. Reject unmatched arms. No scoring.",
+    "ref": "SESSION-AUC",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "SESSION-AUC"
    },
    {
     "id": "SM232-CHECK",
@@ -1301,6 +1342,26 @@
     "assigned_at": "2026-12-17T18:52:42+00:00",
     "ended_at": "2026-12-17T18:55:14+00:00",
     "milestone": "TIME-BUFFER"
+   },
+   {
+    "id": "SESSION-MASK",
+    "title": "Preserve feature masks on reload",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-PRECISION"
+    ],
+    "priority": 16,
+    "effective": 16,
+    "level": 2,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Build an isolated CPU adapter for six signed architecture descriptions and a synthetic reload test against the pinned scorer construction path. Reject bare presets or mismatched masks before inference. No weights or scoring.",
+    "ref": "SESSION-MASK",
+    "wait_for": "dependencies",
+    "path_minutes": 45,
+    "milestone": "SESSION-MASK"
    },
    {
     "id": "TIME-ALIGN",
@@ -2035,13 +2096,14 @@
     "effective": 9,
     "level": 8,
     "minutes": 40,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Prepare a device comparison on CPU for all 219 distinct tail patterns and native fallback. Bind both gradient precisions. No device or timing work.",
     "ref": "W02-PARITY",
     "path_minutes": 40,
     "assigned_at": "2026-12-19T19:09:33+00:00",
+    "ended_at": "2026-12-19T19:16:42+00:00",
     "milestone": "W02-PARITY"
    },
    {
@@ -2622,6 +2684,26 @@
     "assigned_at": "2026-12-17T19:48:21+00:00",
     "ended_at": "2026-12-17T19:49:42+00:00",
     "milestone": "DUE-POLICY"
+   },
+   {
+    "id": "DUE-GUARDS",
+    "title": "Learning guard exceptions",
+    "lane": "CPU",
+    "needs": [
+     "DUE-POLICY"
+    ],
+    "priority": 14,
+    "effective": 14,
+    "level": 15,
+    "minutes": 40,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Map build 126 source to a synthetic decision table for shown cards, empty queues, time limits and intervening answers. Report eligible and visible cards across expiry. No native execution.",
+    "ref": "DUE-GUARDS",
+    "wait_for": "lane",
+    "path_minutes": 40,
+    "milestone": "DUE-GUARDS"
    }
   ],
   "ready": [],
@@ -2629,13 +2711,7 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "W02-PARITY",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -3732,11 +3808,10 @@
     "members": [
      "SESSION-PRECISION"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 11,
     "effective": 11,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-RELOAD"
     ],
@@ -3747,7 +3822,8 @@
     "deliverables": [
      "SESSION-PRECISION"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T19:18:07+00:00"
    },
    {
     "id": "SESSION-INTERACTION",
@@ -3765,11 +3841,10 @@
     "members": [
      "SESSION-INTERACTION"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 10,
     "effective": 10,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "LABEL-BIND"
     ],
@@ -3779,6 +3854,75 @@
     "focus": "SESSION-INTERACTION",
     "deliverables": [
      "SESSION-INTERACTION"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:16:42+00:00",
+    "ended_at": "2026-12-19T19:18:07+00:00",
+    "outcome": "All 256 draws per size matched the analytic contrasts on invented histories. Twelve invalid joins were rejected."
+   },
+   {
+    "id": "SESSION-PREFIX",
+    "title": "Session history at the answer boundary",
+    "action": "Compare a streaming oracle with the pinned session features on invented histories across the 10-answer window, chunk boundary, overlapping clocks and 30-minute reset. Prove prefix invariance for six masks and distinguish live resets. No scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-PREFIX"
+    ],
+    "state": "waiting",
+    "priority": 13,
+    "effective": 13,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "LABEL-BIND"
+    ],
+    "level": 1,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-PREFIX",
+    "deliverables": [
+     "SESSION-PREFIX"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-AUC",
+    "title": "Paired recall discrimination",
+    "action": "Build an independent pair-count oracle for within-history AUC. Cover ties, reversed order, undefined histories and pooled reversals. Reject unmatched arms. No scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-AUC"
+    ],
+    "state": "waiting",
+    "priority": 15,
+    "effective": 15,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "LABEL-BIND"
+    ],
+    "level": 1,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-AUC",
+    "deliverables": [
+     "SESSION-AUC"
     ],
     "completed": 0
    },
@@ -4068,6 +4212,39 @@
     "assigned_at": "2026-12-17T18:52:42+00:00",
     "ended_at": "2026-12-17T18:55:14+00:00",
     "outcome": "A 346-column example needs 1,408 bytes per row. The flush can exceed one million rows by most of one history. The largest eligible history sets the bound."
+   },
+   {
+    "id": "SESSION-MASK",
+    "title": "Preserve feature masks on reload",
+    "action": "Build an isolated CPU adapter for six signed architecture descriptions and a synthetic reload test against the pinned scorer construction path. Reject bare presets or mismatched masks before inference. No weights or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-MASK"
+    ],
+    "state": "waiting",
+    "priority": 16,
+    "effective": 16,
+    "reason": "Waiting for prerequisites",
+    "wait_for": "dependencies",
+    "needs": [
+     "SESSION-PRECISION"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-MASK",
+    "deliverables": [
+     "SESSION-MASK"
+    ],
+    "completed": 0
    },
    {
     "id": "SM230-HEAD",
@@ -4392,10 +4569,10 @@
     "members": [
      "W02-PARITY"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 9,
     "effective": 9,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W05"
     ],
@@ -4406,8 +4583,10 @@
     "deliverables": [
      "W02-PARITY"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T19:09:33+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:09:33+00:00",
+    "ended_at": "2026-12-19T19:16:42+00:00",
+    "outcome": "450 CPU fixtures passed across 225 sizes, including both sides of the switch. Device parity and speed remain open."
    },
    {
     "id": "SESSION-RANK",
@@ -4546,6 +4725,39 @@
     "assigned_at": "2026-12-19T19:03:26+00:00",
     "ended_at": "2026-12-19T19:09:33+00:00",
     "outcome": "All 30 CPU lengths passed through 65,516 steps. Six gradients matched in the final window. Device parity and speed remain open."
+   },
+   {
+    "id": "DUE-GUARDS",
+    "title": "Learning guard exceptions",
+    "action": "Map build 126 source to a synthetic decision table for shown cards, empty queues, time limits and intervening answers. Report eligible and visible cards across expiry. No native execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-GUARDS"
+    ],
+    "state": "waiting",
+    "priority": 14,
+    "effective": 14,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-POLICY"
+    ],
+    "level": 6,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-GUARDS",
+    "deliverables": [
+     "DUE-GUARDS"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -4560,7 +4772,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -5412,7 +5624,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "0:15",
+   "elapsed": "0:22",
    "progress": null,
    "eta": "~07:11"
   }
