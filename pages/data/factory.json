@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T00:52:05+01:00",
- "updated": "2026-12-20 00:52",
- "material": "60f0929d73f4b7ff",
+ "generated_at": "2026-12-20T00:56:39+01:00",
+ "updated": "2026-12-20 00:56",
+ "material": "7f046f42aa52a2c2",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1733,13 +1733,13 @@
     "effective": 89,
     "level": 3,
     "minutes": 40,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Bind synthetic receipts, second-pass digests and masks to six primary and two descriptive arms. Require matched starts and settings by size. Reject duplicated tickets, swaps, wrong pass or stale evidence. Keep unavailable descriptive controls separate. No real inputs or scoring.",
     "ref": "SESSION-PAIR-PINS",
-    "wait_for": "lane",
     "path_minutes": 40,
+    "assigned_at": "2026-12-19T23:54:18+00:00",
     "milestone": "SESSION-PAIR-PINS"
    },
    {
@@ -2076,13 +2076,14 @@
     "effective": 88,
     "level": 4,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare pinned CPU quantization with independent arithmetic on invented six-bit and eight-bit factors. Check scale storage, clipping, zero rows and reconstruction around the rank change. Stop on device dependence or unexplained mismatch. No scoring or device parity claim.",
     "ref": "SESSION-FACTOR-CODEC",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T23:49:18+00:00",
+    "ended_at": "2026-12-19T23:54:18+00:00",
     "milestone": "SESSION-FACTOR-CODEC"
    },
    {
@@ -6485,11 +6486,10 @@
     "members": [
      "SESSION-PAIR-PINS"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 89,
     "effective": 89,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-RECEIPT",
      "SESSION-MASK"
@@ -6501,7 +6501,8 @@
     "deliverables": [
      "SESSION-PAIR-PINS"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T23:54:18+00:00"
    },
    {
     "id": "SESSION-ROSTER",
@@ -7045,10 +7046,10 @@
     "members": [
      "SESSION-FACTOR-CODEC"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 88,
     "effective": 88,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-SLOTS"
     ],
@@ -7059,8 +7060,10 @@
     "deliverables": [
      "SESSION-FACTOR-CODEC"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T23:49:18+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T23:49:18+00:00",
+    "ended_at": "2026-12-19T23:54:18+00:00",
+    "outcome": "Both CPU formats matched 24 vectors and ten signed matrices. The stored rank rose from two to four at write 16. Device parity remains untested."
    },
    {
     "id": "SESSION-COST",
@@ -9162,7 +9165,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -10014,7 +10017,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "4:54",
+   "elapsed": "4:59",
    "progress": null,
    "eta": "~07:11"
   }
@@ -15398,6 +15401,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-FACTOR-CODEC",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T00:53:37+01:00",
+   "gpu_minutes": 0,
+   "name": "Low-rank factor arithmetic (SESSION-FACTOR-CODEC)",
+   "eval": "24 synthetic vectors and 10 signed matrices on CPU",
+   "takeaway": "Six-bit and eight-bit storage matched the reference. Both switched from rank two to rank four at write 16.",
+   "detail": {
+    "verdict": "Both CPU formats passed the tested cases. GPU parity remains untested.",
+    "notes": [
+     "The vector checks covered ties, clipping, zero and very small scales on both axes.",
+     "The independent matrix cases used writes 1, 2, 15, 16 and 17. They did not test a recurrent trajectory or model accuracy."
+    ]
+   }
+  },
   {
    "id": "SESSION-MUON-RATE",
    "track": "accuracy",
