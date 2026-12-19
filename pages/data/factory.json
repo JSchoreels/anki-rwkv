@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T20:52:08+01:00",
- "updated": "2026-12-19 20:52",
- "material": "a801c42da5e25a37",
+ "generated_at": "2026-12-19T20:57:35+01:00",
+ "updated": "2026-12-19 20:57",
+ "material": "8106fcb96ede511b",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1441,13 +1441,14 @@
     "effective": 22,
     "level": 2,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare prospective and opening feature builders for columns 0 through 23 against invented prefix streams. Cover day rollover, ties, overlapping shows, changed future duration and new cards. Flag unidentifiable endpoints. No model or scoring.",
     "ref": "SESSION-CLOCK",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T19:50:04+00:00",
+    "ended_at": "2026-12-19T19:55:19+00:00",
     "milestone": "SESSION-CLOCK"
    },
    {
@@ -1461,13 +1462,13 @@
     "effective": 23,
     "level": 2,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Build a reusable writer for ordered Instant keys, masks, grades and per-query losses before reduction. Reconstruct pooled costs on invented logits across chunks. Reject duplicates, missing rows and inconsistent denominators. No real data or scoring.",
     "ref": "SESSION-EXPORT",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-19T19:55:19+00:00",
     "milestone": "SESSION-EXPORT"
    },
    {
@@ -1636,6 +1637,28 @@
     "wait_for": "lane",
     "path_minutes": 35,
     "milestone": "SESSION-ROSTER"
+   },
+   {
+    "id": "SESSION-ENDPOINTS",
+    "title": "Match live and scheduling eligibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-CLOCK",
+     "SESSION-PREFIX",
+     "SESSION-SELECTOR"
+    ],
+    "priority": 26,
+    "effective": 26,
+    "level": 3,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Build a synthetic inclusion table for known cards, new cards, overlaps and deletions. Require prefix-only pool membership and account for every exclusion independently of scores. Stop on future-dependent membership.",
+    "ref": "SESSION-ENDPOINTS",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "SESSION-ENDPOINTS"
    },
    {
     "id": "TIME-BOUND",
@@ -2404,6 +2427,26 @@
     "milestone": "W03-PARITY"
    },
    {
+    "id": "W02-HARNESS",
+    "title": "Check wide Tiny result collection",
+    "lane": "CPU",
+    "needs": [
+     "W02-PARITY"
+    ],
+    "priority": 28,
+    "effective": 28,
+    "level": 9,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Identify distinct native and candidate routes before preparing a CPU dry run for all 450 cases. Check output and three gradient identities, both precisions and bit faults. Stop on duplicate evidence or missing route. No device or timing.",
+    "ref": "W02-HARNESS",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "W02-HARNESS"
+   },
+   {
     "id": "HEAD-LINEAGE",
     "title": "Check training-only feature provenance",
     "lane": "CPU",
@@ -2895,6 +2938,26 @@
     "assigned_at": "2026-12-19T19:46:08+00:00",
     "ended_at": "2026-12-19T19:50:04+00:00",
     "milestone": "DUE-ASYNC"
+   },
+   {
+    "id": "DUE-INVALIDATION",
+    "title": "Check stale counts after undo or a deck switch",
+    "lane": "CPU",
+    "needs": [
+     "DUE-ASYNC"
+    ],
+    "priority": 27,
+    "effective": 27,
+    "level": 17,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace generation changes in build 126 source through undo, same-card reuse and deck switches. Check delayed callbacks with invented sequences. Stop at unresolved runtime behavior. No app execution.",
+    "ref": "DUE-INVALIDATION",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "DUE-INVALIDATION"
    }
   ],
   "ready": [],
@@ -2906,6 +2969,16 @@
    {
     "kind": "possible-superficial-milestone",
     "id": "W03-HARNESS",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "DUE-INVALIDATION",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "W02-HARNESS",
     "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
    }
   ],
@@ -4572,10 +4645,10 @@
     "members": [
      "SESSION-CLOCK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 22,
     "effective": 22,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-PREFIX"
     ],
@@ -4586,8 +4659,9 @@
     "deliverables": [
      "SESSION-CLOCK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T19:50:04+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:50:04+00:00",
+    "ended_at": "2026-12-19T19:55:19+00:00"
    },
    {
     "id": "SESSION-EXPORT",
@@ -4605,11 +4679,10 @@
     "members": [
      "SESSION-EXPORT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 23,
     "effective": 23,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-SELECTOR"
     ],
@@ -4620,7 +4693,8 @@
     "deliverables": [
      "SESSION-EXPORT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T19:55:19+00:00"
    },
    {
     "id": "SM230-HEAD",
@@ -4858,6 +4932,41 @@
     "focus": "SESSION-ROSTER",
     "deliverables": [
      "SESSION-ROSTER"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-ENDPOINTS",
+    "title": "Match live and scheduling eligibility",
+    "action": "Build a synthetic inclusion table for known cards, new cards, overlaps and deletions. Require prefix-only pool membership and account for every exclusion independently of scores. Stop on future-dependent membership.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-ENDPOINTS"
+    ],
+    "state": "waiting",
+    "priority": 26,
+    "effective": 26,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-CLOCK",
+     "SESSION-PREFIX",
+     "SESSION-SELECTOR"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-ENDPOINTS",
+    "deliverables": [
+     "SESSION-ENDPOINTS"
     ],
     "completed": 0
    },
@@ -5173,6 +5282,37 @@
     "outcome": "All 30 CPU lengths passed through 65,516 steps. Six gradients matched in the final window. Device parity and speed remain open."
    },
    {
+    "id": "W02-HARNESS",
+    "title": "Check wide Tiny result collection",
+    "action": "Identify distinct native and candidate routes before preparing a CPU dry run for all 450 cases. Check output and three gradient identities, both precisions and bit faults. Stop on duplicate evidence or missing route. No device or timing.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W02-HARNESS"
+    ],
+    "state": "waiting",
+    "priority": 28,
+    "effective": 28,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W02-PARITY"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W02-HARNESS",
+    "deliverables": [
+     "W02-HARNESS"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-GUARDS",
     "title": "Learning guard exceptions",
     "action": "Map build 126 source to a synthetic decision table for shown cards, empty queues, time limits and intervening answers. Report eligible and visible cards across expiry. No native execution.",
@@ -5272,6 +5412,39 @@
     "assigned_at": "2026-12-19T19:46:08+00:00",
     "ended_at": "2026-12-19T19:50:04+00:00",
     "outcome": "Five synthetic checks passed. Ordinary deferred refresh can first change N+2, before-next refresh N+1. App timing unverified."
+   },
+   {
+    "id": "DUE-INVALIDATION",
+    "title": "Check stale counts after undo or a deck switch",
+    "action": "Trace generation changes in build 126 source through undo, same-card reuse and deck switches. Check delayed callbacks with invented sequences. Stop at unresolved runtime behavior. No app execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-INVALIDATION"
+    ],
+    "state": "waiting",
+    "priority": 27,
+    "effective": 27,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-ASYNC"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-INVALIDATION",
+    "deliverables": [
+     "DUE-INVALIDATION"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -5286,7 +5459,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 5,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -6138,7 +6311,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "0:54",
+   "elapsed": "1:00",
    "progress": null,
    "eta": "~07:11"
   }
