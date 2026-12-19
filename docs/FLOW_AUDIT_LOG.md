@@ -1612,3 +1612,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (committed plan e637c9fb and queue.log) · 6 pushed: ok (main even, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Receipt 079db92279d31065 matches the handoff. Nine invented updates, 18 variants and 25 rejections. Missing evidence on updates 4 and 6 affected paired rows 8 and 9. No measured model effect.
+
+## 2026-12-19 23:04 Brussels — Prior metadata evidence and identity restoration preparation (002802-factory-meta-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator’s 23:01 scan found zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. Metadata evidence and synthetic identity restoration preparation (2e5fb0a5) matched scope and passed whitespace checks.
+
+## 2026-12-19 23:04 Brussels — Restored identities (002803-sessionidrestore)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (6.1 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed runbook and ticket in queue.log) · 6 pushed: ok (main and sm195-run current, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Synthetic restore receipt 7df0f0ba matched the runner and seven pins, 32 probes by 68 columns, five states and nine rejected faults. No production persistence or model-state claim.
