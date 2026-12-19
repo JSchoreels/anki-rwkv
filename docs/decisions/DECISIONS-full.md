@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-26 - Check missing scores and queue recovery (Agent)
+
+After [atomic publication and the rollback checks](../cadence-pack/HANDOFF.md), assigning float32 eligibility left two CPU preparations. A fresh review under D-1219-02 adds three independent prerequisites for interpreting queue changes.
+
+1. Empty queue recovery (DUE-EMPTY, 40 CPU minutes). Distinguish genuine zero from missing scores, deferred work or failed warmup. Stop at unverified callbacks.
+2. Dynamic target fallback (DUE-TARGET-FALLBACK, 35 CPU minutes). Check whether different provider responses alone can change membership or the first card. Stop at external behavior or unknown generation.
+3. Shown card after refresh (DUE-PIN, 45 CPU minutes). Compare ordinary rebuilds and preservation under a binding cap. Stop if fallback or runtime ordering is ambiguous.
+
+Only pinned public build 126 source and invented values. No additional GPU work, live calls, new scores, changes to the report or app. Remove unstarted entries and their milestones from the registry to reverse this change.
+
 ### D-1219-25 - Check threshold precision and queue changes (Agent)
 
 After [minimum-pull identity and Small payload checks](../cadence-pack/HANDOFF.md), assigning atomic publication left two CPU preparations. A fresh ranking under D-1219-02 adds three independent source and synthetic checks after the existing work.

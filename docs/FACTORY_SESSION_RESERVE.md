@@ -39,16 +39,16 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after checking minimum pulls
+## CPU priorities after checking queue publication
 
-The [December 19 review](decisions/DECISIONS-full.md#d-1219-25---check-threshold-precision-and-queue-changes-agent) adds three comparisons to distinguish model effects from queue rules. These use public source or invented examples and zero GPU minutes.
+The [December 19 review](decisions/DECISIONS-full.md#d-1219-26---check-missing-scores-and-queue-recovery-agent) adds three checks for incomplete inputs and queue recovery. All six steps use pinned public source or invented values and zero GPU minutes.
 
-1. Atomic queue publication (DUE-PUBLISH). Compare all scores and targets against a single answer and generation.
-2. Restored review prediction (DUE-RESTORE-ROLE). Check whether a card-only lookup can change the prediction displayed or logged after undo.
-3. Rollback batch capacity (STATE-BATCH-BOUND). Bound frames by operation or explain why storage remains symbolic.
-4. Float32 eligibility (DUE-F32). Check IDs at threshold and tie boundaries.
-5. Sibling suppression (DUE-SIBLINGS). Check order and counts when cards share a note.
-6. Day rollover (DUE-ROLLOVER). Identify legitimate changes with no new answer.
+1. Float32 eligibility (DUE-F32). Check IDs at threshold and tie boundaries.
+2. Sibling suppression (DUE-SIBLINGS). Check order and counts when cards share a note.
+3. Day rollover (DUE-ROLLOVER). Identify legitimate changes with no new answer.
+4. Empty queue recovery (DUE-EMPTY). Distinguish genuine zero from unavailable scores.
+5. Dynamic target fallback (DUE-TARGET-FALLBACK). Trace single and batch responses at fixed scores.
+6. Shown card after refresh (DUE-PIN). Verify first choice and reserved slots.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

@@ -1668,3 +1668,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (0e6f89d0, ticket in queue.log) · 6 pushed: ok (main even with origin/main, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Both source pins and runner hash matched. All 31,104 synthetic cases and three examples passed. No native behavior or uncapped totals established.
+
+## 2026-12-19 23:37 Brussels — Publish minimum pulls and Small state evidence (002810-factory-pulls-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator scan found 400,851 ignored files and zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released without running a command. Minimum pulls, Small state sizes and atomic queue checks (fc9828ca) matched scope and passed whitespace checks.
+
+## 2026-12-19 23:37 Brussels — Atomic queue publication (002811-duepublish)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.3 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (fc9828ca, ticket in queue.log) · 6 pushed: ok (main even with origin/main, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Source and runner hashes matched. All 36,864 synthetic traces, 73,728 rejections and 552,960 reads met expectations. Desktop behavior remains untested.
