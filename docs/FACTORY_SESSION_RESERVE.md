@@ -34,3 +34,11 @@ Report the previous-answer endpoint separately. Require no increase in boundary 
 ## Operator handoff
 
 Only the existing dispatcher launches reviewed packets. For each ID verify the private approval, launch receipt, unique ticket, exit, input receipt, both pass receipts and completion record under the operator's approved directory. Training outputs are in the filtered training checkout under `artifacts/small-model/<lowercase-ID>-p1/` and `-p2/`. Follow the [operating rules](FACTORY_GRAPH.md#rolling-reserve-and-automatic-dispatch). Recheck unstarted coverage at each start. The earlier packet readers for other studies do not certify these feature masks.
+
+The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
+
+## Evidence checks before scoring
+
+The [CPU reference checks](../scripts/check_session_evidence.py) used only invented records. The checkpoint check (SESSION-RELOAD) accepted 12 arm and pass combinations and rejected 144 altered cases. The grade join (LABEL-BIND) rejected 11 corruptions including a swap between passing grades and a mask swap preserving the eligible count. The calibration check (SESSION-CAL) rejected 14 incompatible comparisons and distinguished pooled absolute bias from ten-bin calibration error on unequal histories with empty bins.
+
+For each endpoint, match ordered keys, labels and precision before comparing pooled absolute bias and ten equal-width bins. Keep live and previous-answer comparisons separate. The earlier Small scheduling pilots used a maximum deterioration of 0.005 against their own controls. The full-pass live tolerance and precision still require a decision before scoring. A successful synthetic check supplies no prediction evidence.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T20:02:57+01:00",
- "updated": "2026-12-19 20:02",
- "material": "56571b9d6bcf62de",
+ "generated_at": "2026-12-19T20:06:29+01:00",
+ "updated": "2026-12-19 20:06",
+ "material": "6699c99bf4c437e5",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -585,13 +585,14 @@
     "effective": 7,
     "level": 0,
     "minutes": 35,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Review existing live and previous-answer calibration limits against recorded evidence. Specify distinct paired checks on invented predictions, including empty bins and unequal histories. No prediction files or scoring.",
     "ref": "SESSION-CAL",
     "path_minutes": 35,
     "assigned_at": "2026-12-19T19:01:32+00:00",
+    "ended_at": "2026-12-19T19:03:26+00:00",
     "milestone": "SESSION-CAL"
    },
    {
@@ -1050,6 +1051,46 @@
     "milestone": "SM239"
    },
    {
+    "id": "SESSION-PRECISION",
+    "title": "Separate query precision from feature masks",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-RELOAD"
+    ],
+    "priority": 11,
+    "effective": 11,
+    "level": 1,
+    "minutes": 40,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Review the pinned scorer and training export path for all six feature masks. Use invented manifests to detect wrong state precision, silent missing masks and incompatible reloads before choosing an evaluation path. No model reads or scoring.",
+    "ref": "SESSION-PRECISION",
+    "wait_for": "lane",
+    "path_minutes": 40,
+    "milestone": "SESSION-PRECISION"
+   },
+   {
+    "id": "SESSION-INTERACTION",
+    "title": "Estimate the gap and history interaction",
+    "lane": "CPU",
+    "needs": [
+     "LABEL-BIND"
+    ],
+    "priority": 10,
+    "effective": 10,
+    "level": 1,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Prove a paired history resampling calculation on invented scores for the four Small cells and the Tiny primary comparison. Test unequal histories and reject mismatched rows. Keep 97.5% primary intervals separate from secondary contrasts. No scoring.",
+    "ref": "SESSION-INTERACTION",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-INTERACTION"
+   },
+   {
     "id": "SM232-CHECK",
     "title": "Training receipt review",
     "lane": "CPU",
@@ -1493,6 +1534,26 @@
     "assigned_at": "2026-12-17T14:53:13+00:00",
     "ended_at": "2026-12-17T14:54:12+00:00",
     "milestone": "SM188-IDLE"
+   },
+   {
+    "id": "SESSION-RANK",
+    "title": "Test rank and eligibility accounting",
+    "lane": "CPU",
+    "needs": [
+     "CADENCE-SWAPS"
+    ],
+    "priority": 12,
+    "effective": 12,
+    "level": 4,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Validate a paired ranking and threshold report on invented scores. Separate common-card ordering from membership at 80%, 82% and 85%, including ties, empty queues and the session reset boundary. No model scoring.",
+    "ref": "SESSION-RANK",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "SESSION-RANK"
    },
    {
     "id": "W01-PROTOCOL",
@@ -1964,6 +2025,26 @@
     "milestone": "W05-LONG"
    },
    {
+    "id": "W02-PARITY",
+    "title": "Wide Tiny normalization parity fixtures",
+    "lane": "CPU",
+    "needs": [
+     "W02-REDUCE"
+    ],
+    "priority": 9,
+    "effective": 9,
+    "level": 8,
+    "minutes": 40,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Prepare a device comparison on CPU for all 219 distinct tail patterns and native fallback. Bind both gradient precisions. No device or timing work.",
+    "ref": "W02-PARITY",
+    "wait_for": "lane",
+    "path_minutes": 40,
+    "milestone": "W02-PARITY"
+   },
+   {
     "id": "HEAD-ACCESS",
     "title": "Check scheduling state access",
     "lane": "CPU",
@@ -2089,6 +2170,26 @@
     "assigned_at": "2026-12-17T17:08:48+00:00",
     "ended_at": "2026-12-17T17:10:50+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "W03-PARITY",
+    "title": "Long Tiny recurrence parity fixtures",
+    "lane": "CPU",
+    "needs": [
+     "W05-LONG"
+    ],
+    "priority": 8,
+    "effective": 8,
+    "level": 9,
+    "minutes": 45,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Prepare matched CUDA test inputs on CPU for all 30 carried tail lengths. Bind padding, reset, skips, restored state, retained indices and gradient checks. Stop before device execution.",
+    "ref": "W03-PARITY",
+    "path_minutes": 45,
+    "assigned_at": "2026-12-19T19:03:26+00:00",
+    "milestone": "W03-PARITY"
    },
    {
     "id": "HEAD-LINEAGE",
@@ -2530,7 +2631,12 @@
   "reviews": [
    {
     "kind": "possible-superficial-milestone",
-    "id": "LABEL-BIND",
+    "id": "W03-PARITY",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "W02-PARITY",
     "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
    }
   ],
@@ -3247,7 +3353,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T18:59:24+00:00",
-    "ended_at": "2026-12-19T19:01:23+00:00"
+    "ended_at": "2026-12-19T19:01:23+00:00",
+    "outcome": "All 12 invented checkpoint bindings passed. The verifier rejected 144 altered masks, architectures, passes and source or weight records. Real checkpoints remain untested."
    },
    {
     "id": "LABEL-BIND",
@@ -3273,7 +3380,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T19:01:23+00:00",
-    "ended_at": "2026-12-19T19:01:32+00:00"
+    "ended_at": "2026-12-19T19:01:32+00:00",
+    "outcome": "The four-grade reference join rejected 11 synthetic faults including passing-grade and eligibility swaps. Real labels still require independent evidence."
    },
    {
     "id": "SESSION-CAL",
@@ -3288,10 +3396,10 @@
     "members": [
      "SESSION-CAL"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 7,
     "effective": 7,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -3300,8 +3408,10 @@
     "deliverables": [
      "SESSION-CAL"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T19:01:32+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:01:32+00:00",
+    "ended_at": "2026-12-19T19:03:26+00:00",
+    "outcome": "Synthetic live and previous-answer calibration checks rejected 14 incompatible comparisons. The full-pass live tolerance is still open."
    },
    {
     "id": "SM232",
@@ -3607,6 +3717,72 @@
     "deliverables": [
      "SM237-OFF",
      "SM237-ON"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-PRECISION",
+    "title": "Separate query precision from feature masks",
+    "action": "Review the pinned scorer and training export path for all six feature masks. Use invented manifests to detect wrong state precision, silent missing masks and incompatible reloads before choosing an evaluation path. No model reads or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-PRECISION"
+    ],
+    "state": "waiting",
+    "priority": 11,
+    "effective": 11,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-RELOAD"
+    ],
+    "level": 1,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-PRECISION",
+    "deliverables": [
+     "SESSION-PRECISION"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-INTERACTION",
+    "title": "Estimate the gap and history interaction",
+    "action": "Prove a paired history resampling calculation on invented scores for the four Small cells and the Tiny primary comparison. Test unequal histories and reject mismatched rows. Keep 97.5% primary intervals separate from secondary contrasts. No scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-INTERACTION"
+    ],
+    "state": "waiting",
+    "priority": 10,
+    "effective": 10,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "LABEL-BIND"
+    ],
+    "level": 1,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-INTERACTION",
+    "deliverables": [
+     "SESSION-INTERACTION"
     ],
     "completed": 0
    },
@@ -4069,7 +4245,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T18:56:17+00:00",
-    "ended_at": "2026-12-19T18:59:15+00:00"
+    "ended_at": "2026-12-19T18:59:15+00:00",
+    "outcome": "Five pools accounted for 12 differing rows out of 128. Refreshed counts differed eight times by up to four cards. The saved inputs cannot establish the cause."
    },
    {
     "id": "CADENCE-SWAPS",
@@ -4099,7 +4276,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T18:59:15+00:00",
-    "ended_at": "2026-12-19T18:59:24+00:00"
+    "ended_at": "2026-12-19T18:59:24+00:00",
+    "outcome": "At answers 50 and 100, intervals of 10, 25 and 50 hid 2, 2 and 30 membership changes respectively across the same 5,551 remaining card observations."
    },
    {
     "id": "HEAD-TRAIN-PARITY",
@@ -4205,6 +4383,70 @@
     "outcome": "Direct and tiled CPU gradients agreed through 65,516 positions on a synthetic head. Device rounding and speed remain open."
    },
    {
+    "id": "W02-PARITY",
+    "title": "Wide Tiny normalization parity fixtures",
+    "action": "Prepare a device comparison on CPU for all 219 distinct tail patterns and native fallback. Bind both gradient precisions. No device or timing work.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W02-PARITY"
+    ],
+    "state": "waiting",
+    "priority": 9,
+    "effective": 9,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W05"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W02-PARITY",
+    "deliverables": [
+     "W02-PARITY"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-RANK",
+    "title": "Test rank and eligibility accounting",
+    "action": "Validate a paired ranking and threshold report on invented scores. Separate common-card ordering from membership at 80%, 82% and 85%, including ties, empty queues and the session reset boundary. No model scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-RANK"
+    ],
+    "state": "waiting",
+    "priority": 12,
+    "effective": 12,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "CADENCE-SWAPS"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-RANK",
+    "deliverables": [
+     "SESSION-RANK"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-200",
     "title": "Small choices over 200 reviews",
     "action": "Measure how often different next choices change the set studied after 200 answers in a synthetic session.",
@@ -4275,6 +4517,37 @@
     "assigned_at": "2026-12-17T19:48:21+00:00",
     "ended_at": "2026-12-17T19:49:42+00:00",
     "outcome": "Test prior Small for membership and Ascending R at the last answer. Keep current Small for question-time recall."
+   },
+   {
+    "id": "W03-PARITY",
+    "title": "Long Tiny recurrence parity fixtures",
+    "action": "Prepare matched CUDA test inputs on CPU for all 30 carried tail lengths. Bind padding, reset, skips, restored state, retained indices and gradient checks. Stop before device execution.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W03-PARITY"
+    ],
+    "state": "claimed",
+    "priority": 8,
+    "effective": 8,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "W05-LONG"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W03-PARITY",
+    "deliverables": [
+     "W03-PARITY"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-19T19:03:26+00:00"
    }
   ],
   "reserve": {
@@ -4289,9 +4562,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 0,
+   "cpu_milestones": 4,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -5141,7 +5414,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "0:05",
+   "elapsed": "0:08",
    "progress": null,
    "eta": "~07:11"
   }
@@ -10525,6 +10798,26 @@
   }
  ],
  "results": [
+  {
+   "id": "CADENCE-SWAPS",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T19:59:25+01:00",
+   "gpu_minutes": 0,
+   "name": "Hidden changes at a stable count (CADENCE-SWAPS)",
+   "eval": "25 saved pools · 128 cards each · 82% target · first 100 answers",
+   "takeaway": "A stable count sometimes hid card swaps. At the two shared refresh points, the 10-, 25- and 50-answer intervals hid 2, 2 and 30 membership changes respectively.",
+   "detail": {
+    "verdict": "Check both queue size and which cards are due.",
+    "notes": [
+     "Among refreshes with no count change, membership changed in 3 of 63 at the 10-answer interval, 0 of 17 at 25 and 1 of 7 at 50. Answered cards were excluded.",
+     "At answers 50 and 100 each interval covered the same 5,551 remaining card observations. Count each admission and removal separately.",
+     "The earlier opening and periodic studies differed on 12 of 128 snapshot rows across five pools. Refreshed counts differed on eight rows by up to four cards. Saved data cannot determine why. Use controls from the same pass.",
+     "These are fixed public replay pools. No full-deck or retention claim."
+    ]
+   }
+  },
   {
    "id": "W01-DEVICE",
    "track": "speed",

@@ -472,7 +472,12 @@
       "minutes": 35,
       "action": "Review existing live and previous-answer calibration limits against recorded evidence. Specify distinct paired checks on invented predictions, including empty bins and unequal histories. No prediction files or scoring.",
       "ref": "SESSION-CAL"
-    }
+    },
+    {"id": "W03-PARITY", "title": "Long Tiny recurrence parity fixtures", "priority": 8, "lane": "CPU", "needs": ["W05-LONG"], "minutes": 45, "action": "Prepare matched CUDA test inputs on CPU for all 30 carried tail lengths. Bind padding, reset, skips, restored state, retained indices and gradient checks. Stop before device execution.", "ref": "W03-PARITY"},
+    {"id": "W02-PARITY", "title": "Wide Tiny normalization parity fixtures", "priority": 9, "lane": "CPU", "needs": ["W02-REDUCE"], "minutes": 40, "action": "Prepare a device comparison on CPU for all 219 distinct tail patterns and native fallback. Bind both gradient precisions. No device or timing work.", "ref": "W02-PARITY"},
+    {"id": "SESSION-INTERACTION", "title": "Estimate the gap and history interaction", "priority": 10, "lane": "CPU", "needs": ["LABEL-BIND"], "minutes": 45, "action": "Prove a paired history resampling calculation on invented scores for the four Small cells and the Tiny primary comparison. Test unequal histories and reject mismatched rows. Keep 97.5% primary intervals separate from secondary contrasts. No scoring.", "ref": "SESSION-INTERACTION"},
+    {"id": "SESSION-PRECISION", "title": "Separate query precision from feature masks", "priority": 11, "lane": "CPU", "needs": ["SESSION-RELOAD"], "minutes": 40, "action": "Review the pinned scorer and training export path for all six feature masks. Use invented manifests to detect wrong state precision, silent missing masks and incompatible reloads before choosing an evaluation path. No model reads or scoring.", "ref": "SESSION-PRECISION"},
+    {"id": "SESSION-RANK", "title": "Test rank and eligibility accounting", "priority": 12, "lane": "CPU", "needs": ["CADENCE-SWAPS"], "minutes": 35, "action": "Validate a paired ranking and threshold report on invented scores. Separate common-card ordering from membership at 80%, 82% and 85%, including ties, empty queues and the session reset boundary. No model scoring.", "ref": "SESSION-RANK"}
   ],
   "milestones": [
     {
@@ -786,7 +791,8 @@
       "action": "Use the saved opening and periodic refresh outputs. Localize the 12 differing threshold rows out of 128, quantify count and input differences and state whether the cause can be identified. No replay.",
       "members": [
         "CADENCE-DRIFT"
-      ]
+      ],
+      "outcome": "Five pools accounted for 12 differing rows out of 128. Refreshed counts differed eight times by up to four cards. The saved inputs cannot establish the cause."
     },
     {
       "id": "CADENCE-SWAPS",
@@ -799,7 +805,8 @@
       "action": "From the saved 25 fixed pools, compare membership turnover hidden by net counts after 10, 25 and 50 answers. Exclude answered cards, separate new admissions from removals and report matched support.",
       "members": [
         "CADENCE-SWAPS"
-      ]
+      ],
+      "outcome": "At answers 50 and 100, intervals of 10, 25 and 50 hid 2, 2 and 30 membership changes respectively across the same 5,551 remaining card observations."
     },
     {
       "id": "SESSION-RELOAD",
@@ -813,7 +820,8 @@
       "action": "Build an isolated checkpoint verifier from the session protocol. Reject swapped architecture, disabled column 22 being restored, mask permutations and missing or stale weight and source digests. Use synthetic weights.",
       "members": [
         "SESSION-RELOAD"
-      ]
+      ],
+      "outcome": "All 12 invented checkpoint bindings passed. The verifier rejected 144 altered masks, architectures, passes and source or weight records. Real checkpoints remain untested."
     },
     {
       "id": "LABEL-BIND",
@@ -824,7 +832,8 @@
       "action": "Implement an independent reference join on invented training events using ordered keys, grades, session resets and mask digests. Catch passing-grade swaps and count-preserving eligibility swaps. No production data.",
       "members": [
         "LABEL-BIND"
-      ]
+      ],
+      "outcome": "The four-grade reference join rejected 11 synthetic faults including passing-grade and eligibility swaps. Real labels still require independent evidence."
     },
     {
       "id": "SESSION-CAL",
@@ -838,7 +847,13 @@
       "action": "Review existing live and previous-answer calibration limits against recorded evidence. Specify distinct paired checks on invented predictions, including empty bins and unequal histories. No prediction files or scoring.",
       "members": [
         "SESSION-CAL"
-      ]
-    }
+      ],
+      "outcome": "Synthetic live and previous-answer calibration checks rejected 14 incompatible comparisons. The full-pass live tolerance is still open."
+    },
+    {"id": "W03-PARITY", "title": "Long Tiny recurrence parity fixtures", "goal": "Training speed", "sizes": ["Tiny"], "models": ["Filtered Tiny (SM226)"], "action": "Prepare matched CUDA test inputs on CPU for all 30 carried tail lengths. Bind padding, reset, skips, restored state, retained indices and gradient checks. Stop before device execution.", "members": ["W03-PARITY"]},
+    {"id": "W02-PARITY", "title": "Wide Tiny normalization parity fixtures", "goal": "Training speed", "sizes": ["Tiny"], "models": ["Filtered Tiny (SM226)"], "action": "Prepare a device comparison on CPU for all 219 distinct tail patterns and native fallback. Bind both gradient precisions. No device or timing work.", "members": ["W02-PARITY"]},
+    {"id": "SESSION-INTERACTION", "title": "Estimate the gap and history interaction", "goal": "Accuracy", "sizes": ["Small", "Tiny"], "models": ["Small session factorial (SM238)", "Tiny session history (SM239)"], "action": "Prove a paired history resampling calculation on invented scores for the four Small cells and the Tiny primary comparison. Test unequal histories and reject mismatched rows. Keep 97.5% primary intervals separate from secondary contrasts. No scoring.", "members": ["SESSION-INTERACTION"]},
+    {"id": "SESSION-PRECISION", "title": "Separate query precision from feature masks", "goal": "Accuracy", "sizes": ["Small", "Tiny"], "models": ["Small session factorial (SM238)", "Tiny session history (SM239)"], "action": "Review the pinned scorer and training export path for all six feature masks. Use invented manifests to detect wrong state precision, silent missing masks and incompatible reloads before choosing an evaluation path. No model reads or scoring.", "members": ["SESSION-PRECISION"]},
+    {"id": "SESSION-RANK", "title": "Test rank and eligibility accounting", "goal": "Scheduling", "sizes": ["Small", "Tiny"], "models": ["Small session factorial (SM238)", "Tiny session history (SM239)"], "action": "Validate a paired ranking and threshold report on invented scores. Separate common-card ordering from membership at 80%, 82% and 85%, including ties, empty queues and the session reset boundary. No model scoring.", "members": ["SESSION-RANK"]}
   ]
 }

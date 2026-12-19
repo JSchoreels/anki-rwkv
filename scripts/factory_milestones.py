@@ -76,11 +76,20 @@ def project(graph, definitions):
     for key in TopologicalSorter(edges).static_order():
         spec = groups[key]
         steps = [tasks[k] for k in spec["members"]]
-        remaining = [n for n in steps if n["state"] != "done"]
+        # A reviewed replacement can settle a failed attempt for display only.
+        # Retain every original ticket, state and dependency in the job graph.
+        replacements = spec.get("superseded_by", {})
+        if any(old not in spec["members"] or new not in spec["members"] or new in replacements
+               for old, new in replacements.items()):
+            raise ValueError(f"Invalid replacement in {key}")
+        settled = {old for old, new in replacements.items()
+                   if tasks[old]["state"] == "failed" and tasks[new]["state"] == "done"}
+        active = [n for n in steps if n["id"] not in settled]
+        remaining = [n for n in active if n["state"] != "done"]
         # A chain can end in several independent outputs. Surface those exact
         # job IDs, even when a short intermediate check is currently active.
         internal = {p for n in steps for p in n["needs"] if owners[p] == key}
-        deliverables = [n for n in steps if n["id"] not in internal]
+        deliverables = [n for n in active if n["id"] not in internal] or active
         # A downstream wait is not runnable when the upstream gate is closed.
         # A later approval or dependent step cannot mask the work that would
         # unlock it. Pick among unfinished steps with no unfinished local parent.
@@ -95,7 +104,9 @@ def project(graph, definitions):
         data.update(needs=edges[key], level=1+max((result[p]["level"] for p in edges[key]), default=-1),
                     lane=leader["lane"], ticket=leader["ticket"] if remaining else None,
                     focus=leader["id"], deliverables=[n["id"] for n in deliverables],
-                    completed=len(steps)-len(remaining))
+                    completed=len(active)-len(remaining))
+        if settled:
+            data["superseded"] = sorted(settled)
         if leader.get("blocked_by"):
             data["blocked_by"] = list(dict.fromkeys(owners[p] for p in leader["blocked_by"] if owners[p] != key))
         # Never pass off one subtask's deadline as the entire milestone's ETA.

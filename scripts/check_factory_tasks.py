@@ -403,6 +403,25 @@ class FactoryTest(unittest.TestCase):
         self.assertIn("ended_at",done)
         self.assertNotIn("eta_at",done)
 
+    def test_failed_attempt_requires_explicit_completed_replacement(self):
+        self.plan(task("AA", done="proof"), task("BB", done="replacement"))
+        graph = self.op()
+        a, b = graph["nodes"]
+        a["state"] = "failed"
+        spec = dict(id="ONE", title="Review", action="Compare", goal="Training speed",
+                    sizes=["Tiny"], models=[], members=["AA", "BB"], outcome="Keep control")
+        self.assertEqual(project(graph, [spec])[0]["state"], "failed")
+        spec["superseded_by"] = {"AA": "BB"}
+        group = project(graph, [spec])[0]
+        self.assertEqual((group["state"], group["outcome"]), ("done", "Keep control"))
+        self.assertEqual(group["superseded"], ["AA"])
+        self.assertEqual(a["state"], "failed")
+        b["state"] = "failed"
+        self.assertEqual(project(graph, [spec])[0]["state"], "failed")
+        for invalid in ({"AA": "ZZ"}, {"AA": "AA"}, {"AA": "BB", "BB": "AA"}):
+            with self.assertRaises(ValueError):
+                project(graph, [dict(spec, superseded_by=invalid)])
+
     def test_milestones_require_the_decision_and_unique_coverage(self):
         self.plan(task("AA",done="proof"), task("BB",deps=["AA"],hold="missing data",
                   owner="Provider",resume_when="Dataset available"),

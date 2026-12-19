@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-03 - Keep the Tiny training control (Agent)
+
+The [Tiny selector comparison (W01-DEVICE)](../w01-device/HANDOFF.md) matched all 25 updates and saved 193 KiB at peak. Six pairs estimated a 0.56% training speed gain, below the 1.10% control variation. The paired 95% interval includes a slowdown. Keep the control, preserve both observer failures as superseded attempts, and close this comparison. Change the recommendation only with new representative evidence. No queued training needs cancellation or resizing.
+
+The independent speed review ranks long carried recurrence (W03) first and wide normalization (W02) second for CPU preparation. Their potential device checks would each require at most five minutes. Only an exact candidate could advance to matched training timing (W05), proposed at 15 minutes. These ceilings are proposals. Verify a separate remaining budget and applicable round limits before admitting any device work. The Tiny selector cap does not transfer. Keep the [session reserve](../FACTORY_SESSION_RESERVE.md) first.
+
 ### D-1219-02 - Refill the session research reserve (Agent)
 
 The five approved training packets ran out on 19 December. The early warning and the later floor and exhaustion alerts were acknowledged while the shortage remained open. The operator's execution-only handoff left nobody responsible for preparing the next eligible packets. Jonathan asked for continuous operation with at least 24 hours in reserve. The operator now owns recovery, commissions a fresh design ranking on a shortfall and checks that signed, unstarted work actually restores coverage. Preserve the single dispatcher, stopped work, timing isolation, duplicate guards, scope and exploration limits. A persistent shortage needs an actionable restart condition and a new check, even after acknowledgement.

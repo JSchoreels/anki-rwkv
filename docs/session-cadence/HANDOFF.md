@@ -1,5 +1,19 @@
 # Periodic queue refresh (SESSION-CADENCE)
 
+## Saved pool checks on December 19
+
+The threshold comparison (CADENCE-DRIFT) matched both sets of 14 file digests, outcome labels, session indices, positions, snapshot steps and remaining pool sizes. Five pools in five histories accounted for all 12 differences among 128 shared rows. At 0, 1, 10, 50, 100 and 200 answers, respectively, 1, 2, 2, 3, 4 and 0 rows differed. The refreshed count differed on eight rows by at most four cards. The opening run did not retain the per-card candidate scores and inputs needed to identify the cause. Use controls from the same pass.
+
+The turnover check (CADENCE-SWAPS) compared the 82% due sets immediately before and after each scheduled refresh through answer 100. Remove answered cards from both sets first. Each entry and exit counts once. Hidden changes equal total entries plus exits minus the absolute count change, calculated separately at each refresh.
+
+| Refresh interval | Refreshes | Entries | Exits | Hidden changes | Unchanged counts with a swap |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 10 answers | 250 | 909 | 878 | 36 | 3 of 63 |
+| 25 answers | 100 | 450 | 422 | 8 | 0 of 17 |
+| 50 answers | 50 | 324 | 265 | 30 | 1 of 7 |
+
+At the common checkpoints of 50 and 100 answers, all three policies covered the same 5,551 remaining card observations in 25 pools. The respective hidden changes were 2, 2 and 30. A fixed count can conceal turnover. These public replay pools cannot establish full-deck effects or achieved retention.
+
 ## Completed comparison
 
 Every 10 answers kept the most predictive gain of the three periodic schedules. Longer intervals produced fewer recalculations and larger typical jumps in the due count. Even the 10-answer interval kept only about half the improvement from refreshing after every answer.

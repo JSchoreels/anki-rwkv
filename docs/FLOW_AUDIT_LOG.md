@@ -1248,3 +1248,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (68707e25 and queue.log) · 6 pushed: ok (main and Tiny reference current, zero stray branch copies)
 - 7 timing docs: ok ([paired timing](w01-device/HANDOFF.md)) · 8 no waiting agent: ok (detached) · 9 outside work: ok (no overlapping heavy claims, CPU/GPU at most 10%/0% at start)
 - All 16 processes preserved the archived updates and final digest. No allocator retries or out-of-memory events. Training speed remained inconclusive. Keep the control.
+
+## 2026-12-19 19:57 — Tiny timing verdict and session reserve (002749-factory-session-reserve)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main at 2b4ecbe8, no new track files since the clean scan)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Released the Git and ledger claims. The scoped 16-file commit passed whitespace checks.
