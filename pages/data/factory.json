@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:36:07+01:00",
+ "generated_at": "2026-12-19T23:36:40+01:00",
  "updated": "2026-12-19 23:36",
- "material": "3cc9f5d13242bee9",
+ "material": "703c80504452cffe",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -8869,7 +8869,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:38",
+   "elapsed": "3:39",
    "progress": null,
    "eta": "~07:11"
   }
@@ -14253,6 +14253,42 @@
   }
  ],
  "results": [
+  {
+   "id": "STATE-MODULE-BYTES",
+   "track": "delivery",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:34:01+01:00",
+   "gpu_minutes": 0,
+   "name": "Small serialized state bytes (STATE-MODULE-BYTES)",
+   "eval": "Build 126 Small layout and invented byte writer",
+   "takeaway": "An additional Small stream would add up to 45,960 serialized module bytes per fully populated snapshot.",
+   "detail": {
+    "verdict": "The payload bound excludes runtime memory and feature caches.",
+    "notes": [
+     "Card and note use compact six-bit factors. Deck, preset and global modules account for 44,206 bytes in float32.",
+     "Both sides of 30 single-frame entries would add up to 2,757,600 module bytes. Batches can hold more frames."
+    ]
+   }
+  },
+  {
+   "id": "DUE-PULLS",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:31:09+01:00",
+   "gpu_minutes": 0,
+   "name": "Minimum-pull identity (DUE-PULLS)",
+   "eval": "31,104 invented configurations and three worked examples",
+   "takeaway": "With new-card priority, a new card can appear before reviews added only to meet a minimum.",
+   "detail": {
+    "verdict": "All synthetic queue orders and capped counts matched the reference.",
+    "notes": [
+     "One selected root, two child decks, Ascending R and one card per note. The test includes spacing, tied scores and same-day exemptions.",
+     "No app execution or estimate of uncapped counts."
+    ]
+   }
+  },
   {
    "id": "DUE-CACHE",
    "track": "scheduling",

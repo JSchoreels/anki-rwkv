@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-25 - Check threshold precision and queue changes (Agent)
+
+After [minimum-pull identity and Small payload checks](../cadence-pack/HANDOFF.md), assigning atomic publication left two CPU preparations. A fresh ranking under D-1219-02 adds three independent source and synthetic checks after the existing work.
+
+1. Float32 eligibility (DUE-F32, 45 CPU minutes). Trace score and target conversion and compare adjacent values around 80%, 82% and 85%, ties and overrides. Stop at unverified conversion or unexplained disagreement.
+2. Sibling suppression (DUE-SIBLINGS, 50 CPU minutes). Resolve order, first choice and counts for competing cards sharing a note. Stop if bury flags or gather order are unknown.
+3. Day rollover (DUE-ROLLOVER, 35 CPU minutes). Trace new daily limits, unburied cards and deferred callbacks while the last answer remains fixed. Stop at unknown desktop timing.
+
+Build 126 source and invented values only. No GPU minutes, runtime access, new scoring or changes to the training reserve. Remove unstarted tasks and their milestones from the registry to reverse this change.
+
 ### D-1219-24 - Trace restored predictions and rollback capacity (Agent)
 
 After [cache isolation](../cadence-pack/HANDOFF.md) passed the synthetic checks, assigning minimum-pull identity left two independent CPU preparations. A fresh review under D-1219-02 selected two more source checks. Both use pinned public build 126 and zero GPU minutes.

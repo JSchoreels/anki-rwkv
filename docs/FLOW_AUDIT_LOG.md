@@ -1654,3 +1654,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (ec50da67, ticket in queue.log) · 6 pushed: ok (main even, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Receipt and both source hashes matched. Synthetic shared-cache collision reproduced. Isolated roles passed 120,960 cases, including 60,480 stale rejections, 60,480 accepted delayed writes and 80,640 restored reads. Native behavior remains untested.
+
+## 2026-12-19 23:31 Brussels — Publish cache isolation and prepare minimum-pull checks (002808-factory-cache-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator scan found 400,845 ignored files and zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released without running a command. Cache isolation and minimum-pull checks (0e6f89d0) matched scope and passed whitespace checks.
+
+## 2026-12-19 23:31 Brussels — Minimum-pull identity (002809-duepulls)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.4 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (0e6f89d0, ticket in queue.log) · 6 pushed: ok (main even with origin/main, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Both source pins and runner hash matched. All 31,104 synthetic cases and three examples passed. No native behavior or uncapped totals established.

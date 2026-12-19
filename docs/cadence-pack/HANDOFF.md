@@ -112,3 +112,29 @@ Check [build 126 gathering](https://github.com/JSchoreels/anki/blob/98489228fd3b
 One selected root respects both child minima. Each review has a distinct note. In the [AfterReviews merge](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/scheduler/queue/builder/mod.rs#L555-L594), ordinary reviews come first. New-card priority puts the new card before minimum-only reviews. Without priority the new card comes last. Compare the entire merged queue, including the priority example with new card 8 before pulled card 4. One root new card competes for a review slot before or after minimum pulls. Use Ascending R, target 82%, optional ordinary and exempt reviews, an exempt blocked repeat, tied siblings and a lower score whose spacing may defer it. No steps, learning, pinning, burying, filtered decks or preview. Sweep four due sets, two spacing states, two reservation orders, two input orders, nine child capacities, four positive remaining root capacities and 27 remaining floor combinations. Expect 31,104 cases and three hand-worked examples. Stop on ambiguity or mismatch.
 
 One detached cpu-heavy ticket, one thread, five minutes reserved, 275-second worker limit. No app, model, real inputs or GPU. Keep private due-pulls queue.log and passed.json or STOP. Check terminal history, release with `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`, both source pins, runner and expected counts. Stop on pause, change, error or timeout. No retry.
+
+**Result, December 19.** All 31,104 synthetic configurations and three hand-worked examples agreed on order and capacity. Under new-card priority, the example shows new card 8 before minimum-only card 4, even with AfterReviews. Without that priority, the same example shows reviews 3 and 4 and no new card. This is a source-derived consistency check. It cannot establish native behavior or uncapped counts.
+
+## Small serialized state bytes (STATE-MODULE-BYTES)
+
+Build 126 uses the same [Small layout](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/rwkv/architecture.rs#L116-L118) for prior Small (SM113), Small Curve (SM195) and session-aware Small (SM205). Checked all three architecture exports. The [runtime](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/rwkv/engine.rs#L1021-L1028) applies compact six-bit state to card and note only under this policy. The [packed writer](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/rwkv/precision.rs#L390-L450) uses a 19-byte header, 12 length bytes per layer, 66 bytes per shift and a [matrix block](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/rwkv/lowrank.rs#L85-L164) of 2 + 112 × rank bytes. The other three modules use the [float writer](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/rslib/src/rwkv/engine.rs#L5925-L5975).
+
+| Module | Serialized bytes | Maximum |
+|---|---|---:|
+| Card | 245 + 224 × card rank | 1,141 |
+| Note | 165 + 112 × note rank | 613 |
+| Deck | 17,986 | 17,986 |
+| Preset | 13,110 | 13,110 |
+| Global | 13,110 | 13,110 |
+
+The [invented byte writer](../../scripts/check_small_state_bytes.py) matched all five lengths at stored answer counts 0, 1, 2, 15, 16 and 255, including independent card and note ranks. Missing pairs add no bytes. Asymmetric presence was rejected. With all modules present at maximum default rank four, the two current streams take 92,015 bytes including five pair headers. An extra separate Small stream would add up to 45,960 module bytes per touched snapshot, or 2,757,600 across both sides of 30 single-frame entries. There is no third-stream format here. Batch counts, feature and curve storage, allocator costs and resident memory remain outside this calculation.
+
+## Atomic queue publication (DUE-PUBLISH)
+
+Compare [a proposed publication rule](../../scripts/check_due_publication.py) against a full four-card rebuild on invented scores. Stage four scores and four targets for one answer, generation, deck and timestamp. Require both query clocks to match that answer. Until complete, expose no decision. Keep the true spacing deadline independent. The expected Ascending R order changes from cards 2 and 4 to cards 1, 2 and 4 at that deadline. Verify the entire tuple and all ordered IDs. Stale scores or stale targets alone would each put card 3 first in a naive merge.
+
+Cover all 256 field splits and 24 orders of two current pieces and two delayed pieces. Change answer ID at the same time, generation after rollback, deck, answer timestamp, elapsed origin or show time. Expect 36,864 traces, 73,728 rejections and 552,960 reads, including partial and complete coverage. Also reject missing anchors and malformed fields. This assumes atomic packet handling and trusted tags. No app, real prediction, synchronization timing or deployment claim.
+
+One detached cpu-heavy ticket with one thread, five minutes reserved and a 275-second worker limit. Stop on pause, missing pins, mismatch or timeout. Private due-publish queue.log and passed.json or STOP. Confirm terminal history and release via `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`, compare source and runner pins and confirm all counters. No retry.
+
+The earlier timestamp example also changes both query clocks. It does not isolate a timestamp-only guard. Malformed examples cover conflicting duplicate fields and invalid indices.
