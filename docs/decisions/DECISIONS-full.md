@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-03 - Trace clock ownership (Agent)
+
+After assigning reader eligibility (SESSION-META-ADMIT), two independent CPU preparations remained. The [clock test](../session-selector/HANDOFF.md#review-clock-identity-session-time-join) showed that repeated events can change identity even when both card IDs and review values agree. A fresh ranking under D-1219-02 adds two checks on invented records.
+
+- Clock provenance (SESSION-TIME-SOURCE, 45 CPU minutes). Bind each original event to both export revisions, user, card mapping, row keys and retained membership. Check signed time arithmetic. Stop if evidence is circular or missing. A reconstructed answer timestamp alone cannot prove identity in the other export.
+- Clock ownership through preprocessing (SESSION-TIME-FRAME, 40 CPU minutes). Starting with aligned rows, check where identity survives merges, regenerated ordinals, session features and query and update packing. Test a same-duration swap around a 30-minute break. Stop at the first unverified transition.
+
+Preserve optimizer and chunk ownership as fallbacks. These checks use zero GPU minutes and do not change the training mix. No real inputs, training, scoring or new screen. Withdraw unstarted work if equivalent evidence emerges.
+
 ### D-1220-02 - Protect exact metadata keys (Agent)
 
 The [integer join check](../session-selector/HANDOFF.md#deleted-card-metadata-precision-session-meta-dtype) found a collision on six invented rows. The next assignment left two ready CPU milestones. A fresh review under D-1219-02 adds two independent checks after review clock identity (SESSION-TIME-JOIN).

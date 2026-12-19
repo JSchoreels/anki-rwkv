@@ -1752,3 +1752,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (1c7fa481, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,904 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Receipt and source pins matched. All 24 safe arrangements aligned, 552 reassignments escaped historical checks and five other faults were rejected.
+
+## 2026-12-20 00:15 Brussels — Publish review clock identity (002822-factory-clock-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 400,904 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Clock evidence and exact metadata preparation (7c174816) verified.
+
+## 2026-12-20 00:17 Brussels — Exact metadata joins (002823-sessionmetaexact)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.7 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (7c174816, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,910 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Receipt and source pins matched. All 5,760 synthetic rows matched the reference and 13 unsafe cases were rejected.

@@ -41,15 +41,13 @@ The Small control without session inputs (SM238-NONE, 002750-sm238) started auto
 
 ## CPU priorities for session comparisons
 
-The [precision finding](session-selector/HANDOFF.md#deleted-card-metadata-precision-session-meta-dtype) prompted a [new ranking](decisions/DECISIONS-full.md#d-1220-02---protect-exact-metadata-keys-agent). Use invented inputs and zero GPU minutes for each check.
+The [December 20 review](decisions/DECISIONS-full.md#d-1220-03---trace-clock-ownership-agent) follows two synthetic findings. The [integer prototype](session-selector/HANDOFF.md#exact-metadata-joins-session-meta-exact) preserved distinct notes across 720 orders. The [clock check](session-selector/HANDOFF.md#review-clock-identity-session-time-join) missed 552 deliberately reassigned arrangements when it relied on grades and durations. No real exports were tested.
 
-The [review clock check (SESSION-TIME-JOIN)](session-selector/HANDOFF.md#review-clock-identity-session-time-join) showed why repeated reviews of the same card need independent event identity. Matching grade and duration missed 552 deliberately reassigned arrangements. No real exports were tested.
+1. Reader eligibility (SESSION-META-ADMIT) checks the schema independently against known synthetic event identities.
+2. Clock provenance (SESSION-TIME-SOURCE) tests which evidence can distinguish repeated events across exports.
+3. Clock ownership through preprocessing (SESSION-TIME-FRAME) traces event identity from already aligned tables to model inputs.
 
-1. The exact metadata check (SESSION-META-EXACT) tests whether nullable integers preserve separate notes and intentionally shared decks.
-2. Reader eligibility (SESSION-META-ADMIT) checks the schema independently against known synthetic event identities.
-3. Optimizer ownership (SESSION-MUON-MAP) tests whether a same-shape swap can break continuation.
-
-State ownership across chunks (SESSION-CARRY-KEY) remains ready. None of these checks certifies a trained endpoint.
+Optimizer ownership (SESSION-MUON-MAP) and chunk ownership (SESSION-CARRY-KEY) remain available. All five use invented inputs and zero GPU minutes. None certifies a trained endpoint.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

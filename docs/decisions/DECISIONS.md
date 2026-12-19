@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Trace clock ownership (D-1220-03)](DECISIONS-full.md#d-1220-03---trace-clock-ownership-agent). Require an independent source map and trace event identity through preprocessing.
 - **Agent** - [Protect exact metadata keys (D-1220-02)](DECISIONS-full.md#d-1220-02---protect-exact-metadata-keys-agent). Test a reference fix and check the reader independently on invented tables.
 - **Agent** - [Verify session input and continuation keys (D-1220-01)](DECISIONS-full.md#d-1220-01---verify-session-input-and-continuation-keys-agent). Check metadata precision, clock alignment, optimizer ownership and state across chunks.
 

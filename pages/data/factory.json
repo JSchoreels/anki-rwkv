@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T00:15:27+01:00",
- "updated": "2026-12-20 00:15",
- "material": "d4f539b4c3dfd91c",
+ "generated_at": "2026-12-20T00:20:24+01:00",
+ "updated": "2026-12-20 00:20",
+ "material": "9480da25a097a023",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2548,6 +2548,47 @@
     "milestone": "SESSION-ID"
    },
    {
+    "id": "SESSION-TIME-SOURCE",
+    "title": "Require independent review clock provenance",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-TIME-JOIN"
+    ],
+    "priority": 83,
+    "effective": 83,
+    "level": 6,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Define an independent event map between two invented export revisions. Check per-user row identity, card mapping, signed timestamp arithmetic and retained membership. Reject swaps, circular evidence and missing keys. Leave real alignment unverified.",
+    "ref": "SESSION-TIME-SOURCE",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-TIME-SOURCE"
+   },
+   {
+    "id": "SESSION-TIME-FRAME",
+    "title": "Trace clock ownership through preprocessing",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-TIME-JOIN",
+     "SESSION-SELECTOR"
+    ],
+    "priority": 84,
+    "effective": 84,
+    "level": 6,
+    "minutes": 40,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Start from aligned synthetic rows. Trace order through merges, reset indices, session features and query and update packing. Test a tied-duration swap across a 30-minute break. Stop at lost identity or unexplained movement. No real data or scoring.",
+    "ref": "SESSION-TIME-FRAME",
+    "wait_for": "lane",
+    "path_minutes": 40,
+    "milestone": "SESSION-TIME-FRAME"
+   },
+   {
     "id": "W03-TILES",
     "title": "Check carried state through the last tile",
     "lane": "CPU",
@@ -2790,8 +2831,8 @@
     "needs": [
      "SESSION-ID"
     ],
-    "priority": 83,
-    "effective": 83,
+    "priority": 85,
+    "effective": 85,
     "level": 7,
     "minutes": 50,
     "state": "waiting",
@@ -3022,8 +3063,8 @@
     "needs": [
      "SESSION-ID-BATCH"
     ],
-    "priority": 84,
-    "effective": 84,
+    "priority": 86,
+    "effective": 86,
     "level": 8,
     "minutes": 45,
     "state": "waiting",
@@ -3195,13 +3236,14 @@
     "effective": 81,
     "level": 9,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare nullable integer joins against an independent synthetic integer oracle. Require exact note, deck and preset groups, flags and order. Reject float input, overflow and unintended collisions. Keep intentional missing deck and preset sharing. No trainer edits.",
     "ref": "SESSION-META-EXACT",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T23:13:49+00:00",
+    "ended_at": "2026-12-19T23:18:04+00:00",
     "milestone": "SESSION-META-EXACT"
    },
    {
@@ -3215,13 +3257,13 @@
     "effective": 82,
     "level": 9,
     "minutes": 40,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Use invented Parquet partitions and an independent truth map. Check stored, read and joined types, empty user selection, recast rounded values and duplicate keys. Stop on unverified identity. No training export access.",
     "ref": "SESSION-META-ADMIT",
-    "wait_for": "lane",
     "path_minutes": 40,
+    "assigned_at": "2026-12-19T23:18:04+00:00",
     "milestone": "SESSION-META-ADMIT"
    },
    {
@@ -7546,6 +7588,73 @@
     "outcome": "Past identity bytes, first days and calendar phases stayed fixed after five invented updates in four schedules. Batch, disk and model parity remain open."
    },
    {
+    "id": "SESSION-TIME-SOURCE",
+    "title": "Require independent review clock provenance",
+    "action": "Define an independent event map between two invented export revisions. Check per-user row identity, card mapping, signed timestamp arithmetic and retained membership. Reject swaps, circular evidence and missing keys. Leave real alignment unverified.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-TIME-SOURCE"
+    ],
+    "state": "waiting",
+    "priority": 83,
+    "effective": 83,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-TIME-JOIN"
+    ],
+    "level": 6,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-TIME-SOURCE",
+    "deliverables": [
+     "SESSION-TIME-SOURCE"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-TIME-FRAME",
+    "title": "Trace clock ownership through preprocessing",
+    "action": "Start from aligned synthetic rows. Trace order through merges, reset indices, session features and query and update packing. Test a tied-duration swap across a 30-minute break. Stop at lost identity or unexplained movement. No real data or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-TIME-FRAME"
+    ],
+    "state": "waiting",
+    "priority": 84,
+    "effective": 84,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-TIME-JOIN",
+     "SESSION-SELECTOR"
+    ],
+    "level": 6,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-TIME-FRAME",
+    "deliverables": [
+     "SESSION-TIME-FRAME"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-ASYNC",
     "title": "Trace background queue refreshes",
     "action": "Map build 126 precompute callbacks and invalidation on delayed completion, undo and deck changes. Use synthetic event sequences to locate the first affected choice and test for stale membership and rank. No app execution.",
@@ -7809,8 +7918,8 @@
      "SESSION-MUON-MAP"
     ],
     "state": "waiting",
-    "priority": 83,
-    "effective": 83,
+    "priority": 85,
+    "effective": 85,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -8162,8 +8271,8 @@
      "SESSION-CARRY-KEY"
     ],
     "state": "waiting",
-    "priority": 84,
-    "effective": 84,
+    "priority": 86,
+    "effective": 86,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -8479,10 +8588,10 @@
     "members": [
      "SESSION-META-EXACT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 81,
     "effective": 81,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-META-DTYPE"
     ],
@@ -8493,8 +8602,10 @@
     "deliverables": [
      "SESSION-META-EXACT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T23:13:49+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T23:13:49+00:00",
+    "ended_at": "2026-12-19T23:18:04+00:00",
+    "outcome": "All 5,760 synthetic rows matched the integer reference across 720 orders. Rejected 13 unsafe cases. No training change."
    },
    {
     "id": "SESSION-META-ADMIT",
@@ -8512,11 +8623,10 @@
     "members": [
      "SESSION-META-ADMIT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 82,
     "effective": 82,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-META-DTYPE"
     ],
@@ -8527,7 +8637,8 @@
     "deliverables": [
      "SESSION-META-ADMIT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T23:18:04+00:00"
    },
    {
     "id": "DUE-PULLS",
@@ -8720,7 +8831,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -9572,7 +9683,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "4:17",
+   "elapsed": "4:22",
    "progress": null,
    "eta": "~07:11"
   }
@@ -14956,6 +15067,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-META-EXACT",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T00:17:14+01:00",
+   "gpu_minutes": 0,
+   "name": "Exact metadata joins (SESSION-META-EXACT)",
+   "eval": "720 invented review orders and 13 unsafe cases",
+   "takeaway": "Nullable integers kept adjacent missing notes distinct while preserving intentionally shared groups.",
+   "detail": {
+    "verdict": "The isolated reference matched all 5,760 rows and rejected all 13 unsafe cases.",
+    "notes": [
+     "The check covered row order, missing flags, group lookups and signed integer boundaries.",
+     "A previously rounded key recast to an integer could still pass without independent source evidence. No trainer change."
+    ]
+   }
+  },
   {
    "id": "SESSION-TIME-JOIN",
    "track": "accuracy",
