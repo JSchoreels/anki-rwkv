@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T00:38:56+01:00",
- "updated": "2026-12-20 00:38",
- "material": "f4135e3779144f70",
+ "generated_at": "2026-12-20T00:39:11+01:00",
+ "updated": "2026-12-20 00:39",
+ "material": "d76734ed23973119",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1491,6 +1491,26 @@
     "milestone": "SESSION-MUON-RATE"
    },
    {
+    "id": "SESSION-PASS-COST",
+    "title": "Separate training and queue costs",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-RECEIPT"
+    ],
+    "priority": 90,
+    "effective": 90,
+    "level": 2,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Derive per-pass and weighted combined throughput from invented receipts with unequal durations. Separate queue wait, occupancy and residual time. Reject partial exits, duplicate tickets, nonfinite durations, label denominators and impossible time totals. No timing benchmark.",
+    "ref": "SESSION-PASS-COST",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-PASS-COST"
+   },
+   {
     "id": "SESSION-INTERVAL",
     "title": "Make paired interval ranks exact",
     "lane": "CPU",
@@ -1699,6 +1719,27 @@
     "assigned_at": "2026-12-17T14:55:05+00:00",
     "ended_at": "2026-12-17T14:55:44+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SESSION-PAIR-PINS",
+    "title": "Bind trained endpoints to comparison roles",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-RECEIPT",
+     "SESSION-MASK"
+    ],
+    "priority": 89,
+    "effective": 89,
+    "level": 3,
+    "minutes": 40,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Bind synthetic receipts, second-pass digests and masks to six primary and two descriptive arms. Require matched starts and settings by size. Reject duplicated tickets, swaps, wrong pass or stale evidence. Keep unavailable descriptive controls separate. No real inputs or scoring.",
+    "ref": "SESSION-PAIR-PINS",
+    "wait_for": "lane",
+    "path_minutes": 40,
+    "milestone": "SESSION-PAIR-PINS"
    },
    {
     "id": "SESSION-ROSTER",
@@ -4291,11 +4332,6 @@
   "reviews": [
    {
     "kind": "possible-superficial-milestone",
-    "id": "SESSION-MUON-MAP",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   },
-   {
-    "kind": "possible-superficial-milestone",
     "id": "SESSION-CARRY-KEY",
     "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
    }
@@ -6048,6 +6084,39 @@
     "completed": 0
    },
    {
+    "id": "SESSION-PASS-COST",
+    "title": "Separate training and queue costs",
+    "action": "Derive per-pass and weighted combined throughput from invented receipts with unequal durations. Separate queue wait, occupancy and residual time. Reject partial exits, duplicate tickets, nonfinite durations, label denominators and impossible time totals. No timing benchmark.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-PASS-COST"
+    ],
+    "state": "waiting",
+    "priority": 90,
+    "effective": 90,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-RECEIPT"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-PASS-COST",
+    "deliverables": [
+     "SESSION-PASS-COST"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-INTERVAL",
     "title": "Make paired interval ranks exact",
     "action": "Correct floating point inverse-CDF ranks. Implement seeded paired history draws with explicit protocol inputs. Test 2000 draws, ties, zero boundary, aligned cells and determinism. No protocol selection or real scoring.",
@@ -6357,6 +6426,40 @@
     "assigned_at": "2026-12-19T18:59:15+00:00",
     "ended_at": "2026-12-19T18:59:24+00:00",
     "outcome": "At answers 50 and 100, intervals of 10, 25 and 50 hid 2, 2 and 30 membership changes respectively across the same 5,551 remaining card observations."
+   },
+   {
+    "id": "SESSION-PAIR-PINS",
+    "title": "Bind trained endpoints to comparison roles",
+    "action": "Bind synthetic receipts, second-pass digests and masks to six primary and two descriptive arms. Require matched starts and settings by size. Reject duplicated tickets, swaps, wrong pass or stale evidence. Keep unavailable descriptive controls separate. No real inputs or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-PAIR-PINS"
+    ],
+    "state": "waiting",
+    "priority": 89,
+    "effective": 89,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-RECEIPT",
+     "SESSION-MASK"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-PAIR-PINS",
+    "deliverables": [
+     "SESSION-PAIR-PINS"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-ROSTER",
@@ -8042,7 +8145,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T23:31:41+00:00",
-    "ended_at": "2026-12-19T23:36:39+00:00"
+    "ended_at": "2026-12-19T23:36:39+00:00",
+    "outcome": "Twelve storage-free layouts matched within size. External name checks rejected all 12 same-shape swaps. No checkpoint verification."
    },
    {
     "id": "DUE-INVALIDATION",
@@ -8943,9 +9047,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 4,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -15179,6 +15283,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-MUON-MAP",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T00:35:36+01:00",
+   "gpu_minutes": 0,
+   "name": "Optimizer ownership (SESSION-MUON-MAP)",
+   "eval": "Six masks and 12 storage-free layouts",
+   "takeaway": "The parameter layout matched across both constructions for each size. The external name check detected all 12 same-shape swaps.",
+   "detail": {
+    "verdict": "Small matched across four masks and Tiny across two. No saved state was loaded.",
+    "notes": [
+     "Small had 420 tensors and 332,279 elements. Tiny had 210 tensors and 185,825 elements.",
+     "The external guard used synthetic name tags. The test did not verify automatic detection by an optimizer."
+    ]
+   }
+  },
   {
    "id": "SESSION-TIME-FRAME",
    "track": "accuracy",

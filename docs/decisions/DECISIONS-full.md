@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-05 - Bind comparison roles and training cost (Agent)
+
+After assigning state ownership across chunks (SESSION-CARRY-KEY), two independent CPU preparations remained. A fresh ranking under D-1219-02 keeps effective optimizer rates (SESSION-MUON-RATE) and factor arithmetic (SESSION-FACTOR-CODEC) first. Add two preparations for the [session comparisons](../FACTORY_SESSION_RESERVE.md).
+
+- Matched endpoint provenance (SESSION-PAIR-PINS, 40 CPU minutes). Bind synthetic final digests, tickets, settings and masks to their comparison roles. Reject swaps, incomplete or stale evidence, duplicated tickets and substitutions. Missing descriptive controls must not change the primary arms.
+- Training cost collection (SESSION-PASS-COST, 30 CPU minutes). Derive per-pass and combined presentation rates from unequal synthetic durations. Separate waiting time, occupied time and training time. Reject inconsistent denominators or durations and partial or duplicate records.
+
+Both stop on ambiguity or an unexpected acceptance. No real inputs, training, scoring, timing experiment or GPU time. Withdraw unstarted work if equivalent evidence emerges.
+
 ### D-1220-04 - Check effective rates and factor arithmetic (Agent)
 
 After assigning clock ownership through preprocessing (SESSION-TIME-FRAME), two CPU preparations remained. A fresh review under D-1219-02 keeps optimizer ownership (SESSION-MUON-MAP) and chunk ownership (SESSION-CARRY-KEY) first. Add two independent checks so the next assignment leaves three ready tasks.

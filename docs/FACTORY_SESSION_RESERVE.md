@@ -45,13 +45,13 @@ The [December 20 review](decisions/DECISIONS-full.md#d-1220-03---trace-clock-own
 
 The [reader test](session-selector/HANDOFF.md#reader-eligibility-session-meta-admit) isolated precision loss to the historical mixed join. All three complete rows kept their keys. Four of five mixed rows lost identity.
 
-The [clock provenance test](session-selector/HANDOFF.md#clock-provenance-session-time-source) matched all 2,304 positions with a supplied independent map. The [preprocessing trace](session-selector/HANDOFF.md#clock-ownership-through-preprocessing-session-time-frame) preserved normal order. An injected swap and regenerated row numbers silently moved a session break. The [remaining priorities](decisions/DECISIONS-full.md#d-1220-04---check-effective-rates-and-factor-arithmetic-agent) use invented inputs and zero GPU minutes.
+The [clock provenance test](session-selector/HANDOFF.md#clock-provenance-session-time-source) matched all 2,304 positions with a supplied independent map. The [preprocessing trace](session-selector/HANDOFF.md#clock-ownership-through-preprocessing-session-time-frame) preserved normal order. An injected swap and regenerated row numbers silently moved a session break. The [optimizer layout check](session-selector/HANDOFF.md#optimizer-ownership-session-muon-map) matched 12 storage-free layouts. State ownership across chunks (SESSION-CARRY-KEY) now tests user separation. The [remaining priorities](decisions/DECISIONS-full.md#d-1220-05---bind-comparison-roles-and-training-cost-agent) use synthetic evidence and zero GPU minutes.
 
-1. Optimizer ownership (SESSION-MUON-MAP) tests whether a same-shape swap can break continuation.
-2. State ownership across chunks (SESSION-CARRY-KEY) checks whether sparse entities keep the correct user and state.
-3. Effective optimizer rates (SESSION-MUON-RATE) compares schedule and decay through restoration.
+1. Effective optimizer rates (SESSION-MUON-RATE) compares schedule and decay through restoration.
+2. Low-rank factor arithmetic (SESSION-FACTOR-CODEC) checks numerical storage after the routing tests.
+3. Matched endpoint provenance (SESSION-PAIR-PINS) verifies which model pairs can support each comparison.
 
-The independent fallback checks low-rank factor arithmetic (SESSION-FACTOR-CODEC). These checks cannot certify a trained endpoint.
+Training cost collection (SESSION-PASS-COST) is the independent fallback. None of these preparations certifies an actual checkpoint.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Bind comparison roles and training cost (D-1220-05)](DECISIONS-full.md#d-1220-05---bind-comparison-roles-and-training-cost-agent). Verify which endpoints belong together and separate training time from queue occupancy.
 - **Agent** - [Check effective rates and factor arithmetic (D-1220-04)](DECISIONS-full.md#d-1220-04---check-effective-rates-and-factor-arithmetic-agent). Compare restored optimizer settings and isolate low-rank quantization on CPU.
 - **Agent** - [Trace clock ownership (D-1220-03)](DECISIONS-full.md#d-1220-03---trace-clock-ownership-agent). Require an independent source map and trace event identity through preprocessing.
 - **Agent** - [Protect exact metadata keys (D-1220-02)](DECISIONS-full.md#d-1220-02---protect-exact-metadata-keys-agent). Test a reference fix and check the reader independently on invented tables.

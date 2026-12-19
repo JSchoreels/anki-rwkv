@@ -1808,3 +1808,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (81e5fa28, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,930 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Receipt and source pins matched. Normal order held. Only the injected swap moved the session break and changed four packed positions.
+
+## 2026-12-20 00:35 Brussels — Publish preprocessing trace (002830-factory-frame-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 400,930 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Preprocessing evidence and optimizer checks (f8a30a0a) verified.
+
+## 2026-12-20 00:35 Brussels — Optimizer ownership (002831-sessionmuonmap)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (9.8 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (f8a30a0a, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,937 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Receipt and source pins matched. All 12 layouts matched within size. External name checks rejected all 12 synthetic swaps.
