@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-06 - Trace event keys and define queue requirements (Agent)
+
+After assigning low-rank factor arithmetic (SESSION-FACTOR-CODEC), two independent CPU preparations remained. A fresh ranking under D-1219-02 keeps the factor check and matched endpoint provenance (SESSION-PAIR-PINS) first. Add two source reviews before training cost collection (SESSION-PASS-COST).
+
+- Clock evidence feasibility (SESSION-CLOCK-EVIDENCE, 45 CPU minutes). An invented reorder moved a session break while the packed features still matched by position. Map the independent event key from both documented exports to the scorer. Stop at the first missing proof, ambiguous repeated event or regenerated ordinal. Use only pinned code and schemas, without opening exports.
+- Stable queue requirements (DUE-CONTRACT, 50 CPU minutes). Use existing build 126 evidence to define how the reviewer and browser should handle answers, idle time, undo, reopen and delayed completion. Identify missing interfaces and whether anchoring the same model avoids a third state. Mark unobservable runtime behavior unknown. No new fixtures, app execution or edits.
+
+The four-week GPU split was 81.4% accuracy, 12.8% size, 0.7% training speed and 5.1% delivery. These reviews cost zero GPU minutes. Keep the approved training reserve intact. No scoring, new training or transfer of speed budget. Withdraw unstarted work if equivalent evidence emerges.
+
 ### D-1220-05 - Bind comparison roles and training cost (Agent)
 
 After assigning state ownership across chunks (SESSION-CARRY-KEY), two independent CPU preparations remained. A fresh ranking under D-1219-02 keeps effective optimizer rates (SESSION-MUON-RATE) and factor arithmetic (SESSION-FACTOR-CODEC) first. Add two preparations for the [session comparisons](../FACTORY_SESSION_RESERVE.md).

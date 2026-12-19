@@ -45,13 +45,13 @@ The [December 20 review](decisions/DECISIONS-full.md#d-1220-03---trace-clock-own
 
 The [reader test](session-selector/HANDOFF.md#reader-eligibility-session-meta-admit) isolated precision loss to the historical mixed join. All three complete rows kept their keys. Four of five mixed rows lost identity.
 
-The [clock provenance test](session-selector/HANDOFF.md#clock-provenance-session-time-source) matched all 2,304 positions with a supplied independent map. The [preprocessing trace](session-selector/HANDOFF.md#clock-ownership-through-preprocessing-session-time-frame) preserved normal order. An injected swap and regenerated row numbers silently moved a session break. The [optimizer layout check](session-selector/HANDOFF.md#optimizer-ownership-session-muon-map) matched 12 storage-free layouts. The [carry test](session-selector/HANDOFF.md#state-ownership-across-chunks-session-carry-key) matched 340 synthetic lookups, including 16 after a gap. Next compare [effective optimizer rates](session-selector/HANDOFF.md#effective-optimizer-rates-session-muon-rate) across the two passes. The [remaining priorities](decisions/DECISIONS-full.md#d-1220-05---bind-comparison-roles-and-training-cost-agent) use synthetic evidence and zero GPU minutes.
+The [clock provenance test](session-selector/HANDOFF.md#clock-provenance-session-time-source) matched all 2,304 positions with a supplied independent map. The [preprocessing trace](session-selector/HANDOFF.md#clock-ownership-through-preprocessing-session-time-frame) preserved normal order. An injected swap and regenerated row numbers silently moved a session break. The [optimizer layout check](session-selector/HANDOFF.md#optimizer-ownership-session-muon-map) matched 12 storage-free layouts. The [carry test](session-selector/HANDOFF.md#state-ownership-across-chunks-session-carry-key) matched 340 synthetic lookups, including 16 after a gap. The [effective optimizer rates](session-selector/HANDOFF.md#effective-optimizer-rates-session-muon-rate) matched at 44,012 synthetic positions. The [next priorities](decisions/DECISIONS-full.md#d-1220-06---trace-event-keys-and-define-queue-requirements-agent) each use zero GPU minutes.
 
-1. Effective optimizer rates (SESSION-MUON-RATE) compares schedule and decay through restoration.
-2. Low-rank factor arithmetic (SESSION-FACTOR-CODEC) checks numerical storage after the routing tests.
-3. Matched endpoint provenance (SESSION-PAIR-PINS) verifies which model pairs can support each comparison.
+1. Low-rank factor arithmetic (SESSION-FACTOR-CODEC) tests whether the CPU codec reconstructs the intended six-bit and eight-bit formats.
+2. Matched endpoint provenance (SESSION-PAIR-PINS) prevents substituting an incompatible control.
+3. Clock evidence feasibility (SESSION-CLOCK-EVIDENCE) locates the first point where the original event key can no longer be proved.
 
-Training cost collection (SESSION-PASS-COST) is the independent fallback. None of these preparations certifies an actual checkpoint.
+Stable queue requirements (DUE-CONTRACT) will consolidate existing reviewer and browser evidence. Training cost collection (SESSION-PASS-COST) is the independent fallback. None of these preparations certifies an actual checkpoint.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
