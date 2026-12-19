@@ -1507,3 +1507,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (6d256e0c and queue.log) · 6 pushed: ok (main current, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy held and released)
 - Invented records only. Three warm-up answers, five updates and four schedules. Five source pins and runner matched receipt 86cb904de8d67a84.
+
+## 2026-12-19 22:21 Brussels — Persistent identity evidence and live cost preparation (002787-factory-identity-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator’s 22:20 scan found zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. Identity evidence and live cost preparation (51d20b5c) matched scope and passed whitespace checks.
+
+## 2026-12-19 22:23 Brussels — Live cost consistency (002788-sessionlink)
+- verdict: clean flow, fixture failed
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.6 s of 5 min) · 4 exit: ok (1, explained and stopped)
+- 5 handoff: ok (committed protocol and ticket in queue log) · 6 pushed: ok (main even with origin, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy held and released)
+- The exact-zero assertion at scripts/check_session_link.py line 80 relied on underflow for a −90 logit. STOP preserved, no passed.json, no retry. Fault injection and pooling remain unverified.

@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Prepare idle queue and four-cell reports (D-1219-19)](DECISIONS-full.md#d-1219-19---prepare-idle-queue-and-four-cell-reports-agent). Preserve the failed cost check. Prepare independent synthetic comparisons of idle scheduling and live recall.
+
 - **Agent** - [Trace metadata and batch entity codes (D-1219-18)](DECISIONS-full.md#d-1219-18---trace-metadata-and-batch-entity-codes-agent). Check what was known at the last answer and preserve independent entity codes in synthetic batches.
 
 - **Agent** - [Check paired evidence and ranking at scale (D-1219-17)](DECISIONS-full.md#d-1219-17---check-paired-evidence-and-ranking-at-scale-agent). Bind probabilities and grade costs, retain metadata strata and check sorted ranks against exhaustive comparisons. Synthetic CPU work only.

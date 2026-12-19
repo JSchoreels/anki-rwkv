@@ -123,3 +123,13 @@ One numerical thread, five minutes reserved, 275-second worker limit. Stop at a 
 ### Persistent identity outcome (SESSION-ID)
 
 Persistent encoding (002786-sessionidentity) preserved past identity bytes, first days and calendar phases through five updates under four schedules. Unknown entity probes left dictionaries unchanged. This check covered synthetic, sequential, in-memory state copies. Batch execution, disk restoration, recurrent prediction and metadata provenance remain unverified. Receipt `86cb904de8d67a84758fe4970fd8f19571644e727baa2553b9240b7fa879cf44` is final.
+
+### Scalable paired discrimination (SESSION-AUC-SCALE)
+
+One detached CPU-heavy check with a [sorted rank reader](../../scripts/session_auc.py) and [invented inputs](../../scripts/check_session_auc_scale.py). Compare both endpoints to the exhaustive oracle on unequal histories in order 9, 3 and 4. Require the same ties, single-class exclusions, concordance counts and equal-history change. Reject 16 unmatched or invalid cases. In a separate constructed 200,000-row history, require exactly ten billion pairs, with five billion tied and five billion concordant on the candidate. AUC must be 0.5 and 0.75. Never call the exhaustive oracle on the long history. No measured predictions, scoring admission or speed claims.
+
+One thread, five minutes reserved and 275-second worker limit. Stop at any mismatch, missed fault, source change, pause or timeout. Preserve private session-auc-scale queue.log and passed.json or STOP. Confirm terminal history and release via `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`. No retry.
+
+### Live cost consistency outcome (SESSION-LINK)
+
+Live cost consistency (002788-sessionlink) failed at the [fixture precondition](../../scripts/check_session_link.py#L80). With a logit of −90 the first probability is about 1.75 × 10⁻⁴⁰, which FP32 can represent as a subnormal value. Requiring exact zero was incorrect. The worker exited 1 after the first positive comparison, before fault injection and pooled verification. Preserve STOP and the original log. No retry. No consistency or model verdict. A future separately admitted test would need to check the clipped endpoints independently of the raw tails and retain every original cost and corruption check.

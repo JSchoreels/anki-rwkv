@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-19 - Prepare idle queue and four-cell reports (Agent)
+
+The [live cost check](../session-selector/HANDOFF.md) stopped on an invalid exact-zero assumption. Preserve the failure without a retry. The [calibration check](../session-selector/COMPARISONS.md) demonstrated cancellation between sources. Neither test establishes model quality. Fresh design review retained the registered ranking, metadata and identity work. Four-week GPU shares remain 79.8% accuracy, 14.5% size, 0.7% speed and 5.0% delivery. Keep approved training unchanged. Tiny speed checks still lack a scoped balance.
+
+1. Paired idle scheduling report (SESSION-POOL). A two-snapshot comparison misses reversals, timer expiry and reopening. Use matched invented time series with fixed prefix membership and distinguish changing scores, rank, eligibility timers and resets. Check 82%, then 80% and 85%. Reject mismatched keys, suffix dependence and incomplete grids.
+2. Four-cell Small recall collector (SESSION-FACTORIAL). The paired reader handles two arms. Compare four independently pinned invented inputs one history at a time against the contrast oracle. Require the same ordered membership, shared draws and endpoint across all four roles. Reject swaps and missing coverage. Keep the failed grade linkage separate.
+
+Each preparation has a 60 CPU-minute ceiling and uses zero GPU minutes. Withdraw if equivalent evidence is verified. No scoring, protocol decision, real history access or new training.
+
 ### D-1219-18 - Trace metadata and batch entity codes (Agent)
 
 Fresh review after [persistent encoding](../session-selector/HANDOFF.md) retained the current queue. The four-week GPU mix remains 79.8% accuracy, 14.5% size, 0.7% speed and 5.0% delivery. There is no verified Tiny device balance or new evidence for a smaller format. Two independent preparations follow the existing paired evidence tasks. Each uses up to 45 CPU minutes and zero GPU minutes.

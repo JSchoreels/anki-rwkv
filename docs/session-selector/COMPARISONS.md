@@ -81,3 +81,9 @@ Keep scoring on hold. Require an authenticated split revision and tier digest, a
 ## Subset exclusions (SESSION-ISSUER)
 
 The [synthetic issuer](../../scripts/check_session_issuer.py) checks separate, independently pinned training and protected manifests for overlap with one ordered subset. Changing one source changed only its corresponding evidence binding. The fixture rejected 23 invalid inputs, including overlaps even after recomputing the manifest pin. Its 1,000 invented IDs isolate the issuer from sampling choices. No real identity was read or authorized. Source authentication and approval of the exact subset remain prerequisites.
+
+## Calibration by metadata (SESSION-STRATA)
+
+The [synthetic paired reader](../../scripts/check_session_strata.py) takes pre-clamp recall and the source flag from the same matched event. It reports absolute bias and ten-bin expected calibration error by source at both clocks. An empty group has count zero and undefined metrics. The input fixture preserves the separate clipped field at extreme probabilities.
+
+In four invented live events the original group's three rows and the substituted group's one row had absolute bias of 1/6 and 1/2. Their signed errors canceled within the same bin, giving zero pooled absolute bias and zero pooled calibration error. At the two paired boundary rows, absolute bias was zero overall but ten-bin error was 0.25. Eight altered inputs were rejected. These are arithmetic examples only. Keep both groups visible and leave real format and tolerance decisions open.
