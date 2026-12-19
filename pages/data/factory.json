@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:36:40+01:00",
- "updated": "2026-12-19 23:36",
- "material": "703c80504452cffe",
+ "generated_at": "2026-12-19T23:43:04+01:00",
+ "updated": "2026-12-19 23:43",
+ "material": "5670dc7d56b16eb5",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3585,13 +3585,14 @@
     "effective": 69,
     "level": 14,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace selection and chunking through batch creation in pinned build 126. Derive a supported per-operation frame bound or show an uncapped path. Retain symbolic storage cost when unresolved. No peak memory claim.",
     "ref": "STATE-BATCH-BOUND",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T22:40:07+00:00",
+    "ended_at": "2026-12-19T22:40:56+00:00",
     "milestone": "STATE-BATCH-BOUND"
    },
    {
@@ -3823,13 +3824,13 @@
     "effective": 70,
     "level": 18,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Trace bridge conversion of recall and targets. Compare invented adjacent values at 80%, 82% and 85%, ties, invalid targets and review steps against the scheduling report rules. Record any difference in eligible IDs or first choice. Stop at unverified conversion.",
     "ref": "DUE-F32",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T22:40:56+00:00",
     "milestone": "DUE-F32"
    },
    {
@@ -3865,14 +3866,36 @@
     "effective": 67,
     "level": 18,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare a complete invented rebuild with delayed and incomplete merges, rollback, same-clock branches and deadline reads. Verify score and target ownership by generation, eligible cards, ranks and first choice. Stop on stale coverage or missing anchor. No app execution.",
     "ref": "DUE-PUBLISH",
     "path_minutes": 60,
     "assigned_at": "2026-12-19T22:34:01+00:00",
+    "ended_at": "2026-12-19T22:39:01+00:00",
     "milestone": "DUE-PUBLISH"
+   },
+   {
+    "id": "DUE-EMPTY",
+    "title": "Distinguish empty queues from unavailable scores",
+    "lane": "CPU",
+    "needs": [
+     "DUE-ASYNC",
+     "DUE-PARTIAL"
+    ],
+    "priority": 73,
+    "effective": 73,
+    "level": 18,
+    "minutes": 40,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace contention, unavailable backend, warmup failure, empty results and missing scores through publication and counts. Distinguish retained scores, cleared scores and genuine zero. Stop at unverified callbacks.",
+    "ref": "DUE-EMPTY",
+    "wait_for": "lane",
+    "path_minutes": 40,
+    "milestone": "DUE-EMPTY"
    },
    {
     "id": "DUE-RESTORE-ROLE",
@@ -3885,13 +3908,14 @@
     "effective": 68,
     "level": 18,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Follow the build 126 card-only restore lookup through review display and answer logging. Identify which prediction roles can reach each caller and where isolation is needed. Stop at unobservable callback order or missing show time provenance. No app execution.",
     "ref": "DUE-RESTORE-ROLE",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T22:39:01+00:00",
+    "ended_at": "2026-12-19T22:40:07+00:00",
     "milestone": "DUE-RESTORE-ROLE"
    },
    {
@@ -3917,6 +3941,27 @@
     "milestone": "DUE-PULLS"
    },
    {
+    "id": "DUE-TARGET-FALLBACK",
+    "title": "Trace the source of dynamic targets",
+    "lane": "CPU",
+    "needs": [
+     "DUE-BIG",
+     "DUE-PUBLISH"
+    ],
+    "priority": 74,
+    "effective": 74,
+    "level": 19,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare single-card, batch and partial provider responses at fixed invented scores. Determine whether target fallback can change membership or first choice. Stop at external provider behavior or unknown generation.",
+    "ref": "DUE-TARGET-FALLBACK",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "DUE-TARGET-FALLBACK"
+   },
+   {
     "id": "DUE-SIBLINGS",
     "title": "Resolve competing reviews of sibling cards",
     "lane": "CPU",
@@ -3935,6 +3980,27 @@
     "wait_for": "lane",
     "path_minutes": 50,
     "milestone": "DUE-SIBLINGS"
+   },
+   {
+    "id": "DUE-PIN",
+    "title": "Account for the shown card after refresh",
+    "lane": "CPU",
+    "needs": [
+     "DUE-PULLS",
+     "DUE-DEADLINES"
+    ],
+    "priority": 75,
+    "effective": 75,
+    "level": 20,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare ordinary rebuilds with preserving a shown review above target, an exempt repeat and a new card at a binding cap. Verify displayed ID, next choice, reserved slots and counts. Stop at ambiguous fallback or unavailable runtime ordering.",
+    "ref": "DUE-PIN",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "DUE-PIN"
    }
   ],
   "ready": [],
@@ -6687,11 +6753,10 @@
     "members": [
      "STATE-BATCH-BOUND"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 69,
     "effective": 69,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "STATE-UNDO-COST"
     ],
@@ -6702,7 +6767,10 @@
     "deliverables": [
      "STATE-BATCH-BOUND"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:40:07+00:00",
+    "ended_at": "2026-12-19T22:40:56+00:00",
+    "outcome": "Grade Now can retain up to one frame per distinct selected valid card. The 30-entry limit does not fix a frame maximum."
    },
    {
     "id": "W03-PARITY",
@@ -7781,11 +7849,10 @@
     "members": [
      "DUE-F32"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 70,
     "effective": 70,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-RANK",
      "DUE-SCOPE"
@@ -7797,7 +7864,8 @@
     "deliverables": [
      "DUE-F32"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T22:40:56+00:00"
    },
    {
     "id": "DUE-ROLLOVER",
@@ -7850,10 +7918,10 @@
     "members": [
      "DUE-PUBLISH"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 67,
     "effective": 67,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "DUE-ANCHOR-CLOCK",
      "DUE-PARTIAL"
@@ -7865,8 +7933,44 @@
     "deliverables": [
      "DUE-PUBLISH"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T22:34:01+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:34:01+00:00",
+    "ended_at": "2026-12-19T22:39:01+00:00",
+    "outcome": "All 36,864 synthetic traces exposed only complete snapshots. A spacing deadline changed the first choice without any new prediction."
+   },
+   {
+    "id": "DUE-EMPTY",
+    "title": "Distinguish empty queues from unavailable scores",
+    "action": "Trace contention, unavailable backend, warmup failure, empty results and missing scores through publication and counts. Distinguish retained scores, cleared scores and genuine zero. Stop at unverified callbacks.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-EMPTY"
+    ],
+    "state": "waiting",
+    "priority": 73,
+    "effective": 73,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-ASYNC",
+     "DUE-PARTIAL"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-EMPTY",
+    "deliverables": [
+     "DUE-EMPTY"
+    ],
+    "completed": 0
    },
    {
     "id": "DUE-RESTORE-ROLE",
@@ -7884,11 +7988,10 @@
     "members": [
      "DUE-RESTORE-ROLE"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 68,
     "effective": 68,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "DUE-CACHE"
     ],
@@ -7899,7 +8002,10 @@
     "deliverables": [
      "DUE-RESTORE-ROLE"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:39:01+00:00",
+    "ended_at": "2026-12-19T22:40:07+00:00",
+    "outcome": "An untimed Curve miss can consume a restored card-only prediction. Keep separate scheduling values out of the full writer. No runtime defect demonstrated."
    },
    {
     "id": "W05-BUDGET",
@@ -7972,6 +8078,38 @@
     "outcome": "All 31,104 synthetic queue configurations and three worked examples agreed on order and counts. New priority can put new cards before minimum-only pulls."
    },
    {
+    "id": "DUE-TARGET-FALLBACK",
+    "title": "Trace the source of dynamic targets",
+    "action": "Compare single-card, batch and partial provider responses at fixed invented scores. Determine whether target fallback can change membership or first choice. Stop at external provider behavior or unknown generation.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Big"
+    ],
+    "models": [
+     "Session-aware Big (SM188)"
+    ],
+    "members": [
+     "DUE-TARGET-FALLBACK"
+    ],
+    "state": "waiting",
+    "priority": 74,
+    "effective": 74,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-BIG",
+     "DUE-PUBLISH"
+    ],
+    "level": 10,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-TARGET-FALLBACK",
+    "deliverables": [
+     "DUE-TARGET-FALLBACK"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-SIBLINGS",
     "title": "Resolve competing reviews of sibling cards",
     "action": "Compare shared notes across deck presets, flipped ascending ranks, new cards and interday learning against a hand-derived order and capped counts. Stop if gather order or bury flags remain unknown. No app execution.",
@@ -8001,6 +8139,40 @@
     "focus": "DUE-SIBLINGS",
     "deliverables": [
      "DUE-SIBLINGS"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "DUE-PIN",
+    "title": "Account for the shown card after refresh",
+    "action": "Compare ordinary rebuilds with preserving a shown review above target, an exempt repeat and a new card at a binding cap. Verify displayed ID, next choice, reserved slots and counts. Stop at ambiguous fallback or unavailable runtime ordering.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-PIN"
+    ],
+    "state": "waiting",
+    "priority": 75,
+    "effective": 75,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-PULLS",
+     "DUE-DEADLINES"
+    ],
+    "level": 11,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-PIN",
+    "deliverables": [
+     "DUE-PIN"
     ],
     "completed": 0
    }
@@ -8869,7 +9041,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:39",
+   "elapsed": "3:45",
    "progress": null,
    "eta": "~07:11"
   }
