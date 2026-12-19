@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Separate schedule eligibility from observed timing (D-1219-08)](DECISIONS-full.md#d-1219-08---separate-schedule-eligibility-from-observed-timing-agent). Prepare matched endpoints, delayed count invalidation checks and wide Tiny result collection on CPU only. Scoring stays on hold.
+
 - **Agent** - [Preserve evidence before aggregation (D-1219-07)](DECISIONS-full.md#d-1219-07---preserve-evidence-before-aggregation-agent). Prepare query-level grade evidence, trace development eligibility and prepare long Tiny parity checks on CPU. No scoring or device admission.
 
 - **Agent** - [Trace queue refresh differences (D-1219-06)](DECISIONS-full.md#d-1219-06---trace-queue-refresh-differences-agent). Keep explicit feature masks. Prepare diagnostics for query packing, delayed refreshes and non-session clocks on invented inputs.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T20:57:35+01:00",
- "updated": "2026-12-19 20:57",
- "material": "8106fcb96ede511b",
+ "generated_at": "2026-12-19T21:00:31+01:00",
+ "updated": "2026-12-19 21:00",
+ "material": "4a73ad870e730749",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1462,13 +1462,14 @@
     "effective": 23,
     "level": 2,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build a reusable writer for ordered Instant keys, masks, grades and per-query losses before reduction. Reconstruct pooled costs on invented logits across chunks. Reject duplicates, missing rows and inconsistent denominators. No real data or scoring.",
     "ref": "SESSION-EXPORT",
     "path_minutes": 60,
     "assigned_at": "2026-12-19T19:55:19+00:00",
+    "ended_at": "2026-12-19T19:57:42+00:00",
     "milestone": "SESSION-EXPORT"
    },
    {
@@ -1629,13 +1630,14 @@
     "effective": 24,
     "level": 3,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace the authorized public development cohort from protocol and source. Test deterministic membership and ordering on invented records. Document the permitted rule or the missing authorization. Never substitute an evaluation pool or read real results.",
     "ref": "SESSION-ROSTER",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T19:57:42+00:00",
+    "ended_at": "2026-12-19T19:58:28+00:00",
     "milestone": "SESSION-ROSTER"
    },
    {
@@ -2564,13 +2566,13 @@
     "effective": 25,
     "level": 10,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Prepare a separate harness for all 30 long shapes. Exercise dry runs and corrupted outputs on CPU. Bound memory per case and require bitwise forward, carried state and full sequence gradient checks. No GPU execution, timing or repeat of the earlier fixtures.",
     "ref": "W03-HARNESS",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-19T19:58:28+00:00",
     "milestone": "W03-HARNESS"
    },
    {
@@ -4661,7 +4663,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T19:50:04+00:00",
-    "ended_at": "2026-12-19T19:55:19+00:00"
+    "ended_at": "2026-12-19T19:55:19+00:00",
+    "outcome": "All 24 columns agreed at 26 answer and 20 opening probes. Two overlapping show times were excluded."
    },
    {
     "id": "SESSION-EXPORT",
@@ -4679,10 +4682,10 @@
     "members": [
      "SESSION-EXPORT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 23,
     "effective": 23,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-SELECTOR"
     ],
@@ -4693,8 +4696,10 @@
     "deliverables": [
      "SESSION-EXPORT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T19:55:19+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:55:19+00:00",
+    "ended_at": "2026-12-19T19:57:42+00:00",
+    "outcome": "Six chunk boundaries gave identical bytes. Reconstructed both losses and rejected 16 malformed inputs or denominators."
    },
    {
     "id": "SM230-HEAD",
@@ -4918,11 +4923,10 @@
     "members": [
      "SESSION-ROSTER"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 24,
     "effective": 24,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-SCOPE"
     ],
@@ -4933,7 +4937,10 @@
     "deliverables": [
      "SESSION-ROSTER"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:57:42+00:00",
+    "ended_at": "2026-12-19T19:58:28+00:00",
+    "outcome": "Historical ordering reproduced on invented inputs. No authenticated roster bound to the six arms. Scoring remains on hold."
    },
    {
     "id": "SESSION-ENDPOINTS",
@@ -5361,11 +5368,10 @@
     "members": [
      "W03-HARNESS"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 25,
     "effective": 25,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W03-PARITY"
     ],
@@ -5376,7 +5382,8 @@
     "deliverables": [
      "W03-HARNESS"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T19:58:28+00:00"
    },
    {
     "id": "DUE-ASYNC",
@@ -5459,7 +5466,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 5,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -6311,7 +6318,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "1:00",
+   "elapsed": "1:03",
    "progress": null,
    "eta": "~07:11"
   }
@@ -11695,6 +11702,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-CLOCK",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T20:53:24+01:00",
+   "gpu_minutes": 0,
+   "name": "Non-session clocks (SESSION-CLOCK)",
+   "eval": "Nine invented prefixes, 26 known-card boundary probes and 20 opening probes",
+   "takeaway": "Moving the inferred show time changed elapsed inputs even outside the six session features.",
+   "detail": {
+    "verdict": "Use the last completed answer and its day for scheduling. Keep show-time diagnostics separate.",
+    "notes": [
+     "All 24 columns matched their scalar checks. Four ties showed no change. Both day rollovers also changed day features and counters.",
+     "Two shows overlapped the preceding answer. These endpoints were excluded. No model or real histories were scored."
+    ]
+   }
+  },
   {
    "id": "CADENCE-PACK",
    "track": "scheduling",

@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-08 - Separate schedule eligibility from observed timing (Agent)
+
+The [clock check](../session-clock/HANDOFF.md) found two overlapping show times and confirmed that duration can affect elapsed inputs through the inferred show. When only two independent CPU milestones remained, the fresh ranking selected three preparations under D-1219-02. Each costs zero GPU minutes.
+
+1. Matched scheduling eligibility (SESSION-ENDPOINTS). Freeze the candidate pool at the last answer. Use invented events to separate identifiable shows, new cards, overlaps and deletions. Require the same inclusion rule for every arm.
+2. Stale count invalidation (DUE-INVALIDATION). Trace the actual build 126 source paths for undo, repeated card IDs and deck changes. The [event model](../cadence-pack/HANDOFF.md) assumed token changes. Stop where runtime behavior is unknown.
+3. Wide Tiny result collection (W02-HARNESS). Training speed accounted for less than 1% of the four-week mix. Check that distinct routes exist before preparing a CPU-only comparison of four output and gradient fields. Retire this step if equivalent evidence exists.
+
+Keep the six session training arms and budgets unchanged. The [roster review](../session-selector/COMPARISONS.md) found no authenticated cohort bound to these arms. Hold evaluation pending the roster, format, calibration, evidence and scoring gates. No new data access, device experiment, app change or release. Drop a preparation if superseded or its prerequisite fails.
+
 ### D-1219-07 - Preserve evidence before aggregation (Agent)
 
 The [Instant label trace](../session-selector/HANDOFF.md) matched the whole history and two samples. Its benchmark intersection had a different denominator from the grade selector. Following the CPU reserve warning, the independent ranking selected three deliverables, each at zero GPU minutes.

@@ -39,6 +39,16 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
+## CPU priorities after the clock check
+
+The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-08---separate-schedule-eligibility-from-observed-timing-agent) keeps three independent preparations ready, all at zero GPU minutes.
+
+1. Match scheduling and live eligibility (SESSION-ENDPOINTS). Decide which outcomes are comparable without using a future show to define the earlier card pool.
+2. Trace stale display invalidation (DUE-INVALIDATION). Determine whether source paths advance the relevant tokens after undo and deck changes.
+3. Prepare wide Tiny result checks (W02-HARNESS). Require independent routes and complete output and gradient coverage before any future timing proposal.
+
+The [query writer](session-selector/HANDOFF.md) reconstructed pooled grade costs on invented logits. The [development roster](session-selector/COMPARISONS.md) remains unbound. The [long Tiny dry run](w03-parity/HANDOFF.md) checks the comparator only.
+
 ## Evidence checks before scoring
 
 The [synthetic reload check](session-mask/HANDOFF.md) confirmed that strict weight loading can succeed with the wrong mask. All six bare presets retained only column 22 in their mask. Explicit architecture dictionaries restored the intended columns at the encoder input. No deployed model or historical score was tested.
