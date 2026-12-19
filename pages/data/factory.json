@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T21:38:46+01:00",
- "updated": "2026-12-19 21:38",
- "material": "e6e47c3598a4dcd8",
+ "generated_at": "2026-12-19T21:44:34+01:00",
+ "updated": "2026-12-19 21:44",
+ "material": "fa8dc0f3e1ab724c",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -594,6 +594,24 @@
     "assigned_at": "2026-12-19T19:01:32+00:00",
     "ended_at": "2026-12-19T19:03:26+00:00",
     "milestone": "SESSION-CAL"
+   },
+   {
+    "id": "SM237-PORT",
+    "title": "Review combined Big trainer sources",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 44,
+    "effective": 44,
+    "level": 0,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare the locally pinned layer order and carry patches together as text. Document compatible sources or conflicts in trainer, heads, reset, shifts and penalty coverage. No patch application to a checkout, execution, external reply or approval change.",
+    "ref": "SM237-PORT",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SM237-PORT"
    },
    {
     "id": "SM232-TRAIN",
@@ -1694,13 +1712,14 @@
     "effective": 38,
     "level": 3,
     "minutes": 35,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Exercise historical loader and hook configuration with invented slots and kernel stubs. Verify quantizers, writes 15 and 16, skips, shifts and reset between arms. Reject bypass, residual configuration and missing slots. Stop before any device or trained weight dependency.",
     "ref": "SESSION-SLOTS",
     "path_minutes": 35,
     "assigned_at": "2026-12-19T20:36:45+00:00",
+    "ended_at": "2026-12-19T20:41:54+00:00",
     "milestone": "SESSION-SLOTS"
    },
    {
@@ -1962,6 +1981,26 @@
     "milestone": "SESSION-ORDER"
    },
    {
+    "id": "SESSION-SPLIT",
+    "title": "Verify development split provenance",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ROSTER"
+    ],
+    "priority": 42,
+    "effective": 42,
+    "level": 4,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Build a synthetic eligibility verifier from pinned public selector sources. Require independently supplied digests, approved subset, training disjointness and protected exclusions. Reject missing attestations. Never open tier files or actual identities.",
+    "ref": "SESSION-SPLIT",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "SESSION-SPLIT"
+   },
+   {
     "id": "SESSION-COST",
     "title": "Preserve original grade reductions",
     "lane": "CPU",
@@ -1995,13 +2034,13 @@
     "effective": 39,
     "level": 4,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Join synthetic live and boundary probabilities against an independent manifest. Separate grade and benchmark counts. Account for overlap, new cards and substituted metadata. Reject changed keys, endpoints, labels and denominators. No historical totals or scoring.",
     "ref": "SESSION-JOIN",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T20:41:54+00:00",
     "milestone": "SESSION-JOIN"
    },
    {
@@ -3027,6 +3066,26 @@
     "milestone": "W01"
    },
    {
+    "id": "W03-START",
+    "title": "Determine required initial-state gradients",
+    "lane": "CPU",
+    "needs": [
+     "W03-ROUTE"
+    ],
+    "priority": 43,
+    "effective": 43,
+    "level": 12,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace the approved Tiny architecture and block options from source. If detached, document six-gradient sufficiency and stop. Only if learned, add invented mixed-row gradient comparisons. No kernels, device use or training.",
+    "ref": "W03-START",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "W03-START"
+   },
+   {
     "id": "HEAD-DESIGN",
     "title": "Decide whether a scheduling head is testable",
     "lane": "CPU",
@@ -3250,7 +3309,7 @@
   "reviews": [
    {
     "kind": "possible-superficial-milestone",
-    "id": "SESSION-SLOTS",
+    "id": "SESSION-SPLIT",
     "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
    }
   ],
@@ -4026,6 +4085,36 @@
     "assigned_at": "2026-12-19T19:01:32+00:00",
     "ended_at": "2026-12-19T19:03:26+00:00",
     "outcome": "Synthetic live and previous-answer calibration checks rejected 14 incompatible comparisons. The full-pass live tolerance is still open."
+   },
+   {
+    "id": "SM237-PORT",
+    "title": "Review combined Big trainer sources",
+    "action": "Compare the locally pinned layer order and carry patches together as text. Document compatible sources or conflicts in trainer, heads, reset, shifts and penalty coverage. No patch application to a checkout, execution, external reply or approval change.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Big"
+    ],
+    "models": [
+     "Big carry control (SM237-OFF)",
+     "Big carry penalty (SM237-ON)"
+    ],
+    "members": [
+     "SM237-PORT"
+    ],
+    "state": "waiting",
+    "priority": 44,
+    "effective": 44,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM237-PORT",
+    "deliverables": [
+     "SM237-PORT"
+    ],
+    "completed": 0
    },
    {
     "id": "SM232",
@@ -5298,10 +5387,10 @@
     "members": [
      "SESSION-SLOTS"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 38,
     "effective": 38,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-CODEC",
      "SESSION-MASK"
@@ -5313,8 +5402,10 @@
     "deliverables": [
      "SESSION-SLOTS"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T20:36:45+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:36:45+00:00",
+    "ended_at": "2026-12-19T20:41:54+00:00",
+    "outcome": "Both synthetic slots routed six-bit and eight-bit factors, switched ranks at write 16 and reset between arms. Six faults rejected. No numerical parity claim."
    },
    {
     "id": "SESSION-ENDPOINTS",
@@ -5701,6 +5792,39 @@
     "completed": 0
    },
    {
+    "id": "SESSION-SPLIT",
+    "title": "Verify development split provenance",
+    "action": "Build a synthetic eligibility verifier from pinned public selector sources. Require independently supplied digests, approved subset, training disjointness and protected exclusions. Reject missing attestations. Never open tier files or actual identities.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-SPLIT"
+    ],
+    "state": "waiting",
+    "priority": 42,
+    "effective": 42,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ROSTER"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-SPLIT",
+    "deliverables": [
+     "SESSION-SPLIT"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-COST",
     "title": "Preserve original grade reductions",
     "action": "Serialize precomputed FP32 per-query losses and original per-history reduction totals. Verify pooled costs on invented masked, unequal histories and clamp edges. Reject changed labels, missing contributions and altered reductions. No scoring.",
@@ -5751,11 +5875,10 @@
     "members": [
      "SESSION-JOIN"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 39,
     "effective": 39,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-UNPACK",
      "SESSION-RECALL",
@@ -5768,7 +5891,8 @@
     "deliverables": [
      "SESSION-JOIN"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T20:41:54+00:00"
    },
    {
     "id": "DUE-200",
@@ -6180,6 +6304,37 @@
     "assigned_at": "2026-12-19T20:10:47+00:00",
     "ended_at": "2026-12-19T20:11:49+00:00",
     "outcome": "Build 126 parent minimum can yield one available review while each of two children also shows one. Source examples only."
+   },
+   {
+    "id": "W03-START",
+    "title": "Determine required initial-state gradients",
+    "action": "Trace the approved Tiny architecture and block options from source. If detached, document six-gradient sufficiency and stop. Only if learned, add invented mixed-row gradient comparisons. No kernels, device use or training.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W03-START"
+    ],
+    "state": "waiting",
+    "priority": 43,
+    "effective": 43,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W03-ROUTE"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W03-START",
+    "deliverables": [
+     "W03-START"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -6194,7 +6349,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 5,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -7046,7 +7201,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "1:41",
+   "elapsed": "1:47",
    "progress": null,
    "eta": "~07:11"
   }
@@ -12430,6 +12585,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-SLOTS",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T21:39:57+01:00",
+   "gpu_minutes": 0,
+   "name": "Card and note formats (SESSION-SLOTS)",
+   "eval": "Two synthetic slots per format, 17 writes and two skips each",
+   "takeaway": "Both formats switched from rank two to four at write 16. Card and note hooks cleared between formats.",
+   "detail": {
+    "verdict": "The historical eager dispatch handled both configurations on invented streams.",
+    "notes": [
+     "All six injected faults were rejected. The numerical kernels were replaced by stubs.",
+     "No model predictions, precision selection or scoring approval."
+    ]
+   }
+  },
   {
    "id": "SESSION-COST",
    "track": "accuracy",
