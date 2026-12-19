@@ -43,10 +43,10 @@ The Small control without session inputs (SM238-NONE, 002750-sm238) started auto
 
 The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-14---verify-split-and-trainer-prerequisites-agent) retains the following preparations, each at zero GPU minutes.
 
-1. Assemble paired evidence (SESSION-JOIN). Bind original labels, raw recall and endpoint exclusions to one synthetic manifest.
-2. Preserve roster order (SESSION-ORDER). Prove paired samples map to the intended histories in every cell.
-3. Compare paired grade limits (SESSION-GRADE). Verify strict thresholds using distinct synthetic control and candidate packets.
-4. Verify development split provenance (SESSION-SPLIT). Require independent attestations and use invented metadata only.
+1. Compare paired grade limits (SESSION-GRADE). Verify strict thresholds using distinct synthetic control and candidate packets.
+2. Verify development split provenance (SESSION-SPLIT). Require independent attestations and use invented metadata only.
+
+[Paired evidence](session-selector/HANDOFF.md) matched the independent manifest, preserving separate counts for all labels, benchmark coverage and known-card pairs. The [roster mapping](session-selector/COMPARISONS.md) kept the original IDs aligned across paired draws. Both results used fabricated histories.
 
 The independent [Tiny gradient review](w03-parity/HANDOFF.md) checks which initial-state gradients the comparator needs. The [Big trainer review](PR8_BIG.md) is limited to comparing the combined sources as text. Both keep the existing execution gates. The [card and note routing check](session-selector/HANDOFF.md) verified format selection with stubs. Numerical parity is still open.
 

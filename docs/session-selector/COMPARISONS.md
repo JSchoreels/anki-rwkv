@@ -67,3 +67,7 @@ The [separate FP32 stream](../../scripts/session_recall.py) binds the Again prob
 The [synthetic reference](../../scripts/check_session_contrasts.py) computes empirical inverse-CDF ranks from exact decimal tail probabilities. For 2,000 draws and 97.5% coverage the one-based ranks are 25 and 1,975. Floating-point subtraction previously gave a lower rank of 26. At 95% they are 50 and 1,950. An upper limit equal to zero still fails the primary gate.
 
 The test used seven invented histories of unequal lengths. With the same supplied seed and draw count, both sizes recovered the independent integer-sum reference. Identical cell pairs preserved a zero interaction. The seed and draw count are fixture inputs only. No historical measured result was recomputed.
+
+## Roster positions (SESSION-ORDER)
+
+The [roster mapping](../../scripts/session_order.py) assigns each original history ID its manifest position before passing rows to the sorted-key loss and AUC helpers. Keep the inverse mapping for reporting. Never sort original IDs to force a match. The [synthetic test](../../scripts/check_session_order.py) preserved the order 9, 3, 4 in all four cells and reproduced independently drawn original IDs for 2,000 samples. Both AUC endpoints reported the single-class exclusion against its original identity. Twelve incompatible inputs were rejected. Real membership and resampling choices remain open.

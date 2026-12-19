@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T21:50:31+01:00",
- "updated": "2026-12-19 21:50",
- "material": "b53a5e3165dd7eb7",
+ "generated_at": "2026-12-19T21:51:02+01:00",
+ "updated": "2026-12-19 21:51",
+ "material": "1e00fe38d705b896",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -5792,7 +5792,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:48:16+00:00",
-    "ended_at": "2026-12-19T20:48:55+00:00"
+    "ended_at": "2026-12-19T20:48:55+00:00",
+    "outcome": "Restored history IDs from manifest ordinals across four cells and 2,000 draws. Both AUC endpoints identified the original exclusions."
    },
    {
     "id": "SESSION-SPLIT",
@@ -5896,7 +5897,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:41:54+00:00",
-    "ended_at": "2026-12-19T20:48:16+00:00"
+    "ended_at": "2026-12-19T20:48:16+00:00",
+    "outcome": "Verified 21,188 synthetic pairs and 26 rejected faults. Grade and benchmark counts remained separate."
    },
    {
     "id": "DUE-200",
@@ -12589,6 +12591,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-JOIN",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T21:45:53+01:00",
+   "gpu_minutes": 0,
+   "name": "Paired recall evidence (SESSION-JOIN)",
+   "eval": "33,313 invented events across three unequal histories",
+   "takeaway": "Kept 30,287 grade labels, 27,258 benchmark matches and 21,188 paired observations distinct. All 26 corruptions were rejected.",
+   "detail": {
+    "verdict": "The joined stream matched independently reconstructed bytes through event 32,769.",
+    "notes": [
+     "18,162 pairs retained original metadata. Substitutions remained flagged.",
+     "Synthetic identity and coverage checks only. No inference or model comparison."
+    ]
+   }
+  },
   {
    "id": "SESSION-SLOTS",
    "track": "accuracy",
