@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T00:39:11+01:00",
- "updated": "2026-12-20 00:39",
- "material": "d76734ed23973119",
+ "generated_at": "2026-12-20T00:45:43+01:00",
+ "updated": "2026-12-20 00:45",
+ "material": "b50add27c7b3f4aa",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1481,13 +1481,13 @@
     "effective": 87,
     "level": 2,
     "minutes": 40,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Use inert records and the pinned review schedule to compare effective Muon and AdamW rates and decay across restoration with uninterrupted scheduling. Reject changed scale, decay or offset. Stop on missing settings. No optimizer steps.",
     "ref": "SESSION-MUON-RATE",
-    "wait_for": "lane",
     "path_minutes": 40,
+    "assigned_at": "2026-12-19T23:41:30+00:00",
     "milestone": "SESSION-MUON-RATE"
    },
    {
@@ -3151,13 +3151,14 @@
     "effective": 86,
     "level": 8,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace the trainer from exact 64-bit entity keys to carry slots across strided chunks for two invented users with shared numeric IDs. Test a chunk with no occurrence followed by reuse. Stop on lost user scope or ambiguous ownership. No model or checkpoint access.",
     "ref": "SESSION-CARRY-KEY",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T23:36:39+00:00",
+    "ended_at": "2026-12-19T23:41:30+00:00",
     "milestone": "SESSION-CARRY-KEY"
    },
    {
@@ -6066,11 +6067,10 @@
     "members": [
      "SESSION-MUON-RATE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 87,
     "effective": 87,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-RECEIPT"
     ],
@@ -6081,7 +6081,8 @@
     "deliverables": [
      "SESSION-MUON-RATE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T23:41:30+00:00"
    },
    {
     "id": "SESSION-PASS-COST",
@@ -8484,10 +8485,10 @@
     "members": [
      "SESSION-CARRY-KEY"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 86,
     "effective": 86,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-ID-BATCH"
     ],
@@ -8498,8 +8499,9 @@
     "deliverables": [
      "SESSION-CARRY-KEY"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T23:36:39+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T23:36:39+00:00",
+    "ended_at": "2026-12-19T23:41:30+00:00"
    },
    {
     "id": "DUE-CAPACITY",
@@ -9047,7 +9049,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -9899,7 +9901,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "4:41",
+   "elapsed": "4:48",
    "progress": null,
    "eta": "~07:11"
   }
