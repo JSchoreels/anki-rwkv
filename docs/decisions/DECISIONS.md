@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Trace restored predictions and rollback capacity (D-1219-24)](DECISIONS-full.md#d-1219-24---trace-restored-predictions-and-rollback-capacity-agent). Check card-only lookups and batch size limits in build 126.
 - **Agent** - [Check answer clocks and queue coverage (D-1219-23)](DECISIONS-full.md#d-1219-23---check-answer-clocks-and-queue-coverage-agent). Verify the scheduling clock and partial refresh path, then check cache separation, minimum selections, state costs and publication.
 
 - **Agent** - [Trace queue deadlines and undo storage (D-1219-22)](DECISIONS-full.md#d-1219-22---trace-queue-deadlines-and-undo-storage-agent). Use build 126 source to check timer behavior and bound Small fallback storage.

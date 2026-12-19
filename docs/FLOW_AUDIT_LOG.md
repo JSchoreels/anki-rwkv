@@ -1640,3 +1640,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (f58083f8, ticket in queue.log) · 6 pushed: ok (main even, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Synthetic check matched the handoff’s four histories, 14 live and 10 boundary rows, 1,073,741,824 wide pairs and 21 faults. Receipt SHA256 matched the operator handoff.
+
+## 2026-12-19 23:15 Brussels — Publish paired rankings and build 126 scheduling checks (002806-factory-rank-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator’s 23:12 scan found zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released without running a command. Paired ranking results, queue coverage and synthetic checks (ec50da67) matched scope and passed whitespace checks.
+
+## 2026-12-19 23:22 Brussels — Live prediction cache isolation (002807-duecache)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (ec50da67, ticket in queue.log) · 6 pushed: ok (main even, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Receipt and both source hashes matched. Synthetic shared-cache collision reproduced. Isolated roles passed 120,960 cases, including 60,480 stale rejections, 60,480 accepted delayed writes and 80,640 restored reads. Native behavior remains untested.

@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-24 - Trace restored predictions and rollback capacity (Agent)
+
+After [cache isolation](../cadence-pack/HANDOFF.md) passed the synthetic checks, assigning minimum-pull identity left two independent CPU preparations. A fresh review under D-1219-02 selected two more source checks. Both use pinned public build 126 and zero GPU minutes.
+
+1. Restored review prediction (DUE-RESTORE-ROLE, 45 CPU minutes). Trace card-only restoration through display and answer logging. Specify which prediction roles must be isolated. Stop at unknown callback order or missing timestamp provenance.
+2. Rollback batch capacity (STATE-BATCH-BOUND, 35 CPU minutes). Trace selection and chunking through batch creation. Bound the number of frames by operation or retain a symbolic cost if a path has no fixed cap.
+
+These checks cannot establish runtime behavior or peak memory. Existing scheduling, accuracy and training gates remain unchanged.
+
 ### D-1219-23 - Check answer clocks and queue coverage (Agent)
 
 The [displayed counts and timer review](../cadence-pack/HANDOFF.md) found that a count can hide replacements and a queue rebuild can reuse scores. Fresh review under the existing reserve decision prioritized the last answer clock (DUE-ANCHOR-CLOCK, 45 CPU minutes) and partial queue coverage (DUE-PARTIAL, 35). The two source traces establish that ordinary input reuse and rotating candidate refresh alone cannot guarantee one common anchor. Neither demonstrates a stale prediction in use.

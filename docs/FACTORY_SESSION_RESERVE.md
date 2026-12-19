@@ -39,14 +39,15 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after tracing queue refresh
+## CPU priorities after checking prediction caches
 
-The [December 19 review](decisions/DECISIONS-full.md#d-1219-23---check-answer-clocks-and-queue-coverage-agent) keeps training unchanged. Each preparation uses invented inputs or pinned public source and zero GPU minutes.
+The [December 19 review](decisions/DECISIONS-full.md#d-1219-24---trace-restored-predictions-and-rollback-capacity-agent) adds two build 126 source checks after the pending scheduling work. All five use public source or invented examples and zero GPU minutes.
 
-1. Live prediction cache isolation (DUE-CACHE). Check same-card undo, untimed inputs and late results across prediction roles.
-2. Minimum-pull identity (DUE-PULLS). Check the first selected card and counts under spacing and deck limits.
-3. Small serialized state bytes (STATE-MODULE-BYTES). Bound the payload per touched snapshot where possible.
-4. Atomic queue publication (DUE-PUBLISH). Compare all scores and targets against a single answer and generation.
+1. Minimum-pull identity (DUE-PULLS). Check the first selected card and counts under spacing and deck limits.
+2. Small serialized state bytes (STATE-MODULE-BYTES). Bound the payload per touched snapshot where possible.
+3. Atomic queue publication (DUE-PUBLISH). Compare all scores and targets against a single answer and generation.
+4. Restored review prediction (DUE-RESTORE-ROLE). Check whether a card-only lookup can change the prediction displayed or logged after undo.
+5. Rollback batch capacity (STATE-BATCH-BOUND). Identify the frame limit for each operation or show why the storage estimate must remain symbolic.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

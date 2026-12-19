@@ -65,6 +65,8 @@ def select(scope, eligible):
 
 
 def check():
+    if not __debug__:
+        raise RuntimeError("Capacity comparisons require assertions")
     base = Scope("deck", (1, 2, 3), 3, minimum=2, fresh=(4, 5))
     for priority in (False, True):
         s = replace(base, new_first=priority)
@@ -108,5 +110,4 @@ def check():
 
 
 if __name__ == "__main__":
-    assert __debug__
     print(check())
