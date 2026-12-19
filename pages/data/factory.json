@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T22:46:25+01:00",
- "updated": "2026-12-19 22:46",
- "material": "9be7e2b24bae0232",
+ "generated_at": "2026-12-19T22:52:42+01:00",
+ "updated": "2026-12-19 22:52",
+ "material": "16816dd305875deb",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2300,13 +2300,13 @@
     "effective": 56,
     "level": 5,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Read four independently pinned synthetic Small cells one history at a time. Verify roles, coverage, clocks and keys before computing paired losses, interaction and shared draws. Match the arithmetic oracle. Reject role swaps or missing histories. No grade merge, scoring or verdict.",
     "ref": "SESSION-FACTORIAL",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-19T21:50:51+00:00",
     "milestone": "SESSION-FACTORIAL"
    },
    {
@@ -3561,13 +3561,14 @@
     "effective": 55,
     "level": 16,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Reduce paired invented time series with fixed prefix rosters. Separate membership, rank, eligibility timers and session resets at 82%, 80% and 85%. Check reversals, reopenings and common top ranks with empty or short pools. Stop on unmatched clocks, keys or suffix changes. No real data or policy change.",
     "ref": "SESSION-POOL",
     "path_minutes": 60,
     "assigned_at": "2026-12-19T21:44:04+00:00",
+    "ended_at": "2026-12-19T21:50:51+00:00",
     "milestone": "SESSION-POOL"
    },
    {
@@ -6548,11 +6549,10 @@
     "members": [
      "SESSION-FACTORIAL"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 56,
     "effective": 56,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-ORDER",
      "SESSION-JOIN",
@@ -6565,7 +6565,8 @@
     "deliverables": [
      "SESSION-FACTORIAL"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T21:50:51+00:00"
    },
    {
     "id": "DUE-GUARDS",
@@ -6791,10 +6792,10 @@
     "members": [
      "SESSION-POOL"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 55,
     "effective": 55,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-RANK",
      "SESSION-PREFIX",
@@ -6807,8 +6808,9 @@
     "deliverables": [
      "SESSION-POOL"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T21:44:04+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T21:44:04+00:00",
+    "ended_at": "2026-12-19T21:50:51+00:00"
    },
    {
     "id": "W03-ROUTE",
@@ -7167,9 +7169,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -8019,7 +8021,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "2:48",
+   "elapsed": "2:55",
    "progress": null,
    "eta": "~07:11"
   }
