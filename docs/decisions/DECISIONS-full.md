@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-21 - Check paired ranks and displayed counts (Agent)
+
+After the [idle comparison](../session-selector/HANDOFF.md) the four-cell collector started preparation, leaving two independent CPU tasks. Fresh review found that the current report still uses exhaustive event pairs and that eligible membership alone cannot give a displayed count under deck limits. Keep prior metadata and restored identities ahead of both new checks.
+
+1. Stream paired recall rankings (SESSION-RANK-STREAM). Allow 60 minutes for preparation. Reduce synthetic history and control evidence in roster order at both clocks. Match exhaustive examples and reject missing pairs or undefined aggregate AUC.
+2. Project displayed review counts (DUE-CAPACITY). Allow 45 minutes for preparation. Hold deck scope fixed across invented eligibility changes. Match the build 126 source examples or stop on ambiguity.
+
+Both are independent, with zero GPU minutes. No execution of the app, model scoring, new training, speed budget or policy change. Remove the unstarted entries from the [registry](../../scripts/factory_programs.json) to reverse. Preserve any completed evidence.
+
 ### D-1219-20 - Check prior metadata and restored identities (Agent)
 
 The [metadata trace](../session-selector/HANDOFF.md) established that an export-only change can alter two earlier replacements in a constructed history. It cannot establish the prevalence or impact in observed histories. Fresh review keeps batched identities, idle comparisons and four-cell collection first. Four-week GPU shares remain 79.8% accuracy, 14.5% size, 0.7% speed and 5.0% delivery. No new size evidence or transferable speed allowance changes the training queue.

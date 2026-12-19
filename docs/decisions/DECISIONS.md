@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Check paired ranks and displayed counts (D-1219-21)](DECISIONS-full.md#d-1219-21---check-paired-ranks-and-displayed-counts-agent). Add two synthetic checks for paired discrimination and deck limits while the Small control trains.
+
 - **Agent** - [Check prior metadata and restored identities (D-1219-20)](DECISIONS-full.md#d-1219-20---check-prior-metadata-and-restored-identities-agent). Track unsafe updates through a synthetic prefix and verify identity replay after restore and undo.
 
 - **Agent** - [Prepare idle queue and four-cell reports (D-1219-19)](DECISIONS-full.md#d-1219-19---prepare-idle-queue-and-four-cell-reports-agent). Preserve the failed cost check. Prepare independent synthetic comparisons of idle scheduling and live recall.

@@ -167,3 +167,13 @@ Five minutes reserved, one numerical thread and 275-second worker limit. Stop on
 ### Batched entity outcome (SESSION-ID-BATCH)
 
 Batched entity codes (002795-sessionidbatch) matched all 68 identity and day features byte for byte across 24 comparisons covering 168 probe rows. The first five probes stayed fixed through both prefix extensions. All 23 invalid inputs were rejected. This confirms synthetic lookup parity for supplied identities. It cannot establish when those identities were known, or how the model would score them. No timing comparison. Preserve receipt `816f6774c161be0b983b40d9aafb1d7cbab1580a980b50dab39facb56698010b`.
+
+### Paired idle scheduling outcome (SESSION-POOL)
+
+The synthetic check (002797-sessionpool) passed. At 82% the count stayed at 12 after 200 ms, yet one card replaced another. The first eligible card changed while the first among common cards stayed the same. Two crossings reversed by 500 ms. Separate fixtures reopened at five seconds from score changes and at 90 seconds from a timer. The reset appeared at 30 minutes. All 12 incompatible inputs were rejected. This verifies reporting on invented inputs only. Preserve receipt `6cc61dd6722f13ec0724e6925b576bdcaba4cd7c2bd7c2c1f8eab25d2cc5032e`.
+
+### Four-cell Small recall collector (SESSION-FACTORIAL)
+
+Run the [synthetic check](../../scripts/check_session_factorial.py) once under cpu-heavy. The [collector](../../scripts/session_factorial.py) receives the three source histories in roster order 91, 3, 56. Check each ordered mask and separately pinned control, history, gap and combined packet. Require every labeled live Instant query, including those outside the benchmark. Reduce only the intersection, with 7, 12 and 22,471 reviews respectively. Match four equal-history means and six contrasts against the full ordinal reference including 2,000 joint draws with seed 41. Check 97.5% for history and 95% for secondary contrasts. These are fixture settings only. Reject 23 corruptions. Packet digests detect changes after pinning. They cannot establish original model identity.
+
+One CPU thread, five minutes reserved, 275-second worker limit. Stop on pause, discrepancy, missed fault, timeout or source change. No retry. Preserve private session-factorial queue.log and passed.json or STOP. Confirm terminal history and release via `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`, then compare the receipt with the source pins and counts above. No training, grade merge, model scoring, real roster or verdict.
