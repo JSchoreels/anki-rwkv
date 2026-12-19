@@ -374,7 +374,9 @@ def planned_ends(plan, graph, stamp):
 
 
 def build(previous):
-    curated = json.loads(CURATED.read_text(encoding="utf-8"))
+    # A concurrent edit during queue inspection must invalidate the next snapshot.
+    curated_bytes = CURATED.read_bytes()
+    curated = json.loads(curated_bytes.decode("utf-8"))
     for r in curated.get("results", []):  # factory.html maps detail.notes and table rows; a string there broke the page on 11-16
         det = r.get("detail")
         if isinstance(det, dict) and not isinstance(det.get("notes", []), list):
@@ -444,7 +446,7 @@ def build(previous):
         "finished": [(t["ticket"], t["exit"]) for t in finished[-RECENT:]],
         "plan": [(p.get("what"), p.get("state"), p.get("exit"), p.get("started_at"), p.get("ended_at")) for p in plan],
         "labels": [r["label"] for r in results if r.get("label")],
-        "curated": hashlib.sha256(CURATED.read_bytes()).hexdigest(),
+        "curated": hashlib.sha256(curated_bytes).hexdigest(),
     }
     material = hashlib.sha256(json.dumps(material_src, sort_keys=True).encode()).hexdigest()[:16]
 

@@ -1521,3 +1521,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (committed protocol and ticket in queue log) · 6 pushed: ok (main even with origin, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy held and released)
 - The exact-zero assertion at scripts/check_session_link.py line 80 relied on underflow for a −90 logit. STOP preserved, no passed.json, no retry. Fault injection and pooling remain unverified.
+
+## 2026-12-19 22:29 Brussels — Calibration evidence and paired rank preparation (002789-factory-strata-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator’s 22:26 scan found zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. Cost check stop, synthetic calibration and paired rank preparation (31eecb01) matched scope and passed whitespace checks.
