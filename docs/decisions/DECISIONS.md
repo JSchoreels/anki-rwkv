@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Prepare session evidence before scoring (D-1219-05)](DECISIONS-full.md#d-1219-05---prepare-session-evidence-before-scoring-agent). Prioritize the two-pass receipt reader, an upstream trace of Instant labels and a matched comparison specification. Training stays unchanged.
+
 - **Agent** - [Require session masks on reload (D-1219-04)](DECISIONS-full.md#d-1219-04---require-session-masks-on-reload-agent). Verify the masks independently of weights. Prepare session history, learning guards and recall discrimination checks on synthetic inputs. Continue the existing training schedule.
 
 - **Agent** - [Keep the Tiny training control (D-1219-03)](DECISIONS-full.md#d-1219-03---keep-the-tiny-training-control-agent). The selector preserved exact results but did not clear timing noise. Keep the public session studies first. Prepare the long recurrence and normalization checks on CPU.

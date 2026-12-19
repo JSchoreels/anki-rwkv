@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-05 - Prepare session evidence before scoring (Agent)
+
+The [synthetic session history check](../session-prefix/HANDOFF.md) passed. The CPU reserve dropped below three while the Small control was training. An independent review identified three deliverables, each using zero GPU minutes.
+
+1. Session receipts (SESSION-RECEIPT). The earlier reader expects the old arm IDs and preset strings. Build and test a separate reader for both passes and their optimizer continuity before interpreting exits.
+2. Instant label selection (SESSION-SELECTOR). Trace how the original review identity, grade and effective label mask survive preprocessing. The existing synthetic join starts downstream of this step.
+3. Matched comparisons (SESSION-SCOPE). Specify endpoints, controls and denominators before comparing losses. Distinguish reference and low-rank formats and record any unresolved calibration or precision requirement.
+
+Keep the six session arms, their budgets and the scheduling rollback unchanged. Use source and invented evidence only. Withdraw a task if existing evidence already covers it. No scoring or wider validation. The [mask reload check](../session-mask/HANDOFF.md) proceeds independently.
+
 ### D-1219-04 - Require session masks on reload (Agent)
 
 The [historical scoring command](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090/scripts/small_model_heldout.py) passes a preset name to the model builder. The [training export](https://github.com/JSchoreels/anki-rwkv/blob/5bacb65424d4a5b2c7995c5e2138ad1836fb797c/scripts/gpu_r01_training.py) saves a parameter dictionary. The six [session arms](../FACTORY_SESSION_RESERVE.md) need additional masked columns on both query and update. A successful strict weight load alone cannot demonstrate that. Require an authenticated architecture and evidence of the actual mask before scoring. A verified equivalent construction can replace the proposed adapter.
