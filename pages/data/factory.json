@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:16:00+01:00",
- "updated": "2026-12-19 23:16",
- "material": "7735741cd709ff03",
+ "generated_at": "2026-12-19T23:21:06+01:00",
+ "updated": "2026-12-19 23:21",
+ "material": "fd0b615d5b62cb42",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3554,6 +3554,26 @@
     "milestone": "DUE-POLICY"
    },
    {
+    "id": "STATE-MODULE-BYTES",
+    "title": "Bound Small serialized state bytes",
+    "lane": "CPU",
+    "needs": [
+     "STATE-UNDO-COST"
+    ],
+    "priority": 66,
+    "effective": 66,
+    "level": 14,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Use public Small dimensions and pinned F6 serialization to derive touched module payloads. Compare an invented byte writer at rank transitions and missing streams. Stop at unsupported packing or unknown dimensions. No resident memory claim.",
+    "ref": "STATE-MODULE-BYTES",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "STATE-MODULE-BYTES"
+   },
+   {
     "id": "DUE-GUARDS",
     "title": "Learning guard exceptions",
     "lane": "CPU",
@@ -3694,13 +3714,14 @@
     "effective": 62,
     "level": 17,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace the completed answer timestamp across cached, fresh, restored and undo paths in pinned build 126 source. Identify the first unavailable field or inconsistent time unit. Keep actual timers separate. Stop at an unverified clock or missing persisted identity.",
     "ref": "DUE-ANCHOR-CLOCK",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T22:15:48+00:00",
+    "ended_at": "2026-12-19T22:18:07+00:00",
     "milestone": "DUE-ANCHOR-CLOCK"
    },
    {
@@ -3715,14 +3736,36 @@
     "effective": 63,
     "level": 17,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace rotating probes, synchronous and asynchronous merge, exact order and rebuild triggers in build 126 source. Determine fixed-rank reach and whether a previous score can persist. Stop at unverified invalidation or coverage. No runtime claims.",
     "ref": "DUE-PARTIAL",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T22:18:07+00:00",
+    "ended_at": "2026-12-19T22:19:35+00:00",
     "milestone": "DUE-PARTIAL"
+   },
+   {
+    "id": "DUE-CACHE",
+    "title": "Isolate scheduling and live prediction caches",
+    "lane": "CPU",
+    "needs": [
+     "DUE-ASYNC",
+     "DUE-POLICY"
+    ],
+    "priority": 64,
+    "effective": 64,
+    "level": 17,
+    "minutes": 45,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Check separate prior, live and Curve values with identical synthetic keys, untimed queries, same-card undo and delayed writes. Determine when a third scorer needs a separate owner. Stop at a cross-read or missing routing evidence. No application execution.",
+    "ref": "DUE-CACHE",
+    "path_minutes": 45,
+    "assigned_at": "2026-12-19T22:19:35+00:00",
+    "milestone": "DUE-CACHE"
    },
    {
     "id": "DUE-CAPACITY",
@@ -3745,6 +3788,48 @@
     "assigned_at": "2026-12-19T22:11:42+00:00",
     "ended_at": "2026-12-19T22:13:27+00:00",
     "milestone": "DUE-CAPACITY"
+   },
+   {
+    "id": "DUE-PUBLISH",
+    "title": "Verify a common answer across queue updates",
+    "lane": "CPU",
+    "needs": [
+     "DUE-ANCHOR-CLOCK",
+     "DUE-PARTIAL"
+    ],
+    "priority": 67,
+    "effective": 67,
+    "level": 18,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare a complete invented rebuild with delayed and incomplete merges, rollback, same-clock branches and deadline reads. Verify score and target ownership by generation, eligible cards, ranks and first choice. Stop on stale coverage or missing anchor. No app execution.",
+    "ref": "DUE-PUBLISH",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "DUE-PUBLISH"
+   },
+   {
+    "id": "DUE-PULLS",
+    "title": "Verify minimum-pull card identities",
+    "lane": "CPU",
+    "needs": [
+     "DUE-CAPACITY",
+     "DUE-GUARDS"
+    ],
+    "priority": 65,
+    "effective": 65,
+    "level": 19,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Resolve candidate IDs across sibling minima, equal recall, deferred lower scores, exempt repeats and a competing new slot using build 126 source and invented cards. Require exact first choice and counts. Stop at ambiguous scope or ordering.",
+    "ref": "DUE-PULLS",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "DUE-PULLS"
    }
   ],
   "ready": [],
@@ -3752,7 +3837,13 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [],
+  "reviews": [
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "DUE-PULLS",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   }
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -6093,7 +6184,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T22:14:23+00:00",
-    "ended_at": "2026-12-19T22:15:48+00:00"
+    "ended_at": "2026-12-19T22:15:48+00:00",
+    "outcome": "Thirty ordinary entries retain 60 snapshots. Batches can hold more. No third stream owner or peak memory bound established."
    },
    {
     "id": "W05-LONG",
@@ -6446,6 +6538,38 @@
     "assigned_at": "2026-12-17T19:48:21+00:00",
     "ended_at": "2026-12-17T19:49:42+00:00",
     "outcome": "Test prior Small for membership and Ascending R at the last answer. Keep current Small for question-time recall."
+   },
+   {
+    "id": "STATE-MODULE-BYTES",
+    "title": "Bound Small serialized state bytes",
+    "action": "Use public Small dimensions and pinned F6 serialization to derive touched module payloads. Compare an invented byte writer at rank transitions and missing streams. Stop at unsupported packing or unknown dimensions. No resident memory claim.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Prior Small (SM113)",
+     "Live Small (SM205)"
+    ],
+    "members": [
+     "STATE-MODULE-BYTES"
+    ],
+    "state": "waiting",
+    "priority": 66,
+    "effective": 66,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "STATE-UNDO-COST"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "STATE-MODULE-BYTES",
+    "deliverables": [
+     "STATE-MODULE-BYTES"
+    ],
+    "completed": 0
    },
    {
     "id": "W03-PARITY",
@@ -7310,10 +7434,10 @@
     "members": [
      "DUE-ANCHOR-CLOCK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 62,
     "effective": 62,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "DUE-POLICY",
      "DUE-ASYNC"
@@ -7325,8 +7449,10 @@
     "deliverables": [
      "DUE-ANCHOR-CLOCK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T22:15:48+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:15:48+00:00",
+    "ended_at": "2026-12-19T22:18:07+00:00",
+    "outcome": "Cached elapsed seconds and untimed show milliseconds can both advance. Restored state alone cannot establish one answer clock."
    },
    {
     "id": "DUE-PARTIAL",
@@ -7345,11 +7471,10 @@
     "members": [
      "DUE-PARTIAL"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 63,
     "effective": 63,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "DUE-POLICY",
      "DUE-ASYNC"
@@ -7361,7 +7486,44 @@
     "deliverables": [
      "DUE-PARTIAL"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:18:07+00:00",
+    "ended_at": "2026-12-19T22:19:35+00:00",
+    "outcome": "For fixed ascending ranks, a batch of 100 reaches at most 275 ranked cards plus the current card. Partial refresh alone has no full coverage guarantee."
+   },
+   {
+    "id": "DUE-CACHE",
+    "title": "Isolate scheduling and live prediction caches",
+    "action": "Check separate prior, live and Curve values with identical synthetic keys, untimed queries, same-card undo and delayed writes. Determine when a third scorer needs a separate owner. Stop at a cross-read or missing routing evidence. No application execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-CACHE"
+    ],
+    "state": "claimed",
+    "priority": 64,
+    "effective": 64,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "DUE-ASYNC",
+     "DUE-POLICY"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-CACHE",
+    "deliverables": [
+     "DUE-CACHE"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-19T22:19:35+00:00"
    },
    {
     "id": "W03-START",
@@ -7469,6 +7631,41 @@
     "outcome": "At fixed scope the synthetic display stayed at two as uncapped reviews rose from two to four. Six invalid cases rejected."
    },
    {
+    "id": "DUE-PUBLISH",
+    "title": "Verify a common answer across queue updates",
+    "action": "Compare a complete invented rebuild with delayed and incomplete merges, rollback, same-clock branches and deadline reads. Verify score and target ownership by generation, eligible cards, ranks and first choice. Stop on stale coverage or missing anchor. No app execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Big"
+    ],
+    "models": [
+     "Matched six-bit Small (SM231)",
+     "Causal Small (SM232)",
+     "Session-aware Big (SM188)"
+    ],
+    "members": [
+     "DUE-PUBLISH"
+    ],
+    "state": "waiting",
+    "priority": 67,
+    "effective": 67,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-ANCHOR-CLOCK",
+     "DUE-PARTIAL"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-PUBLISH",
+    "deliverables": [
+     "DUE-PUBLISH"
+    ],
+    "completed": 0
+   },
+   {
     "id": "W05-BUDGET",
     "title": "Resolve Tiny speed budget applicability",
     "action": "Trace existing round limits and completed timing receipts. Decide whether either Tiny proposal has remaining applicable budget. Exclude unused selector allowance and proposed ceilings. Stop on missing authority, no device reservation.",
@@ -7501,6 +7698,40 @@
     "assigned_at": "2026-12-19T21:04:13+00:00",
     "ended_at": "2026-12-19T21:07:42+00:00",
     "outcome": "Earlier iteration limits and the closed selector comparison establish no applicable remaining Tiny device budget. Preserve the CPU preparations."
+   },
+   {
+    "id": "DUE-PULLS",
+    "title": "Verify minimum-pull card identities",
+    "action": "Resolve candidate IDs across sibling minima, equal recall, deferred lower scores, exempt repeats and a competing new slot using build 126 source and invented cards. Require exact first choice and counts. Stop at ambiguous scope or ordering.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-PULLS"
+    ],
+    "state": "waiting",
+    "priority": 65,
+    "effective": 65,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-CAPACITY",
+     "DUE-GUARDS"
+    ],
+    "level": 10,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-PULLS",
+    "deliverables": [
+     "DUE-PULLS"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -7515,9 +7746,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 1,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -8367,7 +8598,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:18",
+   "elapsed": "3:23",
    "progress": null,
    "eta": "~07:11"
   }
@@ -13751,6 +13982,76 @@
   }
  ],
  "results": [
+  {
+   "id": "DUE-PARTIAL",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:18:44+01:00",
+   "gpu_minutes": 0,
+   "name": "Partial refresh coverage (DUE-PARTIAL)",
+   "eval": "Build 126 source, fixed ascending ranks",
+   "takeaway": "With a batch of 100, rotation reaches at most 275 ranked cards plus the current card.",
+   "detail": {
+    "verdict": "Partial refresh alone cannot guarantee one common answer time.",
+    "notes": [
+     "Unselected scores can survive a merge. Missing targets are handled differently by synchronous and asynchronous paths.",
+     "Cached inputs can still pick up new wall time. No stale score was observed on a running desktop."
+    ]
+   }
+  },
+  {
+   "id": "STATE-UNDO-COST",
+   "track": "delivery",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:15:35+01:00",
+   "gpu_minutes": 0,
+   "name": "Small fallback undo storage (STATE-UNDO-COST)",
+   "eval": "Build 126 source, rollback and paired serialization",
+   "takeaway": "Thirty single-review entries hold 60 snapshots. An entry can also contain multiple reviews.",
+   "detail": {
+    "verdict": "A peak memory estimate still needs a third stream owner and a batch bound.",
+    "notes": [
+     "The current serializer pairs two streams. Module bytes and resident memory are different quantities."
+    ]
+   }
+  },
+  {
+   "id": "DUE-CAPACITY",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:13:18+01:00",
+   "gpu_minutes": 0,
+   "name": "Displayed review counts (DUE-CAPACITY)",
+   "eval": "Fixed synthetic scope and build 126 source",
+   "takeaway": "The displayed count stayed at two as uncapped reviews increased from two to four.",
+   "detail": {
+    "verdict": "An unchanged count can hide a change in eligible cards.",
+    "notes": [
+     "Six invalid cases stopped. The example uses explicit eligible sets.",
+     "A deadline can trigger rebuilding on the next queue read. Actual desktop redraw timing remains unverified."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-RANK-STREAM",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:09:21+01:00",
+   "gpu_minutes": 0,
+   "name": "Streamed recall rankings (SESSION-RANK-STREAM)",
+   "eval": "Four invented histories, 14 live and 10 boundary rows",
+   "takeaway": "Both clocks matched the exhaustive reference. A separate large case counted 1,073,741,824 boundary pairs.",
+   "detail": {
+    "verdict": "The synthetic reader preserved ties and exclusions and rejected 21 invalid inputs.",
+    "notes": [
+     "No model accuracy or performance claim."
+    ]
+   }
+  },
   {
    "id": "SESSION-ID-RESTORE",
    "track": "accuracy",
