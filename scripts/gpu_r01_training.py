@@ -385,6 +385,10 @@ def run_case(args):
             # Opt-in per-term curve weights; absent = unchanged.
             from scripts.expertium_options import apply_curve_terms
             report["curve_terms"] = apply_curve_terms(base, options["curve_terms"])
+        if options.get("contractive") is not None and options.get("contractive") is not False:
+            # Opt-in training-only contraction penalty on long-lived WKV transitions; absent/false = unchanged.
+            from scripts.expertium_options import apply_contractive_penalty
+            report["contractive"] = apply_contractive_penalty(base, options["contractive"])
         if options.get("wddm_flush_streams"):
             # F77b: identity flush points between hierarchy streams in forward and backward.
             if not hasattr(base, "wddm_flush_streams"):
