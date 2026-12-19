@@ -39,15 +39,15 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after the long Tiny dry run
+## CPU priorities after the wide Tiny dry run
 
-The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-09---verify-count-and-scorer-implementations-agent) keeps three independent preparations ready, all at zero GPU minutes.
+The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-10---bind-recall-and-execution-evidence-agent) keeps three independent preparations ready, all at zero GPU minutes.
 
-1. Compare deck browser and reviewer counts (DUE-SCOPE). Identify differences caused by deck scope and limits before attributing changes to predictions.
-2. Verify effective state formats (SESSION-CODEC). Trace the installed hooks behind each historical precision declaration.
-3. Check historical grade costs (SESSION-LOSS). Establish how mask and arithmetic choices affect comparisons to the ordered writer.
+1. Preserve recall before clamping (SESSION-RECALL). Identify which probability is actually used for ordering and calibration.
+2. Restore original Instant query order (SESSION-UNPACK). Verify packed evidence against source order across batches and masks.
+3. Distinguish Tiny recurrence implementations (W03-ROUTE). Confirm that control and candidate paths differ while preserving initial-state gradients.
 
-[Matched eligibility](session-selector/COMPARISONS.md) separates the preceding pool from observed outcomes. The [stale count check](cadence-pack/HANDOFF.md) identified a possible interval before undo redraw, with no runtime evidence. [Wide Tiny collection](w02-parity/HANDOFF.md) covers the independent speed preparation.
+[Deck count scope](cadence-pack/HANDOFF.md) and [state format routes](session-selector/COMPARISONS.md) were traced from source. [Historical grade cost compatibility](session-selector/HANDOFF.md) uses invented logits. The [wide Tiny collector](w02-parity/HANDOFF.md) passed its synthetic checks.
 
 The [query writer](session-selector/HANDOFF.md) reconstructed pooled grade costs on invented logits. The [development roster](session-selector/COMPARISONS.md) remains unbound. The [long Tiny dry run](w03-parity/HANDOFF.md) checks the comparator only.
 

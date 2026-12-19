@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-10 - Bind recall and execution evidence (Agent)
+
+After the [wide Tiny dry run](../w02-parity/HANDOFF.md), the CPU reserve fell to two ready milestones. The independent ranking retained all six training arms. Accuracy occupies about 80% of four-week GPU time, smaller models 14.5%, speed under 1% and delivery 5%. Each preparation costs zero GPU minutes.
+
+1. Preserve raw recall (SESSION-RECALL). Binary loss clamps can collapse distinct probabilities. Trace the relevant score before changing the evidence schema. Use invented values and stop on ambiguity.
+2. Restore original query order (SESSION-UNPACK). Connect synthetic packed batches to the [ordered writer](../session-selector/HANDOFF.md), preserving masks and history identity. Require byte agreement with the source manifest.
+3. Distinguish Tiny recurrence implementations (W03-ROUTE). The [tensor collector](../w03-parity/HANDOFF.md) cannot identify two calls to the same implementation. Trace backward and initial-state behavior. Park if no distinct route exists.
+
+Retire redundant preparations. Keep the roster, format, calibration, budget and scoring gates. No new data access, scoring, kernel execution, timing, training or release.
+
 ### D-1219-09 - Verify count and scorer implementations (Agent)
 
 After the [long Tiny dry run](../w03-parity/HANDOFF.md), the CPU reserve fell to two ready milestones. The independent ranking retained the [session program](../FACTORY_SESSION_RESERVE.md) and its six unchanged training arms. All three new preparations use zero GPU minutes.

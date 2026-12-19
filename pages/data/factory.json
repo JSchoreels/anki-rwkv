@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T21:13:40+01:00",
- "updated": "2026-12-19 21:13",
- "material": "a3cd02d29e4137b5",
+ "generated_at": "2026-12-19T21:15:30+01:00",
+ "updated": "2026-12-19 21:15",
+ "material": "87fb6a734972e9cf",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3094,18 +3094,7 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "W02-HARNESS",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   },
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "SESSION-CODEC",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -4785,7 +4774,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:11:49+00:00",
-    "ended_at": "2026-12-19T20:13:29+00:00"
+    "ended_at": "2026-12-19T20:13:29+00:00",
+    "outcome": "Traced card and note hooks, rank changes at 16 writes and eight-bit shifts. Historical paired Small route pins six-bit factors. Tiny coverage remains open."
    },
    {
     "id": "SESSION-CLOCK",
@@ -5576,7 +5566,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:05:52+00:00",
-    "ended_at": "2026-12-19T20:10:47+00:00"
+    "ended_at": "2026-12-19T20:10:47+00:00",
+    "outcome": "All 6,750 injected faults detected. Verified 1,800 field digests in 450 synthetic cases. No kernel or speed verdict."
    },
    {
     "id": "DUE-GUARDS",
@@ -5779,7 +5770,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:10:47+00:00",
-    "ended_at": "2026-12-19T20:11:49+00:00"
+    "ended_at": "2026-12-19T20:11:49+00:00",
+    "outcome": "Build 126 parent minimum can yield one available review while each of two children also shows one. Source examples only."
    }
   ],
   "reserve": {
@@ -6646,7 +6638,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "1:16",
+   "elapsed": "1:17",
    "progress": null,
    "eta": "~07:11"
   }
@@ -12030,6 +12022,24 @@
   }
  ],
  "results": [
+  {
+   "id": "W02-HARNESS",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T21:08:47+01:00",
+   "gpu_minutes": 0,
+   "name": "Wide Tiny comparison harness (W02-HARNESS)",
+   "eval": "225 lengths and two precisions, four fields per capture",
+   "takeaway": "The comparator rejected 6,750 injected faults. All 1,800 field digests matched independent checks.",
+   "detail": {
+    "verdict": "The synthetic comparison tool passed. Kernel correctness and speed remain open.",
+    "notes": [
+     "10 native and 440 wide route declarations were checked on invented CPU buffers. No device or model ran.",
+     "Paired tensor storage peaked at 105,063,424 bytes."
+    ]
+   }
+  },
   {
    "id": "W03-HARNESS",
    "track": "speed",

@@ -1367,3 +1367,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (committed runbook and ticket log) · 6 pushed: ok (main current, no stray copies)
 - 7 docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released)
 - All 30 invented captures matched their receipts, both source hashes matched and 838 injected faults were detected. Peak paired tensor storage was 37,741,184 bytes. No device parity or speed claim.
+
+## 2026-12-19 21:09 — Tiny comparator and scheduling guard publication (002767-factory-long-proof)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main at f9c83b3b, zero stray copies)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. The evidence commit passed whitespace checks. Pages run 50533865636 succeeded.
+
+## 2026-12-19 21:11 — Wide Tiny comparison (002768-w02harness)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (22.4 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (f9c83b3b, queue.log identifies ticket) · 6 pushed: ok (main even, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy claimed and released)
+- All 225 receipts matched 450 synthetic cases and 6,750 detected faults. Both source hashes matched. CPU-only evidence establishes comparator behavior. CUDA parity remains untested.
