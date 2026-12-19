@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T21:29:04+01:00",
- "updated": "2026-12-19 21:29",
- "material": "59974b9b70e4c6e5",
+ "generated_at": "2026-12-19T21:31:49+01:00",
+ "updated": "2026-12-19 21:31",
+ "material": "0d7e7e4ccd659849",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1682,6 +1682,27 @@
     "milestone": "SESSION-ROSTER"
    },
    {
+    "id": "SESSION-SLOTS",
+    "title": "Trace effective card and note formats",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-CODEC",
+     "SESSION-MASK"
+    ],
+    "priority": 38,
+    "effective": 38,
+    "level": 3,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Exercise historical loader and hook configuration with invented slots and kernel stubs. Verify quantizers, writes 15 and 16, skips, shifts and reset between arms. Reject bypass, residual configuration and missing slots. Stop before any device or trained weight dependency.",
+    "ref": "SESSION-SLOTS",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "SESSION-SLOTS"
+   },
+   {
     "id": "SESSION-ENDPOINTS",
     "title": "Match live and scheduling eligibility",
     "lane": "CPU",
@@ -1928,14 +1949,36 @@
     "effective": 35,
     "level": 4,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Serialize precomputed FP32 per-query losses and original per-history reduction totals. Verify pooled costs on invented masked, unequal histories and clamp edges. Reject changed labels, missing contributions and altered reductions. No scoring.",
     "ref": "SESSION-COST",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-19T20:29:42+00:00",
     "milestone": "SESSION-COST"
+   },
+   {
+    "id": "SESSION-JOIN",
+    "title": "Assemble paired recall evidence",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-UNPACK",
+     "SESSION-RECALL",
+     "SESSION-ENDPOINTS"
+    ],
+    "priority": 39,
+    "effective": 39,
+    "level": 4,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Join synthetic live and boundary probabilities against an independent manifest. Separate grade and benchmark counts. Account for overlap, new cards and substituted metadata. Reject changed keys, endpoints, labels and denominators. No historical totals or scoring.",
+    "ref": "SESSION-JOIN",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "SESSION-JOIN"
    },
    {
     "id": "TIME-STALL",
@@ -2841,13 +2884,14 @@
     "effective": 34,
     "level": 11,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace the carried trainer and backward paths for detached and learned initial states. Bind distinct control and candidate routes using synthetic stubs. Park on missing routes, changed gradients or implicit fallback. No kernel or device execution.",
     "ref": "W03-ROUTE",
     "path_minutes": 25,
     "assigned_at": "2026-12-19T20:26:06+00:00",
+    "ended_at": "2026-12-19T20:29:42+00:00",
     "milestone": "W03-ROUTE"
    },
    {
@@ -3166,6 +3210,11 @@
    {
     "kind": "possible-superficial-milestone",
     "id": "W02-ROUTE",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SESSION-SLOTS",
     "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
    }
   ],
@@ -5196,6 +5245,40 @@
     "outcome": "Historical ordering reproduced on invented inputs. No authenticated roster bound to the six arms. Scoring remains on hold."
    },
    {
+    "id": "SESSION-SLOTS",
+    "title": "Trace effective card and note formats",
+    "action": "Exercise historical loader and hook configuration with invented slots and kernel stubs. Verify quantizers, writes 15 and 16, skips, shifts and reset between arms. Reject bypass, residual configuration and missing slots. Stop before any device or trained weight dependency.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-SLOTS"
+    ],
+    "state": "waiting",
+    "priority": 38,
+    "effective": 38,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-CODEC",
+     "SESSION-MASK"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-SLOTS",
+    "deliverables": [
+     "SESSION-SLOTS"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-ENDPOINTS",
     "title": "Match live and scheduling eligibility",
     "action": "Build a synthetic inclusion table for known cards, new cards, overlaps and deletions. Require prefix-only pool membership and account for every exclusion independently of scores. Stop on future-dependent membership.",
@@ -5335,7 +5418,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:20:08+00:00",
-    "ended_at": "2026-12-19T20:26:06+00:00"
+    "ended_at": "2026-12-19T20:26:06+00:00",
+    "outcome": "All 1,949 invented events restored in order. Exact bytes for 1,937 labels and 435 benchmark matches. Ten faults rejected."
    },
    {
     "id": "HEAD-TRAIN-PARITY",
@@ -5559,11 +5643,10 @@
     "members": [
      "SESSION-COST"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 35,
     "effective": 35,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-LOSS"
     ],
@@ -5573,6 +5656,42 @@
     "focus": "SESSION-COST",
     "deliverables": [
      "SESSION-COST"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-19T20:29:42+00:00"
+   },
+   {
+    "id": "SESSION-JOIN",
+    "title": "Assemble paired recall evidence",
+    "action": "Join synthetic live and boundary probabilities against an independent manifest. Separate grade and benchmark counts. Account for overlap, new cards and substituted metadata. Reject changed keys, endpoints, labels and denominators. No historical totals or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-JOIN"
+    ],
+    "state": "waiting",
+    "priority": 39,
+    "effective": 39,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-UNPACK",
+     "SESSION-RECALL",
+     "SESSION-ENDPOINTS"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-JOIN",
+    "deliverables": [
+     "SESSION-JOIN"
     ],
     "completed": 0
    },
@@ -5862,10 +5981,10 @@
     "members": [
      "W03-ROUTE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 34,
     "effective": 34,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W03-HARNESS"
     ],
@@ -5876,8 +5995,10 @@
     "deliverables": [
      "W03-ROUTE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T20:26:06+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:26:06+00:00",
+    "ended_at": "2026-12-19T20:29:42+00:00",
+    "outcome": "Generic and exact row tiles use distinct selectors. The six-gradient harness covers only detached starts. No kernel execution."
    },
    {
     "id": "DUE-INVALIDATION",
@@ -5962,7 +6083,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -6814,7 +6935,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "1:31",
+   "elapsed": "1:34",
    "progress": null,
    "eta": "~07:11"
   }
@@ -12198,6 +12319,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-UNPACK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T21:23:43+01:00",
+   "gpu_minutes": 0,
+   "name": "Ordered evidence (SESSION-UNPACK)",
+   "eval": "1,949 invented events across three unequal histories and six chunks",
+   "takeaway": "Restored the original order byte for byte. All 1,937 labels and 435 benchmark matches survived repacking.",
+   "detail": {
+    "verdict": "The synthetic check passed. Real predictions remain untested.",
+    "notes": [
+     "All 2,242 padding slots stayed empty. The check rejected ten injected faults.",
+     "Retain original per-history costs alongside the ordered events."
+    ]
+   }
+  },
   {
    "id": "SESSION-LOSS",
    "track": "accuracy",
