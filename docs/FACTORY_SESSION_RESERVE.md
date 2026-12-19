@@ -45,11 +45,13 @@ The [December 20 review](decisions/DECISIONS-full.md#d-1220-03---trace-clock-own
 
 The [reader test](session-selector/HANDOFF.md#reader-eligibility-session-meta-admit) isolated precision loss to the historical mixed join. All three complete rows kept their keys. Four of five mixed rows lost identity.
 
-1. Clock provenance (SESSION-TIME-SOURCE) tests which evidence can distinguish repeated events across exports.
-2. Clock ownership through preprocessing (SESSION-TIME-FRAME) traces event identity from already aligned tables to model inputs.
-3. Optimizer ownership (SESSION-MUON-MAP) tests whether a same-shape swap can break continuation.
+The [clock provenance test](session-selector/HANDOFF.md#clock-provenance-session-time-source) matched all 2,304 positions with a supplied independent map. The current trace checks event ownership through preprocessing (SESSION-TIME-FRAME). The [remaining priorities](decisions/DECISIONS-full.md#d-1220-04---check-effective-rates-and-factor-arithmetic-agent) use invented inputs and zero GPU minutes.
 
-State ownership across chunks (SESSION-CARRY-KEY) remains available. All four use invented inputs and zero GPU minutes. None certifies a trained endpoint.
+1. Optimizer ownership (SESSION-MUON-MAP) tests whether a same-shape swap can break continuation.
+2. State ownership across chunks (SESSION-CARRY-KEY) checks whether sparse entities keep the correct user and state.
+3. Effective optimizer rates (SESSION-MUON-RATE) compares schedule and decay through restoration.
+
+The independent fallback checks low-rank factor arithmetic (SESSION-FACTOR-CODEC). These checks cannot certify a trained endpoint.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

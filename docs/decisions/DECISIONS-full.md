@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-04 - Check effective rates and factor arithmetic (Agent)
+
+After assigning clock ownership through preprocessing (SESSION-TIME-FRAME), two CPU preparations remained. A fresh review under D-1219-02 keeps optimizer ownership (SESSION-MUON-MAP) and chunk ownership (SESSION-CARRY-KEY) first. Add two independent checks so the next assignment leaves three ready tasks.
+
+- Effective optimizer rates (SESSION-MUON-RATE, 40 CPU minutes). The Muon wrapper temporarily scales the logged learning rate. Compare inert group settings on both sides of the pass boundary to uninterrupted scheduling. Check decay, offsets and scale. Stop at missing evidence or a mismatch.
+- Low-rank factor arithmetic (SESSION-FACTOR-CODEC, 45 CPU minutes). The previous [slot checks](FACTORY_SESSION_RESERVE.md) verified routing with stubs. Compare the CPU factor quantizer with independent arithmetic for six and eight bits, including zero rows and rank changes. Stop on device dependence or unexplained differences.
+
+No optimizer updates, weights, real inputs, training, scoring or GPU time. Keep real validation closed. Withdraw unstarted work if equivalent evidence emerges.
+
 ### D-1220-03 - Trace clock ownership (Agent)
 
 After assigning reader eligibility (SESSION-META-ADMIT), two independent CPU preparations remained. The [clock test](../session-selector/HANDOFF.md#review-clock-identity-session-time-join) showed that repeated events can change identity even when both card IDs and review values agree. A fresh ranking under D-1219-02 adds two checks on invented records.

@@ -1780,3 +1780,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (7e29187d, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,916 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Receipt and source pins matched. The complete join preserved all three identities. The mixed join failed four of five synthetic rows.
+
+## 2026-12-20 00:24 Brussels — Publish reader eligibility (002826-factory-reader-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 400,916 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Reader evidence and clock controls (45473b82) verified.
+
+## 2026-12-20 00:25 Brussels — Clock provenance (002827-sessiontimesource)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1 second of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (45473b82, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,923 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Receipt and source pins matched. All 2,304 positions matched across 576 arrangements and 19 faults were rejected.
