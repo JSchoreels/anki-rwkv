@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:08:38+01:00",
- "updated": "2026-12-19 23:08",
- "material": "5b5f6b751797bd3e",
+ "generated_at": "2026-12-19T23:14:45+01:00",
+ "updated": "2026-12-19 23:14",
+ "material": "4beeae267f29b6d5",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2472,13 +2472,14 @@
     "effective": 58,
     "level": 6,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Reduce one invented history at a time for two pinned live and boundary streams. Verify raw recall ranks, ties, equal weighting and single-class exclusions against exhaustive small cases and a wide history. Reject swapped packets, lost coverage and undefined aggregate AUC. No scoring.",
     "ref": "SESSION-RANK-STREAM",
     "path_minutes": 60,
     "assigned_at": "2026-12-19T22:06:26+00:00",
+    "ended_at": "2026-12-19T22:11:42+00:00",
     "milestone": "SESSION-RANK-STREAM"
    },
    {
@@ -3497,13 +3498,13 @@
     "effective": 61,
     "level": 13,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Trace the 30-frame limit, snapshots, redo, cache and paired serializer in build 126 source. Bound retained and temporary bytes for an additional Small state where supported. Separate touched streams from whole maps and serialized bytes from resident memory. Stop at unknown ownership, missing routing or unbounded allocation. No app execution.",
     "ref": "STATE-UNDO-COST",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T22:14:23+00:00",
     "milestone": "STATE-UNDO-COST"
    },
    {
@@ -3670,13 +3671,14 @@
     "effective": 60,
     "level": 17,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace deferred review, intraday learning and review-step deadlines through build 126 source and browser and reviewer callers. Distinguish automatic rebuild from next read, score refresh and shown-card change. Stop at unverified callbacks or clocks and record the missing observation. No app execution.",
     "ref": "DUE-DEADLINES",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T22:13:27+00:00",
+    "ended_at": "2026-12-19T22:14:23+00:00",
     "milestone": "DUE-DEADLINES"
    },
    {
@@ -3691,13 +3693,14 @@
     "effective": 59,
     "level": 18,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Apply fixed deck limits to synthetic changing eligibility. Separate capped, uncapped and potential counts, interday priority, exempt repeats, minimum pulls, new reservations and parent limits. Reject ambiguous scope, duplicate slots or disagreement with build 126 examples. No application execution.",
     "ref": "DUE-CAPACITY",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T22:11:42+00:00",
+    "ended_at": "2026-12-19T22:13:27+00:00",
     "milestone": "DUE-CAPACITY"
    }
   ],
@@ -6037,11 +6040,10 @@
     "members": [
      "STATE-UNDO-COST"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 61,
     "effective": 61,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "STATE-ORDER"
     ],
@@ -6052,7 +6054,8 @@
     "deliverables": [
      "STATE-UNDO-COST"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T22:14:23+00:00"
    },
    {
     "id": "W05-LONG",
@@ -6806,10 +6809,10 @@
     "members": [
      "SESSION-RANK-STREAM"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 58,
     "effective": 58,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-AUC-SCALE",
      "SESSION-JOIN",
@@ -6822,8 +6825,9 @@
     "deliverables": [
      "SESSION-RANK-STREAM"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T22:06:26+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:06:26+00:00",
+    "ended_at": "2026-12-19T22:11:42+00:00"
    },
    {
     "id": "SESSION-REPORT",
@@ -7230,11 +7234,10 @@
     "members": [
      "DUE-DEADLINES"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 60,
     "effective": 60,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "DUE-ASYNC",
      "DUE-GUARDS"
@@ -7246,7 +7249,9 @@
     "deliverables": [
      "DUE-DEADLINES"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:13:27+00:00",
+    "ended_at": "2026-12-19T22:14:23+00:00"
    },
    {
     "id": "W03-START",
@@ -7333,11 +7338,10 @@
     "members": [
      "DUE-CAPACITY"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 59,
     "effective": 59,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "DUE-SCOPE",
      "SESSION-POOL"
@@ -7349,7 +7353,9 @@
     "deliverables": [
      "DUE-CAPACITY"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:11:42+00:00",
+    "ended_at": "2026-12-19T22:13:27+00:00"
    },
    {
     "id": "W05-BUDGET",
@@ -7398,9 +7404,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 0,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -8250,7 +8256,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:11",
+   "elapsed": "3:17",
    "progress": null,
    "eta": "~07:11"
   }
