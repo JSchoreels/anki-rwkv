@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:43:49+01:00",
- "updated": "2026-12-19 23:43",
- "material": "98635830b4e66040",
+ "generated_at": "2026-12-19T23:48:31+01:00",
+ "updated": "2026-12-19 23:48",
+ "material": "95e0aa7499d6d375",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3824,13 +3824,14 @@
     "effective": 70,
     "level": 18,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace bridge conversion of recall and targets. Compare invented adjacent values at 80%, 82% and 85%, ties, invalid targets and review steps against the scheduling report rules. Record any difference in eligible IDs or first choice. Stop at unverified conversion.",
     "ref": "DUE-F32",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T22:40:56+00:00",
+    "ended_at": "2026-12-19T22:46:13+00:00",
     "milestone": "DUE-F32"
    },
    {
@@ -3972,13 +3973,13 @@
     "effective": 71,
     "level": 20,
     "minutes": 50,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare shared notes across deck presets, flipped ascending ranks, new cards and interday learning against a hand-derived order and capped counts. Stop if gather order or bury flags remain unknown. No app execution.",
     "ref": "DUE-SIBLINGS",
-    "wait_for": "lane",
     "path_minutes": 50,
+    "assigned_at": "2026-12-19T22:46:13+00:00",
     "milestone": "DUE-SIBLINGS"
    },
    {
@@ -7849,10 +7850,10 @@
     "members": [
      "DUE-F32"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 70,
     "effective": 70,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-RANK",
      "DUE-SCOPE"
@@ -7864,8 +7865,9 @@
     "deliverables": [
      "DUE-F32"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T22:40:56+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:40:56+00:00",
+    "ended_at": "2026-12-19T22:46:13+00:00"
    },
    {
     "id": "DUE-ROLLOVER",
@@ -8125,11 +8127,10 @@
     "members": [
      "DUE-SIBLINGS"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 71,
     "effective": 71,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "DUE-PULLS"
     ],
@@ -8140,7 +8141,8 @@
     "deliverables": [
      "DUE-SIBLINGS"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T22:46:13+00:00"
    },
    {
     "id": "DUE-PIN",
@@ -8189,7 +8191,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 5,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -9041,7 +9043,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:46",
+   "elapsed": "3:51",
    "progress": null,
    "eta": "~07:11"
   }
