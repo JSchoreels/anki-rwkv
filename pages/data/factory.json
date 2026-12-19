@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T21:45:12+01:00",
- "updated": "2026-12-19 21:45",
- "material": "12824147ea9a5883",
+ "generated_at": "2026-12-19T21:50:31+01:00",
+ "updated": "2026-12-19 21:50",
+ "material": "b53a5e3165dd7eb7",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1971,13 +1971,14 @@
     "effective": 40,
     "level": 4,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build an ordinal mapping preserving original IDs under a nonnumeric synthetic roster order. Prove common draws select intended histories across all cells and discrimination. Reject silently sorted, duplicate, missing or extra identities. No actual roster or predictions.",
     "ref": "SESSION-ORDER",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-19T20:48:16+00:00",
+    "ended_at": "2026-12-19T20:48:55+00:00",
     "milestone": "SESSION-ORDER"
    },
    {
@@ -2034,13 +2035,14 @@
     "effective": 39,
     "level": 4,
     "minutes": 35,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Join synthetic live and boundary probabilities against an independent manifest. Separate grade and benchmark counts. Account for overlap, new cards and substituted metadata. Reject changed keys, endpoints, labels and denominators. No historical totals or scoring.",
     "ref": "SESSION-JOIN",
     "path_minutes": 35,
     "assigned_at": "2026-12-19T20:41:54+00:00",
+    "ended_at": "2026-12-19T20:48:16+00:00",
     "milestone": "SESSION-JOIN"
    },
    {
@@ -2183,13 +2185,13 @@
     "effective": 41,
     "level": 5,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Read two distinct synthetic arms with unequal history sizes and independent packet pins. Verify pooled totals against the historical report and strict 0.5% and 1% gates including exact boundaries. Reject swapped arms, changed masks, nonpositive references and altered totals. No scoring.",
     "ref": "SESSION-GRADE",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-19T20:48:55+00:00",
     "milestone": "SESSION-GRADE"
    },
    {
@@ -5772,11 +5774,10 @@
     "members": [
      "SESSION-ORDER"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 40,
     "effective": 40,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-ROSTER",
      "SESSION-INTERVAL",
@@ -5789,7 +5790,9 @@
     "deliverables": [
      "SESSION-ORDER"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:48:16+00:00",
+    "ended_at": "2026-12-19T20:48:55+00:00"
    },
    {
     "id": "SESSION-SPLIT",
@@ -5875,10 +5878,10 @@
     "members": [
      "SESSION-JOIN"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 39,
     "effective": 39,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-UNPACK",
      "SESSION-RECALL",
@@ -5891,8 +5894,9 @@
     "deliverables": [
      "SESSION-JOIN"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T20:41:54+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:41:54+00:00",
+    "ended_at": "2026-12-19T20:48:16+00:00"
    },
    {
     "id": "DUE-200",
@@ -6048,11 +6052,10 @@
     "members": [
      "SESSION-GRADE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 41,
     "effective": 41,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-COST",
      "LABEL-BIND"
@@ -6064,7 +6067,8 @@
     "deliverables": [
      "SESSION-GRADE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T20:48:55+00:00"
    },
    {
     "id": "DUE-GUARDS",
@@ -6349,7 +6353,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 5,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -7201,7 +7205,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "1:47",
+   "elapsed": "1:53",
    "progress": null,
    "eta": "~07:11"
   }
