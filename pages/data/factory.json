@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T00:29:19+01:00",
- "updated": "2026-12-20 00:29",
- "material": "e08452544b796f49",
+ "generated_at": "2026-12-20T00:34:15+01:00",
+ "updated": "2026-12-20 00:34",
+ "material": "73a118a53d379037",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2620,13 +2620,14 @@
     "effective": 84,
     "level": 6,
     "minutes": 40,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Start from aligned synthetic rows. Trace order through merges, reset indices, session features and query and update packing. Test a tied-duration swap across a 30-minute break. Stop at lost identity or unexplained movement. No real data or scoring.",
     "ref": "SESSION-TIME-FRAME",
     "path_minutes": 40,
     "assigned_at": "2026-12-19T23:26:42+00:00",
+    "ended_at": "2026-12-19T23:31:41+00:00",
     "milestone": "SESSION-TIME-FRAME"
    },
    {
@@ -2876,13 +2877,13 @@
     "effective": 85,
     "level": 7,
     "minutes": 50,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Trace ordered names, shapes, dtypes and groups for Small and Tiny across passes. Use synthetic sentinels and a same-shape swap. Stop at missing mappings or undetected swaps. No weights, optimizer steps or checkpoints.",
     "ref": "SESSION-MUON-MAP",
-    "wait_for": "lane",
     "path_minutes": 50,
+    "assigned_at": "2026-12-19T23:31:41+00:00",
     "milestone": "SESSION-MUON-MAP"
    },
    {
@@ -7741,10 +7742,10 @@
     "members": [
      "SESSION-TIME-FRAME"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 84,
     "effective": 84,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-TIME-JOIN",
      "SESSION-SELECTOR"
@@ -7756,8 +7757,10 @@
     "deliverables": [
      "SESSION-TIME-FRAME"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T23:26:42+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T23:26:42+00:00",
+    "ended_at": "2026-12-19T23:31:41+00:00",
+    "outcome": "Normal order held. A deliberately renumbered swap moved the 30-minute break from event 31 to 98 and misassigned four of six packed positions."
    },
    {
     "id": "DUE-ASYNC",
@@ -8022,11 +8025,10 @@
     "members": [
      "SESSION-MUON-MAP"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 85,
     "effective": 85,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-ID"
     ],
@@ -8037,7 +8039,8 @@
     "deliverables": [
      "SESSION-MUON-MAP"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T23:31:41+00:00"
    },
    {
     "id": "DUE-INVALIDATION",
@@ -8938,7 +8941,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -9790,7 +9793,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "4:31",
+   "elapsed": "4:36",
    "progress": null,
    "eta": "~07:11"
   }
@@ -15174,6 +15177,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-TIME-FRAME",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T00:30:26+01:00",
+   "gpu_minutes": 0,
+   "name": "Clock ownership through preprocessing (SESSION-TIME-FRAME)",
+   "eval": "Four invented reviews and six packed positions",
+   "takeaway": "The selected stages preserved normal order. A deliberate swap with regenerated row numbers moved the session break to the wrong event.",
+   "detail": {
+    "verdict": "Require event identity alongside regenerated row numbers.",
+    "notes": [
+     "The 30-minute reset moved from event 31 to 98. Four packed positions had the wrong event despite identical session features by position.",
+     "Two malformed inputs were rejected. No evidence that normal training reorders events."
+    ]
+   }
+  },
   {
    "id": "SESSION-TIME-SOURCE",
    "track": "accuracy",
