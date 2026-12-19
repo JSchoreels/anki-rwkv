@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T11:12:15+01:00",
- "updated": "2026-12-19 11:12",
- "material": "dbc291cbe6e1769c",
+ "generated_at": "2026-12-19T17:39:45+01:00",
+ "updated": "2026-12-19 17:39",
+ "material": "a33beb442d4569bd",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -301,12 +301,12 @@
     "level": 0,
     "minutes": 1,
     "state": "held",
-    "reason": "The separate carry patch expects trainer blob a5945fe7. The tested base has 98ae29ff and produces cab21e3e instead of e98261c9.",
+    "reason": "The contributor confirmed the trainer on cd220759 and the source check reproduced cab21e3e. The combined implementation still needs review and permission for isolated synthetic tests.",
     "ticket": null,
     "action": "Review the separate patches. Verify carried shifts, FP32 state and the penalty on all 11 targeted layers. Require single-preset stability for at least 65,536 active updates. Stop on overflow or a state mismatch.",
     "ref": "SM237",
-    "owner": "Contributor and study design",
-    "resume_when": "Identify the exact base and reproduce the intended trainer or independently review a port. Confirm the test scope before executing any patch.",
+    "owner": "Study design",
+    "resume_when": "Pin the reviewed trainer and carry implementation and confirm the authorized synthetic test scope before execution.",
     "path_minutes": 1,
     "milestone": "SM237"
    },
@@ -3185,9 +3185,9 @@
     "state": "held",
     "priority": 20,
     "effective": 20,
-    "reason": "The separate carry patch expects trainer blob a5945fe7. The tested base has 98ae29ff and produces cab21e3e instead of e98261c9.",
-    "owner": "Contributor and study design",
-    "resume_when": "Identify the exact base and reproduce the intended trainer or independently review a port. Confirm the test scope before executing any patch.",
+    "reason": "The contributor confirmed the trainer on cd220759 and the source check reproduced cab21e3e. The combined implementation still needs review and permission for isolated synthetic tests.",
+    "owner": "Study design",
+    "resume_when": "Pin the reviewed trainer and carry implementation and confirm the authorized synthetic test scope before execution.",
     "needs": [
      "SM236"
     ],
@@ -8940,7 +8940,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Big carry regularization (SM237)",
-   "why": "The trainer patch expects a different base. Resolve that mismatch or review a port, then check stability before comparing scales 0 and 0.1 with identical cool-downs. No GPU time approved.",
+   "why": "The trainer source matches the contributor’s clarification. Review the combined implementation and obtain permission for synthetic stability tests before comparing scales 0 and 0.1 with identical cool-downs. No GPU time approved.",
    "since": "12-19T11:09"
   },
   {
