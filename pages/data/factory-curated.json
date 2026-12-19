@@ -150,7 +150,7 @@
     "key": "speed", "name": "Training speed", "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
     "milestone": "Tiny matched all 25 training updates on the GPU. A counted speed round still needs approval.",
-    "owners": ["speed0093", "speed0094", "sm228", "w01coverage", "w01observed", "w01semantic"]
+    "owners": ["speed0093", "speed0094", "sm228", "w01coverage", "w01observed", "w01semantic", "w01device"]
    },
    {
     "key": "delivery", "name": "Confirmation and delivery", "target": 10,
@@ -3595,6 +3595,7 @@
   {"id": "DUE-POLICY", "track": "scheduling", "status": "done", "item": "Choose the stable scheduling policy (DUE-POLICY)", "why": "Test prior Small for membership and Ascending R at the last answer. Keep current Small for question-time recall.", "since": "12-17T20:37"},
   {"id": "SM233", "track": "accuracy", "status": "parked", "item": "Tiny grade retention (SM233)", "why": "Training completed. The historical binary export cannot verify individual grades. Scoring remains on hold.", "since": "12-17T18:53"},
   {"id": "SM234", "track": "accuracy", "status": "parked", "item": "Small live grade weighting (SM234)", "why": "All three arms passed training checks. Before scoring, verify individual training masks and grades, fix the scoring precision and establish the calibration limit.", "since": "12-17T18:53"},
+  {"id": "W01-DEVICE", "track": "speed", "status": "next", "item": "Tiny selector device comparison (W01-DEVICE)", "why": "Measure training throughput and allocator peaks separately. Require all 25 Tiny updates, masks and final weights to match. Six paired timing blocks, one 12-minute reservation.", "since": "12-19T19:35"},
   {"id": "SM236", "track": "accuracy", "status": "next", "item": "Big layer order (SM236)", "why": "Compare the two presets from PR #8 after independent design review and synthetic checks of architecture and head monotonicity. No GPU time approved.", "since": "12-19T11:09"},
   {"id": "SM237", "track": "accuracy", "status": "next", "item": "Big carry regularization (SM237)", "why": "The trainer source matches the contributor’s clarification. Review the combined implementation and obtain permission for synthetic stability tests before comparing scales 0 and 0.1 with identical cool-downs. No GPU time approved.", "since": "12-19T11:09"},
   {"id": "SM235", "track": "accuracy", "status": "parked", "item": "Tiny live loss sensitivity (SM235)", "why": "Training checks passed. Scoring requires matched event masks, verified grades and separate approval to compare all three Tiny checkpoints before the extra pass.", "since": "12-17T18:53"},

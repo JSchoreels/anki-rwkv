@@ -1227,3 +1227,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (5f99c501 and packet log) · 6 pushed: ok (main even, isolated trainer clean)
 - 7 timing docs: n/a · 8 no waiting agent: ok (detached watchdog dispatch) · 9 outside work: ok (no overlapping timed work)
 - Both training passes and checkpoint checks passed. No scoring or speed verdict.
+
+## 2026-12-19 17:42 — Big trainer clarification (002745-factory-pr8-source)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main at ed38f1ea, includes 16ce7ec0, zero stray branch copies)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git claim only. History records detachment at acquisition and the claim was released. Both commits passed git show --check. Synthetic tests still require review and permission.
