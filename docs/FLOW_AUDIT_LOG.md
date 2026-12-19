@@ -1325,3 +1325,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (14700aa4 and queue.log) · 6 pushed: ok (main current, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Whole and split synthetic histories yielded identical label and packed hashes, 32,787 Instant labels and 7,287 matched benchmark rows.
+
+## 2026-12-19 20:44 — Instant label evidence and matched comparison plan (002761-factory-label-proof)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main at 9c347af7, zero stray copies)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. Commit passed whitespace checks. Pages run 50531342492 succeeded.
+
+## 2026-12-19 20:45 — Refresh consistency (002762-cadencepack)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.5 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (9c347af7 and queue.log) · 6 pushed: ok (main matched origin/main, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Synthetic packing matched across 579 shared probes and 1,200 updates. Four injected faults detected. Runner, recorder and both trace hashes matched. No model scores tested.
