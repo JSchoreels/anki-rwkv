@@ -39,16 +39,15 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after checking grade limits
+## CPU priorities after verifying query inputs
 
-The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-15---prepare-session-inputs-and-budget-evidence-agent) assigns zero GPU minutes to these preparations.
+The [December 19 review](decisions/DECISIONS-full.md#d-1219-16---preserve-session-identity-codes-agent) keeps the training queue intact. These preparations use zero GPU minutes.
 
-1. Paired query adapter (SESSION-ADAPTER). Preserve real entity relationships in invented streams through both clock calculations and all six input masks.
-2. Tiny speed budget (W05-BUDGET). Establish whether applicable limits permit future device comparisons. No time from the closed selector comparison transfers.
-3. Session report assembly (SESSION-REPORT). Keep live, grade and scheduling populations separate in one synthetic report.
-4. Subset exclusions (SESSION-ISSUER). Derive checks from independent synthetic manifests. Do not issue real attestations or access protected identities.
+1. [Paired reporting](session-selector/HANDOFF.md) (SESSION-REPORT). Verify separate populations for live recall, grades and scheduling on invented inputs.
+2. [Subset exclusions](session-selector/COMPARISONS.md) (SESSION-ISSUER). Derive checks from independent synthetic manifests. Keep real identities and attestations out of scope.
+3. Persistent identity encoding (SESSION-ID). Preserve entity codes, first days and phases across growing synthetic prefixes.
 
-[Paired grade limits](session-selector/HANDOFF.md) rejected exact equality. The [development split](session-selector/COMPARISONS.md) still requires trusted membership and exclusion evidence. The [Tiny gradient review](w03-parity/HANDOFF.md) confirmed detached starts. The [Big trainer review](PR8_BIG.md) found that a combined port is necessary before any execution.
+The query adapter passed all 36 fixed-prefix cases. [Tiny speed budget review](w01-device/HANDOFF.md) found no transferable allowance. Reassess the open CPU reserve slot on new implementation evidence, a verified training exit, applicable budget evidence or authorization of evaluation inputs.
 
 The [query writer](session-selector/HANDOFF.md) reconstructed pooled grade costs on invented logits. The [development roster](session-selector/COMPARISONS.md) remains unbound. The [long Tiny dry run](w03-parity/HANDOFF.md) checks the comparator only.
 

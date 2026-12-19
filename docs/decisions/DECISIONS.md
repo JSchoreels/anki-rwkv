@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Preserve session identity codes (D-1219-16)](DECISIONS-full.md#d-1219-16---preserve-session-identity-codes-agent). Check that extending a synthetic history cannot rewrite past inputs. Keep training unchanged.
+
 - **Agent** - [Prepare session inputs and budget evidence (D-1219-15)](DECISIONS-full.md#d-1219-15---prepare-session-inputs-and-budget-evidence-agent). Bind endpoint metadata, check applicable speed limits and keep paired metrics and exclusion evidence separate. CPU preparation only.
 
 - **Agent** - [Verify split and trainer prerequisites (D-1219-14)](DECISIONS-full.md#d-1219-14---verify-split-and-trainer-prerequisites-agent). Prepare synthetic eligibility checks and read-only Tiny and Big source reviews. No scoring or device admission.

@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-16 - Preserve session identity codes (Agent)
+
+The [adapter](../session-selector/HANDOFF.md) passed for one fixed prefix. The [historical encoder](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090/rwkv/prepare_batch.py#L26-L74) allocates random codes for unique identities before day phases. More identities can change earlier inputs on reconstruction. The [prior prefix route](https://github.com/JSchoreels/anki-rwkv/blob/24338d802a2cba46c38eb7ba777d5504719d170b/artifacts/small-model/sm231/prefix.py#L68-L88) needs actual entity relationships for this check.
+
+Fresh review retained report assembly and subset exclusions first. Add persistent identity encoding (SESSION-ID), up to 60 CPU minutes and zero GPU minutes, on invented streams only. Require byte-stable earlier codes, phases and first days under query permutations, novel identities and chunk boundaries. Only completed answers may mutate dictionaries. Stop on mutation or unexplained differences. Withdraw if the adapter is superseded.
+
+Keep all six session arms. Four-week GPU shares remain 79.8% accuracy, 14.5% size, 0.7% speed and 5.0% delivery. The [budget reconciliation](../w01-device/HANDOFF.md) found no remaining applicable Tiny speed allocation. Two independent CPU preparations remain available while reporting is claimed. Reassess on a concrete implementation finding, first verified training exit, new budget evidence or authorized evaluation inputs. Start reserve ranking at the next 674-minute assignment, when 1,940 minutes would remain below the 2,114-minute refill threshold. No new GPU study or scoring.
+
 ### D-1219-15 - Prepare session inputs and budget evidence (Agent)
 
 After the [grade limits check](../session-selector/HANDOFF.md), the CPU reserve fell below three. Fresh design review retained the six existing training arms. The four-week GPU mix was 79.8% accuracy, 14.5% size, 0.7% speed and 5.0% delivery. Each new preparation costs zero GPU minutes.

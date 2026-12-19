@@ -91,3 +91,13 @@ One detached CPU-heavy ticket, one numerical thread, five minutes reserved, 275-
 ### Paired grade limits outcome (SESSION-GRADE)
 
 Paired grade limits (002780-sessiongrade) exited cleanly in 1.6 seconds. The five synthetic comparisons matched the historical percentages and independent pooled totals. Both strict limits rejected exact equality (0.5% for all four grades, 1% for the conditional component). Both passed just below and failed just above. The two opposite-direction cases each failed the deteriorating component alone. All ten injected faults were rejected. Use full-precision sums when deciding the limits. This confirms arithmetic only. Preserve receipt `c75a86e7a86d8e72cec98cbe120e8512bdf5a4a2a28cbb960fcfed6cc73bff38` without rerunning.
+
+### Paired query input outcome (SESSION-ADAPTER)
+
+Paired query inputs (002782-sessionadapter) passed 36 synthetic cases and rejected 36 metadata corruptions. At zero delay both inputs matched. At five seconds ordinary elapsed columns 2 through 7 changed across all six masks. Only the gap-enabled Small arms also changed column 24. At reset with day rollover the current day, session history where enabled and ordinary time inputs changed as expected. Entity codes, first days and completed answer sentinels stayed fixed. A change across clocks cannot isolate the gap feature. This single prefix does not establish persistent encoding, recurrent parity or accuracy. Preserve receipt `d5a00e5c8010b065ff5ddba1c23cef19c818f14cd334534b2d193cf8a906f6e4`.
+
+### Paired session report (SESSION-REPORT)
+
+One detached CPU-heavy check with three invented histories in roster order 9, 3, 4. Use two synthetic cells for the primary history comparison. Require trusted per-arm digests, independently specified event identities, masks and population counts. Separate all labeled grade costs, the live benchmark and eligible known-card scheduling pairs. Include substitutions and a single-class history. Check equal-history losses, paired live resampling (2,000 fixture draws), pooled grade arithmetic and within-history AUC. Reject coverage changes, arm swaps and attempted verdicts. The [reader](../../scripts/session_report.py) and [fixture](../../scripts/check_session_report.py) use invented evidence only. No weights, data files, device, model scoring, calibration choice or promotion.
+
+One numerical thread, five minutes reserved, 275-second worker limit. Stop on pause, unexpected evidence, missed faults, changed source or timeout. Preserve private session-report queue.log, passed.json or STOP. Confirm terminal history and release via `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`. No retry.
