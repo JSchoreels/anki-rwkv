@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T19:57:51+01:00",
- "updated": "2026-12-19 19:57",
- "material": "afae82e450cff944",
+ "generated_at": "2026-12-19T20:02:57+01:00",
+ "updated": "2026-12-19 20:02",
+ "material": "56571b9d6bcf62de",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -547,13 +547,14 @@
     "effective": 5,
     "level": 0,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build an isolated checkpoint verifier from the session protocol. Reject swapped architecture, disabled column 22 being restored, mask permutations and missing or stale weight and source digests. Use synthetic weights.",
     "ref": "SESSION-RELOAD",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T18:59:24+00:00",
+    "ended_at": "2026-12-19T19:01:23+00:00",
     "milestone": "SESSION-RELOAD"
    },
    {
@@ -565,13 +566,14 @@
     "effective": 6,
     "level": 0,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Implement an independent reference join on invented training events using ordered keys, grades, session resets and mask digests. Catch passing-grade swaps and count-preserving eligibility swaps. No production data.",
     "ref": "LABEL-BIND",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T19:01:23+00:00",
+    "ended_at": "2026-12-19T19:01:32+00:00",
     "milestone": "LABEL-BIND"
    },
    {
@@ -583,13 +585,13 @@
     "effective": 7,
     "level": 0,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Review existing live and previous-answer calibration limits against recorded evidence. Specify distinct paired checks on invented predictions, including empty bins and unequal histories. No prediction files or scoring.",
     "ref": "SESSION-CAL",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T19:01:32+00:00",
     "milestone": "SESSION-CAL"
    },
    {
@@ -1354,13 +1356,14 @@
     "effective": 3,
     "level": 3,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Use the saved opening and periodic refresh outputs. Localize the 12 differing threshold rows out of 128, quantify count and input differences and state whether the cause can be identified. No replay.",
     "ref": "CADENCE-DRIFT",
     "path_minutes": 30,
     "assigned_at": "2026-12-19T18:56:17+00:00",
+    "ended_at": "2026-12-19T18:59:15+00:00",
     "milestone": "CADENCE-DRIFT"
    },
    {
@@ -1374,13 +1377,14 @@
     "effective": 4,
     "level": 3,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "From the saved 25 fixed pools, compare membership turnover hidden by net counts after 10, 25 and 50 answers. Exclude answered cards, separate new admissions from removals and report matched support.",
     "ref": "CADENCE-SWAPS",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T18:59:15+00:00",
+    "ended_at": "2026-12-19T18:59:24+00:00",
     "milestone": "CADENCE-SWAPS"
    },
    {
@@ -2592,22 +2596,26 @@
      "W01-MATCH",
      "W01-LAUNCHER"
     ],
-    "state": "failed",
-    "priority": 14,
-    "effective": 14,
-    "reason": "Queue job ended without a clean exit",
+    "state": "done",
+    "priority": 23,
+    "effective": 23,
+    "reason": "",
     "needs": [],
     "level": 0,
-    "lane": "GPU",
-    "ticket": "002695",
-    "focus": "W01-ELIGIBLE",
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W01-DECIDE",
     "deliverables": [
-     "W01-ELIGIBLE",
-     "W01-OBSERVED",
      "W01-DECIDE"
     ],
     "completed": 14,
-    "assigned_at": "2026-12-17T13:13:38+00:00"
+    "superseded": [
+     "W01-ELIGIBLE",
+     "W01-OBSERVED"
+    ],
+    "assigned_at": "2026-12-17T13:13:38+00:00",
+    "ended_at": "2026-12-19T18:53:27+00:00",
+    "outcome": "Keep the control. Tiny training matched exactly. The selector saved 193 KiB at peak, but its 0.56% speed estimate was below control variation and the 95% interval included a slowdown."
    },
    {
     "id": "SM176",
@@ -3225,11 +3233,10 @@
     "members": [
      "SESSION-RELOAD"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 5,
     "effective": 5,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -3238,7 +3245,9 @@
     "deliverables": [
      "SESSION-RELOAD"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T18:59:24+00:00",
+    "ended_at": "2026-12-19T19:01:23+00:00"
    },
    {
     "id": "LABEL-BIND",
@@ -3250,11 +3259,10 @@
     "members": [
      "LABEL-BIND"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 6,
     "effective": 6,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -3263,7 +3271,9 @@
     "deliverables": [
      "LABEL-BIND"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:01:23+00:00",
+    "ended_at": "2026-12-19T19:01:32+00:00"
    },
    {
     "id": "SESSION-CAL",
@@ -3278,11 +3288,10 @@
     "members": [
      "SESSION-CAL"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 7,
     "effective": 7,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -3291,7 +3300,8 @@
     "deliverables": [
      "SESSION-CAL"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T19:01:32+00:00"
    },
    {
     "id": "SM232",
@@ -4043,10 +4053,10 @@
     "members": [
      "CADENCE-DRIFT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 3,
     "effective": 3,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-CADENCE"
     ],
@@ -4057,8 +4067,9 @@
     "deliverables": [
      "CADENCE-DRIFT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T18:56:17+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T18:56:17+00:00",
+    "ended_at": "2026-12-19T18:59:15+00:00"
    },
    {
     "id": "CADENCE-SWAPS",
@@ -4072,11 +4083,10 @@
     "members": [
      "CADENCE-SWAPS"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 4,
     "effective": 4,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-CADENCE"
     ],
@@ -4087,7 +4097,9 @@
     "deliverables": [
      "CADENCE-SWAPS"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T18:59:15+00:00",
+    "ended_at": "2026-12-19T18:59:24+00:00"
    },
    {
     "id": "HEAD-TRAIN-PARITY",
@@ -4277,9 +4289,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 0,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -5129,7 +5141,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "0:00",
+   "elapsed": "0:05",
    "progress": null,
    "eta": "~07:11"
   }
