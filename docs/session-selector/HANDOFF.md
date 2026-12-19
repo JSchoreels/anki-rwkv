@@ -113,3 +113,13 @@ One detached CPU-heavy ticket, one numerical thread, five minutes reserved, 275-
 The paired report (002784-sessionreport) retained 12 labeled queries including nine passes, nine live benchmark rows and six known-card pairs including three substitutions. The two AUC calculations excluded the same single-class history and gave opposite changes as designed. All 11 injected faults were rejected. Receipt `c15b332eeaf1d3201fe078186f39e4fa5bd1ac8e979483be42b84868e0b9f489` is final.
 
 The invented grade and recall streams were pinned independently. A control probability of 0.5 coexisted with a binary cost of 0.75 even though the corresponding loss is about 0.6931. The check proves separate population arithmetic only. Require a common source and per-query consistency before interpreting joint evidence. The current reader also discards substitution flags after counting and the small-test AUC oracle enumerates every pair. Keep these limitations visible until addressed. No real prediction, accuracy or policy conclusion.
+
+### Live cost consistency (SESSION-LINK)
+
+One detached CPU-heavy check with two invented logit sequences of seven and thirteen rows. The [fixture](../../scripts/check_session_link.py) runs isolated, pinned historical CPU expressions and compares every labeled probability and both costs against the same source, including labels outside the live benchmark. Require both clamp extremes, exact FP32 per-query agreement and the original masked reductions. Inject nine corruptions per history including inconsistent but re-pinned cost packets, a changed source, invalid clipping and altered non-benchmark rows. This tests single-batch synthetic consistency only. No weights, real histories, scoring admission or device work.
+
+One numerical thread, five minutes reserved, 275-second worker limit. Stop at a changed pin, mismatched cost, missed fault, timeout or pause. Preserve private session-link queue.log and passed.json or STOP. Confirm terminal history and release via `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`. No retry.
+
+### Persistent identity outcome (SESSION-ID)
+
+Persistent encoding (002786-sessionidentity) preserved past identity bytes, first days and calendar phases through five updates under four schedules. Unknown entity probes left dictionaries unchanged. This check covered synthetic, sequential, in-memory state copies. Batch execution, disk restoration, recurrent prediction and metadata provenance remain unverified. Receipt `86cb904de8d67a84758fe4970fd8f19571644e727baa2553b9240b7fa879cf44` is final.

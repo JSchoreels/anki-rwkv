@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Trace metadata and batch entity codes (D-1219-18)](DECISIONS-full.md#d-1219-18---trace-metadata-and-batch-entity-codes-agent). Check what was known at the last answer and preserve independent entity codes in synthetic batches.
+
 - **Agent** - [Check paired evidence and ranking at scale (D-1219-17)](DECISIONS-full.md#d-1219-17---check-paired-evidence-and-ranking-at-scale-agent). Bind probabilities and grade costs, retain metadata strata and check sorted ranks against exhaustive comparisons. Synthetic CPU work only.
 
 - **Agent** - [Preserve session identity codes (D-1219-16)](DECISIONS-full.md#d-1219-16---preserve-session-identity-codes-agent). Check that extending a synthetic history cannot rewrite past inputs. Keep training unchanged.

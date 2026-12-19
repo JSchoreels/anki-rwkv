@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-18 - Trace metadata and batch entity codes (Agent)
+
+Fresh review after [persistent encoding](../session-selector/HANDOFF.md) retained the current queue. The four-week GPU mix remains 79.8% accuracy, 14.5% size, 0.7% speed and 5.0% delivery. There is no verified Tiny device balance or new evidence for a smaller format. Two independent preparations follow the existing paired evidence tasks. Each uses up to 45 CPU minutes and zero GPU minutes.
+
+1. Metadata provenance (SESSION-META). The [endpoint fixture](../../scripts/check_session_endpoints.py) can change a substitution flag on a repeated card. The [adapter](../../scripts/session_adapter.py) requires stable metadata. Trace the [historical replacement rule](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090/scripts/sm71_leak.py#L45-L72) on invented entities. Capture flags before replacement, check missing cards or presets, shared notes and altered suffixes. Report unavailable facts and stop causal use on suffix dependence.
+2. Batched identities (SESSION-ID-BATCH). The [earlier Small batch path](https://github.com/JSchoreels/anki-rwkv/blob/24338d802a2cba46c38eb7ba777d5504719d170b/artifacts/small-model/sm231/score.py#L151-L175) reuses the card index for notes and assumes one deck and preset. Exercise separate lookup maps against the frozen scalar oracle on invented inputs. Stop on any byte difference in the 68 features or any dependence on later answers.
+
+Retire either check if an equivalent implementation is verified. No scoring admission, speed claims or deployment.
+
 ### D-1219-17 - Check paired evidence and ranking at scale (Agent)
 
 Two fresh reviews after [report assembly](../session-selector/HANDOFF.md) and [subset exclusions](../session-selector/COMPARISONS.md) identified three independent gaps. Keep persistent identity encoding first. The approved six training arms and four-week shares (79.8% accuracy, 14.5% size, 0.7% speed, 5.0% delivery) remain unchanged. The Tiny speed proposals still lack an applicable allocation.

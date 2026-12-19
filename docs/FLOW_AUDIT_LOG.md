@@ -1493,3 +1493,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (committed protocol and ticket in queue log) · 6 pushed: ok (main even with origin, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy claimed and released)
 - Synthetic fixtures only. Receipt and queue log verified with 11 pins. No GPU or speed claim.
+
+## 2026-12-19 22:18 Brussels — Session evidence and CPU reserve (002785-factory-session-proof)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main even with origin/main, operator’s 22:14 scan found zero strays)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. Session evidence and CPU reserve commit (6d256e0c) matched scope and passed whitespace checks.
+
+## 2026-12-19 22:19 Brussels — Persistent identity encoding (002786-sessionidentity)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.2 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (6d256e0c and queue.log) · 6 pushed: ok (main current, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy held and released)
+- Invented records only. Three warm-up answers, five updates and four schedules. Five source pins and runner matched receipt 86cb904de8d67a84.

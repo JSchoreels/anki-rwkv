@@ -39,14 +39,15 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after paired reporting
+## CPU priorities after persistent encoding
 
-The [December 19 review](decisions/DECISIONS-full.md#d-1219-17---check-paired-evidence-and-ranking-at-scale-agent) keeps training unchanged. These preparations use invented inputs and zero GPU minutes.
+The [December 19 review](decisions/DECISIONS-full.md#d-1219-18---trace-metadata-and-batch-entity-codes-agent) keeps training unchanged. These preparations use invented inputs and zero GPU minutes.
 
-1. [Persistent identity encoding](session-selector/HANDOFF.md) (SESSION-ID). Preserve entity codes, first days and phases across growing prefixes.
-2. Live cost consistency (SESSION-LINK). Verify that probabilities and costs share a source across all labeled events.
-3. Calibration by metadata (SESSION-STRATA). Separate substituted metadata from original identities and report both clocks.
-4. Scalable paired discrimination (SESSION-AUC-SCALE). Check sorted ranks against exhaustive pairs and exact long-history totals.
+1. [Live cost consistency](session-selector/HANDOFF.md) (SESSION-LINK). Verify that probabilities and costs share a source across all labeled events.
+2. Calibration by metadata (SESSION-STRATA). Separate substituted metadata from original identities and report both clocks.
+3. Scalable paired discrimination (SESSION-AUC-SCALE). Check sorted ranks against exhaustive pairs and exact long-history totals.
+4. Metadata provenance (SESSION-META). Trace which entity information was available at the preceding answer.
+5. Batched identities (SESSION-ID-BATCH). Preserve independent card, note, deck and preset codes across different chunk boundaries.
 
 The [paired report](session-selector/HANDOFF.md) kept the three populations separate. [Exclusion evidence](session-selector/COMPARISONS.md) rejected 23 corruptions. Real membership, calibration tolerance and precision remain open. The [Tiny speed budget review](w01-device/HANDOFF.md) found no transferable allowance.
 

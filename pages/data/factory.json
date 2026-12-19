@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T22:21:35+01:00",
- "updated": "2026-12-19 22:21",
- "material": "83ca58436c61cbac",
+ "generated_at": "2026-12-19T22:22:32+01:00",
+ "updated": "2026-12-19 22:22",
+ "material": "1ebe29ed2cf262fc",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2669,6 +2669,26 @@
     "wait_for": "lane",
     "path_minutes": 45,
     "milestone": "SESSION-META"
+   },
+   {
+    "id": "SESSION-ID-BATCH",
+    "title": "Batch independent entity codes",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ID"
+    ],
+    "priority": 54,
+    "effective": 54,
+    "level": 7,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Map invented card, note, deck and preset IDs separately in batches. Match all 68 identity and day features to the scalar prefix across shared notes, distinct decks, probe order and chunk boundaries. Stop on byte differences or suffix dependence. No data, scoring or speed claim.",
+    "ref": "SESSION-ID-BATCH",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-ID-BATCH"
    },
    {
     "id": "W05-LONG",
@@ -6724,6 +6744,39 @@
     "completed": 0
    },
    {
+    "id": "SESSION-ID-BATCH",
+    "title": "Batch independent entity codes",
+    "action": "Map invented card, note, deck and preset IDs separately in batches. Match all 68 identity and day features to the scalar prefix across shared notes, distinct decks, probe order and chunk boundaries. Stop on byte differences or suffix dependence. No data, scoring or speed claim.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-ID-BATCH"
+    ],
+    "state": "waiting",
+    "priority": 54,
+    "effective": 54,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ID"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-ID-BATCH",
+    "deliverables": [
+     "SESSION-ID-BATCH"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-INVALIDATION",
     "title": "Check stale counts after undo or a deck switch",
     "action": "Trace generation changes in build 126 source through undo, same-card reuse and deck switches. Check delayed callbacks with invented sequences. Stop at unresolved runtime behavior. No app execution.",
@@ -6873,7 +6926,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -7725,7 +7778,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "2:24",
+   "elapsed": "2:25",
    "progress": null,
    "eta": "~07:11"
   }
