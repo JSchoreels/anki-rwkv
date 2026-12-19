@@ -2,6 +2,84 @@
   "version": 1,
   "tasks": [
     {
+      "id": "SM236-GUARD",
+      "title": "Check Big layer order and monotone head",
+      "priority": 20,
+      "lane": "CPU",
+      "needs": [],
+      "minutes": 1,
+      "action": "Trace all 16 layers on synthetic inputs for both orders. Verify the monotone head on the training copy, FP32 master and scoring reload. Stop on any mismatch.",
+      "ref": "SM236",
+      "hold": "The PR source matches. The monotone head is configured on the base model while evaluation uses the master model.",
+      "owner": "Study design",
+      "resume_when": "Pin the reviewed implementation and obtain permission for the isolated synthetic tests. If the carry port is selected, require its checks before either training arm."
+    },
+    {
+      "id": "SM236-SEQ",
+      "title": "Big sequential order (fork)",
+      "priority": 21,
+      "lane": "GPU",
+      "needs": ["SM236-GUARD"],
+      "minutes": 1,
+      "action": "Establish the fork reference for a matched Big layer-order comparison. No GPU time approved.",
+      "ref": "SM236",
+      "hold": "Training and scoring are outside the registration approval.",
+      "owner": "Study design",
+      "resume_when": "A reviewed fork protocol, matched inputs, budget and explicit launch authorization are available."
+    },
+    {
+      "id": "SM236-INT",
+      "title": "Big interleaved order (fork-interleaved)",
+      "priority": 22,
+      "lane": "GPU",
+      "needs": ["SM236-GUARD"],
+      "minutes": 1,
+      "action": "Compare fork-interleaved with fork under matched conditions. No GPU time approved.",
+      "ref": "SM236",
+      "hold": "Training and scoring are outside the registration approval.",
+      "owner": "Study design",
+      "resume_when": "A reviewed interleaved protocol, matched inputs, budget and explicit launch authorization are available."
+    },
+    {
+      "id": "SM237-CARRY",
+      "title": "Check Big state carry and stability",
+      "priority": 20,
+      "lane": "CPU",
+      "needs": [],
+      "minutes": 1,
+      "action": "Review the separate patches. Verify carried shifts, FP32 state and the penalty on all 11 targeted layers. Require single-preset stability for at least 65,536 active updates. Stop on overflow or a state mismatch.",
+      "ref": "SM237",
+      "hold": "The separate carry patch expects trainer blob a5945fe7. The tested base has 98ae29ff and produces cab21e3e instead of e98261c9.",
+      "owner": "Contributor and study design",
+      "resume_when": "Identify the exact base and reproduce the intended trainer or independently review a port. Confirm the test scope before executing any patch."
+    },
+    {
+      "id": "SM237-OFF",
+      "title": "Big interleaved carry without penalty",
+      "priority": 23,
+      "lane": "GPU",
+      "needs": ["SM236-GUARD", "SM237-CARRY"],
+      "minutes": 1,
+      "action": "Use scale 0 as the interleaved carry control with the same 2 × 8,192 cool-down as the treatment. No GPU time approved.",
+      "ref": "SM237",
+      "hold": "The carry comparison has no approved device budget.",
+      "owner": "Study design",
+      "resume_when": "A reviewed carry protocol, matched inputs, budget and explicit launch authorization are available."
+    },
+    {
+      "id": "SM237-ON",
+      "title": "Big interleaved carry with penalty",
+      "priority": 24,
+      "lane": "GPU",
+      "needs": ["SM236-GUARD", "SM237-CARRY"],
+      "minutes": 1,
+      "action": "Use scale 0.1 with the same interleaved carry and 2 × 8,192 cool-down as the scale 0 control. No GPU time approved.",
+      "ref": "SM237",
+      "hold": "The carry comparison has no approved device budget.",
+      "owner": "Study design",
+      "resume_when": "A reviewed carry protocol, matched inputs, budget and explicit launch authorization are available."
+    },
+    {
       "id": "SESSION-CADENCE",
       "title": "Periodic Small queue refresh",
       "priority": 1,
@@ -249,6 +327,24 @@
     }
   ],
   "milestones": [
+    {
+      "id": "SM236",
+      "title": "Big layer order",
+      "goal": "Accuracy",
+      "sizes": ["Big"],
+      "models": ["Big sequential (SM236-SEQ)", "Big interleaved (SM236-INT)"],
+      "action": "Compare the fork and fork-interleaved layer orders proposed in PR #8. Verify the architecture and monotone head before any training decision.",
+      "members": ["SM236-GUARD", "SM236-SEQ", "SM236-INT"]
+    },
+    {
+      "id": "SM237",
+      "title": "Big carry regularization",
+      "goal": "Accuracy",
+      "sizes": ["Big"],
+      "models": ["Big carry control (SM237-OFF)", "Big carry penalty (SM237-ON)"],
+      "action": "Determine whether the contractive penalty helps interleaved Big with carried state. Compare scales 0 and 0.1 with identical cool-downs after the state and stability checks.",
+      "members": ["SM237-CARRY", "SM237-OFF", "SM237-ON"]
+    },
     {
       "id": "SESSION-CADENCE",
       "title": "Refresh the queue in batches",
