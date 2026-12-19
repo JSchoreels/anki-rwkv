@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T00:45:43+01:00",
- "updated": "2026-12-20 00:45",
- "material": "b50add27c7b3f4aa",
+ "generated_at": "2026-12-20T00:46:29+01:00",
+ "updated": "2026-12-20 00:46",
+ "material": "a5897f1434cf4cde",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4330,13 +4330,7 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "SESSION-CARRY-KEY",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -8501,7 +8495,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T23:36:39+00:00",
-    "ended_at": "2026-12-19T23:41:30+00:00"
+    "ended_at": "2026-12-19T23:41:30+00:00",
+    "outcome": "All 340 synthetic lookups matched across two users including 16 after an intervening window. No model or checkpoint claim."
    },
    {
     "id": "DUE-CAPACITY",
@@ -15285,6 +15280,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-CARRY-KEY",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T00:40:24+01:00",
+   "gpu_minutes": 0,
+   "name": "State ownership across chunks (SESSION-CARRY-KEY)",
+   "eval": "Two invented users and 68 windows",
+   "takeaway": "All 340 state lookups matched, including 16 recoveries after an intervening window.",
+   "detail": {
+    "verdict": "The stored state tags stayed with the right user, stream, lane and entity.",
+    "notes": [
+     "The two users shared the same numeric identifiers. The final window was shorter than the others.",
+     "Only synthetic tags were checked. No model or checkpoint was read."
+    ]
+   }
+  },
   {
    "id": "SESSION-MUON-MAP",
    "track": "accuracy",
