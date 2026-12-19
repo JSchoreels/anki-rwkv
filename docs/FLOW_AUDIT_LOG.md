@@ -1213,3 +1213,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (aa821f40 and receipt) · 6 pushed: ok (main current, no stray outputs)
 - 7 timing docs: n/a · 8 no waiting agent: ok (detached pilot) · 9 outside work: ok (separate training lane)
 - All 14 output hashes passed. The same-pass analysis separates the earlier 82% snapshot discrepancy from refresh jumps.
+
+## 2026-12-19 05:26 — Small with 50% grade weight (002737-sm234)
+- verdict: clean
+- 1 lane: ok (GPU and training-source) · 2 quiet: n/a · 3 expected: ok (673m16s of 674 estimated, 840 reserved) · 4 exit: ok (0, released)
+- 5 handoff: ok (live training and dispatch log) · 6 pushed: ok (main even, isolated trainer clean)
+- 7 timing docs: n/a · 8 no waiting agent: ok (detached) · 9 outside work: ok (both concurrent analyses held separate CPU-heavy claims)
+- Both training passes verified. The timing records give no speed verdict.

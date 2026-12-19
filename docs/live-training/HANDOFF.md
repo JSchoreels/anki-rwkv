@@ -34,7 +34,13 @@ The Small full-grade control (SM234-STOCK, 002717-sm234) completed in 11h15m09s.
 
 Small with 20% grade weight (SM234-MIX, 002728-sm234) finished at 18:13:24 Brussels after 11h12m59s. Both passes matched the full-grade control on starting parameters for the arm, trainer revision, input protocol, 34 common options and update order. Each arm continued from its own first-pass weights and Muon state. Both checkpoint pairs matched the recorded hashes. A dashboard check briefly retired the live ticket in error. The same process continued with restored claims and exited successfully, releasing both claims. No restart or second run was needed. Event-level mask identity remains unverified. No scoring or accuracy conclusion.
 
-Small with 50% grade weight (SM234-MID, 002737-sm234) started automatically at 18:13 Brussels. The dispatch, launch and input receipts matched the approved packet and control settings except for grade weight. Check both passes, initial parameters, order and continuation after the unique queue exit. Keep the event-mask and scoring reviews separate. The remaining Tiny 10% arm (SM235-LIGHT) stays under automatic dispatch.
+Small with 50% grade weight (SM234-MID, 002737-sm234) completed at 05:26:39 Brussels on December 19 after 11h13m16s. Both passes matched the frozen order and counts. Across the three arms, starting parameters, protocol, trainer revision, runtime configuration and all 34 shared options agreed. Each arm resumed its own parameters and Muon state. The final update counter reached 816,742.
+
+The Small training review (SM234-REVIEW) is complete. Hold scoring. The logged counts cannot establish which individual reviews contributed to the loss. Require matched event masks, authenticated four-grade labels, a fixed scoring precision and an applicable calibration limit before separate scoring approval. No accuracy or speed conclusion.
+
+## Tiny 10% training · December 19
+
+Tiny with 10% grade weight (SM235-LIGHT, 002744-sm235) started automatically at 05:26:40 Brussels. The start, admission, execution and input receipts matched the approved packet. The input protocol and options matched the archived Tiny reference with the specified weight change. Estimate 296 GPU minutes, cap 380. This is the last approved training packet. At exit verify both passes against the archived Tiny controls, including actual starting weights, runtime configuration, update order and optimizer continuity. Preserve the separate mask and scoring gates.
 
 ## Recovery
 
