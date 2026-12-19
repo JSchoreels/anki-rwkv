@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T22:41:33+01:00",
- "updated": "2026-12-19 22:41",
- "material": "5b63073a07a6af66",
+ "generated_at": "2026-12-19T22:46:25+01:00",
+ "updated": "2026-12-19 22:46",
+ "material": "9be7e2b24bae0232",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2707,13 +2707,14 @@
     "effective": 54,
     "level": 7,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Map invented card, note, deck and preset IDs separately in batches. Match all 68 identity and day features to the scalar prefix across shared notes, distinct decks, probe order and chunk boundaries. Stop on byte differences or suffix dependence. No data, scoring or speed claim.",
     "ref": "SESSION-ID-BATCH",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T21:39:17+00:00",
+    "ended_at": "2026-12-19T21:44:04+00:00",
     "milestone": "SESSION-ID-BATCH"
    },
    {
@@ -3560,13 +3561,13 @@
     "effective": 55,
     "level": 16,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Reduce paired invented time series with fixed prefix rosters. Separate membership, rank, eligibility timers and session resets at 82%, 80% and 85%. Check reversals, reopenings and common top ranks with empty or short pools. Stop on unmatched clocks, keys or suffix changes. No real data or policy change.",
     "ref": "SESSION-POOL",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-19T21:44:04+00:00",
     "milestone": "SESSION-POOL"
    },
    {
@@ -6790,11 +6791,10 @@
     "members": [
      "SESSION-POOL"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 55,
     "effective": 55,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-RANK",
      "SESSION-PREFIX",
@@ -6807,7 +6807,8 @@
     "deliverables": [
      "SESSION-POOL"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T21:44:04+00:00"
    },
    {
     "id": "W03-ROUTE",
@@ -6930,10 +6931,10 @@
     "members": [
      "SESSION-ID-BATCH"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 54,
     "effective": 54,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-ID"
     ],
@@ -6944,8 +6945,10 @@
     "deliverables": [
      "SESSION-ID-BATCH"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T21:39:17+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T21:39:17+00:00",
+    "ended_at": "2026-12-19T21:44:04+00:00",
+    "outcome": "All 68 columns matched across 168 synthetic rows in 24 comparisons. Rejected 23 invalid inputs. No speed or model verdict."
    },
    {
     "id": "SESSION-ID-RESTORE",
@@ -7164,7 +7167,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -8016,7 +8019,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "2:44",
+   "elapsed": "2:48",
    "progress": null,
    "eta": "~07:11"
   }
@@ -13400,6 +13403,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-ID-BATCH",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T22:42:13+01:00",
+   "gpu_minutes": 0,
+   "name": "Batched entity codes (SESSION-ID-BATCH)",
+   "eval": "168 synthetic probe rows across three prefixes, two query orders and four chunk sizes",
+   "takeaway": "Batched lookups matched the scalar reference byte for byte across all 68 identity and day features.",
+   "detail": {
+    "verdict": "All 24 comparisons passed and 23 invalid inputs were rejected.",
+    "notes": [
+     "The first five probes remained unchanged as both prefixes grew.",
+     "No measurements of model accuracy, metadata availability or inference speed."
+    ]
+   }
+  },
   {
    "id": "SESSION-META",
    "track": "accuracy",
