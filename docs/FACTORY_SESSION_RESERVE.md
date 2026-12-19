@@ -39,14 +39,17 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after calibration by metadata
+## CPU priorities after the metadata trace
 
-The [December 19 review](decisions/DECISIONS-full.md#d-1219-19---prepare-idle-queue-and-four-cell-reports-agent) keeps training unchanged. Each preparation uses invented inputs and zero GPU minutes.
+The [December 19 review](decisions/DECISIONS-full.md#d-1219-20---check-prior-metadata-and-restored-identities-agent) keeps training unchanged. Each preparation uses invented inputs and zero GPU minutes.
 
-1. Metadata provenance (SESSION-META). Trace which entity information was available at the preceding answer.
-2. Batched identities (SESSION-ID-BATCH). Preserve independent card, note, deck and preset codes across different chunk boundaries.
-3. Paired idle scheduling report (SESSION-POOL). Distinguish rank, membership, resets and independent timers across a matched time series.
-4. Four-cell Small recall collector (SESSION-FACTORIAL). Check streamed evidence against the complete four-cell comparison.
+1. [Batched identities](session-selector/HANDOFF.md) (SESSION-ID-BATCH). Preserve independent card, note, deck and preset codes across different chunk boundaries.
+2. Paired idle scheduling report (SESSION-POOL). Distinguish rank, membership, resets and independent timers across a matched time series.
+3. Four-cell Small recall collector (SESSION-FACTORIAL). Check streamed evidence against the complete four-cell comparison.
+4. Prior metadata (SESSION-META-PREFIX). Trace uncertainty from earlier updates into later rows, including warm-up.
+5. Restored identities (SESSION-ID-RESTORE). Compare restoration, undo and branching to replay from a known prefix.
+
+The [metadata trace](session-selector/HANDOFF.md) showed an export-only change can alter earlier inputs. Keep causal interpretation closed without evidence from the decision time.
 
 [Scalable paired discrimination](session-selector/HANDOFF.md) matched the ten billion constructed pairs. [Live cost consistency](session-selector/HANDOFF.md) stopped at an incorrect fixture assumption. Keep the failure closed without a retry. [Calibration by metadata](session-selector/COMPARISONS.md) showed why separate groups matter.
 

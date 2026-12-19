@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Check prior metadata and restored identities (D-1219-20)](DECISIONS-full.md#d-1219-20---check-prior-metadata-and-restored-identities-agent). Track unsafe updates through a synthetic prefix and verify identity replay after restore and undo.
+
 - **Agent** - [Prepare idle queue and four-cell reports (D-1219-19)](DECISIONS-full.md#d-1219-19---prepare-idle-queue-and-four-cell-reports-agent). Preserve the failed cost check. Prepare independent synthetic comparisons of idle scheduling and live recall.
 
 - **Agent** - [Trace metadata and batch entity codes (D-1219-18)](DECISIONS-full.md#d-1219-18---trace-metadata-and-batch-entity-codes-agent). Check what was known at the last answer and preserve independent entity codes in synthetic batches.

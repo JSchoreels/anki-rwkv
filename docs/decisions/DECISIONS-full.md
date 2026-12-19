@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-20 - Check prior metadata and restored identities (Agent)
+
+The [metadata trace](../session-selector/HANDOFF.md) established that an export-only change can alter two earlier replacements in a constructed history. It cannot establish the prevalence or impact in observed histories. Fresh review keeps batched identities, idle comparisons and four-cell collection first. Four-week GPU shares remain 79.8% accuracy, 14.5% size, 0.7% speed and 5.0% delivery. No new size evidence or transferable speed allowance changes the training queue.
+
+1. Prior metadata (SESSION-META-PREFIX). An unavailable assignment could affect later cards through shared state even when the row itself is excluded from a metric. Use invented events to locate the first unsafe update and affected suffix, including warm-up. Preserve descriptive inputs. Stop causal use on missing provenance, altered earlier inputs or inherited uncertainty. Do not impute or change the scored population.
+2. Restored identities (SESSION-ID-RESTORE). The persistent identity comparison covered in-memory copies only. Use synthetic state to verify a fresh-process restore and undo before a branch against replay from warm-up. Require exact identity and day features plus matching dictionaries. Stop on byte differences, stale keys or lost precision in 64-bit identifiers.
+
+Each has a 45 CPU-minute ceiling and uses zero GPU minutes. Withdraw either if equivalent evidence is verified. No scoring admission, actual histories, production restore or application changes.
+
 ### D-1219-19 - Prepare idle queue and four-cell reports (Agent)
 
 The [live cost check](../session-selector/HANDOFF.md) stopped on an invalid exact-zero assumption. Preserve the failure without a retry. The [calibration check](../session-selector/COMPARISONS.md) demonstrated cancellation between sources. Neither test establishes model quality. Fresh design review retained the registered ranking, metadata and identity work. Four-week GPU shares remain 79.8% accuracy, 14.5% size, 0.7% speed and 5.0% delivery. Keep approved training unchanged. Tiny speed checks still lack a scoped balance.

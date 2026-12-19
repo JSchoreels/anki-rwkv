@@ -143,3 +143,15 @@ One numerical thread, five minutes reserved and a 275-second worker limit. Stop 
 ### Scalable paired discrimination outcome (SESSION-AUC-SCALE)
 
 Scalable paired discrimination (002790-sessionaucscale) passed the exhaustive comparison for both clocks on small invented histories and rejected all 16 invalid cases. In a separate constructed history, 100,000 remembered and 100,000 forgotten cards formed ten billion pairs. The reader counted ten billion ties for the control and five billion ties plus five billion concordant pairs for the candidate. AUC matched the designed values of 0.50 and 0.75. This verifies counting and tie handling only. No measured model or timing comparison. Preserve receipt `24963fc4d9b1d467c020178bf76363c5a6d17bb781aa12eb995c859ce88ed6fc` without replay.
+
+### Batched entity codes (SESSION-ID-BATCH)
+
+One detached CPU-heavy check with a [batch reader](../../scripts/session_identity_batch.py) and [synthetic comparison](../../scripts/check_session_identity_batch.py). Use independent lookup maps for card, note, deck and preset IDs. Reuse the pinned scalar prefix implementation and the historical day periods. Compare all 68 identity and day features byte for byte over three prefixes, both probe orders and four chunk sizes. Include repeated cards, shared notes across decks, distinct presets, an ID shared across namespaces and first days that differ from query days. Hold the original five probes fixed through both prefix extensions. Only completed answers may extend the dictionaries. Reject unknown, mutated, empty or pre-first-day queries. Stop at any unexplained byte or state change. No real data, weights, scoring, time comparison or inference about the historical availability of the supplied identifiers.
+
+One numerical thread, five minutes reserved, 275-second worker limit. Stop at changed pins, pause, mismatch or timeout. Preserve private session-id-batch queue.log and passed.json or STOP. Confirm terminal history and release via `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`. No retry.
+
+### Metadata provenance outcome (SESSION-META)
+
+Metadata provenance (002793-sessionmeta) exited cleanly. The historical replacement rule changed the deck and preset on reviews 2 and 5 of the same missing card after a closer, unreviewed card appeared in the invented export. Adding a later answer alone left all earlier rows unchanged. Two other reviews lacked only a preset. All four incompatible comparisons were rejected.
+
+Preserve the original missing-field flags before substitution. An export-derived neighbour cannot establish which deck or preset was available at an earlier answer. Keep causal interpretation closed without independent evidence. These six synthetic reviews establish a mechanism only. Real prevalence and impact on model accuracy remain unknown. Preserve receipt `ee40b10e3d2302c5a15c4582ae3196a1e7168d6ac9ebdb35d17a0861c28a6aaf`.

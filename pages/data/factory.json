@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T22:40:38+01:00",
- "updated": "2026-12-19 22:40",
- "material": "ba97d3100a50802b",
+ "generated_at": "2026-12-19T22:41:33+01:00",
+ "updated": "2026-12-19 22:41",
+ "material": "5b63073a07a6af66",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2717,6 +2717,26 @@
     "milestone": "SESSION-ID-BATCH"
    },
    {
+    "id": "SESSION-ID-RESTORE",
+    "title": "Restore and undo prefix identities",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ID"
+    ],
+    "priority": 57,
+    "effective": 57,
+    "level": 7,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Restore a synthetic identity dictionary in a fresh process. Undo a first appearance, branch and compare all 68 identity and day features plus subsequent dictionaries to replay from warm-up. Reject mismatched seeds, stale prefix keys, truncated state and reordered or lossy 64-bit IDs. No application, data or model use.",
+    "ref": "SESSION-ID-RESTORE",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-ID-RESTORE"
+   },
+   {
     "id": "W05-LONG",
     "title": "Long Tiny recurrence gradients",
     "lane": "CPU",
@@ -2884,6 +2904,27 @@
     "assigned_at": "2026-12-17T17:08:48+00:00",
     "ended_at": "2026-12-17T17:10:50+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SESSION-META-PREFIX",
+    "title": "Trace metadata across prior updates",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-META",
+     "SESSION-ADAPTER"
+    ],
+    "priority": 56,
+    "effective": 56,
+    "level": 8,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Check provenance for every invented completed update, including warm-up and excluded events. Locate the first unsafe assignment and affected later rows. Preserve descriptive inputs and reject causal use on missing provenance, changed earlier bytes or unsafe shared state. No imputation or scoring.",
+    "ref": "SESSION-META-PREFIX",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-META-PREFIX"
    },
    {
     "id": "W03-PARITY",
@@ -3576,7 +3617,13 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [],
+  "reviews": [
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SESSION-META-PREFIX",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   }
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -6864,7 +6911,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T21:34:29+00:00",
-    "ended_at": "2026-12-19T21:39:17+00:00"
+    "ended_at": "2026-12-19T21:39:17+00:00",
+    "outcome": "An unreviewed card changed deck and preset replacements for two earlier synthetic rows. Four comparisons rejected. Historical availability remains unverified."
    },
    {
     "id": "SESSION-ID-BATCH",
@@ -6898,6 +6946,39 @@
     ],
     "completed": 0,
     "assigned_at": "2026-12-19T21:39:17+00:00"
+   },
+   {
+    "id": "SESSION-ID-RESTORE",
+    "title": "Restore and undo prefix identities",
+    "action": "Restore a synthetic identity dictionary in a fresh process. Undo a first appearance, branch and compare all 68 identity and day features plus subsequent dictionaries to replay from warm-up. Reject mismatched seeds, stale prefix keys, truncated state and reordered or lossy 64-bit IDs. No application, data or model use.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-ID-RESTORE"
+    ],
+    "state": "waiting",
+    "priority": 57,
+    "effective": 57,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ID"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-ID-RESTORE",
+    "deliverables": [
+     "SESSION-ID-RESTORE"
+    ],
+    "completed": 0
    },
    {
     "id": "DUE-INVALIDATION",
@@ -7003,6 +7084,40 @@
     "outcome": "The approved Tiny preset has no learned starts. Six input gradients suffice for the detached recurrence."
    },
    {
+    "id": "SESSION-META-PREFIX",
+    "title": "Trace metadata across prior updates",
+    "action": "Check provenance for every invented completed update, including warm-up and excluded events. Locate the first unsafe assignment and affected later rows. Preserve descriptive inputs and reject causal use on missing provenance, changed earlier bytes or unsafe shared state. No imputation or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-META-PREFIX"
+    ],
+    "state": "waiting",
+    "priority": 56,
+    "effective": 56,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-META",
+     "SESSION-ADAPTER"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-META-PREFIX",
+    "deliverables": [
+     "SESSION-META-PREFIX"
+    ],
+    "completed": 0
+   },
+   {
     "id": "W05-BUDGET",
     "title": "Resolve Tiny speed budget applicability",
     "action": "Trace existing round limits and completed timing receipts. Decide whether either Tiny proposal has remaining applicable budget. Exclude unused selector allowance and proposed ceilings. Stop on missing authority, no device reservation.",
@@ -7049,9 +7164,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 4,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -7901,7 +8016,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "2:43",
+   "elapsed": "2:44",
    "progress": null,
    "eta": "~07:11"
   }

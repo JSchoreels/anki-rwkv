@@ -1542,3 +1542,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (31eecb01, ticket in queue.log) · 6 pushed: ok (main even with origin, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Synthetic check matched ten billion pairs, AUC 0.50 and 0.75, and 16 fault cases. No speed claim.
+
+## 2026-12-19 22:37 Brussels — Synthetic rank evidence (002792-factory-ranks-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator’s 22:34 scan found zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. Synthetic rank evidence and metadata protocol (e9b8b76c) matched scope and passed whitespace checks.
+
+## 2026-12-19 22:39 Brussels — Metadata provenance (002793-sessionmeta)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.5 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (e9b8b76c and queue.log) · 6 pushed: ok (main even with origin, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Receipt ee40b10e3d2302c5 matched. Two of six synthetic rows changed after an export-only change. Four comparisons were rejected and causal admission stayed closed.
