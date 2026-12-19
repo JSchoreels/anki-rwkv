@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:14:45+01:00",
- "updated": "2026-12-19 23:14",
- "material": "4beeae267f29b6d5",
+ "generated_at": "2026-12-19T23:16:00+01:00",
+ "updated": "2026-12-19 23:16",
+ "material": "7735741cd709ff03",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3498,13 +3498,14 @@
     "effective": 61,
     "level": 13,
     "minutes": 35,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace the 30-frame limit, snapshots, redo, cache and paired serializer in build 126 source. Bound retained and temporary bytes for an additional Small state where supported. Separate touched streams from whole maps and serialized bytes from resident memory. Stop at unknown ownership, missing routing or unbounded allocation. No app execution.",
     "ref": "STATE-UNDO-COST",
     "path_minutes": 35,
     "assigned_at": "2026-12-19T22:14:23+00:00",
+    "ended_at": "2026-12-19T22:15:48+00:00",
     "milestone": "STATE-UNDO-COST"
    },
    {
@@ -3682,6 +3683,48 @@
     "milestone": "DUE-DEADLINES"
    },
    {
+    "id": "DUE-ANCHOR-CLOCK",
+    "title": "Locate the last answer clock",
+    "lane": "CPU",
+    "needs": [
+     "DUE-POLICY",
+     "DUE-ASYNC"
+    ],
+    "priority": 62,
+    "effective": 62,
+    "level": 17,
+    "minutes": 45,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Trace the completed answer timestamp across cached, fresh, restored and undo paths in pinned build 126 source. Identify the first unavailable field or inconsistent time unit. Keep actual timers separate. Stop at an unverified clock or missing persisted identity.",
+    "ref": "DUE-ANCHOR-CLOCK",
+    "path_minutes": 45,
+    "assigned_at": "2026-12-19T22:15:48+00:00",
+    "milestone": "DUE-ANCHOR-CLOCK"
+   },
+   {
+    "id": "DUE-PARTIAL",
+    "title": "Bound partial queue refresh coverage",
+    "lane": "CPU",
+    "needs": [
+     "DUE-POLICY",
+     "DUE-ASYNC"
+    ],
+    "priority": 63,
+    "effective": 63,
+    "level": 17,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace rotating probes, synchronous and asynchronous merge, exact order and rebuild triggers in build 126 source. Determine fixed-rank reach and whether a previous score can persist. Stop at unverified invalidation or coverage. No runtime claims.",
+    "ref": "DUE-PARTIAL",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "DUE-PARTIAL"
+   },
+   {
     "id": "DUE-CAPACITY",
     "title": "Project displayed review counts",
     "lane": "CPU",
@@ -3709,13 +3752,7 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "SESSION-RANK-STREAM",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -6040,10 +6077,10 @@
     "members": [
      "STATE-UNDO-COST"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 61,
     "effective": 61,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "STATE-ORDER"
     ],
@@ -6054,8 +6091,9 @@
     "deliverables": [
      "STATE-UNDO-COST"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T22:14:23+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:14:23+00:00",
+    "ended_at": "2026-12-19T22:15:48+00:00"
    },
    {
     "id": "W05-LONG",
@@ -6827,7 +6865,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T22:06:26+00:00",
-    "ended_at": "2026-12-19T22:11:42+00:00"
+    "ended_at": "2026-12-19T22:11:42+00:00",
+    "outcome": "Both synthetic clocks matched exhaustive ranking. Counted 1,073,741,824 boundary pairs in a separate case and rejected 21 faults."
    },
    {
     "id": "SESSION-REPORT",
@@ -7251,7 +7290,78 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T22:13:27+00:00",
-    "ended_at": "2026-12-19T22:14:23+00:00"
+    "ended_at": "2026-12-19T22:14:23+00:00",
+    "outcome": "Three deadlines can cause a rebuild on queue access. Installed scores can be reused. Automatic desktop redraw remains unverified."
+   },
+   {
+    "id": "DUE-ANCHOR-CLOCK",
+    "title": "Locate the last answer clock",
+    "action": "Trace the completed answer timestamp across cached, fresh, restored and undo paths in pinned build 126 source. Identify the first unavailable field or inconsistent time unit. Keep actual timers separate. Stop at an unverified clock or missing persisted identity.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Big"
+    ],
+    "models": [
+     "Matched six-bit Small (SM231)",
+     "Causal Small (SM232)",
+     "Session-aware Big (SM188)"
+    ],
+    "members": [
+     "DUE-ANCHOR-CLOCK"
+    ],
+    "state": "claimed",
+    "priority": 62,
+    "effective": 62,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "DUE-POLICY",
+     "DUE-ASYNC"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-ANCHOR-CLOCK",
+    "deliverables": [
+     "DUE-ANCHOR-CLOCK"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-19T22:15:48+00:00"
+   },
+   {
+    "id": "DUE-PARTIAL",
+    "title": "Bound partial queue refresh coverage",
+    "action": "Trace rotating probes, synchronous and asynchronous merge, exact order and rebuild triggers in build 126 source. Determine fixed-rank reach and whether a previous score can persist. Stop at unverified invalidation or coverage. No runtime claims.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Big"
+    ],
+    "models": [
+     "Matched six-bit Small (SM231)",
+     "Causal Small (SM232)",
+     "Session-aware Big (SM188)"
+    ],
+    "members": [
+     "DUE-PARTIAL"
+    ],
+    "state": "waiting",
+    "priority": 63,
+    "effective": 63,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-POLICY",
+     "DUE-ASYNC"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-PARTIAL",
+    "deliverables": [
+     "DUE-PARTIAL"
+    ],
+    "completed": 0
    },
    {
     "id": "W03-START",
@@ -7355,7 +7465,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T22:11:42+00:00",
-    "ended_at": "2026-12-19T22:13:27+00:00"
+    "ended_at": "2026-12-19T22:13:27+00:00",
+    "outcome": "At fixed scope the synthetic display stayed at two as uncapped reviews rose from two to four. Six invalid cases rejected."
    },
    {
     "id": "W05-BUDGET",
@@ -7404,7 +7515,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 0,
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -8256,7 +8367,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:17",
+   "elapsed": "3:18",
    "progress": null,
    "eta": "~07:11"
   }
