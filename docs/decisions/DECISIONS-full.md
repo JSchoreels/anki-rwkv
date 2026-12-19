@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-02 - Refill the session research reserve (Agent)
+
+The five approved training packets ran out on 19 December. The early warning and the later floor and exhaustion alerts were acknowledged while the shortage remained open. The operator's execution-only handoff left nobody responsible for preparing the next eligible packets. Jonathan asked for continuous operation with at least 24 hours in reserve. The operator now owns recovery, commissions a fresh design ranking on a shortfall and checks that signed, unstarted work actually restores coverage. Preserve the single dispatcher, stopped work, timing isolation, duplicate guards, scope and exploration limits. A persistent shortage needs an actionable restart condition and a new check, even after acknowledgement.
+
+Under D-1213-01 and D-1217-08, the independent ranking selected the [session reserve](../FACTORY_SESSION_RESERVE.md). First isolate the gap and the two session history inputs on Small (SM238). Next test history alone against a matched control on Tiny (SM239). Then address the cadence discrepancy and the evidence required for paired evaluation. Six distinct training arms reuse eligible public training data and existing all-input controls. The 3,288-minute forecast leaves 2,614 minutes after the first Small start if all six are admitted. Count only live verified permits. No prior arm is redundant. No repeated scoring, validation expansion, donor input, deployment or change to the scheduling rollback. Suspend admission on a failed prerequisite and stop affected arms on a failed receipt. Remove only unstarted work if superseded.
+
+### D-1219-01 - Automatic bounded speed comparisons (You)
+
+Jonathan authorized the Tiny selector device comparison (W01-DEVICE) and removed the separate approval requirement for speed experiments that preserve correctness and stay within budget. This supersedes the timing restriction in D-1217-08 for eligible experiments. Use the existing 30-minute estimate as a conservative hard upper limit for this comparison. Match the control and treatment on the previously checked public prefix, measure training time and memory under exclusive timing conditions, and reject any correctness regression. Keep the prior untimed evidence separate. Stop at the applicable budget or on a failed gate. Obtain approval for a higher budget, a real trade-off or new scope. Preserve the campaign limits, quiet windows, quality gates and validation requirements. Restore the earlier approval rule if Jonathan withdraws this authorization.
+
 ### D-1217-12 - Test anchored membership and order (Agent)
 
 The [scheduling comparison](../native-scheduling/HANDOFF.md#small-replay-saved-big-traces-and-policy-decision) favors testing prior Small (SM113) for anchored membership and Ascending R with current Small (SM205) at presentation. Near 82% six session inputs helped live recall but hurt last-answer estimates. In the saved pools a stable count hid swaps and the first card sometimes changed with identical membership. The isolated Small controls matched. In the saved dynamic Big fixture membership stayed fixed while order changed seven times with advancing clocks.

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import secrets
 import sqlite3
+import time
 
 if __package__:
     from .factory_dag import TICKET, digest, identity, require, schedule, validate, validate_gate
@@ -52,12 +53,22 @@ def supervision(home, now):
     return "active"
 
 
+def read_ticket(path):
+    """A Windows atomic replacement can briefly deny sharing at queue exit."""
+    for delay in (.02,.05,.1):
+        try:
+            return read(path)
+        except PermissionError:
+            time.sleep(delay)
+    return read(path)  # Persistent access failures must still stop admission.
+
+
 def environment():
     """Never sweep the queue or probe Windows PIDs from the auditor."""
     live = {}
     for path in (QUEUE/"tickets").glob("*.json"):
         try:
-            row = read(path)
+            row = read_ticket(path)
         except FileNotFoundError:
             continue  # atomic dequeue between listing and open
         require(row["ticket"] == path.stem, "Queue file mismatch")
@@ -195,7 +206,8 @@ def transact(op, key=None, token=None, detail=None, *, db=DB, source=PLAN, clock
                 definitions = include_prerequisites(read(MILESTONES)+program_groups, links)
                 graph["reviews"] = review_milestones(graph, definitions)
                 graph["milestones"] = project(graph, definitions)
-                graph["reserve"] = reserve(graph,permits,now)
+                timed = {k for k,t in tasks.items() if t.get("timing")}
+                graph["reserve"] = reserve(graph,permits,now,env["windows"],timed)
                 graph["reserve"]["watchdog"] = supervision(db.parent,now)
                 if graph["reserve"]["watchdog"]=="overdue":
                     graph["alerts"].append("watchdog-overdue")

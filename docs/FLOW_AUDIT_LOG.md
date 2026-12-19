@@ -1234,3 +1234,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 6 pushed: ok (main matches origin/main at ed38f1ea, includes 16ce7ec0, zero stray branch copies)
 - 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
 - Git claim only. History records detachment at acquisition and the claim was released. Both commits passed git show --check. Synthetic tests still require review and permission.
+
+## 2026-12-19 19:42 — Tiny selector plan and status (002746-factory-w01-plan, 002748-factory-w01-status)
+- verdict: clean. The scan after Tiny timing found no stray copies.
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (plan 68707e25 and dashboard correction aa97e463 on main, no commits ahead)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git claims only. Both detached at acquisition and released. The publisher now includes the approved Tiny owner in the queue summary as well as the graph.
+
+## 2026-12-19 19:53 — Tiny selector timing (002747-w01device)
+- verdict: clean
+- 1 lane: ok (timing, GPU, training source, heavy CPU) · 2 quiet: ok · 3 expected: ok (681.8 s of 720 s, children 680.84 s of 695 s) · 4 exit: ok (0, released)
+- 5 handoff: ok (68707e25 and queue.log) · 6 pushed: ok (main and Tiny reference current, zero stray branch copies)
+- 7 timing docs: ok ([paired timing](w01-device/HANDOFF.md)) · 8 no waiting agent: ok (detached) · 9 outside work: ok (no overlapping heavy claims, CPU/GPU at most 10%/0% at start)
+- All 16 processes preserved the archived updates and final digest. No allocator retries or out-of-memory events. Training speed remained inconclusive. Keep the control.

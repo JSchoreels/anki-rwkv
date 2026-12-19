@@ -1,0 +1,36 @@
+# Session inputs and stable due counts
+
+## What survives without the live gap?
+
+The [matched six-bit comparison (SM231)](https://github.com/JSchoreels/anki-rwkv/blob/24338d802a2cba46c38eb7ba777d5504719d170b/artifacts/small-model/sm231/result.md) favored session inputs at presentation and the previous model for scheduling. The [four-arm pilot (SM232)](https://github.com/JSchoreels/anki-rwkv/blob/2019f562bb7b5ed1144868141263c65d339820b8/artifacts/small-model/sm232/result.md) did not isolate the effect of the gap from the other clocks. A [periodic refresh (SESSION-CADENCE)](session-cadence/HANDOFF.md) every ten answers retained about half the measured improvement and still moved due counts. The next comparison asks how much of the gain is available from the number of earlier reviews in this session and the fraction rated Again among the previous ten.
+
+The [19 December ranking](decisions/DECISIONS-full.md#d-1219-02---refill-the-session-research-reserve-agent) uses the [existing training protocol](FACTORY_LIVE_RESERVE.md) and [launcher](../scripts/factory_live_train.py). The six new arms are independent training runs. No evaluation, release or change to the Anki fork follows from a training exit.
+
+| Study and arm | Gap | Session position and recent Again | Masked columns including the preset | Estimated GPU minutes | Maximum |
+| --- | --- | --- | --- | ---: | ---: |
+| Small control (SM238-NONE) | Off | Off | 22, 24–29 | 674 | 840 |
+| Small history (SM238-HISTORY) | Off | On | 22, 24–27 | 674 | 840 |
+| Small gap (SM238-GAP) | On | Off | 22, 25–29 | 674 | 840 |
+| Small gap and history (SM238-BOTH) | On | On | 22, 25–27 | 674 | 840 |
+| Tiny control (SM239-NONE) | Off | Off | 22, 24–29 | 296 | 380 |
+| Tiny history (SM239-HISTORY) | Off | On | 22, 24–27 | 296 | 380 |
+
+The four Small arms form a two-by-two factorial comparison. Drop the rolling 10- and 60-minute counts and elapsed session minutes in all four. Keep column 22 disabled as in the original presets. Apply masks to query and update rows during training and recurrent inference. These are zeros in normalized input space. Session history still resets after a 30-minute break. Other clock inputs can advance. No model is assumed to keep the queue fixed by itself.
+
+## Controls and resource limits
+
+Use the two public filtered partitions (DQ08 v2) with the existing historical padded starts, Instant-only hard labels, conditional grade weight 1, seed 2026, fresh Muon, BF16 computation and FP32 master. Historical initialization predates the exclusion. Each arm uses two full passes of 8,000 public histories, 579,585,986 presentations, 503,568,522 Instant labels and 22,006 updates per pass. Keep the 32,768-review strided carry chunks and the continuous learning-rate schedule. Check the first checkpoint and optimizer, then continue with the original second-pass shuffle. Pin the planned input and option digests before changing only the feature mask. Check both pass orders against the archived digests and verify the active architecture reported by the trainer. Run the [CPU input checks](../scripts/check_factory_session.py) before admission. Reject missing controls, pre-existing outputs, altered feature columns, nonfinite updates, changed counts, failed checks and budget overruns. Never retry a partial arm automatically.
+
+Reuse full-input Small (SM234-STOCK) and Tiny (SM226-STOCK) for descriptive contrasts. Do not retrain those arms or use either as the no-session control. Small estimates use 672–675 measured training minutes on the three matched full-pass runs. The latest Tiny run took about 297 minutes. One ticket per arm, 3,288 estimated GPU minutes in total, 4,120 maximum across all six. Count only verified unstarted packets with permits valid through their projected slot. A failure holds the other arms of its study for review. Respect quiet windows, stops and the exploration rule.
+
+## Evaluation is separate
+
+For each size the primary contrast is history against its matched no-session control. For Small also report both gap contrasts, both history contrasts and their interaction. Compare the three-input Small model against the saved six-input control to estimate the incremental value of the rolling clocks. Keep these secondary comparisons exploratory. No arm selection based on interim quality.
+
+Before any scoring decision, independently authenticate the ordered review keys, label masks, four-grade labels, checkpoint identity, feature masks, precision and the applicable calibration bounds. Keep evaluation restricted to the registered public development scope. No campaign, private, wider validation or sealed test data. Report paired per-history intervals, matched coverage and precision. Require at least 0.05% relative live Instant LogLoss improvement and an upper paired bound below zero with two-sided 97.5% intervals for the two primary comparisons. Preserve the existing four-grade and conditional costs below 0.5% and 1% respectively. Do not infer model quality from training receipts.
+
+Report the previous-answer endpoint separately. Require no increase in boundary loss, no reduction in within-history AUC and compliance with the registered calibration limits before considering scheduling use. Compare changes to due membership, count, first eligible card and Ascending R through idle offsets at 82%, then 80% and 85%. Check 30-minute session resets separately. Include the fixed membership and rank policy, expire legitimate timers independently and keep achieved retention and real workloads outside these claims. The rollback stays in force.
+
+## Operator handoff
+
+Only the existing dispatcher launches reviewed packets. For each ID verify the private approval, launch receipt, unique ticket, exit, input receipt, both pass receipts and completion record under the operator's approved directory. Training outputs are in the filtered training checkout under `artifacts/small-model/<lowercase-ID>-p1/` and `-p2/`. Follow the [operating rules](FACTORY_GRAPH.md#rolling-reserve-and-automatic-dispatch). Recheck unstarted coverage at each start. The earlier packet readers for other studies do not certify these feature masks.

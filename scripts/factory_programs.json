@@ -324,6 +324,154 @@
       "minutes": 45,
       "action": "Use invented state records and saved format evidence to derive the break-even fraction of changed entities for incremental lossless snapshot updates. Verify round trips, fallback and worst-case byte costs. Do not change the format or use real collections.",
       "ref": "T24-SNAPSHOT-REPLAY"
+    },
+    {
+      "id": "SM238-NONE",
+      "title": "Small without session inputs",
+      "priority": 10,
+      "lane": "GPU",
+      "needs": [],
+      "minutes": 840,
+      "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
+      "ref": "SM238",
+      "dispatch": "69aa3f48d5e3dc868c99f7e42595e26f33e0e141e3775cb3809ff425658c0b9c"
+    },
+    {
+      "id": "SM238-HISTORY",
+      "title": "Small with position and recent lapses",
+      "priority": 11,
+      "lane": "GPU",
+      "needs": [],
+      "minutes": 840,
+      "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
+      "ref": "SM238",
+      "dispatch": "56a47dec84a3e83f0f2d69fafad192fff2a8b84e51d5f0fe129a7a7a0e6b9537"
+    },
+    {
+      "id": "SM238-GAP",
+      "title": "Small with gap alone",
+      "priority": 12,
+      "lane": "GPU",
+      "needs": [],
+      "minutes": 840,
+      "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
+      "ref": "SM238",
+      "dispatch": "d5369e91fd240caaa24366d31462dc1a56b2b28e61ca87c98078e9320bad9936"
+    },
+    {
+      "id": "SM238-BOTH",
+      "title": "Small with gap, position and recent lapses",
+      "priority": 13,
+      "lane": "GPU",
+      "needs": [],
+      "minutes": 840,
+      "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
+      "ref": "SM238",
+      "dispatch": "ecbaa8839e7536eb301cfea7cdbfbac9d1b87cdc280633c738ebcbcf8355e284"
+    },
+    {
+      "id": "SM238-REVIEW",
+      "title": "Review Small session checkpoints",
+      "priority": 16,
+      "lane": "CPU",
+      "needs": [
+        "SM238-NONE",
+        "SM238-HISTORY",
+        "SM238-GAP",
+        "SM238-BOTH"
+      ],
+      "minutes": 25,
+      "action": "Bind masks and pass digests to each checkpoint. Verify all controls, outcomes, costs and independent label requirements before any scoring decision.",
+      "ref": "SM238"
+    },
+    {
+      "id": "SM239-NONE",
+      "title": "Tiny without session inputs",
+      "priority": 15,
+      "lane": "GPU",
+      "needs": [],
+      "minutes": 380,
+      "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
+      "ref": "SM239",
+      "dispatch": "f1e2832d913a58f0daeb1d3c3658f74cbc15c15bcb03d8e5d6c6d98ffc52ad9c"
+    },
+    {
+      "id": "SM239-HISTORY",
+      "title": "Tiny with position and recent lapses",
+      "priority": 16,
+      "lane": "GPU",
+      "needs": [],
+      "minutes": 380,
+      "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
+      "ref": "SM239",
+      "dispatch": "c951300c6cca355717259496541f9464e2b8988354022d65e453e0daf45b4bf0"
+    },
+    {
+      "id": "SM239-REVIEW",
+      "title": "Review Tiny session checkpoints",
+      "priority": 16,
+      "lane": "CPU",
+      "needs": [
+        "SM239-NONE",
+        "SM239-HISTORY"
+      ],
+      "minutes": 25,
+      "action": "Bind masks and pass digests to each checkpoint. Verify all controls, outcomes, costs and independent label requirements before any scoring decision.",
+      "ref": "SM239"
+    },
+    {
+      "id": "CADENCE-DRIFT",
+      "title": "Locate refresh discrepancies",
+      "priority": 3,
+      "lane": "CPU",
+      "needs": [
+        "SESSION-CADENCE"
+      ],
+      "minutes": 30,
+      "action": "Use the saved opening and periodic refresh outputs. Localize the 12 differing threshold rows out of 128, quantify count and input differences and state whether the cause can be identified. No replay.",
+      "ref": "CADENCE-DRIFT"
+    },
+    {
+      "id": "CADENCE-SWAPS",
+      "title": "Hidden changes at a stable count",
+      "priority": 4,
+      "lane": "CPU",
+      "needs": [
+        "SESSION-CADENCE"
+      ],
+      "minutes": 35,
+      "action": "From the saved 25 fixed pools, compare membership turnover hidden by net counts after 10, 25 and 50 answers. Exclude answered cards, separate new admissions from removals and report matched support.",
+      "ref": "CADENCE-SWAPS"
+    },
+    {
+      "id": "SESSION-RELOAD",
+      "title": "Bind feature masks to checkpoints",
+      "priority": 5,
+      "lane": "CPU",
+      "needs": [],
+      "minutes": 35,
+      "action": "Build an isolated checkpoint verifier from the session protocol. Reject swapped architecture, disabled column 22 being restored, mask permutations and missing or stale weight and source digests. Use synthetic weights.",
+      "ref": "SESSION-RELOAD"
+    },
+    {
+      "id": "LABEL-BIND",
+      "title": "Verify ordered four-grade labels",
+      "priority": 6,
+      "lane": "CPU",
+      "needs": [],
+      "minutes": 45,
+      "action": "Implement an independent reference join on invented training events using ordered keys, grades, session resets and mask digests. Catch passing-grade swaps and count-preserving eligibility swaps. No production data.",
+      "ref": "LABEL-BIND"
+    },
+    {
+      "id": "SESSION-CAL",
+      "title": "Check calibration by prediction time",
+      "priority": 7,
+      "lane": "CPU",
+      "needs": [],
+      "minutes": 35,
+      "action": "Review existing live and previous-answer calibration limits against recorded evidence. Specify distinct paired checks on invented predictions, including empty bins and unequal histories. No prediction files or scoring.",
+      "ref": "SESSION-CAL"
     }
   ],
   "milestones": [
@@ -590,6 +738,107 @@
         "T24-SNAPSHOT-REPLAY"
       ],
       "outcome": "8,130 synthetic round trips passed and 96 invalid changes were rejected. With an existing base and fixed record sizes, incremental writes saved bytes until every record changed. No net storage or latency claim."
+    },
+    {
+      "id": "SM238",
+      "title": "Small session factorial",
+      "goal": "Accuracy",
+      "sizes": [
+        "Small"
+      ],
+      "models": [
+        "Full-grade Small (SM234)"
+      ],
+      "action": "Separate the gap from position and recent lapses on Small with four matched arms.",
+      "members": [
+        "SM238-NONE",
+        "SM238-HISTORY",
+        "SM238-GAP",
+        "SM238-BOTH",
+        "SM238-REVIEW"
+      ]
+    },
+    {
+      "id": "SM239",
+      "title": "Tiny session history",
+      "goal": "Accuracy",
+      "sizes": [
+        "Tiny"
+      ],
+      "models": [
+        "Filtered Tiny (SM226)"
+      ],
+      "action": "Measure whether position and recent lapses alone help Tiny relative to no session features.",
+      "members": [
+        "SM239-NONE",
+        "SM239-HISTORY",
+        "SM239-REVIEW"
+      ]
+    },
+    {
+      "id": "CADENCE-DRIFT",
+      "title": "Locate refresh discrepancies",
+      "goal": "Scheduling",
+      "sizes": [
+        "Small"
+      ],
+      "models": [],
+      "action": "Use the saved opening and periodic refresh outputs. Localize the 12 differing threshold rows out of 128, quantify count and input differences and state whether the cause can be identified. No replay.",
+      "members": [
+        "CADENCE-DRIFT"
+      ]
+    },
+    {
+      "id": "CADENCE-SWAPS",
+      "title": "Hidden changes at a stable count",
+      "goal": "Scheduling",
+      "sizes": [
+        "Small"
+      ],
+      "models": [],
+      "action": "From the saved 25 fixed pools, compare membership turnover hidden by net counts after 10, 25 and 50 answers. Exclude answered cards, separate new admissions from removals and report matched support.",
+      "members": [
+        "CADENCE-SWAPS"
+      ]
+    },
+    {
+      "id": "SESSION-RELOAD",
+      "title": "Bind feature masks to checkpoints",
+      "goal": "Accuracy",
+      "sizes": [
+        "Small",
+        "Tiny"
+      ],
+      "models": [],
+      "action": "Build an isolated checkpoint verifier from the session protocol. Reject swapped architecture, disabled column 22 being restored, mask permutations and missing or stale weight and source digests. Use synthetic weights.",
+      "members": [
+        "SESSION-RELOAD"
+      ]
+    },
+    {
+      "id": "LABEL-BIND",
+      "title": "Verify ordered four-grade labels",
+      "goal": "Data quality",
+      "sizes": [],
+      "models": [],
+      "action": "Implement an independent reference join on invented training events using ordered keys, grades, session resets and mask digests. Catch passing-grade swaps and count-preserving eligibility swaps. No production data.",
+      "members": [
+        "LABEL-BIND"
+      ]
+    },
+    {
+      "id": "SESSION-CAL",
+      "title": "Check calibration by prediction time",
+      "goal": "Accuracy",
+      "sizes": [
+        "Small",
+        "Tiny"
+      ],
+      "models": [],
+      "action": "Review existing live and previous-answer calibration limits against recorded evidence. Specify distinct paired checks on invented predictions, including empty bins and unequal histories. No prediction files or scoring.",
+      "members": [
+        "SESSION-CAL"
+      ]
     }
   ]
 }

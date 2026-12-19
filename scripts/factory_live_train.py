@@ -31,6 +31,45 @@ PY = [sys.executable,"-B","-X","utf8"]
 ARMS = {"SM233-EXTRA":.2,"SM234-STOCK":1.,"SM234-MIX":.2,"SM234-MID":.5,"SM235-LIGHT":.1}
 REVIEWS = 579585986
 TINY = "w64-c1-d2p1u1"
+# Indices are in the packed 98-column input, before random ID/calendar
+# encodings. Keep the preset's existing disabled state column (22).
+SESSION_KEEP = {
+    "SM238-NONE": (), "SM238-HISTORY": (28,29),
+    "SM238-GAP": (24,), "SM238-BOTH": (24,28,29),
+    "SM239-NONE": (), "SM239-HISTORY": (28,29),
+}
+ARMS.update(dict.fromkeys(SESSION_KEEP, 1.0))
+CONTROLS = {
+    "w64": ("sm234-stock", 332279,
+            "74cbe163b6442695db81589cf0fe89c26d66a33b69c661a1eef27b4aea66488f",
+            "5edb4a49a5bfc13d3435648086a9a3cbbd39db51c5f78cd90bd4260f3ff55388",
+            "35911656a661236b6e945ffd2cb6ca72c97ee396e3a06f14315fb2407173142c"),
+    TINY: ("sm226-stock", 185825,
+           "0a77c0955db5490f4e5f6d0032030f458e39719c9c13c74dae9ddaa6823837eb",
+           "b7663cb0aa2da12a23e59026dcfc96c2aeb2fb38268380a293afcdf4627440d1",
+           "a731ba65c6addc09f3e6fac08f80c6c9cfa6e91763f2919d4cc645a2ee68e25d"),
+}
+ORDER = ("4076882ff34cda42a5c248fad02b2f31ddd230fb8d8b2a87253db5ba0efc679a",
+         "67edeb5f122320abbc317e91fe147097c8a108060366c7ba39884e2427091a45")
+
+
+def small(key):
+    return key.startswith(("SM234-", "SM238-"))
+
+
+def session_architecture(key):
+    keep = SESSION_KEEP[key]
+    return dict(base="w64" if small(key) else TINY,
+                zero_features=[22] + [i for i in range(24,30) if i not in keep])
+
+
+def canonical(obj):
+    return hashlib.sha256(json.dumps(obj,sort_keys=True,allow_nan=False).encode()).hexdigest()
+
+
+def check_architecture(arch, reported):
+    name = arch["base"] + "+zero_features=" + str(tuple(arch["zero_features"]))
+    check(reported == dict(name=name,parameters=CONTROLS[arch["base"]][1]), "Unexpected active feature mask")
 
 
 def check(ok,reason):
@@ -64,7 +103,7 @@ def source(tree,revision):
 
 
 def original(key):
-    if key.startswith("SM234-"):
+    if small(key):
         folder = WT/"sm179-run/artifacts/small-model/sm205-io-lo-p1"
         p = load(pinned(folder/"protocol.json","bd47f2e56e1ea96c3fd203e5edca635a22af7055e6fc4139ba8b02ae74b3c8e2"))
         d = load(pinned(folder/"decay.json","398ae4ca2ba2e0b25349da83b71b65570f6e386c9f7a3070d589eb153d9bbe6a"))
@@ -87,7 +126,7 @@ def prepare(key):
     for view in (BASE,TIMES):
         exclusion.verify_view(view,view.name+"+dq08-v2")
     protocol,decay = original(key)
-    if key.startswith("SM234-"):
+    if small(key):
         protocol,decay = exclusion.prepare_two_pass(protocol,dict(decay,sm130=decay["sm113"]))
         decay["sm113"] = decay.pop("sm130")
         decay.pop("sm205",None)
@@ -99,10 +138,16 @@ def prepare(key):
     check(protocol["full_run"]["lr_resume"]==dict(total_reviews=2*REVIEWS,reviews_offset=0,segment=True)
           and protocol["full_run"]["optimizer_state"]=="fresh","Initial schedule")
     opts = decay["options"]
-    check(opts["architecture"]==("w64" if key.startswith("SM234-") else TINY) and
+    check(opts["architecture"]==("w64" if small(key) else TINY) and
           opts["curve_loss_weight"]==0 and not opts.get("distillation") and opts["chunk_reviews"]==32768,
           "Mismatched architecture")
     opts.update(training_seed=2026,instant_recall_kappa=ARMS[key])
+    if key in SESSION_KEEP:
+        control,_,plan_hash,options_hash,master_hash = CONTROLS[opts["architecture"]]
+        check(canonical(protocol)==plan_hash and canonical(opts)==options_hash, "Unmatched session control")
+        pinned(MODELS/(control+"-p2")/CASE/"master.pth",master_hash)
+        check(all(not output(key,n).exists() for n in (1,2)), "Existing session output")
+        opts["architecture"] = session_architecture(key)
     decay.pop("sm226",None)
     decay["study"] = key
     if key=="SM233-EXTRA":
@@ -165,6 +210,9 @@ def verify_pass(case,opts,offset,n):
             order.update(json.dumps([v[k] for k in keys]).encode())
             count += 1
     check(count==22006,"Truncated updates")
+    if isinstance(opts["architecture"],dict):
+        check_architecture(opts["architecture"],r["expertium_catch_up"]["architecture"])
+        check(order.hexdigest()==ORDER[n-1], "Different session order")
     return dict(master=sha(case/"master.pth"),optimizer=sha(case/"optimizer.pth"),order=order.hexdigest(),
                 updates=count,offset=r["update_offset_end"],seconds=r["training_seconds"])
 

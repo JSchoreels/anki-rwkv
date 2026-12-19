@@ -73,25 +73,33 @@ def approved(tasks, nodes, root, now):
     return valid, errors
 
 
-def reserve(graph, packets, now):
+def reserve(graph, packets, now, windows=(), timed=()):
     """A reserved lane can hide eligible work. A result gate cannot.
 
-    Pack the ready frontier in dispatch order. Recheck expiry at the estimated
-    launch slot. Skip work whose permit could lapse before its cap. CPU count
-    is by independent deliverable, never by number of checks.
+    Pack the ready frontier in dispatch order. Credit only estimated minutes,
+    but bound the latest finish by preceding hard limits. A future quiet window
+    or an expiring permit must not make today's reserve look deployable.
     """
     nodes = graph["nodes"]
     frontier = [n for n in nodes if n["state"] == "ready" or n.get("wait_for") == "lane"]
     cpu = {n["milestone"] for n in frontier if n["lane"] == "CPU" and n.get("milestone")}
     current = [n for n in nodes if n["lane"]=="GPU" and n["state"] in ("claimed","running","queued","stale")]
-    offset = sum(n["minutes"] for n in current)
+    latest = sum(n["minutes"] for n in current)
     gpu = 0
     jobs = []
     for n in sorted(frontier, key=lambda n: (n["effective"], -n["path_minutes"], n["priority"], n["id"])):
         packet = packets.get(n["id"])
         if not packet or n["lane"] != "GPU":
             continue
-        if datetime.fromisoformat(packet["expires"]) <= now + timedelta(minutes=offset+gpu+n["minutes"]):
+        # A permit that cannot be counted at the latest slot may still run
+        # earlier. Include its cap when bounding work farther down the queue.
+        latest += n["minutes"]
+        finish = now + timedelta(minutes=latest)
+        if datetime.fromisoformat(packet["expires"]) <= finish:
+            continue
+        earliest = now.astimezone().replace(tzinfo=None)
+        if any((scope != "timing" or n["id"] in timed) and earliest < end
+               and finish.astimezone().replace(tzinfo=None) > start for start,end,scope in windows):
             continue
         jobs.append(n["id"])
         gpu += packet["minutes"]

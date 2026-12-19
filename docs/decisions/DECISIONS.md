@@ -3,6 +3,12 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-19
+
+- **Agent** - [Refill the session research reserve (D-1219-02)](DECISIONS-full.md#d-1219-02---refill-the-session-research-reserve-agent). Separate the gap from position and recent lapses on Small and Tiny. Maintain a day of unstarted GPU work and three independent CPU milestones. Keep the operator responsible until replenishment is verified.
+
+- **You** - [Automatic bounded speed comparisons (D-1219-01)](DECISIONS-full.md#d-1219-01---automatic-bounded-speed-comparisons-you). Proceed with the Tiny selector benchmark (W01-DEVICE). Remove per-round approval for speed experiments within budget that preserve correctness.
+
 ## 2026-12-17
 
 - **Agent** - [Test anchored membership and order (D-1217-12)](DECISIONS-full.md#d-1217-12---test-anchored-membership-and-order-agent). Prior Small for the queue and current Small at presentation merit further testing. Keep build 126 unchanged.

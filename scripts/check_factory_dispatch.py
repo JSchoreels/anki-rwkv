@@ -15,8 +15,9 @@ from check_factory_tasks import task
 from factory_dag import identity
 from factory_dispatch import launch
 from factory_reserve import read_packet, reserve, sha
-from factory_tasks import init, transact
-from factory_watchdog import acknowledge, conditions, outstanding, reconcile
+from factory_tasks import init, transact, read_ticket
+from unittest.mock import patch
+from factory_watchdog import acknowledge, conditions, outstanding, reconcile, refill_work
 
 
 class DispatchTest(unittest.TestCase):
@@ -73,7 +74,8 @@ class DispatchTest(unittest.TestCase):
         graph = self.op("view")
         packets = {n["id"]:read_packet(self.packets,next(t for t in self.jobs if t["id"]==n["id"]),self.now)
                    for n in graph["nodes"] if n.get("automatic")}
-        return reserve(graph,packets,self.now)
+        timed = {t["id"] for t in self.jobs if t.get("timing")}
+        return reserve(graph,packets,self.now,self.env["windows"],timed)
 
     def test_capacity_counts_only_estimates_for_eligible_unstarted_arms(self):
         run = self.register("RUN",priority=1)
@@ -107,6 +109,20 @@ class DispatchTest(unittest.TestCase):
         value = reserve(graph,packets,self.now)
         self.assertEqual(value["gpu_minutes"],1440)
         self.assertTrue(value["needs_refill"])
+
+    def test_capacity_checks_future_windows_and_preceding_hard_caps(self):
+        self.register("A1",estimate=400,cap=600,priority=1)
+        self.register("B1",estimate=400,cap=600,priority=2,life=1150)
+        self.register("C1",estimate=400,cap=600,priority=3)
+        self.assertEqual(self.capacity()["gpu_jobs"],["A1","C1"])
+        local = self.now.astimezone().replace(tzinfo=None)
+        limits = (local+timedelta(minutes=1100),local+timedelta(minutes=1300))
+        self.env["windows"] = [(*limits,"all")]
+        self.assertEqual(self.capacity()["gpu_jobs"],["A1"])
+        self.env["windows"] = [(*limits,"timing")]
+        self.assertEqual(self.capacity()["gpu_minutes"],800)
+        self.register("D1",estimate=400,cap=600,priority=4,timing=True)
+        self.assertEqual(self.capacity()["gpu_minutes"],800)
 
     def test_concurrent_workers_can_only_reserve_once(self):
         job = self.register("ONLY")
@@ -187,6 +203,55 @@ class DispatchTest(unittest.TestCase):
         self.assertFalse(outstanding(self.db))
         reconcile(self.db,f,5300)
         self.assertNotEqual(reconcile(self.db,f,5400),ids)
+
+    def test_refill_requires_recovery_even_after_ack_pause_and_restart(self):
+        issues = {"refill-gpu":0,"refill-cpu":0}
+        cap = dict(gpu_minutes=0,refill_minutes=1800,cpu_milestones=0,cpu_target=3)
+        first = reconcile(self.db,issues,10,cap)
+        self.assertEqual(len(first),2)
+        acknowledge(self.db,first)
+        original = {row["issue"]:row for row in refill_work(self.db)}
+        self.assertEqual(original["refill-gpu"]["needed"],1800)
+        self.assertEqual(original["refill-cpu"]["needed"],3)
+        self.assertEqual(reconcile(self.db,{},8000),[])  # paused, no capacity observation
+        self.assertEqual(len(refill_work(self.db)),2)
+        cap.update(gpu_minutes=1500,cpu_milestones=2)
+        renewed = reconcile(self.db,issues,8010,cap)
+        self.assertEqual(len(renewed),1)
+        self.assertFalse(set(first)&set(renewed))
+        acknowledge(self.db,first)
+        self.assertIn((renewed[0],"refill-gpu",1,0),outstanding(self.db))
+        self.assertEqual(reconcile(self.db,issues,8011,cap),[])
+        row = next(r for r in refill_work(self.db) if r["issue"]=="refill-gpu")
+        self.assertEqual((row["needed"],row["reviews"]),(300,1))
+        cap["gpu_minutes"] = 1900
+        self.assertEqual(reconcile(self.db,{"refill-cpu":0},8020,cap),[])
+        self.assertEqual([r["issue"] for r in refill_work(self.db)],["refill-cpu"])
+        cap["cpu_milestones"] = 3
+        self.assertFalse(reconcile(self.db,{},8050,cap))
+        self.assertFalse(refill_work(self.db))
+
+    def test_queue_replacement_never_means_free_on_access_denied(self):
+        with patch("factory_tasks.time.sleep"), patch("factory_tasks.read") as reader:
+            reader.side_effect = [PermissionError(),{"ticket":"000001-sm233"}]
+            self.assertEqual(read_ticket(self.plan),{"ticket":"000001-sm233"})
+            reader.side_effect = [PermissionError(),FileNotFoundError()]
+            with self.assertRaises(FileNotFoundError):
+                read_ticket(self.plan)
+            reader.side_effect = PermissionError()
+            with self.assertRaises(PermissionError):
+                read_ticket(self.plan)
+
+    def test_existing_acknowledged_shortage_upgrades_once(self):
+        f = {"refill-gpu":0}
+        old = reconcile(self.db,f,10)
+        acknowledge(self.db,old)
+        cap = dict(gpu_minutes=0,refill_minutes=1800)
+        new = reconcile(self.db,f,9000,cap)
+        self.assertEqual(len(new),1)
+        self.assertNotEqual(old,new)
+        self.assertEqual(reconcile(self.db,f,9001,cap),[])
+        self.assertEqual(refill_work(self.db)[0]["reviews"],1)
 
     def test_watchdog_uses_current_evidence_before_escalating(self):
         g = dict(paused=False,nodes=[dict(id="TASK",lane="GPU",state="claimed",
