@@ -39,17 +39,16 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after the idle comparison
+## CPU priorities after the four-cell comparison
 
 The [December 19 review](decisions/DECISIONS-full.md#d-1219-21---check-paired-ranks-and-displayed-counts-agent) keeps training unchanged. Each preparation uses invented inputs and zero GPU minutes.
 
-1. Four-cell Small recall collector (SESSION-FACTORIAL). Check streamed evidence against the complete four-cell comparison.
-2. Prior metadata (SESSION-META-PREFIX). Trace uncertainty from earlier updates into later rows, including warm-up.
-3. Restored identities (SESSION-ID-RESTORE). Compare restoration, undo and branching to replay from a known prefix.
-4. Stream paired recall rankings (SESSION-RANK-STREAM). Check equal weighting, ties and exclusions at both clocks.
-5. Project displayed review counts (DUE-CAPACITY). Apply deck limits to changing eligible sets and compare with source examples.
+1. Prior metadata (SESSION-META-PREFIX). Trace uncertainty from earlier updates into later rows, including warm-up.
+2. Restored identities (SESSION-ID-RESTORE). Compare restoration, undo and branching to replay from a known prefix.
+3. Stream paired recall rankings (SESSION-RANK-STREAM). Check equal weighting, ties and exclusions at both clocks.
+4. Project displayed review counts (DUE-CAPACITY). Apply deck limits to changing eligible sets and compare with source examples.
 
-The [idle comparison](session-selector/HANDOFF.md) caught a replacement at a constant count of 12 in an invented queue. Separate fixtures distinguished reopening from scores and from timers.
+The [four-cell Small collector](session-selector/HANDOFF.md) matched the full-table reference across six comparisons on invented histories. Both paths use the same contrast and interval helpers. The [idle comparison](session-selector/HANDOFF.md) caught a replacement at a constant count of 12 in an invented queue. Separate fixtures distinguished reopening from scores and from timers.
 
 [Batched identities](session-selector/HANDOFF.md) matched the scalar reference on all 68 features. The [metadata trace](session-selector/HANDOFF.md) showed an export-only change can alter earlier inputs. Keep causal interpretation closed without evidence from the decision time.
 

@@ -1584,3 +1584,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (committed plan and output paths in ff996021, ticket in queue.log) · 6 pushed: ok (main current, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy held and released)
 - Synthetic checks covered three histories, 19 clocks and 12 rejected cases. Receipt SHA256 matches 6cc61dd6…5032e. No speed or model verdict.
+
+## 2026-12-19 22:52 Brussels — Paired idle evidence and four-cell collector (002798-factory-pool-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator’s 22:51 scan found zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. Synthetic idle evidence and Small collector preparation (5f8b434b) matched scope and passed whitespace checks.
+
+## 2026-12-19 22:54 Brussels — Four-cell Small recall collector (002799-sessionfactorial)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (2 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (5f8b434b, ticket from queue.log) · 6 pushed: ok (main even with origin, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Synthetic checks covered four cells, six contrasts, 2,000 draws and 23 faults. Receipt SHA256 begins 8dbe0ce8c193aabd. No model scoring or speed result.
