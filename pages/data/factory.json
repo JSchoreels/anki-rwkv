@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T22:53:17+01:00",
- "updated": "2026-12-19 22:53",
- "material": "f8e3cbb6ecd6546c",
+ "generated_at": "2026-12-19T22:58:04+01:00",
+ "updated": "2026-12-19 22:58",
+ "material": "ba060f5af57a90e8",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2300,13 +2300,14 @@
     "effective": 56,
     "level": 5,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Read four independently pinned synthetic Small cells one history at a time. Verify roles, coverage, clocks and keys before computing paired losses, interaction and shared draws. Match the arithmetic oracle. Reject role swaps or missing histories. No grade merge, scoring or verdict.",
     "ref": "SESSION-FACTORIAL",
     "path_minutes": 60,
     "assigned_at": "2026-12-19T21:50:51+00:00",
+    "ended_at": "2026-12-19T21:56:15+00:00",
     "milestone": "SESSION-FACTORIAL"
    },
    {
@@ -2940,13 +2941,13 @@
     "effective": 56,
     "level": 8,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Check provenance for every invented completed update, including warm-up and excluded events. Locate the first unsafe assignment and affected later rows. Preserve descriptive inputs and reject causal use on missing provenance, changed earlier bytes or unsafe shared state. No imputation or scoring.",
     "ref": "SESSION-META-PREFIX",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T21:56:15+00:00",
     "milestone": "SESSION-META-PREFIX"
    },
    {
@@ -6597,10 +6598,10 @@
     "members": [
      "SESSION-FACTORIAL"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 56,
     "effective": 56,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-ORDER",
      "SESSION-JOIN",
@@ -6613,8 +6614,10 @@
     "deliverables": [
      "SESSION-FACTORIAL"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T21:50:51+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T21:50:51+00:00",
+    "ended_at": "2026-12-19T21:56:15+00:00",
+    "outcome": "Three synthetic histories matched the full-table reference across six contrasts and 2,000 paired draws. All 23 faulty comparisons stopped. No scoring."
    },
    {
     "id": "DUE-GUARDS",
@@ -7188,11 +7191,10 @@
     "members": [
      "SESSION-META-PREFIX"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 56,
     "effective": 56,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-META",
      "SESSION-ADAPTER"
@@ -7204,7 +7206,8 @@
     "deliverables": [
      "SESSION-META-PREFIX"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T21:56:15+00:00"
    },
    {
     "id": "DUE-CAPACITY",
@@ -7287,7 +7290,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -8139,7 +8142,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "2:55",
+   "elapsed": "3:00",
    "progress": null,
    "eta": "~07:11"
   }
@@ -13523,6 +13526,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-FACTORIAL",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T22:54:18+01:00",
+   "gpu_minutes": 0,
+   "name": "Four-cell Small recall collector (SESSION-FACTORIAL)",
+   "eval": "Three invented histories, four streams and 2,000 paired draws",
+   "takeaway": "Reading one history at a time matched the full-table reference for all six comparisons.",
+   "detail": {
+    "verdict": "The collector preserved paired evidence across unequal histories and rejected all 23 faulty inputs.",
+    "notes": [
+     "The histories contributed 7, 12 and 22,471 reviews, each with equal weight in the comparison.",
+     "Both paths share contrast and interval calculations. This checks pairing and reduction only. No model was scored."
+    ]
+   }
+  },
   {
    "id": "SESSION-POOL",
    "track": "accuracy",
