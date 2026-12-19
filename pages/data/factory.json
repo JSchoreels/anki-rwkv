@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T21:22:57+01:00",
- "updated": "2026-12-19 21:22",
- "material": "d8d93320c12dc16d",
+ "generated_at": "2026-12-19T21:29:04+01:00",
+ "updated": "2026-12-19 21:29",
+ "material": "59974b9b70e4c6e5",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1758,13 +1758,14 @@
     "effective": 33,
     "level": 3,
     "minutes": 40,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Connect packed synthetic histories to ordered evidence. Cover unequal batches, splits, masked updates, benchmark intersection and padding. Require identical bytes to the source-order manifest. Stop at lost identity.",
     "ref": "SESSION-UNPACK",
     "path_minutes": 40,
     "assigned_at": "2026-12-19T20:20:08+00:00",
+    "ended_at": "2026-12-19T20:26:06+00:00",
     "milestone": "SESSION-UNPACK"
    },
    {
@@ -2840,13 +2841,13 @@
     "effective": 34,
     "level": 11,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Trace the carried trainer and backward paths for detached and learned initial states. Bind distinct control and candidate routes using synthetic stubs. Park on missing routes, changed gradients or implicit fallback. No kernel or device execution.",
     "ref": "W03-ROUTE",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-19T20:26:06+00:00",
     "milestone": "W03-ROUTE"
    },
    {
@@ -5317,10 +5318,10 @@
     "members": [
      "SESSION-UNPACK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 33,
     "effective": 33,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-EXPORT",
      "SESSION-SELECTOR"
@@ -5332,8 +5333,9 @@
     "deliverables": [
      "SESSION-UNPACK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T20:20:08+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:20:08+00:00",
+    "ended_at": "2026-12-19T20:26:06+00:00"
    },
    {
     "id": "HEAD-TRAIN-PARITY",
@@ -5860,11 +5862,10 @@
     "members": [
      "W03-ROUTE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 34,
     "effective": 34,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W03-HARNESS"
     ],
@@ -5875,7 +5876,8 @@
     "deliverables": [
      "W03-ROUTE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T20:26:06+00:00"
    },
    {
     "id": "DUE-INVALIDATION",
@@ -5960,7 +5962,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -6812,7 +6814,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "1:25",
+   "elapsed": "1:31",
    "progress": null,
    "eta": "~07:11"
   }
