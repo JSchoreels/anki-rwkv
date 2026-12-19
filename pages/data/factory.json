@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T20:28:19+01:00",
- "updated": "2026-12-19 20:28",
- "material": "9747582bf326d001",
+ "generated_at": "2026-12-19T20:34:58+01:00",
+ "updated": "2026-12-19 20:34",
+ "material": "3cae066d0570a24b",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1082,13 +1082,14 @@
     "effective": 17,
     "level": 1,
     "minutes": 50,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build a separate reader for six session arms. Test synthetic two-pass packets against approved masks, source and options, order, update counts, optimizer continuity, ticket identity and cap. Actual verification waits for successful exits. Leave existing readers and training alone.",
     "ref": "SESSION-RECEIPT",
-    "wait_for": "lane",
     "path_minutes": 50,
+    "assigned_at": "2026-12-19T19:31:36+00:00",
+    "ended_at": "2026-12-19T19:33:25+00:00",
     "milestone": "SESSION-RECEIPT"
    },
    {
@@ -1165,13 +1166,13 @@
     "effective": 18,
     "level": 1,
     "minutes": 50,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Trace the pinned preprocessing and loss selector on invented histories. Recover ordered review keys, four-grade labels and the Instant mask across splits, deletions, repeats and chunks. Document any point where identity is lost. No model or real data.",
     "ref": "SESSION-SELECTOR",
-    "wait_for": "lane",
     "path_minutes": 50,
+    "assigned_at": "2026-12-19T19:33:25+00:00",
     "milestone": "SESSION-SELECTOR"
    },
    {
@@ -1397,13 +1398,14 @@
     "effective": 16,
     "level": 2,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build an isolated CPU adapter for six signed architecture descriptions and a synthetic reload test against the pinned scorer construction path. Reject bare presets or mismatched masks before inference. No weights or scoring.",
     "ref": "SESSION-MASK",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T19:27:06+00:00",
+    "ended_at": "2026-12-19T19:31:36+00:00",
     "milestone": "SESSION-MASK"
    },
    {
@@ -1425,6 +1427,26 @@
     "wait_for": "lane",
     "path_minutes": 40,
     "milestone": "SESSION-SCOPE"
+   },
+   {
+    "id": "SESSION-CLOCK",
+    "title": "Identify non-session clock effects",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-PREFIX"
+    ],
+    "priority": 22,
+    "effective": 22,
+    "level": 2,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare prospective and opening feature builders for columns 0 through 23 against invented prefix streams. Cover day rollover, ties, overlapping shows, changed future duration and new cards. Flag unidentifiable endpoints. No model or scoring.",
+    "ref": "SESSION-CLOCK",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-CLOCK"
    },
    {
     "id": "TIME-ALIGN",
@@ -1679,6 +1701,26 @@
     "assigned_at": "2026-12-19T19:19:48+00:00",
     "ended_at": "2026-12-19T19:20:45+00:00",
     "milestone": "SESSION-RANK"
+   },
+   {
+    "id": "CADENCE-PACK",
+    "title": "Locate refresh divergences",
+    "lane": "CPU",
+    "needs": [
+     "CADENCE-SWAPS"
+    ],
+    "priority": 20,
+    "effective": 20,
+    "level": 4,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Build an isolated diagnostic recorder on invented streams for sparse and dense refreshes. Compare card keys, packed inputs, state indices, update order and threshold margins. Report first divergence or limits. No replay.",
+    "ref": "CADENCE-PACK",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "CADENCE-PACK"
    },
    {
     "id": "W01-PROTOCOL",
@@ -2769,6 +2811,26 @@
     "assigned_at": "2026-12-19T19:24:55+00:00",
     "ended_at": "2026-12-19T19:26:01+00:00",
     "milestone": "DUE-GUARDS"
+   },
+   {
+    "id": "DUE-ASYNC",
+    "title": "Trace background queue refreshes",
+    "lane": "CPU",
+    "needs": [
+     "DUE-GUARDS"
+    ],
+    "priority": 21,
+    "effective": 21,
+    "level": 16,
+    "minutes": 40,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Map build 126 precompute callbacks and invalidation on delayed completion, undo and deck changes. Use synthetic event sequences to locate the first affected choice and test for stale membership and rank. No app execution.",
+    "ref": "DUE-ASYNC",
+    "wait_for": "lane",
+    "path_minutes": 40,
+    "milestone": "DUE-ASYNC"
    }
   ],
   "ready": [],
@@ -2776,13 +2838,7 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "SESSION-RECEIPT",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -3914,11 +3970,10 @@
     "members": [
      "SESSION-RECEIPT"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 17,
     "effective": 17,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-RELOAD"
     ],
@@ -3929,7 +3984,10 @@
     "deliverables": [
      "SESSION-RECEIPT"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:31:36+00:00",
+    "ended_at": "2026-12-19T19:33:25+00:00",
+    "outcome": "The new two-pass reader accepted six synthetic arms and rejected 138 corruptions. Actual receipt verification waits for successful exits."
    },
    {
     "id": "SESSION-INTERACTION",
@@ -4052,11 +4110,10 @@
     "members": [
      "SESSION-SELECTOR"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 18,
     "effective": 18,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "LABEL-BIND"
     ],
@@ -4067,7 +4124,8 @@
     "deliverables": [
      "SESSION-SELECTOR"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T19:33:25+00:00"
    },
    {
     "id": "SM230-STATE",
@@ -4372,10 +4430,10 @@
     "members": [
      "SESSION-MASK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 16,
     "effective": 16,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-PRECISION"
     ],
@@ -4386,8 +4444,10 @@
     "deliverables": [
      "SESSION-MASK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T19:27:06+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:27:06+00:00",
+    "ended_at": "2026-12-19T19:31:36+00:00",
+    "outcome": "Six explicit masks survived synthetic reload. Every bare preset loaded despite losing the custom mask. Require explicit reconstruction."
    },
    {
     "id": "SESSION-SCOPE",
@@ -4419,6 +4479,39 @@
     "focus": "SESSION-SCOPE",
     "deliverables": [
      "SESSION-SCOPE"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-CLOCK",
+    "title": "Identify non-session clock effects",
+    "action": "Compare prospective and opening feature builders for columns 0 through 23 against invented prefix streams. Cover day rollover, ties, overlapping shows, changed future duration and new cards. Flag unidentifiable endpoints. No model or scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-CLOCK"
+    ],
+    "state": "waiting",
+    "priority": 22,
+    "effective": 22,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-PREFIX"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-CLOCK",
+    "deliverables": [
+     "SESSION-CLOCK"
     ],
     "completed": 0
    },
@@ -4800,6 +4893,39 @@
     "outcome": "Three targets passed synthetic membership and common-card order checks, including ties and empty queues."
    },
    {
+    "id": "CADENCE-PACK",
+    "title": "Locate refresh divergences",
+    "action": "Build an isolated diagnostic recorder on invented streams for sparse and dense refreshes. Compare card keys, packed inputs, state indices, update order and threshold margins. Report first divergence or limits. No replay.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "CADENCE-PACK"
+    ],
+    "state": "waiting",
+    "priority": 20,
+    "effective": 20,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "CADENCE-SWAPS"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "CADENCE-PACK",
+    "deliverables": [
+     "CADENCE-PACK"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-200",
     "title": "Small choices over 200 reviews",
     "action": "Measure how often different next choices change the set studied after 200 answers in a synthetic session.",
@@ -4938,6 +5064,39 @@
     "assigned_at": "2026-12-19T19:24:55+00:00",
     "ended_at": "2026-12-19T19:26:01+00:00",
     "outcome": "Fourteen source-based cases separated shown-card protection, elapsed time and the intervening-answer exception. Native behavior untested."
+   },
+   {
+    "id": "DUE-ASYNC",
+    "title": "Trace background queue refreshes",
+    "action": "Map build 126 precompute callbacks and invalidation on delayed completion, undo and deck changes. Use synthetic event sequences to locate the first affected choice and test for stale membership and rank. No app execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-ASYNC"
+    ],
+    "state": "waiting",
+    "priority": 21,
+    "effective": 21,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-GUARDS"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-ASYNC",
+    "deliverables": [
+     "DUE-ASYNC"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -4952,7 +5111,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -5804,7 +5963,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "0:30",
+   "elapsed": "0:37",
    "progress": null,
    "eta": "~07:11"
   }
