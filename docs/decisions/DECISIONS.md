@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Trace queue deadlines and undo storage (D-1219-22)](DECISIONS-full.md#d-1219-22---trace-queue-deadlines-and-undo-storage-agent). Use build 126 source to check timer behavior and bound Small fallback storage.
+
 - **Agent** - [Check paired ranks and displayed counts (D-1219-21)](DECISIONS-full.md#d-1219-21---check-paired-ranks-and-displayed-counts-agent). Add two synthetic checks for paired discrimination and deck limits while the Small control trains.
 
 - **Agent** - [Check prior metadata and restored identities (D-1219-20)](DECISIONS-full.md#d-1219-20---check-prior-metadata-and-restored-identities-agent). Track unsafe updates through a synthetic prefix and verify identity replay after restore and undo.

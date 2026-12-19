@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-22 - Trace queue deadlines and undo storage (Agent)
+
+Starting the identity restoration check left two independent CPU preparations. Fresh review keeps [paired rankings and displayed counts](#d-1219-21---check-paired-ranks-and-displayed-counts-agent) ahead of the following source reviews. The earlier guard examples did not establish which timers trigger refreshes. The fallback ordering work left recovery memory cost open.
+
+1. Timer-driven queue refresh (DUE-DEADLINES). Allow 45 CPU minutes to trace the [build 126 queue](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/scheduler/queue/mod.rs) through both callers. Identify which changes require a subsequent read. Stop at an unverified clock or callback and specify the missing runtime observation.
+2. Small fallback undo storage (STATE-UNDO-COST). Allow 35 CPU minutes to trace undo, redo, cache ownership and serialization. Separate retained and transient bytes, serialized and resident memory, touched streams and whole-map copies. Record any unsupported third-state route or unbounded allocation before quoting totals.
+
+Both use public source only and zero GPU minutes. No app execution, new training, scoring or speed authorization. Remove unstarted entries from the [registry](../../scripts/factory_programs.json) to reverse. Preserve any completed evidence.
+
 ### D-1219-21 - Check paired ranks and displayed counts (Agent)
 
 After the [idle comparison](../session-selector/HANDOFF.md) the four-cell collector started preparation, leaving two independent CPU tasks. Fresh review found that the current report still uses exhaustive event pairs and that eligible membership alone cannot give a displayed count under deck limits. Keep prior metadata and restored identities ahead of both new checks.

@@ -1598,3 +1598,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (5f8b434b, ticket from queue.log) · 6 pushed: ok (main even with origin, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Synthetic checks covered four cells, six contrasts, 2,000 draws and 23 faults. Receipt SHA256 begins 8dbe0ce8c193aabd. No model scoring or speed result.
+
+## 2026-12-19 22:58 Brussels — Four-cell evidence and metadata preparation (002800-factory-four-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator’s 22:57 scan found zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. Synthetic recall evidence and prior metadata preparation (e637c9fb) matched scope and passed whitespace checks.
+
+## 2026-12-19 22:58 Brussels — Prior metadata (002801-sessionmetaprefix)
+- verdict: clean
+- 1 lane: ok (synthetic CPU) · 2 quiet: n/a · 3 expected: ok (0.6 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed plan e637c9fb and queue.log) · 6 pushed: ok (main even, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Receipt 079db92279d31065 matches the handoff. Nine invented updates, 18 variants and 25 rejections. Missing evidence on updates 4 and 6 affected paired rows 8 and 9. No measured model effect.
