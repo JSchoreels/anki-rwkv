@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T22:17:15+01:00",
- "updated": "2026-12-19 22:17",
- "material": "9ade10ec98429f71",
+ "generated_at": "2026-12-19T22:21:35+01:00",
+ "updated": "2026-12-19 22:21",
+ "material": "83ca58436c61cbac",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2468,13 +2468,14 @@
     "effective": 49,
     "level": 6,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Advance invented prefixes with genuine card, note, deck and preset relationships. Check frozen codes, first days and phases under unseen entities, query permutations and chunk boundaries. Only completed answers may mutate state. Stop at unexplained byte changes. No real histories, scoring or weights.",
     "ref": "SESSION-ID",
     "path_minutes": 60,
     "assigned_at": "2026-12-19T21:14:45+00:00",
+    "ended_at": "2026-12-19T21:20:00+00:00",
     "milestone": "SESSION-ID"
    },
    {
@@ -2639,14 +2640,35 @@
     "effective": 50,
     "level": 7,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Use a single invented source for live probabilities and original FP32 costs on all labeled queries including those outside the benchmark. Reject re-pinned inconsistencies, swapped costs and clamp errors. Preserve pooled reductions. No scoring or real data.",
     "ref": "SESSION-LINK",
+    "path_minutes": 45,
+    "assigned_at": "2026-12-19T21:20:00+00:00",
+    "milestone": "SESSION-LINK"
+   },
+   {
+    "id": "SESSION-META",
+    "title": "Trace metadata at the query boundary",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ID",
+     "SESSION-JOIN"
+    ],
+    "priority": 53,
+    "effective": 53,
+    "level": 7,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Map invented export metadata to entities and review provenance. Exercise deleted cards, missing presets, shared notes, changed suffixes and repeated cards. Distinguish historical inputs from facts available at the boundary. Stop on unexplained drift or future dependence. No real data or scoring.",
+    "ref": "SESSION-META",
     "wait_for": "lane",
     "path_minutes": 45,
-    "milestone": "SESSION-LINK"
+    "milestone": "SESSION-META"
    },
    {
     "id": "W05-LONG",
@@ -3486,13 +3508,7 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "SESSION-ID",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -6552,10 +6568,10 @@
     "members": [
      "SESSION-ID"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 49,
     "effective": 49,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-ADAPTER"
     ],
@@ -6566,8 +6582,10 @@
     "deliverables": [
      "SESSION-ID"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T21:14:45+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T21:14:45+00:00",
+    "ended_at": "2026-12-19T21:20:00+00:00",
+    "outcome": "Past identity bytes, first days and calendar phases stayed fixed after five invented updates in four schedules. Batch, disk and model parity remain open."
    },
    {
     "id": "DUE-ASYNC",
@@ -6653,11 +6671,10 @@
     "members": [
      "SESSION-LINK"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 50,
     "effective": 50,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-REPORT",
      "SESSION-COST"
@@ -6668,6 +6685,41 @@
     "focus": "SESSION-LINK",
     "deliverables": [
      "SESSION-LINK"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-19T21:20:00+00:00"
+   },
+   {
+    "id": "SESSION-META",
+    "title": "Trace metadata at the query boundary",
+    "action": "Map invented export metadata to entities and review provenance. Exercise deleted cards, missing presets, shared notes, changed suffixes and repeated cards. Distinguish historical inputs from facts available at the boundary. Stop on unexplained drift or future dependence. No real data or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-META"
+    ],
+    "state": "waiting",
+    "priority": 53,
+    "effective": 53,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ID",
+     "SESSION-JOIN"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-META",
+    "deliverables": [
+     "SESSION-META"
     ],
     "completed": 0
    },
@@ -7673,7 +7725,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "2:19",
+   "elapsed": "2:24",
    "progress": null,
    "eta": "~07:11"
   }
@@ -13057,6 +13109,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-ID",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T22:17:57+01:00",
+   "gpu_minutes": 0,
+   "name": "Persistent identity encoding (SESSION-ID)",
+   "eval": "Three warm-up answers, five new answers and four schedules",
+   "takeaway": "Past codes, first days and calendar phases stayed fixed across all four synthetic schedules.",
+   "detail": {
+    "verdict": "In-memory identity checks passed.",
+    "notes": [
+     "Unseen entity probes left the stored history unchanged.",
+     "Real metadata provenance and prediction parity remain unverified."
+    ]
+   }
+  },
   {
    "id": "SESSION-REPORT",
    "track": "accuracy",
