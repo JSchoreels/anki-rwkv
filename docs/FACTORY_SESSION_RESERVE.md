@@ -39,16 +39,16 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after tracing state formats
+## CPU priorities after checking grade limits
 
-The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-14---verify-split-and-trainer-prerequisites-agent) retains the following preparations, each at zero GPU minutes.
+The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-15---prepare-session-inputs-and-budget-evidence-agent) assigns zero GPU minutes to these preparations.
 
-1. Compare paired grade limits (SESSION-GRADE). Verify strict thresholds using distinct synthetic control and candidate packets.
-2. Verify development split provenance (SESSION-SPLIT). Require independent attestations and use invented metadata only.
+1. Paired query adapter (SESSION-ADAPTER). Preserve real entity relationships in invented streams through both clock calculations and all six input masks.
+2. Tiny speed budget (W05-BUDGET). Establish whether applicable limits permit future device comparisons. No time from the closed selector comparison transfers.
+3. Session report assembly (SESSION-REPORT). Keep live, grade and scheduling populations separate in one synthetic report.
+4. Subset exclusions (SESSION-ISSUER). Derive checks from independent synthetic manifests. Do not issue real attestations or access protected identities.
 
-[Paired evidence](session-selector/HANDOFF.md) matched the independent manifest, preserving separate counts for all labels, benchmark coverage and known-card pairs. The [roster mapping](session-selector/COMPARISONS.md) kept the original IDs aligned across paired draws. Both results used fabricated histories.
-
-The independent [Tiny gradient review](w03-parity/HANDOFF.md) checks which initial-state gradients the comparator needs. The [Big trainer review](PR8_BIG.md) is limited to comparing the combined sources as text. Both keep the existing execution gates. The [card and note routing check](session-selector/HANDOFF.md) verified format selection with stubs. Numerical parity is still open.
+[Paired grade limits](session-selector/HANDOFF.md) rejected exact equality. The [development split](session-selector/COMPARISONS.md) still requires trusted membership and exclusion evidence. The [Tiny gradient review](w03-parity/HANDOFF.md) confirmed detached starts. The [Big trainer review](PR8_BIG.md) found that a combined port is necessary before any execution.
 
 The [query writer](session-selector/HANDOFF.md) reconstructed pooled grade costs on invented logits. The [development roster](session-selector/COMPARISONS.md) remains unbound. The [long Tiny dry run](w03-parity/HANDOFF.md) checks the comparator only.
 

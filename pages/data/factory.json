@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T21:56:48+01:00",
- "updated": "2026-12-19 21:56",
- "material": "41c0bf9dd5cb0fe5",
+ "generated_at": "2026-12-19T22:01:04+01:00",
+ "updated": "2026-12-19 22:01",
+ "material": "a26dd5ee04763336",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -604,13 +604,14 @@
     "effective": 44,
     "level": 0,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare the locally pinned layer order and carry patches together as text. Document compatible sources or conflicts in trainer, heads, reset, shifts and penalty coverage. No patch application to a checkout, execution, external reply or approval change.",
     "ref": "SM237-PORT",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T20:55:30+00:00",
+    "ended_at": "2026-12-19T20:56:55+00:00",
     "milestone": "SM237-PORT"
    },
    {
@@ -2175,6 +2176,26 @@
     "milestone": "W01"
    },
    {
+    "id": "SESSION-ISSUER",
+    "title": "Derive subset exclusion attestations",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SPLIT"
+    ],
+    "priority": 48,
+    "effective": 48,
+    "level": 5,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Implement an offline issuer from independently pinned synthetic training and protected manifests. Bind source digests and revision to the exact approved ordered subset. Reject missing provenance or overlap. No real identities, tier access, live attestation or scoring.",
+    "ref": "SESSION-ISSUER",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "SESSION-ISSUER"
+   },
+   {
     "id": "SESSION-GRADE",
     "title": "Compare paired grade limits",
     "lane": "CPU",
@@ -2195,6 +2216,30 @@
     "assigned_at": "2026-12-19T20:48:55+00:00",
     "ended_at": "2026-12-19T20:53:25+00:00",
     "milestone": "SESSION-GRADE"
+   },
+   {
+    "id": "SESSION-ADAPTER",
+    "title": "Preserve identities across query clocks",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-MASK",
+     "SESSION-PREFIX",
+     "SESSION-CLOCK",
+     "SESSION-SLOTS",
+     "SESSION-JOIN"
+    ],
+    "priority": 45,
+    "effective": 45,
+    "level": 5,
+    "minutes": 60,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Build a shared synthetic query adapter for both sizes. Preserve card, note, deck and preset metadata across live and boundary endpoints. Check masks through the encoder input and identical true updates. Stop at unaccounted identity or clock changes. No real data, weights, scoring or device work.",
+    "ref": "SESSION-ADAPTER",
+    "path_minutes": 60,
+    "assigned_at": "2026-12-19T20:56:55+00:00",
+    "milestone": "SESSION-ADAPTER"
    },
    {
     "id": "TIME-LEAD",
@@ -2344,6 +2389,28 @@
     "assigned_at": "2026-12-17T15:33:13+00:00",
     "ended_at": "2026-12-17T15:34:17+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SESSION-REPORT",
+    "title": "Assemble paired session reports",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-JOIN",
+     "SESSION-ORDER",
+     "SESSION-GRADE"
+    ],
+    "priority": 47,
+    "effective": 47,
+    "level": 6,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Build one synthetic paired reader preserving separate live benchmark, full grade and scheduling populations. Reject denominator drift, missing identities and unsupported verdicts with unset calibration or format choices. No model, scoring or protocol selection.",
+    "ref": "SESSION-REPORT",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-REPORT"
    },
    {
     "id": "W03-TILES",
@@ -3154,6 +3221,27 @@
     "milestone": "STATE-ORDER"
    },
    {
+    "id": "W05-BUDGET",
+    "title": "Resolve Tiny speed budget applicability",
+    "lane": "CPU",
+    "needs": [
+     "W03-START",
+     "W02-ROUTE"
+    ],
+    "priority": 46,
+    "effective": 46,
+    "level": 13,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace existing round limits and completed timing receipts. Decide whether either Tiny proposal has remaining applicable budget. Exclude unused selector allowance and proposed ceilings. Stop on missing authority, no device reservation.",
+    "ref": "W05-BUDGET",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "W05-BUDGET"
+   },
+   {
     "id": "DUE-SMALL",
     "title": "Stable Small queue with live predictions",
     "lane": "CPU",
@@ -3314,7 +3402,7 @@
   "reviews": [
    {
     "kind": "possible-superficial-milestone",
-    "id": "SESSION-SPLIT",
+    "id": "SESSION-ADAPTER",
     "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
    }
   ],
@@ -4106,10 +4194,10 @@
     "members": [
      "SM237-PORT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 44,
     "effective": 44,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -4118,8 +4206,10 @@
     "deliverables": [
      "SM237-PORT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T20:55:30+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:55:30+00:00",
+    "ended_at": "2026-12-19T20:56:55+00:00",
+    "outcome": "The two separate source trees need a combined port. Preserve stream-major carry, configure master and reload heads, and prevent dual penalties. Execution remains on hold."
    },
    {
     "id": "SM232",
@@ -5830,7 +5920,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:53:25+00:00",
-    "ended_at": "2026-12-19T20:54:56+00:00"
+    "ended_at": "2026-12-19T20:54:56+00:00",
+    "outcome": "Synthetic screen and ordering agreed. Seventeen invalid cases rejected. Real membership and external disjointness evidence remain unbound."
    },
    {
     "id": "SESSION-COST",
@@ -6043,6 +6134,39 @@
     "outcome": "All 6,750 injected faults detected. Verified 1,800 field digests in 450 synthetic cases. No kernel or speed verdict."
    },
    {
+    "id": "SESSION-ISSUER",
+    "title": "Derive subset exclusion attestations",
+    "action": "Implement an offline issuer from independently pinned synthetic training and protected manifests. Bind source digests and revision to the exact approved ordered subset. Reject missing provenance or overlap. No real identities, tier access, live attestation or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-ISSUER"
+    ],
+    "state": "waiting",
+    "priority": 48,
+    "effective": 48,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SPLIT"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-ISSUER",
+    "deliverables": [
+     "SESSION-ISSUER"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-GRADE",
     "title": "Compare paired grade limits",
     "action": "Read two distinct synthetic arms with unequal history sizes and independent packet pins. Verify pooled totals against the historical report and strict 0.5% and 1% gates including exact boundaries. Reject swapped arms, changed masks, nonpositive references and altered totals. No scoring.",
@@ -6075,7 +6199,45 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:48:55+00:00",
-    "ended_at": "2026-12-19T20:53:25+00:00"
+    "ended_at": "2026-12-19T20:53:25+00:00",
+    "outcome": "Exact equality failed both limits. Five synthetic comparisons matched the historical percentages. Ten corruptions rejected."
+   },
+   {
+    "id": "SESSION-ADAPTER",
+    "title": "Preserve identities across query clocks",
+    "action": "Build a shared synthetic query adapter for both sizes. Preserve card, note, deck and preset metadata across live and boundary endpoints. Check masks through the encoder input and identical true updates. Stop at unaccounted identity or clock changes. No real data, weights, scoring or device work.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-ADAPTER"
+    ],
+    "state": "claimed",
+    "priority": 45,
+    "effective": 45,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SESSION-MASK",
+     "SESSION-PREFIX",
+     "SESSION-CLOCK",
+     "SESSION-SLOTS",
+     "SESSION-JOIN"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-ADAPTER",
+    "deliverables": [
+     "SESSION-ADAPTER"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-19T20:56:55+00:00"
    },
    {
     "id": "DUE-GUARDS",
@@ -6177,6 +6339,41 @@
     "assigned_at": "2026-12-19T20:35:58+00:00",
     "ended_at": "2026-12-19T20:36:45+00:00",
     "outcome": "At 64 channels both entry paths used native affine gradients at 128 rows and the wide pair at 129 with stubs. No kernel results."
+   },
+   {
+    "id": "SESSION-REPORT",
+    "title": "Assemble paired session reports",
+    "action": "Build one synthetic paired reader preserving separate live benchmark, full grade and scheduling populations. Reject denominator drift, missing identities and unsupported verdicts with unset calibration or format choices. No model, scoring or protocol selection.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-REPORT"
+    ],
+    "state": "waiting",
+    "priority": 47,
+    "effective": 47,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-JOIN",
+     "SESSION-ORDER",
+     "SESSION-GRADE"
+    ],
+    "level": 6,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-REPORT",
+    "deliverables": [
+     "SESSION-REPORT"
+    ],
+    "completed": 0
    },
    {
     "id": "DUE-ASYNC",
@@ -6346,7 +6543,40 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:54:56+00:00",
-    "ended_at": "2026-12-19T20:55:30+00:00"
+    "ended_at": "2026-12-19T20:55:30+00:00",
+    "outcome": "The approved Tiny preset has no learned starts. Six input gradients suffice for the detached recurrence."
+   },
+   {
+    "id": "W05-BUDGET",
+    "title": "Resolve Tiny speed budget applicability",
+    "action": "Trace existing round limits and completed timing receipts. Decide whether either Tiny proposal has remaining applicable budget. Exclude unused selector allowance and proposed ceilings. Stop on missing authority, no device reservation.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W05-BUDGET"
+    ],
+    "state": "waiting",
+    "priority": 46,
+    "effective": 46,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W03-START",
+     "W02-ROUTE"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W05-BUDGET",
+    "deliverables": [
+     "W05-BUDGET"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -6361,9 +6591,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 0,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -7213,7 +7443,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "1:59",
+   "elapsed": "2:03",
    "progress": null,
    "eta": "~07:11"
   }
@@ -12597,6 +12827,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-GRADE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T21:51:37+01:00",
+   "gpu_minutes": 0,
+   "name": "Paired grade limits (SESSION-GRADE)",
+   "eval": "Five synthetic comparisons on unequal histories",
+   "takeaway": "Both strict grade limits rejected equality. All five cases matched the historical percentages and independent totals.",
+   "detail": {
+    "verdict": "Use full-precision ratios for the 0.5% and 1% limits.",
+    "notes": [
+     "Ten corruptions were rejected. Checks used invented packets only.",
+     "A model comparison still requires separate data, format and scoring decisions."
+    ]
+   }
+  },
   {
    "id": "SESSION-JOIN",
    "track": "accuracy",

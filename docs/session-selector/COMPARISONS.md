@@ -71,3 +71,9 @@ The test used seven invented histories of unequal lengths. With the same supplie
 ## Roster positions (SESSION-ORDER)
 
 The [roster mapping](../../scripts/session_order.py) assigns each original history ID its manifest position before passing rows to the sorted-key loss and AUC helpers. Keep the inverse mapping for reporting. Never sort original IDs to force a match. The [synthetic test](../../scripts/check_session_order.py) preserved the order 9, 3, 4 in all four cells and reproduced independently drawn original IDs for 2,000 samples. Both AUC endpoints reported the single-class exclusion against its original identity. Twelve incompatible inputs were rejected. Real membership and resampling choices remain open.
+
+## Development split provenance (SESSION-SPLIT)
+
+The [synthetic verifier](../../scripts/check_session_split.py) exercised isolated selectors at `7b7a86c7` using fabricated identifiers and counts only. The historical screen combines 300 quick-validation entries with 700 stratified additions before filtering IDs below 5,000 and interleaving by decile. Both historical list selectors and the independent ordering function agreed. All 17 incomplete or incompatible cases were rejected. The synthetic prefix length is a fixture choice.
+
+Keep scoring on hold. Require an authenticated split revision and tier digest, a specifically approved ordered subset and counts, and independently supplied training-disjointness and protected-exclusion attestations bound to that subset. The fixture demonstrates binding fields. It neither issues nor authenticates those external attestations. Never infer eligibility from a historical pool name or open a tier file containing sealed identities.

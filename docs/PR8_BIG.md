@@ -36,3 +36,16 @@ Stress an invented single-preset history of at least 65,536 active updates, incl
 Before any run, pin a reviewed implementation, exact data and checkpoint digests, ordered batches and masks, optimizer, seeds, exposure, precision, scoring cohort, pass criteria and a hard time and memory budget for each pair. Require the same filtered public training inputs and matched eligible development histories within each comparison. Exclude private and campaign data. Keep the final test sealed. A failed gate leaves the comparison unscored. Factory Log owns admission and queue tickets.
 
 Report Instant and Curve LogLoss separately with paired user resampling, 95% intervals, outcome counts and exclusions. Compare state growth, peak allocated and reserved GPU memory, carry storage, reviews per second and total GPU minutes at equal exposure. Record interruptions and overlap before making a speed claim. A reduced screen cannot establish the full training result or justify deployment.
+
+## Combined trainer review (SM237-PORT)
+
+The available sources require a port. Neither source tree can run the matched comparison as supplied. This is a text review of the six PR blobs and two carry diffs. No contributor code ran.
+
+| Binding | Finding | Requirement before execution |
+| --- | --- | --- |
+| Layer order | The [carry base](https://github.com/JSchoreels/anki-rwkv/blob/cd220759/expertium/variants.py) already declares `fork` with `stream_major=True`. The [PR version](https://github.com/JSchoreels/anki-rwkv/blob/67ad894c/expertium/variants.py) introduces its own `fork` and `fork-interleaved`. The carry base uses [explicit stream-major steps](https://github.com/JSchoreels/anki-rwkv/blob/cd220759/expertium/model/variant_model.py#L214-L220) to enter the carry path even for sequential order. | Keep that dispatch for the sequential reference. Require round-robin only for the interleaved arm. Compare identical block identities and initialization. |
+| Heads | The carry base lacks the PR tree's monotone and reentry configuration. The PR trainer configures the child while evaluation reads the master. | Bind monotone settings, reentry coefficient and curve terms to training, master, reload and evaluation. Check option allowlists before either arm. |
+| Penalty | The PR trainer adds top-level `contractive`. The clarified trainer patch adds a separate `state_carry.contractive` to the backward loss. | Reject simultaneous configuration. Require exactly one contribution, off and zero-scale equivalence and active-position masking. |
+| Carry | The [16 layers](https://github.com/JSchoreels/anki-rwkv/blob/cd220759/rwkv/architecture.py) split into 3 card, 4 deck, 2 note, 3 preset and 4 user. The carry patch targets the latter long-lived streams by stream and layer, preserving FP16 shifts alongside FP32 recurrence. | Require all 11 deck, preset and user keys and exclude card and note. Bind the real previous shift on the second chunk and verify restart before any stability claim. |
+
+Keep both studies on hold. The next prerequisite is one reviewed combined source revision with a single options contract and matching head settings. The previously confirmed individual blobs are insufficient. Synthetic execution still needs permission. No GPU budget, merge or external reply follows.

@@ -1451,3 +1451,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (committed runbook and ticket in queue.log) · 6 pushed: ok (main even with origin/main at b82672c1, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Receipt and log agree on 33,313 invented events, 21,188 pairs and 26 rejected faults. Runner and all five module hashes match.
+
+## 2026-12-19 21:52 — Paired evidence and roster order (002779-factory-join-proof)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main at 5f053e21, zero stray copies)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. The publication commit passed whitespace checks. Pages run 50538235672 succeeded.
+
+## 2026-12-19 21:54 — Paired grade limits (002780-sessiongrade)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.6 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed runbook and ticket in queue.log) · 6 pushed: ok (main and origin/main at 5f053e21, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Receipt and log agree on five synthetic cases and ten rejected faults. Runner hash matches.

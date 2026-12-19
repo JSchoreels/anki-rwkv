@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-15 - Prepare session inputs and budget evidence (Agent)
+
+After the [grade limits check](../session-selector/HANDOFF.md), the CPU reserve fell below three. Fresh design review retained the six existing training arms. The four-week GPU mix was 79.8% accuracy, 14.5% size, 0.7% speed and 5.0% delivery. Each new preparation costs zero GPU minutes.
+
+1. Paired query adapter (SESSION-ADAPTER), 60 CPU minutes. The earlier Small route does not establish true note, deck and preset bindings for both sizes. Preserve original entities, clocks and update inputs through the feature masks using invented histories only. Stop at unexplained input differences.
+2. Speed budget reconciliation (W05-BUDGET), 25 CPU minutes. Verify whether existing round rules and completed receipts leave an applicable allowance for either Tiny proposal. The selector cap cannot transfer. Stop at missing evidence with no device dispatch.
+3. Session report assembly (SESSION-REPORT), 45 CPU minutes. Verify the three denominators jointly on synthetic streams and withhold any verdict when format or calibration inputs are missing.
+
+The [Tiny gradient](../w03-parity/HANDOFF.md) and [combined Big source](../PR8_BIG.md) reviews closed without a device test or patch execution. After the adapter claim the remaining shortage was one. A follow-up review identified a specific gap in [split verification](../session-selector/COMPARISONS.md). The fixture binds two supplied assertions but cannot derive them. Prepare an offline issuer (SESSION-ISSUER), 35 CPU minutes, with independently pinned invented inputs. Require disjointness and provenance tied to the exact ordered subset. No real rosters, tier files, live attestations or scoring. Retire any unstarted step if equivalent evidence arrives. Preserve all implementation, authorization and release gates.
+
 ### D-1219-14 - Verify split and trainer prerequisites (Agent)
 
 After [card and note routing](../session-selector/HANDOFF.md) passed, the paired join left two ready CPU milestones. The independent ranking keeps the existing arm order and budgets. The four-week GPU mix remains 79.8% accuracy, 14.5% smaller models, 0.7% speed and 5.0% delivery. Continue the join, roster ordering and paired grade comparisons first.

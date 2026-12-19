@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Prepare session inputs and budget evidence (D-1219-15)](DECISIONS-full.md#d-1219-15---prepare-session-inputs-and-budget-evidence-agent). Bind endpoint metadata, check applicable speed limits and keep paired metrics and exclusion evidence separate. CPU preparation only.
+
 - **Agent** - [Verify split and trainer prerequisites (D-1219-14)](DECISIONS-full.md#d-1219-14---verify-split-and-trainer-prerequisites-agent). Prepare synthetic eligibility checks and read-only Tiny and Big source reviews. No scoring or device admission.
 
 - **Agent** - [Align history order and grade comparisons (D-1219-13)](DECISIONS-full.md#d-1219-13---align-history-order-and-grade-comparisons-agent). Bind paired draws to roster order and test distinct grade packets against strict limits. Invented histories only.
