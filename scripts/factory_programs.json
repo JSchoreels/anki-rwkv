@@ -49,9 +49,9 @@
       "minutes": 1,
       "action": "Review the separate patches. Verify carried shifts, FP32 state and the penalty on all 11 targeted layers. Require single-preset stability for at least 65,536 active updates. Stop on overflow or a state mismatch.",
       "ref": "SM237",
-      "hold": "The separate carry patch expects trainer blob a5945fe7. The tested base has 98ae29ff and produces cab21e3e instead of e98261c9.",
-      "owner": "Contributor and study design",
-      "resume_when": "Identify the exact base and reproduce the intended trainer or independently review a port. Confirm the test scope before executing any patch."
+      "hold": "The contributor confirmed the trainer on cd220759 and the source check reproduced cab21e3e. The combined implementation still needs review and permission for isolated synthetic tests.",
+      "owner": "Study design",
+      "resume_when": "Pin the reviewed trainer and carry implementation and confirm the authorized synthetic test scope before execution."
     },
     {
       "id": "SM237-OFF",
