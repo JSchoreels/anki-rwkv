@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T20:35:38+01:00",
- "updated": "2026-12-19 20:35",
- "material": "4993fe05094aa04e",
+ "generated_at": "2026-12-19T20:42:25+01:00",
+ "updated": "2026-12-19 20:42",
+ "material": "4b897f24e7063d38",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1166,13 +1166,14 @@
     "effective": 18,
     "level": 1,
     "minutes": 50,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace the pinned preprocessing and loss selector on invented histories. Recover ordered review keys, four-grade labels and the Instant mask across splits, deletions, repeats and chunks. Document any point where identity is lost. No model or real data.",
     "ref": "SESSION-SELECTOR",
     "path_minutes": 50,
     "assigned_at": "2026-12-19T19:33:25+00:00",
+    "ended_at": "2026-12-19T19:39:14+00:00",
     "milestone": "SESSION-SELECTOR"
    },
    {
@@ -1419,13 +1420,14 @@
     "effective": 19,
     "level": 2,
     "minutes": 40,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Map six session endpoints and two saved full-input controls to permitted comparisons. Specify checkpoint stage, precision, endpoint, denominator and required evidence for each gate. Flag descriptive-only comparisons and unresolved tolerances. No scoring admission.",
     "ref": "SESSION-SCOPE",
-    "wait_for": "lane",
     "path_minutes": 40,
+    "assigned_at": "2026-12-19T19:39:14+00:00",
+    "ended_at": "2026-12-19T19:40:18+00:00",
     "milestone": "SESSION-SCOPE"
    },
    {
@@ -1447,6 +1449,26 @@
     "wait_for": "lane",
     "path_minutes": 45,
     "milestone": "SESSION-CLOCK"
+   },
+   {
+    "id": "SESSION-EXPORT",
+    "title": "Retain grade evidence by query",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SELECTOR"
+    ],
+    "priority": 23,
+    "effective": 23,
+    "level": 2,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Build a reusable writer for ordered Instant keys, masks, grades and per-query losses before reduction. Reconstruct pooled costs on invented logits across chunks. Reject duplicates, missing rows and inconsistent denominators. No real data or scoring.",
+    "ref": "SESSION-EXPORT",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-EXPORT"
    },
    {
     "id": "TIME-ALIGN",
@@ -1596,6 +1618,26 @@
     "milestone": "W01"
    },
    {
+    "id": "SESSION-ROSTER",
+    "title": "Bind development eligibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SCOPE"
+    ],
+    "priority": 24,
+    "effective": 24,
+    "level": 3,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace the authorized public development cohort from protocol and source. Test deterministic membership and ordering on invented records. Document the permitted rule or the missing authorization. Never substitute an evaluation pool or read real results.",
+    "ref": "SESSION-ROSTER",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "SESSION-ROSTER"
+   },
+   {
     "id": "TIME-BOUND",
     "title": "Locate the training bottleneck",
     "lane": "CPU",
@@ -1713,13 +1755,13 @@
     "effective": 20,
     "level": 4,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Build an isolated diagnostic recorder on invented streams for sparse and dense refreshes. Compare card keys, packed inputs, state indices, update order and threshold margins. Report first divergence or limits. No replay.",
     "ref": "CADENCE-PACK",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T19:40:18+00:00",
     "milestone": "CADENCE-PACK"
    },
    {
@@ -2468,6 +2510,26 @@
     "milestone": "W01"
    },
    {
+    "id": "W03-HARNESS",
+    "title": "Prepare long Tiny device parity checks",
+    "lane": "CPU",
+    "needs": [
+     "W03-PARITY"
+    ],
+    "priority": 25,
+    "effective": 25,
+    "level": 10,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Prepare a separate harness for all 30 long shapes. Exercise dry runs and corrupted outputs on CPU. Bound memory per case and require bitwise forward, carried state and full sequence gradient checks. No GPU execution, timing or repeat of the earlier fixtures.",
+    "ref": "W03-HARNESS",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "W03-HARNESS"
+   },
+   {
     "id": "HEAD-COLD",
     "title": "Test cold states and delayed labels",
     "lane": "CPU",
@@ -2838,7 +2900,13 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [],
+  "reviews": [
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "W03-HARNESS",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   }
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -4110,10 +4178,10 @@
     "members": [
      "SESSION-SELECTOR"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 18,
     "effective": 18,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "LABEL-BIND"
     ],
@@ -4124,8 +4192,10 @@
     "deliverables": [
      "SESSION-SELECTOR"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T19:33:25+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:33:25+00:00",
+    "ended_at": "2026-12-19T19:39:14+00:00",
+    "outcome": "Both layouts preserved all 32,787 Instant keys and grades from 32,791 synthetic rows. The benchmark intersection retained 7,287 of 7,288 selected rows."
    },
    {
     "id": "SM230-STATE",
@@ -4465,11 +4535,10 @@
     "members": [
      "SESSION-SCOPE"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 19,
     "effective": 19,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-PRECISION"
     ],
@@ -4480,7 +4549,10 @@
     "deliverables": [
      "SESSION-SCOPE"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:39:14+00:00",
+    "ended_at": "2026-12-19T19:40:18+00:00",
+    "outcome": "Specified six session arms and two descriptive controls. Precision, calibration, authenticated inputs and separate admission are required before scoring."
    },
    {
     "id": "SESSION-CLOCK",
@@ -4512,6 +4584,39 @@
     "focus": "SESSION-CLOCK",
     "deliverables": [
      "SESSION-CLOCK"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-EXPORT",
+    "title": "Retain grade evidence by query",
+    "action": "Build a reusable writer for ordered Instant keys, masks, grades and per-query losses before reduction. Reconstruct pooled costs on invented logits across chunks. Reject duplicates, missing rows and inconsistent denominators. No real data or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-EXPORT"
+    ],
+    "state": "waiting",
+    "priority": 23,
+    "effective": 23,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SELECTOR"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-EXPORT",
+    "deliverables": [
+     "SESSION-EXPORT"
     ],
     "completed": 0
    },
@@ -4722,6 +4827,39 @@
     "outcome": "At answers 50 and 100, intervals of 10, 25 and 50 hid 2, 2 and 30 membership changes respectively across the same 5,551 remaining card observations."
    },
    {
+    "id": "SESSION-ROSTER",
+    "title": "Bind development eligibility",
+    "action": "Trace the authorized public development cohort from protocol and source. Test deterministic membership and ordering on invented records. Document the permitted rule or the missing authorization. Never substitute an evaluation pool or read real results.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-ROSTER"
+    ],
+    "state": "waiting",
+    "priority": 24,
+    "effective": 24,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SCOPE"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-ROSTER",
+    "deliverables": [
+     "SESSION-ROSTER"
+    ],
+    "completed": 0
+   },
+   {
     "id": "HEAD-TRAIN-PARITY",
     "title": "Small training state parity",
     "action": "Compare a training-side extractor with all five shifts from the saved synthetic native fixture, 108 vectors and 82 missing states. Verify cold starts, prefix independence, cadence and restore. Decide whether a matched design is feasible. No fit.",
@@ -4908,11 +5046,10 @@
     "members": [
      "CADENCE-PACK"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 20,
     "effective": 20,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "CADENCE-SWAPS"
     ],
@@ -4923,7 +5060,8 @@
     "deliverables": [
      "CADENCE-PACK"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T19:40:18+00:00"
    },
    {
     "id": "DUE-200",
@@ -5066,6 +5204,37 @@
     "outcome": "Fourteen source-based cases separated shown-card protection, elapsed time and the intervening-answer exception. Native behavior untested."
    },
    {
+    "id": "W03-HARNESS",
+    "title": "Prepare long Tiny device parity checks",
+    "action": "Prepare a separate harness for all 30 long shapes. Exercise dry runs and corrupted outputs on CPU. Bound memory per case and require bitwise forward, carried state and full sequence gradient checks. No GPU execution, timing or repeat of the earlier fixtures.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W03-HARNESS"
+    ],
+    "state": "waiting",
+    "priority": 25,
+    "effective": 25,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W03-PARITY"
+    ],
+    "level": 6,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W03-HARNESS",
+    "deliverables": [
+     "W03-HARNESS"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-ASYNC",
     "title": "Trace background queue refreshes",
     "action": "Map build 126 precompute callbacks and invalidation on delayed completion, undo and deck changes. Use synthetic event sequences to locate the first affected choice and test for stale membership and rank. No app execution.",
@@ -5111,7 +5280,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 5,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -5963,7 +6132,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "0:38",
+   "elapsed": "0:44",
    "progress": null,
    "eta": "~07:11"
   }
