@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T21:06:02+01:00",
- "updated": "2026-12-19 21:06",
- "material": "33c8977a42aa2644",
+ "generated_at": "2026-12-19T21:07:33+01:00",
+ "updated": "2026-12-19 21:07",
+ "material": "0b4de57c4a00b813",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3033,16 +3033,6 @@
   "reviews": [
    {
     "kind": "possible-superficial-milestone",
-    "id": "W03-HARNESS",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   },
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "DUE-INVALIDATION",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   },
-   {
-    "kind": "possible-superficial-milestone",
     "id": "W02-HARNESS",
     "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
    },
@@ -5077,7 +5067,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:03:25+00:00",
-    "ended_at": "2026-12-19T20:04:40+00:00"
+    "ended_at": "2026-12-19T20:04:40+00:00",
+    "outcome": "Two paired outcomes among eight invented events. Exclusions preserved true updates and original identities."
    },
    {
     "id": "SESSION-LOSS",
@@ -5519,7 +5510,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T19:58:28+00:00",
-    "ended_at": "2026-12-19T20:03:25+00:00"
+    "ended_at": "2026-12-19T20:03:25+00:00",
+    "outcome": "All 838 injected faults detected and 300 digests verified on invented captures. No kernel or speed verdict."
    },
    {
     "id": "DUE-ASYNC",
@@ -5588,7 +5580,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:04:40+00:00",
-    "ended_at": "2026-12-19T20:05:52+00:00"
+    "ended_at": "2026-12-19T20:05:52+00:00",
+    "outcome": "Cleanup and nextCard advance the display generation. Before redraw an old callback can pass the local guard. Actual delivery remains unverified."
    },
    {
     "id": "DUE-SCOPE",
@@ -6488,7 +6481,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "1:08",
+   "elapsed": "1:10",
    "progress": null,
    "eta": "~07:11"
   }
@@ -11872,6 +11865,24 @@
   }
  ],
  "results": [
+  {
+   "id": "W03-HARNESS",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T21:01:40+01:00",
+   "gpu_minutes": 0,
+   "name": "Long Tiny comparison harness (W03-HARNESS)",
+   "eval": "30 synthetic lengths, 10 fields per pair of captures",
+   "takeaway": "The comparator caught all 838 injected faults. All 300 field digests matched independent checks.",
+   "detail": {
+    "verdict": "The tool detected the tested corruptions. GPU correctness and speed remain open.",
+    "notes": [
+     "Invented outputs, states and six full-length gradient arrays. Peak paired tensor storage was 37,741,184 bytes.",
+     "No recurrence, training or device work ran."
+    ]
+   }
+  },
   {
    "id": "SESSION-CLOCK",
    "track": "scheduling",

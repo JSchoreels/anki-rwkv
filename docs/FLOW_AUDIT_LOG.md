@@ -1353,3 +1353,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (720c23bf and queue.log) · 6 pushed: ok (main matched origin/main, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Nine invented cases recorded, including two overlaps. Worker and all 11 source hashes matched. No model scoring or GPU use.
+
+## 2026-12-19 21:02 — Clock evidence publication (002765-factory-clock-proof)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main at 31b855cf, zero stray copies)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. The clock evidence commit passed whitespace checks. Pages run 50533124495 succeeded.
+
+## 2026-12-19 21:04 — Long Tiny comparison harness (002766-w03harness)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (12 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed runbook and ticket log) · 6 pushed: ok (main current, no stray copies)
+- 7 docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released)
+- All 30 invented captures matched their receipts, both source hashes matched and 838 injected faults were detected. Peak paired tensor storage was 37,741,184 bytes. No device parity or speed claim.

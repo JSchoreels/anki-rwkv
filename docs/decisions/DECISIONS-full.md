@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-09 - Verify count and scorer implementations (Agent)
+
+After the [long Tiny dry run](../w03-parity/HANDOFF.md), the CPU reserve fell to two ready milestones. The independent ranking retained the [session program](../FACTORY_SESSION_RESERVE.md) and its six unchanged training arms. All three new preparations use zero GPU minutes.
+
+1. Deck browser and reviewer counts (DUE-SCOPE). Establish which counts can be compared after scope, limits and minimums. Stop at runtime dependencies.
+2. Effective state formats (SESSION-CODEC). Verify the hook paths beyond the earlier format declaration check. Stop at missing or unsupported routes. Do not select a format.
+3. Historical grade cost compatibility (SESSION-LOSS). Compare historical reductions to the ordered writer using invented logits. Retain the first precision, mask or denominator discrepancy.
+
+Accuracy occupied about 80% of four-week GPU time and speed under 1%. Keep the [wide Tiny collector](../w02-parity/HANDOFF.md) as the current speed preparation. Retire a check if equivalent evidence exists. No actual model, evaluation, device, timing, app or release authority added.
+
 ### D-1219-08 - Separate schedule eligibility from observed timing (Agent)
 
 The [clock check](../session-clock/HANDOFF.md) found two overlapping show times and confirmed that duration can affect elapsed inputs through the inferred show. When only two independent CPU milestones remained, the fresh ranking selected three preparations under D-1219-02. Each costs zero GPU minutes.

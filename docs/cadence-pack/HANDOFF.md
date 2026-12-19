@@ -19,3 +19,11 @@ In [build 126](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd8
 - Run `.venv/Scripts/python.exe -B scripts/check_refresh_events.py` for five synthetic event tests. From [1, 2, 3], the deferred example gives [1, 4, 3] with unchanged count or [1, 3, 2] with unchanged membership. The synchronous example starts with 4. The model rejects a stale queue generation after undo, a backend generation change after another answer and a deck switch. The redraw test isolates same-card reuse after undo.
 
 These are source-derived examples. They assume the indicated invalidations occur. They cannot establish actual completion timing, token advancement on every undo or deck switch, or freedom from races. No application or model ran.
+
+## Stale count invalidation (DUE-INVALIDATION)
+
+Two additional synthetic sequences passed in the same event test. Source references use [build 126 reviewer.py](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/reviewer.py).
+
+- Undo begins by blocking actions (455–470). Neither that step nor the QA transition flag (421–427) increments the card generation. A delayed count arriving while the old question and generation are still current can pass the local redraw guard (1696–1724). Whether such a result can actually arrive in this interval depends on installation and runtime ordering.
+- A queue refresh for a pending undo calls nextCard (281–290). It increments the generation before restoring a card (508–536), rejecting old count callbacks even on reuse of the same ID. The [undo handler](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv/undo.py#L250-L278) clears transient score state and marks the change handled. [Generic invalidation](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv/invalidation.py#L304-L365) can then return before advancing the study queue generation. Do not rely on that increment alone.
+- Exiting review to the deck browser calls cleanup (main.py 1021–1027). Cleanup, show and nextCard each advance the display generation (reviewer.py 221–255, 514). A callback captured before that path fails on re-entry. This does not cover a deck change that bypasses cleanup, or establish an observed stale display. No app execution.

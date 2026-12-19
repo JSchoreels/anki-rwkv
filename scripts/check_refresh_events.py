@@ -66,6 +66,26 @@ class RefreshEvents(unittest.TestCase):
             self.assertFalse(redraw(self.request, replace(self.request, **change)))
         self.assertTrue(redraw(self.request, replace(self.request, deck=2)))
 
+    def test_undo_same_card(self):
+        # begin_undo blocks actions but does not advance the display generation.
+        original = self.request
+        pending = replace(original)
+        self.assertTrue(redraw(original, pending))
+        # A handled undo can bypass the generic queue invalidation increment.
+        restored = replace(pending, card_generation=pending.card_generation + 1)
+        self.assertEqual(restored.queue_generation, original.queue_generation)
+        self.assertFalse(redraw(original, restored))
+        self.assertTrue(redraw(restored, restored))
+
+    def test_exit_and_reenter_after_deck_switch(self):
+        original = self.request
+        cleanup = replace(original, card_generation=original.card_generation+1, card=None)
+        shown = replace(cleanup, deck=2, card_generation=cleanup.card_generation+1)
+        same_id = replace(shown, card=original.card, card_generation=shown.card_generation+1)
+        for stage in (cleanup, shown, same_id):
+            self.assertFalse(redraw(original, stage))
+        self.assertTrue(redraw(same_id, same_id))
+
 
 if __name__ == "__main__":
     unittest.main()

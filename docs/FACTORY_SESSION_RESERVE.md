@@ -39,13 +39,15 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after the clock check
+## CPU priorities after the long Tiny dry run
 
-The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-08---separate-schedule-eligibility-from-observed-timing-agent) keeps three independent preparations ready, all at zero GPU minutes.
+The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-09---verify-count-and-scorer-implementations-agent) keeps three independent preparations ready, all at zero GPU minutes.
 
-1. Match scheduling and live eligibility (SESSION-ENDPOINTS). Decide which outcomes are comparable without using a future show to define the earlier card pool.
-2. Trace stale display invalidation (DUE-INVALIDATION). Determine whether source paths advance the relevant tokens after undo and deck changes.
-3. Prepare wide Tiny result checks (W02-HARNESS). Require independent routes and complete output and gradient coverage before any future timing proposal.
+1. Compare deck browser and reviewer counts (DUE-SCOPE). Identify differences caused by deck scope and limits before attributing changes to predictions.
+2. Verify effective state formats (SESSION-CODEC). Trace the installed hooks behind each historical precision declaration.
+3. Check historical grade costs (SESSION-LOSS). Establish how mask and arithmetic choices affect comparisons to the ordered writer.
+
+[Matched eligibility](session-selector/COMPARISONS.md) separates the preceding pool from observed outcomes. The [stale count check](cadence-pack/HANDOFF.md) identified a possible interval before undo redraw, with no runtime evidence. [Wide Tiny collection](w02-parity/HANDOFF.md) covers the independent speed preparation.
 
 The [query writer](session-selector/HANDOFF.md) reconstructed pooled grade costs on invented logits. The [development roster](session-selector/COMPARISONS.md) remains unbound. The [long Tiny dry run](w03-parity/HANDOFF.md) checks the comparator only.
 
