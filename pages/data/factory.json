@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-19T10:23:31+01:00",
- "updated": "2026-12-19 10:23",
- "material": "5cad70c1519855f9",
- "summary": "running 002744",
+ "generated_at": "2026-12-19T10:24:36+01:00",
+ "updated": "2026-12-19 10:24",
+ "material": "880ab5e631ab7650",
+ "summary": "idle, finished 002744",
  "graph": {
   "version": 1,
   "paused": false,
@@ -357,13 +357,14 @@
     "effective": 19,
     "level": 0,
     "minutes": 380,
-    "state": "running",
+    "state": "done",
     "reason": "",
     "ticket": "002744",
     "action": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure.",
     "ref": "SM235",
-    "path_minutes": 405,
+    "path_minutes": 380,
     "started_at": "2026-12-19T04:26:40+00:00",
+    "ended_at": "2026-12-19T09:24:08+00:00",
     "milestone": "SM235"
    },
    {
@@ -690,12 +691,11 @@
     "effective": 19,
     "level": 1,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Verify training exposure, pins, optimizer lineage and ordered counts. Decide whether to admit separately scoped scoring. No outcome from training alone.",
     "ref": "SM235",
-    "wait_for": "dependencies",
     "path_minutes": 25,
     "milestone": "SM235"
    },
@@ -2133,11 +2133,13 @@
     "milestone": "DUE-POLICY"
    }
   ],
-  "ready": [],
+  "ready": [
+   "SM235-REVIEW"
+  ],
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "review-backlog"
+   "unclaimed:SM235-REVIEW"
   ],
   "reviews": [],
   "milestones": [
@@ -2676,19 +2678,19 @@
      "SM235-LIGHT",
      "SM235-REVIEW"
     ],
-    "state": "running",
+    "state": "ready",
     "priority": 19,
     "effective": 19,
     "reason": "",
     "needs": [],
     "level": 0,
-    "lane": "GPU",
-    "ticket": "002744",
-    "focus": "SM235-LIGHT",
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM235-REVIEW",
     "deliverables": [
      "SM235-REVIEW"
     ],
-    "completed": 0,
+    "completed": 1,
     "started_at": "2026-12-19T04:26:40+00:00"
    },
    {
@@ -3606,7 +3608,7 @@
    "refill_minutes": 1800,
    "shortfall_minutes": 1440,
    "gpu_jobs": [],
-   "cpu_milestones": 0,
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -3652,7 +3654,7 @@
     "start": "2026-11-22",
     "end": "2026-12-19",
     "seconds": {
-     "accuracy": 1352397,
+     "accuracy": 1370245,
      "size": 248968,
      "speed": 11635,
      "delivery": 84980,
@@ -3664,7 +3666,7 @@
     "start": "2026-12-14",
     "end": "2026-12-19",
     "seconds": {
-     "accuracy": 237473,
+     "accuracy": 255321,
      "size": 17,
      "speed": 122,
      "delivery": 0,
@@ -3688,7 +3690,7 @@
     "start": "2026-12-01",
     "end": "2026-12-19",
     "seconds": {
-     "accuracy": 973304,
+     "accuracy": 991152,
      "size": 74212,
      "speed": 11635,
      "delivery": 67655,
@@ -4446,23 +4448,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Tiny with 10% grade weight (SM235-LIGHT).",
-   "id": "SM235-LIGHT, ticket 002744",
-   "kind": "gpu-train",
-   "decides": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure.",
-   "why": "",
-   "job": "Tiny with 10% grade weight (SM235-LIGHT)",
-   "linked": true,
-   "track": "accuracy",
-   "ticket": "002744-sm235",
-   "started": "05:26",
-   "elapsed": "4:56",
-   "progress": null,
-   "eta": ""
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -4633,6 +4619,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002744-sm235",
+   "id": "SM235-LIGHT",
+   "what": "Tiny with 10% grade weight (SM235-LIGHT)",
+   "outcome": "",
+   "ended": "10:24",
+   "date": "12-19",
+   "exit": 0,
+   "ran": "4:57:28"
+  },
+  {
    "ticket": "002737-sm234",
    "id": "SM234-MID",
    "what": "Small with 50% grade weight (SM234-MID)",
@@ -4681,16 +4677,6 @@
    "date": "12-17",
    "exit": 0,
    "ran": "1:05:41"
-  },
-  {
-   "ticket": "002663-sm232",
-   "id": "SM232",
-   "what": "Causal Small (SM232): matched Past Only, no sessions, six sessions and No Gap training",
-   "outcome": "All four arms matched on 31,962,943 reviews, 27,918,994 labels and 1,189 updates each. Training checks passed.",
-   "ended": "15:15",
-   "date": "12-17",
-   "exit": 0,
-   "ran": "1:16:09"
   }
  ],
  "plan": [
@@ -4762,11 +4748,12 @@
    "what": "Tiny with 10% grade weight (SM235-LIGHT).",
    "when": "Approved training · 296 GPU minutes estimated",
    "decides": "Compare lighter grade weighting to the archived 20% and stock endpoints. Stop on any change to the filtered order or training exposure.",
-   "state": "running",
+   "state": "done",
+   "ended": "10:24",
+   "exit": 0,
    "started": "05:26",
-   "ticket": "002744-sm235",
    "started_at": "2026-12-19T05:26:40+01:00",
-   "ends_at": "2026-12-19T10:22:40+01:00"
+   "ended_at": "2026-12-19T10:24:08+01:00"
   },
   {
    "id": "SM232-TIME",
