@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-19T19:41:29+01:00",
- "updated": "2026-12-19 19:41",
- "material": "91a0697dd938bf81",
- "summary": "running 002747",
+ "generated_at": "2026-12-19T19:51:30+01:00",
+ "updated": "2026-12-19 19:51",
+ "material": "3f141b29115d96d9",
+ "summary": "idle, finished 002747",
  "graph": {
   "version": 1,
   "paused": false,
@@ -2015,15 +2015,15 @@
     "effective": 22,
     "level": 10,
     "minutes": 12,
-    "state": "running",
+    "state": "done",
     "reason": "",
     "ticket": "002747",
     "action": "Compare six matched pairs of Tiny training prefixes with separate memory checks. Require every update and label to match. Stop on any discrepancy or at 12 minutes.",
     "ref": null,
-    "path_minutes": 32,
+    "path_minutes": 12,
     "started_at": "2026-12-19T18:39:43+00:00",
-    "milestone": "W01",
-    "eta_at": "2026-12-19T19:51:43+01:00"
+    "ended_at": "2026-12-19T18:51:04+00:00",
+    "milestone": "W01"
    },
    {
     "id": "W01-ELIGIBLE",
@@ -2124,12 +2124,11 @@
     "effective": 23,
     "level": 11,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs.",
     "ref": null,
-    "wait_for": "dependencies",
     "path_minutes": 20,
     "milestone": "W01"
    },
@@ -2265,11 +2264,14 @@
     "milestone": "DUE-POLICY"
    }
   ],
-  "ready": [],
+  "ready": [
+   "W01-DECIDE"
+  ],
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "review-backlog"
+   "missing-plan",
+   "unclaimed:W01-DECIDE"
   ],
   "reviews": [],
   "milestones": [
@@ -2334,21 +2336,21 @@
      "W01-MATCH",
      "W01-LAUNCHER"
     ],
-    "state": "running",
-    "priority": 22,
-    "effective": 22,
+    "state": "ready",
+    "priority": 23,
+    "effective": 23,
     "reason": "",
     "needs": [],
     "level": 0,
-    "lane": "GPU",
-    "ticket": "002747",
-    "focus": "W01-DEVICE",
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W01-DECIDE",
     "deliverables": [
      "W01-ELIGIBLE",
      "W01-OBSERVED",
      "W01-DECIDE"
     ],
-    "completed": 12,
+    "completed": 13,
     "assigned_at": "2026-12-17T13:13:38+00:00"
    },
    {
@@ -3810,7 +3812,7 @@
    "refill_minutes": 1800,
    "shortfall_minutes": 1440,
    "gpu_jobs": [],
-   "cpu_milestones": 0,
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -3858,7 +3860,7 @@
     "seconds": {
      "accuracy": 1370245,
      "size": 248968,
-     "speed": 11635,
+     "speed": 12316,
      "delivery": 84980,
      "unassigned": 0
     }
@@ -3870,7 +3872,7 @@
     "seconds": {
      "accuracy": 255321,
      "size": 17,
-     "speed": 122,
+     "speed": 803,
      "delivery": 0,
      "unassigned": 0
     }
@@ -3894,7 +3896,7 @@
     "seconds": {
      "accuracy": 991152,
      "size": 74212,
-     "speed": 11635,
+     "speed": 12316,
      "delivery": 67655,
      "unassigned": 0
     }
@@ -4650,23 +4652,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Tiny selector device comparison (W01-DEVICE). Measure allocator peaks separately from six paired training blocks.",
-   "id": "W01-DEVICE, ticket 002747",
-   "kind": "gpu-train",
-   "decides": "Stop on any mismatch. Require identical training updates and no repeatable allocated memory increase before considering a speed gain.",
-   "why": "",
-   "job": "Tiny selector device comparison (W01-DEVICE), clean paired timing and memory, no evaluation",
-   "linked": true,
-   "track": "speed",
-   "ticket": "002747-w01device",
-   "started": "19:39",
-   "elapsed": "0:01",
-   "progress": null,
-   "eta": "~19:51"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -4837,6 +4823,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002747-w01device",
+   "id": "W01-DEVICE",
+   "what": "Tiny selector device comparison (W01-DEVICE), clean paired timing and memory, no evaluation",
+   "outcome": "",
+   "ended": "19:51",
+   "date": "12-19",
+   "exit": 0,
+   "ran": "0:11:21"
+  },
+  {
    "ticket": "002744-sm235",
    "id": "SM235-LIGHT",
    "what": "Tiny with 10% grade weight (SM235-LIGHT)",
@@ -4885,16 +4881,6 @@
    "date": "12-17",
    "exit": 0,
    "ran": "0:46:57"
-  },
-  {
-   "ticket": "002668-sm232score",
-   "id": "SM232",
-   "what": "Causal Small (SM232) matched F6 live and boundary scoring, 128 histories",
-   "outcome": "Past Only missed the accuracy target. No Gap showed no clear advantage. Six session inputs helped at question time but hurt scheduling at the previous answer.",
-   "ended": "16:22",
-   "date": "12-17",
-   "exit": 0,
-   "ran": "1:05:41"
   }
  ],
  "plan": [
@@ -4906,11 +4892,12 @@
    "what": "Tiny selector device comparison (W01-DEVICE). Measure allocator peaks separately from six paired training blocks.",
    "when": "19 December · 12-minute reservation",
    "decides": "Stop on any mismatch. Require identical training updates and no repeatable allocated memory increase before considering a speed gain.",
-   "state": "running",
+   "state": "done",
+   "ended": "19:51",
+   "exit": 0,
    "started": "19:39",
-   "ticket": "002747-w01device",
    "started_at": "2026-12-19T19:39:43+01:00",
-   "ends_at": "2026-12-19T19:51:43+01:00"
+   "ended_at": "2026-12-19T19:51:04+01:00"
   },
   {
    "id": "SM233-EXTRA",
