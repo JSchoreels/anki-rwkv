@@ -1479,3 +1479,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (committed runbook and ticket in queue.log) · 6 pushed: ok (main and origin/main at 25b20ed8, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Receipt and log agree on 36 synthetic cases and 36 rejected faults. Runner hash matches.
+
+## 2026-12-19 22:11 — Paired adapter and timing scope (002783-factory-adapter-proof)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main at 0a0f098e, zero stray copies)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. The paired adapter, budget and report preparation commit (0620334e) passed whitespace checks. Pages run 50540159630 succeeded.
+
+## 2026-12-19 22:13 Brussels — Paired session report (002784-sessionreport)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.60 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed protocol and ticket in queue log) · 6 pushed: ok (main even with origin, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy claimed and released)
+- Synthetic fixtures only. Receipt and queue log verified with 11 pins. No GPU or speed claim.

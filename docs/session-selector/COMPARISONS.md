@@ -77,3 +77,7 @@ The [roster mapping](../../scripts/session_order.py) assigns each original histo
 The [synthetic verifier](../../scripts/check_session_split.py) exercised isolated selectors at `7b7a86c7` using fabricated identifiers and counts only. The historical screen combines 300 quick-validation entries with 700 stratified additions before filtering IDs below 5,000 and interleaving by decile. Both historical list selectors and the independent ordering function agreed. All 17 incomplete or incompatible cases were rejected. The synthetic prefix length is a fixture choice.
 
 Keep scoring on hold. Require an authenticated split revision and tier digest, a specifically approved ordered subset and counts, and independently supplied training-disjointness and protected-exclusion attestations bound to that subset. The fixture demonstrates binding fields. It neither issues nor authenticates those external attestations. Never infer eligibility from a historical pool name or open a tier file containing sealed identities.
+
+## Subset exclusions (SESSION-ISSUER)
+
+The [synthetic issuer](../../scripts/check_session_issuer.py) checks separate, independently pinned training and protected manifests for overlap with one ordered subset. Changing one source changed only its corresponding evidence binding. The fixture rejected 23 invalid inputs, including overlaps even after recomputing the manifest pin. Its 1,000 invented IDs isolate the issuer from sampling choices. No real identity was read or authorized. Source authentication and approval of the exact subset remain prerequisites.

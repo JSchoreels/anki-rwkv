@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-17 - Check paired evidence and ranking at scale (Agent)
+
+Two fresh reviews after [report assembly](../session-selector/HANDOFF.md) and [subset exclusions](../session-selector/COMPARISONS.md) identified three independent gaps. Keep persistent identity encoding first. The approved six training arms and four-week shares (79.8% accuracy, 14.5% size, 0.7% speed, 5.0% delivery) remain unchanged. The Tiny speed proposals still lack an applicable allocation.
+
+1. Live cost consistency (SESSION-LINK), 45 CPU minutes. The synthetic report accepts different probability and cost sources. Require a common invented source and the pinned FP32 expression on every labeled live row. Reject mismatches and preserve pooled reductions.
+2. Calibration by metadata (SESSION-STRATA), 35 CPU minutes. The report counts substitutions but loses their identities during reduction. Check absolute bias and ten-bin error by source at both endpoints. Disclose empty groups and pooled cancellation. Keep tolerances unset.
+3. Scalable paired discrimination (SESSION-AUC-SCALE), 35 CPU minutes. The [small oracle](../../scripts/check_session_auc.py) enumerates every pair twice. Use sorted ranks on invented histories. Match the oracle on small cases and exact totals beyond 32 bits on a constructed example. Preserve paired keys, exclusions and ties.
+
+Each preparation uses zero GPU minutes. Stop on inconsistency, unauthorized input or unexpected resource needs. Retire a preparation if an equivalent implementation is verified. No scoring admission, device allocation or release.
+
 ### D-1219-16 - Preserve session identity codes (Agent)
 
 The [adapter](../session-selector/HANDOFF.md) passed for one fixed prefix. The [historical encoder](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090/rwkv/prepare_batch.py#L26-L74) allocates random codes for unique identities before day phases. More identities can change earlier inputs on reconstruction. The [prior prefix route](https://github.com/JSchoreels/anki-rwkv/blob/24338d802a2cba46c38eb7ba777d5504719d170b/artifacts/small-model/sm231/prefix.py#L68-L88) needs actual entity relationships for this check.

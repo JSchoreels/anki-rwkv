@@ -39,15 +39,16 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after verifying query inputs
+## CPU priorities after paired reporting
 
-The [December 19 review](decisions/DECISIONS-full.md#d-1219-16---preserve-session-identity-codes-agent) keeps the training queue intact. These preparations use zero GPU minutes.
+The [December 19 review](decisions/DECISIONS-full.md#d-1219-17---check-paired-evidence-and-ranking-at-scale-agent) keeps training unchanged. These preparations use invented inputs and zero GPU minutes.
 
-1. [Paired reporting](session-selector/HANDOFF.md) (SESSION-REPORT). Verify separate populations for live recall, grades and scheduling on invented inputs.
-2. [Subset exclusions](session-selector/COMPARISONS.md) (SESSION-ISSUER). Derive checks from independent synthetic manifests. Keep real identities and attestations out of scope.
-3. Persistent identity encoding (SESSION-ID). Preserve entity codes, first days and phases across growing synthetic prefixes.
+1. [Persistent identity encoding](session-selector/HANDOFF.md) (SESSION-ID). Preserve entity codes, first days and phases across growing prefixes.
+2. Live cost consistency (SESSION-LINK). Verify that probabilities and costs share a source across all labeled events.
+3. Calibration by metadata (SESSION-STRATA). Separate substituted metadata from original identities and report both clocks.
+4. Scalable paired discrimination (SESSION-AUC-SCALE). Check sorted ranks against exhaustive pairs and exact long-history totals.
 
-The query adapter passed all 36 fixed-prefix cases. [Tiny speed budget review](w01-device/HANDOFF.md) found no transferable allowance. Reassess the open CPU reserve slot on new implementation evidence, a verified training exit, applicable budget evidence or authorization of evaluation inputs.
+The [paired report](session-selector/HANDOFF.md) kept the three populations separate. [Exclusion evidence](session-selector/COMPARISONS.md) rejected 23 corruptions. Real membership, calibration tolerance and precision remain open. The [Tiny speed budget review](w01-device/HANDOFF.md) found no transferable allowance.
 
 The [query writer](session-selector/HANDOFF.md) reconstructed pooled grade costs on invented logits. The [development roster](session-selector/COMPARISONS.md) remains unbound. The [long Tiny dry run](w03-parity/HANDOFF.md) checks the comparator only.
 
