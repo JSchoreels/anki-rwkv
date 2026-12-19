@@ -1724,3 +1724,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (638e0741, ticket in queue.log) · 6 pushed: ok (main matches origin/main, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Source and runner hashes matched. All 17,010 synthetic pairs, 34,020 orders and seven worked examples passed.
+
+## 2026-12-20 00:07 Brussels — Publish shown card and anchor recovery evidence (002818-factory-pin-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 400,894 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Git and ledger claims cleared. Scoped recovery evidence and session input checks (3d1d7a03) passed whitespace checks.
+
+## 2026-12-20 00:07 Brussels — Deleted card metadata precision (002819-sessionmetadtype)
+- verdict: 1 violation
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.9 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: VIOLATION (the design in 3d1d7a03 omitted the ticket and private output paths)
+- 6 pushed: ok · 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy, no timing overlap)
+- Corrected in the session selector handoff with the ticket, runbook, log, receipt and outcome. Include the runbook and both outputs before future launches. No rerun.

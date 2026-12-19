@@ -41,13 +41,13 @@ The Small control without session inputs (SM238-NONE, 002750-sm238) started auto
 
 ## CPU priorities for session comparisons
 
-The [December 20 review](decisions/DECISIONS-full.md#d-1220-01---verify-session-input-and-continuation-keys-agent) prioritizes three questions on invented inputs with zero GPU minutes each.
+The [precision finding](session-selector/HANDOFF.md#deleted-card-metadata-precision-session-meta-dtype) prompted a [new ranking](decisions/DECISIONS-full.md#d-1220-02---protect-exact-metadata-keys-agent). Use invented inputs and zero GPU minutes for each check.
 
-1. Can ordinary integer joins preserve distinct note histories for deleted cards? [Metadata storage (SESSION-META-DTYPE)](session-selector/HANDOFF.md) checks the schema that the earlier exact-type fixture skipped.
-2. Do timestamps refer to the same event when grade and duration tie? Review clock identity (SESSION-TIME-JOIN) tests what an independent join key must prove.
-3. Does the second pass restore the right optimizer state? Optimizer ownership (SESSION-MUON-MAP) checks whether a same-shape swap is detectable.
+1. Review clock identity (SESSION-TIME-JOIN) tests whether tied grades and durations can conceal misassigned timestamps.
+2. Exact metadata joins (SESSION-META-EXACT) checks whether nullable integers preserve separate notes and intentionally shared decks.
+3. Reader eligibility (SESSION-META-ADMIT) checks the schema independently against known synthetic event identities.
 
-The independent fallback checks user and entity separation across chunks (SESSION-CARRY-KEY). None of these checks certifies a trained endpoint.
+Optimizer ownership (SESSION-MUON-MAP) and state ownership across chunks (SESSION-CARRY-KEY) remain ready. None of these checks certifies a trained endpoint.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

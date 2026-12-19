@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T00:09:50+01:00",
- "updated": "2026-12-20 00:09",
- "material": "207c0f25b6230cb4",
+ "generated_at": "2026-12-20T00:10:52+01:00",
+ "updated": "2026-12-20 00:10",
+ "material": "47cc4babde5f8721",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2789,8 +2789,8 @@
     "needs": [
      "SESSION-ID"
     ],
-    "priority": 81,
-    "effective": 81,
+    "priority": 83,
+    "effective": 83,
     "level": 7,
     "minutes": 50,
     "state": "waiting",
@@ -3021,8 +3021,8 @@
     "needs": [
      "SESSION-ID-BATCH"
     ],
-    "priority": 82,
-    "effective": 82,
+    "priority": 84,
+    "effective": 84,
     "level": 8,
     "minutes": 45,
     "state": "waiting",
@@ -3182,6 +3182,46 @@
     "assigned_at": "2026-12-17T17:13:36+00:00",
     "ended_at": "2026-12-17T17:17:56+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SESSION-META-EXACT",
+    "title": "Preserve exact metadata through both joins",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-META-DTYPE"
+    ],
+    "priority": 81,
+    "effective": 81,
+    "level": 9,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare nullable integer joins against an independent synthetic integer oracle. Require exact note, deck and preset groups, flags and order. Reject float input, overflow and unintended collisions. Keep intentional missing deck and preset sharing. No trainer edits.",
+    "ref": "SESSION-META-EXACT",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-META-EXACT"
+   },
+   {
+    "id": "SESSION-META-ADMIT",
+    "title": "Check metadata reader eligibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-META-DTYPE"
+    ],
+    "priority": 82,
+    "effective": 82,
+    "level": 9,
+    "minutes": 40,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Use invented Parquet partitions and an independent truth map. Check stored, read and joined types, empty user selection, recast rounded values and duplicate keys. Stop on unverified identity. No training export access.",
+    "ref": "SESSION-META-ADMIT",
+    "wait_for": "lane",
+    "path_minutes": 40,
+    "milestone": "SESSION-META-ADMIT"
    },
    {
     "id": "W03-HARNESS",
@@ -4170,6 +4210,11 @@
    {
     "kind": "possible-superficial-milestone",
     "id": "SESSION-CARRY-KEY",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SESSION-META-ADMIT",
     "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
    }
   ],
@@ -7761,8 +7806,8 @@
      "SESSION-MUON-MAP"
     ],
     "state": "waiting",
-    "priority": 81,
-    "effective": 81,
+    "priority": 83,
+    "effective": 83,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -8114,8 +8159,8 @@
      "SESSION-CARRY-KEY"
     ],
     "state": "waiting",
-    "priority": 82,
-    "effective": 82,
+    "priority": 84,
+    "effective": 84,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -8416,6 +8461,72 @@
     "outcome": "Earlier iteration limits and the closed selector comparison establish no applicable remaining Tiny device budget. Preserve the CPU preparations."
    },
    {
+    "id": "SESSION-META-EXACT",
+    "title": "Preserve exact metadata through both joins",
+    "action": "Compare nullable integer joins against an independent synthetic integer oracle. Require exact note, deck and preset groups, flags and order. Reject float input, overflow and unintended collisions. Keep intentional missing deck and preset sharing. No trainer edits.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-META-EXACT"
+    ],
+    "state": "waiting",
+    "priority": 81,
+    "effective": 81,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-META-DTYPE"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-META-EXACT",
+    "deliverables": [
+     "SESSION-META-EXACT"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-META-ADMIT",
+    "title": "Check metadata reader eligibility",
+    "action": "Use invented Parquet partitions and an independent truth map. Check stored, read and joined types, empty user selection, recast rounded values and duplicate keys. Stop on unverified identity. No training export access.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-META-ADMIT"
+    ],
+    "state": "waiting",
+    "priority": 82,
+    "effective": 82,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-META-DTYPE"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-META-ADMIT",
+    "deliverables": [
+     "SESSION-META-ADMIT"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-PULLS",
     "title": "Verify minimum-pull card identities",
     "action": "Resolve candidate IDs across sibling minima, equal recall, deferred lower scores, exempt repeats and a competing new slot using build 126 source and invented cards. Require exact first choice and counts. Stop at ambiguous scope or ordering.",
@@ -8606,9 +8717,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 4,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -9458,7 +9569,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "4:12",
+   "elapsed": "4:13",
    "progress": null,
    "eta": "~07:11"
   }

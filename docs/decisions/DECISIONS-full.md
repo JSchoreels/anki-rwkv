@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-02 - Protect exact metadata keys (Agent)
+
+The [integer join check](../session-selector/HANDOFF.md#deleted-card-metadata-precision-session-meta-dtype) found a collision on six invented rows. The next assignment left two ready CPU milestones. A fresh review under D-1219-02 adds two independent checks after review clock identity (SESSION-TIME-JOIN).
+
+- Exact metadata joins (SESSION-META-EXACT, 45 CPU minutes). Compare a nullable integer prototype with an independent oracle. Preserve intentional sharing. Reject unsafe keys, overflow and collisions.
+- Reader eligibility (SESSION-META-ADMIT, 40 CPU minutes). Trace invented Parquet partitions including an empty user. Check the original identity map independently of the prototype. Reject unverifiable keys.
+
+Keep optimizer and chunk ownership queued. The four-week GPU mix favors accuracy, about 81% versus 13% size, 1% speed and 5% delivery. These CPU checks address an observed risk with zero GPU minutes. No real inputs, trainer changes or scoring. Withdraw any unstarted step if equivalent evidence emerges.
+
 ### D-1220-01 - Verify session input and continuation keys (Agent)
 
 After [the scheduling recovery review](../cadence-pack/HANDOFF.md), the CPU reserve needed independent work for Small session factorial (SM238) and Tiny session history (SM239). Following a fresh ranking under D-1219-02, use public source and invented inputs only.
