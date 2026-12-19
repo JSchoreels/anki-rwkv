@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T00:46:29+01:00",
- "updated": "2026-12-20 00:46",
- "material": "a5897f1434cf4cde",
+ "generated_at": "2026-12-20T00:51:46+01:00",
+ "updated": "2026-12-20 00:51",
+ "material": "87712f3fc890cc80",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1481,13 +1481,14 @@
     "effective": 87,
     "level": 2,
     "minutes": 40,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Use inert records and the pinned review schedule to compare effective Muon and AdamW rates and decay across restoration with uninterrupted scheduling. Reject changed scale, decay or offset. Stop on missing settings. No optimizer steps.",
     "ref": "SESSION-MUON-RATE",
     "path_minutes": 40,
     "assigned_at": "2026-12-19T23:41:30+00:00",
+    "ended_at": "2026-12-19T23:49:18+00:00",
     "milestone": "SESSION-MUON-RATE"
    },
    {
@@ -1497,8 +1498,8 @@
     "needs": [
      "SESSION-RECEIPT"
     ],
-    "priority": 90,
-    "effective": 90,
+    "priority": 92,
+    "effective": 92,
     "level": 2,
     "minutes": 30,
     "state": "waiting",
@@ -2075,13 +2076,13 @@
     "effective": 88,
     "level": 4,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare pinned CPU quantization with independent arithmetic on invented six-bit and eight-bit factors. Check scale storage, clipping, zero rows and reconstruction around the rank change. Stop on device dependence or unexplained mismatch. No scoring or device parity claim.",
     "ref": "SESSION-FACTOR-CODEC",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T23:49:18+00:00",
     "milestone": "SESSION-FACTOR-CODEC"
    },
    {
@@ -2927,6 +2928,27 @@
     "assigned_at": "2026-12-19T23:31:41+00:00",
     "ended_at": "2026-12-19T23:36:39+00:00",
     "milestone": "SESSION-MUON-MAP"
+   },
+   {
+    "id": "SESSION-CLOCK-EVIDENCE",
+    "title": "Locate the original event key in both clock exports",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-TIME-SOURCE",
+     "SESSION-TIME-FRAME"
+    ],
+    "priority": 90,
+    "effective": 90,
+    "level": 7,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Map the original event key through filtering, joins and packing using pinned source and documented schemas only. Identify the first missing proof. Stop at circular ordinals, indistinguishable events or unknown lineage. No export access.",
+    "ref": "SESSION-CLOCK-EVIDENCE",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-CLOCK-EVIDENCE"
    },
    {
     "id": "W05-LONG",
@@ -4323,6 +4345,29 @@
     "assigned_at": "2026-12-19T22:54:17+00:00",
     "ended_at": "2026-12-19T22:58:39+00:00",
     "milestone": "DUE-PIN"
+   },
+   {
+    "id": "DUE-CONTRACT",
+    "title": "Define when reviewer and browser may share an anchored queue",
+    "lane": "CPU",
+    "needs": [
+     "DUE-HISTORY",
+     "DUE-PUBLISH",
+     "DUE-RESTORE-ROLE",
+     "STATE-REOPEN"
+    ],
+    "priority": 91,
+    "effective": 91,
+    "level": 20,
+    "minutes": 50,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Consolidate existing build 126 evidence for answers, idle time, undo, reopen and delayed completion. Identify the required interface for each path and whether the same model avoids a third state. Mark unobservable behavior unknown. No new fixtures, app execution or edits.",
+    "ref": "DUE-CONTRACT",
+    "wait_for": "lane",
+    "path_minutes": 50,
+    "milestone": "DUE-CONTRACT"
    }
   ],
   "ready": [],
@@ -6061,10 +6106,10 @@
     "members": [
      "SESSION-MUON-RATE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 87,
     "effective": 87,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-RECEIPT"
     ],
@@ -6075,8 +6120,10 @@
     "deliverables": [
      "SESSION-MUON-RATE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T23:41:30+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T23:41:30+00:00",
+    "ended_at": "2026-12-19T23:49:18+00:00",
+    "outcome": "Six groups matched the analytic rate and decay schedule at all 44,012 synthetic positions. All six injected faults were detected. No optimizer step."
    },
    {
     "id": "SESSION-PASS-COST",
@@ -6095,8 +6142,8 @@
      "SESSION-PASS-COST"
     ],
     "state": "waiting",
-    "priority": 90,
-    "effective": 90,
+    "priority": 92,
+    "effective": 92,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -6998,11 +7045,10 @@
     "members": [
      "SESSION-FACTOR-CODEC"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 88,
     "effective": 88,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-SLOTS"
     ],
@@ -7013,7 +7059,8 @@
     "deliverables": [
      "SESSION-FACTOR-CODEC"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T23:49:18+00:00"
    },
    {
     "id": "SESSION-COST",
@@ -8144,6 +8191,40 @@
     "outcome": "Twelve storage-free layouts matched within size. External name checks rejected all 12 same-shape swaps. No checkpoint verification."
    },
    {
+    "id": "SESSION-CLOCK-EVIDENCE",
+    "title": "Locate the original event key in both clock exports",
+    "action": "Map the original event key through filtering, joins and packing using pinned source and documented schemas only. Identify the first missing proof. Stop at circular ordinals, indistinguishable events or unknown lineage. No export access.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-CLOCK-EVIDENCE"
+    ],
+    "state": "waiting",
+    "priority": 90,
+    "effective": 90,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-TIME-SOURCE",
+     "SESSION-TIME-FRAME"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-CLOCK-EVIDENCE",
+    "deliverables": [
+     "SESSION-CLOCK-EVIDENCE"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-INVALIDATION",
     "title": "Check stale counts after undo or a deck switch",
     "action": "Trace generation changes in build 126 source through undo, same-card reuse and deck switches. Check delayed callbacks with invented sequences. Stop at unresolved runtime behavior. No app execution.",
@@ -9030,6 +9111,43 @@
     "assigned_at": "2026-12-19T22:54:17+00:00",
     "ended_at": "2026-12-19T22:58:39+00:00",
     "outcome": "All 17,010 synthetic pairs matched. Keeping an exempt repeat on screen preserved both review slots."
+   },
+   {
+    "id": "DUE-CONTRACT",
+    "title": "Define when reviewer and browser may share an anchored queue",
+    "action": "Consolidate existing build 126 evidence for answers, idle time, undo, reopen and delayed completion. Identify the required interface for each path and whether the same model avoids a third state. Mark unobservable behavior unknown. No new fixtures, app execution or edits.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Big"
+    ],
+    "models": [
+     "Matched six-bit Small (SM231)",
+     "Causal Small (SM232)",
+     "Session-aware Big (SM188)"
+    ],
+    "members": [
+     "DUE-CONTRACT"
+    ],
+    "state": "waiting",
+    "priority": 91,
+    "effective": 91,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-HISTORY",
+     "DUE-PUBLISH",
+     "DUE-RESTORE-ROLE",
+     "STATE-REOPEN"
+    ],
+    "level": 11,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-CONTRACT",
+    "deliverables": [
+     "DUE-CONTRACT"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -9044,7 +9162,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -9896,7 +10014,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "4:48",
+   "elapsed": "4:54",
    "progress": null,
    "eta": "~07:11"
   }
