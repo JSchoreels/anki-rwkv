@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T21:31:49+01:00",
- "updated": "2026-12-19 21:31",
- "material": "0d7e7e4ccd659849",
+ "generated_at": "2026-12-19T21:38:46+01:00",
+ "updated": "2026-12-19 21:38",
+ "material": "e6e47c3598a4dcd8",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1462,13 +1462,14 @@
     "effective": 36,
     "level": 2,
     "minutes": 15,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Correct floating point inverse-CDF ranks. Implement seeded paired history draws with explicit protocol inputs. Test 2000 draws, ties, zero boundary, aligned cells and determinism. No protocol selection or real scoring.",
     "ref": "SESSION-INTERVAL",
-    "wait_for": "lane",
     "path_minutes": 15,
+    "assigned_at": "2026-12-19T20:35:16+00:00",
+    "ended_at": "2026-12-19T20:35:58+00:00",
     "milestone": "SESSION-INTERVAL"
    },
    {
@@ -1693,13 +1694,13 @@
     "effective": 38,
     "level": 3,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Exercise historical loader and hook configuration with invented slots and kernel stubs. Verify quantizers, writes 15 and 16, skips, shifts and reset between arms. Reject bypass, residual configuration and missing slots. Stop before any device or trained weight dependency.",
     "ref": "SESSION-SLOTS",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T20:36:45+00:00",
     "milestone": "SESSION-SLOTS"
    },
    {
@@ -1939,6 +1940,28 @@
     "milestone": "W01"
    },
    {
+    "id": "SESSION-ORDER",
+    "title": "Bind paired draws to roster order",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ROSTER",
+     "SESSION-INTERVAL",
+     "SESSION-AUC"
+    ],
+    "priority": 40,
+    "effective": 40,
+    "level": 4,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Build an ordinal mapping preserving original IDs under a nonnumeric synthetic roster order. Prove common draws select intended histories across all cells and discrimination. Reject silently sorted, duplicate, missing or extra identities. No actual roster or predictions.",
+    "ref": "SESSION-ORDER",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "SESSION-ORDER"
+   },
+   {
     "id": "SESSION-COST",
     "title": "Preserve original grade reductions",
     "lane": "CPU",
@@ -1949,13 +1972,14 @@
     "effective": 35,
     "level": 4,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Serialize precomputed FP32 per-query losses and original per-history reduction totals. Verify pooled costs on invented masked, unequal histories and clamp edges. Reject changed labels, missing contributions and altered reductions. No scoring.",
     "ref": "SESSION-COST",
     "path_minutes": 30,
     "assigned_at": "2026-12-19T20:29:42+00:00",
+    "ended_at": "2026-12-19T20:35:16+00:00",
     "milestone": "SESSION-COST"
    },
    {
@@ -2107,6 +2131,27 @@
     "assigned_at": "2026-12-17T15:03:15+00:00",
     "ended_at": "2026-12-17T15:04:42+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SESSION-GRADE",
+    "title": "Compare paired grade limits",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-COST",
+     "LABEL-BIND"
+    ],
+    "priority": 41,
+    "effective": 41,
+    "level": 5,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Read two distinct synthetic arms with unequal history sizes and independent packet pins. Verify pooled totals against the historical report and strict 0.5% and 1% gates including exact boundaries. Reject swapped arms, changed masks, nonpositive references and altered totals. No scoring.",
+    "ref": "SESSION-GRADE",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-GRADE"
    },
    {
     "id": "TIME-LEAD",
@@ -2757,13 +2802,14 @@
     "effective": 37,
     "level": 10,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace dispatch for 64 channels in pinned fresh and carried paths using isolated synthetic stubs. Distinguish native reference and 128-row fallback from wide affine reductions at 129. Park on missing or duplicated routes. No kernel execution.",
     "ref": "W02-ROUTE",
-    "wait_for": "lane",
     "path_minutes": 20,
+    "assigned_at": "2026-12-19T20:35:58+00:00",
+    "ended_at": "2026-12-19T20:36:45+00:00",
     "milestone": "W02-ROUTE"
    },
    {
@@ -3202,16 +3248,6 @@
    "failed:W01-OBSERVED"
   ],
   "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "SESSION-COST",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   },
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "W02-ROUTE",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   },
    {
     "kind": "possible-superficial-milestone",
     "id": "SESSION-SLOTS",
@@ -4916,11 +4952,10 @@
     "members": [
      "SESSION-INTERVAL"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 36,
     "effective": 36,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-INTERACTION"
     ],
@@ -4931,7 +4966,10 @@
     "deliverables": [
      "SESSION-INTERVAL"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:35:16+00:00",
+    "ended_at": "2026-12-19T20:35:58+00:00",
+    "outcome": "Exact inverse-CDF ranks for 2,000 draws are 25 and 1,975 at 97.5% coverage. Synthetic paired draws and ties verified."
    },
    {
     "id": "SESSION-CLOCK",
@@ -5260,11 +5298,10 @@
     "members": [
      "SESSION-SLOTS"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 38,
     "effective": 38,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-CODEC",
      "SESSION-MASK"
@@ -5276,7 +5313,8 @@
     "deliverables": [
      "SESSION-SLOTS"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T20:36:45+00:00"
    },
    {
     "id": "SESSION-ENDPOINTS",
@@ -5628,6 +5666,41 @@
     "outcome": "All 579 shared probes and 1,200 true updates matched. Real count drift remains unexplained."
    },
    {
+    "id": "SESSION-ORDER",
+    "title": "Bind paired draws to roster order",
+    "action": "Build an ordinal mapping preserving original IDs under a nonnumeric synthetic roster order. Prove common draws select intended histories across all cells and discrimination. Reject silently sorted, duplicate, missing or extra identities. No actual roster or predictions.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-ORDER"
+    ],
+    "state": "waiting",
+    "priority": 40,
+    "effective": 40,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ROSTER",
+     "SESSION-INTERVAL",
+     "SESSION-AUC"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-ORDER",
+    "deliverables": [
+     "SESSION-ORDER"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-COST",
     "title": "Preserve original grade reductions",
     "action": "Serialize precomputed FP32 per-query losses and original per-history reduction totals. Verify pooled costs on invented masked, unequal histories and clamp edges. Reject changed labels, missing contributions and altered reductions. No scoring.",
@@ -5643,10 +5716,10 @@
     "members": [
      "SESSION-COST"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 35,
     "effective": 35,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-LOSS"
     ],
@@ -5657,8 +5730,10 @@
     "deliverables": [
      "SESSION-COST"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T20:29:42+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:29:42+00:00",
+    "ended_at": "2026-12-19T20:35:16+00:00",
+    "outcome": "Preserved original pooled sums and 87 synthetic labels across three histories. Rejected 27 faults. Summing individual losses changed the grade total by -0.0000377521."
    },
    {
     "id": "SESSION-JOIN",
@@ -5834,6 +5909,40 @@
     "outcome": "All 6,750 injected faults detected. Verified 1,800 field digests in 450 synthetic cases. No kernel or speed verdict."
    },
    {
+    "id": "SESSION-GRADE",
+    "title": "Compare paired grade limits",
+    "action": "Read two distinct synthetic arms with unequal history sizes and independent packet pins. Verify pooled totals against the historical report and strict 0.5% and 1% gates including exact boundaries. Reject swapped arms, changed masks, nonpositive references and altered totals. No scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-GRADE"
+    ],
+    "state": "waiting",
+    "priority": 41,
+    "effective": 41,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-COST",
+     "LABEL-BIND"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-GRADE",
+    "deliverables": [
+     "SESSION-GRADE"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-GUARDS",
     "title": "Learning guard exceptions",
     "action": "Map build 126 source to a synthetic decision table for shown cards, empty queues, time limits and intervening answers. Report eligible and visible cards across expiry. No native execution.",
@@ -5915,11 +6024,10 @@
     "members": [
      "W02-ROUTE"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 37,
     "effective": 37,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "W02-HARNESS"
     ],
@@ -5930,7 +6038,10 @@
     "deliverables": [
      "W02-ROUTE"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:35:58+00:00",
+    "ended_at": "2026-12-19T20:36:45+00:00",
+    "outcome": "At 64 channels both entry paths used native affine gradients at 128 rows and the wide pair at 129 with stubs. No kernel results."
    },
    {
     "id": "DUE-ASYNC",
@@ -6083,7 +6194,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -6935,7 +7046,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "1:34",
+   "elapsed": "1:41",
    "progress": null,
    "eta": "~07:11"
   }
@@ -12319,6 +12430,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-COST",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T21:33:01+01:00",
+   "gpu_minutes": 0,
+   "name": "Original grade totals (SESSION-COST)",
+   "eval": "87 selected labels across three invented histories",
+   "takeaway": "Original grade and conditional sums survived serialization exactly. Adding individual grade losses instead shifted the sum by −0.0000377521.",
+   "detail": {
+    "verdict": "Keep the original per-history reductions.",
+    "notes": [
+     "All 27 injected faults were rejected. The test assumes a trusted source digest.",
+     "No measured model accuracy or scoring decision."
+    ]
+   }
+  },
   {
    "id": "SESSION-UNPACK",
    "track": "accuracy",
