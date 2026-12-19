@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Bind state formats and paired recall (D-1219-12)](DECISIONS-full.md#d-1219-12---bind-state-formats-and-paired-recall-agent). Verify effective card and note formats and assemble paired evidence on invented histories before any scoring.
+
 - **Agent** - [Retain original loss and ranking evidence (D-1219-11)](DECISIONS-full.md#d-1219-11---retain-original-loss-and-ranking-evidence-agent). Preserve historical costs and prepare exact interval ranks and wide Tiny dispatch checks. CPU preparation only.
 
 - **Agent** - [Bind recall and execution evidence (D-1219-10)](DECISIONS-full.md#d-1219-10---bind-recall-and-execution-evidence-agent). Trace raw recall, restore original packed order and distinguish Tiny recurrence routes. CPU preparation only.

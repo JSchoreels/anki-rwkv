@@ -17,3 +17,9 @@ One detached CPU-heavy ticket. One numerical thread. Reserve five minutes with a
 ### Comparator outcome
 
 Long Tiny comparison harness (002766-w03harness) exited successfully after 12 seconds. The [collector](../../scripts/check_w03_harness.py) detected all 838 injected faults across the 30 lengths. Independently reconstructed byte patterns matched all 300 field digests. Peak storage for the two sets of tensors was 37,741,184 bytes. This is a storage bound for the synthetic captures, excluding temporaries. No recurrence, actual gradient calculation or speed measurement ran. Receipt SHA256 `991f74a7880592218ec567c7f5c65b43f19a9f72058f3689e61367f01a8cee20`. Preserve the evidence and do not repeat.
+
+## Tiny recurrence routes (W03-ROUTE)
+
+The [dispatch check](../../scripts/check_w03_route.py) isolated the trainer branches and module selectors at `bf5c05cd` using synthetic stubs. For head size 16, the generic control and exact four-row tiles with checkpoint length 32 selected distinct forward and backward modules. Six mismatched comparisons failed, including mixed implementations and changed gradient contracts. The original bindings were restored.
+
+Use the six-gradient harness only with detached starts. Learned starts additionally require the initial-state gradient in the original dtype. Both mark the final state as detached. These checks cover routing only. No kernel, speed or numerical parity was measured. Keep device work parked pending a separate budget and complete parity checks.

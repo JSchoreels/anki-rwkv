@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-12 - Bind state formats and paired recall (Agent)
+
+After [ordered evidence](../session-selector/HANDOFF.md) restored 1,949 synthetic events, preserving original costs left two independent CPU preparations ready. The fresh ranking keeps exact interval ranks and wide normalization dispatch. The four-week GPU mix was 79.8% accuracy, 14.5% smaller models, 0.7% speed and 5.0% delivery. Keep all six approved arms unchanged. The Tiny recurrence routing check covers detached starts with six gradients. Learned starts would require an additional gradient comparison.
+
+Add two [independent preparations](../FACTORY_SESSION_RESERVE.md), each at most 35 CPU minutes and zero GPU minutes. Effective state formats (SESSION-SLOTS) tests whether the pinned loader can serve both sizes without bypassing the intended card and note quantizers. Paired recall assembly (SESSION-JOIN) tests whether live and answer-boundary evidence can be joined without changing exclusions or denominators. Use invented events and stubs only. Stop at a missing route or unmatched identity. Remove unstarted steps if replaced by equivalent evidence. No approval for scoring, precision choice, additional training or device work.
+
 ### D-1219-11 - Retain original loss and ranking evidence (Agent)
 
 The [grade cost comparison](../session-selector/HANDOFF.md) found a +0.001365 conditional difference across seven synthetic labels. After the CPU reserve fell to two ready milestones, the independent ranking retained all training arms and budgets. Accuracy occupies about 80% of four-week GPU time and speed under 1%. Each preparation costs zero GPU minutes.

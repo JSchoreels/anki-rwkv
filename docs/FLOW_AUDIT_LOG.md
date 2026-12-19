@@ -1395,3 +1395,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (committed runbook and ticket in queue.log) · 6 pushed: ok (main even, no stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy, no timing overlap)
 - Seven synthetic labels. The receipt and log agree. Maximum loss differences were 1.15×10⁻⁷ on ordinary rows and 0.001359 at the clamp edge. Both met diagnostic bounds. Exact parity remains unproven.
+
+## 2026-12-19 21:24 — Grade cost evidence publication (002771-factory-grade-proof)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main at 8dc1cf54, zero stray copies)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. The evidence commit passed whitespace checks. Pages run 50535439793 succeeded.
+
+## 2026-12-19 21:26 — Ordered evidence (002772-sessionunpack)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.6 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed runbook and ticket in queue.log) · 6 pushed: ok (main even, no stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Receipt and log agree on 1,949 invented records, 1,937 labels, 435 benchmark matches and 10 rejected faults. The runner hash matches the receipt.

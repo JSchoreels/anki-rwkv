@@ -39,3 +39,13 @@ Grade cost compatibility (002770-sessionloss) exited successfully after 2.6 seco
 | Conditional cost, four-grade minus binary | +0.001365000 |
 
 On the extreme Again example the FP32 upper clamp is 0.9999899864. The binary log term changed by −0.001357396, and four-grade rounding added 0.000001450. Together they changed that row’s conditional cost by +0.001358846. The difference is within the diagnostic bound, but exact equality failed. Keep the historical reductions and preserve their original totals before aggregation. No real predictions, uncertainty estimate or model comparison. Receipt SHA256 `2b7eab2b8535fc1df9596ad87fe6ae083c4f6177accba0eb7c56bb006b9764f1`. No rerun.
+
+### Original order verified (SESSION-UNPACK)
+
+Ordered evidence (002772-sessionunpack) finished in 3.6 seconds. Six chunks from 1,949 invented events restored 1,937 labels, 1,453 passing answers and 435 benchmark matches. All 2,242 padding slots stayed empty. The [unpacker](../../scripts/session_unpack.py) reproduced the independently assembled original bytes, SHA256 `cfad9b2af80fc355beb87d9bc5909a32e0c9597122637da475dd51c92e815d95`. Ten faults were rejected. No real predictions or accuracy measurement. Preserve receipt `7eda3d58b81834daf5777deb300c57e4ed52c2a7c471da1c21256ebf98c92df2` and do not replay.
+
+### Preserve original grade reductions (SESSION-COST)
+
+One detached CPU-heavy check with three new invented histories of 17, 39 and 73 records. Use the same isolated historical expressions as the grade cost comparison. [Preserve](../../scripts/session_cost.py) every selected pair of FP32 losses and the original per-history means and denominators through serialization. Verify the trusted payload digest, ordered event manifest, masks, grades, upper and lower clamps, and exact historical pooled grade and conditional sums. Demonstrate where summing the stored individual losses diverges. Reject nine corruptions per history. This verifies transport against trusted inputs only. No scoring, actual models, GPU, private data or real users.
+
+Reserve five minutes, one numerical thread and 275 seconds for the child. Stop at pause, a changed source, timeout, unaccounted identity, cost mismatch or a missed fault. Inspect the private session-cost queue.log and passed.json or STOP. Confirm terminal history and release with `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`. No retry.
