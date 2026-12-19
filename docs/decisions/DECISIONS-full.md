@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-04 - Require session masks on reload (Agent)
+
+The [historical scoring command](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090/scripts/small_model_heldout.py) passes a preset name to the model builder. The [training export](https://github.com/JSchoreels/anki-rwkv/blob/5bacb65424d4a5b2c7995c5e2138ad1836fb797c/scripts/gpu_r01_training.py) saves a parameter dictionary. The six [session arms](../FACTORY_SESSION_RESERVE.md) need additional masked columns on both query and update. A successful strict weight load alone cannot demonstrate that. Require an authenticated architecture and evidence of the actual mask before scoring. A verified equivalent construction can replace the proposed adapter.
+
+The CPU reserve fell to two ready milestones. The independent ranking keeps session history at the answer boundary first to check for future inputs, then learning guard exceptions to distinguish queue changes from model effects, then paired discrimination to prevent pooled AUC from concealing within-history regressions. Add the separate mask reconstruction prerequisite. Use invented inputs and source only. All four cost zero GPU minutes. Keep all six training arms and the rollback unchanged. Retire a check if equivalent evidence is verified. No scoring, speed budget, validation or release follows.
+
 ### D-1219-03 - Keep the Tiny training control (Agent)
 
 The [Tiny selector comparison (W01-DEVICE)](../w01-device/HANDOFF.md) matched all 25 updates and saved 193 KiB at peak. Six pairs estimated a 0.56% training speed gain, below the 1.10% control variation. The paired 95% interval includes a slowdown. Keep the control, preserve both observer failures as superseded attempts, and close this comparison. Change the recommendation only with new representative evidence. No queued training needs cancellation or resizing.

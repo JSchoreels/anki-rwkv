@@ -144,6 +144,76 @@ def calibration_checks():
     return "Both endpoints passed synthetic checks, 14 invalid comparisons rejected. No live tolerance inferred."
 
 
+def precision_checks():
+    from factory_live_train import SESSION_KEEP, session_architecture
+    require(len(SESSION_KEEP) == 6)
+    for arm in SESSION_KEEP:
+        arch = session_architecture(arm)
+        formats = ["w8+s8hx8", "w8+lr2.16.4q6x8" if arm.startswith("SM238") else "w8+lr2.16.4q8x8"]
+        for fmt, other in (formats, formats[::-1]):
+            pin = dict(arm=arm, architecture=arch, state=fmt, endpoint="live", inputs="e2s-query")
+
+            def validate(receipt):
+                require(digest(pin) == digest(receipt))
+
+            validate(json.loads(json.dumps(pin)))
+            for key, wrong in (("architecture", arch["base"]),
+                               ("architecture", dict(base=arch["base"])),
+                               ("architecture", dict(arch, zero_features=[22])),
+                               ("architecture", dict(arch, base="iter36")),
+                               ("state", other), ("endpoint", "boundary"), ("inputs", "e2s")):
+                reject(validate, {**pin, key: wrong})
+    return "12 synthetic format bindings, 84 corruptions rejected. No format selected."
+
+
+def rank_change(old, new, threshold, elapsed_ms):
+    """Same synthetic prefix pool. No timers, learning guards or further answers."""
+    require(old and old.keys() == new.keys() and elapsed_ms >= 0)
+    require(all(0 <= p <= 1 for row in (old, new) for p in row.values()))
+
+    def order(row):
+        return sorted((c for c in row if row[c] <= threshold), key=lambda c: (row[c], c))
+
+    def compare_rank(a, b):
+        if not a or not b:
+            return None, None
+        overlap = len(set(a[:10]) & set(b[:10])) if min(len(a), len(b)) >= 10 else None
+        return a[0] != b[0], overlap
+
+    a, b = order(old), order(new)
+    common = set(a) & set(b)
+    x, y = [[c for c in row if c in common] for row in (a, b)]
+    return dict(count_change=len(b)-len(a), added=set(b)-set(a), removed=set(a)-set(b),
+                reopened=not a and bool(b), eligible=compare_rank(a, b), common=compare_rank(x, y),
+                reset=elapsed_ms >= 1_800_000)
+
+
+def rank_checks():
+    for t in (.80, .82, .85):
+        # Reverse insertion order to test the ID tie-break, with equality eligible.
+        original = {i: t for i in reversed(range(12))}
+        original[12] = 1.
+        swap = {**original, 0: 1., 12: 0.}
+        before = rank_change(original, swap, t, 1_799_999)
+        require(before == dict(count_change=0, added={12}, removed={0}, reopened=False,
+                               eligible=(True, 9), common=(False, 10), reset=False))
+        reorder = {**original, 11: 0.}
+        for ms in (1_800_000, 1_800_001):
+            change = rank_change(original, reorder, t, ms)
+            require(change["reset"] and not change["added"] and not change["removed"])
+            require(change["eligible"] == change["common"] == (True, 9))
+        empty = dict.fromkeys(original, 1.)
+        reopened = rank_change(empty, original, t, 5_000)
+        require(reopened["reopened"] and reopened["count_change"] == 12)
+        require(reopened["common"] == reopened["eligible"] == (None, None))
+        require(rank_change(original, empty, t, 5_000)["count_change"] == -12)
+        require(rank_change({1:t}, {1:t}, t, 0)["common"] == (False, None))
+        reject(rank_change, original, {**swap, 13: 0.}, t, 0)
+        reject(rank_change, original, {**swap, 0:float("nan")}, t, 0)
+    return "Three targets passed swaps, reordering, reset labels and empty-pool transitions."
+
+
 if __name__ == "__main__":
     print({"SESSION-RELOAD":reload_checks, "LABEL-BIND":label_checks,
-           "SESSION-CAL":calibration_checks}[sys.argv[1]]())
+           "SESSION-CAL":calibration_checks, "SESSION-PRECISION":precision_checks,
+           "SESSION-RANK":rank_checks}[sys.argv[1]]())

@@ -1,5 +1,7 @@
 # Wide Tiny normalization fixtures (W02-PARITY)
 
+Completed December 19 under 002754-w02fixture in 76.4 seconds. The 225 receipts matched all 450 aggregate cases. The three gradients agreed in both precisions and the omitted final contribution was detected in every case. Aggregate SHA256 `0eb249d97232481d332a41005667282db022013f711f9e9fc1dd203f2bc0f828`. No rerun.
+
 Factory Log owns one detached CPU-heavy reservation under D-1219-03. The private operator folder `w02-parity/` contains the protocol, fixtures.py, queue.log with the full ticket, per-size receipts and either passed.json or STOP. Check actual exit and release with `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only` and queue history. Verify the source and expected size count with `.venv/Scripts/python.exe -B artifacts/factory-page/codex/w02-parity/fixtures.py source`. Compare the aggregate with every receipt and the runner digest. Preserve any failure. No retry.
 
 Use the [pinned wide implementation](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/rwkv/model/exact_group_norm.py) to define the test domain. The CPU reference uses synthetic tensors at 64 channels, four groups and epsilon 0.00064. Cover all 219 wide reduction tails, four native lengths and the 128/129 switch in FP32 and BF16. Check forward results for shape and finite values, compare all three explicit gradients against autograd and detect a missing last-row bias contribution. Require 225 sizes and 450 cases.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T20:19:34+01:00",
- "updated": "2026-12-19 20:19",
- "material": "167e38426c502638",
+ "generated_at": "2026-12-19T20:21:32+01:00",
+ "updated": "2026-12-19 20:21",
+ "material": "db4e4ec9cad6217d",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1061,13 +1061,14 @@
     "effective": 11,
     "level": 1,
     "minutes": 40,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Review the pinned scorer and training export path for all six feature masks. Use invented manifests to detect wrong state precision, silent missing masks and incompatible reloads before choosing an evaluation path. No model reads or scoring.",
     "ref": "SESSION-PRECISION",
-    "path_minutes": 85,
+    "path_minutes": 40,
     "assigned_at": "2026-12-19T19:18:07+00:00",
+    "ended_at": "2026-12-19T19:19:48+00:00",
     "milestone": "SESSION-PRECISION"
    },
    {
@@ -1102,13 +1103,13 @@
     "effective": 13,
     "level": 1,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare a streaming oracle with the pinned session features on invented histories across the 10-answer window, chunk boundary, overlapping clocks and 30-minute reset. Prove prefix invariance for six masks and distinguish live resets. No scoring.",
     "ref": "SESSION-PREFIX",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T19:20:45+00:00",
     "milestone": "SESSION-PREFIX"
    },
    {
@@ -1355,11 +1356,11 @@
     "level": 2,
     "minutes": 45,
     "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "reason": "CPU already reserved",
     "ticket": null,
     "action": "Build an isolated CPU adapter for six signed architecture descriptions and a synthetic reload test against the pinned scorer construction path. Reject bare presets or mismatched masks before inference. No weights or scoring.",
     "ref": "SESSION-MASK",
-    "wait_for": "dependencies",
+    "wait_for": "lane",
     "path_minutes": 45,
     "milestone": "SESSION-MASK"
    },
@@ -1607,13 +1608,14 @@
     "effective": 12,
     "level": 4,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Validate a paired ranking and threshold report on invented scores. Separate common-card ordering from membership at 80%, 82% and 85%, including ties, empty queues and the session reset boundary. No model scoring.",
     "ref": "SESSION-RANK",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T19:19:48+00:00",
+    "ended_at": "2026-12-19T19:20:45+00:00",
     "milestone": "SESSION-RANK"
    },
    {
@@ -3808,10 +3810,10 @@
     "members": [
      "SESSION-PRECISION"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 11,
     "effective": 11,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-RELOAD"
     ],
@@ -3822,8 +3824,10 @@
     "deliverables": [
      "SESSION-PRECISION"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T19:18:07+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:18:07+00:00",
+    "ended_at": "2026-12-19T19:19:48+00:00",
+    "outcome": "12 synthetic format bindings passed. A bare preset can lose the custom mask. Require mask reconstruction before scoring."
    },
    {
     "id": "SESSION-INTERACTION",
@@ -3876,11 +3880,10 @@
     "members": [
      "SESSION-PREFIX"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 13,
     "effective": 13,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "LABEL-BIND"
     ],
@@ -3891,7 +3894,8 @@
     "deliverables": [
      "SESSION-PREFIX"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T19:20:45+00:00"
    },
    {
     "id": "SESSION-AUC",
@@ -4232,8 +4236,8 @@
     "state": "waiting",
     "priority": 16,
     "effective": 16,
-    "reason": "Waiting for prerequisites",
-    "wait_for": "dependencies",
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
     "needs": [
      "SESSION-PRECISION"
     ],
@@ -4604,11 +4608,10 @@
     "members": [
      "SESSION-RANK"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 12,
     "effective": 12,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "CADENCE-SWAPS"
     ],
@@ -4619,7 +4622,10 @@
     "deliverables": [
      "SESSION-RANK"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:19:48+00:00",
+    "ended_at": "2026-12-19T19:20:45+00:00",
+    "outcome": "Three targets passed synthetic membership and common-card order checks, including ties and empty queues."
    },
    {
     "id": "DUE-200",
@@ -4772,7 +4778,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -5624,7 +5630,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "0:22",
+   "elapsed": "0:24",
    "progress": null,
    "eta": "~07:11"
   }
@@ -9910,7 +9916,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Small session factorial (SM238)",
-   "why": "Compare four matched arms to separate the current gap from session position and recent lapses. Keep the six-input baseline for context.",
+   "why": "Compare four matched arms to separate the current gap from session position and recent lapses. Require the custom feature masks when reloading each arm. Keep the six-input baseline for context.",
    "since": "12-19T19:55"
   },
   {
@@ -9918,7 +9924,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Tiny session history (SM239)",
-   "why": "Test session position and recent lapses against a matched no-session control on Tiny. Keep checkpoint review separate from scoring.",
+   "why": "Test session position and recent lapses against a matched no-session control on Tiny. Verify the feature mask and state precision separately from checkpoint weights before scoring.",
    "since": "12-19T19:55"
   },
   {
@@ -11008,6 +11014,23 @@
   }
  ],
  "results": [
+  {
+   "id": "W02-PARITY",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T20:15:53+01:00",
+   "gpu_minutes": 0,
+   "name": "Wide Tiny normalization fixtures (W02-PARITY)",
+   "eval": "225 sizes through 102,600 rows in FP32 and BF16",
+   "takeaway": "All 450 synthetic CPU cases passed. The checks detected a missing final contribution in every case.",
+   "detail": {
+    "verdict": "The CPU references are ready. Device parity and speed remain open.",
+    "notes": [
+     "Covered 219 wide tails, four native lengths and the 128/129 switch. All three gradients matched autograd. No CUDA kernel ran."
+    ]
+   }
+  },
   {
    "id": "W03-PARITY",
    "track": "speed",

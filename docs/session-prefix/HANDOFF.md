@@ -1,0 +1,7 @@
+# Session history at the answer boundary (SESSION-PREFIX)
+
+One detached CPU-heavy admission for synthetic inputs under the session reserve. Reserve five minutes with a 275-second worker limit. Stop on pause, unexpected code, mismatch, missing evidence or timeout. No retry. No model, profile, review file, GPU, scoring or timing work.
+
+Compare an independent streaming oracle against the pinned training session features and the previous-answer calculation used by the earlier Small pilot. Use invented ordered answers through two 32,768-row chunks and a partial chunk. Include ties, shows overlapping prior answers, the ten-answer lapse window and 30-minute breaks at minus one, exact and plus one millisecond. Reject reversed answer order as the pilot does. Test all six registered masks in normalized space on actual synthetic update rows and boundary queries. Compare chunked and uninterrupted reconstruction. Vary unseen ratings, durations and suffixes at the chunk edges. A later presentation can reset history even though a boundary query cannot see that reset. Require the corresponding live and boundary differences and verify the next true update.
+
+Factory Log owns the private session-prefix folder. Check the full ticket in queue.log, terminal history, exit and lane release with `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`. Compare passed.json with the script and source digests and the per-scenario receipts. Preserve failures. Report only synthetic evidence. This does not certify the other timing columns or a production scoring path.
