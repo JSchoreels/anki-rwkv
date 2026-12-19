@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T00:24:35+01:00",
- "updated": "2026-12-20 00:24",
- "material": "f70b22f515eb77a1",
+ "generated_at": "2026-12-20T00:28:58+01:00",
+ "updated": "2026-12-20 00:28",
+ "material": "18166c00a15e934e",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2558,13 +2558,14 @@
     "effective": 83,
     "level": 6,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Define an independent event map between two invented export revisions. Check per-user row identity, card mapping, signed timestamp arithmetic and retained membership. Reject swaps, circular evidence and missing keys. Leave real alignment unverified.",
     "ref": "SESSION-TIME-SOURCE",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T23:22:43+00:00",
+    "ended_at": "2026-12-19T23:26:42+00:00",
     "milestone": "SESSION-TIME-SOURCE"
    },
    {
@@ -2579,13 +2580,13 @@
     "effective": 84,
     "level": 6,
     "minutes": 40,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Start from aligned synthetic rows. Trace order through merges, reset indices, session features and query and update packing. Test a tied-duration swap across a 30-minute break. Stop at lost identity or unexplained movement. No real data or scoring.",
     "ref": "SESSION-TIME-FRAME",
-    "wait_for": "lane",
     "path_minutes": 40,
+    "assigned_at": "2026-12-19T23:26:42+00:00",
     "milestone": "SESSION-TIME-FRAME"
    },
    {
@@ -7599,10 +7600,10 @@
     "members": [
      "SESSION-TIME-SOURCE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 83,
     "effective": 83,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-TIME-JOIN"
     ],
@@ -7613,8 +7614,9 @@
     "deliverables": [
      "SESSION-TIME-SOURCE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T23:22:43+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T23:22:43+00:00",
+    "ended_at": "2026-12-19T23:26:42+00:00"
    },
    {
     "id": "SESSION-TIME-FRAME",
@@ -7632,11 +7634,10 @@
     "members": [
      "SESSION-TIME-FRAME"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 84,
     "effective": 84,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-TIME-JOIN",
      "SESSION-SELECTOR"
@@ -7648,7 +7649,8 @@
     "deliverables": [
      "SESSION-TIME-FRAME"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T23:26:42+00:00"
    },
    {
     "id": "DUE-ASYNC",
@@ -8829,9 +8831,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -9681,7 +9683,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "4:27",
+   "elapsed": "4:31",
    "progress": null,
    "eta": "~07:11"
   }
