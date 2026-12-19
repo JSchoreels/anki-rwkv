@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-19T19:55:35+01:00",
- "updated": "2026-12-19 19:55",
- "material": "bd738b6ad93ced07",
- "summary": "idle",
+ "generated_at": "2026-12-19T19:57:51+01:00",
+ "updated": "2026-12-19 19:57",
+ "material": "afae82e450cff944",
+ "summary": "running 002750",
  "graph": {
   "version": 1,
   "paused": false,
@@ -433,14 +433,15 @@
     "effective": 10,
     "level": 0,
     "minutes": 840,
-    "state": "ready",
+    "state": "running",
     "reason": "",
-    "ticket": null,
+    "ticket": "002750",
     "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
     "ref": "SM238",
     "path_minutes": 865,
-    "automatic": true,
-    "milestone": "SM238"
+    "started_at": "2026-12-19T18:57:30+00:00",
+    "milestone": "SM238",
+    "eta_at": "2026-12-20T07:11:30+01:00"
    },
    {
     "id": "SM238-HISTORY",
@@ -451,11 +452,12 @@
     "effective": 11,
     "level": 0,
     "minutes": 840,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
     "ref": "SM238",
+    "wait_for": "lane",
     "path_minutes": 865,
     "automatic": true,
     "milestone": "SM238"
@@ -469,11 +471,12 @@
     "effective": 12,
     "level": 0,
     "minutes": 840,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
     "ref": "SM238",
+    "wait_for": "lane",
     "path_minutes": 865,
     "automatic": true,
     "milestone": "SM238"
@@ -487,11 +490,12 @@
     "effective": 13,
     "level": 0,
     "minutes": 840,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
     "ref": "SM238",
+    "wait_for": "lane",
     "path_minutes": 865,
     "automatic": true,
     "milestone": "SM238"
@@ -505,11 +509,12 @@
     "effective": 15,
     "level": 0,
     "minutes": 380,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
     "ref": "SM239",
+    "wait_for": "lane",
     "path_minutes": 405,
     "automatic": true,
     "milestone": "SM239"
@@ -523,11 +528,12 @@
     "effective": 16,
     "level": 0,
     "minutes": 380,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "GPU already reserved",
     "ticket": null,
     "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
     "ref": "SM239",
+    "wait_for": "lane",
     "path_minutes": 405,
     "automatic": true,
     "milestone": "SM239"
@@ -541,11 +547,12 @@
     "effective": 5,
     "level": 0,
     "minutes": 35,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "CPU already reserved",
     "ticket": null,
     "action": "Build an isolated checkpoint verifier from the session protocol. Reject swapped architecture, disabled column 22 being restored, mask permutations and missing or stale weight and source digests. Use synthetic weights.",
     "ref": "SESSION-RELOAD",
+    "wait_for": "lane",
     "path_minutes": 35,
     "milestone": "SESSION-RELOAD"
    },
@@ -558,11 +565,12 @@
     "effective": 6,
     "level": 0,
     "minutes": 45,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "CPU already reserved",
     "ticket": null,
     "action": "Implement an independent reference join on invented training events using ordered keys, grades, session resets and mask digests. Catch passing-grade swaps and count-preserving eligibility swaps. No production data.",
     "ref": "LABEL-BIND",
+    "wait_for": "lane",
     "path_minutes": 45,
     "milestone": "LABEL-BIND"
    },
@@ -575,11 +583,12 @@
     "effective": 7,
     "level": 0,
     "minutes": 35,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "CPU already reserved",
     "ticket": null,
     "action": "Review existing live and previous-answer calibration limits against recorded evidence. Specify distinct paired checks on invented predictions, including empty bins and unequal histories. No prediction files or scoring.",
     "ref": "SESSION-CAL",
+    "wait_for": "lane",
     "path_minutes": 35,
     "milestone": "SESSION-CAL"
    },
@@ -1345,12 +1354,13 @@
     "effective": 3,
     "level": 3,
     "minutes": 30,
-    "state": "ready",
-    "reason": "",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Use the saved opening and periodic refresh outputs. Localize the 12 differing threshold rows out of 128, quantify count and input differences and state whether the cause can be identified. No replay.",
     "ref": "CADENCE-DRIFT",
     "path_minutes": 30,
+    "assigned_at": "2026-12-19T18:56:17+00:00",
     "milestone": "CADENCE-DRIFT"
    },
    {
@@ -1364,11 +1374,12 @@
     "effective": 4,
     "level": 3,
     "minutes": 35,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "CPU already reserved",
     "ticket": null,
     "action": "From the saved 25 fixed pools, compare membership turnover hidden by net counts after 10, 25 and 50 answers. Exclude answered cards, separate new admissions from removals and report matched support.",
     "ref": "CADENCE-SWAPS",
+    "wait_for": "lane",
     "path_minutes": 35,
     "milestone": "CADENCE-SWAPS"
    },
@@ -2507,24 +2518,10 @@
     "milestone": "DUE-POLICY"
    }
   ],
-  "ready": [
-   "CADENCE-DRIFT",
-   "CADENCE-SWAPS",
-   "SESSION-RELOAD",
-   "LABEL-BIND",
-   "SESSION-CAL",
-   "SM238-NONE",
-   "SM238-HISTORY",
-   "SM238-GAP",
-   "SM238-BOTH",
-   "SM239-NONE",
-   "SM239-HISTORY"
-  ],
+  "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "unclaimed:CADENCE-DRIFT",
-   "unclaimed:SM238-NONE"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [
    {
@@ -3169,19 +3166,20 @@
      "SM238-BOTH",
      "SM238-REVIEW"
     ],
-    "state": "ready",
+    "state": "running",
     "priority": 10,
     "effective": 10,
     "reason": "",
     "needs": [],
     "level": 0,
     "lane": "GPU",
-    "ticket": null,
+    "ticket": "002750",
     "focus": "SM238-NONE",
     "deliverables": [
      "SM238-REVIEW"
     ],
-    "completed": 0
+    "completed": 0,
+    "started_at": "2026-12-19T18:57:30+00:00"
    },
    {
     "id": "SM239",
@@ -3199,10 +3197,11 @@
      "SM239-HISTORY",
      "SM239-REVIEW"
     ],
-    "state": "ready",
+    "state": "waiting",
     "priority": 15,
     "effective": 15,
-    "reason": "",
+    "reason": "GPU already reserved",
+    "wait_for": "lane",
     "needs": [],
     "level": 0,
     "lane": "GPU",
@@ -3226,10 +3225,11 @@
     "members": [
      "SESSION-RELOAD"
     ],
-    "state": "ready",
+    "state": "waiting",
     "priority": 5,
     "effective": 5,
-    "reason": "",
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -3250,10 +3250,11 @@
     "members": [
      "LABEL-BIND"
     ],
-    "state": "ready",
+    "state": "waiting",
     "priority": 6,
     "effective": 6,
-    "reason": "",
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -3277,10 +3278,11 @@
     "members": [
      "SESSION-CAL"
     ],
-    "state": "ready",
+    "state": "waiting",
     "priority": 7,
     "effective": 7,
-    "reason": "",
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -4041,10 +4043,10 @@
     "members": [
      "CADENCE-DRIFT"
     ],
-    "state": "ready",
+    "state": "claimed",
     "priority": 3,
     "effective": 3,
-    "reason": "",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-CADENCE"
     ],
@@ -4055,7 +4057,8 @@
     "deliverables": [
      "CADENCE-DRIFT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T18:56:17+00:00"
    },
    {
     "id": "CADENCE-SWAPS",
@@ -4069,10 +4072,11 @@
     "members": [
      "CADENCE-SWAPS"
     ],
-    "state": "ready",
+    "state": "waiting",
     "priority": 4,
     "effective": 4,
-    "reason": "",
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
     "needs": [
      "SESSION-CADENCE"
     ],
@@ -4262,22 +4266,21 @@
    }
   ],
   "reserve": {
-   "gpu_minutes": 3288,
+   "gpu_minutes": 2614,
    "target_minutes": 1440,
    "refill_minutes": 2114,
    "shortfall_minutes": 0,
    "gpu_jobs": [
-    "SM238-NONE",
     "SM238-HISTORY",
     "SM238-GAP",
     "SM238-BOTH",
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 5,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": false,
-   "watchdog": "off"
+   "watchdog": "active"
   }
  },
  "roadmap": {
@@ -5114,7 +5117,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Small without session inputs (SM238-NONE).",
+   "id": "SM238-NONE, ticket 002750",
+   "kind": "gpu-train",
+   "decides": "Establish the matched control with all six session features masked. Verify masks and both pass orders before separate scoring.",
+   "why": "",
+   "job": "Small without session inputs (SM238-NONE)",
+   "linked": true,
+   "track": "accuracy",
+   "ticket": "002750-sm238",
+   "started": "19:57",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~07:11"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -5354,7 +5373,11 @@
    "what": "Small without session inputs (SM238-NONE).",
    "when": "Two public training passes · 674 GPU minutes estimated, 840 maximum",
    "decides": "Establish the matched control with all six session features masked. Verify masks and both pass orders before separate scoring.",
-   "state": "planned"
+   "state": "running",
+   "started": "19:57",
+   "ticket": "002750-sm238",
+   "started_at": "2026-12-19T19:57:30+01:00",
+   "ends_at": "2026-12-20T07:11:30+01:00"
   },
   {
    "id": "SM238-HISTORY",
