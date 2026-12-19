@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:03:31+01:00",
- "updated": "2026-12-19 23:03",
- "material": "dd29df8934e075d9",
+ "generated_at": "2026-12-19T23:08:38+01:00",
+ "updated": "2026-12-19 23:08",
+ "material": "5b5f6b751797bd3e",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2472,13 +2472,13 @@
     "effective": 58,
     "level": 6,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Reduce one invented history at a time for two pinned live and boundary streams. Verify raw recall ranks, ties, equal weighting and single-class exclusions against exhaustive small cases and a wide history. Reject swapped packets, lost coverage and undefined aggregate AUC. No scoring.",
     "ref": "SESSION-RANK-STREAM",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-19T22:06:26+00:00",
     "milestone": "SESSION-RANK-STREAM"
    },
    {
@@ -2751,13 +2751,14 @@
     "effective": 57,
     "level": 7,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Restore a synthetic identity dictionary in a fresh process. Undo a first appearance, branch and compare all 68 identity and day features plus subsequent dictionaries to replay from warm-up. Reject mismatched seeds, stale prefix keys, truncated state and reordered or lossy 64-bit IDs. No application, data or model use.",
     "ref": "SESSION-ID-RESTORE",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T22:00:32+00:00",
+    "ended_at": "2026-12-19T22:06:26+00:00",
     "milestone": "SESSION-ID-RESTORE"
    },
    {
@@ -6805,11 +6806,10 @@
     "members": [
      "SESSION-RANK-STREAM"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 58,
     "effective": 58,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-AUC-SCALE",
      "SESSION-JOIN",
@@ -6822,7 +6822,8 @@
     "deliverables": [
      "SESSION-RANK-STREAM"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T22:06:26+00:00"
    },
    {
     "id": "SESSION-REPORT",
@@ -7124,10 +7125,10 @@
     "members": [
      "SESSION-ID-RESTORE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 57,
     "effective": 57,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-ID"
     ],
@@ -7138,8 +7139,10 @@
     "deliverables": [
      "SESSION-ID-RESTORE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T22:00:32+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:00:32+00:00",
+    "ended_at": "2026-12-19T22:06:26+00:00",
+    "outcome": "A fresh interpreter matched five synthetic states and 32 vectors of 68 features. Undo moved the first appearance from day 8 to 11 on the new branch. Nine faults rejected."
    },
    {
     "id": "DUE-INVALIDATION",
@@ -7395,7 +7398,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -8247,7 +8250,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:06",
+   "elapsed": "3:11",
    "progress": null,
    "eta": "~07:11"
   }
@@ -13631,6 +13634,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-ID-RESTORE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:04:49+01:00",
+   "gpu_minutes": 0,
+   "name": "Restored identities (SESSION-ID-RESTORE)",
+   "eval": "Five synthetic states and 32 vectors of 68 features",
+   "takeaway": "After undo and a different sequence of answers, the card’s first day correctly changed from day 8 to day 11.",
+   "detail": {
+    "verdict": "A fresh interpreter reproduced every identity and day feature from replay.",
+    "notes": [
+     "Nine incorrect checkpoints or contexts were rejected.",
+     "The test covers synthetic identity state only. It does not verify production persistence or recurrent model state."
+    ]
+   }
+  },
   {
    "id": "SESSION-META-PREFIX",
    "track": "accuracy",
