@@ -39,16 +39,16 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after preserving grade totals
+## CPU priorities after tracing state formats
 
-The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-13---align-history-order-and-grade-comparisons-agent) keeps four synthetic preparations at zero GPU minutes each.
+The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-14---verify-split-and-trainer-prerequisites-agent) retains the following preparations, each at zero GPU minutes.
 
-1. Exercise state formats (SESSION-SLOTS). Test card and note quantizer selection across writes 15 and 16 and between arms.
-2. Assemble paired evidence (SESSION-JOIN). Bind original labels, raw recall and endpoint exclusions to one synthetic manifest.
-3. Preserve roster order (SESSION-ORDER). Prove paired samples map to the intended histories in every cell.
-4. Compare paired grade limits (SESSION-GRADE). Verify strict thresholds using distinct synthetic control and candidate packets.
+1. Assemble paired evidence (SESSION-JOIN). Bind original labels, raw recall and endpoint exclusions to one synthetic manifest.
+2. Preserve roster order (SESSION-ORDER). Prove paired samples map to the intended histories in every cell.
+3. Compare paired grade limits (SESSION-GRADE). Verify strict thresholds using distinct synthetic control and candidate packets.
+4. Verify development split provenance (SESSION-SPLIT). Require independent attestations and use invented metadata only.
 
-The [grade check](session-selector/HANDOFF.md) preserved original pooled sums. The [interval reference](session-selector/COMPARISONS.md) now uses exact inverse-CDF ranks. The [wide normalization](w02-parity/HANDOFF.md) and [recurrence](w03-parity/HANDOFF.md) checks distinguished routes using stubs.
+The independent [Tiny gradient review](w03-parity/HANDOFF.md) checks which initial-state gradients the comparator needs. The [Big trainer review](PR8_BIG.md) is limited to comparing the combined sources as text. Both keep the existing execution gates. The [card and note routing check](session-selector/HANDOFF.md) verified format selection with stubs. Numerical parity is still open.
 
 The [query writer](session-selector/HANDOFF.md) reconstructed pooled grade costs on invented logits. The [development roster](session-selector/COMPARISONS.md) remains unbound. The [long Tiny dry run](w03-parity/HANDOFF.md) checks the comparator only.
 

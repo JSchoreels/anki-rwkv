@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-14 - Verify split and trainer prerequisites (Agent)
+
+After [card and note routing](../session-selector/HANDOFF.md) passed, the paired join left two ready CPU milestones. The independent ranking keeps the existing arm order and budgets. The four-week GPU mix remains 79.8% accuracy, 14.5% smaller models, 0.7% speed and 5.0% delivery. Continue the join, roster ordering and paired grade comparisons first.
+
+1. Development split provenance (SESSION-SPLIT), 35 CPU minutes. Check the historical selector sources against invented metadata. Require independent digests, approved membership, training disjointness and protected exclusions. Stop at missing provenance. No tier files or real identities.
+2. Tiny gradient requirements (W03-START), 35 CPU minutes. Trace the approved architecture and block options against the [detached-start comparator](../w03-parity/HANDOFF.md). Only extend synthetic gradient coverage if the relevant path learns initial states.
+3. Combined Big source review (SM237-PORT), 45 CPU minutes. The six [architecture blobs and two carry patches](../PR8_BIG.md) are locally available. Identify conflicts or document compatible source pins as text only. Keep the existing implementation and execution holds.
+
+All three use zero GPU minutes. Withdraw any unstarted step superseded by equivalent evidence. No patch execution, external communication, scoring, training or device work follows. The speed roadmap now reflects the existing within-budget correctness rule (D-1219-01).
+
 ### D-1219-13 - Align history order and grade comparisons (Agent)
 
 After [original cost transport](../session-selector/HANDOFF.md) and exact interval ranks passed, ready CPU work fell below three milestones. The independent ranking keeps state formats and paired recall assembly first. The four-week GPU mix remains 79.8% accuracy, 14.5% smaller models, 0.7% speed and 5.0% delivery. Keep all six approved arms unchanged.

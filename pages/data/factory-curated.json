@@ -149,7 +149,7 @@
    {
     "key": "speed", "name": "Training speed", "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "Tiny matched all 25 training updates on the GPU. A counted speed round still needs approval.",
+    "milestone": "Tiny matched all 25 updates. Speed experiments can proceed automatically within budget if correctness is preserved.",
     "owners": ["speed0093", "speed0094", "sm228", "w01coverage", "w01observed", "w01semantic", "w01device"]
    },
    {
@@ -4224,6 +4224,7 @@
   "s-w64kd-gate-ctx2048c-dec8-1ep/w8+s8"
  ],
  "results": [
+  {"id": "SESSION-SLOTS", "track": "accuracy", "kind": "cpu", "date": "12-19", "ended_at": "2026-12-19T21:39:57+01:00", "gpu_minutes": 0, "name": "Card and note formats (SESSION-SLOTS)", "eval": "Two synthetic slots per format, 17 writes and two skips each", "takeaway": "Both formats switched from rank two to four at write 16. Card and note hooks cleared between formats.", "detail": {"verdict": "The historical eager dispatch handled both configurations on invented streams.", "notes": ["All six injected faults were rejected. The numerical kernels were replaced by stubs.", "No model predictions, precision selection or scoring approval."]}},
   {"id": "SESSION-COST", "track": "accuracy", "kind": "cpu", "date": "12-19", "ended_at": "2026-12-19T21:33:01+01:00", "gpu_minutes": 0, "name": "Original grade totals (SESSION-COST)", "eval": "87 selected labels across three invented histories", "takeaway": "Original grade and conditional sums survived serialization exactly. Adding individual grade losses instead shifted the sum by \u22120.0000377521.", "detail": {"verdict": "Keep the original per-history reductions.", "notes": ["All 27 injected faults were rejected. The test assumes a trusted source digest.", "No measured model accuracy or scoring decision."]}},
   {"id": "SESSION-UNPACK", "track": "accuracy", "kind": "cpu", "date": "12-19", "ended_at": "2026-12-19T21:23:43+01:00", "gpu_minutes": 0, "name": "Ordered evidence (SESSION-UNPACK)", "eval": "1,949 invented events across three unequal histories and six chunks", "takeaway": "Restored the original order byte for byte. All 1,937 labels and 435 benchmark matches survived repacking.", "detail": {"verdict": "The synthetic check passed. Real predictions remain untested.", "notes": ["All 2,242 padding slots stayed empty. The check rejected ten injected faults.", "Retain original per-history costs alongside the ordered events."]}},
   {"id": "SESSION-LOSS", "track": "accuracy", "kind": "cpu", "date": "12-19", "ended_at": "2026-12-19T21:16:14+01:00", "gpu_minutes": 0, "name": "Grade cost compatibility (SESSION-LOSS)", "eval": "Two invented histories, seven labels, four passes and three clamp cases", "takeaway": "The historical FP32 calculation gave 0.001365 more summed conditional loss than the scalar writer on the same labels.", "detail": {"verdict": "Preserve original reductions. The two calculations are close but not exactly equal.", "notes": ["The largest ordinary difference was 0.000000115. One extreme Again accounted for 0.001359 of the conditional difference.", "Diagnostic only. No real predictions or model comparison."]}},
