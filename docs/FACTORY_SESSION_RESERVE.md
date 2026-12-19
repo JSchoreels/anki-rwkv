@@ -25,6 +25,8 @@ Reuse full-input Small (SM234-STOCK) and Tiny (SM226-STOCK) for descriptive cont
 
 ## Evaluation is separate
 
+The [matched comparison specification](session-selector/COMPARISONS.md) maps all eight endpoints and the distinct recall and grade denominators. The [synthetic label trace](session-selector/HANDOFF.md) preserved all repeat-review labels across a split. The [refresh consistency protocol](cadence-pack/HANDOFF.md) addresses a different question about inserting additional queries on a fixed history.
+
 For each size the primary contrast is history against its matched no-session control. For Small also report both gap contrasts, both history contrasts and their interaction. Compare the three-input Small model against the saved six-input control to estimate the incremental value of the rolling clocks. Keep these secondary comparisons exploratory. No arm selection based on interim quality.
 
 Before any scoring decision, independently authenticate the ordered review keys, label masks, four-grade labels, checkpoint identity, feature masks, precision and the applicable calibration bounds. Keep evaluation restricted to the registered public development scope. No campaign, private, wider validation or sealed test data. Report paired per-history intervals, matched coverage and precision. Require at least 0.05% relative live Instant LogLoss improvement and an upper paired bound below zero with two-sided 97.5% intervals for the two primary comparisons. Preserve the existing four-grade and conditional costs below 0.5% and 1% respectively. Do not infer model quality from training receipts.

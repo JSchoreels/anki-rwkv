@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-07 - Preserve evidence before aggregation (Agent)
+
+The [Instant label trace](../session-selector/HANDOFF.md) matched the whole history and two samples. Its benchmark intersection had a different denominator from the grade selector. Following the CPU reserve warning, the independent ranking selected three deliverables, each at zero GPU minutes.
+
+1. Query-level grade evidence (SESSION-EXPORT). Preserve ordered identities, masks and grade costs before reduction. Test reconstruction from invented logits only.
+2. Development eligibility (SESSION-ROSTER). Identify the authorized cohort rule and test deterministic ordering on synthetic records. Historical defaults and eligibility derived from observed scores cannot establish a new evaluation roster.
+3. Long Tiny parity harness (W03-HARNESS). Prepare full-sequence gradient checks beyond the [earlier final-window reference](../w03-parity/HANDOFF.md). Training speed accounted for less than 1% of the recent four-week GPU mix. Use CPU dry runs only.
+
+Keep the current session studies first, with unchanged arms and budgets. Retire a deliverable if equivalent evidence is available. The [comparison specification](../session-selector/COMPARISONS.md) identifies the outstanding scoring gates. No prediction access, roster expansion, new GPU budget, timing or release.
+
 ### D-1219-06 - Trace queue refresh differences (Agent)
 
 The [historical scorer constructor](../session-mask/HANDOFF.md) accepted every bare preset while dropping the custom mask. Require explicit reconstruction and retain the independent checks before scoring. The six training arms remain valid. No change to their budgets or dispatch.

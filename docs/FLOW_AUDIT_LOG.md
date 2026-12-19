@@ -1311,3 +1311,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (d1ea418d and queue.log) · 6 pushed: ok (main current, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released)
 - All six synthetic arm receipts matched passed.json. No trained weights or real inputs.
+
+## 2026-12-19 20:37 — Session mask evidence and Instant label trace protocol (002759-factory-session-mask)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main and origin/main at 14700aa4, zero stray copies)
+- 7 timing docs: n/a · 8 no waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. Commit passed whitespace checks. Pages run 50530639805 succeeded.
+
+## 2026-12-19 20:38 — Instant labels before reduction (002760-sessionselector)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (4.6 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (14700aa4 and queue.log) · 6 pushed: ok (main current, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Whole and split synthetic histories yielded identical label and packed hashes, 32,787 Instant labels and 7,287 matched benchmark rows.

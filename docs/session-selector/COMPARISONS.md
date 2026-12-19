@@ -1,0 +1,33 @@
+# Matched comparisons for session inputs (SESSION-SCOPE)
+
+This is a specification for the [session reserve](../FACTORY_SESSION_RESERVE.md). **Scoring remains on hold** pending the evidence and protocol choices below. Use only the registered public development scope. Do not select the precision, cohort or contrasts after seeing scores.
+
+## Checkpoints and contrasts
+
+Use the end of the second filtered pass, before any extra training, at full grade weight. Authenticate each checkpoint against a successful ticket, both pass receipts and the approved [feature mask](../session-mask/HANDOFF.md). All references are the same size as the candidate. Keep Instant separate from Curve and from blends.
+
+| Endpoint | Matched reference | Role |
+| --- | --- | --- |
+| Small control (SM238-NONE) | None | Baseline with all six session columns off |
+| Small history (SM238-HISTORY) | Small control (SM238-NONE) | Primary history effect without gap |
+| Small gap (SM238-GAP) | Small control (SM238-NONE) | Secondary gap effect without history |
+| Small gap and history (SM238-BOTH) | Small history (SM238-HISTORY) and Small gap (SM238-GAP) | Secondary gap effect with history and history effect with gap |
+| Tiny control (SM239-NONE) | None | Matched Tiny baseline |
+| Tiny history (SM239-HISTORY) | Tiny control (SM239-NONE) | Primary history effect without gap |
+| Full-input Small (SM234-STOCK) | Small gap and history (SM238-BOTH) | Descriptive effect of the remaining clocks |
+| Full-input Tiny (SM226-STOCK) | Tiny history (SM239-HISTORY) | Descriptive effect of gap and remaining clocks together |
+
+The two archived endpoint digests match the control pins in the [training launcher](../../scripts/factory_live_train.py). They cannot replace either no-session control. Require matched evidence before quoting even descriptive differences. Use the same four Small cells for the interaction, calculated as the history effect with the gap minus the history effect without it in absolute loss units.
+
+## Denominators and gates
+
+- **Live recall.** Compare actual question-time Instant predictions on the same eligible review keys, with identical deleted-card handling and show-time query intervals. Average binary LogLoss within each history and give every included history equal weight. Report 100 × (candidate mean − reference mean) / reference mean. Resample histories jointly across cells. For each primary contrast require a change of −0.05% or better and an upper two-sided 97.5% paired limit below zero. Keep secondary contrasts exploratory.
+- **Grade costs.** Use the same-size no-session reference for each primary history comparison. Preserve [the previous pooled calculation](https://github.com/JSchoreels/anki-rwkv/blob/164ceed2/artifacts/small-model/sm226/sm226_report.py#L126-L140) on independently matched labeled Instant queries. Sum four-grade cross-entropy over labels. For the conditional component subtract summed binary loss on precisely those labels. Divide each change by the corresponding positive reference sum. Require increases below 0.5% and 1% respectively. Disclose total labels and passes. Benchmark coverage alone cannot establish this denominator.
+- **Scheduling.** Re-query at the preceding answer on the same known cards with true updates intact. Compare each history arm to its no-session control at this endpoint. Require no increase in mean binary loss or decrease in equal-history within-user AUC. Give tied pairs half credit and disclose single-class exclusions. Report membership and common-card order separately at 82%, then 80% and 85%, including reset and timer effects. Keep fixed membership and rank as a separate policy. No counterfactual retention or workload inference.
+- **Calibration.** Report pooled absolute bias and ten-bin expected calibration error on the matched rows at each endpoint. Freeze the permitted deterioration and applicable reference before scoring. The earlier pilot's 0.005 tolerance alone does not establish a full-pass rule.
+
+## Required evidence
+
+1. Authenticate the development roster, ordered event keys, [Instant label mask](HANDOFF.md), grades and benchmark intersection independently of candidate outputs. Reject missing or duplicated identities and unequal coverage. Retain the query-level evidence before dictionary reduction.
+2. Freeze the format for each endpoint. The historical reference is `w8+s8hx8`. Low-rank Small uses `w8+lr2.16.4q6x8` and low-rank Tiny uses `w8+lr2.16.4q8x8`. Do not mix formats between arms or infer a low-rank result from a reference export. Bind the actual mask, state format, scorer revision and result files to the scoring packet.
+3. Require completed authenticated training, the precision and calibration decisions, an agreed paired resampling protocol, and separate scoring admission. The synthetic checks verify calculations only. No validation expansion, scheduling change or release follows.

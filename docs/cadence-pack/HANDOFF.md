@@ -1,0 +1,7 @@
+# Refresh consistency (CADENCE-PACK)
+
+Use the isolated packing functions from the session-opening and periodic studies on invented streams only. Compare the same 128 previously seen cards under sparse and dense query insertion at a common session opening and through 200 synthetic answers. Exclude answered cards at every refresh. Bind probes by session, step and card, independent of generated row numbers. Keep the same invented query tensors at shared endpoints. Preserve the source and verify the overlap between the two layouts.
+
+Record per-card input digests, logical state predecessors, skip flags, true update order and threshold margins. Resolve gathered indices to original rows before comparing arms. Explicitly handle the first update of a stream. Verify the recorder with injected input, state and threshold differences. Report the first changed key and field or the limit of agreement. A matched synthetic layout cannot explain the earlier count discrepancy or prove numerical equality of model outputs.
+
+One detached CPU-heavy ticket for Factory Log. Reserve five minutes with a 275-second worker limit and one numerical thread. No model, original cohort, prediction files, application or GPU. No scoring or replay. Stop on pause, unexpected code, missing identities, unaccounted layout changes or timeout. Never retry. Verify the private cadence-pack folder's queue.log, terminal history, runner and source hashes, saved trace digests and passed.json or preserve STOP. Confirm release with `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`.
