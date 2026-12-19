@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T22:10:09+01:00",
- "updated": "2026-12-19 22:10",
- "material": "cb419c432c9e883b",
+ "generated_at": "2026-12-19T22:16:18+01:00",
+ "updated": "2026-12-19 22:16",
+ "material": "eff4555836abab89",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2176,6 +2176,27 @@
     "milestone": "W01"
    },
    {
+    "id": "SESSION-AUC-SCALE",
+    "title": "Scale paired recall discrimination",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-AUC",
+     "SESSION-ORDER"
+    ],
+    "priority": 52,
+    "effective": 52,
+    "level": 5,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Replace exhaustive pair enumeration with sorted ranks in a separate synthetic reader. Match the small oracle and exact integer counts exceeding 32 bits. Preserve ties, single-class exclusions, endpoint keys, original order and equal-history weighting. Stop on mismatch or quadratic fallback. No scoring or timing claims.",
+    "ref": "SESSION-AUC-SCALE",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "SESSION-AUC-SCALE"
+   },
+   {
     "id": "SESSION-ISSUER",
     "title": "Derive subset exclusion attestations",
     "lane": "CPU",
@@ -2186,13 +2207,14 @@
     "effective": 48,
     "level": 5,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Implement an offline issuer from independently pinned synthetic training and protected manifests. Bind source digests and revision to the exact approved ordered subset. Reject missing provenance or overlap. No real identities, tier access, live attestation or scoring.",
     "ref": "SESSION-ISSUER",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T21:13:12+00:00",
+    "ended_at": "2026-12-19T21:14:45+00:00",
     "milestone": "SESSION-ISSUER"
    },
    {
@@ -2241,6 +2263,27 @@
     "assigned_at": "2026-12-19T20:56:55+00:00",
     "ended_at": "2026-12-19T21:04:13+00:00",
     "milestone": "SESSION-ADAPTER"
+   },
+   {
+    "id": "SESSION-STRATA",
+    "title": "Measure calibration by metadata source",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-JOIN",
+     "SESSION-CAL"
+    ],
+    "priority": 51,
+    "effective": 51,
+    "level": 5,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "On matched invented live and boundary rows, compute absolute bias and ten-bin error overall and by original or substituted metadata. Verify unequal sizes, cancellation, empty strata and membership changes. Leave tolerance, real precision and verdict unset.",
+    "ref": "SESSION-STRATA",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "SESSION-STRATA"
    },
    {
     "id": "TIME-LEAD",
@@ -2404,13 +2447,14 @@
     "effective": 47,
     "level": 6,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build one synthetic paired reader preserving separate live benchmark, full grade and scheduling populations. Reject denominator drift, missing identities and unsupported verdicts with unset calibration or format choices. No model, scoring or protocol selection.",
     "ref": "SESSION-REPORT",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T21:07:42+00:00",
+    "ended_at": "2026-12-19T21:13:12+00:00",
     "milestone": "SESSION-REPORT"
    },
    {
@@ -2424,13 +2468,13 @@
     "effective": 49,
     "level": 6,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Advance invented prefixes with genuine card, note, deck and preset relationships. Check frozen codes, first days and phases under unseen entities, query permutations and chunk boundaries. Only completed answers may mutate state. Stop at unexplained byte changes. No real histories, scoring or weights.",
     "ref": "SESSION-ID",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-19T21:14:45+00:00",
     "milestone": "SESSION-ID"
    },
    {
@@ -2582,6 +2626,27 @@
     "assigned_at": "2026-12-17T15:35:46+00:00",
     "ended_at": "2026-12-17T15:36:26+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SESSION-LINK",
+    "title": "Bind live recall to grade costs",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-REPORT",
+     "SESSION-COST"
+    ],
+    "priority": 50,
+    "effective": 50,
+    "level": 7,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Use a single invented source for live probabilities and original FP32 costs on all labeled queries including those outside the benchmark. Reject re-pinned inconsistencies, swapped costs and clamp errors. Preserve pooled reductions. No scoring or real data.",
+    "ref": "SESSION-LINK",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-LINK"
    },
    {
     "id": "W05-LONG",
@@ -6156,6 +6221,40 @@
     "outcome": "All 6,750 injected faults detected. Verified 1,800 field digests in 450 synthetic cases. No kernel or speed verdict."
    },
    {
+    "id": "SESSION-AUC-SCALE",
+    "title": "Scale paired recall discrimination",
+    "action": "Replace exhaustive pair enumeration with sorted ranks in a separate synthetic reader. Match the small oracle and exact integer counts exceeding 32 bits. Preserve ties, single-class exclusions, endpoint keys, original order and equal-history weighting. Stop on mismatch or quadratic fallback. No scoring or timing claims.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-AUC-SCALE"
+    ],
+    "state": "waiting",
+    "priority": 52,
+    "effective": 52,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-AUC",
+     "SESSION-ORDER"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-AUC-SCALE",
+    "deliverables": [
+     "SESSION-AUC-SCALE"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-ISSUER",
     "title": "Derive subset exclusion attestations",
     "action": "Implement an offline issuer from independently pinned synthetic training and protected manifests. Bind source digests and revision to the exact approved ordered subset. Reject missing provenance or overlap. No real identities, tier access, live attestation or scoring.",
@@ -6171,11 +6270,10 @@
     "members": [
      "SESSION-ISSUER"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 48,
     "effective": 48,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-SPLIT"
     ],
@@ -6186,7 +6284,10 @@
     "deliverables": [
      "SESSION-ISSUER"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T21:13:12+00:00",
+    "ended_at": "2026-12-19T21:14:45+00:00",
+    "outcome": "Bound two independent synthetic exclusion manifests to an ordered subset. Rejected 23 corruptions. No real identities or attestations."
    },
    {
     "id": "SESSION-GRADE",
@@ -6262,6 +6363,40 @@
     "assigned_at": "2026-12-19T20:56:55+00:00",
     "ended_at": "2026-12-19T21:04:13+00:00",
     "outcome": "All 36 invented cases passed and 36 metadata faults were rejected. Five seconds changed ordinary elapsed inputs across all six masks."
+   },
+   {
+    "id": "SESSION-STRATA",
+    "title": "Measure calibration by metadata source",
+    "action": "On matched invented live and boundary rows, compute absolute bias and ten-bin error overall and by original or substituted metadata. Verify unequal sizes, cancellation, empty strata and membership changes. Leave tolerance, real precision and verdict unset.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-STRATA"
+    ],
+    "state": "waiting",
+    "priority": 51,
+    "effective": 51,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-JOIN",
+     "SESSION-CAL"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-STRATA",
+    "deliverables": [
+     "SESSION-STRATA"
+    ],
+    "completed": 0
    },
    {
     "id": "DUE-GUARDS",
@@ -6380,10 +6515,10 @@
     "members": [
      "SESSION-REPORT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 47,
     "effective": 47,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-JOIN",
      "SESSION-ORDER",
@@ -6396,8 +6531,10 @@
     "deliverables": [
      "SESSION-REPORT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T21:07:42+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T21:07:42+00:00",
+    "ended_at": "2026-12-19T21:13:12+00:00",
+    "outcome": "Twelve grade labels, nine live benchmarks and six scheduling pairs retained. Eleven faults rejected. The synthetic sources did not guarantee agreement between recall and grade costs."
    },
    {
     "id": "SESSION-ID",
@@ -6415,11 +6552,10 @@
     "members": [
      "SESSION-ID"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 49,
     "effective": 49,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-ADAPTER"
     ],
@@ -6430,7 +6566,8 @@
     "deliverables": [
      "SESSION-ID"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T21:14:45+00:00"
    },
    {
     "id": "DUE-ASYNC",
@@ -6499,6 +6636,40 @@
     "assigned_at": "2026-12-19T20:26:06+00:00",
     "ended_at": "2026-12-19T20:29:42+00:00",
     "outcome": "Generic and exact row tiles use distinct selectors. The six-gradient harness covers only detached starts. No kernel execution."
+   },
+   {
+    "id": "SESSION-LINK",
+    "title": "Bind live recall to grade costs",
+    "action": "Use a single invented source for live probabilities and original FP32 costs on all labeled queries including those outside the benchmark. Reject re-pinned inconsistencies, swapped costs and clamp errors. Preserve pooled reductions. No scoring or real data.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-LINK"
+    ],
+    "state": "waiting",
+    "priority": 50,
+    "effective": 50,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-REPORT",
+     "SESSION-COST"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-LINK",
+    "deliverables": [
+     "SESSION-LINK"
+    ],
+    "completed": 0
    },
    {
     "id": "DUE-INVALIDATION",
@@ -6650,9 +6821,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -7502,7 +7673,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "2:12",
+   "elapsed": "2:18",
    "progress": null,
    "eta": "~07:11"
   }
