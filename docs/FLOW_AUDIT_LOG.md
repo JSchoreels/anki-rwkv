@@ -1696,3 +1696,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (2d44d5a1, ticket in queue.log) · 6 pushed: ok (main even with origin/main, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - All five source hashes and runner matched. Across 243 synthetic pools, 130 memberships and 30 empty states changed as expected. All 21 controls passed.
+
+## 2026-12-19 23:49 Brussels — Publish float32 eligibility evidence (002814-factory-f32-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator scan found 400,868 ignored files and zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims cleared without running a command. Float32 evidence and sibling suppression preparation (8462e351) matched scope and passed whitespace checks.
+
+## 2026-12-19 23:49 Brussels — Sibling suppression (002815-duesiblings)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.7 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (8462e351, ticket in queue.log) · 6 pushed: ok (main matches origin/main, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Source and runner hashes matched. All 61,440 synthetic configurations and six examples passed.

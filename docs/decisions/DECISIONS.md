@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Assess recovery and refresh costs (D-1219-27)](DECISIONS-full.md#d-1219-27---assess-recovery-and-refresh-costs-agent). Trace answer recovery, full refresh work and fallback persistence.
 - **Agent** - [Check missing scores and queue recovery (D-1219-26)](DECISIONS-full.md#d-1219-26---check-missing-scores-and-queue-recovery-agent). Trace empty results, fallback targets and the displayed card during refresh.
 - **Agent** - [Check threshold precision and queue changes (D-1219-25)](DECISIONS-full.md#d-1219-25---check-threshold-precision-and-queue-changes-agent). Separate numeric boundaries, sibling suppression and day rollover from model changes.
 - **Agent** - [Trace restored predictions and rollback capacity (D-1219-24)](DECISIONS-full.md#d-1219-24---trace-restored-predictions-and-rollback-capacity-agent). Check card-only lookups and batch size limits in build 126.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:55:08+01:00",
- "updated": "2026-12-19 23:55",
- "material": "8a0b25ed933fd0f6",
+ "generated_at": "2026-12-19T23:56:30+01:00",
+ "updated": "2026-12-19 23:56",
+ "material": "58d3924972a4ee4c",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -8248,7 +8248,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T22:52:58+00:00",
-    "ended_at": "2026-12-19T22:54:17+00:00"
+    "ended_at": "2026-12-19T22:54:17+00:00",
+    "outcome": "Ten fixed-score examples matched. Changing the source of a target can replace the first card without changing the count. No external provider observation."
    },
    {
     "id": "DUE-HISTORY",
@@ -9219,7 +9220,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:57",
+   "elapsed": "3:59",
    "progress": null,
    "eta": "~07:11"
   }
@@ -14603,6 +14604,78 @@
   }
  ],
  "results": [
+  {
+   "id": "DUE-TARGET-FALLBACK",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:54:17+01:00",
+   "gpu_minutes": 0,
+   "name": "Dynamic target fallback (DUE-TARGET-FALLBACK)",
+   "eval": "Ten invented fixed-score examples",
+   "takeaway": "Changing targets alone can replace the first card without changing the count.",
+   "detail": {
+    "verdict": "A partial response can leave the original input target in place.",
+    "notes": [
+     "A missing input target can leave a retained target in a candidate merge. A full rebuild can use native metadata instead.",
+     "No external provider activity or measured frequency."
+    ]
+   }
+  },
+  {
+   "id": "DUE-EMPTY",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:52:58+01:00",
+   "gpu_minutes": 0,
+   "name": "Empty queue recovery (DUE-EMPTY)",
+   "eval": "Build 126 source, reviewer and deck counts",
+   "takeaway": "An empty result can mean missing scores or unavailable work.",
+   "detail": {
+    "verdict": "Confirm score coverage and installation before interpreting zero as no eligible cards.",
+    "notes": [
+     "A busy backend can leave scores in place. A successful empty installation removes the map. A partial map can omit eligible cards.",
+     "No runtime timing or real counts observed."
+    ]
+   }
+  },
+  {
+   "id": "DUE-ROLLOVER",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:52:07+01:00",
+   "gpu_minutes": 0,
+   "name": "Day rollover at a fixed answer (DUE-ROLLOVER)",
+   "eval": "Build 126 scheduler and reviewer source",
+   "takeaway": "New daily capacity and unburying can reopen a queue at unchanged scores.",
+   "detail": {
+    "verdict": "Check idle stability within one scheduler day.",
+    "notes": [
+     "A day change invalidates a built queue. Scheduler timing can separately unbury cards even without a built queue.",
+     "The source does not establish exact callback timing."
+    ]
+   }
+  },
+  {
+   "id": "DUE-SIBLINGS",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T23:49:39+01:00",
+   "gpu_minutes": 0,
+   "name": "Sibling suppression (DUE-SIBLINGS)",
+   "eval": "61,440 invented configurations and six worked examples",
+   "takeaway": "A suppressed review can still contribute its preset rule hiding a later new card.",
+   "detail": {
+    "verdict": "Visible card IDs, order and capped counts matched the reference.",
+    "notes": [
+     "In one example reversing two review scores changed the visible list from [2, 4] to [3, 2, 4].",
+     "At most one interday learning card and before or after display modes. No native run."
+    ]
+   }
+  },
   {
    "id": "DUE-F32",
    "track": "scheduling",

@@ -39,17 +39,16 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after checking queue publication
+## CPU priorities for scheduling recovery
 
-The [December 19 review](decisions/DECISIONS-full.md#d-1219-26---check-missing-scores-and-queue-recovery-agent) adds three checks for incomplete inputs and queue recovery. The five remaining steps use pinned public source or invented values and zero GPU minutes.
+The [December 19 review](decisions/DECISIONS-full.md#d-1219-27---assess-recovery-and-refresh-costs-agent) adds three deliverables after the shown-card check. All four use public source or invented values and zero GPU minutes.
 
-1. Sibling suppression (DUE-SIBLINGS). Check order and counts when cards share a note.
-2. Day rollover (DUE-ROLLOVER). Identify legitimate changes with no new answer.
-3. Empty queue recovery (DUE-EMPTY). Distinguish genuine zero from unavailable scores.
-4. Dynamic target fallback (DUE-TARGET-FALLBACK). Trace single and batch responses at fixed scores.
-5. Shown card after refresh (DUE-PIN). Verify first choice and reserved slots.
+1. Shown card after refresh (DUE-PIN). Verify first choice, next entry and reserved slots.
+2. Last completed answer (DUE-HISTORY). Compare incremental updates with a cold history rebuild.
+3. Full refresh work (STATE-REFRESH). Account for candidate and call counts across cache and batch boundaries.
+4. Fallback persistence (STATE-REOPEN). Identify which stored states are safe to reuse and when replay is necessary.
 
-The [float32 eligibility check](cadence-pack/HANDOFF.md#float32-eligibility-due-f32) found a rounding difference at 80% and 85% in constructed pools. No first choice changed when both queues were nonempty.
+The [queue checks](cadence-pack/HANDOFF.md#sibling-suppression-due-siblings) distinguish sibling suppression, rollover, missing scores and target changes from a model change. Actual desktop timing and restart behavior remain unverified.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

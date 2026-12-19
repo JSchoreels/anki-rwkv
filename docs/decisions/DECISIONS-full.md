@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-27 - Assess recovery and refresh costs (Agent)
+
+After [sibling and day rollover checks](../cadence-pack/HANDOFF.md), the next assignment would leave two independent CPU preparations. A fresh ranking under D-1219-02 adds three deliverables after the existing recovery checks.
+
+1. Last completed answer (DUE-HISTORY, 50 CPU minutes). Compare incremental and cold history after reset, ignored IDs, excluded types and out-of-order events. Stop at unresolved event identity or timestamp.
+2. Full refresh work (STATE-REFRESH, 45 CPU minutes). Account for calls and candidates from reviewer and browser with resident, cached and uncached inputs. Stop at unknown native batching. Do not extrapolate latency.
+3. Fallback persistence (STATE-REOPEN, 55 CPU minutes). Check whether a separate prior Small stream could be restored at the same prefix. Stop at the first missing persistence route.
+
+Use pinned public source or invented values only. These tasks cannot settle runtime callback order, restart parity or latency. Further variants of existing synthetic queue examples will not resolve those questions. No new GPU study, app edits, real inputs or runtime access. Remove unstarted tasks and their milestones from the registry to reverse this change.
+
 ### D-1219-26 - Check missing scores and queue recovery (Agent)
 
 After [atomic publication and the rollback checks](../cadence-pack/HANDOFF.md), assigning float32 eligibility left two CPU preparations. A fresh review under D-1219-02 adds three independent prerequisites for interpreting queue changes.
