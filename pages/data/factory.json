@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T21:00:31+01:00",
- "updated": "2026-12-19 21:00",
- "material": "4a73ad870e730749",
+ "generated_at": "2026-12-19T21:06:02+01:00",
+ "updated": "2026-12-19 21:06",
+ "material": "33c8977a42aa2644",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1431,6 +1431,26 @@
     "milestone": "SESSION-SCOPE"
    },
    {
+    "id": "SESSION-CODEC",
+    "title": "Verify effective state formats",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-PRECISION"
+    ],
+    "priority": 30,
+    "effective": 30,
+    "level": 2,
+    "minutes": 40,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace the variant parser, installed hooks, recurrent card and note state reads, writes and shift quantization across live and prospective scoring. Identify unsupported routes. No model access, scoring or format choice.",
+    "ref": "SESSION-CODEC",
+    "wait_for": "lane",
+    "path_minutes": 40,
+    "milestone": "SESSION-CODEC"
+   },
+   {
     "id": "SESSION-CLOCK",
     "title": "Identify non-session clock effects",
     "lane": "CPU",
@@ -1653,14 +1673,35 @@
     "effective": 26,
     "level": 3,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build a synthetic inclusion table for known cards, new cards, overlaps and deletions. Require prefix-only pool membership and account for every exclusion independently of scores. Stop on future-dependent membership.",
     "ref": "SESSION-ENDPOINTS",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T20:03:25+00:00",
+    "ended_at": "2026-12-19T20:04:40+00:00",
     "milestone": "SESSION-ENDPOINTS"
+   },
+   {
+    "id": "SESSION-LOSS",
+    "title": "Check historical grade cost compatibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-EXPORT"
+    ],
+    "priority": 31,
+    "effective": 31,
+    "level": 3,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare the pinned historical masked reductions to ordered evidence on invented logits with unequal histories and clamp edges. Report precision and conditional cost differences. Stop at the first incompatibility. No model or scoring.",
+    "ref": "SESSION-LOSS",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-LOSS"
    },
    {
     "id": "TIME-BOUND",
@@ -2439,13 +2480,13 @@
     "effective": 28,
     "level": 9,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Identify distinct native and candidate routes before preparing a CPU dry run for all 450 cases. Check output and three gradient identities, both precisions and bit faults. Stop on duplicate evidence or missing route. No device or timing.",
     "ref": "W02-HARNESS",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T20:05:52+00:00",
     "milestone": "W02-HARNESS"
    },
    {
@@ -2566,13 +2607,14 @@
     "effective": 25,
     "level": 10,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Prepare a separate harness for all 30 long shapes. Exercise dry runs and corrupted outputs on CPU. Bound memory per case and require bitwise forward, carried state and full sequence gradient checks. No GPU execution, timing or repeat of the earlier fixtures.",
     "ref": "W03-HARNESS",
     "path_minutes": 60,
     "assigned_at": "2026-12-19T19:58:28+00:00",
+    "ended_at": "2026-12-19T20:03:25+00:00",
     "milestone": "W03-HARNESS"
    },
    {
@@ -2952,14 +2994,35 @@
     "effective": 27,
     "level": 17,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace generation changes in build 126 source through undo, same-card reuse and deck switches. Check delayed callbacks with invented sequences. Stop at unresolved runtime behavior. No app execution.",
     "ref": "DUE-INVALIDATION",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-19T20:04:40+00:00",
+    "ended_at": "2026-12-19T20:05:52+00:00",
     "milestone": "DUE-INVALIDATION"
+   },
+   {
+    "id": "DUE-SCOPE",
+    "title": "Compare deck browser and reviewer counts",
+    "lane": "CPU",
+    "needs": [
+     "DUE-ASYNC"
+    ],
+    "priority": 29,
+    "effective": 29,
+    "level": 17,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Map build 126 capped and uncapped count definitions for deck scope, daily limits, minimum pulls and new cards. Identify the first divergence from source. Stop at runtime behavior. No app execution.",
+    "ref": "DUE-SCOPE",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "DUE-SCOPE"
    }
   ],
   "ready": [],
@@ -2981,6 +3044,11 @@
    {
     "kind": "possible-superficial-milestone",
     "id": "W02-HARNESS",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SESSION-CODEC",
     "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
    }
   ],
@@ -4632,6 +4700,39 @@
     "outcome": "Specified six session arms and two descriptive controls. Precision, calibration, authenticated inputs and separate admission are required before scoring."
    },
    {
+    "id": "SESSION-CODEC",
+    "title": "Verify effective state formats",
+    "action": "Trace the variant parser, installed hooks, recurrent card and note state reads, writes and shift quantization across live and prospective scoring. Identify unsupported routes. No model access, scoring or format choice.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-CODEC"
+    ],
+    "state": "waiting",
+    "priority": 30,
+    "effective": 30,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-PRECISION"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-CODEC",
+    "deliverables": [
+     "SESSION-CODEC"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-CLOCK",
     "title": "Identify non-session clock effects",
     "action": "Compare prospective and opening feature builders for columns 0 through 23 against invented prefix streams. Cover day rollover, ties, overlapping shows, changed future duration and new cards. Flag unidentifiable endpoints. No model or scoring.",
@@ -4958,11 +5059,10 @@
     "members": [
      "SESSION-ENDPOINTS"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 26,
     "effective": 26,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-CLOCK",
      "SESSION-PREFIX",
@@ -4974,6 +5074,41 @@
     "focus": "SESSION-ENDPOINTS",
     "deliverables": [
      "SESSION-ENDPOINTS"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:03:25+00:00",
+    "ended_at": "2026-12-19T20:04:40+00:00"
+   },
+   {
+    "id": "SESSION-LOSS",
+    "title": "Check historical grade cost compatibility",
+    "action": "Compare the pinned historical masked reductions to ordered evidence on invented logits with unequal histories and clamp edges. Report precision and conditional cost differences. Stop at the first incompatibility. No model or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-LOSS"
+    ],
+    "state": "waiting",
+    "priority": 31,
+    "effective": 31,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-EXPORT"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-LOSS",
+    "deliverables": [
+     "SESSION-LOSS"
     ],
     "completed": 0
    },
@@ -5302,11 +5437,10 @@
     "members": [
      "W02-HARNESS"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 28,
     "effective": 28,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W02-PARITY"
     ],
@@ -5317,7 +5451,8 @@
     "deliverables": [
      "W02-HARNESS"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T20:05:52+00:00"
    },
    {
     "id": "DUE-GUARDS",
@@ -5368,10 +5503,10 @@
     "members": [
      "W03-HARNESS"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 25,
     "effective": 25,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W03-PARITY"
     ],
@@ -5382,8 +5517,9 @@
     "deliverables": [
      "W03-HARNESS"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T19:58:28+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:58:28+00:00",
+    "ended_at": "2026-12-19T20:03:25+00:00"
    },
    {
     "id": "DUE-ASYNC",
@@ -5436,11 +5572,10 @@
     "members": [
      "DUE-INVALIDATION"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 27,
     "effective": 27,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "DUE-ASYNC"
     ],
@@ -5450,6 +5585,41 @@
     "focus": "DUE-INVALIDATION",
     "deliverables": [
      "DUE-INVALIDATION"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:04:40+00:00",
+    "ended_at": "2026-12-19T20:05:52+00:00"
+   },
+   {
+    "id": "DUE-SCOPE",
+    "title": "Compare deck browser and reviewer counts",
+    "action": "Map build 126 capped and uncapped count definitions for deck scope, daily limits, minimum pulls and new cards. Identify the first divergence from source. Stop at runtime behavior. No app execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-SCOPE"
+    ],
+    "state": "waiting",
+    "priority": 29,
+    "effective": 29,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-ASYNC"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-SCOPE",
+    "deliverables": [
+     "DUE-SCOPE"
     ],
     "completed": 0
    }
@@ -6318,7 +6488,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "1:03",
+   "elapsed": "1:08",
    "progress": null,
    "eta": "~07:11"
   }
