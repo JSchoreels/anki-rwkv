@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-19T19:51:30+01:00",
- "updated": "2026-12-19 19:51",
- "material": "3f141b29115d96d9",
- "summary": "idle, finished 002747",
+ "generated_at": "2026-12-19T19:55:35+01:00",
+ "updated": "2026-12-19 19:55",
+ "material": "bd738b6ad93ced07",
+ "summary": "idle",
  "graph": {
   "version": 1,
   "paused": false,
@@ -425,6 +425,165 @@
     "milestone": "T24-SNAPSHOT-REPLAY"
    },
    {
+    "id": "SM238-NONE",
+    "title": "Small without session inputs",
+    "lane": "GPU",
+    "needs": [],
+    "priority": 10,
+    "effective": 10,
+    "level": 0,
+    "minutes": 840,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
+    "ref": "SM238",
+    "path_minutes": 865,
+    "automatic": true,
+    "milestone": "SM238"
+   },
+   {
+    "id": "SM238-HISTORY",
+    "title": "Small with position and recent lapses",
+    "lane": "GPU",
+    "needs": [],
+    "priority": 11,
+    "effective": 11,
+    "level": 0,
+    "minutes": 840,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
+    "ref": "SM238",
+    "path_minutes": 865,
+    "automatic": true,
+    "milestone": "SM238"
+   },
+   {
+    "id": "SM238-GAP",
+    "title": "Small with gap alone",
+    "lane": "GPU",
+    "needs": [],
+    "priority": 12,
+    "effective": 12,
+    "level": 0,
+    "minutes": 840,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
+    "ref": "SM238",
+    "path_minutes": 865,
+    "automatic": true,
+    "milestone": "SM238"
+   },
+   {
+    "id": "SM238-BOTH",
+    "title": "Small with gap, position and recent lapses",
+    "lane": "GPU",
+    "needs": [],
+    "priority": 13,
+    "effective": 13,
+    "level": 0,
+    "minutes": 840,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
+    "ref": "SM238",
+    "path_minutes": 865,
+    "automatic": true,
+    "milestone": "SM238"
+   },
+   {
+    "id": "SM239-NONE",
+    "title": "Tiny without session inputs",
+    "lane": "GPU",
+    "needs": [],
+    "priority": 15,
+    "effective": 15,
+    "level": 0,
+    "minutes": 380,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
+    "ref": "SM239",
+    "path_minutes": 405,
+    "automatic": true,
+    "milestone": "SM239"
+   },
+   {
+    "id": "SM239-HISTORY",
+    "title": "Tiny with position and recent lapses",
+    "lane": "GPU",
+    "needs": [],
+    "priority": 16,
+    "effective": 16,
+    "level": 0,
+    "minutes": 380,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
+    "ref": "SM239",
+    "path_minutes": 405,
+    "automatic": true,
+    "milestone": "SM239"
+   },
+   {
+    "id": "SESSION-RELOAD",
+    "title": "Bind feature masks to checkpoints",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 5,
+    "effective": 5,
+    "level": 0,
+    "minutes": 35,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Build an isolated checkpoint verifier from the session protocol. Reject swapped architecture, disabled column 22 being restored, mask permutations and missing or stale weight and source digests. Use synthetic weights.",
+    "ref": "SESSION-RELOAD",
+    "path_minutes": 35,
+    "milestone": "SESSION-RELOAD"
+   },
+   {
+    "id": "LABEL-BIND",
+    "title": "Verify ordered four-grade labels",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 6,
+    "effective": 6,
+    "level": 0,
+    "minutes": 45,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Implement an independent reference join on invented training events using ordered keys, grades, session resets and mask digests. Catch passing-grade swaps and count-preserving eligibility swaps. No production data.",
+    "ref": "LABEL-BIND",
+    "path_minutes": 45,
+    "milestone": "LABEL-BIND"
+   },
+   {
+    "id": "SESSION-CAL",
+    "title": "Check calibration by prediction time",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 7,
+    "effective": 7,
+    "level": 0,
+    "minutes": 35,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Review existing live and previous-answer calibration limits against recorded evidence. Specify distinct paired checks on invented predictions, including empty bins and unequal histories. No prediction files or scoring.",
+    "ref": "SESSION-CAL",
+    "path_minutes": 35,
+    "milestone": "SESSION-CAL"
+   },
+   {
     "id": "SM232-TRAIN",
     "title": "Causal Small training",
     "lane": "GPU",
@@ -836,6 +995,50 @@
     "milestone": "SM235"
    },
    {
+    "id": "SM238-REVIEW",
+    "title": "Review Small session checkpoints",
+    "lane": "CPU",
+    "needs": [
+     "SM238-NONE",
+     "SM238-HISTORY",
+     "SM238-GAP",
+     "SM238-BOTH"
+    ],
+    "priority": 16,
+    "effective": 16,
+    "level": 1,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Bind masks and pass digests to each checkpoint. Verify all controls, outcomes, costs and independent label requirements before any scoring decision.",
+    "ref": "SM238",
+    "wait_for": "dependencies",
+    "path_minutes": 25,
+    "milestone": "SM238"
+   },
+   {
+    "id": "SM239-REVIEW",
+    "title": "Review Tiny session checkpoints",
+    "lane": "CPU",
+    "needs": [
+     "SM239-NONE",
+     "SM239-HISTORY"
+    ],
+    "priority": 16,
+    "effective": 16,
+    "level": 1,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Bind masks and pass digests to each checkpoint. Verify all controls, outcomes, costs and independent label requirements before any scoring decision.",
+    "ref": "SM239",
+    "wait_for": "dependencies",
+    "path_minutes": 25,
+    "milestone": "SM239"
+   },
+   {
     "id": "SM232-CHECK",
     "title": "Training receipt review",
     "lane": "CPU",
@@ -1130,6 +1333,44 @@
     "assigned_at": "2026-12-17T13:20:15+00:00",
     "ended_at": "2026-12-17T13:24:10+00:00",
     "milestone": "SM188-IDLE"
+   },
+   {
+    "id": "CADENCE-DRIFT",
+    "title": "Locate refresh discrepancies",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-CADENCE"
+    ],
+    "priority": 3,
+    "effective": 3,
+    "level": 3,
+    "minutes": 30,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "Use the saved opening and periodic refresh outputs. Localize the 12 differing threshold rows out of 128, quantify count and input differences and state whether the cause can be identified. No replay.",
+    "ref": "CADENCE-DRIFT",
+    "path_minutes": 30,
+    "milestone": "CADENCE-DRIFT"
+   },
+   {
+    "id": "CADENCE-SWAPS",
+    "title": "Hidden changes at a stable count",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-CADENCE"
+    ],
+    "priority": 4,
+    "effective": 4,
+    "level": 3,
+    "minutes": 35,
+    "state": "ready",
+    "reason": "",
+    "ticket": null,
+    "action": "From the saved 25 fixed pools, compare membership turnover hidden by net counts after 10, 25 and 50 answers. Exclude answered cards, separate new admissions from removals and report matched support.",
+    "ref": "CADENCE-SWAPS",
+    "path_minutes": 35,
+    "milestone": "CADENCE-SWAPS"
    },
    {
     "id": "W01-SCRATCH",
@@ -2124,12 +2365,14 @@
     "effective": 23,
     "level": 11,
     "minutes": 20,
-    "state": "ready",
+    "state": "done",
     "reason": "",
     "ticket": null,
     "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs.",
     "ref": null,
     "path_minutes": 20,
+    "assigned_at": "2026-12-19T18:52:01+00:00",
+    "ended_at": "2026-12-19T18:53:27+00:00",
     "milestone": "W01"
    },
    {
@@ -2265,15 +2508,31 @@
    }
   ],
   "ready": [
-   "W01-DECIDE"
+   "CADENCE-DRIFT",
+   "CADENCE-SWAPS",
+   "SESSION-RELOAD",
+   "LABEL-BIND",
+   "SESSION-CAL",
+   "SM238-NONE",
+   "SM238-HISTORY",
+   "SM238-GAP",
+   "SM238-BOTH",
+   "SM239-NONE",
+   "SM239-HISTORY"
   ],
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "missing-plan",
-   "unclaimed:W01-DECIDE"
+   "unclaimed:CADENCE-DRIFT",
+   "unclaimed:SM238-NONE"
   ],
-  "reviews": [],
+  "reviews": [
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "LABEL-BIND",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   }
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -2336,21 +2595,21 @@
      "W01-MATCH",
      "W01-LAUNCHER"
     ],
-    "state": "ready",
-    "priority": 23,
-    "effective": 23,
-    "reason": "",
+    "state": "failed",
+    "priority": 14,
+    "effective": 14,
+    "reason": "Queue job ended without a clean exit",
     "needs": [],
     "level": 0,
-    "lane": "CPU",
-    "ticket": null,
-    "focus": "W01-DECIDE",
+    "lane": "GPU",
+    "ticket": "002695",
+    "focus": "W01-ELIGIBLE",
     "deliverables": [
      "W01-ELIGIBLE",
      "W01-OBSERVED",
      "W01-DECIDE"
     ],
-    "completed": 13,
+    "completed": 14,
     "assigned_at": "2026-12-17T13:13:38+00:00"
    },
    {
@@ -2891,6 +3150,146 @@
     "assigned_at": "2026-12-17T18:13:07+00:00",
     "ended_at": "2026-12-17T18:16:59+00:00",
     "outcome": "8,130 synthetic round trips passed and 96 invalid changes were rejected. With an existing base and fixed record sizes, incremental writes saved bytes until every record changed. No net storage or latency claim."
+   },
+   {
+    "id": "SM238",
+    "title": "Small session factorial",
+    "action": "Separate the gap from position and recent lapses on Small with four matched arms.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Full-grade Small (SM234)"
+    ],
+    "members": [
+     "SM238-NONE",
+     "SM238-HISTORY",
+     "SM238-GAP",
+     "SM238-BOTH",
+     "SM238-REVIEW"
+    ],
+    "state": "ready",
+    "priority": 10,
+    "effective": 10,
+    "reason": "",
+    "needs": [],
+    "level": 0,
+    "lane": "GPU",
+    "ticket": null,
+    "focus": "SM238-NONE",
+    "deliverables": [
+     "SM238-REVIEW"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SM239",
+    "title": "Tiny session history",
+    "action": "Measure whether position and recent lapses alone help Tiny relative to no session features.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "SM239-NONE",
+     "SM239-HISTORY",
+     "SM239-REVIEW"
+    ],
+    "state": "ready",
+    "priority": 15,
+    "effective": 15,
+    "reason": "",
+    "needs": [],
+    "level": 0,
+    "lane": "GPU",
+    "ticket": null,
+    "focus": "SM239-NONE",
+    "deliverables": [
+     "SM239-REVIEW"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-RELOAD",
+    "title": "Bind feature masks to checkpoints",
+    "action": "Build an isolated checkpoint verifier from the session protocol. Reject swapped architecture, disabled column 22 being restored, mask permutations and missing or stale weight and source digests. Use synthetic weights.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [],
+    "members": [
+     "SESSION-RELOAD"
+    ],
+    "state": "ready",
+    "priority": 5,
+    "effective": 5,
+    "reason": "",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-RELOAD",
+    "deliverables": [
+     "SESSION-RELOAD"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "LABEL-BIND",
+    "title": "Verify ordered four-grade labels",
+    "action": "Implement an independent reference join on invented training events using ordered keys, grades, session resets and mask digests. Catch passing-grade swaps and count-preserving eligibility swaps. No production data.",
+    "goal": "Data quality",
+    "sizes": [],
+    "models": [],
+    "members": [
+     "LABEL-BIND"
+    ],
+    "state": "ready",
+    "priority": 6,
+    "effective": 6,
+    "reason": "",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "LABEL-BIND",
+    "deliverables": [
+     "LABEL-BIND"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-CAL",
+    "title": "Check calibration by prediction time",
+    "action": "Review existing live and previous-answer calibration limits against recorded evidence. Specify distinct paired checks on invented predictions, including empty bins and unequal histories. No prediction files or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [],
+    "members": [
+     "SESSION-CAL"
+    ],
+    "state": "ready",
+    "priority": 7,
+    "effective": 7,
+    "reason": "",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-CAL",
+    "deliverables": [
+     "SESSION-CAL"
+    ],
+    "completed": 0
    },
    {
     "id": "SM232",
@@ -3631,6 +4030,62 @@
     "outcome": "With dynamic targets the same four cards stayed due, but their order changed seven times as all clocks advanced."
    },
    {
+    "id": "CADENCE-DRIFT",
+    "title": "Locate refresh discrepancies",
+    "action": "Use the saved opening and periodic refresh outputs. Localize the 12 differing threshold rows out of 128, quantify count and input differences and state whether the cause can be identified. No replay.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [],
+    "members": [
+     "CADENCE-DRIFT"
+    ],
+    "state": "ready",
+    "priority": 3,
+    "effective": 3,
+    "reason": "",
+    "needs": [
+     "SESSION-CADENCE"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "CADENCE-DRIFT",
+    "deliverables": [
+     "CADENCE-DRIFT"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "CADENCE-SWAPS",
+    "title": "Hidden changes at a stable count",
+    "action": "From the saved 25 fixed pools, compare membership turnover hidden by net counts after 10, 25 and 50 answers. Exclude answered cards, separate new admissions from removals and report matched support.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [],
+    "members": [
+     "CADENCE-SWAPS"
+    ],
+    "state": "ready",
+    "priority": 4,
+    "effective": 4,
+    "reason": "",
+    "needs": [
+     "SESSION-CADENCE"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "CADENCE-SWAPS",
+    "deliverables": [
+     "CADENCE-SWAPS"
+    ],
+    "completed": 0
+   },
+   {
     "id": "HEAD-TRAIN-PARITY",
     "title": "Small training state parity",
     "action": "Compare a training-side extractor with all five shifts from the saved synthetic native fixture, 108 vectors and 82 missing states. Verify cold starts, prefix independence, cadence and restore. Decide whether a matched design is feasible. No fit.",
@@ -3807,15 +4262,22 @@
    }
   ],
   "reserve": {
-   "gpu_minutes": 0,
+   "gpu_minutes": 3288,
    "target_minutes": 1440,
-   "refill_minutes": 1800,
-   "shortfall_minutes": 1440,
-   "gpu_jobs": [],
-   "cpu_milestones": 1,
+   "refill_minutes": 2114,
+   "shortfall_minutes": 0,
+   "gpu_jobs": [
+    "SM238-NONE",
+    "SM238-HISTORY",
+    "SM238-GAP",
+    "SM238-BOTH",
+    "SM239-NONE",
+    "SM239-HISTORY"
+   ],
+   "cpu_milestones": 5,
    "cpu_target": 3,
-   "needs_refill": true,
-   "watchdog": "active"
+   "needs_refill": false,
+   "watchdog": "off"
   }
  },
  "roadmap": {
@@ -4885,17 +5347,74 @@
  ],
  "plan": [
   {
+   "id": "SM238-NONE",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 674,
+   "what": "Small without session inputs (SM238-NONE).",
+   "when": "Two public training passes · 674 GPU minutes estimated, 840 maximum",
+   "decides": "Establish the matched control with all six session features masked. Verify masks and both pass orders before separate scoring.",
+   "state": "planned"
+  },
+  {
+   "id": "SM238-HISTORY",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 674,
+   "what": "Small with position and recent lapses (SM238-HISTORY).",
+   "when": "Two public training passes · 674 GPU minutes estimated, 840 maximum",
+   "decides": "Test whether two history features preserve the live prediction benefit without the current gap. Verify masks and both pass orders before separate scoring.",
+   "state": "planned"
+  },
+  {
+   "id": "SM238-GAP",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 674,
+   "what": "Small with gap alone (SM238-GAP).",
+   "when": "Two public training passes · 674 GPU minutes estimated, 840 maximum",
+   "decides": "Isolate the gap from the history features and rolling clocks. Verify masks and both pass orders before separate scoring.",
+   "state": "planned"
+  },
+  {
+   "id": "SM238-BOTH",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 674,
+   "what": "Small with gap, position and recent lapses (SM238-BOTH).",
+   "when": "Two public training passes · 674 GPU minutes estimated, 840 maximum",
+   "decides": "Test whether the gap adds information beyond the two history features. Verify masks and both pass orders before separate scoring.",
+   "state": "planned"
+  },
+  {
+   "id": "SM239-NONE",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 296,
+   "what": "Tiny without session inputs (SM239-NONE).",
+   "when": "Two public training passes · 296 GPU minutes estimated, 380 maximum",
+   "decides": "Establish the matched control with all six session features masked. Verify masks and both pass orders before separate scoring.",
+   "state": "planned"
+  },
+  {
+   "id": "SM239-HISTORY",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 296,
+   "what": "Tiny with position and recent lapses (SM239-HISTORY).",
+   "when": "Two public training passes · 296 GPU minutes estimated, 380 maximum",
+   "decides": "Test whether two history features preserve the live prediction benefit without the current gap. Verify masks and both pass orders before separate scoring.",
+   "state": "planned"
+  },
+  {
    "id": "W01-DEVICE",
    "track": "speed",
    "kind": "gpu-train",
    "minutes": 12,
-   "what": "Tiny selector device comparison (W01-DEVICE). Measure allocator peaks separately from six paired training blocks.",
-   "when": "19 December · 12-minute reservation",
-   "decides": "Stop on any mismatch. Require identical training updates and no repeatable allocated memory increase before considering a speed gain.",
+   "what": "Tiny selector device comparison (W01-DEVICE).",
+   "when": "19 December · 11 min 22 s",
+   "decides": "Keep the control. The selector saved 193 KiB at peak. Six pairs did not establish faster training.",
    "state": "done",
-   "ended": "19:51",
-   "exit": 0,
-   "started": "19:39",
    "started_at": "2026-12-19T19:39:43+01:00",
    "ended_at": "2026-12-19T19:51:04+01:00"
   },
@@ -8869,6 +9388,22 @@
  },
  "backlog": [
   {
+   "id": "SM238",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Small session factorial (SM238)",
+   "why": "Compare four matched arms to separate the current gap from session position and recent lapses. Keep the six-input baseline for context.",
+   "since": "12-19T19:55"
+  },
+  {
+   "id": "SM239",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Tiny session history (SM239)",
+   "why": "Test session position and recent lapses against a matched no-session control on Tiny. Keep checkpoint review separate from scoring.",
+   "since": "12-19T19:55"
+  },
+  {
    "id": "SESSION-CADENCE",
    "track": "scheduling",
    "status": "done",
@@ -8943,9 +9478,9 @@
   {
    "id": "W01-DEVICE",
    "track": "speed",
-   "status": "next",
+   "status": "done",
    "item": "Tiny selector device comparison (W01-DEVICE)",
-   "why": "Measure training throughput and allocator peaks separately. Require all 25 Tiny updates, masks and final weights to match. Six paired timing blocks, one 12-minute reservation.",
+   "why": "All updates matched. The 0.56% training speed estimate fell below 1.10% control variation. Keep the control.",
    "since": "12-19T19:35"
   },
   {
@@ -9955,6 +10490,27 @@
   }
  ],
  "results": [
+  {
+   "id": "W01-DEVICE",
+   "track": "speed",
+   "kind": "gpu-train",
+   "date": "12-19",
+   "started_at": "2026-12-19T19:39:43+01:00",
+   "ended_at": "2026-12-19T19:51:04+01:00",
+   "gpu_minutes": 11.36,
+   "name": "Tiny selector device comparison (W01-DEVICE)",
+   "eval": "Six paired training blocks and two memory pairs · 25 updates per process",
+   "takeaway": "The selector saved 193 KiB at peak. Training was 0.56% faster on average, with a 95% interval from −1.53% to +2.70%. Keep the control.",
+   "detail": {
+    "verdict": "Exactness passed. A training speed improvement remains unproven.",
+    "notes": [
+     "The selector won four of six pairs. Training throughput rose from 58,111 to 58,437 reviews per second. Control variation was 1.10%.",
+     "Whole-process time fell from 21.472 to 20.956 seconds. This includes startup. The primary metric covers training.",
+     "Peak allocated memory fell from 3,434.618 to 3,434.429 MiB and reserved memory from 5,226 to 5,218 MiB. No allocator retries or out-of-memory events.",
+     "All 16 runs reproduced the saved 25 updates and final weights on the same seven public histories. No full-run claim, validation or promotion."
+    ]
+   }
+  },
   {
    "id": "SM235-LIGHT",
    "track": "accuracy",
