@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T22:58:04+01:00",
- "updated": "2026-12-19 22:58",
- "material": "ba060f5af57a90e8",
+ "generated_at": "2026-12-19T23:03:31+01:00",
+ "updated": "2026-12-19 23:03",
+ "material": "dd29df8934e075d9",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2751,13 +2751,13 @@
     "effective": 57,
     "level": 7,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Restore a synthetic identity dictionary in a fresh process. Undo a first appearance, branch and compare all 68 identity and day features plus subsequent dictionaries to replay from warm-up. Reject mismatched seeds, stale prefix keys, truncated state and reordered or lossy 64-bit IDs. No application, data or model use.",
     "ref": "SESSION-ID-RESTORE",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T22:00:32+00:00",
     "milestone": "SESSION-ID-RESTORE"
    },
    {
@@ -2941,13 +2941,14 @@
     "effective": 56,
     "level": 8,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check provenance for every invented completed update, including warm-up and excluded events. Locate the first unsafe assignment and affected later rows. Preserve descriptive inputs and reject causal use on missing provenance, changed earlier bytes or unsafe shared state. No imputation or scoring.",
     "ref": "SESSION-META-PREFIX",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T21:56:15+00:00",
+    "ended_at": "2026-12-19T22:00:32+00:00",
     "milestone": "SESSION-META-PREFIX"
    },
    {
@@ -3485,6 +3486,26 @@
     "milestone": "DUE-SMALL"
    },
    {
+    "id": "STATE-UNDO-COST",
+    "title": "Bound Small fallback undo storage",
+    "lane": "CPU",
+    "needs": [
+     "STATE-ORDER"
+    ],
+    "priority": 61,
+    "effective": 61,
+    "level": 13,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace the 30-frame limit, snapshots, redo, cache and paired serializer in build 126 source. Bound retained and temporary bytes for an additional Small state where supported. Separate touched streams from whole maps and serialized bytes from resident memory. Stop at unknown ownership, missing routing or unbounded allocation. No app execution.",
+    "ref": "STATE-UNDO-COST",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "STATE-UNDO-COST"
+   },
+   {
     "id": "DUE-200",
     "title": "Small choices over 200 reviews",
     "lane": "CPU",
@@ -3637,6 +3658,27 @@
     "milestone": "DUE-SCOPE"
    },
    {
+    "id": "DUE-DEADLINES",
+    "title": "Trace timer-driven queue refreshes",
+    "lane": "CPU",
+    "needs": [
+     "DUE-ASYNC",
+     "DUE-GUARDS"
+    ],
+    "priority": 60,
+    "effective": 60,
+    "level": 17,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace deferred review, intraday learning and review-step deadlines through build 126 source and browser and reviewer callers. Distinguish automatic rebuild from next read, score refresh and shown-card change. Stop at unverified callbacks or clocks and record the missing observation. No app execution.",
+    "ref": "DUE-DEADLINES",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "DUE-DEADLINES"
+   },
+   {
     "id": "DUE-CAPACITY",
     "title": "Project displayed review counts",
     "lane": "CPU",
@@ -3664,11 +3706,6 @@
    "failed:W01-OBSERVED"
   ],
   "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "SESSION-META-PREFIX",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   },
    {
     "kind": "possible-superficial-milestone",
     "id": "SESSION-RANK-STREAM",
@@ -5985,6 +6022,38 @@
     "outcome": "Anchoring prior Small kept membership and order fixed. All 1,008 live and Curve comparisons matched their controls."
    },
    {
+    "id": "STATE-UNDO-COST",
+    "title": "Bound Small fallback undo storage",
+    "action": "Trace the 30-frame limit, snapshots, redo, cache and paired serializer in build 126 source. Bound retained and temporary bytes for an additional Small state where supported. Separate touched streams from whole maps and serialized bytes from resident memory. Stop at unknown ownership, missing routing or unbounded allocation. No app execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Prior Small (SM113)",
+     "Live Small (SM205)"
+    ],
+    "members": [
+     "STATE-UNDO-COST"
+    ],
+    "state": "waiting",
+    "priority": 61,
+    "effective": 61,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "STATE-ORDER"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "STATE-UNDO-COST",
+    "deliverables": [
+     "STATE-UNDO-COST"
+    ],
+    "completed": 0
+   },
+   {
     "id": "W05-LONG",
     "title": "Long Tiny recurrence gradients",
     "action": "Build CPU reference cases from saved shape boundaries through 65,516 positions. Compare tiled and direct backward order, padding, skips and retained indices. Identify the first unsupported recurrence case. No device or timing study.",
@@ -7055,11 +7124,10 @@
     "members": [
      "SESSION-ID-RESTORE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 57,
     "effective": 57,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-ID"
     ],
@@ -7070,7 +7138,8 @@
     "deliverables": [
      "SESSION-ID-RESTORE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T22:00:32+00:00"
    },
    {
     "id": "DUE-INVALIDATION",
@@ -7143,6 +7212,40 @@
     "outcome": "Build 126 parent minimum can yield one available review while each of two children also shows one. Source examples only."
    },
    {
+    "id": "DUE-DEADLINES",
+    "title": "Trace timer-driven queue refreshes",
+    "action": "Trace deferred review, intraday learning and review-step deadlines through build 126 source and browser and reviewer callers. Distinguish automatic rebuild from next read, score refresh and shown-card change. Stop at unverified callbacks or clocks and record the missing observation. No app execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "DUE-DEADLINES"
+    ],
+    "state": "waiting",
+    "priority": 60,
+    "effective": 60,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-ASYNC",
+     "DUE-GUARDS"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-DEADLINES",
+    "deliverables": [
+     "DUE-DEADLINES"
+    ],
+    "completed": 0
+   },
+   {
     "id": "W03-START",
     "title": "Determine required initial-state gradients",
     "action": "Trace the approved Tiny architecture and block options from source. If detached, document six-gradient sufficiency and stop. Only if learned, add invented mixed-row gradient comparisons. No kernels, device use or training.",
@@ -7191,10 +7294,10 @@
     "members": [
      "SESSION-META-PREFIX"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 56,
     "effective": 56,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-META",
      "SESSION-ADAPTER"
@@ -7206,8 +7309,10 @@
     "deliverables": [
      "SESSION-META-PREFIX"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T21:56:15+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T21:56:15+00:00",
+    "ended_at": "2026-12-19T22:00:32+00:00",
+    "outcome": "Missing assignment evidence on excluded updates 4 and 6 flagged paired rows 8 and 9 in the synthetic history. Rejected 25 faulty cases. No measured model effect."
    },
    {
     "id": "DUE-CAPACITY",
@@ -7290,7 +7395,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -8142,7 +8247,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:00",
+   "elapsed": "3:06",
    "progress": null,
    "eta": "~07:11"
   }
@@ -13526,6 +13631,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-META-PREFIX",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T22:58:42+01:00",
+   "gpu_minutes": 0,
+   "name": "Prior metadata (SESSION-META-PREFIX)",
+   "eval": "Nine invented updates, three paired rows and 18 individual variants",
+   "takeaway": "Missing assignment evidence on two excluded updates flagged both later paired rows.",
+   "detail": {
+    "verdict": "The check retained the descriptive comparison and withheld causal interpretation.",
+    "notes": [
+     "Missing evidence on updates 4 and 6 flagged paired rows 8 and 9. The original three paired rows stayed in the report.",
+     "The synthetic rule rejected 25 faults. This establishes no effect on a real model."
+    ]
+   }
+  },
   {
    "id": "SESSION-FACTORIAL",
    "track": "accuracy",
