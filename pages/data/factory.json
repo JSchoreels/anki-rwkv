@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T21:51:02+01:00",
- "updated": "2026-12-19 21:51",
- "material": "1e00fe38d705b896",
+ "generated_at": "2026-12-19T21:56:48+01:00",
+ "updated": "2026-12-19 21:56",
+ "material": "41c0bf9dd5cb0fe5",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -604,13 +604,13 @@
     "effective": 44,
     "level": 0,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare the locally pinned layer order and carry patches together as text. Document compatible sources or conflicts in trainer, heads, reset, shifts and penalty coverage. No patch application to a checkout, execution, external reply or approval change.",
     "ref": "SM237-PORT",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T20:55:30+00:00",
     "milestone": "SM237-PORT"
    },
    {
@@ -1992,13 +1992,14 @@
     "effective": 42,
     "level": 4,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Build a synthetic eligibility verifier from pinned public selector sources. Require independently supplied digests, approved subset, training disjointness and protected exclusions. Reject missing attestations. Never open tier files or actual identities.",
     "ref": "SESSION-SPLIT",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T20:53:25+00:00",
+    "ended_at": "2026-12-19T20:54:56+00:00",
     "milestone": "SESSION-SPLIT"
    },
    {
@@ -2185,13 +2186,14 @@
     "effective": 41,
     "level": 5,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Read two distinct synthetic arms with unequal history sizes and independent packet pins. Verify pooled totals against the historical report and strict 0.5% and 1% gates including exact boundaries. Reject swapped arms, changed masks, nonpositive references and altered totals. No scoring.",
     "ref": "SESSION-GRADE",
     "path_minutes": 30,
     "assigned_at": "2026-12-19T20:48:55+00:00",
+    "ended_at": "2026-12-19T20:53:25+00:00",
     "milestone": "SESSION-GRADE"
    },
    {
@@ -3078,13 +3080,14 @@
     "effective": 43,
     "level": 12,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace the approved Tiny architecture and block options from source. If detached, document six-gradient sufficiency and stop. Only if learned, add invented mixed-row gradient comparisons. No kernels, device use or training.",
     "ref": "W03-START",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T20:54:56+00:00",
+    "ended_at": "2026-12-19T20:55:30+00:00",
     "milestone": "W03-START"
    },
    {
@@ -4103,11 +4106,10 @@
     "members": [
      "SM237-PORT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 44,
     "effective": 44,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [],
     "level": 0,
     "lane": "CPU",
@@ -4116,7 +4118,8 @@
     "deliverables": [
      "SM237-PORT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T20:55:30+00:00"
    },
    {
     "id": "SM232",
@@ -5811,11 +5814,10 @@
     "members": [
      "SESSION-SPLIT"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 42,
     "effective": 42,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-ROSTER"
     ],
@@ -5826,7 +5828,9 @@
     "deliverables": [
      "SESSION-SPLIT"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:53:25+00:00",
+    "ended_at": "2026-12-19T20:54:56+00:00"
    },
    {
     "id": "SESSION-COST",
@@ -6054,10 +6058,10 @@
     "members": [
      "SESSION-GRADE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 41,
     "effective": 41,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-COST",
      "LABEL-BIND"
@@ -6069,8 +6073,9 @@
     "deliverables": [
      "SESSION-GRADE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T20:48:55+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:48:55+00:00",
+    "ended_at": "2026-12-19T20:53:25+00:00"
    },
    {
     "id": "DUE-GUARDS",
@@ -6325,11 +6330,10 @@
     "members": [
      "W03-START"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 43,
     "effective": 43,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "W03-ROUTE"
     ],
@@ -6340,7 +6344,9 @@
     "deliverables": [
      "W03-START"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T20:54:56+00:00",
+    "ended_at": "2026-12-19T20:55:30+00:00"
    }
   ],
   "reserve": {
@@ -6355,9 +6361,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 0,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -7207,7 +7213,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "1:53",
+   "elapsed": "1:59",
    "progress": null,
    "eta": "~07:11"
   }
