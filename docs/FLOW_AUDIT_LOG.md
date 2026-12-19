@@ -1220,3 +1220,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (live training and dispatch log) · 6 pushed: ok (main even, isolated trainer clean)
 - 7 timing docs: n/a · 8 no waiting agent: ok (detached) · 9 outside work: ok (both concurrent analyses held separate CPU-heavy claims)
 - Both training passes verified. The timing records give no speed verdict.
+
+## 2026-12-19 10:24 — Tiny with 10% grade weight (002744-sm235)
+- verdict: clean
+- 1 lane: ok (GPU and training-source) · 2 quiet: n/a · 3 expected: ok (297m28s elapsed, 296 estimated, 380 reserved) · 4 exit: ok (0, released)
+- 5 handoff: ok (5f99c501 and packet log) · 6 pushed: ok (main even, isolated trainer clean)
+- 7 timing docs: n/a · 8 no waiting agent: ok (detached watchdog dispatch) · 9 outside work: ok (no overlapping timed work)
+- Both training passes and checkpoint checks passed. No scoring or speed verdict.

@@ -40,7 +40,11 @@ The Small training review (SM234-REVIEW) is complete. Hold scoring. The logged c
 
 ## Tiny 10% training · December 19
 
-Tiny with 10% grade weight (SM235-LIGHT, 002744-sm235) started automatically at 05:26:40 Brussels. The start, admission, execution and input receipts matched the approved packet. The input protocol and options matched the archived Tiny reference with the specified weight change. Estimate 296 GPU minutes, cap 380. This is the last approved training packet. At exit verify both passes against the archived Tiny controls, including actual starting weights, runtime configuration, update order and optimizer continuity. Preserve the separate mask and scoring gates.
+Tiny with 10% grade weight (SM235-LIGHT, 002744-sm235) ran from 05:26:40 to 10:24:08 Brussels on December 19. It used 297.48 GPU minutes against an estimate of 296 and a cap of 380. The start, admission, execution and input receipts matched the approved packet. Both passes matched the archived full-grade and 20% Tiny controls on starting parameters for the arm, runtime configuration, update order and label counts. The only intended option change was grade weight.
+
+The second pass started from the first pass’s trained parameters. Checkpoint and optimizer file hashes matched the receipts. Both saved models reproduced their reported parameter hashes. The 210 model tensors, 97 AdamW states and 77 Muon states matched the control layouts. AdamW counters reached 22,006 then 44,012. These checks cannot independently prove restoration of every optimizer value.
+
+The Tiny training review (SM235-REVIEW) is complete. Hold scoring. Counts alone cannot identify the reviews used for training or authenticate four-grade labels. A comparison would need matched event evidence and a separately approved scoring protocol for all three endpoints before the extra pass. Existing exports cover later endpoints. No accuracy, speed or release verdict. All five approved training packets have finished.
 
 ## Recovery
 
