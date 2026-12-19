@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T22:22:32+01:00",
- "updated": "2026-12-19 22:22",
- "material": "1ebe29ed2cf262fc",
+ "generated_at": "2026-12-19T22:28:03+01:00",
+ "updated": "2026-12-19 22:28",
+ "material": "539bd5a1eeb67a3a",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2187,13 +2187,13 @@
     "effective": 52,
     "level": 5,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Replace exhaustive pair enumeration with sorted ranks in a separate synthetic reader. Match the small oracle and exact integer counts exceeding 32 bits. Preserve ties, single-class exclusions, endpoint keys, original order and equal-history weighting. Stop on mismatch or quadratic fallback. No scoring or timing claims.",
     "ref": "SESSION-AUC-SCALE",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T21:26:44+00:00",
     "milestone": "SESSION-AUC-SCALE"
    },
    {
@@ -2276,14 +2276,37 @@
     "effective": 51,
     "level": 5,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "On matched invented live and boundary rows, compute absolute bias and ten-bin error overall and by original or substituted metadata. Verify unequal sizes, cancellation, empty strata and membership changes. Leave tolerance, real precision and verdict unset.",
     "ref": "SESSION-STRATA",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-19T21:25:46+00:00",
+    "ended_at": "2026-12-19T21:26:44+00:00",
     "milestone": "SESSION-STRATA"
+   },
+   {
+    "id": "SESSION-FACTORIAL",
+    "title": "Collect four matched Small recall streams",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ORDER",
+     "SESSION-JOIN",
+     "SESSION-INTERVAL"
+    ],
+    "priority": 56,
+    "effective": 56,
+    "level": 5,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Read four independently pinned synthetic Small cells one history at a time. Verify roles, coverage, clocks and keys before computing paired losses, interaction and shared draws. Match the arithmetic oracle. Reject role swaps or missing histories. No grade merge, scoring or verdict.",
+    "ref": "SESSION-FACTORIAL",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-FACTORIAL"
    },
    {
     "id": "TIME-LEAD",
@@ -2640,13 +2663,14 @@
     "effective": 50,
     "level": 7,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Use a single invented source for live probabilities and original FP32 costs on all labeled queries including those outside the benchmark. Reject re-pinned inconsistencies, swapped costs and clamp errors. Preserve pooled reductions. No scoring or real data.",
     "ref": "SESSION-LINK",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T21:20:00+00:00",
+    "ended_at": "2026-12-19T21:25:46+00:00",
     "milestone": "SESSION-LINK"
    },
    {
@@ -3479,6 +3503,28 @@
     "assigned_at": "2026-12-19T19:46:08+00:00",
     "ended_at": "2026-12-19T19:50:04+00:00",
     "milestone": "DUE-ASYNC"
+   },
+   {
+    "id": "SESSION-POOL",
+    "title": "Compare changing queues over idle time",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-RANK",
+     "SESSION-PREFIX",
+     "DUE-GUARDS"
+    ],
+    "priority": 55,
+    "effective": 55,
+    "level": 16,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Reduce paired invented time series with fixed prefix rosters. Separate membership, rank, eligibility timers and session resets at 82%, 80% and 85%. Check reversals, reopenings and common top ranks with empty or short pools. Stop on unmatched clocks, keys or suffix changes. No real data or policy change.",
+    "ref": "SESSION-POOL",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-POOL"
    },
    {
     "id": "DUE-INVALIDATION",
@@ -6272,11 +6318,10 @@
     "members": [
      "SESSION-AUC-SCALE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 52,
     "effective": 52,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-AUC",
      "SESSION-ORDER"
@@ -6288,7 +6333,8 @@
     "deliverables": [
      "SESSION-AUC-SCALE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T21:26:44+00:00"
    },
    {
     "id": "SESSION-ISSUER",
@@ -6416,11 +6462,10 @@
     "members": [
      "SESSION-STRATA"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 51,
     "effective": 51,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-JOIN",
      "SESSION-CAL"
@@ -6431,6 +6476,42 @@
     "focus": "SESSION-STRATA",
     "deliverables": [
      "SESSION-STRATA"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-19T21:25:46+00:00",
+    "ended_at": "2026-12-19T21:26:44+00:00",
+    "outcome": "Synthetic live groups with absolute bias 1/6 and 1/2 canceled in the pool. Both clocks checked, eight invalid inputs rejected. No calibration threshold chosen."
+   },
+   {
+    "id": "SESSION-FACTORIAL",
+    "title": "Collect four matched Small recall streams",
+    "action": "Read four independently pinned synthetic Small cells one history at a time. Verify roles, coverage, clocks and keys before computing paired losses, interaction and shared draws. Match the arithmetic oracle. Reject role swaps or missing histories. No grade merge, scoring or verdict.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Small session factorial (SM238)"
+    ],
+    "members": [
+     "SESSION-FACTORIAL"
+    ],
+    "state": "waiting",
+    "priority": 56,
+    "effective": 56,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ORDER",
+     "SESSION-JOIN",
+     "SESSION-INTERVAL"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-FACTORIAL",
+    "deliverables": [
+     "SESSION-FACTORIAL"
     ],
     "completed": 0
    },
@@ -6643,6 +6724,41 @@
     "outcome": "Five synthetic checks passed. Ordinary deferred refresh can first change N+2, before-next refresh N+1. App timing unverified."
    },
    {
+    "id": "SESSION-POOL",
+    "title": "Compare changing queues over idle time",
+    "action": "Reduce paired invented time series with fixed prefix rosters. Separate membership, rank, eligibility timers and session resets at 82%, 80% and 85%. Check reversals, reopenings and common top ranks with empty or short pools. Stop on unmatched clocks, keys or suffix changes. No real data or policy change.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-POOL"
+    ],
+    "state": "waiting",
+    "priority": 55,
+    "effective": 55,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-RANK",
+     "SESSION-PREFIX",
+     "DUE-GUARDS"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-POOL",
+    "deliverables": [
+     "SESSION-POOL"
+    ],
+    "completed": 0
+   },
+   {
     "id": "W03-ROUTE",
     "title": "Distinguish Tiny recurrence implementations",
     "action": "Trace the carried trainer and backward paths for detached and learned initial states. Bind distinct control and candidate routes using synthetic stubs. Park on missing routes, changed gradients or implicit fallback. No kernel or device execution.",
@@ -6691,10 +6807,10 @@
     "members": [
      "SESSION-LINK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 50,
     "effective": 50,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-REPORT",
      "SESSION-COST"
@@ -6706,8 +6822,10 @@
     "deliverables": [
      "SESSION-LINK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T21:20:00+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T21:20:00+00:00",
+    "ended_at": "2026-12-19T21:25:46+00:00",
+    "outcome": "FAILED. The synthetic fixture incorrectly required exact zero before fault and pooling checks. No consistency verdict or retry."
    },
    {
     "id": "SESSION-META",
@@ -7778,7 +7896,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "2:25",
+   "elapsed": "2:30",
    "progress": null,
    "eta": "~07:11"
   }
