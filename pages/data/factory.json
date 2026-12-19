@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T00:34:15+01:00",
- "updated": "2026-12-20 00:34",
- "material": "73a118a53d379037",
+ "generated_at": "2026-12-20T00:38:56+01:00",
+ "updated": "2026-12-20 00:38",
+ "material": "f4135e3779144f70",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2877,13 +2877,14 @@
     "effective": 85,
     "level": 7,
     "minutes": 50,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace ordered names, shapes, dtypes and groups for Small and Tiny across passes. Use synthetic sentinels and a same-shape swap. Stop at missing mappings or undetected swaps. No weights, optimizer steps or checkpoints.",
     "ref": "SESSION-MUON-MAP",
     "path_minutes": 50,
     "assigned_at": "2026-12-19T23:31:41+00:00",
+    "ended_at": "2026-12-19T23:36:39+00:00",
     "milestone": "SESSION-MUON-MAP"
    },
    {
@@ -3109,13 +3110,13 @@
     "effective": 86,
     "level": 8,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Trace the trainer from exact 64-bit entity keys to carry slots across strided chunks for two invented users with shared numeric IDs. Test a chunk with no occurrence followed by reuse. Stop on lost user scope or ambiguous ownership. No model or checkpoint access.",
     "ref": "SESSION-CARRY-KEY",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T23:36:39+00:00",
     "milestone": "SESSION-CARRY-KEY"
    },
    {
@@ -8025,10 +8026,10 @@
     "members": [
      "SESSION-MUON-MAP"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 85,
     "effective": 85,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-ID"
     ],
@@ -8039,8 +8040,9 @@
     "deliverables": [
      "SESSION-MUON-MAP"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T23:31:41+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T23:31:41+00:00",
+    "ended_at": "2026-12-19T23:36:39+00:00"
    },
    {
     "id": "DUE-INVALIDATION",
@@ -8378,11 +8380,10 @@
     "members": [
      "SESSION-CARRY-KEY"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 86,
     "effective": 86,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-ID-BATCH"
     ],
@@ -8393,7 +8394,8 @@
     "deliverables": [
      "SESSION-CARRY-KEY"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T23:36:39+00:00"
    },
    {
     "id": "DUE-CAPACITY",
@@ -8941,9 +8943,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -9793,7 +9795,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "4:36",
+   "elapsed": "4:41",
    "progress": null,
    "eta": "~07:11"
   }
