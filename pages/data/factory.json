@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T17:39:45+01:00",
- "updated": "2026-12-19 17:39",
- "material": "a33beb442d4569bd",
+ "generated_at": "2026-12-19T19:39:51+01:00",
+ "updated": "2026-12-19 19:39",
+ "material": "67ceafebe2f265a6",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -2014,16 +2014,14 @@
     "priority": 22,
     "effective": 22,
     "level": 10,
-    "minutes": 30,
-    "state": "held",
-    "reason": "Counted device timing requires approval after runner qualification.",
-    "ticket": null,
-    "action": "Compare matched device memory and training time with and without the shape selector. Preserve every update and label.",
+    "minutes": 12,
+    "state": "running",
+    "reason": "",
+    "ticket": "002747",
+    "action": "Compare six matched pairs of Tiny training prefixes with separate memory checks. Require every update and label to match. Stop on any discrepancy or at 12 minutes.",
     "ref": null,
-    "user_action": "Approve a counted Tiny speed round with the qualified runner.",
-    "owner": "Jonathan",
-    "resume_when": "Approve a counted Tiny speed round with the qualified runner.",
-    "path_minutes": 30,
+    "path_minutes": 32,
+    "started_at": "2026-12-19T18:39:43+00:00",
     "milestone": "W01"
    },
    {
@@ -2131,9 +2129,6 @@
     "action": "Review paired end-to-end reviews per second, allocator peaks and exactness under the approved stopping rule. Reject unmeasured gains and escalate trade-offs.",
     "ref": null,
     "wait_for": "dependencies",
-    "blocked_by": [
-     "W01-DEVICE"
-    ],
     "path_minutes": 20,
     "milestone": "W01"
    },
@@ -2338,15 +2333,15 @@
      "W01-MATCH",
      "W01-LAUNCHER"
     ],
-    "state": "failed",
-    "priority": 14,
-    "effective": 14,
-    "reason": "Queue job ended without a clean exit",
+    "state": "running",
+    "priority": 22,
+    "effective": 22,
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "GPU",
-    "ticket": "002695",
-    "focus": "W01-ELIGIBLE",
+    "ticket": "002747",
+    "focus": "W01-DEVICE",
     "deliverables": [
      "W01-ELIGIBLE",
      "W01-OBSERVED",
@@ -8926,6 +8921,14 @@
    "item": "Small live grade weighting (SM234)",
    "why": "All three arms passed training checks. Before scoring, verify individual training masks and grades, fix the scoring precision and establish the calibration limit.",
    "since": "12-17T18:53"
+  },
+  {
+   "id": "W01-DEVICE",
+   "track": "speed",
+   "status": "next",
+   "item": "Tiny selector device comparison (W01-DEVICE)",
+   "why": "Measure training throughput and allocator peaks separately. Require all 25 Tiny updates, masks and final weights to match. Six paired timing blocks, one 12-minute reservation.",
+   "since": "12-19T19:35"
   },
   {
    "id": "SM236",
