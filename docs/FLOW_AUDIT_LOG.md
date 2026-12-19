@@ -1528,3 +1528,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 6 pushed: ok (main matches origin/main, operator’s 22:26 scan found zero strays)
 - 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
 - Git and ledger claims released. No command ran under this ticket. Cost check stop, synthetic calibration and paired rank preparation (31eecb01) matched scope and passed whitespace checks.
+
+## 2026-12-19 22:31 Brussels — Factory snapshot consistency (002791-factory-snapshot-consistency)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator’s 22:26 scan found zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git claim released. No command ran under this ticket. Snapshot repair (26314110) restored the missing live cost result, bound the fingerprint to the displayed bytes and included the preceding audit. Whitespace checks passed.
+
+## 2026-12-19 22:34 Brussels — Scalable paired discrimination (002790-sessionaucscale)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.1 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (31eecb01, ticket in queue.log) · 6 pushed: ok (main even with origin, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
+- Synthetic check matched ten billion pairs, AUC 0.50 and 0.75, and 16 fault cases. No speed claim.

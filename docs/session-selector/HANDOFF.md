@@ -133,3 +133,13 @@ One thread, five minutes reserved and 275-second worker limit. Stop at any misma
 ### Live cost consistency outcome (SESSION-LINK)
 
 Live cost consistency (002788-sessionlink) failed at the [fixture precondition](../../scripts/check_session_link.py#L80). With a logit of −90 the first probability is about 1.75 × 10⁻⁴⁰, which FP32 can represent as a subnormal value. Requiring exact zero was incorrect. The worker exited 1 after the first positive comparison, before fault injection and pooled verification. Preserve STOP and the original log. No retry. No consistency or model verdict. A future separately admitted test would need to check the clipped endpoints independently of the raw tails and retain every original cost and corruption check.
+
+### Metadata provenance (SESSION-META)
+
+Use one synthetic CPU-heavy ticket. The [fixture](../../scripts/check_session_meta.py) isolates the historical metadata join and neighbour substitution at `7b7a86c7` with invented tables only. Capture all three missing flags before clearing them. Preserve the reason for each substitution separately from the input IDs. Test six reviews, two shared-note cards, a missing card, a missing preset, a nearest-neighbour tie, repeated queries and a later answer. A closer unreviewed card in a changed export is a negative control. It should change the deck and preset on exactly two earlier rows and bar causal admission. Reject that comparison, altered flags, truncated coverage and changed provenance. Stop on any other drift. The fixture isolates logic with exact placeholder-bearing identifiers. It does not evaluate export storage types or establish which metadata was available in a real session.
+
+One numerical thread, five minutes reserved and a 275-second worker limit. Stop at changed pins, pause, mismatch or timeout. Preserve private session-meta queue.log and passed.json or STOP. Confirm terminal history and release via `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`. No retry. No actual metadata, weights, scoring or application changes.
+
+### Scalable paired discrimination outcome (SESSION-AUC-SCALE)
+
+Scalable paired discrimination (002790-sessionaucscale) passed the exhaustive comparison for both clocks on small invented histories and rejected all 16 invalid cases. In a separate constructed history, 100,000 remembered and 100,000 forgotten cards formed ten billion pairs. The reader counted ten billion ties for the control and five billion ties plus five billion concordant pairs for the candidate. AUC matched the designed values of 0.50 and 0.75. This verifies counting and tie handling only. No measured model or timing comparison. Preserve receipt `24963fc4d9b1d467c020178bf76363c5a6d17bb781aa12eb995c859ce88ed6fc` without replay.

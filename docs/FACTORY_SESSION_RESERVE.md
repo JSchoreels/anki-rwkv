@@ -43,13 +43,12 @@ The Small control without session inputs (SM238-NONE, 002750-sm238) started auto
 
 The [December 19 review](decisions/DECISIONS-full.md#d-1219-19---prepare-idle-queue-and-four-cell-reports-agent) keeps training unchanged. Each preparation uses invented inputs and zero GPU minutes.
 
-1. [Scalable paired discrimination](session-selector/HANDOFF.md) (SESSION-AUC-SCALE). Check sorted ranks against exhaustive pairs and exact long-history totals.
-2. Metadata provenance (SESSION-META). Trace which entity information was available at the preceding answer.
-3. Batched identities (SESSION-ID-BATCH). Preserve independent card, note, deck and preset codes across different chunk boundaries.
-4. Paired idle scheduling report (SESSION-POOL). Distinguish rank, membership, resets and independent timers across a matched time series.
-5. Four-cell Small recall collector (SESSION-FACTORIAL). Check streamed evidence against the complete four-cell comparison.
+1. Metadata provenance (SESSION-META). Trace which entity information was available at the preceding answer.
+2. Batched identities (SESSION-ID-BATCH). Preserve independent card, note, deck and preset codes across different chunk boundaries.
+3. Paired idle scheduling report (SESSION-POOL). Distinguish rank, membership, resets and independent timers across a matched time series.
+4. Four-cell Small recall collector (SESSION-FACTORIAL). Check streamed evidence against the complete four-cell comparison.
 
-[Live cost consistency](session-selector/HANDOFF.md) stopped at an incorrect fixture assumption. Keep the failure closed without a retry. [Calibration by metadata](session-selector/COMPARISONS.md) showed why separate groups matter.
+[Scalable paired discrimination](session-selector/HANDOFF.md) matched the ten billion constructed pairs. [Live cost consistency](session-selector/HANDOFF.md) stopped at an incorrect fixture assumption. Keep the failure closed without a retry. [Calibration by metadata](session-selector/COMPARISONS.md) showed why separate groups matter.
 
 The [paired report](session-selector/HANDOFF.md) kept the three populations separate. [Exclusion evidence](session-selector/COMPARISONS.md) rejected 23 corruptions. Real membership, calibration tolerance and precision remain open. The [Tiny speed budget review](w01-device/HANDOFF.md) found no transferable allowance.
 
