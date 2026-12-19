@@ -1822,3 +1822,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (f8a30a0a, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,937 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Receipt and source pins matched. All 12 layouts matched within size. External name checks rejected all 12 synthetic swaps.
+
+## 2026-12-20 00:38 Brussels — Publish optimizer ownership (002832-factory-muon-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 400,937 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Optimizer evidence and carry checks (25a604b1) verified.
+
+## 2026-12-20 00:40 Brussels — State ownership across chunks (002833-sessioncarrykey)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.4 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (25a604b1, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,945 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Receipt and source pins matched. Two synthetic users and 68 windows, all 340 keys and 16 recoveries verified.
