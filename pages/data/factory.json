@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T21:20:57+01:00",
- "updated": "2026-12-19 21:20",
- "material": "32b971671f0e6b2d",
+ "generated_at": "2026-12-19T21:22:57+01:00",
+ "updated": "2026-12-19 21:22",
+ "material": "d8d93320c12dc16d",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1452,6 +1452,26 @@
     "milestone": "SESSION-CODEC"
    },
    {
+    "id": "SESSION-INTERVAL",
+    "title": "Make paired interval ranks exact",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-INTERACTION"
+    ],
+    "priority": 36,
+    "effective": 36,
+    "level": 2,
+    "minutes": 15,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Correct floating point inverse-CDF ranks. Implement seeded paired history draws with explicit protocol inputs. Test 2000 draws, ties, zero boundary, aligned cells and determinism. No protocol selection or real scoring.",
+    "ref": "SESSION-INTERVAL",
+    "wait_for": "lane",
+    "path_minutes": 15,
+    "milestone": "SESSION-INTERVAL"
+   },
+   {
     "id": "SESSION-CLOCK",
     "title": "Identify non-session clock effects",
     "lane": "CPU",
@@ -1895,6 +1915,26 @@
     "assigned_at": "2026-12-17T14:55:44+00:00",
     "ended_at": "2026-12-17T14:56:24+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SESSION-COST",
+    "title": "Preserve original grade reductions",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-LOSS"
+    ],
+    "priority": 35,
+    "effective": 35,
+    "level": 4,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Serialize precomputed FP32 per-query losses and original per-history reduction totals. Verify pooled costs on invented masked, unequal histories and clamp edges. Reject changed labels, missing contributions and altered reductions. No scoring.",
+    "ref": "SESSION-COST",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-COST"
    },
    {
     "id": "TIME-STALL",
@@ -2663,6 +2703,26 @@
     "milestone": "W03-HARNESS"
    },
    {
+    "id": "W02-ROUTE",
+    "title": "Verify effective wide normalization routes",
+    "lane": "CPU",
+    "needs": [
+     "W02-HARNESS"
+    ],
+    "priority": 37,
+    "effective": 37,
+    "level": 10,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace dispatch for 64 channels in pinned fresh and carried paths using isolated synthetic stubs. Distinguish native reference and 128-row fallback from wide affine reductions at 129. Park on missing or duplicated routes. No kernel execution.",
+    "ref": "W02-ROUTE",
+    "wait_for": "lane",
+    "path_minutes": 20,
+    "milestone": "W02-ROUTE"
+   },
+   {
     "id": "HEAD-COLD",
     "title": "Test cold states and delayed labels",
     "lane": "CPU",
@@ -3096,7 +3156,18 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [],
+  "reviews": [
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SESSION-COST",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "W02-ROUTE",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   }
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -4780,6 +4851,39 @@
     "outcome": "Traced card and note hooks, rank changes at 16 writes and eight-bit shifts. Historical paired Small route pins six-bit factors. Tiny coverage remains open."
    },
    {
+    "id": "SESSION-INTERVAL",
+    "title": "Make paired interval ranks exact",
+    "action": "Correct floating point inverse-CDF ranks. Implement seeded paired history draws with explicit protocol inputs. Test 2000 draws, ties, zero boundary, aligned cells and determinism. No protocol selection or real scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-INTERVAL"
+    ],
+    "state": "waiting",
+    "priority": 36,
+    "effective": 36,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-INTERACTION"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-INTERVAL",
+    "deliverables": [
+     "SESSION-INTERVAL"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-CLOCK",
     "title": "Identify non-session clock effects",
     "action": "Compare prospective and opening feature builders for columns 0 through 23 against invented prefix streams. Cover day rollover, ties, overlapping shows, changed future duration and new cards. Flag unidentifiable endpoints. No model or scoring.",
@@ -5159,7 +5263,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:13:29+00:00",
-    "ended_at": "2026-12-19T20:18:42+00:00"
+    "ended_at": "2026-12-19T20:18:42+00:00",
+    "outcome": "Historical FP32 minus scalar conditional loss was +0.001365 on seven invented labels. Keep original totals."
    },
    {
     "id": "SESSION-RECALL",
@@ -5193,7 +5298,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T20:18:42+00:00",
-    "ended_at": "2026-12-19T20:20:08+00:00"
+    "ended_at": "2026-12-19T20:20:08+00:00",
+    "outcome": "Clamping turned distinct scores into ties in both invented extremes. Preserve pre-clamp and reported values separately."
    },
    {
     "id": "SESSION-UNPACK",
@@ -5436,6 +5542,39 @@
     "outcome": "All 579 shared probes and 1,200 true updates matched. Real count drift remains unexplained."
    },
    {
+    "id": "SESSION-COST",
+    "title": "Preserve original grade reductions",
+    "action": "Serialize precomputed FP32 per-query losses and original per-history reduction totals. Verify pooled costs on invented masked, unequal histories and clamp edges. Reject changed labels, missing contributions and altered reductions. No scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-COST"
+    ],
+    "state": "waiting",
+    "priority": 35,
+    "effective": 35,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-LOSS"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-COST",
+    "deliverables": [
+     "SESSION-COST"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-200",
     "title": "Small choices over 200 reviews",
     "action": "Measure how often different next choices change the set studied after 200 answers in a synthetic session.",
@@ -5642,6 +5781,37 @@
     "outcome": "All 838 injected faults detected and 300 digests verified on invented captures. No kernel or speed verdict."
    },
    {
+    "id": "W02-ROUTE",
+    "title": "Verify effective wide normalization routes",
+    "action": "Trace dispatch for 64 channels in pinned fresh and carried paths using isolated synthetic stubs. Distinguish native reference and 128-row fallback from wide affine reductions at 129. Park on missing or duplicated routes. No kernel execution.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W02-ROUTE"
+    ],
+    "state": "waiting",
+    "priority": 37,
+    "effective": 37,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W02-HARNESS"
+    ],
+    "level": 6,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W02-ROUTE",
+    "deliverables": [
+     "W02-ROUTE"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-ASYNC",
     "title": "Trace background queue refreshes",
     "action": "Map build 126 precompute callbacks and invalidation on delayed completion, undo and deck changes. Use synthetic event sequences to locate the first affected choice and test for stale membership and rank. No app execution.",
@@ -5790,9 +5960,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 1,
+   "cpu_milestones": 4,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -6642,7 +6812,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "1:23",
+   "elapsed": "1:25",
    "progress": null,
    "eta": "~07:11"
   }
@@ -12026,6 +12196,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-LOSS",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T21:16:14+01:00",
+   "gpu_minutes": 0,
+   "name": "Grade cost compatibility (SESSION-LOSS)",
+   "eval": "Two invented histories, seven labels, four passes and three clamp cases",
+   "takeaway": "The historical FP32 calculation gave 0.001365 more summed conditional loss than the scalar writer on the same labels.",
+   "detail": {
+    "verdict": "Preserve original reductions. The two calculations are close but not exactly equal.",
+    "notes": [
+     "The largest ordinary difference was 0.000000115. One extreme Again accounted for 0.001359 of the conditional difference.",
+     "Diagnostic only. No real predictions or model comparison."
+    ]
+   }
+  },
   {
    "id": "W02-HARNESS",
    "track": "speed",

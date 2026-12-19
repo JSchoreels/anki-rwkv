@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1219-11 - Retain original loss and ranking evidence (Agent)
+
+The [grade cost comparison](../session-selector/HANDOFF.md) found a +0.001365 conditional difference across seven synthetic labels. After the CPU reserve fell to two ready milestones, the independent ranking retained all training arms and budgets. Accuracy occupies about 80% of four-week GPU time and speed under 1%. Each preparation costs zero GPU minutes.
+
+1. Historical cost preservation (SESSION-COST). Keep original per-query FP32 losses and per-history reduction totals through serialization. Stop on any changed label, omitted contribution or lost original total.
+2. Paired interval ranks (SESSION-INTERVAL). At 2,000 draws the floating-point lower tail for 97.5% coverage is 25.00000000000002, which selects rank 26. Use exact ranks and explicitly supplied resampling inputs. No protocol choices or measured interval changes follow.
+3. Wide Tiny dispatch proof (W02-ROUTE). The [collector](../w02-parity/HANDOFF.md) checked declarations. Verify actual control and candidate branching with synthetic stubs. Stop on duplicate routes or unintended fallbacks.
+
+Retire redundant preparations. Keep the existing [session gates](../FACTORY_SESSION_RESERVE.md). No scoring, activation, real data access, kernel execution, timing or release.
+
 ### D-1219-10 - Bind recall and execution evidence (Agent)
 
 After the [wide Tiny dry run](../w02-parity/HANDOFF.md), the CPU reserve fell to two ready milestones. The independent ranking retained all six training arms. Accuracy occupies about 80% of four-week GPU time, smaller models 14.5%, speed under 1% and delivery 5%. Each preparation costs zero GPU minutes.

@@ -39,15 +39,15 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
-## CPU priorities after the wide Tiny dry run
+## CPU priorities after the grade comparison
 
-The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-10---bind-recall-and-execution-evidence-agent) keeps three independent preparations ready, all at zero GPU minutes.
+The [December 19 ranking](decisions/DECISIONS-full.md#d-1219-11---retain-original-loss-and-ranking-evidence-agent) adds three preparations, all at zero GPU minutes.
 
-1. Preserve recall before clamping (SESSION-RECALL). Identify which probability is actually used for ordering and calibration.
-2. Restore original Instant query order (SESSION-UNPACK). Verify packed evidence against source order across batches and masks.
-3. Distinguish Tiny recurrence implementations (W03-ROUTE). Confirm that control and candidate paths differ while preserving initial-state gradients.
+1. Preserve original grade costs (SESSION-COST). Carry the original FP32 values and reductions instead of recomputing them from scalar logits.
+2. Make interval ranks exact (SESSION-INTERVAL). Resolve floating-point rank ambiguity and test paired history draws.
+3. Check effective wide normalization dispatch (W02-ROUTE). Verify the intended branching with synthetic stubs, without executing kernels.
 
-[Deck count scope](cadence-pack/HANDOFF.md) and [state format routes](session-selector/COMPARISONS.md) were traced from source. [Historical grade cost compatibility](session-selector/HANDOFF.md) uses invented logits. The [wide Tiny collector](w02-parity/HANDOFF.md) passed its synthetic checks.
+[Original recall](session-selector/COMPARISONS.md) and clamped historical metrics require separate evidence. [Grade arithmetic](session-selector/HANDOFF.md) differed at saturation. Packed query order and long Tiny route identity remain to be verified.
 
 The [query writer](session-selector/HANDOFF.md) reconstructed pooled grade costs on invented logits. The [development roster](session-selector/COMPARISONS.md) remains unbound. The [long Tiny dry run](w03-parity/HANDOFF.md) checks the comparator only.
 

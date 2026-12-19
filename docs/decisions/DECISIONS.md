@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-19
 
+- **Agent** - [Retain original loss and ranking evidence (D-1219-11)](DECISIONS-full.md#d-1219-11---retain-original-loss-and-ranking-evidence-agent). Preserve historical costs and prepare exact interval ranks and wide Tiny dispatch checks. CPU preparation only.
+
 - **Agent** - [Bind recall and execution evidence (D-1219-10)](DECISIONS-full.md#d-1219-10---bind-recall-and-execution-evidence-agent). Trace raw recall, restore original packed order and distinguish Tiny recurrence routes. CPU preparation only.
 
 - **Agent** - [Verify count and scorer implementations (D-1219-09)](DECISIONS-full.md#d-1219-09---verify-count-and-scorer-implementations-agent). Check deck count definitions, effective state formats and historical loss compatibility on CPU. Keep training and scoring gates unchanged.

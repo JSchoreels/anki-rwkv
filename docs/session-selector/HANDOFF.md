@@ -21,3 +21,21 @@ Run `.venv/Scripts/python.exe -B scripts/check_session_export.py`. The two inven
 Compare the pinned historical Instant loss expressions and pooled grade calculation with the scalar evidence writer. Use only isolated source expressions and invented FP32 logits, two unequal histories, masked rows, passing grades and clamp edges. Verify ordered identity, masks, label counts and sums. Distinguish exact equality from roundoff. Record the first difference including any difference in conditional cost. Stop immediately on a mask, denominator, nonfinite or other incompatible result. For diagnosis use an absolute bound of 0.000002 per label for ordinary values and 0.002 at the binary clamp edge. The latter allows observing how FP32 subtraction near one changes the logarithm. Never adopt those bounds as scorer parity or promotion gates.
 
 One detached CPU-heavy ticket under Factory Log, five-minute reservation and 275-second worker limit. One numerical thread. Check the pinned preprocessing revision and writer identity. No model import, real data, GPU or evaluation. No retries. Verify release with `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`, history, the private session-loss queue.log, source pins and passed.json or STOP. A passed collection can still report a numerical discrepancy.
+
+## Restore original query order (SESSION-UNPACK)
+
+Use three distinct invented histories of 1,031, 607 and 311 reviews and the pinned preprocessing revision. Split at 512, pack unequal chunks from different histories in changed order, and test the original one-based ordinals, label masks, benchmark intersections, review grades and padding. Give every eligible position an invented logit token tied to its source identity. Retain every original event in manifest order, with no prediction for updates, first reviews or padding. Compare the ordered writer output byte for byte with the independently assembled source manifest. Reject duplicate or missing queries, incorrect history or grade, update contamination and nonempty padding. Stop at an unaccounted identity. No score, model, real example or GPU.
+
+Reserve one detached CPU-heavy ticket for five minutes with a 275-second worker limit and one numerical thread. Check the source, writer, and runner hashes. Preserve all receipts and STOP. Never retry. Verify actual release with `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`, terminal history, private session-unpack queue.log and passed.json or failure record.
+
+### Grade cost outcome (SESSION-LOSS)
+
+Grade cost compatibility (002770-sessionloss) exited successfully after 2.6 seconds. Seven synthetic labels from two unequal histories included four passes, four benchmark matches and three clamp cases. Source identities and masks matched. On ordinary rows the largest absolute difference was 1.15 × 10⁻⁷. The first difference was four-grade cross-entropy on the first review.
+
+| Historical FP32 minus scalar, summed on all seven labels | Difference |
+| --- | ---: |
+| Four-grade cross-entropy | +0.000007302 |
+| Binary loss | −0.001357698 |
+| Conditional cost, four-grade minus binary | +0.001365000 |
+
+On the extreme Again example the FP32 upper clamp is 0.9999899864. The binary log term changed by −0.001357396, and four-grade rounding added 0.000001450. Together they changed that row’s conditional cost by +0.001358846. The difference is within the diagnostic bound, but exact equality failed. Keep the historical reductions and preserve their original totals before aggregation. No real predictions, uncertainty estimate or model comparison. Receipt SHA256 `2b7eab2b8535fc1df9596ad87fe6ae083c4f6177accba0eb7c56bb006b9764f1`. No rerun.
