@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T20:50:23+01:00",
- "updated": "2026-12-19 20:50",
- "material": "082594c225ac41f8",
+ "generated_at": "2026-12-19T20:52:08+01:00",
+ "updated": "2026-12-19 20:52",
+ "material": "a801c42da5e25a37",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -5064,7 +5064,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T19:40:18+00:00",
-    "ended_at": "2026-12-19T19:46:08+00:00"
+    "ended_at": "2026-12-19T19:46:08+00:00",
+    "outcome": "All 579 shared probes and 1,200 true updates matched. Real count drift remains unexplained."
    },
    {
     "id": "DUE-200",
@@ -5269,7 +5270,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-19T19:46:08+00:00",
-    "ended_at": "2026-12-19T19:50:04+00:00"
+    "ended_at": "2026-12-19T19:50:04+00:00",
+    "outcome": "Five synthetic checks passed. Ordinary deferred refresh can first change N+2, before-next refresh N+1. App timing unverified."
    }
   ],
   "reserve": {
@@ -6136,7 +6138,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "0:52",
+   "elapsed": "0:54",
    "progress": null,
    "eta": "~07:11"
   }
@@ -11520,6 +11522,24 @@
   }
  ],
  "results": [
+  {
+   "id": "CADENCE-PACK",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-19",
+   "ended_at": "2026-12-19T20:45:03+01:00",
+   "gpu_minutes": 0,
+   "name": "Refresh consistency (CADENCE-PACK)",
+   "eval": "579 shared probes and 1,200 updates across two synthetic layouts",
+   "takeaway": "Both refresh layouts preserved every shared probe and update. The earlier count discrepancy remains unexplained.",
+   "detail": {
+    "verdict": "No packing difference on the invented stream.",
+    "notes": [
+     "All four injected faults were detected. No model outputs were compared.",
+     "In five separate synthetic checks of build 126, an ordinary deferred refresh at N can first change choice N+2. Waiting before the next card can change N+1. Actual callback timing remains unverified."
+    ]
+   }
+  },
   {
    "id": "SESSION-SELECTOR",
    "track": "accuracy",
