@@ -1556,3 +1556,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (e9b8b76c and queue.log) · 6 pushed: ok (main even with origin, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, no timing overlap)
 - Receipt ee40b10e3d2302c5 matched. Two of six synthetic rows changed after an export-only change. Four comparisons were rejected and causal admission stayed closed.
+
+## 2026-12-19 22:42 Brussels — Metadata evidence and batched identities (002794-factory-meta-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, operator’s 22:39 scan found zero strays)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git and ledger claims released. No command ran under this ticket. Metadata evidence and batched identity preparation (c3ffe390) matched scope and passed whitespace checks.
+
+## 2026-12-19 22:44 Brussels — Batched entity codes (002795-sessionidbatch)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.3 s of 5 min) · 4 exit: ok (0)
+- 5 handoff: ok (committed plan and output paths in c3ffe390, ticket in queue.log) · 6 pushed: ok (main current, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy held and released)
+- Synthetic checks covered 24 comparisons and 68 columns, rejecting 23 faults. Receipt SHA256 matches 816f6774…8010b. No speed or model verdict.

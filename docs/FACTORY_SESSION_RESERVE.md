@@ -43,13 +43,12 @@ The Small control without session inputs (SM238-NONE, 002750-sm238) started auto
 
 The [December 19 review](decisions/DECISIONS-full.md#d-1219-20---check-prior-metadata-and-restored-identities-agent) keeps training unchanged. Each preparation uses invented inputs and zero GPU minutes.
 
-1. [Batched identities](session-selector/HANDOFF.md) (SESSION-ID-BATCH). Preserve independent card, note, deck and preset codes across different chunk boundaries.
-2. Paired idle scheduling report (SESSION-POOL). Distinguish rank, membership, resets and independent timers across a matched time series.
-3. Four-cell Small recall collector (SESSION-FACTORIAL). Check streamed evidence against the complete four-cell comparison.
-4. Prior metadata (SESSION-META-PREFIX). Trace uncertainty from earlier updates into later rows, including warm-up.
-5. Restored identities (SESSION-ID-RESTORE). Compare restoration, undo and branching to replay from a known prefix.
+1. Paired idle scheduling report (SESSION-POOL). Distinguish rank, membership, resets and independent timers across a matched time series.
+2. Four-cell Small recall collector (SESSION-FACTORIAL). Check streamed evidence against the complete four-cell comparison.
+3. Prior metadata (SESSION-META-PREFIX). Trace uncertainty from earlier updates into later rows, including warm-up.
+4. Restored identities (SESSION-ID-RESTORE). Compare restoration, undo and branching to replay from a known prefix.
 
-The [metadata trace](session-selector/HANDOFF.md) showed an export-only change can alter earlier inputs. Keep causal interpretation closed without evidence from the decision time.
+[Batched identities](session-selector/HANDOFF.md) matched the scalar reference on all 68 features. The [metadata trace](session-selector/HANDOFF.md) showed an export-only change can alter earlier inputs. Keep causal interpretation closed without evidence from the decision time.
 
 [Scalable paired discrimination](session-selector/HANDOFF.md) matched the ten billion constructed pairs. [Live cost consistency](session-selector/HANDOFF.md) stopped at an incorrect fixture assumption. Keep the failure closed without a retry. [Calibration by metadata](session-selector/COMPARISONS.md) showed why separate groups matter.
 
