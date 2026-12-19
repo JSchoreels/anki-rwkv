@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T23:21:06+01:00",
- "updated": "2026-12-19 23:21",
- "material": "fd0b615d5b62cb42",
+ "generated_at": "2026-12-19T23:27:54+01:00",
+ "updated": "2026-12-19 23:27",
+ "material": "1460ab055e86afc9",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3758,13 +3758,14 @@
     "effective": 64,
     "level": 17,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check separate prior, live and Curve values with identical synthetic keys, untimed queries, same-card undo and delayed writes. Determine when a third scorer needs a separate owner. Stop at a cross-read or missing routing evidence. No application execution.",
     "ref": "DUE-CACHE",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T22:19:35+00:00",
+    "ended_at": "2026-12-19T22:24:45+00:00",
     "milestone": "DUE-CACHE"
    },
    {
@@ -3822,13 +3823,13 @@
     "effective": 65,
     "level": 19,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Resolve candidate IDs across sibling minima, equal recall, deferred lower scores, exempt repeats and a competing new slot using build 126 source and invented cards. Require exact first choice and counts. Stop at ambiguous scope or ordering.",
     "ref": "DUE-PULLS",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T22:24:45+00:00",
     "milestone": "DUE-PULLS"
    }
   ],
@@ -7507,10 +7508,10 @@
     "members": [
      "DUE-CACHE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 64,
     "effective": 64,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "DUE-ASYNC",
      "DUE-POLICY"
@@ -7522,8 +7523,9 @@
     "deliverables": [
      "DUE-CACHE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T22:19:35+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T22:19:35+00:00",
+    "ended_at": "2026-12-19T22:24:45+00:00"
    },
    {
     "id": "W03-START",
@@ -7715,11 +7717,10 @@
     "members": [
      "DUE-PULLS"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 65,
     "effective": 65,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "DUE-CAPACITY",
      "DUE-GUARDS"
@@ -7731,7 +7732,8 @@
     "deliverables": [
      "DUE-PULLS"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T22:24:45+00:00"
    }
   ],
   "reserve": {
@@ -7746,9 +7748,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -8598,7 +8600,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "3:23",
+   "elapsed": "3:30",
    "progress": null,
    "eta": "~07:11"
   }
