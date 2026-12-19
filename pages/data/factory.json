@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T20:06:29+01:00",
- "updated": "2026-12-19 20:06",
- "material": "6699c99bf4c437e5",
+ "generated_at": "2026-12-19T20:13:06+01:00",
+ "updated": "2026-12-19 20:13",
+ "material": "74d4833bf21f7996",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2035,13 +2035,13 @@
     "effective": 9,
     "level": 8,
     "minutes": 40,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Prepare a device comparison on CPU for all 219 distinct tail patterns and native fallback. Bind both gradient precisions. No device or timing work.",
     "ref": "W02-PARITY",
-    "wait_for": "lane",
     "path_minutes": 40,
+    "assigned_at": "2026-12-19T19:09:33+00:00",
     "milestone": "W02-PARITY"
    },
    {
@@ -2182,13 +2182,14 @@
     "effective": 8,
     "level": 9,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Prepare matched CUDA test inputs on CPU for all 30 carried tail lengths. Bind padding, reset, skips, restored state, retained indices and gradient checks. Stop before device execution.",
     "ref": "W03-PARITY",
     "path_minutes": 45,
     "assigned_at": "2026-12-19T19:03:26+00:00",
+    "ended_at": "2026-12-19T19:09:33+00:00",
     "milestone": "W03-PARITY"
    },
    {
@@ -4396,11 +4397,10 @@
     "members": [
      "W02-PARITY"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 9,
     "effective": 9,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W05"
     ],
@@ -4411,7 +4411,8 @@
     "deliverables": [
      "W02-PARITY"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-19T19:09:33+00:00"
    },
    {
     "id": "SESSION-RANK",
@@ -4532,10 +4533,10 @@
     "members": [
      "W03-PARITY"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 8,
     "effective": 8,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W05-LONG"
     ],
@@ -4546,8 +4547,9 @@
     "deliverables": [
      "W03-PARITY"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T19:03:26+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T19:03:26+00:00",
+    "ended_at": "2026-12-19T19:09:33+00:00"
    }
   ],
   "reserve": {
@@ -4562,7 +4564,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -5414,7 +5416,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "0:08",
+   "elapsed": "0:15",
    "progress": null,
    "eta": "~07:11"
   }
