@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:04:34+01:00",
- "updated": "2026-12-20 08:04",
- "material": "f931fd16ce546883",
+ "generated_at": "2026-12-20T08:07:34+01:00",
+ "updated": "2026-12-20 08:07",
+ "material": "fafdedeef693ab67",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -2318,13 +2318,13 @@
     "effective": 179,
     "level": 4,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare uninterrupted updates with inserted queries across all four Small masks, both clocks and idle pools in a single synthetic driver. Reject changes to outputs, keys or stores.",
     "ref": "SMALL-DRIVER",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T07:07:22+00:00",
     "milestone": "SMALL-DRIVER"
    },
    {
@@ -3145,13 +3145,14 @@
     "effective": 178,
     "level": 6,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare query and update histories through both clocks and all four Tiny masks with invented inputs and a dummy model. No real weights or scores.",
     "ref": "TINY-F8-ADAPTER",
     "path_minutes": 30,
     "assigned_at": "2026-12-20T07:02:09+00:00",
+    "ended_at": "2026-12-20T07:07:22+00:00",
     "milestone": "TINY-F8-ADAPTER"
    },
    {
@@ -9646,11 +9647,10 @@
     "members": [
      "SMALL-DRIVER"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 179,
     "effective": 179,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-SCOPE",
      "SESSION-PREFIX",
@@ -9663,7 +9663,8 @@
     "deliverables": [
      "SMALL-DRIVER"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T07:07:22+00:00"
    },
    {
     "id": "TINY-GAP-MASK",
@@ -10858,10 +10859,10 @@
     "members": [
      "TINY-F8-ADAPTER"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 178,
     "effective": 178,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TINY-F8-ROUTE",
      "TINY-F8-SEAMS"
@@ -10873,8 +10874,9 @@
     "deliverables": [
      "TINY-F8-ADAPTER"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T07:02:09+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T07:02:09+00:00",
+    "ended_at": "2026-12-20T07:07:22+00:00"
    },
    {
     "id": "SESSION-REPORT",
@@ -14900,7 +14902,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15752,7 +15754,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:41",
+   "elapsed": "0:44",
    "progress": null,
    "eta": "~18:36"
   }
