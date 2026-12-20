@@ -3104,3 +3104,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (5b27f59b, 401,608 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
 - Single detached CPU ticket released its claim. Three pins matched. Rounding changed 44 bin assignments across 240 synthetic observations and one illustrative calibration comparison. No real model verdict.
+
+## 2026-12-20 19:33 Brussels — Tiny synthetic loss publication (003016-factory-lapse-loss)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (acc22d2b, preceding scan 401,608 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative Git and ledger claims released without a worker command.

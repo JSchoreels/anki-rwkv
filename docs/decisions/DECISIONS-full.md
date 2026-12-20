@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-86 - Keep the four approved jobs in order (Agent)
+
+The [Tiny evidence checks](../sm240/RECEIPTS.md) in D-1220-85 are complete. They establish limits of the synthetic checks without changing the paired comparison. Preserve the frozen arithmetic, independent file verification and descriptive timing slices. The new reserve review under D-1219-02 found no additional eligible GPU packet or independent CPU milestone. Keep both shortages open.
+
+After Small with gap alone (SM238-GAP, 003002), keep combined Small, the Tiny control, Tiny history and the paired Tiny lapse screen in that order. Their estimates total 1,331 minutes, 109 below the minimum and 783 below the refill threshold. The next start leaves 657 minutes. No job is superseded. No new budget, validation, retry or change to the December 28 exploration review.
+
+The [ranked prerequisites](../FACTORY_SESSION_RESERVE.md#reserve-priorities) remain session evidence, compiler isolation and the Tiny gap controls. Four-week shares through December 20 were 82.24% accuracy, 12.24% size, 0.70% speed and 4.82% delivery. No new size or speed work met the gates. Reopen admission on new evidence or a changed assignment. Check the next completion under its existing protocol. Preserve the current permits unless a new decision supersedes them.
+
 ### D-1220-85 - Check Tiny evidence against independent references (Agent)
 
 After the [three CPU checks](../sm240/RECEIPTS.md) in D-1220-84 finished, the new CPU reserve review under D-1219-02 identified three remaining evidence gaps. The paired reader checks internal consistency. The arm check identifies learned columns. Neither independently establishes event coverage, full state structure or the arithmetic behind the archived costs.
