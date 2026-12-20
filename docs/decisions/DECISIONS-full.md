@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-80 - Hold both Tiny compiler checks (Agent)
+
+[Tiny recurrence instruction order](../w03-parity/HANDOFF.md#tiny-recurrence-instruction-order-w03-codegen) stopped after the first compilation and disassembly when a CUDA driver module appeared. No explicit context or kernel launch was requested. The load point and implicit activity are unknown. Preserve the stop and exclude partial outputs. [Tiny normalization](../w02-parity/HANDOFF.md#tiny-normalization-instruction-order-w02-codegen) shares that route and lacks independently authenticated matching builds. Hold both. No retry, agreement or speed claim.
+
+[Starting checkpoint exposure](../session-selector/COMPARISONS.md#starting-checkpoint-exposure-session-start-lineage) traces both starts to Small epoch 35 without sufficient independent exposure manifests. [Fused factor cutoff semantics](../session-selector/COMPARISONS.md#fused-factor-cutoff-semantics-session-factor-route) isolates a rounding difference even at fixed eigenvalues. Neither establishes evaluation eligibility or compiled parity.
+
+The fresh review under D-1219-02 prioritizes three source decisions. Public event identity across exports (SESSION-INDEX-PROVENANCE, 45 CPU minutes) requires producer evidence linking source indices and card identity across sorting, relearning and deletion. Native queue score routing (DUE-SCORE-ROUTE, 60 CPU minutes) compares reviewer, browser, partial and fallback paths in build 126 for 1, 127, 128 and 129 candidates by platform. Offline compiler isolation (W03-ISOLATION, 45 CPU minutes) traces dependencies up to the first unresolved dynamic load. Stop at missing evidence. No compiler invocation, device work, model access, private data, scoring or application changes.
+
+Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery. No automatic permit is superseded. The four remaining arms cover 1,940 minutes, 174 below warning. After Small gap (SM238-GAP), 1,266 minutes would remain, 174 below the floor. Keep the shortage open. Require independent controls, tested enforcement, feasible evaluation and separate ranked budget before any addition. Preserve grade stops and the December 28 exploration review.
+
 ### D-1220-79 - Trace the fused cutoff decision (Agent)
 
 The [cutoff sensitivity check](../session-selector/HANDOFF.md#low-rank-cutoff-sensitivity-session-factor-cutoff) found 17 retained-rank disagreements among 401 synthetic CPU cases near the same cutoff. At the first disagreement FP32 kept two directions while FP64 and the analytical reference kept one. Do not assume parity or infer prevalence on real examples.

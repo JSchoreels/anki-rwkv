@@ -95,12 +95,14 @@ The [masked export check](session-selector/HANDOFF.md#masked-export-provenance-s
 
 The [cutoff check](session-selector/HANDOFF.md#low-rank-cutoff-sensitivity-session-factor-cutoff) found different retained ranks at 17 of 401 synthetic CPU points near the same cutoff. The frequency and impact on real histories remain unknown.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-79---trace-the-fused-cutoff-decision-agent) cost zero GPU minutes.
+The [compiler checks](decisions/DECISIONS-full.md#d-1220-80---hold-both-tiny-compiler-checks-agent) are on hold. Tiny recurrence stopped when a driver module appeared. Tiny normalization shares that route. No speed or agreement result. [Both starts](session-selector/COMPARISONS.md#starting-checkpoint-exposure-session-start-lineage) share Small epoch 35 and lack independent exposure records. Cutoff rounding can change rank before quantization.
 
-1. Tiny recurrence instruction order (W03-CODEGEN) checks arithmetic dependencies from offline compiler output.
-2. Tiny normalization instruction order (W02-CODEGEN) compares the native and candidate 64-channel gradients offline.
-3. Starting checkpoint exposure (SESSION-START-LINEAGE) documents training, teacher and evaluation history for both starting checkpoints and identifies the missing evidence.
-4. Fused factor cutoff semantics (SESSION-FACTOR-ROUTE) traces how the CPU, fused and native paths decide which directions to retain.
+The [public export specifications](session-selector/COMPARISONS.md#public-event-identity-across-exports-session-index-provenance) do not provide the common pre-filter identity and card map needed to resolve 3,724 ambiguous signatures.
+
+The remaining source reviews cost zero GPU minutes.
+
+1. Trace how reviewer and browser dispatch scores around 128 candidates.
+2. Identify which compiler dependencies prevent a verified driver-free check.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

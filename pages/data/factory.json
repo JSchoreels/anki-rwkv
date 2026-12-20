@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T09:22:36+01:00",
- "updated": "2026-12-20 09:22",
- "material": "ce2c67f354e29816",
+ "generated_at": "2026-12-20T09:27:09+01:00",
+ "updated": "2026-12-20 09:27",
+ "material": "4f36f97be3b02abe",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -3100,13 +3100,14 @@
     "effective": 195,
     "level": 6,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine what rank decisions transfer from the CPU check to the fused and native paths. Trace threshold types and reductions on pinned sources and analytical boundary cases. No compilation or device use.",
     "ref": "SESSION-FACTOR-ROUTE",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T08:21:35+00:00",
+    "ended_at": "2026-12-20T08:25:24+00:00",
     "milestone": "SESSION-FACTOR-ROUTE"
    },
    {
@@ -5893,6 +5894,26 @@
     "milestone": "W03-ARITHMETIC"
    },
    {
+    "id": "W03-ISOLATION",
+    "title": "Offline compiler isolation",
+    "lane": "CPU",
+    "needs": [
+     "W03-ABI"
+    ],
+    "priority": 198,
+    "effective": 198,
+    "level": 15,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace the failed worker imports and compiler dependency boundaries from source and existing metadata. Decide whether driver-free isolation is supportable. No loading, compilation, execution or retry. Stop at unresolved dynamic dependencies.",
+    "ref": "W03-ISOLATION",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "W03-ISOLATION"
+   },
+   {
     "id": "DUE-GUARDS",
     "title": "Learning guard exceptions",
     "lane": "CPU",
@@ -5956,6 +5977,27 @@
     "assigned_at": "2026-12-20T07:34:22+00:00",
     "ended_at": "2026-12-20T07:35:39+00:00",
     "milestone": "SESSION-SPLIT-MAP"
+   },
+   {
+    "id": "SESSION-INDEX-PROVENANCE",
+    "title": "Public event identity across exports",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-PACKET"
+    ],
+    "priority": 196,
+    "effective": 196,
+    "level": 15,
+    "minutes": 45,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Check the two public producer specifications for a common source index and authenticated card mapping across sorting, relearning and deletion. Stop at missing producer evidence. No data access.",
+    "ref": "SESSION-INDEX-PROVENANCE",
+    "path_minutes": 45,
+    "assigned_at": "2026-12-20T08:25:24+00:00",
+    "ended_at": "2026-12-20T08:26:51+00:00",
+    "milestone": "SESSION-INDEX-PROVENANCE"
    },
    {
     "id": "SESSION-MASK-INVARIANT",
@@ -6801,6 +6843,26 @@
     "assigned_at": "2026-12-20T01:18:27+00:00",
     "ended_at": "2026-12-20T01:23:23+00:00",
     "milestone": "DUE-ROSTER"
+   },
+   {
+    "id": "DUE-SCORE-ROUTE",
+    "title": "Native queue score routing",
+    "lane": "CPU",
+    "needs": [
+     "DUE-CONTRACT"
+    ],
+    "priority": 197,
+    "effective": 197,
+    "level": 21,
+    "minutes": 60,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Trace the build 126 reviewer, browser, partial refresh and fallback arithmetic paths at 1, 127, 128 and 129 candidates. Separate platform and test branches. Stop at unresolved dispatch. Source only.",
+    "ref": "DUE-SCORE-ROUTE",
+    "path_minutes": 60,
+    "assigned_at": "2026-12-20T08:26:51+00:00",
+    "milestone": "DUE-SCORE-ROUTE"
    },
    {
     "id": "SESSION-MASK-DERIVE",
@@ -11081,10 +11143,10 @@
     "members": [
      "SESSION-FACTOR-ROUTE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 195,
     "effective": 195,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-FACTOR-CUTOFF"
     ],
@@ -11095,8 +11157,10 @@
     "deliverables": [
      "SESSION-FACTOR-ROUTE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T08:21:35+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T08:21:35+00:00",
+    "ended_at": "2026-12-20T08:25:24+00:00",
+    "outcome": "The rounded cutoff alone can change retained rank. Fused compiler behavior and real frequency remain unknown."
    },
    {
     "id": "TINY-GAP-PREFLIGHT",
@@ -13679,7 +13743,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T08:17:26+00:00",
-    "ended_at": "2026-12-20T08:19:09+00:00"
+    "ended_at": "2026-12-20T08:19:09+00:00",
+    "outcome": "Held before compilation. Shared compiler route and no independently authenticated matching images."
    },
    {
     "id": "SESSION-MASK-BIND",
@@ -14085,6 +14150,37 @@
     "outcome": "Both paths reduce over width 16. The generic expressions leave contraction choices to the compiler. Device equality remains unverified."
    },
    {
+    "id": "W03-ISOLATION",
+    "title": "Offline compiler isolation",
+    "action": "Trace the failed worker imports and compiler dependency boundaries from source and existing metadata. Decide whether driver-free isolation is supportable. No loading, compilation, execution or retry. Stop at unresolved dynamic dependencies.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W03-ISOLATION"
+    ],
+    "state": "waiting",
+    "priority": 198,
+    "effective": 198,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W03-ABI"
+    ],
+    "level": 11,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W03-ISOLATION",
+    "deliverables": [
+     "W03-ISOLATION"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-SCORE-REPORT",
     "title": "Verify matched reports from scoring files",
     "action": "Deliver one synthetic adapter from verified scoring files to paired reports for primary Small and Tiny roles. Compare both format policies separately against independent loss, AUC, calibration and interval references. Reject post-verification replacement, size or clock swaps and changed masks. Discard partial reports. Stop on mismatch, missed control, source drift, equivalent evidence or real data requirement. No scoring admission or format selection.",
@@ -14347,6 +14443,40 @@
     "outcome": "All 55,296 synthetic refreshes matched full rebuilds. Three cards stayed eligible but the first changed from 42 to 17. Reusing old scores by position would choose 65. No desktop parity claim."
    },
    {
+    "id": "DUE-SCORE-ROUTE",
+    "title": "Native queue score routing",
+    "action": "Trace the build 126 reviewer, browser, partial refresh and fallback arithmetic paths at 1, 127, 128 and 129 candidates. Separate platform and test branches. Stop at unresolved dispatch. Source only.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Big"
+    ],
+    "models": [
+     "Matched six-bit Small (SM231)",
+     "Causal Small (SM232)",
+     "Session-aware Big (SM188)"
+    ],
+    "members": [
+     "DUE-SCORE-ROUTE"
+    ],
+    "state": "claimed",
+    "priority": 197,
+    "effective": 197,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "DUE-CONTRACT"
+    ],
+    "level": 12,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-SCORE-ROUTE",
+    "deliverables": [
+     "DUE-SCORE-ROUTE"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-20T08:26:51+00:00"
+   },
+   {
     "id": "W03-CODEGEN",
     "title": "Tiny recurrence instruction order",
     "action": "Determine whether emitted forward, recomputation and gradient instructions preserve the intended dependencies using the offline compiler only. No device or timing.",
@@ -14377,7 +14507,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T08:10:37+00:00",
-    "ended_at": "2026-12-20T08:17:26+00:00"
+    "ended_at": "2026-12-20T08:17:26+00:00",
+    "outcome": "Stopped when a driver module appeared. Partial output excluded. No timing or parity result."
    },
    {
     "id": "SESSION-POWER",
@@ -15235,6 +15366,41 @@
     "outcome": "The historical split assigns all 10,000 histories to training, validation or final test. No independent development cohort is established."
    },
    {
+    "id": "SESSION-INDEX-PROVENANCE",
+    "title": "Public event identity across exports",
+    "action": "Check the two public producer specifications for a common source index and authenticated card mapping across sorting, relearning and deletion. Stop at missing producer evidence. No data access.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-INDEX-PROVENANCE"
+    ],
+    "state": "done",
+    "priority": 196,
+    "effective": 196,
+    "reason": "",
+    "needs": [
+     "SESSION-PACKET"
+    ],
+    "level": 15,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-INDEX-PROVENANCE",
+    "deliverables": [
+     "SESSION-INDEX-PROVENANCE"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-20T08:25:24+00:00",
+    "ended_at": "2026-12-20T08:26:51+00:00",
+    "outcome": "No authenticated common pre-filter index and card map in the two specifications. Keep 3,724 ambiguous cards unresolved."
+   },
+   {
     "id": "SESSION-CAL-MARGIN",
     "title": "Calibration around due thresholds",
     "action": "Compare signed residuals above and below fixed control thresholds in invented data. Reconcile pooled bias, cancellation and bin migration between arms. Keep clocks separate. No tolerance selection.",
@@ -15376,7 +15542,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T08:19:09+00:00",
-    "ended_at": "2026-12-20T08:21:35+00:00"
+    "ended_at": "2026-12-20T08:21:35+00:00",
+    "outcome": "Both starts inherit Small epoch 35. Missing exposure manifests and the independent Tiny recovery digest preclude a clean split claim."
    },
    {
     "id": "SESSION-W8-LOAD",
@@ -15641,7 +15808,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 0,
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16493,7 +16660,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "2:00",
+   "elapsed": "2:04",
    "progress": null,
    "eta": "~18:36"
   }
@@ -21947,6 +22114,91 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-INDEX-PROVENANCE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T09:26:48+01:00",
+   "gpu_minutes": 0,
+   "name": "Public event identity across exports (SESSION-INDEX-PROVENANCE)",
+   "eval": "Two pinned public specifications",
+   "takeaway": "The timestamped export can reorder adjacent reviews. Neither specification binds a common pre-filter event key and card map.",
+   "detail": {
+    "verdict": "Keep 3,724 ambiguous card matches unresolved pending producer evidence.",
+    "notes": [
+     "No prediction or timed device comparison."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-FACTOR-ROUTE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T09:25:17+01:00",
+   "gpu_minutes": 0,
+   "name": "Fused factor cutoff semantics (SESSION-FACTOR-ROUTE)",
+   "eval": "Pinned source and three scalar cases",
+   "takeaway": "Rounding the threshold alone can switch a direction from dropped to retained for identical eigenvalues.",
+   "detail": {
+    "verdict": "Keep fused and native parity unresolved. Actual instructions and real frequency are unknown.",
+    "notes": [
+     "No prediction or timed device comparison."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-START-LINEAGE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T09:21:17+01:00",
+   "gpu_minutes": 0,
+   "name": "Starting checkpoint exposure (SESSION-START-LINEAGE)",
+   "eval": "Historical source records",
+   "takeaway": "Small and Tiny share Small epoch 35. Tiny also passed through two cuts and recovery.",
+   "detail": {
+    "verdict": "Parent and teacher manifests and an independent Tiny recovery digest are missing. No clean split established.",
+    "notes": [
+     "No prediction or timed device comparison."
+    ]
+   }
+  },
+  {
+   "id": "W02-CODEGEN",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T09:19:00+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny normalization instruction order (W02-CODEGEN)",
+   "eval": "Source and cache metadata",
+   "takeaway": "Held before compilation. Two cached images had matching symbols without a verified source and options binding.",
+   "detail": {
+    "verdict": "Require matching authenticated builds or a verified driver-free route. No comparison.",
+    "notes": [
+     "No prediction or timed device comparison."
+    ]
+   }
+  },
+  {
+   "id": "W03-CODEGEN",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T09:16:12+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny recurrence instruction order (W03-CODEGEN)",
+   "eval": "Offline isolation check failed",
+   "takeaway": "Stopped when a CUDA driver module appeared after the first compile and disassembly. The load point is unknown.",
+   "detail": {
+    "verdict": "Exclude partial output and preserve the stop. No timing, retry or parity result.",
+    "notes": [
+     "No prediction or timed device comparison."
     ]
    }
   },

@@ -2957,3 +2957,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,538 ignored files, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified committed runbook, wrapper, loader, checker and receipt 03ed5faf. Both controls passed. Rank diverged in 17 synthetic cases.
+
+## 2026-12-20 09:10 Brussels — Tiny recurrence preparation (002994-factory-w03-codegen)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (origin/main includes d6402d19, preceding scan 401,538 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Both claims cleared. Cutoff rank differences and offline recurrence protocol published.
+
+## 2026-12-20 09:16 Brussels — Tiny recurrence instruction order (002995-w03codegen)
+- verdict: clean flow, failed isolation check
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.4 seconds of five minutes) · 4 exit: explained (1)
+- 5 handoff: ok · 6 pushed: ok (401,543 ignored files, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- A driver module was present after generic forward compilation and disassembly, absent at entry. The precise load point and implicit activity are unknown. No explicit context or kernel launch requested. Preserve STOP and exclude partial outputs. No retry.
