@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-85 - Check Tiny evidence against independent references (Agent)
+
+After the [three CPU checks](../sm240/RECEIPTS.md) in D-1220-84 finished, the new CPU reserve review under D-1219-02 identified three remaining evidence gaps. The paired reader checks internal consistency. The arm check identifies learned columns. Neither independently establishes event coverage, full state structure or the arithmetic behind the archived costs.
+
+1. Reconstruct the outcome digest, warm-up, repeats and slice counts from an invented prefix (45 CPU minutes). Distinguish count mismatches from substitutions that leave totals unchanged.
+2. Use the independent Tiny inventory with the expanded 105-column projection to reject incomplete or malformed invented checkpoints (30 CPU minutes). Preserve the earlier arm assignment check.
+3. Compare the pinned costs with an independent reference at probability clamps and calibration bin boundaries on invented logits (30 CPU minutes). Keep the original decision thresholds.
+
+Each costs zero GPU minutes. Stop on discrepancies. No real data access, new scoring, training changes or new release permission. Preserve the existing packet and all four unstarted jobs. Actual readout still requires successful execution and independent evidence. Hold unstarted CPU tasks to reverse this decision. Four-week GPU shares through December 20 were 82.24% accuracy, 12.24% size, 0.70% speed and 4.82% delivery. D-1220-81 evidence gates and the December 28 exploration review remain in force. With the first task claimed, two are available. The approved GPU reserve remains 109 minutes below the floor.
+
 ### D-1220-84 - Verify the Small history mask and Tiny evidence (Agent)
 
 Small with position and recent lapses (SM238-HISTORY, 002956) matched the control's order and completed 44,012 updates in 693.0 of 840 GPU minutes. [Small with gap alone](../FACTORY_SESSION_RESERVE.md#operator-handoff) (SM238-GAP, 003002) started once at 18:55 Brussels. Both starts used the existing permits. No accuracy estimate is available.

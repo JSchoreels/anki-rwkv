@@ -98,3 +98,28 @@ significant, the accepted masks were 0 for baseline, 7 for card history,
 passed among 24 permutations. All 14 additional faults were rejected.
 This verifies classification on invented arrays only. Keep both independent
 checks for the eventual paired readout. Do not repeat the synthetic run.
+
+## Tiny lapse outcome and slice coverage (SM240-COVERAGE)
+
+Under [the CPU refill decision](../decisions/DECISIONS-full.md#d-1220-85---check-tiny-evidence-against-independent-references-agent),
+use the [independent coverage check](../../scripts/check_sm240_coverage.py)
+on one invented 16,384-review history. Reconstruct the ordered digest from
+all repeat events and grades. Use the review index for the 1,000-review
+warm-up. Reconstruct prior failures, note flags, sibling evidence and
+strict clock eligibility before each update. Include a capped duration,
+overlap, two unknown notes, same-day retries and the eighth lapse.
+The fixture has 18 repeat labels and eight primary events. Require exact
+membership for all five synthetic slices and rejection of 16 faulty
+records or prefixes. Separately test whether moving strict eligibility
+between two failed reviews leaves the reported counts unchanged. Counts
+do not authenticate individual membership.
+
+Use the CPU procedure above with the dedicated wrapper
+`artifacts/factory-page/codex/sm240-coverage/fixtures.py` (SHA256
+`1535c522a6b05392b0d293cf3da84ef26b8fc3ae9159acc01e98d03b43a8420c`)
+and LF-normalized checker SHA256
+`745d69b3738c20503369240880ed9ea347b06f3e98d0e85020318ca226f5f226`.
+Reserve five minutes, one CPU thread, 275-second worker limit. Verify
+the terminal ticket, release, adjacent `queue.log` and `passed.json`
+or STOP. Preserve discrepancies and stop without retry. No real source
+records, weights, scoring, packet edits or GPU use.

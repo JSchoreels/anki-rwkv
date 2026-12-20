@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Check Tiny evidence against independent references (D-1220-85)](DECISIONS-full.md#d-1220-85---check-tiny-evidence-against-independent-references-agent). Use invented records, states and logits to test event coverage, checkpoint structure and loss arithmetic. No GPU allocation.
 - **Agent** - [Verify the Small history mask and Tiny evidence (D-1220-84)](DECISIONS-full.md#d-1220-84---verify-the-small-history-mask-and-tiny-evidence-agent). Small history completed both passes. Check the trained columns and prepare two independent Tiny validators on CPU. The GPU reserve is 109 minutes short.
 - **Agent** - [Admit the paired Tiny screen (D-1220-83)](DECISIONS-full.md#d-1220-83---admit-the-paired-tiny-screen-agent). One automatic job after the four remaining session arms. Estimate 65 GPU minutes, 120 maximum. Public training histories only.
 - **You** - [Benchmark lapse memory on Tiny first (D-1220-82)](DECISIONS-full.md#d-1220-82---benchmark-lapse-memory-on-tiny-first-you). Compare four past-only variants on matched public inputs after the existing session studies. Require CPU evidence and a bounded protocol before dispatch.
