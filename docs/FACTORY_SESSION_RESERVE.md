@@ -77,11 +77,12 @@ The [preflight](#tiny-candidate-preflight-tiny-gap-preflight) verified both conf
 
 The [next priorities](decisions/DECISIONS-full.md#d-1220-69---bind-tiny-controls-to-independent-evidence-agent) cost zero GPU minutes.
 
-1. Tiny scoring adapter (TINY-F8-ADAPTER) compares inserted queries against uninterrupted updates with a dummy model.
-2. Small scheduling driver (SMALL-DRIVER) connects all four masks and both clocks in a synthetic replay.
-3. Development benchmark admission packet (SESSION-PACKET) specifies the evidence needed for a separate scoring decision.
-4. Tiny control evidence integration (TINY-GAP-ANCHORS) connects both pass records to independent control identities.
-5. Tiny training decision package (TINY-GAP-DECISION) documents exactly when the pair must remain on hold.
+The [Tiny scoring adapter](session-selector/HANDOFF.md#tiny-scoring-adapter-tiny-f8-adapter) matched the no-probe sequence at all 272 writes. The dummy predictor varied only the gap between clocks.
+
+1. Small scheduling driver (SMALL-DRIVER) connects all four masks and both clocks in a synthetic replay.
+2. Development benchmark admission packet (SESSION-PACKET) specifies the evidence needed for a separate scoring decision.
+3. Tiny control evidence integration (TINY-GAP-ANCHORS) connects both pass records to independent control identities.
+4. Tiny training decision package (TINY-GAP-DECISION) documents exactly when the pair must remain on hold.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

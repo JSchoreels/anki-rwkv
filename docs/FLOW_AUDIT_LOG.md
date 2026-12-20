@@ -2789,3 +2789,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 6 pushed: ok (401,455 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Added the ticket, runbook, log and output to the session selector handoff. Verified seven source pins and receipt e8af30bd. No rerun.
+
+## 2026-12-20 08:01 Brussels — Tiny adapter administration (002970-factory-tiny-adapter)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, preceding scan 401,455 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Both claims cleared. Tiny guard publication (4e525dd2) verified.
+
+## 2026-12-20 08:06 Brussels — Tiny scoring adapter (002971-tinyf8adapter)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (2.9 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,465 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified wrapper, three sources, historical codec and receipt ef77023d. Four dummy arms, 272 writes, 272 probes and 24 rejected faults.
