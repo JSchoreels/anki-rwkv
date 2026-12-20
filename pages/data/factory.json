@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T07:12:53+01:00",
- "updated": "2026-12-20 07:12",
- "material": "ffdea8be9d02a490",
+ "generated_at": "2026-12-20T07:14:09+01:00",
+ "updated": "2026-12-20 07:14",
+ "material": "079f483d7b5449e7",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1948,13 +1948,13 @@
     "effective": 162,
     "level": 3,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine whether two Tiny gap contrasts can use the existing controls. Check masks, protocol, cost and scoring prerequisites before any training decision.",
     "ref": "TINY-GAP-PLAN",
-    "wait_for": "lane",
     "path_minutes": 20,
+    "assigned_at": "2026-12-20T06:14:01+00:00",
     "milestone": "TINY-GAP-PLAN"
    },
    {
@@ -4903,13 +4903,14 @@
     "effective": 161,
     "level": 13,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace 32 residue chains and tree reduction. Construct cancellation examples distinguishing operation order and early rounding. No kernel compilation or parity claim.",
     "ref": "W02-ARITHMETIC",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T06:08:45+00:00",
+    "ended_at": "2026-12-20T06:14:01+00:00",
     "milestone": "W02-ARITHMETIC"
    },
    {
@@ -8677,11 +8678,10 @@
     "members": [
      "TINY-GAP-PLAN"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 162,
     "effective": 162,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-REFILL"
     ],
@@ -8692,7 +8692,8 @@
     "deliverables": [
      "TINY-GAP-PLAN"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T06:14:01+00:00"
    },
    {
     "id": "SESSION-ENDPOINTS",
@@ -11813,10 +11814,10 @@
     "members": [
      "W02-ARITHMETIC"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 161,
     "effective": 161,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W02-ABI",
      "W02-ROUTE",
@@ -11829,8 +11830,9 @@
     "deliverables": [
      "W02-ARITHMETIC"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T06:08:45+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:08:45+00:00",
+    "ended_at": "2026-12-20T06:14:01+00:00"
    },
    {
     "id": "SESSION-COVERAGE",
@@ -13946,7 +13948,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": false,
    "watchdog": "active"
@@ -14798,7 +14800,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "11:15",
+   "elapsed": "11:16",
    "progress": null,
    "eta": ""
   }
