@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:26:31+01:00",
- "updated": "2026-12-20 01:26",
- "material": "6672cb74e8d2ee48",
+ "generated_at": "2026-12-20T01:31:48+01:00",
+ "updated": "2026-12-20 01:31",
+ "material": "c3d54a483d1ab46f",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1356,13 +1356,13 @@
     "effective": 97,
     "level": 2,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare full snapshots with bases and patches at identical recovery points in invented rolling histories. Measure retained and peak replacement bytes and replay depth. Verify exact recovery after pruning and reject missing or corrupt dependencies. Stop on recovery failure, equivalent evidence or native format change. No device or app edits.",
     "ref": "T24-RETENTION",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T00:29:48+00:00",
     "milestone": "T24-RETENTION"
    },
    {
@@ -3221,8 +3221,8 @@
      "SESSION-RANK-STREAM",
      "SESSION-STRATA"
     ],
-    "priority": 99,
-    "effective": 99,
+    "priority": 100,
+    "effective": 100,
     "level": 8,
     "minutes": 60,
     "state": "waiting",
@@ -3647,8 +3647,8 @@
      "SESSION-META-ADMIT",
      "SESSION-ID-BATCH"
     ],
-    "priority": 98,
-    "effective": 98,
+    "priority": 99,
+    "effective": 99,
     "level": 10,
     "minutes": 60,
     "state": "waiting",
@@ -3800,13 +3800,14 @@
     "effective": 96,
     "level": 12,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace fresh and carried paths in pinned source with invented CPU or meta tensors. Compare required strides, conversions, copies and scratch bytes for normalization and recurrence, including padded views, the 128/129 switch and a partial final tile. Stop on unsupported layout, unclear ownership or device dependence. No timing or device parity claim.",
     "ref": "W05-LAYOUT",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T00:21:04+00:00",
+    "ended_at": "2026-12-20T00:29:48+00:00",
     "milestone": "W05-LAYOUT"
    },
    {
@@ -3893,6 +3894,28 @@
     "assigned_at": "2026-12-19T21:04:13+00:00",
     "ended_at": "2026-12-19T21:07:42+00:00",
     "milestone": "W05-BUDGET"
+   },
+   {
+    "id": "W03-STREAM",
+    "title": "Compare four Tiny heads within the capture limit",
+    "lane": "CPU",
+    "needs": [
+     "W05-LAYOUT",
+     "W03-HARNESS",
+     "W03-START"
+    ],
+    "priority": 98,
+    "effective": 98,
+    "level": 13,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Stream all ten invented fields for four distinct heads in canonical order under the 128 MiB paired storage limit. Compare with full small digests. Reject swapped heads, missing or repeated blocks, seam faults and oversized backing storage. Stop on missed faults, equivalent evidence, overrun or device dependence. No actual kernels or timing.",
+    "ref": "W03-STREAM",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "W03-STREAM"
    },
    {
     "id": "DUE-SMALL",
@@ -6093,11 +6116,10 @@
     "members": [
      "T24-RETENTION"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 97,
     "effective": 97,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "T24-SNAPSHOT-REPLAY",
      "T24-RESTORE"
@@ -6109,7 +6131,8 @@
     "deliverables": [
      "T24-RETENTION"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T00:29:48+00:00"
    },
    {
     "id": "LIVE-GRADE-SOURCE",
@@ -8793,10 +8816,10 @@
     "members": [
      "W05-LAYOUT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 96,
     "effective": 96,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W02-ROUTE",
      "W03-ROUTE"
@@ -8808,8 +8831,10 @@
     "deliverables": [
      "W05-LAYOUT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T00:21:04+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T00:21:04+00:00",
+    "ended_at": "2026-12-20T00:29:48+00:00",
+    "outcome": "Six synthetic cases passed. At 65,516 rows checkpoints use 8 MiB and a padded FP32 gradient could cost almost 16 MiB per copy. No device or timing measurement."
    },
    {
     "id": "SESSION-REPORT-STREAM",
@@ -8828,8 +8853,8 @@
      "SESSION-REPORT-STREAM"
     ],
     "state": "waiting",
-    "priority": 99,
-    "effective": 99,
+    "priority": 100,
+    "effective": 100,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -9239,6 +9264,39 @@
     "outcome": "Earlier iteration limits and the closed selector comparison establish no applicable remaining Tiny device budget. Preserve the CPU preparations."
    },
    {
+    "id": "W03-STREAM",
+    "title": "Compare four Tiny heads within the capture limit",
+    "action": "Stream all ten invented fields for four distinct heads in canonical order under the 128 MiB paired storage limit. Compare with full small digests. Reject swapped heads, missing or repeated blocks, seam faults and oversized backing storage. Stop on missed faults, equivalent evidence, overrun or device dependence. No actual kernels or timing.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W03-STREAM"
+    ],
+    "state": "waiting",
+    "priority": 98,
+    "effective": 98,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W05-LAYOUT",
+     "W03-HARNESS",
+     "W03-START"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W03-STREAM",
+    "deliverables": [
+     "W03-STREAM"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-META-EXACT",
     "title": "Preserve exact metadata through both joins",
     "action": "Compare nullable integer joins against an independent synthetic integer oracle. Require exact note, deck and preset groups, flags and order. Reject float input, overflow and unintended collisions. Keep intentional missing deck and preset sharing. No trainer edits.",
@@ -9432,8 +9490,8 @@
      "SESSION-META-PIPE"
     ],
     "state": "waiting",
-    "priority": 98,
-    "effective": 98,
+    "priority": 99,
+    "effective": 99,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -10425,7 +10483,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:29",
+   "elapsed": "5:34",
    "progress": null,
    "eta": "~07:11"
   }
