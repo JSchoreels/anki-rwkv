@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T09:27:09+01:00",
- "updated": "2026-12-20 09:27",
- "material": "4f36f97be3b02abe",
+ "generated_at": "2026-12-20T09:30:43+01:00",
+ "updated": "2026-12-20 09:30",
+ "material": "5142875e58153178",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -5904,13 +5904,14 @@
     "effective": 198,
     "level": 15,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace the failed worker imports and compiler dependency boundaries from source and existing metadata. Decide whether driver-free isolation is supportable. No loading, compilation, execution or retry. Stop at unresolved dynamic dependencies.",
     "ref": "W03-ISOLATION",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T08:29:37+00:00",
+    "ended_at": "2026-12-20T08:30:02+00:00",
     "milestone": "W03-ISOLATION"
    },
    {
@@ -6855,13 +6856,14 @@
     "effective": 197,
     "level": 21,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace the build 126 reviewer, browser, partial refresh and fallback arithmetic paths at 1, 127, 128 and 129 candidates. Separate platform and test branches. Stop at unresolved dispatch. Source only.",
     "ref": "DUE-SCORE-ROUTE",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T08:26:51+00:00",
+    "ended_at": "2026-12-20T08:29:37+00:00",
     "milestone": "DUE-SCORE-ROUTE"
    },
    {
@@ -6938,7 +6940,8 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
   "reviews": [],
   "milestones": [
@@ -14163,11 +14166,10 @@
     "members": [
      "W03-ISOLATION"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 198,
     "effective": 198,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "W03-ABI"
     ],
@@ -14178,7 +14180,10 @@
     "deliverables": [
      "W03-ISOLATION"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T08:29:37+00:00",
+    "ended_at": "2026-12-20T08:30:02+00:00",
+    "outcome": "Module checks cannot exclude loading during compilation. Hold the route pending independent isolation or authenticated matching builds."
    },
    {
     "id": "SESSION-SCORE-REPORT",
@@ -14459,10 +14464,10 @@
     "members": [
      "DUE-SCORE-ROUTE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 197,
     "effective": 197,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "DUE-CONTRACT"
     ],
@@ -14473,8 +14478,10 @@
     "deliverables": [
      "DUE-SCORE-ROUTE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T08:26:51+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T08:26:51+00:00",
+    "ended_at": "2026-12-20T08:29:37+00:00",
+    "outcome": "129 misses use 128 plus one batch row on production macOS. Scalar and full fallbacks do not establish exact tie or threshold agreement."
    },
    {
     "id": "W03-CODEGEN",
@@ -15808,7 +15815,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 1,
+   "cpu_milestones": 0,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16660,7 +16667,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "2:04",
+   "elapsed": "2:08",
    "progress": null,
    "eta": "~18:36"
   }
@@ -22114,6 +22121,40 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "W03-ISOLATION",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T09:30:02+01:00",
+   "gpu_minutes": 0,
+   "name": "Offline compiler isolation (W03-ISOLATION)",
+   "eval": "Worker and dependency source",
+   "takeaway": "The parent module guard samples after the whole unit. It cannot establish when a driver loaded or prevent loading.",
+   "detail": {
+    "verdict": "Keep the route stopped pending authenticated builds or independently verified driver exclusion.",
+    "notes": [
+     "No prediction or timed device comparison."
+    ]
+   }
+  },
+  {
+   "id": "DUE-SCORE-ROUTE",
+   "track": "delivery",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T09:29:30+01:00",
+   "gpu_minutes": 0,
+   "name": "Native queue score routing (DUE-SCORE-ROUTE)",
+   "eval": "Build 126 source only",
+   "takeaway": "At 129 misses production macOS keeps a one-row batch after 128. Other platforms use scalar rows. Full review fallback has a separate path.",
+   "detail": {
+    "verdict": "The first feature projection may accumulate differently. A tolerance test does not guarantee unchanged thresholds or ties.",
+    "notes": [
+     "No prediction or timed device comparison."
     ]
    }
   },
