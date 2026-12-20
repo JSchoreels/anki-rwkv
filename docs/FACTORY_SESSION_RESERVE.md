@@ -73,14 +73,15 @@ The [synthetic cache check](session-selector/HANDOFF.md#benchmark-cache-provenan
 
 The [Tiny restore check](session-selector/HANDOFF.md#tiny-eight-bit-query-and-restore-tiny-f8-seams) matched 68 invented updates across 15 restores. The [endpoint reader](session-selector/HANDOFF.md#tiny-endpoint-reader-tiny-gap-receipt) caught two internally consistent substitutions through the independent digest. The [contrast report](session-selector/HANDOFF.md#tiny-gap-contrasts-tiny-gap-report) matched the synthetic reference at both clocks. The [control specification](#tiny-control-eligibility-tiny-gap-group) keeps both proposed arms out of ready coverage.
 
-The [preflight](#tiny-candidate-preflight-tiny-gap-preflight) verified both configurations in isolation. The [next priorities](decisions/DECISIONS-full.md#d-1220-68---connect-scheduling-checks-before-scoring-agent) cost zero GPU minutes.
+The [preflight](#tiny-candidate-preflight-tiny-gap-preflight) verified both configurations in isolation. The [guard prototype](#tiny-control-enforcement-prototype-tiny-gap-guard) blocked invalid simulated submissions. Independent evidence and live enforcement remain open.
 
-The [packed shift check](session-selector/HANDOFF.md#tiny-packed-shifts-tiny-f8-shift) reproduced the reference across all 15 splits. Re-encoding a constructed subnormal example altered the next read and store.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-69---bind-tiny-controls-to-independent-evidence-agent) cost zero GPU minutes.
 
-1. Tiny control enforcement prototype (TINY-GAP-GUARD) checks that a failed control blocks both proposed arms.
-2. Tiny scoring adapter (TINY-F8-ADAPTER) compares inserted queries against uninterrupted updates with a dummy model.
-3. Small scheduling driver (SMALL-DRIVER) connects all four masks and both clocks in a synthetic replay.
-4. Development benchmark admission packet (SESSION-PACKET) specifies the evidence needed for a separate scoring decision.
+1. Tiny scoring adapter (TINY-F8-ADAPTER) compares inserted queries against uninterrupted updates with a dummy model.
+2. Small scheduling driver (SMALL-DRIVER) connects all four masks and both clocks in a synthetic replay.
+3. Development benchmark admission packet (SESSION-PACKET) specifies the evidence needed for a separate scoring decision.
+4. Tiny control evidence integration (TINY-GAP-ANCHORS) connects both pass records to independent control identities.
+5. Tiny training decision package (TINY-GAP-DECISION) documents exactly when the pair must remain on hold.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
@@ -204,3 +205,5 @@ Use one detached cpu-heavy ticket under D-1220-67. Reserve five CPU minutes with
 Check queue and pause markers before dispatch. The wrapper at `artifacts/factory-page/codex/tiny-gap-guard/fixtures.py` has SHA256 `9ebd502defee541380814e20e14f6d41b01d607e5a392245b06ecc9d21bc87d3`. Confirm ticket exit and release in `artifacts/factory-page/codex/tiny-gap-guard/queue.log`. Require `artifacts/factory-page/codex/tiny-gap-guard/passed.json` with 48 blocked attempts, eight interruptions before simulated execution and two clean paths. The provisional 592 minutes are invented test coverage only. Require zero candidate credit on each fault. Stop on pause, drift, discrepancy, missed fault, timeout or access to live operations by the test. Preserve STOP and never retry. No new GPU work or service changes.
 
 Before first dispatch, review of the guard prototype (bdef1495) found that an unfinished control would hide the more specific ordering error. Check projected order before requiring completion. Both conditions remain mandatory for launch. The updated wrapper above pins the correction. No test ticket was submitted with the original code.
+
+**Outcome, December 20.** Tiny control enforcement prototype (002969-tinygapguard) blocked 48 simulated attempts across twelve faults, both controls and both proposed arms. Eight additional failures at reservation, submission, ticket entry or final consumption prevented simulated execution. Both intact paths reached the simulated endpoint. The 592 provisional minutes were invented. No live guard was installed, no actual receipt was authenticated and neither proposed arm counts toward coverage. Receipt SHA256 `e8af30bd6e6031ce53f7be536a8093161f94dde09fd41e1ea8b6603637866e75`.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:02:27+01:00",
- "updated": "2026-12-20 08:02",
- "material": "c472bb1329a804ba",
+ "generated_at": "2026-12-20T08:04:34+01:00",
+ "updated": "2026-12-20 08:04",
+ "material": "f931fd16ce546883",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -3437,6 +3437,49 @@
     "assigned_at": "2026-12-20T05:23:35+00:00",
     "ended_at": "2026-12-20T05:24:56+00:00",
     "milestone": "T24-STORAGE-CROSSOVER"
+   },
+   {
+    "id": "TINY-GAP-ANCHORS",
+    "title": "Tiny control evidence integration",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-GUARD",
+     "TINY-GAP-RECEIPT"
+    ],
+    "priority": 181,
+    "effective": 181,
+    "level": 7,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether the isolated verifier can bind both controls to independent two-pass, registry and queue evidence through state changes. Never operate the live dispatcher.",
+    "ref": "TINY-GAP-ANCHORS",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "TINY-GAP-ANCHORS"
+   },
+   {
+    "id": "TINY-GAP-DECISION",
+    "title": "Tiny training decision package",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-PREFLIGHT",
+     "TINY-GAP-GROUP",
+     "TINY-GAP-GUARD"
+    ],
+    "priority": 182,
+    "effective": 182,
+    "level": 7,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Deliver a non-executable pair manifest and admission table with projected slots, costs, missing proofs and explicit stop conditions. Do not create launch packets.",
+    "ref": "TINY-GAP-DECISION",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "TINY-GAP-DECISION"
    },
    {
     "id": "SESSION-LINK",
@@ -10764,7 +10807,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T06:56:20+00:00",
-    "ended_at": "2026-12-20T07:02:09+00:00"
+    "ended_at": "2026-12-20T07:02:09+00:00",
+    "outcome": "The isolated guard blocked all 48 invalid attempts and eight later faults. Both valid cases passed. Live control receipts remain unverified."
    },
    {
     "id": "TINY-F8-SHIFT",
@@ -11187,6 +11231,71 @@
     "assigned_at": "2026-12-20T05:23:35+00:00",
     "ended_at": "2026-12-20T05:24:56+00:00",
     "outcome": "At eight sparse recovery points shared storage saved 175,090 retained bytes versus protected full copies. Dense sharing cost 13,056 bytes more."
+   },
+   {
+    "id": "TINY-GAP-ANCHORS",
+    "title": "Tiny control evidence integration",
+    "action": "Determine whether the isolated verifier can bind both controls to independent two-pass, registry and queue evidence through state changes. Never operate the live dispatcher.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-GAP-ANCHORS"
+    ],
+    "state": "waiting",
+    "priority": 181,
+    "effective": 181,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TINY-GAP-GUARD",
+     "TINY-GAP-RECEIPT"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-GAP-ANCHORS",
+    "deliverables": [
+     "TINY-GAP-ANCHORS"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "TINY-GAP-DECISION",
+    "title": "Tiny training decision package",
+    "action": "Deliver a non-executable pair manifest and admission table with projected slots, costs, missing proofs and explicit stop conditions. Do not create launch packets.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-GAP-DECISION"
+    ],
+    "state": "waiting",
+    "priority": 182,
+    "effective": 182,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TINY-GAP-PREFLIGHT",
+     "TINY-GAP-GROUP",
+     "TINY-GAP-GUARD"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-GAP-DECISION",
+    "deliverables": [
+     "TINY-GAP-DECISION"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-LINK",
@@ -14791,7 +14900,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15643,7 +15752,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:39",
+   "elapsed": "0:41",
    "progress": null,
    "eta": "~18:36"
   }
@@ -21097,6 +21206,23 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "TINY-GAP-GUARD",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T08:00:54+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny control enforcement prototype (TINY-GAP-GUARD)",
+   "eval": "Temporary records and simulated reservations",
+   "takeaway": "The prototype blocked 48 simulated attempts and caught all eight later failures. Both valid cases passed.",
+   "detail": {
+    "verdict": "No live guard was installed. Both proposed Tiny arms remain outside the reserve.",
+    "notes": [
+     "The prototype used invented completion records. Independent control evidence is still required."
     ]
    }
   },

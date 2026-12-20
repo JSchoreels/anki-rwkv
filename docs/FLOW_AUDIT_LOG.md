@@ -2767,3 +2767,25 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,450 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified pinned sources and receipt ddec6fcb. The 130 swaps and two forced re-encodings were effective.
+
+## 2026-12-20 07:58 Brussels — Tiny control guard (002967-factory-tiny-guard)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, preceding scan 401,450 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Tiny control guard publication (bdef1495) verified.
+
+## 2026-12-20 07:59 Brussels — Control ordering correction (002968-factory-guard-order)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, preceding scan 401,450 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Git claim cleared. Ordering correction (b738eca0) verified before first test dispatch.
+
+## 2026-12-20 08:00 Brussels — Tiny control enforcement prototype (002969-tinygapguard)
+- verdict: 1 violation
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (2.2 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: VIOLATION (the committed reserve runbook had paths, but the track handoff lacked the reference)
+- 6 pushed: ok (401,455 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Added the ticket, runbook, log and output to the session selector handoff. Verified seven source pins and receipt e8af30bd. No rerun.

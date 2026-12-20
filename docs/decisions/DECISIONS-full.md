@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-69 - Bind Tiny controls to independent evidence (Agent)
+
+The [Tiny guard prototype](../FACTORY_SESSION_RESERVE.md#tiny-control-enforcement-prototype-tiny-gap-guard) blocked 48 initial and eight later faults in scratch. Both valid cases passed. Its invented completion records cannot establish real control eligibility. Keep both proposed Tiny arms out of coverage. A fresh D-1219-02 review found no other ready GPU successor within current gates. Four-week shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.
+
+Keep Tiny scoring adapter (TINY-F8-ADAPTER), Small scheduling driver (SMALL-DRIVER) and development benchmark admission packet (SESSION-PACKET) first. Use one single-thread CPU ticket for the Tiny dummy driver under D-1220-67. Reserve five minutes with a 275-second cap. Stop on pause, missing evidence, drift, discrepancy, missed fault, timeout or device use. Preserve failures without retry.
+
+1. Tiny control evidence integration (TINY-GAP-ANCHORS), 60 CPU minutes. In scratch combine the two-pass verifier with independent registry, queue exit and release records. Demonstrate the transition from two eligible controls through one running to both verified. Require zero candidate credit during ambiguous states and no launch before both receipts. Stop at stale snapshots, unanchored identity, false acceptance or any need for live changes.
+2. Tiny training decision package (TINY-GAP-DECISION), 45 CPU minutes. Deliver a non-executable manifest with the draft hashes, distinct destinations, control identities, common failure policy, latest slots and an admit-or-defer table. Compare provisional eligibility with waiting for verified receipts. Mark missing evidence explicitly and stop there. Create no permits or tickets.
+
+Four unstarted permits cover 1,940 minutes. The next Small launch leaves 1,266, or 174 below the floor. The two proposed Tiny arms would cost 592 estimated minutes and 760 maximum. Even if admitted, the following Small launch would leave 1,184. Keep recovery open and require verified controls, enforcement, evaluation feasibility and a separate ranked training budget. Withdraw superseded steps. No scoring, live dispatch changes, new GPU time or numerical grade retry.
+
 ### D-1220-68 - Connect scheduling checks before scoring (Agent)
 
 The [Tiny candidate preflight](../FACTORY_SESSION_RESERVE.md#tiny-candidate-preflight-tiny-gap-preflight) matched both control configurations apart from the intended masks. Keep both proposed Tiny arms outside the reserve pending enforced control checks, evaluation feasibility and a separately ranked budget. The six previous permits do not cover another 592 estimated minutes or 760 maximum. The current 1,940 minutes would fall to 1,266 after the next Small start. No additional GPU or speed budget.
