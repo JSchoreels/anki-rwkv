@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:46:43+01:00",
- "updated": "2026-12-20 04:46",
- "material": "a31d138eac2a1f7b",
+ "generated_at": "2026-12-20T04:47:30+01:00",
+ "updated": "2026-12-20 04:47",
+ "material": "bda2f0f3ca0dd96e",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1839,8 +1839,8 @@
      "SESSION-SCOPE",
      "SESSION-CAL"
     ],
-    "priority": 123,
-    "effective": 123,
+    "priority": 122,
+    "effective": 122,
     "level": 3,
     "minutes": 30,
     "state": "waiting",
@@ -4298,8 +4298,8 @@
      "SESSION-INTERVAL",
      "SESSION-PRIMARY"
     ],
-    "priority": 122,
-    "effective": 122,
+    "priority": 123,
+    "effective": 123,
     "level": 12,
     "minutes": 60,
     "state": "waiting",
@@ -4561,6 +4561,27 @@
     "path_minutes": 60,
     "assigned_at": "2026-12-20T03:44:48+00:00",
     "milestone": "SESSION-RETAIN"
+   },
+   {
+    "id": "SESSION-NATIVE-MASK",
+    "title": "Native session mask compatibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-MASK",
+     "SESSION-UPDATES"
+    ],
+    "priority": 124,
+    "effective": 124,
+    "level": 13,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace all six masks from initialization and training through export and build 126 scalar, batch and warm-up paths. Cite the first missing guarantee and minimum prerequisite for future native testing. Stop on inaccessible or conflicting source, equivalent evidence, timeout or need for weights, data, execution or app changes. Source review only.",
+    "ref": "SESSION-NATIVE-MASK",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-NATIVE-MASK"
    },
    {
     "id": "W03-SEAMS",
@@ -7563,8 +7584,8 @@
      "SESSION-CAL-SCOPE"
     ],
     "state": "waiting",
-    "priority": 123,
-    "effective": 123,
+    "priority": 122,
+    "effective": 122,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -11194,8 +11215,8 @@
      "SESSION-POWER"
     ],
     "state": "waiting",
-    "priority": 122,
-    "effective": 122,
+    "priority": 123,
+    "effective": 123,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -11399,7 +11420,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T03:39:02+00:00",
-    "ended_at": "2026-12-20T03:44:48+00:00"
+    "ended_at": "2026-12-20T03:44:48+00:00",
+    "outcome": "Matched all 24 synthetic comparisons, withheld judgment in 32 cases and rejected 16 invalid inputs. Keep live and scheduling decisions separate."
    },
    {
     "id": "SESSION-RETAIN",
@@ -11437,6 +11459,40 @@
     ],
     "completed": 0,
     "assigned_at": "2026-12-20T03:44:48+00:00"
+   },
+   {
+    "id": "SESSION-NATIVE-MASK",
+    "title": "Native session mask compatibility",
+    "action": "Trace all six masks from initialization and training through export and build 126 scalar, batch and warm-up paths. Cite the first missing guarantee and minimum prerequisite for future native testing. Stop on inaccessible or conflicting source, equivalent evidence, timeout or need for weights, data, execution or app changes. Source review only.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-NATIVE-MASK"
+    ],
+    "state": "waiting",
+    "priority": 124,
+    "effective": 124,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-MASK",
+     "SESSION-UPDATES"
+    ],
+    "level": 13,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-NATIVE-MASK",
+    "deliverables": [
+     "SESSION-NATIVE-MASK"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-DISAGREE",
@@ -11488,9 +11544,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -12340,7 +12396,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:49",
+   "elapsed": "8:50",
    "progress": null,
    "eta": "~07:11"
   }

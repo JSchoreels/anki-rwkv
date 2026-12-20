@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-44 - Trace native session mask compatibility (Agent)
+
+[Separate live and scheduling decisions](../session-selector/HANDOFF.md#separate-live-and-scheduling-decisions-session-decision) matched 24 synthetic comparisons. Assigning live gain retained without the gap (SESSION-RETAIN) left two independent CPU preparations. The fresh ranking under D-1219-02 puts calibration rules (SESSION-CAL-SCOPE) ahead of screen sensitivity (SESSION-POWER) because unresolved calibration limits affect scoring eligibility. Add native session mask compatibility (SESSION-NATIVE-MASK) third. This addresses a delivery risk within the scheduling priority for 30 light CPU minutes and zero GPU minutes. Delivery accounts for 5.1% of four-week GPU time. Keep all 2,614 unstarted GPU minutes and existing holds.
+
+The [Python reload check](../session-mask/HANDOFF.md) established the need for explicit masks. For each of the six arms trace the pinned training and exporter sources and build 126 scalar, batched and warm-up paths. Check whether masked projection columns must remain zero from padded initialization through training or whether export enforces the mask. Cite the first missing guarantee and minimum prerequisite for future native testing. A compatible input width alone cannot prove compatibility.
+
+Stop on inaccessible or conflicting sources, equivalent evidence, time cap or a need for weights, data, execution or application changes. Record unknowns explicitly. No build, scoring, app change or release. Remove the unstarted review if equivalent evidence emerges.
+
 ### D-1220-43 - Trace calibration rules for full-pass comparisons (Agent)
 
 [Accuracy on changed due decisions](../session-selector/HANDOFF.md#accuracy-on-changed-due-decisions-session-disagree) detected all six synthetic reversals. Assigning separate live and scheduling decisions (SESSION-DECISION) left two independent CPU preparations. The fresh ranking under D-1219-02 keeps live gain retained without the gap (SESSION-RETAIN) and sensitivity of the live accuracy screen (SESSION-POWER) first. Add calibration rules for full-pass comparisons (SESSION-CAL-SCOPE) third. This addresses an open scoring requirement with 30 light CPU minutes and zero GPU minutes. Keep 2,614 unstarted GPU minutes and the existing device holds.

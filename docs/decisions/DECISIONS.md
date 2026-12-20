@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Trace native session mask compatibility (D-1220-44)](DECISIONS-full.md#d-1220-44---trace-native-session-mask-compatibility-agent). Check whether the six training masks survive export and native inference using source evidence only.
 - **Agent** - [Trace calibration rules for full-pass comparisons (D-1220-43)](DECISIONS-full.md#d-1220-43---trace-calibration-rules-for-full-pass-comparisons-agent). Identify applicable rules and unresolved limits for each size and clock.
 - **Agent** - [Measure live gain retained without the gap (D-1220-42)](DECISIONS-full.md#d-1220-42---measure-live-gain-retained-without-the-gap-agent). Test when the ratio to a full session gain is meaningful on invented histories.
 - **Agent** - [Measure sensitivity of the live accuracy screen (D-1220-41)](DECISIONS-full.md#d-1220-41---measure-sensitivity-of-the-live-accuracy-screen-agent). Test the fixed live rules with invented paired losses and rare harm.
