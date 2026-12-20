@@ -2312,3 +2312,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (b25836cb, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,185 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified runner, four script pins and previous receipt. All 3,192 synthetic queries matched full recovery. All 750 faults and 114 evicted points rejected.
+
+## 2026-12-20 04:09 Brussels — Publish Tiny lookup evidence and scheduling update plan (002902-factory-lookup-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,185 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Tiny lookup evidence (e6f8f2ab) verified.
+
+## 2026-12-20 04:12 Brussels — Completed answers through scheduling probes (002903-sessionupdates)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.9 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (e6f8f2ab, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,192 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified runner, 29 pins and receipt. All 98 fields matched on 1,152 synthetic answer rows. The check rejected 28 injected faults.

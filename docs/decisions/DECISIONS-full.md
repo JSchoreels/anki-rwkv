@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-39 - Measure accuracy where due decisions change (Agent)
+
+[Completed answers](../session-selector/HANDOFF.md#completed-answers-through-scheduling-probes-session-updates) survived both probe orders on invented inputs. Assigning joint state restoration (SESSION-STATE-RESTORE) left two independent CPU preparations. The fresh ranking under D-1219-02 keeps wide Tiny normalization launch arguments (W02-ABI) and scheduling context admission (SESSION-PACK-ADMIT) first. Add accuracy when scheduling decisions disagree (SESSION-DISAGREE, 60 CPU minutes) third. All three use zero GPU minutes. Keep the 2,614 unstarted GPU minutes and existing holds.
+
+Use matched synthetic Small and Tiny histories at the preceding answer. Split recorded outcomes by whether both arms, neither arm, the history arm alone or the control alone marked the card due. Use 82% first and 80% and 85% as sensitivity checks. Reconcile each group's contribution to the loss change with equal weight per history, observed failures deferred and observed passes made due. Include paired history uncertainty, ties, empty groups and an example where overall loss improves while decisions that change get worse.
+
+Reject membership swaps that preserve counts, future show times, labels from alternative cards and denominator drift. Stop on mismatch, ineffective injection, source drift, equivalent evidence or any need for real inputs. No scoring admission or retention conclusion. Preserve the grade-link stop and all evidence gates. No queued task is superseded.
+
 ### D-1220-38 - Check scheduling context before packing probes (Agent)
 
 [Targeted Tiny reads](../live-training/HANDOFF.md#targeted-tiny-snapshot-reads-t24-lookup) reduced sparse read volume at the cost of more requests. Keep full copies for dense updates. Assigning completed-answer integrity (SESSION-UPDATES) left two independent CPU preparations. The fresh ranking under D-1219-02 keeps joint state restoration (SESSION-STATE-RESTORE) and wide Tiny normalization launch arguments (W02-ABI) first. Add scheduling context before packing probes (SESSION-PACK-ADMIT, 60 CPU minutes) third. All three use zero GPU minutes. Keep the 2,614 unstarted GPU minutes and existing holds.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:16:28+01:00",
+ "generated_at": "2026-12-20T04:16:57+01:00",
  "updated": "2026-12-20 04:16",
- "material": "f5794fc82d1bff92",
+ "material": "91159b9a03fdb588",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -12098,7 +12098,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:18",
+   "elapsed": "8:19",
    "progress": null,
    "eta": "~07:11"
   }
@@ -17482,6 +17482,25 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-UPDATES",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T04:12:39+01:00",
+   "gpu_minutes": 0,
+   "name": "Completed answers through scheduling probes (SESSION-UPDATES)",
+   "eval": "Four invented streams, six mask assignments, two probe orders and two batching arrangements",
+   "takeaway": "Inserting scheduling probes preserved all 98 fields on 1,152 completed-answer rows across 96 comparisons.",
+   "detail": {
+    "verdict": "Both clocks can share the same completed-answer inputs in these synthetic cases. Joint state restoration remains unverified.",
+    "notes": [
+     "The check used historical preprocessing before projection. It covered all grades, changed durations, a day rollover, a session reset, siblings and altered suffixes.",
+     "All 28 injected faults were detected. The 1,152 rows include repeated checks on four invented streams.",
+     "No prediction, device or retention result."
+    ]
+   }
+  },
   {
    "id": "T24-LOOKUP",
    "track": "size",
