@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:42:53+01:00",
- "updated": "2026-12-20 02:42",
- "material": "76e346244e164da6",
+ "generated_at": "2026-12-20T02:43:26+01:00",
+ "updated": "2026-12-20 02:43",
+ "material": "19ef0ca6d971c169",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -16580,6 +16580,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-SHIFT",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T02:37:54+01:00",
+   "gpu_minutes": 0,
+   "name": "Previous-answer shift storage (SESSION-SHIFT)",
+   "eval": "Four synthetic routes across 20 streams with two cards sharing a note",
+   "takeaway": "All 720 reads and 700 history splits matched. The check caught all 16 injected faults.",
+   "detail": {
+    "verdict": "The synthetic shift arithmetic passed with supplied previous-answer indices.",
+    "notes": [
+     "Extra probes and restoring raw FP32 prefix slots preserved the next read.",
+     "Native persistence and actual index selection remain untested. This check measured no prediction accuracy or speed."
+    ]
+   }
+  },
   {
    "id": "SESSION-SCORE-PINS",
    "track": "accuracy",

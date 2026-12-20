@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-24 - Separate Small gap effects at both clocks (Agent)
+
+[Previous-answer shift storage](../session-selector/HANDOFF.md#previous-answer-shift-storage-session-shift) passed with supplied indices. Assigning matched reports from scoring files (SESSION-SCORE-REPORT) left two independent CPU preparations. The fresh ranking under D-1219-02 puts separate Small gap effects at both clocks (SESSION-GAP-CLOCK, 60 CPU minutes) first because the four-arm comparison covers live loss only. Wide Tiny addresses (W02-ADDRESS) and shared Tiny records (T24-SHARED) follow. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+Compare four invented Small arms under each format policy. Match question time and previous-answer loss on the boundary-eligible keys. Keep the full live reference separate. Use common paired history draws to measure absolute gap effects with and without history and their interaction. Include a case where membership alone reverses the apparent clock effect. Require independent arithmetic agreement and reject swapped gap arms, clock leakage, mismatched masks or missing rows.
+
+Stop on discrepancies, ineffective faults, source drift, equivalent evidence or any real input requirement. All contrasts stay descriptive. No scoring admission, grade retry or format selection. Withdraw if superseded. No queued task is superseded.
+
 ### D-1220-23 - Verify matched reports from scoring files (Agent)
 
 [Scoring packet identity](../session-selector/HANDOFF.md#scoring-packet-identity-session-score-pins) passed on synthetic inputs. Assigning previous-answer shift storage (SESSION-SHIFT) left two independent CPU preparations. The fresh ranking under D-1219-02 puts matched reports from scoring files (SESSION-SCORE-REPORT, 60 CPU minutes) ahead of wide Tiny normalization addresses (W02-ADDRESS) and shared Tiny records (T24-SHARED). Four-week GPU use remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
