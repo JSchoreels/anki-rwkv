@@ -2508,3 +2508,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (1d028062, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,294 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified wrapper, three source pins, exact ranking counts at both clocks, one clock exclusion and ten rejected faults. No real model verdict.
+
+## 2026-12-20 05:46 Brussels — Publish local ranking evidence and calibration protocol (002930-factory-local-rank-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,294 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Within-session ranking and calibration protocol (97232a9f) verified.
+
+## 2026-12-20 05:52 Brussels — Calibration around due thresholds (002931-sessioncalmargin)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.8 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (97232a9f, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,301 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified wrapper, twelve script pins, 320 invented observations per clock, local errors, bin migration and ten rejected faults. No empirical model verdict.

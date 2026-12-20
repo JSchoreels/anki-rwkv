@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T05:50:28+01:00",
- "updated": "2026-12-20 05:50",
- "material": "53b0d30381bdc995",
+ "generated_at": "2026-12-20T05:56:43+01:00",
+ "updated": "2026-12-20 05:56",
+ "material": "ed090fd9575924d0",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -5168,6 +5168,27 @@
     "milestone": "SESSION-POOL"
    },
    {
+    "id": "SESSION-W8-LOAD",
+    "title": "Native projection weight compatibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-MASK-INVARIANT",
+     "SESSION-REVISION"
+    ],
+    "priority": 144,
+    "effective": 144,
+    "level": 16,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace quantization and export through native weight loading and projection. Identify mask, precision, layout and duplicate tensor rejection requirements by source inspection only. No weights or execution.",
+    "ref": "SESSION-W8-LOAD",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-W8-LOAD"
+   },
+   {
     "id": "DUE-INVALIDATION",
     "title": "Check stale counts after undo or a deck switch",
     "lane": "CPU",
@@ -5531,13 +5552,13 @@
     "effective": 141,
     "level": 19,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine the smallest independent score movement that changes membership, empty status, first choice or top ten. Check float32 thresholds, exact ties and explicit witnesses on invented pools. No tolerance selection.",
     "ref": "SESSION-QUEUE-MARGIN",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T04:54:21+00:00",
     "milestone": "SESSION-QUEUE-MARGIN"
    },
    {
@@ -5597,13 +5618,14 @@
     "effective": 140,
     "level": 19,
     "minutes": 50,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare signed residuals above and below fixed control thresholds in invented data. Reconcile pooled bias, cancellation and bin migration between arms. Keep clocks separate. No tolerance selection.",
     "ref": "SESSION-CAL-MARGIN",
     "path_minutes": 50,
     "assigned_at": "2026-12-20T04:46:39+00:00",
+    "ended_at": "2026-12-20T04:54:21+00:00",
     "milestone": "SESSION-CAL-MARGIN"
    },
    {
@@ -12451,11 +12473,10 @@
     "members": [
      "SESSION-QUEUE-MARGIN"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 141,
     "effective": 141,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-POOL-BRIDGE",
      "DUE-F32"
@@ -12467,7 +12488,8 @@
     "deliverables": [
      "SESSION-QUEUE-MARGIN"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T04:54:21+00:00"
    },
    {
     "id": "SESSION-INFLUENCE",
@@ -12555,10 +12577,10 @@
     "members": [
      "SESSION-CAL-MARGIN"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 140,
     "effective": 140,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-CAL",
      "SESSION-DISAGREE",
@@ -12571,8 +12593,10 @@
     "deliverables": [
      "SESSION-CAL-MARGIN"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T04:46:39+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:46:39+00:00",
+    "ended_at": "2026-12-20T04:54:21+00:00",
+    "outcome": "Zero overall bias concealed errors of opposite signs around 82% on invented observations. No empirical model estimate."
    },
    {
     "id": "SESSION-CHOICE-SUPPORT",
@@ -12644,6 +12668,40 @@
     "assigned_at": "2026-12-20T04:32:48+00:00",
     "ended_at": "2026-12-20T04:34:24+00:00",
     "outcome": "Disabled zero padding remains zero under finite updates with correct state restoration. Column 22 needs separate evidence."
+   },
+   {
+    "id": "SESSION-W8-LOAD",
+    "title": "Native projection weight compatibility",
+    "action": "Trace quantization and export through native weight loading and projection. Identify mask, precision, layout and duplicate tensor rejection requirements by source inspection only. No weights or execution.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-W8-LOAD"
+    ],
+    "state": "waiting",
+    "priority": 144,
+    "effective": 144,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-MASK-INVARIANT",
+     "SESSION-REVISION"
+    ],
+    "level": 16,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-W8-LOAD",
+    "deliverables": [
+     "SESSION-W8-LOAD"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -13510,7 +13568,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "9:52",
+   "elapsed": "9:59",
    "progress": null,
    "eta": "~07:11"
   }
@@ -18894,6 +18952,23 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-CAL-MARGIN",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:52:04+01:00",
+   "gpu_minutes": 0,
+   "name": "Calibration around due thresholds (SESSION-CAL-MARGIN)",
+   "eval": "320 invented observations per clock, 64 on each side within two points of 82%",
+   "takeaway": "At 82%, the invented candidate underestimated recall on the due side and overestimated it on the deferred side by 4.6875 points at question time and 1.5625 points at the previous answer. Pooled bias was zero.",
+   "detail": {
+    "verdict": "Check both sides of the threshold. No empirical model estimate.",
+    "notes": [
+     "The control had zero error on both sides. Reassigning bins moved 64 observations per clock. Expected calibration error rose by 1.875 points live and 0.625 points at the boundary. Ten faults were rejected."
+    ]
+   }
+  },
   {
    "id": "SESSION-RANK-LOCAL",
    "track": "accuracy",

@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-53 - Trace native projection weights (Agent)
+
+[Calibration around due thresholds](../session-selector/HANDOFF.md#calibration-around-due-thresholds-session-cal-margin) showed how pooled bias can conceal local errors in a constructed example. Fresh ranking under D-1219-02 preserves queue margins, next-card choice evidence and history-level sensitivity in that order. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Scheduling remains the priority under D-1217-11. No change to device budgets or grade stops.
+
+Native projection weight compatibility (SESSION-W8-LOAD) follows masked projection through training (SESSION-MASK-INVARIANT) and scoring revision compatibility (SESSION-REVISION). Trace the historical scorer and exporter (7b7a86c7) through the build 126 loader and first projection (98489228f). Determine which tensors stay FP32, whether disabled columns retain zero through decoding and transposition, and which defects including repeated names require separate rejection. Publish a source comparison with explicit evidence limits. Allow 30 CPU minutes. Stop on source drift, duplicate evidence, ambiguous layout, timeout or any need for execution or real weights. No scoring admission. Reassess upon the next CPU assignment and before another 674-minute GPU assignment reduces unstarted coverage from 2,614 to 1,940 minutes.
+
 ### D-1220-52 - Measure dependence on individual histories (Agent)
 
 [Within-session ranking](../session-selector/HANDOFF.md#ascending-r-discrimination-within-sessions-session-rank-local) supplied a synthetic counterexample to inferring local ranking quality from overall AUC. Fresh ranking under D-1219-02 keeps calibration in progress, then queue stability margins and next-card evidence first. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Scheduling remains the priority under D-1217-11. No device budget transfers or grade retries.
