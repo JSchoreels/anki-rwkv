@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-31 - Check complete batched scheduling inputs (Agent)
+
+[Tiny gradients across capture boundaries](../w03-parity/HANDOFF.md#tiny-gradients-across-capture-boundaries-w03-seams) passed on the CPU. Retain the gradient controls because forward outputs missed the deliberate detach. Assigning previous-answer ownership (SESSION-SHIFT-SELECT) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps matched queue scores (SESSION-POOL-BRIDGE) and safe replacement of shared Tiny snapshots (T24-COMMIT) first. Add complete batched scheduling inputs (SESSION-ENCODER, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.
+
+The earlier [adapter](../session-selector/HANDOFF.md#paired-query-adapter-session-adapter) used one prefix. Combine the clock, prefix, mixed metadata and mask checks across histories. Compare all 24 ordinary fields, six session fields and 68 identity and day features together against independent scalar references at the previous answer and identifiable question times. Vary batch width, order, rollover, 30-minute reset, missing metadata and future suffixes across all six masks. Preserve true updates and frozen prefixes.
+
+Reject clock, field, identity and mask swaps. Stop on mismatch, missed fault, source drift or a need for weights or real inputs. No scoring, device access or change to the running training. Withdraw if equivalent evidence appears. No queued task is superseded.
+
 ### D-1220-30 - Test safe replacement of shared Tiny snapshots (Agent)
 
 [Shared Tiny records](../live-training/HANDOFF.md#shared-tiny-records-t24-shared) passed the sparse storage screen at both window sizes. Keep full copies for dense updates. Assigning Tiny gradients across capture boundaries (W03-SEAMS) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps previous-answer ownership (SESSION-SHIFT-SELECT) and matched queue scores (SESSION-POOL-BRIDGE) first. Add safe replacement of shared Tiny snapshots (T24-COMMIT, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.

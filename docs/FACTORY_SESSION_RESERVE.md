@@ -53,11 +53,11 @@ The [clock provenance test](session-selector/HANDOFF.md#clock-provenance-session
 
 [Remaining session clocks](session-selector/HANDOFF.md#remaining-session-clocks-session-full-clock) preserved the primary loss reports under all eight synthetic configurations. The [matched scheduling check](session-selector/HANDOFF.md#scheduling-accuracy-at-matched-review-times-session-boundary-risk) withheld 16 ranking intervals because one resample per comparison had only one outcome class.
 
-[Shared Tiny records](live-training/HANDOFF.md#shared-tiny-records-t24-shared) reduced maximum retained bytes by 75.76% against full copies at eight sparse recovery points, but added 2.15% with dense updates. The [gradient comparison](w03-parity/HANDOFF.md#tiny-gradients-across-capture-boundaries-w03-seams) tests whether the four-head collector preserves gradients through long sequences under the storage limit. The [next priorities](decisions/DECISIONS-full.md#d-1220-30---test-safe-replacement-of-shared-tiny-snapshots-agent) each use zero GPU minutes.
+[Shared Tiny records](live-training/HANDOFF.md#shared-tiny-records-t24-shared) reduced maximum retained bytes by 75.76% against full copies at eight sparse recovery points, but added 2.15% with dense updates. The [gradient comparison](w03-parity/HANDOFF.md#tiny-gradients-across-capture-boundaries-w03-seams) caught five changed gradients after a deliberate detach even though forward outputs matched. The packed query check (SESSION-SHIFT-SELECT) tests whether the next answer still reads the last completed update. The [next priorities](decisions/DECISIONS-full.md#d-1220-31---check-complete-batched-scheduling-inputs-agent) each use zero GPU minutes.
 
-1. Previous-answer ownership through packed queries (SESSION-SHIFT-SELECT) checks when the batch builder can insert scheduling probes without changing the state used at the next answer.
-2. Matched queue scores (SESSION-POOL-BRIDGE) checks whether queue stability and accuracy reports use the same scores for the same cards.
-3. Safe replacement of shared Tiny snapshots (T24-COMMIT) tests whether the sparse savings survive the cost of recovering from interrupted updates.
+1. Matched queue scores (SESSION-POOL-BRIDGE) checks whether queue stability and accuracy reports use the same scores for the same cards.
+2. Safe replacement of shared Tiny snapshots (T24-COMMIT) tests whether the sparse savings survive the cost of recovering from interrupted updates.
+3. Complete batched scheduling inputs (SESSION-ENCODER) checks all 98 fields at the encoder across six masks and both clocks.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
