@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Measure dependence on individual histories (D-1220-52)](DECISIONS-full.md#d-1220-52---measure-dependence-on-individual-histories-agent). Keep queue margins and next-card evidence first. Add a synthetic check of how many histories can change each scheduling criterion.
 - **Agent** - [Bound queue changes and observed choice evidence (D-1220-51)](DECISIONS-full.md#d-1220-51---bound-queue-changes-and-observed-choice-evidence-agent). Retain local ranking and calibration first. Prepare queue sensitivity and limits of observed next-card evidence on invented inputs.
 - **Agent** - [Distinguish local ranking and calibration (D-1220-50)](DECISIONS-full.md#d-1220-50---distinguish-local-ranking-and-calibration-agent). Keep session reset attribution and lane isolation first, then test within-session discrimination and threshold-local calibration on invented data.
 - **Agent** - [Separate benchmark identity and scheduling evidence (D-1220-49)](DECISIONS-full.md#d-1220-49---separate-benchmark-identity-and-scheduling-evidence-agent). Preserve the grade stop. Follow the benchmark and masking work with reset attribution and a source review of scoring isolation.

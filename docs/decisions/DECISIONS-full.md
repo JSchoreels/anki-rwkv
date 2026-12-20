@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-52 - Measure dependence on individual histories (Agent)
+
+[Within-session ranking](../session-selector/HANDOFF.md#ascending-r-discrimination-within-sessions-session-rank-local) supplied a synthetic counterexample to inferring local ranking quality from overall AUC. Fresh ranking under D-1219-02 keeps calibration in progress, then queue stability margins and next-card evidence first. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Scheduling remains the priority under D-1217-11. No device budget transfers or grade retries.
+
+History-level sensitivity of the scheduling verdict (SESSION-INFLUENCE) follows scheduling accuracy (SESSION-BOUNDARY-RISK) and decision rules (SESSION-DECISION). Derive the fewest paired histories whose omission could flip each point criterion from sorted margins. Use the live relative loss threshold of −0.05%, nonincreasing boundary loss and nondecreasing boundary AUC. Verify witnesses against exhaustive subsets of invented histories, including overlap between criteria, equality, single-class exclusions, empty subsets and invalid denominators. Keep all histories in the primary report and retain its uncertainty estimates. This diagnostic measures sensitivity to individual histories separately from simulated power and coverage.
+
+Allow 60 CPU minutes including one single-threaded check capped at 275 seconds within five reserved minutes. Stop on duplicate evidence, ambiguous identities, source drift, threshold errors, inconsistent witnesses or timeout. No retries, real inputs, scoring or model reads. Reassess upon the next CPU assignment and before another 674-minute GPU assignment reduces unstarted coverage from 2,614 to 1,940 minutes.
+
 ### D-1220-51 - Bound queue changes and observed choice evidence (Agent)
 
 [Reset attribution](../session-selector/HANDOFF.md#session-resets-and-scheduling-loss-session-reset-loss) reconciled opposite contributions on synthetic inputs. The [isolation review](../session-selector/COMPARISONS.md#scoring-lane-isolation-session-lane-isolation) confirmed the single-lane guard for low-rank codecs. No real model or runtime verdict. Both grade stops remain closed. Fresh ranking under D-1219-02 keeps local discrimination and calibration first. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Scheduling remains the explicit priority and no device budget transfers to speed work.
