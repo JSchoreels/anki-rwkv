@@ -1962,3 +1962,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (be8b7da3, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,009 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified receipt, runner and two input pins. All 1,746 recoveries matched and 468 injected faults were rejected.
+
+## 2026-12-20 01:37 Brussels — Publish Tiny retention and four-head plan (002852-factory-retention-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,009 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Tiny retention and four-head plan (43911d54) verified.
+
+## 2026-12-20 01:39 Brussels — Four-head Tiny collector (002853-w03stream)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (10.7 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (43911d54, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,016 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified runner, checker, prior and receipt. All 30 cases passed. Peak paired capture storage was 9,445,376 bytes.

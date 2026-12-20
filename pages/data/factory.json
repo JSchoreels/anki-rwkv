@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:43:13+01:00",
+ "generated_at": "2026-12-20T01:43:35+01:00",
  "updated": "2026-12-20 01:43",
- "material": "d76c0c23e2c42918",
+ "material": "9358a740d14ad904",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -10597,7 +10597,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:45",
+   "elapsed": "5:46",
    "progress": null,
    "eta": "~07:11"
   }
@@ -15981,6 +15981,24 @@
   }
  ],
  "results": [
+  {
+   "id": "W03-STREAM",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T01:39:40+01:00",
+   "gpu_minutes": 0,
+   "name": "Four-head Tiny collector (W03-STREAM)",
+   "eval": "30 synthetic CPU cases across 369 blocks",
+   "takeaway": "Peak storage for paired captures was 9.01 MiB under a 128 MiB limit. All 24 injected faults were rejected.",
+   "detail": {
+    "verdict": "Four heads fit in blocks of up to 4,096 rows. Full paired captures at the largest shape would exceed the limit.",
+    "notes": [
+     "All ten fields matched for each case. Independent scalar digests matched at three small block widths.",
+     "Capture storage excludes temporaries. No device parity, training speed or model verdict."
+    ]
+   }
+  },
   {
    "id": "T24-RETENTION",
    "track": "size",

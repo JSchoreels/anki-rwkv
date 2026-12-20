@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-14 - Check Tiny recurrence indexing before compilation (Agent)
+
+After assigning mixed metadata through encoding (SESSION-META-PIPE), two CPU preparations remained. The fresh ranking under D-1219-02 keeps streaming paired recall (SESSION-REPORT-STREAM) and newest-first Tiny snapshots (T24-REVERSE) first, then adds Tiny recurrence indexing (W03-INDEX, 60 CPU minutes). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+The [dispatch and capture checks](../w03-parity/HANDOFF.md) leave a gap between selecting the intended implementation and comparing its output. The [source transformation](../../scripts/gpu_row_tiles.py) rewrites 32-channel expressions for 16-channel heads. Inspect the generated generic and exact four-row mappings at `bf5c05cd` without compiling. Compare with independent CPU indices for two batches, four heads and 31, 32, 33 and 65,516 steps. Check unique state and checkpoint writes, partial tiles and separate 16-lane reductions within each warp. Require deliberate stride, shuffle-width and tail errors to fail.
+
+Stop on ambiguity, collision, missed faults, source drift, equivalent evidence or device dependence. No timing, device or training changes. Withdraw unstarted work if superseded. No queued task is superseded.
+
 ### D-1220-13 - Keep the newest Tiny recovery point complete (Agent)
 
 After assigning the four-head Tiny collector (W03-STREAM), two CPU preparations remained. The fresh ranking under D-1219-02 keeps mixed metadata through encoding (SESSION-META-PIPE) and streaming paired recall (SESSION-REPORT-STREAM) first, then adds newest-first Tiny snapshots (T24-REVERSE, 60 CPU minutes). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
