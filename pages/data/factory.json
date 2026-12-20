@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:31:17+01:00",
- "updated": "2026-12-20 02:31",
- "material": "197d583769f4fd9c",
+ "generated_at": "2026-12-20T02:36:06+01:00",
+ "updated": "2026-12-20 02:36",
+ "material": "a465d4fdeb705622",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2754,13 +2754,13 @@
     "effective": 104,
     "level": 6,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare card and shared-note shifts with a scalar reference for both mixer roles. Determine whether extra live and boundary probes or split restoration change the next true read. Require exact bytes, unchanged inputs and rejection of owner, scale, self-selection and probe-write faults. Stop on ambiguity, mismatch, missed control, source drift, equivalent evidence or device dependency. No inference or scoring.",
     "ref": "SESSION-SHIFT",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T01:34:05+00:00",
     "milestone": "SESSION-SHIFT"
    },
    {
@@ -3550,13 +3550,14 @@
     "effective": 104,
     "level": 9,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Deliver a verifier that decides whether each packet belongs to its registered training endpoint before reduction. Check six required roles and two optional controls in one synthetic batch. Bind original endpoint, mask, scorer revision, observed card and note routes and ordered output hashes. Verify matched reference and low-rank formats separately. Reject role swaps, preset fallback, mixed precision, source drift and rehashed swaps. Stop on mismatch, ineffective fault, equivalent evidence or real input requirement. No scoring admission or format selection.",
     "ref": "SESSION-SCORE-PINS",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T01:28:33+00:00",
+    "ended_at": "2026-12-20T01:34:05+00:00",
     "milestone": "SESSION-SCORE-PINS"
    },
    {
@@ -3924,6 +3925,29 @@
     "assigned_at": "2026-12-19T18:52:01+00:00",
     "ended_at": "2026-12-19T18:53:27+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SESSION-SCORE-REPORT",
+    "title": "Verify matched reports from scoring files",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SCORE-PINS",
+     "SESSION-MASK-BIND",
+     "SESSION-JOIN",
+     "SESSION-REPORT-STREAM"
+    ],
+    "priority": 104,
+    "effective": 104,
+    "level": 11,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Deliver one synthetic adapter from verified scoring files to paired reports for primary Small and Tiny roles. Compare both format policies separately against independent loss, AUC, calibration and interval references. Reject post-verification replacement, size or clock swaps and changed masks. Discard partial reports. Stop on mismatch, missed control, source drift, equivalent evidence or real data requirement. No scoring admission or format selection.",
+    "ref": "SESSION-SCORE-REPORT",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-SCORE-REPORT"
    },
    {
     "id": "W03-START",
@@ -8442,11 +8466,10 @@
     "members": [
      "SESSION-SHIFT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 104,
     "effective": 104,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-SLOTS",
      "SESSION-FACTOR-CHAIN",
@@ -8459,7 +8482,8 @@
     "deliverables": [
      "SESSION-SHIFT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T01:34:05+00:00"
    },
    {
     "id": "SESSION-TIME-SOURCE",
@@ -9788,10 +9812,10 @@
     "members": [
      "SESSION-SCORE-PINS"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 104,
     "effective": 104,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-PAIR-PINS",
      "SESSION-SLOTS",
@@ -9804,8 +9828,10 @@
     "deliverables": [
      "SESSION-SCORE-PINS"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T01:28:33+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T01:28:33+00:00",
+    "ended_at": "2026-12-20T01:34:05+00:00",
+    "outcome": "All eight synthetic configurations passed and all 256 invalid cases were rejected. Scoring and format selection remain on hold."
    },
    {
     "id": "SESSION-META-EXACT",
@@ -10167,6 +10193,42 @@
     "assigned_at": "2026-12-20T00:00:39+00:00",
     "ended_at": "2026-12-20T00:01:14+00:00",
     "outcome": "Reusing the same model avoids a third recurrent state. Five transition requirements documented. Runtime parity remains unverified."
+   },
+   {
+    "id": "SESSION-SCORE-REPORT",
+    "title": "Verify matched reports from scoring files",
+    "action": "Deliver one synthetic adapter from verified scoring files to paired reports for primary Small and Tiny roles. Compare both format policies separately against independent loss, AUC, calibration and interval references. Reject post-verification replacement, size or clock swaps and changed masks. Discard partial reports. Stop on mismatch, missed control, source drift, equivalent evidence or real data requirement. No scoring admission or format selection.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-SCORE-REPORT"
+    ],
+    "state": "waiting",
+    "priority": 104,
+    "effective": 104,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SCORE-PINS",
+     "SESSION-MASK-BIND",
+     "SESSION-JOIN",
+     "SESSION-REPORT-STREAM"
+    ],
+    "level": 11,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-SCORE-REPORT",
+    "deliverables": [
+     "SESSION-SCORE-REPORT"
+    ],
+    "completed": 0
    },
    {
     "id": "DUE-ROSTER",
@@ -11072,7 +11134,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "6:33",
+   "elapsed": "6:38",
    "progress": null,
    "eta": "~07:11"
   }
