@@ -2824,3 +2824,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 6 pushed: ok (main matches origin/main, preceding scan 401,469 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
 - Both claims cleared. Small driver and protocol publication (5a55975f) verified.
+
+## 2026-12-20 08:20 Brussels — Anchor import administration (002975-factory-anchor-import)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (origin/main includes 940b64e9, preceding scan 401,469 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Both claims cleared. Corrected the circular import and updated both pins before submitting any work.
+
+## 2026-12-20 08:21 Brussels — Tiny control evidence integration (002976-tinygapanchors)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.3 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,477 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified wrapper, nine pins and receipt c8d0c322. Two synthetic controls, four passes and 22 blocked attempts. No live credit.

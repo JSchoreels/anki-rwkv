@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Defer both Tiny gap candidates (D-1220-71)](DECISIONS-full.md#d-1220-71---defer-both-tiny-gap-candidates-agent). Preserve the original training schedule. Check Tiny clock effects in isolation, then resolve candidate handoff, split feasibility and shared control evidence.
 - **Agent** - [Test both Tiny clocks and the candidate handoff (D-1220-70)](DECISIONS-full.md#d-1220-70---test-both-tiny-clocks-and-the-candidate-handoff-agent). Keep scoring on hold for roster and event provenance. Test control evidence in isolation first.
 - **Agent** - [Bind Tiny controls to independent evidence (D-1220-69)](DECISIONS-full.md#d-1220-69---bind-tiny-controls-to-independent-evidence-agent). Keep the synthetic drivers and benchmark protocol first. Require independently verified control records before training admission.
 - **Agent** - [Connect scheduling checks before scoring (D-1220-68)](DECISIONS-full.md#d-1220-68---connect-scheduling-checks-before-scoring-agent). The draft Tiny configurations matched. Keep the guard and driver work separate from training and scoring approval.

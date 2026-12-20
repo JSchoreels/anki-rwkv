@@ -77,12 +77,14 @@ The [preflight](#tiny-candidate-preflight-tiny-gap-preflight) verified both conf
 
 The [Small driver](session-selector/HANDOFF.md#small-scheduling-driver-small-driver) preserved all 96 invented updates. The [Tiny adapter](session-selector/HANDOFF.md#tiny-scoring-adapter-tiny-f8-adapter) varied the gap alone. The [benchmark proposal](session-selector/COMPARISONS.md#development-benchmark-admission-packet-session-packet) identifies missing roster and event identity records. Scoring remains on hold.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-70---test-both-tiny-clocks-and-the-candidate-handoff-agent) cost zero GPU minutes.
+The [control evidence test](session-selector/HANDOFF.md#tiny-control-evidence-integration-tiny-gap-anchors) blocked 22 simulated attempts. The [Tiny decision package](#tiny-training-decision-package-tiny-gap-decision) keeps both proposed arms out of the reserve.
 
-1. Tiny control evidence integration (TINY-GAP-ANCHORS) tests both pass records against independent queue and release evidence.
-2. Tiny training decision package (TINY-GAP-DECISION) documents what prevents admission of the proposed pair.
-3. Tiny scheduling driver (TINY-F8-DRIVER) checks whether all clock probes preserve state and ranking rules.
-4. Tiny candidate handoff (TINY-GAP-HANDOVER) tests the remaining reserve after the first candidate in either order.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-71---defer-both-tiny-gap-candidates-agent) cost zero GPU minutes.
+
+1. Tiny scheduling driver (TINY-F8-DRIVER) checks whether all clock probes preserve state and ranking rules.
+2. Tiny candidate handoff (TINY-GAP-HANDOVER) tests the remaining reserve after the first candidate in either order.
+3. Development split feasibility (SESSION-SPLIT-MAP) determines whether the public split and historical exposure permit a matched evaluation.
+4. Shared Tiny control records (TINY-GAP-SNAPSHOT) tests one consistent evidence snapshot for both controls.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
@@ -208,3 +210,27 @@ Check queue and pause markers before dispatch. The wrapper at `artifacts/factory
 Before first dispatch, review of the guard prototype (bdef1495) found that an unfinished control would hide the more specific ordering error. Check projected order before requiring completion. Both conditions remain mandatory for launch. The updated wrapper above pins the correction. No test ticket was submitted with the original code.
 
 **Outcome, December 20.** Tiny control enforcement prototype (002969-tinygapguard) blocked 48 simulated attempts across twelve faults, both controls and both proposed arms. Eight additional failures at reservation, submission, ticket entry or final consumption prevented simulated execution. Both intact paths reached the simulated endpoint. The 592 provisional minutes were invented. No live guard was installed, no actual receipt was authenticated and neither proposed arm counts toward coverage. Receipt SHA256 `e8af30bd6e6031ce53f7be536a8093161f94dde09fd41e1ea8b6603637866e75`.
+
+## Tiny training decision package (TINY-GAP-DECISION)
+
+**Defer both candidates.** This offline manifest grants zero minutes. Keep the two original Tiny controls in their existing slots. Waiting for verified completion is the only supported approach today. The [synthetic control check](session-selector/HANDOFF.md#tiny-control-evidence-integration-tiny-gap-anchors) blocked 22 invalid admission attempts. It exercised an isolated guard. The live dispatcher still checks individual tasks.
+
+| Role and proposed work identity | Control or draft SHA256 | Masked columns | Distinct pass destinations |
+| --- | --- | --- | --- |
+| Tiny control (SM239-NONE) | Approval `f1e2832d913a58f0daeb1d3c3658f74cbc15c15bcb03d8e5d6c6d98ffc52ad9c` | 22, 24–29 | sm239-none-p1, sm239-none-p2 |
+| Tiny history (SM239-HISTORY) | Approval `c951300c6cca355717259496541f9464e2b8988354022d65e453e0daf45b4bf0` | 22, 24–27 | sm239-history-p1, sm239-history-p2 |
+| Tiny gap (SM239-GAP) | Draft launcher `43543cf878a072445c454f55b81e567aed9678e52c17614a39a00d58cea9d8fa` | 22, 25–29 | sm239-gap-p1, sm239-gap-p2 |
+| Tiny gap and history (SM239-BOTH) | Same draft launcher, separate work ID and permit required | 22, 25–27 | sm239-both-p1, sm239-both-p2 |
+
+The [preflight](../scripts/check_tiny_gap_preflight.py) binds the draft checker `7a56468ac9b41e547c6b69d45065ad4cc7ab651e1de6fa1e474f7d5c14d6587e`, draft diff `1e9356e0ca3eb88ac09f2c7d0a33aba92ac0e7c8515d5af9e883954bf94565ed`, initial master, plan and options. Both configurations produced combined evidence `68f8f9ff1f9f37d703a530a6d5f37258638278b9d9aacd16e733be4a6afe106a`. Preserve the original launcher and all [training controls](#controls-and-resource-limits). The four proposed destinations were absent at review. Check again at admission and launch.
+
+**Conservative slot calculation, 20 December at 08:24 Brussels.** No future quiet window was registered. Charge the full 840-minute current Small cap and both remaining 840-minute Small caps. Add 380 minutes per Tiny arm. This puts the two control finishes at +2,900 and +3,280 minutes (22 December at 08:44 and 15:04), before both current permits expire on 25 December at 18:00. Hypothetical candidate finishes would be +3,660 and +4,040 (22 December at 21:24 and 23 December at 03:44). These are snapshot bounds under uninterrupted dispatch. Recompute from the live frontier and require expiry strictly after the latest finish. No candidate permit exists. Estimated cost is 296 minutes each, 592 total, with 760 maximum.
+
+| Gate | Decision and restart condition |
+| --- | --- |
+| Both controls individually eligible but unstarted | No provisional credit. That path requires live enforcement of [the group rule](#tiny-control-eligibility-tiny-gap-group). It would withdraw credit as soon as either control starts. |
+| Either control pending, running, failed or ambiguous | No candidate launch or credit. Preserve failed attempts. Resolve conflicts against independent registry, exit, release and pass evidence. |
+| Both controls completed and independently verified | Reassess both candidate identities, masks and destinations together. Require tested enforcement before reservation, at claim acquisition and immediately before execution. Verify the second candidate cannot proceed after a failed first one. No automatic retry. |
+| Evaluation and budget | The [benchmark packet](session-selector/COMPARISONS.md#development-benchmark-admission-packet-session-packet) still lacks roster and event provenance. Require a feasible paired evaluation route including grade evidence, a separate ranked training decision and a distinct budget. Scoring needs its own admission. |
+
+The current 1,940 minutes exclude both proposals. Even provisional credit would disappear during a control run. A plan that depends on this pair alone cannot guarantee the 24-hour floor.

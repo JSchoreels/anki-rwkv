@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:23:39+01:00",
- "updated": "2026-12-20 08:23",
- "material": "34d21755d099e80b",
+ "generated_at": "2026-12-20T08:26:42+01:00",
+ "updated": "2026-12-20 08:26",
+ "material": "98117fa0e4e438f2",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -3475,13 +3475,14 @@
     "effective": 182,
     "level": 7,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Deliver a non-executable pair manifest and admission table with projected slots, costs, missing proofs and explicit stop conditions. Do not create launch packets.",
     "ref": "TINY-GAP-DECISION",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T07:23:31+00:00",
+    "ended_at": "2026-12-20T07:24:19+00:00",
     "milestone": "TINY-GAP-DECISION"
    },
    {
@@ -3517,13 +3518,13 @@
     "effective": 183,
     "level": 7,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare the full clock encoder with uninterrupted Tiny card and note updates through rank changes, reset and idle offsets. Use only invented data and dummy weights.",
     "ref": "TINY-F8-DRIVER",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T07:24:19+00:00",
     "milestone": "TINY-F8-DRIVER"
    },
    {
@@ -3935,6 +3936,26 @@
     "assigned_at": "2026-12-20T06:16:51+00:00",
     "ended_at": "2026-12-20T06:17:54+00:00",
     "milestone": "T24-PEAK"
+   },
+   {
+    "id": "TINY-GAP-SNAPSHOT",
+    "title": "Shared Tiny control records",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-ANCHORS"
+    ],
+    "priority": 186,
+    "effective": 186,
+    "level": 8,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether a single read-only snapshot can link both Tiny controls to a shared queue and registry without per-arm overrides. Reject substitutions and partial releases on invented records.",
+    "ref": "TINY-GAP-SNAPSHOT",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "TINY-GAP-SNAPSHOT"
    },
    {
     "id": "SESSION-REPORT-STREAM",
@@ -5803,6 +5824,27 @@
     "assigned_at": "2026-12-19T23:02:54+00:00",
     "ended_at": "2026-12-19T23:04:00+00:00",
     "milestone": "STATE-REOPEN"
+   },
+   {
+    "id": "SESSION-SPLIT-MAP",
+    "title": "Development split feasibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-PACKET",
+     "SESSION-ROSTER"
+    ],
+    "priority": 185,
+    "effective": 185,
+    "level": 15,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine which public split and historical initialization rules bound the possible benchmark intersection. Identify the first unavailable record using source only. No protected rosters or scoring.",
+    "ref": "SESSION-SPLIT-MAP",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-SPLIT-MAP"
    },
    {
     "id": "SESSION-MASK-INVARIANT",
@@ -11313,7 +11355,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T07:16:26+00:00",
-    "ended_at": "2026-12-20T07:23:31+00:00"
+    "ended_at": "2026-12-20T07:23:31+00:00",
+    "outcome": "Both simulated controls passed. All 22 invalid admission attempts were blocked. No live enforcement or new reserve credit."
    },
    {
     "id": "TINY-GAP-DECISION",
@@ -11329,10 +11372,10 @@
     "members": [
      "TINY-GAP-DECISION"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 182,
     "effective": 182,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TINY-GAP-PREFLIGHT",
      "TINY-GAP-GROUP",
@@ -11345,8 +11388,10 @@
     "deliverables": [
      "TINY-GAP-DECISION"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T07:23:31+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T07:23:31+00:00",
+    "ended_at": "2026-12-20T07:24:19+00:00",
+    "outcome": "Defer both proposals. The 592 estimated minutes need real control evidence, enforcement, a feasible evaluation and a separate training budget."
    },
    {
     "id": "TINY-GAP-HANDOVER",
@@ -11394,11 +11439,10 @@
     "members": [
      "TINY-F8-DRIVER"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 183,
     "effective": 183,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "TINY-F8-ADAPTER",
      "SMALL-DRIVER"
@@ -11410,7 +11454,8 @@
     "deliverables": [
      "TINY-F8-DRIVER"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T07:24:19+00:00"
    },
    {
     "id": "SESSION-LINK",
@@ -12119,6 +12164,37 @@
     "assigned_at": "2026-12-20T06:16:51+00:00",
     "ended_at": "2026-12-20T06:17:54+00:00",
     "outcome": "Eight sparse indexed snapshots used 60,214 bytes after cleanup and peaked at 64,896. A 64,000-byte store would be too small during replacement."
+   },
+   {
+    "id": "TINY-GAP-SNAPSHOT",
+    "title": "Shared Tiny control records",
+    "action": "Determine whether a single read-only snapshot can link both Tiny controls to a shared queue and registry without per-arm overrides. Reject substitutions and partial releases on invented records.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-GAP-SNAPSHOT"
+    ],
+    "state": "waiting",
+    "priority": 186,
+    "effective": 186,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TINY-GAP-ANCHORS"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-GAP-SNAPSHOT",
+    "deliverables": [
+     "TINY-GAP-SNAPSHOT"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-REPORT-STREAM",
@@ -14713,6 +14789,40 @@
     "outcome": "Both complete inventories route to the intended interleaved plans. Layer counts cannot authenticate training order."
    },
    {
+    "id": "SESSION-SPLIT-MAP",
+    "title": "Development split feasibility",
+    "action": "Determine which public split and historical initialization rules bound the possible benchmark intersection. Identify the first unavailable record using source only. No protected rosters or scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-SPLIT-MAP"
+    ],
+    "state": "waiting",
+    "priority": 185,
+    "effective": 185,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-PACKET",
+     "SESSION-ROSTER"
+    ],
+    "level": 15,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-SPLIT-MAP",
+    "deliverables": [
+     "SESSION-SPLIT-MAP"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-CAL-MARGIN",
     "title": "Calibration around due thresholds",
     "action": "Compare signed residuals above and below fixed control thresholds in invented data. Reconcile pooled bias, cancellation and bin migration between arms. Keep clocks separate. No tolerance selection.",
@@ -15017,7 +15127,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15869,7 +15979,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:01",
+   "elapsed": "1:04",
    "progress": null,
    "eta": "~18:36"
   }
@@ -21323,6 +21433,40 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "TINY-GAP-DECISION",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T08:24:20+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny training decision package (TINY-GAP-DECISION)",
+   "eval": "Offline admission review",
+   "takeaway": "Defer both proposed Tiny gap runs. Their 592 estimated GPU minutes are outside the original six budgets.",
+   "detail": {
+    "verdict": "Real controls, tested enforcement, a feasible evaluation and a separate ranked training budget remain necessary.",
+    "notes": [
+     "No real predictions or additional GPU work."
+    ]
+   }
+  },
+  {
+   "id": "TINY-GAP-ANCHORS",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T08:21:48+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny control evidence integration (TINY-GAP-ANCHORS)",
+   "eval": "Synthetic controls only",
+   "takeaway": "The simulated guard blocked 22 invalid attempts across two Tiny controls and four passes.",
+   "detail": {
+    "verdict": "The scratch test used separate evidence trees. Real controls remain unverified.",
+    "notes": [
+     "No real predictions or additional GPU work."
     ]
    }
   },

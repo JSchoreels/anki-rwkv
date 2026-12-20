@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-71 - Defer both Tiny gap candidates (Agent)
+
+The [Tiny decision package](../FACTORY_SESSION_RESERVE.md#tiny-training-decision-package-tiny-gap-decision) rules out credit for either proposed arm today. The [synthetic control check](../session-selector/HANDOFF.md#tiny-control-evidence-integration-tiny-gap-anchors) blocked all 22 invalid admission attempts. It simulated release and used separate evidence trees. Keep both grade stops and the December 28 exploration review. The fresh ranking under D-1219-02 found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.
+
+Proceed first with Tiny scheduling driver (TINY-F8-DRIVER) under D-1220-70. One detached single-thread CPU ticket on invented histories, five minutes reserved with a 275-second cap. Stop on pause, missing evidence, drift, discrepancy, timeout or device use. Preserve failures without retry. Keep Tiny candidate handoff (TINY-GAP-HANDOVER) next. Then take the following independent work, zero GPU minutes.
+
+1. Development split feasibility (SESSION-SPLIT-MAP), 45 CPU minutes. Trace the public partition rules and historical initialization exposure in the source. Bound the eligible intersection where possible and identify the upstream source of review IDs and benchmark positions. Stop at unknown provenance, unavailable source or any need for protected identities. No roster selection or scoring.
+2. Shared Tiny control records (TINY-GAP-SNAPSHOT), 60 CPU minutes. Test a read-only reader on one invented registry, queue history, release record set and receipt tree. Bind independent control digests without replacing evidence per arm. Reject conflicting tickets, partial release, stale snapshots, cross-arm substitutions and changes between reads. Stop before any live service, launcher, permit or database change.
+
+The remaining 1,940 minutes are 174 below the warning. The next Small launch would leave 1,266. The additional 592 estimated minutes and 760 maximum for the proposed pair are outside the current six caps. Reassess upon independent control verification, tested enforcement, a feasible evaluation route and a distinct ranked budget. Even with both proposals the following Small start would leave 1,184. Keep recovery open. No real inference, training expansion or change to the dispatcher.
+
 ### D-1220-70 - Test both Tiny clocks and the candidate handoff (Agent)
 
 The [Small scheduling driver](../session-selector/HANDOFF.md#small-scheduling-driver-small-driver) preserved all 96 synthetic writes. The [benchmark proposal](../session-selector/COMPARISONS.md#development-benchmark-admission-packet-session-packet) still lacks an authorized development roster and an authenticated benchmark crosswalk. No scoring admission. Preserve both grade stops. The fresh D-1219-02 review found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.
