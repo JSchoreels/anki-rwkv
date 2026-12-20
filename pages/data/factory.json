@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T05:29:04+01:00",
- "updated": "2026-12-20 05:29",
- "material": "e69f8f160c5dac07",
+ "generated_at": "2026-12-20T05:32:58+01:00",
+ "updated": "2026-12-20 05:32",
+ "material": "36ba765ab9a5628f",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3861,13 +3861,14 @@
     "effective": 135,
     "level": 9,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine which original review identities survive feature filtering and the five temporal test folds. Compare an invented mapping with independent fold boundaries. Stop on lost identity or ambiguous configuration. No real data or cache writes.",
     "ref": "SESSION-EQUALIZE",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T04:26:33+00:00",
+    "ended_at": "2026-12-20T04:32:48+00:00",
     "milestone": "SESSION-EQUALIZE"
    },
    {
@@ -5066,13 +5067,13 @@
     "effective": 136,
     "level": 15,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine whether inactive projection columns stay zero across both passes by tracing initialization, gradients, optimizer grouping, matrix mixing, decay and continuation. Identify missing premises separately for inherited and padded columns. Source only.",
     "ref": "SESSION-MASK-INVARIANT",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-20T04:32:48+00:00",
     "milestone": "SESSION-MASK-INVARIANT"
    },
    {
@@ -11154,10 +11155,10 @@
     "members": [
      "SESSION-EQUALIZE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 135,
     "effective": 135,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-SELECTOR",
      "SESSION-ONE-SOURCE"
@@ -11169,8 +11170,9 @@
     "deliverables": [
      "SESSION-EQUALIZE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T04:26:33+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:26:33+00:00",
+    "ended_at": "2026-12-20T04:32:48+00:00"
    },
    {
     "id": "DUE-PULLS",
@@ -12332,11 +12334,10 @@
     "members": [
      "SESSION-MASK-INVARIANT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 136,
     "effective": 136,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-W8-MASK",
      "SESSION-MUON-MAP",
@@ -12349,7 +12350,8 @@
     "deliverables": [
      "SESSION-MASK-INVARIANT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T04:32:48+00:00"
    }
   ],
   "reserve": {
@@ -12364,9 +12366,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -13216,7 +13218,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "9:31",
+   "elapsed": "9:35",
    "progress": null,
    "eta": "~07:11"
   }
