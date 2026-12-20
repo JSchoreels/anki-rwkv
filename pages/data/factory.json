@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-20T07:20:04+01:00",
- "updated": "2026-12-20 07:20",
- "material": "fb845a3984d024cb",
- "summary": "running 002750",
+ "generated_at": "2026-12-20T07:23:02+01:00",
+ "updated": "2026-12-20 07:23",
+ "material": "e4af207249727370",
+ "summary": "running 002956, finished 002750",
  "graph": {
   "version": 1,
   "paused": false,
@@ -433,13 +433,14 @@
     "effective": 10,
     "level": 0,
     "minutes": 840,
-    "state": "running",
+    "state": "done",
     "reason": "",
     "ticket": "002750",
     "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
     "ref": "SM238",
-    "path_minutes": 865,
+    "path_minutes": 840,
     "started_at": "2026-12-19T18:57:30+00:00",
+    "ended_at": "2026-12-20T06:22:35+00:00",
     "milestone": "SM238"
    },
    {
@@ -451,15 +452,15 @@
     "effective": 11,
     "level": 0,
     "minutes": 840,
-    "state": "waiting",
-    "reason": "GPU already reserved",
-    "ticket": null,
+    "state": "running",
+    "reason": "",
+    "ticket": "002956",
     "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
     "ref": "SM238",
-    "wait_for": "lane",
     "path_minutes": 865,
-    "automatic": true,
-    "milestone": "SM238"
+    "started_at": "2026-12-20T06:22:35+00:00",
+    "milestone": "SM238",
+    "eta_at": "2026-12-20T18:36:35+01:00"
    },
    {
     "id": "SM238-GAP",
@@ -6945,18 +6946,18 @@
      "SM238-REVIEW"
     ],
     "state": "running",
-    "priority": 10,
-    "effective": 10,
+    "priority": 11,
+    "effective": 11,
     "reason": "",
     "needs": [],
     "level": 0,
     "lane": "GPU",
-    "ticket": "002750",
-    "focus": "SM238-NONE",
+    "ticket": "002956",
+    "focus": "SM238-HISTORY",
     "deliverables": [
      "SM238-REVIEW"
     ],
-    "completed": 0,
+    "completed": 1,
     "started_at": "2026-12-19T18:57:30+00:00"
    },
    {
@@ -14156,12 +14157,11 @@
    }
   ],
   "reserve": {
-   "gpu_minutes": 2614,
+   "gpu_minutes": 1940,
    "target_minutes": 1440,
    "refill_minutes": 2114,
    "shortfall_minutes": 0,
    "gpu_jobs": [
-    "SM238-HISTORY",
     "SM238-GAP",
     "SM238-BOTH",
     "SM239-NONE",
@@ -14169,7 +14169,7 @@
    ],
    "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -14213,7 +14213,7 @@
     "start": "2026-11-23",
     "end": "2026-12-20",
     "seconds": {
-     "accuracy": 1367239,
+     "accuracy": 1408344,
      "size": 215793,
      "speed": 12316,
      "delivery": 84980,
@@ -14225,7 +14225,7 @@
     "start": "2026-12-14",
     "end": "2026-12-20",
     "seconds": {
-     "accuracy": 255321,
+     "accuracy": 296426,
      "size": 17,
      "speed": 803,
      "delivery": 0,
@@ -14249,7 +14249,7 @@
     "start": "2026-12-01",
     "end": "2026-12-20",
     "seconds": {
-     "accuracy": 991152,
+     "accuracy": 1032257,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -15009,19 +15009,19 @@
  },
  "now": [
   {
-   "what": "Small without session inputs (SM238-NONE).",
-   "id": "SM238-NONE, ticket 002750",
+   "what": "Small with position and recent lapses (SM238-HISTORY).",
+   "id": "SM238-HISTORY, ticket 002956",
    "kind": "gpu-train",
-   "decides": "Establish the matched control with all six session features masked. Verify masks and both pass orders before separate scoring.",
+   "decides": "Test whether two history features preserve the live prediction benefit without the current gap. Verify masks and both pass orders before separate scoring.",
    "why": "",
-   "job": "Small without session inputs (SM238-NONE)",
+   "job": "Small with position and recent lapses (SM238-HISTORY)",
    "linked": true,
    "track": "accuracy",
-   "ticket": "002750-sm238",
-   "started": "19:57",
-   "elapsed": "11:22",
+   "ticket": "002956-sm238",
+   "started": "07:22",
+   "elapsed": "0:00",
    "progress": null,
-   "eta": ""
+   "eta": "~18:36"
   }
  ],
  "charts": [
@@ -15194,6 +15194,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "002750-sm238",
+   "id": "SM238-NONE",
+   "what": "Small without session inputs (SM238-NONE)",
+   "outcome": "",
+   "ended": "07:22",
+   "date": "12-20",
+   "exit": 0,
+   "ran": "11:25:05"
+  },
+  {
    "ticket": "002747-w01device",
    "id": "W01-DEVICE",
    "what": "Tiny selector device comparison (W01-DEVICE), clean paired timing and memory, no evaluation",
@@ -15242,16 +15252,6 @@
    "date": "12-18",
    "exit": 0,
    "ran": "11:15:09"
-  },
-  {
-   "ticket": "002701-sm233",
-   "id": "SM233-EXTRA",
-   "what": "Tiny extra pass with 20% grade weight (SM233-EXTRA)",
-   "outcome": "Training completed. The historical binary export cannot verify individual grades. Scoring remains on hold.",
-   "ended": "19:45",
-   "date": "12-17",
-   "exit": 0,
-   "ran": "0:46:57"
   }
  ],
  "plan": [
@@ -15263,11 +15263,12 @@
    "what": "Small without session inputs (SM238-NONE).",
    "when": "Two public training passes · 674 GPU minutes estimated, 840 maximum",
    "decides": "Establish the matched control with all six session features masked. Verify masks and both pass orders before separate scoring.",
-   "state": "running",
+   "state": "done",
+   "ended": "07:22",
+   "exit": 0,
    "started": "19:57",
-   "ticket": "002750-sm238",
    "started_at": "2026-12-19T19:57:30+01:00",
-   "ends_at": "2026-12-20T07:11:30+01:00"
+   "ended_at": "2026-12-20T07:22:35+01:00"
   },
   {
    "id": "SM238-HISTORY",
@@ -15277,7 +15278,11 @@
    "what": "Small with position and recent lapses (SM238-HISTORY).",
    "when": "Two public training passes · 674 GPU minutes estimated, 840 maximum",
    "decides": "Test whether two history features preserve the live prediction benefit without the current gap. Verify masks and both pass orders before separate scoring.",
-   "state": "planned"
+   "state": "running",
+   "started": "07:22",
+   "ticket": "002956-sm238",
+   "started_at": "2026-12-20T07:22:35+01:00",
+   "ends_at": "2026-12-20T18:36:35+01:00"
   },
   {
    "id": "SM238-GAP",
