@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Test targeted Tiny snapshot reads (D-1220-34)](DECISIONS-full.md#d-1220-34---test-targeted-tiny-snapshot-reads-agent). Check exact partial recovery and include the owner index in storage costs.
 - **Agent** - [Verify Tiny recurrence launch arguments (D-1220-33)](DECISIONS-full.md#d-1220-33---verify-tiny-recurrence-launch-arguments-agent). Check both host paths and the trainer length limit without launching kernels.
 - **Agent** - [Restore previous answers across packed batches (D-1220-32)](DECISIONS-full.md#d-1220-32---restore-previous-answers-across-packed-batches-agent). Exclude cold starts and cuts without prior context. Check dormant cards without replaying answers.
 - **Agent** - [Check complete batched scheduling inputs (D-1220-31)](DECISIONS-full.md#d-1220-31---check-complete-batched-scheduling-inputs-agent). Require all 98 fields to agree with scalar references across six masks.

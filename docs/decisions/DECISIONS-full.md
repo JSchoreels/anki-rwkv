@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-34 - Test targeted Tiny snapshot reads (Agent)
+
+[Interrupted replacement](../live-training/HANDOFF.md#safe-replacement-of-shared-tiny-snapshots-t24-commit) preserved sparse savings under a simulated atomic root switch. Keep full copies for dense changes. Assigning complete batched scheduling inputs (SESSION-ENCODER) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps previous answers across packed batches (SESSION-SHIFT-RESTORE) and Tiny recurrence launch arguments (W03-ABI) first. Add targeted Tiny snapshot reads (T24-LOOKUP, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.
+
+The existing reader visits every record to identify its owner. Bind an ordered signed-owner index to the committed root. On invented sparse, dense and alternating four- and eight-point windows, compare single-card, sibling, scattered and full requests with full recovery followed by selection. Include duplicate requests, absent, deleted and reused IDs, rank changes, eviction and prior generations. Require exact card and note bytes, one fetch per distinct touched owner and no access to untouched payloads. Count index, journal and root bytes, retained and replacement maxima, lookup and payload bytes and requests against protected full and shared copies.
+
+Require reduced sparse subset reads and both sparse storage measures below full copies at both windows. Park on mismatch, ineffective wrong-owner, stale-root or touched-record fault, insufficient savings or scope drift. Untouched corruption still requires a full audit. Preserve the newest-first stop. No timing, persistence, native or device claim. Withdraw if equivalent evidence appears. No queued task is superseded.
+
 ### D-1220-33 - Verify Tiny recurrence launch arguments (Agent)
 
 [Matched queue scores](../session-selector/HANDOFF.md#match-idle-queue-scores-to-recorded-scheduling-predictions-session-pool-bridge) caught swaps invisible in the due count. Require matching raw scores for the recorded card. Assigning safe Tiny snapshot replacement (T24-COMMIT) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps complete batched scheduling inputs (SESSION-ENCODER) and previous answers across packed batches (SESSION-SHIFT-RESTORE) first. Add Tiny recurrence launch arguments (W03-ABI, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.

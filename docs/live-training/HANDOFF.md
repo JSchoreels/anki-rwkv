@@ -128,3 +128,18 @@ Across 25 sparse snapshots, records used 89,786 written bytes and manifests used
 Run the [interruption simulation](../../scripts/check_t24_commit.py) once under the detached cpu-heavy lane, one numerical thread, five minutes reserved with a 275-second worker limit. The private runbook `artifacts/factory-page/codex/t24-commit/fixtures.py` records the generated ticket and terminal status in `queue.log` and the receipt in `passed.json`. Check the wrapper digest, three script pins, queue history and release. Stop on pause, discrepancy, missed control, source drift, timeout or lost sparse savings. Preserve any STOP. No retry. Keep the stopped newest-first comparison closed.
 
 Simulate 25 updates each for sparse, dense and alternating changes at four and eight retained snapshots. Alternating changes splice synthetic payloads from independent streams to test storage churn. Both full and shared copies use an atomic root switch and a staging journal. Recover from the committed root alone after each simulated interruption. Require exact old or new windows, repeatable cleanup and no unreachable records after reclamation. Expect 7,796 interruption checks across the six comparisons and 600 rejected faults. Include object keys, lengths, payloads, roots and journal space in maximum retained and replacement bytes. Require shared records to reduce both sparse measures at both windows. Report dense and alternating costs separately. No filesystem durability, native persistence, device or timing claim.
+
+**Outcome, December 20.** Safe replacement of shared Tiny snapshots (002893-t24commit) recovered the exact committed window at all 7,796 simulated interruptions. Cleanup was repeatable and left no unreferenced objects. Both policies rejected every injected fault, 600 in total. Receipt `c069411a642732881ed8eadd7396d50dd576fbf2f243c554dde48e2911f55473`. No rerun.
+
+The first number is maximum retained bytes after cleanup. The second is maximum bytes during replacement. Both policies include object keys, lengths, payloads, the committed root and any staged journal.
+
+| Changes | Points | Protected full copies | Protected shared records |
+| --- | ---: | ---: | ---: |
+| Sparse | 4 | 116,904 / 146,384 | 42,798 / 47,032 |
+| Sparse | 8 | 233,768 / 263,504 | 58,678 / 63,168 |
+| Dense | 4 | 145,704 / 180,871 | 152,232 / 188,963 |
+| Dense | 8 | 286,760 / 323,120 | 299,816 / 337,808 |
+| Alternating | 4 | 143,400 / 179,504 | 116,426 / 121,313 |
+| Alternating | 8 | 286,760 / 323,120 | 199,310 / 204,453 |
+
+With eight recovery points, shared records reduced retained and peak bytes by 74.90% and 76.03% for sparse changes and by 30.50% and 36.73% for alternating changes. Dense changes increased both by about 4.55%. Keep full copies for dense updates. Test [targeted reads](../decisions/DECISIONS-full.md#d-1220-34---test-targeted-tiny-snapshot-reads-agent) next. These deterministic storage comparisons assume one atomic root switch in memory. They establish no filesystem durability or performance result.

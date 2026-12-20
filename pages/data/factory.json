@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T03:42:12+01:00",
- "updated": "2026-12-20 03:42",
- "material": "0d2531bca3a57cf9",
+ "generated_at": "2026-12-20T03:43:05+01:00",
+ "updated": "2026-12-20 03:43",
+ "material": "770a3dfa47ce0375",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -11800,7 +11800,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "7:44",
+   "elapsed": "7:45",
    "progress": null,
    "eta": "~07:11"
   }
@@ -17184,6 +17184,25 @@
   }
  ],
  "results": [
+  {
+   "id": "T24-COMMIT",
+   "track": "size",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T03:39:03+01:00",
+   "gpu_minutes": 0,
+   "name": "Safe replacement of shared Tiny snapshots (T24-COMMIT)",
+   "eval": "Simulated interruptions across 25 synthetic snapshots per pattern at four and eight retained points",
+   "takeaway": "At eight recovery points shared records saved 74.90% of retained bytes for sparse changes and 30.50% for alternating changes. Dense changes cost 4.55% more.",
+   "detail": {
+    "verdict": "Keep full copies for dense updates. Test targeted reads for sparse updates.",
+    "notes": [
+     "All 7,796 simulated interruptions recovered the expected old or new window. All 600 injected faults were detected.",
+     "At eight sparse recovery points the protected full copies used 233,768 retained bytes and peaked at 263,504. Shared records used 58,678 and peaked at 63,168. Both include object keys, roots and the staging journal where present.",
+     "This assumes atomic replacement of one root in memory. Filesystem durability and native performance remain unverified."
+    ]
+   }
+  },
   {
    "id": "SESSION-POOL-BRIDGE",
    "track": "accuracy",
