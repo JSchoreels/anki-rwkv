@@ -2074,3 +2074,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (3ade0c35, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,066 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified runner, both source pins and receipt. All 55,296 synthetic refreshes matched the full rebuilds.
+
+## 2026-12-20 02:24 Brussels — Publish queue identities and benchmark membership plan (002868-factory-roster-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,066 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Queue identity result (321d56e2) verified.
+
+## 2026-12-20 02:27 Brussels — Benchmark membership (002869-sessionmaskbind)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.6 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (321d56e2, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,073 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified runner, 12 source pins and receipt. Three invalid inputs stopped before reading predictions. Both history blocks released.

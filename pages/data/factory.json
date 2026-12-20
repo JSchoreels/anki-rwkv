@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:30:39+01:00",
- "updated": "2026-12-20 02:30",
- "material": "b66ee6f4e92dec0b",
+ "generated_at": "2026-12-20T02:31:17+01:00",
+ "updated": "2026-12-20 02:31",
+ "material": "197d583769f4fd9c",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2740,6 +2740,28 @@
     "assigned_at": "2026-12-19T21:14:45+00:00",
     "ended_at": "2026-12-19T21:20:00+00:00",
     "milestone": "SESSION-ID"
+   },
+   {
+    "id": "SESSION-SHIFT",
+    "title": "Verify previous-answer shift storage",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SLOTS",
+     "SESSION-FACTOR-CHAIN",
+     "SESSION-ADAPTER"
+    ],
+    "priority": 104,
+    "effective": 104,
+    "level": 6,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare card and shared-note shifts with a scalar reference for both mixer roles. Determine whether extra live and boundary probes or split restoration change the next true read. Require exact bytes, unchanged inputs and rejection of owner, scale, self-selection and probe-write faults. Stop on ambiguity, mismatch, missed control, source drift, equivalent evidence or device dependency. No inference or scoring.",
+    "ref": "SESSION-SHIFT",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-SHIFT"
    },
    {
     "id": "SESSION-TIME-SOURCE",
@@ -8405,6 +8427,41 @@
     "outcome": "Past identity bytes, first days and calendar phases stayed fixed after five invented updates in four schedules. Batch, disk and model parity remain open."
    },
    {
+    "id": "SESSION-SHIFT",
+    "title": "Verify previous-answer shift storage",
+    "action": "Compare card and shared-note shifts with a scalar reference for both mixer roles. Determine whether extra live and boundary probes or split restoration change the next true read. Require exact bytes, unchanged inputs and rejection of owner, scale, self-selection and probe-write faults. Stop on ambiguity, mismatch, missed control, source drift, equivalent evidence or device dependency. No inference or scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-SHIFT"
+    ],
+    "state": "waiting",
+    "priority": 104,
+    "effective": 104,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SLOTS",
+     "SESSION-FACTOR-CHAIN",
+     "SESSION-ADAPTER"
+    ],
+    "level": 6,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-SHIFT",
+    "deliverables": [
+     "SESSION-SHIFT"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-TIME-SOURCE",
     "title": "Require independent review clock provenance",
     "action": "Define an independent event map between two invented export revisions. Check per-user row identity, card mapping, signed timestamp arithmetic and retained membership. Reject swaps, circular evidence and missing keys. Leave real alignment unverified.",
@@ -9961,7 +10018,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T01:23:23+00:00",
-    "ended_at": "2026-12-20T01:28:33+00:00"
+    "ended_at": "2026-12-20T01:28:33+00:00",
+    "outcome": "Swapping benchmark membership changed synthetic live loss with identical prediction files and counts. The guard rejected all three invalid inputs before reading predictions and preserved valid results."
    },
    {
     "id": "SESSION-META-PIPE",
@@ -10162,9 +10220,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -16398,6 +16456,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-MASK-BIND",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T02:27:16+01:00",
+   "gpu_minutes": 0,
+   "name": "Benchmark membership (SESSION-MASK-BIND)",
+   "eval": "Two invented histories with six live and four boundary outcomes",
+   "takeaway": "Swapping benchmark flags changed synthetic live loss with identical prediction files and counts. All three invalid inputs stopped before prediction reads.",
+   "detail": {
+    "verdict": "Valid reports matched and both sparse stops held. No model verdict.",
+    "notes": [
+     "The boundary result stayed fixed. The guard also rejected a matching source and packet rewrite and a reordered input.",
+     "This tests synthetic evidence handling. It does not show contamination of real scores."
+    ]
+   }
+  },
   {
    "id": "DUE-ROSTER",
    "track": "accuracy",
