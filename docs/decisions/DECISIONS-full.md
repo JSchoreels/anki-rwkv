@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-17 - Check wide Tiny normalization addresses (Agent)
+
+The [newest-first snapshot test](../live-training/HANDOFF.md#newest-first-tiny-snapshots-t24-reverse) stopped on an ineffective deletion. Its injector correction is untested. Preserve the stop and withhold a comparison verdict. After assigning Tiny recurrence indexing (W03-INDEX), two independent CPU preparations remained. The fresh ranking under D-1219-02 keeps Tiny gradient copies (W05-GRAD-FLOW) and sparse scheduling coverage (SESSION-COVERAGE) first, then adds wide Tiny normalization addresses (W02-ADDRESS, 45 CPU minutes). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+Earlier arithmetic and dispatch checks leave cross-channel addressing untested. Extract the [wide normalization expressions](../../rwkv/model/exact_group_norm.py) at `bf5c05cd` without compiling. Compare 64 channels and four groups at 128, 129, 511, 512, 513 and 102,600 rows. Verify all 4,096 partial slots, the 32 residues per tree and the group used to read mean and reciprocal standard deviation. Require wrong block axis, channel stride, group boundary and partial alias mutations to fail.
+
+Stop on source drift, ambiguous extraction, missed faults, mismatch or equivalent evidence. Keep device work closed. Withdraw unused preparation if superseded. No queued task is superseded.
+
 ### D-1220-16 - Identify sparse scheduling coverage before scoring (Agent)
 
 After assigning newest-first Tiny snapshots (T24-REVERSE), two CPU preparations remained. The fresh ranking under D-1219-02 keeps Tiny recurrence indexing (W03-INDEX) and Tiny gradient copies (W05-GRAD-FLOW) first, then adds sparse scheduling coverage (SESSION-COVERAGE, 45 CPU minutes). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.

@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Check wide Tiny normalization addresses (D-1220-17)](DECISIONS-full.md#d-1220-17---check-wide-tiny-normalization-addresses-agent). Keep the failed snapshot test stopped and check cross-channel indexing on CPU.
 - **Agent** - [Identify sparse scheduling coverage before scoring (D-1220-16)](DECISIONS-full.md#d-1220-16---identify-sparse-scheduling-coverage-before-scoring-agent). Test source-derived coverage and exclusion reasons on invented histories.
 - **Agent** - [Trace Tiny gradient copies in the carried path (D-1220-15)](DECISIONS-full.md#d-1220-15---trace-tiny-gradient-copies-in-the-carried-path-agent). Trace layout changes in a synthetic CPU graph before considering any copy optimization.
 - **Agent** - [Check Tiny recurrence indexing before compilation (D-1220-14)](DECISIONS-full.md#d-1220-14---check-tiny-recurrence-indexing-before-compilation-agent). Inspect the generated offsets and reductions using a CPU reference.

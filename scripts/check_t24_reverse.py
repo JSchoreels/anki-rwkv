@@ -84,9 +84,14 @@ def inventory(history, keep, period, prior):
                 for key in store:
                     rejected += faults(store, pins, key)
                 if not store[-oldest][0]:
-                    # The target patch must also reject the wrong newer dependency.
+                    # Time runs backward in this map. Remove the actual next point.
+                    damaged = store.copy()
+                    dependency = -(oldest + 1)
+                    assert dependency in damaged
+                    del damaged[dependency]
+                    assert len(damaged) == len(store) - 1
                     try:
-                        restore({k: v for k, v in store.items() if k != 1-oldest}, pins, -oldest)
+                        restore(damaged, pins, -oldest)
                     except ValueError:
                         rejected += 1
                     else:

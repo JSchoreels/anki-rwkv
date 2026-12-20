@@ -2004,3 +2004,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (14ac4077, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,031 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified runner, 13 source pins and receipt. All three synthetic blocks released their buffers and sampled events. Rejected 15 faults.
+
+## 2026-12-20 01:54 Brussels — Publish streaming recall and newest-first snapshot plan (002858-factory-report-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,031 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Streaming recall and newest-first plan (ac793735) verified.
+
+## 2026-12-20 01:56 Brussels — Newest-first Tiny snapshots (002859-t24reverse)
+- verdict: clean workflow, failed fixture
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.6 seconds of 5 minutes) · 4 exit: ok (1 handled, STOP preserved, no receipt or retry)
+- 5 handoff: ok (ac793735, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,037 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- The orphan test removed no dependency from its reversed map. No recovery verdict. The original source and failed log remain available.
