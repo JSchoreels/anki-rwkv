@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:25:58+01:00",
- "updated": "2026-12-20 02:25",
- "material": "88f21ad4e3480748",
+ "generated_at": "2026-12-20T02:30:39+01:00",
+ "updated": "2026-12-20 02:30",
+ "material": "b66ee6f4e92dec0b",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3528,13 +3528,13 @@
     "effective": 104,
     "level": 9,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Deliver a verifier that decides whether each packet belongs to its registered training endpoint before reduction. Check six required roles and two optional controls in one synthetic batch. Bind original endpoint, mask, scorer revision, observed card and note routes and ordered output hashes. Verify matched reference and low-rank formats separately. Reject role swaps, preset fallback, mixed precision, source drift and rehashed swaps. Stop on mismatch, ineffective fault, equivalent evidence or real input requirement. No scoring admission or format selection.",
     "ref": "SESSION-SCORE-PINS",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T01:28:33+00:00",
     "milestone": "SESSION-SCORE-PINS"
    },
    {
@@ -3741,13 +3741,14 @@
     "effective": 104,
     "level": 10,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Bind both masks and ordered source identities before reading synthetic arm outputs. Swap benchmark membership between first-seen cards without changing prediction bytes or totals. Require a changed unguarded reference and rejection before reduction. Preserve valid results, block release and both sparse stops. Stop on mismatch, ineffective injection, missed fault or equivalent evidence. No scoring or grade linkage.",
     "ref": "SESSION-MASK-BIND",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T01:23:23+00:00",
+    "ended_at": "2026-12-20T01:28:33+00:00",
     "milestone": "SESSION-MASK-BIND"
    },
    {
@@ -9730,11 +9731,10 @@
     "members": [
      "SESSION-SCORE-PINS"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 104,
     "effective": 104,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-PAIR-PINS",
      "SESSION-SLOTS",
@@ -9747,7 +9747,8 @@
     "deliverables": [
      "SESSION-SCORE-PINS"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T01:28:33+00:00"
    },
    {
     "id": "SESSION-META-EXACT",
@@ -9942,10 +9943,10 @@
     "members": [
      "SESSION-MASK-BIND"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 104,
     "effective": 104,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-COVERAGE",
      "SESSION-REPORT-STREAM",
@@ -9958,8 +9959,9 @@
     "deliverables": [
      "SESSION-MASK-BIND"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T01:23:23+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T01:23:23+00:00",
+    "ended_at": "2026-12-20T01:28:33+00:00"
    },
    {
     "id": "SESSION-META-PIPE",
@@ -10160,9 +10162,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -11012,7 +11014,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "6:28",
+   "elapsed": "6:33",
    "progress": null,
    "eta": "~07:11"
   }
