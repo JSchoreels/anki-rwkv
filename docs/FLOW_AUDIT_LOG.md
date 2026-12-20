@@ -2396,3 +2396,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (b2e91aac, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,227 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified wrapper, 26 scripts, 24 synthetic comparisons, 32 holds and 16 rejected faults. No real model verdict.
+
+## 2026-12-20 04:46 Brussels — Publish decision evidence and live gain protocol (002914-factory-decision-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,227 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Decision evidence (c951682b) verified.
+
+## 2026-12-20 04:49 Brussels — Live gain retained without the gap (002915-sessionretain)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.7 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (c951682b, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,234 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified wrapper, 18 scripts, 32 synthetic cases, 16 interpretable fractions, 2,000 paired draws and eight rejected swaps. No model verdict.

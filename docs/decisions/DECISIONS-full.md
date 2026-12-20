@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-45 - Trace clock inputs and native state formats (Agent)
+
+[Live gain retained](../session-selector/HANDOFF.md#live-gain-retained-without-the-gap-session-retain) passed synthetic arithmetic only. The [calibration review](../session-selector/COMPARISONS.md#calibration-rules-for-full-pass-comparisons-session-cal-scope) found no full-pass tolerance. Keep real scoring on hold. The fresh ranking under D-1219-02 restores three independent CPU preparations after assigning live screen sensitivity (SESSION-POWER). Preserve 2,614 unstarted GPU minutes. Each review permits up to 30 light CPU minutes and zero GPU minutes.
+
+1. Single-export clock feasibility (SESSION-ONE-SOURCE). Trace the [timestamp schema](../DATA_QUALITY.md#dq02-timestamped-review-identity-and-containment), pinned readers, feature and scoring sources for identity, grouping, days, segments, metadata, eligibility, grade, clocks and ordering. Report the first incompatibility or change in what is measured. A single source cannot establish historical training alignment.
+2. Native session mask compatibility (SESSION-NATIVE-MASK) stays ready under D-1220-44.
+3. Native state precision by size (SESSION-NATIVE-STATE). Map build 126 production routing, defaults, overrides, headers, card and note widths, rank changes and shift quantization to Python formats. Include warm-up, resident and restored state. This covers delivery and size within the scheduling priority. Their four-week GPU shares were 5.1% and 12.8%.
+
+Stop on missing or conflicting sources, equivalent evidence, time cap or a need for data, checkpoints, compilation, execution or app changes. State any missing evidence. No input substitution, precision choice, numerical parity claim or change to existing holds. Remove unstarted reviews if equivalent evidence emerges.
+
 ### D-1220-44 - Trace native session mask compatibility (Agent)
 
 [Separate live and scheduling decisions](../session-selector/HANDOFF.md#separate-live-and-scheduling-decisions-session-decision) matched 24 synthetic comparisons. Assigning live gain retained without the gap (SESSION-RETAIN) left two independent CPU preparations. The fresh ranking under D-1219-02 puts calibration rules (SESSION-CAL-SCOPE) ahead of screen sensitivity (SESSION-POWER) because unresolved calibration limits affect scoring eligibility. Add native session mask compatibility (SESSION-NATIVE-MASK) third. This addresses a delivery risk within the scheduling priority for 30 light CPU minutes and zero GPU minutes. Delivery accounts for 5.1% of four-week GPU time. Keep all 2,614 unstarted GPU minutes and existing holds.

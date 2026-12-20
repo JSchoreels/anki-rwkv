@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:52:10+01:00",
- "updated": "2026-12-20 04:52",
- "material": "0bb3c4fec4781096",
+ "generated_at": "2026-12-20T04:54:31+01:00",
+ "updated": "2026-12-20 04:54",
+ "material": "03046c299e4f0cd4",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1843,13 +1843,14 @@
     "effective": 122,
     "level": 3,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine which calibration rules apply to live and previous-answer comparisons. Trace each size, reference, denominator, probability field and tolerance to its source. Mark unresolved rules explicitly. Stop on missing or conflicting authority, equivalent evidence, inaccessible source, timeout or need for real inputs. No threshold selection or scoring.",
     "ref": "SESSION-CAL-SCOPE",
     "path_minutes": 30,
     "assigned_at": "2026-12-20T03:50:22+00:00",
+    "ended_at": "2026-12-20T03:52:18+00:00",
     "milestone": "SESSION-CAL-SCOPE"
    },
    {
@@ -1873,6 +1874,27 @@
     "assigned_at": "2026-12-19T20:36:45+00:00",
     "ended_at": "2026-12-19T20:41:54+00:00",
     "milestone": "SESSION-SLOTS"
+   },
+   {
+    "id": "SESSION-NATIVE-STATE",
+    "title": "Native state precision by size",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-CODEC",
+     "SESSION-PRECISION"
+    ],
+    "priority": 126,
+    "effective": 126,
+    "level": 3,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare build 126 precision routing and restored state headers with the proposed Python formats for each size. Trace warm-up, resident and restored state. Stop on missing or conflicting sources, equivalent evidence, timeout or need for data, execution or app changes. No format decision or parity claim.",
+    "ref": "SESSION-NATIVE-STATE",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-NATIVE-STATE"
    },
    {
     "id": "SESSION-ENDPOINTS",
@@ -3457,6 +3479,27 @@
     "milestone": "SESSION-CARRY-KEY"
    },
    {
+    "id": "SESSION-ONE-SOURCE",
+    "title": "Single-export clock feasibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-CLOCK-EVIDENCE",
+     "SESSION-SCOPE"
+    ],
+    "priority": 124,
+    "effective": 124,
+    "level": 8,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace whether one timestamped partition could supply every field for paired development comparisons. Report field compatibility, first mismatch and evidence needed. Stop on missing or conflicting sources, equivalent evidence, timeout or need for data or execution. No substitution or scoring.",
+    "ref": "SESSION-ONE-SOURCE",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-ONE-SOURCE"
+   },
+   {
     "id": "W03-PARITY",
     "title": "Long Tiny recurrence parity fixtures",
     "lane": "CPU",
@@ -4302,13 +4345,13 @@
     "effective": 123,
     "level": 12,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Decide how reliably the fixed live screen distinguishes small gains from rare harm in invented paired losses. Compare 32, 100 and 250 simulated histories with exact two-point checks and Monte Carlo uncertainty. Reject unpaired evidence. Stop on estimator mismatch, ineffective injection, source drift, timeout, equivalent evidence or real inputs. No roster or scoring decision.",
     "ref": "SESSION-POWER",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T03:52:18+00:00",
     "milestone": "SESSION-POWER"
    },
    {
@@ -4571,8 +4614,8 @@
      "SESSION-MASK",
      "SESSION-UPDATES"
     ],
-    "priority": 124,
-    "effective": 124,
+    "priority": 125,
+    "effective": 125,
     "level": 13,
     "minutes": 30,
     "state": "waiting",
@@ -7584,10 +7627,10 @@
     "members": [
      "SESSION-CAL-SCOPE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 122,
     "effective": 122,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-SCOPE",
      "SESSION-CAL"
@@ -7599,8 +7642,10 @@
     "deliverables": [
      "SESSION-CAL-SCOPE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T03:50:22+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T03:50:22+00:00",
+    "ended_at": "2026-12-20T03:52:18+00:00",
+    "outcome": "Earlier Small pilots used clipped recall. No numeric tolerance or equality rule was established for full-pass raw recall. Keep scoring on hold."
    },
    {
     "id": "SESSION-SLOTS",
@@ -7637,6 +7682,40 @@
     "assigned_at": "2026-12-19T20:36:45+00:00",
     "ended_at": "2026-12-19T20:41:54+00:00",
     "outcome": "Both synthetic slots routed six-bit and eight-bit factors, switched ranks at write 16 and reset between arms. Six faults rejected. No numerical parity claim."
+   },
+   {
+    "id": "SESSION-NATIVE-STATE",
+    "title": "Native state precision by size",
+    "action": "Compare build 126 precision routing and restored state headers with the proposed Python formats for each size. Trace warm-up, resident and restored state. Stop on missing or conflicting sources, equivalent evidence, timeout or need for data, execution or app changes. No format decision or parity claim.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-NATIVE-STATE"
+    ],
+    "state": "waiting",
+    "priority": 126,
+    "effective": 126,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-CODEC",
+     "SESSION-PRECISION"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-NATIVE-STATE",
+    "deliverables": [
+     "SESSION-NATIVE-STATE"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-ENDPOINTS",
@@ -10039,6 +10118,40 @@
     "outcome": "All 340 synthetic lookups matched across two users including 16 after an intervening window. No model or checkpoint claim."
    },
    {
+    "id": "SESSION-ONE-SOURCE",
+    "title": "Single-export clock feasibility",
+    "action": "Trace whether one timestamped partition could supply every field for paired development comparisons. Report field compatibility, first mismatch and evidence needed. Stop on missing or conflicting sources, equivalent evidence, timeout or need for data or execution. No substitution or scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-ONE-SOURCE"
+    ],
+    "state": "waiting",
+    "priority": 124,
+    "effective": 124,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-CLOCK-EVIDENCE",
+     "SESSION-SCOPE"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-ONE-SOURCE",
+    "deliverables": [
+     "SESSION-ONE-SOURCE"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-CAPACITY",
     "title": "Project displayed review counts",
     "action": "Apply fixed deck limits to synthetic changing eligibility. Separate capped, uncapped and potential counts, interday priority, exempt repeats, minimum pulls, new reservations and parent limits. Reject ambiguous scope, duplicate slots or disagreement with build 126 examples. No application execution.",
@@ -11215,11 +11328,10 @@
     "members": [
      "SESSION-POWER"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 123,
     "effective": 123,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-SCORE-REPORT",
      "SESSION-INTERVAL",
@@ -11232,7 +11344,8 @@
     "deliverables": [
      "SESSION-POWER"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T03:52:18+00:00"
    },
    {
     "id": "SESSION-FULL-CLOCK",
@@ -11460,7 +11573,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T03:44:48+00:00",
-    "ended_at": "2026-12-20T03:50:22+00:00"
+    "ended_at": "2026-12-20T03:50:22+00:00",
+    "outcome": "All 32 synthetic cases matched. Reported 16 fractions and withheld 16 where the full gain was missing, nonpositive or uncertain. Rejected eight swaps."
    },
    {
     "id": "SESSION-NATIVE-MASK",
@@ -11479,8 +11593,8 @@
      "SESSION-NATIVE-MASK"
     ],
     "state": "waiting",
-    "priority": 124,
-    "effective": 124,
+    "priority": 125,
+    "effective": 125,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -11546,9 +11660,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -12398,7 +12512,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:54",
+   "elapsed": "8:57",
    "progress": null,
    "eta": "~07:11"
   }
@@ -17782,6 +17896,42 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-CAL-SCOPE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T04:52:29+01:00",
+   "gpu_minutes": 0,
+   "name": "Calibration rules for full-pass comparisons (SESSION-CAL-SCOPE)",
+   "eval": "Source review of filtered Tiny and two Small scheduling studies",
+   "takeaway": "The earlier Small pilots allowed a 0.005 increase on clipped predictions. The current comparison uses raw recall and has no approved tolerance.",
+   "detail": {
+    "verdict": "Keep scoring on hold.",
+    "notes": [
+     "Freeze the allowed increase and equality rule for pooled absolute bias and ten-bin error for each size and clock.",
+     "Source review only. No inputs or model outputs accessed."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-RETAIN",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T04:49:18+01:00",
+   "gpu_minutes": 0,
+   "name": "Live gain retained without the gap (SESSION-RETAIN)",
+   "eval": "32 invented comparisons across Small and Tiny at two precisions",
+   "takeaway": "The check reported 16 fractions and withheld 16 when the full gain was missing, nonpositive or uncertain.",
+   "detail": {
+    "verdict": "The calculation passed. Actual model gains remain unknown.",
+    "notes": [
+     "The constructed 50% case had a descriptive 95% paired interval from 25% to 100% across 2,000 draws.",
+     "The check rejected eight swaps with recomputed hashes. Primary results stayed unchanged."
+    ]
+   }
+  },
   {
    "id": "SESSION-DECISION",
    "track": "accuracy",
