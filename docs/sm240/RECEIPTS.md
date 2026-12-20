@@ -85,3 +85,16 @@ independently verified, check the corresponding CPU state arrays with
 `verify_group`. Keep file and schema checks separate. Support identifies
 the arm's projection pattern, but cannot prove training provenance or
 prediction quality.
+
+## Synthetic arm identity result
+
+Tiny lapse arm identity (003008-sm240identity) finished at 19:15 Brussels
+on December 20 with exit 0 in 1.2 seconds. Receipt SHA256
+`5ee039c450a25c71f2dd01f34a8fce5fa9ba96bccd4d1d7d4b5e59b573971f68`.
+Exactly four of 512 arm and pattern combinations passed. Reading the
+seven extra columns from 98 through 104 as bits from least to most
+significant, the accepted masks were 0 for baseline, 7 for card history,
+8 for the synthetic leech flag and 112 for sibling history. Only ABCD
+passed among 24 permutations. All 14 additional faults were rejected.
+This verifies classification on invented arrays only. Keep both independent
+checks for the eventual paired readout. Do not repeat the synthetic run.

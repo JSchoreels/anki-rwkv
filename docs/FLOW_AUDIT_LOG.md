@@ -3041,3 +3041,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (baed23e1, 401,581 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
 - Single detached CPU ticket released its claim. The three source pins matched. All 18 injected faults were rejected and all three loss guards passed on invented records.
+
+## 2026-12-20 19:14 Brussels — Tiny lapse receipt records (003007-factory-lapse-receipt)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (2ffecd60, preceding scan 401,581 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative Git and ledger claims released without a worker command.
+
+## 2026-12-20 19:15 Brussels — Tiny lapse arm identity (003008-sm240identity)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.2 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (2ffecd60, 401,587 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
+- Single detached CPU ticket released its claim. Both pins matched. Only four intended synthetic patterns and one order passed. All 14 additional faults were rejected.
