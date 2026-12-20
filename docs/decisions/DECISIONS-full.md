@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-38 - Check scheduling context before packing probes (Agent)
+
+[Targeted Tiny reads](../live-training/HANDOFF.md#targeted-tiny-snapshot-reads-t24-lookup) reduced sparse read volume at the cost of more requests. Keep full copies for dense updates. Assigning completed-answer integrity (SESSION-UPDATES) left two independent CPU preparations. The fresh ranking under D-1219-02 keeps joint state restoration (SESSION-STATE-RESTORE) and wide Tiny normalization launch arguments (W02-ABI) first. Add scheduling context before packing probes (SESSION-PACK-ADMIT, 60 CPU minutes) third. All three use zero GPU minutes. Keep the 2,614 unstarted GPU minutes and existing holds.
+
+Decide whether the existing eligibility rules suffice before packing paired probes. Use an independent map of completed answers to distinguish new entities from missing prior slots on all five layers. Include a known card moved to an unseen deck or preset, a new sibling, repeated IDs across users and a dormant card. Verify both orders against every mandatory query key, exclusion reason and answer-only write. Reject the entire paired packet when a required probe lacks context. Preserve coverage and cold-start rules.
+
+Stop on mismatch, ineffective injection, source drift, altered updates, equivalent evidence or any need for real inputs. No scoring, model access or new device authorization. No queued task is superseded.
+
 ### D-1220-37 - Check wide Tiny normalization launch arguments (Agent)
 
 [Tiny recurrence launch arguments](../w03-parity/HANDOFF.md#tiny-recurrence-launch-arguments-w03-abi) passed both CPU paths. Assigning targeted Tiny reads (T24-LOOKUP) left two independent CPU preparations. The fresh ranking under D-1219-02 keeps completed-answer integrity (SESSION-UPDATES) and joint state restoration (SESSION-STATE-RESTORE) first. Add wide Tiny normalization launch arguments (W02-ABI, 45 CPU minutes) third. Speed has about 1% of four-week GPU time. All three use zero GPU minutes. Keep the 2,614 unstarted GPU minutes and existing holds.

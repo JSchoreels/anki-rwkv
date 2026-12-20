@@ -2298,3 +2298,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (f18dda46, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,178 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified runner, three script pins, prior receipt, four historical sources and two kernel hashes. Both host routes passed 140 simulated calls and rejected 356 invalid cases.
+
+## 2026-12-20 04:02 Brussels — Publish Tiny recurrence evidence and targeted snapshot plan (002900-factory-abi-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,178 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Tiny recurrence evidence (b25836cb) verified.
+
+## 2026-12-20 04:05 Brussels — Targeted Tiny snapshot reads (002901-t24lookup)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.1 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (b25836cb, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,185 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified runner, four script pins and previous receipt. All 3,192 synthetic queries matched full recovery. All 750 faults and 114 evicted points rejected.

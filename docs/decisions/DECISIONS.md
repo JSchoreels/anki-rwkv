@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Check scheduling context before packing probes (D-1220-38)](DECISIONS-full.md#d-1220-38---check-scheduling-context-before-packing-probes-agent). Reject a paired packet if any required probe lacks prior context.
 - **Agent** - [Check wide Tiny normalization launch arguments (D-1220-37)](DECISIONS-full.md#d-1220-37---check-wide-tiny-normalization-launch-arguments-agent). Verify the two calls share the right scratch buffer and write to separate outputs.
 - **Agent** - [Restore a consistent prefix for both scheduling clocks (D-1220-36)](DECISIONS-full.md#d-1220-36---restore-a-consistent-prefix-for-both-scheduling-clocks-agent). Require the same generation for shifts and matrix factors during rank changes.
 - **Agent** - [Preserve completed answers through scheduling probes (D-1220-35)](DECISIONS-full.md#d-1220-35---preserve-completed-answers-through-scheduling-probes-agent). Verify every update field after inserting probes under both clocks.

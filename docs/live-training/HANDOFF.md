@@ -149,3 +149,27 @@ With eight recovery points, shared records reduced retained and peak bytes by 74
 Run the [synthetic lookup check](../../scripts/check_t24_lookup.py) once under the detached cpu-heavy lane, one numerical thread, five minutes reserved with a 275-second worker limit. The private runbook `artifacts/factory-page/codex/t24-lookup/fixtures.py` records the generated ticket and terminal status in `queue.log` and the receipt in `passed.json`. Check the wrapper digest, four script pins, prior replacement receipt, queue history and release. Stop on pause, discrepancy, missed control, timeout, lost sparse savings or source drift. Preserve any STOP. No retry. Keep the newest-first stop closed.
 
 Use the six [replacement cases](#safe-replacement-of-shared-tiny-snapshots-t24-commit). Compare signed owner lookup against full recovery across every retained generation, including siblings, deleted and reused IDs, absent and duplicate requests. Require 3,192 queries, 750 fault rejections and 114 evicted points rejected. Count root, journal, index and record storage, lookup and payload bytes and object requests. Separate sparse, alternating and dense cases. A targeted read can miss corruption outside the request. The test assumes a trusted root identity and an in-memory object store. No filesystem, latency or native claim.
+
+**Outcome, December 20.** Targeted Tiny snapshot reads (002901-t24lookup) passed 3,192 queries, 750 fault rejections and 114 eviction checks. With eight sparse recovery points, a single card and note used 84.04% fewer bytes than full copies but doubled the number of object requests. The index saved bytes on partial reads across both sparse windows. Full reads cost more. Keep full copies for dense updates.
+
+Maximum retained and replacement bytes include object keys and lengths, root, index and journal where present. The [full-copy and shared controls](#safe-replacement-of-shared-tiny-snapshots-t24-commit) use the same six windows.
+
+| Updates | Points | Indexed retained / peak | Retained change vs full | Peak change vs full |
+| --- | ---: | ---: | ---: | ---: |
+| Sparse | 4 | 43,566 / 47,992 | −62.73% | −67.21% |
+| Sparse | 8 | 60,214 / 64,896 | −74.24% | −75.37% |
+| Dense | 4 | 153,000 / 189,915 | +5.01% | +5.00% |
+| Dense | 8 | 301,352 / 339,536 | +5.09% | +5.08% |
+| Alternating | 4 | 117,194 / 122,265 | −18.27% | −31.89% |
+| Alternating | 8 | 200,846 / 206,173 | −29.96% | −36.19% |
+
+Across 172 queries per request type at eight sparse points, full copies read 4,532,424 bytes in 344 requests. Shared copies without an owner index read 4,663,240 in 4,432 requests. Indexed totals below include 253,776 bytes for root and index per row, plus the requested payloads.
+
+| Request | Payload bytes | Total bytes | Requests | Change vs full copies |
+| --- | ---: | ---: | ---: | ---: |
+| Card and note | 469,784 | 723,560 | 688 | −84.04% |
+| Siblings | 683,940 | 937,716 | 860 | −79.31% |
+| Scattered | 1,121,888 | 1,375,664 | 1,336 | −69.65% |
+| Complete | 4,442,168 | 4,695,944 | 4,432 | +3.61% |
+
+The synthetic reader assumes a trusted current root identity. A partial read missed deliberately damaged untouched records that full recovery rejected. Keep a separate full integrity check. No latency, filesystem durability or native performance claim. Receipt `9de5efb976348c3c8005edad27eefd0c256544d9d2e7034839c5f0c6d8abd67e`. No rerun.

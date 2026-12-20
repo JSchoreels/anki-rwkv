@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:09:50+01:00",
- "updated": "2026-12-20 04:09",
- "material": "c95d16be60fd5636",
+ "generated_at": "2026-12-20T04:10:42+01:00",
+ "updated": "2026-12-20 04:10",
+ "material": "10933e1fa4369b72",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -12038,7 +12038,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:12",
+   "elapsed": "8:13",
    "progress": null,
    "eta": "~07:11"
   }
@@ -17422,6 +17422,25 @@
   }
  ],
  "results": [
+  {
+   "id": "T24-LOOKUP",
+   "track": "size",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T04:05:28+01:00",
+   "gpu_minutes": 0,
+   "name": "Targeted Tiny snapshot reads (T24-LOOKUP)",
+   "eval": "3,192 synthetic requests across sparse, dense and alternating updates with four or eight recovery points",
+   "takeaway": "At eight sparse recovery points, reading one card and its note used 84.04% fewer bytes than loading a full copy. Requests doubled from two to four.",
+   "detail": {
+    "verdict": "Keep full copies for dense updates. Indexed reads reduced bytes for sparse subsets. Latency remains unknown.",
+    "notes": [
+     "At eight sparse points the index reduced retained storage by 74.24% and peak storage by 75.37% versus full copies. Dense updates added 5.09% to retained storage.",
+     "Sparse sibling and scattered reads used 79.31% and 69.65% fewer bytes at eight points. Reading everything added 3.61%.",
+     "All 750 faults and 114 evicted points were rejected. A partial read can miss damage to untouched records. The simulation assumes a trusted root identity."
+    ]
+   }
+  },
   {
    "id": "W03-ABI",
    "track": "speed",
