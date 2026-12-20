@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T06:29:23+01:00",
- "updated": "2026-12-20 06:29",
- "material": "5bb04cd2c9744b44",
+ "generated_at": "2026-12-20T06:38:01+01:00",
+ "updated": "2026-12-20 06:38",
+ "material": "79f41d13eed02a28",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3281,13 +3281,14 @@
     "effective": 153,
     "level": 7,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace shift rounding, storage and recovery across engines. Identify differences in scale handling and re-encoding. Source only.",
     "ref": "SESSION-NATIVE-SHIFT",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T05:34:40+00:00",
+    "ended_at": "2026-12-20T05:35:14+00:00",
     "milestone": "SESSION-NATIVE-SHIFT"
    },
    {
@@ -4205,6 +4206,27 @@
     "milestone": "SESSION-PACK-ADMIT"
    },
    {
+    "id": "SESSION-CACHE-BIND",
+    "title": "Benchmark cache provenance",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-EQUALIZE",
+     "SESSION-ISSUER"
+    ],
+    "priority": 157,
+    "effective": 157,
+    "level": 10,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Reject equal-count substitutions and stale cache keys after ordering, grade, split, source, argument or bin changes on invented histories. No cache reads.",
+    "ref": "SESSION-CACHE-BIND",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-CACHE-BIND"
+   },
+   {
     "id": "W03-ROUTE",
     "title": "Distinguish Tiny recurrence implementations",
     "lane": "CPU",
@@ -4768,6 +4790,28 @@
     "milestone": "W05-GRAD-FLOW"
    },
    {
+    "id": "W02-ARITHMETIC",
+    "title": "Wide Tiny reduction arithmetic",
+    "lane": "CPU",
+    "needs": [
+     "W02-ABI",
+     "W02-ROUTE",
+     "W02-ADDRESS"
+    ],
+    "priority": 158,
+    "effective": 158,
+    "level": 13,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace 32 residue chains and tree reduction. Construct cancellation examples distinguishing operation order and early rounding. No kernel compilation or parity claim.",
+    "ref": "W02-ARITHMETIC",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "W02-ARITHMETIC"
+   },
+   {
     "id": "DUE-SMALL",
     "title": "Stable Small queue with live predictions",
     "lane": "CPU",
@@ -5163,13 +5207,14 @@
     "effective": 152,
     "level": 14,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare Small and Tiny topology, interleaving, omitted mixers and heads with build 126 layer selection. Source only.",
     "ref": "SESSION-NATIVE-LAYERS",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T05:33:41+00:00",
+    "ended_at": "2026-12-20T05:34:40+00:00",
     "milestone": "SESSION-NATIVE-LAYERS"
    },
    {
@@ -5185,13 +5230,14 @@
     "effective": 154,
     "level": 15,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Identify compiler-sensitive arithmetic ordering in generic and four-row Tiny forward, recomputation and backward paths. Source only. No compilation or parity claim.",
     "ref": "W03-ARITHMETIC",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T05:35:14+00:00",
+    "ended_at": "2026-12-20T05:36:10+00:00",
     "milestone": "W03-ARITHMETIC"
    },
    {
@@ -5516,13 +5562,14 @@
     "effective": 151,
     "level": 17,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Derive the expected names, shapes, buffer roles and encodings from isolated storage-free models for all six masks. Reject cross-size and 92-input substitutions. No weights or scoring.",
     "ref": "SESSION-EXPORT-SCHEMA",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T05:24:56+00:00",
+    "ended_at": "2026-12-20T05:33:41+00:00",
     "milestone": "SESSION-EXPORT-SCHEMA"
    },
    {
@@ -5700,6 +5747,27 @@
     "assigned_at": "2026-12-20T03:31:29+00:00",
     "ended_at": "2026-12-20T03:39:02+00:00",
     "milestone": "SESSION-DISAGREE"
+   },
+   {
+    "id": "SESSION-EXPORT-ROUNDTRIP",
+    "title": "Full export round trip",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-EXPORT-SCHEMA",
+     "SESSION-WEIGHT-GUARD"
+    ],
+    "priority": 155,
+    "effective": 155,
+    "level": 18,
+    "minutes": 60,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Pass invented full-size arrays through the pinned writer and readers. Verify coefficient layout and sizes. Show when quantization or a different mask can conceal an invalid input. No checkpoints.",
+    "ref": "SESSION-EXPORT-ROUNDTRIP",
+    "path_minutes": 60,
+    "assigned_at": "2026-12-20T05:36:10+00:00",
+    "milestone": "SESSION-EXPORT-ROUNDTRIP"
    },
    {
     "id": "DUE-PULLS",
@@ -5970,6 +6038,30 @@
     "assigned_at": "2026-12-20T01:18:27+00:00",
     "ended_at": "2026-12-20T01:23:23+00:00",
     "milestone": "DUE-ROSTER"
+   },
+   {
+    "id": "DUE-LIFECYCLE",
+    "title": "Anchored queue lifecycle",
+    "lane": "CPU",
+    "needs": [
+     "DUE-ROSTER",
+     "DUE-PIN",
+     "DUE-DEADLINES",
+     "DUE-PUBLISH",
+     "DUE-RESTORE-ROLE"
+    ],
+    "priority": 156,
+    "effective": 156,
+    "level": 22,
+    "minutes": 75,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Combine undo, reopen, stale publication, shown cards and spacing expiry in one synthetic trace. Compare both consumers with full rebuilds. Keep scheduling values out of the answer writer.",
+    "ref": "DUE-LIFECYCLE",
+    "wait_for": "lane",
+    "path_minutes": 75,
+    "milestone": "DUE-LIFECYCLE"
    }
   ],
   "ready": [],
@@ -10379,11 +10471,10 @@
     "members": [
      "SESSION-NATIVE-SHIFT"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 153,
     "effective": 153,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-SHIFT",
      "SESSION-SLOTS",
@@ -10396,7 +10487,10 @@
     "deliverables": [
      "SESSION-NATIVE-SHIFT"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:34:40+00:00",
+    "ended_at": "2026-12-20T05:35:14+00:00",
+    "outcome": "A constructed subnormal example changed on a second encoding. One write and read does not test repeated packing."
    },
    {
     "id": "SESSION-CLOCK-EVIDENCE",
@@ -11394,6 +11488,39 @@
     "outcome": "All six CPU cases matched exactly. No explicit copies in 12 traces at either boundary. All 12 padded direct controls forced copies. GPU behavior remains unknown."
    },
    {
+    "id": "W02-ARITHMETIC",
+    "title": "Wide Tiny reduction arithmetic",
+    "action": "Trace 32 residue chains and tree reduction. Construct cancellation examples distinguishing operation order and early rounding. No kernel compilation or parity claim.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W02-ARITHMETIC"
+    ],
+    "state": "waiting",
+    "priority": 158,
+    "effective": 158,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W02-ABI",
+     "W02-ROUTE",
+     "W02-ADDRESS"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W02-ARITHMETIC",
+    "deliverables": [
+     "W02-ARITHMETIC"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-COVERAGE",
     "title": "Identify sparse scheduling coverage before scoring",
     "action": "Use invented source clocks to count live-only, single-class and fully paired histories before reading arm outputs. Detect omitted eligible predictions and exchanged exclusion reasons even at unchanged totals. Preserve the strict report and withhold undefined verdicts. Stop on mismatch, missed injection or equivalent evidence. No real data, scoring or rule change.",
@@ -12012,6 +12139,40 @@
     "outcome": "Six synthetic packets preserved all 104 mandatory probes. The guard rejected 108 faults before packing. A known card still needs prior context for its deck and preset."
    },
    {
+    "id": "SESSION-CACHE-BIND",
+    "title": "Benchmark cache provenance",
+    "action": "Reject equal-count substitutions and stale cache keys after ordering, grade, split, source, argument or bin changes on invented histories. No cache reads.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-CACHE-BIND"
+    ],
+    "state": "waiting",
+    "priority": 157,
+    "effective": 157,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-EQUALIZE",
+     "SESSION-ISSUER"
+    ],
+    "level": 10,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-CACHE-BIND",
+    "deliverables": [
+     "SESSION-CACHE-BIND"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-SIBLINGS",
     "title": "Resolve competing reviews of sibling cards",
     "action": "Compare shared notes across deck presets, flipped ascending ranks, new cards and interday learning against a hand-derived order and capped counts. Stop if gather order or bury flags remain unknown. No app execution.",
@@ -12135,11 +12296,10 @@
     "members": [
      "W03-ARITHMETIC"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 154,
     "effective": 154,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "W03-INDEX",
      "W03-SEAMS",
@@ -12152,7 +12312,10 @@
     "deliverables": [
      "W03-ARITHMETIC"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:35:14+00:00",
+    "ended_at": "2026-12-20T05:36:10+00:00",
+    "outcome": "Both paths reduce over width 16. The generic expressions leave contraction choices to the compiler. Device equality remains unverified."
    },
    {
     "id": "SESSION-SCORE-REPORT",
@@ -12569,6 +12732,44 @@
     "assigned_at": "2026-12-20T05:21:40+00:00",
     "ended_at": "2026-12-20T05:22:24+00:00",
     "outcome": "Whole-second origins can differ from flooring a millisecond difference. Anchor the stored cumulative fields and scheduler day separately."
+   },
+   {
+    "id": "DUE-LIFECYCLE",
+    "title": "Anchored queue lifecycle",
+    "action": "Combine undo, reopen, stale publication, shown cards and spacing expiry in one synthetic trace. Compare both consumers with full rebuilds. Keep scheduling values out of the answer writer.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Big"
+    ],
+    "models": [
+     "Matched six-bit Small (SM231)",
+     "Causal Small (SM232)",
+     "Session-aware Big (SM188)"
+    ],
+    "members": [
+     "DUE-LIFECYCLE"
+    ],
+    "state": "waiting",
+    "priority": 156,
+    "effective": 156,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-ROSTER",
+     "DUE-PIN",
+     "DUE-DEADLINES",
+     "DUE-PUBLISH",
+     "DUE-RESTORE-ROLE"
+    ],
+    "level": 13,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-LIFECYCLE",
+    "deliverables": [
+     "DUE-LIFECYCLE"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-ADMISSION",
@@ -13064,11 +13265,10 @@
     "members": [
      "SESSION-NATIVE-LAYERS"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 152,
     "effective": 152,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-NATIVE-MASK",
      "SESSION-NATIVE-STATE",
@@ -13081,7 +13281,10 @@
     "deliverables": [
      "SESSION-NATIVE-LAYERS"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:33:41+00:00",
+    "ended_at": "2026-12-20T05:34:40+00:00",
+    "outcome": "Both complete inventories route to the intended interleaved plans. Layer counts cannot authenticate training order."
    },
    {
     "id": "SESSION-CAL-MARGIN",
@@ -13282,10 +13485,10 @@
     "members": [
      "SESSION-EXPORT-SCHEMA"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 151,
     "effective": 151,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-WEIGHT-GUARD",
      "SESSION-MUON-MAP",
@@ -13298,8 +13501,44 @@
     "deliverables": [
      "SESSION-EXPORT-SCHEMA"
     ],
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:24:56+00:00",
+    "ended_at": "2026-12-20T05:33:41+00:00",
+    "outcome": "All six mask inventories matched across revisions. Small had 420 tensors and Tiny 210. Layouts alone cannot identify the mask."
+   },
+   {
+    "id": "SESSION-EXPORT-ROUNDTRIP",
+    "title": "Full export round trip",
+    "action": "Determine if exported bytes alone establish mask compliance. Compare pinned writer output with independent layouts and sizes on invented full-size arrays, including quantization and arm substitutions.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-EXPORT-ROUNDTRIP"
+    ],
+    "state": "claimed",
+    "priority": 155,
+    "effective": 155,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SESSION-EXPORT-SCHEMA",
+     "SESSION-WEIGHT-GUARD"
+    ],
+    "level": 18,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-EXPORT-ROUNDTRIP",
+    "deliverables": [
+     "SESSION-EXPORT-ROUNDTRIP"
+    ],
     "completed": 0,
-    "assigned_at": "2026-12-20T05:24:56+00:00"
+    "assigned_at": "2026-12-20T05:36:10+00:00"
    }
   ],
   "reserve": {
@@ -14166,7 +14405,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:31",
+   "elapsed": "10:40",
    "progress": null,
    "eta": "~07:11"
   }
