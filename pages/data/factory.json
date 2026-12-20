@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T06:50:40+01:00",
- "updated": "2026-12-20 06:50",
- "material": "b22e738883f7892a",
+ "generated_at": "2026-12-20T06:54:13+01:00",
+ "updated": "2026-12-20 06:54",
+ "material": "85c9868baf79e379",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4217,13 +4217,14 @@
     "effective": 157,
     "level": 10,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Reject equal-count substitutions and stale cache keys after ordering, grade, split, source, argument or bin changes on invented histories. No cache reads.",
     "ref": "SESSION-CACHE-BIND",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T05:48:33+00:00",
+    "ended_at": "2026-12-20T05:54:09+00:00",
     "milestone": "SESSION-CACHE-BIND"
    },
    {
@@ -5939,13 +5940,13 @@
     "effective": 158,
     "level": 19,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine whether synthetic training receipts, original tensors, masks and both exports stay bound to the issued arm. Reject stale passes, same-size swaps and changes that leave W8 bytes intact. No real weights.",
     "ref": "SESSION-EXPORT-BIND",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T05:54:09+00:00",
     "milestone": "SESSION-EXPORT-BIND"
    },
    {
@@ -12200,10 +12201,10 @@
     "members": [
      "SESSION-CACHE-BIND"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 157,
     "effective": 157,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-EQUALIZE",
      "SESSION-ISSUER"
@@ -12215,8 +12216,9 @@
     "deliverables": [
      "SESSION-CACHE-BIND"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T05:48:33+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:48:33+00:00",
+    "ended_at": "2026-12-20T05:54:09+00:00"
    },
    {
     "id": "DUE-SIBLINGS",
@@ -13642,11 +13644,10 @@
     "members": [
      "SESSION-EXPORT-BIND"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 158,
     "effective": 158,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-EXPORT-ROUNDTRIP",
      "SESSION-EXPORT-SCHEMA",
@@ -13659,7 +13660,8 @@
     "deliverables": [
      "SESSION-EXPORT-BIND"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T05:54:09+00:00"
    }
   ],
   "reserve": {
@@ -13674,9 +13676,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -14526,7 +14528,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:53",
+   "elapsed": "10:56",
    "progress": null,
    "eta": "~07:11"
   }
