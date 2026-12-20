@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T11:56:53+01:00",
- "updated": "2026-12-20 11:56",
- "material": "38ad00d18507fbdc",
+ "generated_at": "2026-12-20T12:08:58+01:00",
+ "updated": "2026-12-20 12:08",
+ "material": "936b296dc69361a3",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -623,14 +623,14 @@
     "effective": 17,
     "level": 0,
     "minutes": 60,
-    "state": "held",
-    "reason": "The isolated implementation and CPU evidence are in preparation.",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide whether the four matched variants can run on the same filtered Tiny inputs. Verify baseline equivalence, past-only history across chunks, sibling identity, paired outcomes and budget.",
     "ref": "SM240",
-    "owner": "Benchmark implementation",
-    "resume_when": "The study handoff supplies the pinned implementation, CPU results, data lineage, paired evaluation route, estimate and hard stops.",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T11:06:56+00:00",
+    "ended_at": "2026-12-20T11:07:49+00:00",
     "milestone": "SM240"
    },
    {
@@ -1224,17 +1224,15 @@
     "priority": 18,
     "effective": 18,
     "level": 1,
-    "minutes": 1,
+    "minutes": 120,
     "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "reason": "GPU already reserved",
     "ticket": null,
-    "action": "Compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D) on matched public prefixes. No time allocated yet.",
+    "action": "Run one Tiny-only comparison on matched filtered public prefixes. Compare baseline (SM240-A), card lapse statistics (SM240-B), synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Stop on drift or partial output. No automatic retry.",
     "ref": "SM240",
-    "wait_for": "dependencies",
-    "blocked_by": [
-     "SM240-ADMIT"
-    ],
-    "path_minutes": 1,
+    "wait_for": "lane",
+    "path_minutes": 165,
+    "automatic": true,
     "milestone": "SM240"
    },
    {
@@ -1677,9 +1675,6 @@
     "action": "Check every receipt and matched reference before interpreting paired differences. Report coverage, uncertainty and limits. Stop at failed controls or partial output. No validation expansion.",
     "ref": "SM240",
     "wait_for": "dependencies",
-    "blocked_by": [
-     "SM240-ADMIT"
-    ],
     "path_minutes": 45,
     "milestone": "SM240"
    },
@@ -7833,21 +7828,21 @@
      "SM240-PAIR",
      "SM240-READOUT"
     ],
-    "state": "held",
-    "priority": 17,
-    "effective": 17,
-    "reason": "The isolated implementation and CPU evidence are in preparation.",
-    "owner": "Benchmark implementation",
-    "resume_when": "The study handoff supplies the pinned implementation, CPU results, data lineage, paired evaluation route, estimate and hard stops.",
+    "state": "waiting",
+    "priority": 18,
+    "effective": 18,
+    "reason": "GPU already reserved",
+    "wait_for": "lane",
     "needs": [],
     "level": 0,
-    "lane": "CPU",
+    "lane": "GPU",
     "ticket": null,
-    "focus": "SM240-ADMIT",
+    "focus": "SM240-PAIR",
     "deliverables": [
      "SM240-READOUT"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T11:06:56+00:00"
    },
    {
     "id": "SM232",
@@ -15905,7 +15900,7 @@
    }
   ],
   "reserve": {
-   "gpu_minutes": 1940,
+   "gpu_minutes": 2005,
    "target_minutes": 1440,
    "refill_minutes": 2114,
    "shortfall_minutes": 0,
@@ -15913,7 +15908,8 @@
     "SM238-GAP",
     "SM238-BOTH",
     "SM239-NONE",
-    "SM239-HISTORY"
+    "SM239-HISTORY",
+    "SM240-PAIR"
    ],
    "cpu_milestones": 0,
    "cpu_target": 3,
@@ -16767,7 +16763,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "4:34",
+   "elapsed": "4:46",
    "progress": null,
    "eta": "~18:36"
   }
@@ -17070,6 +17066,16 @@
    "what": "Tiny with position and recent lapses (SM239-HISTORY).",
    "when": "Two public training passes · 296 GPU minutes estimated, 380 maximum",
    "decides": "Test whether two history features preserve the live prediction benefit without the current gap. Verify masks and both pass orders before separate scoring.",
+   "state": "planned"
+  },
+  {
+   "id": "SM240-PAIR",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 65,
+   "what": "Tiny lapse memory (SM240-PAIR). Fit and compare all four variants in one paired screen.",
+   "when": "After session training · 65 GPU minutes estimated, 120 maximum",
+   "decides": "Compare three past-only signals against the same Tiny baseline on 128 public training histories held out of these fits. Require matched labels, calibration and grade checks. Discovery only.",
    "state": "planned"
   },
   {
@@ -21074,7 +21080,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Tiny lapse memory (SM240)",
-   "why": "After the session studies, compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Use earlier answers only on matched filtered public inputs. Awaiting implementation, CPU evidence and a bounded protocol. Tiny only.",
+   "why": "After the session studies, compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Use earlier answers only on matched filtered public inputs. Admitted as one 65-minute screen with a 120-minute hard limit. Tiny only.",
    "since": "12-20T11:53"
   },
   {

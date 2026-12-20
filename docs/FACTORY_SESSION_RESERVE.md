@@ -27,7 +27,7 @@ Reuse full-input Small (SM234-STOCK) and Tiny (SM226-STOCK) for descriptive cont
 
 The [Tiny-first request](decisions/DECISIONS-full.md#d-1220-82---benchmark-lapse-memory-on-tiny-first-you) follows the session studies. Compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D) on identical filtered public inputs. Use only history available before each answer. Keep this screen separate from the session factorial.
 
-Before admission, review the study handoff, CPU controls, input lineage, sibling mapping, paired outcome coverage, exact launch command and hard stops. Confirm that chunk boundaries and changes to future answers cannot change earlier feature values. Require a matched reference and report any training-only evidence as such. The study has no verified GPU allocation yet.
+The [reviewed protocol](sm240/HANDOFF.md) uses 768 fitting histories and 128 disjoint screening histories within the filtered public training tier. The [admission decision](decisions/DECISIONS-full.md#d-1220-83---admit-the-paired-tiny-screen-agent) covers one job (SM240-PAIR) with a 65-minute estimate and 120-minute total limit. Use its own single-pass receipt checks in place of the two-pass instructions below. No automatic retry or validation expansion.
 
 ## Evaluation is separate
 
@@ -47,7 +47,7 @@ The Small control without session inputs (SM238-NONE, 002750-sm238) started auto
 
 **December 20, 07:22 Brussels.** Small without session inputs (002750-sm238) finished in 685.1 GPU minutes within its 840-minute cap. The two passes matched the expected seven masked columns and 332,279 parameters, both orders, optimizer continuation and checkpoint hashes. They covered 1,159,171,972 presentations, 1,007,137,044 Instant labels and 44,012 updates. Final master SHA256 `b2e8212feda4d2048c4e1619524b2c007a117988fd79514badb41f3260986447`. Completion receipt `b97e108acb3bed85a1dcca06a6b4ae01a0e72c91aa67344558433f64b5cdc102`. No scoring or accuracy conclusion.
 
-The dispatcher started Small with position and recent lapses (SM238-HISTORY, 002956-sm238) once. Its launch receipts confirm columns 22 and 24–27 disabled, the same protocol and base options, full grade weight and seed 2026. Verify both passes before any comparison. The four remaining permits cover 1,940 minutes, 174 below the warning and 500 above the floor.
+The dispatcher started Small with position and recent lapses (SM238-HISTORY, 002956-sm238) once. Its launch receipts confirm columns 22 and 24–27 disabled, the same protocol and base options, full grade weight and seed 2026. Verify both passes before any comparison. The four remaining session permits cover 1,940 minutes. Tiny lapse memory adds 65 minutes behind them.
 
 ## CPU priorities for session comparisons
 
@@ -107,7 +107,7 @@ The [public export specifications](session-selector/COMPARISONS.md#public-event-
 
 [Native queue scoring](cadence-pack/HANDOFF.md#native-queue-score-routing-due-score-route) keeps a one-row batch tail on production macOS for 129 misses. [Compiler isolation](w03-parity/HANDOFF.md#offline-compiler-isolation-w03-isolation) remains unverified across the process tree.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-81---keep-the-reserve-shortfall-visible-agent) require new evidence. All three CPU reserve slots are open. Four approved GPU arms cover 1,940 minutes.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-81---keep-the-reserve-shortfall-visible-agent) require new evidence. All three CPU reserve slots are open. Five approved packets cover 2,005 minutes, 109 below the refill threshold. The next Small start would leave 1,331 minutes.
 
 1. Require producer and checkpoint evidence for evaluation and observed desktop routing for scheduling. No new GPU allocation.
 2. Reconsider Tiny speed only with authenticated matching builds or verified driver exclusion. Zero GPU minutes.

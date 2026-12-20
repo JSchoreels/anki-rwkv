@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Admit the paired Tiny screen (D-1220-83)](DECISIONS-full.md#d-1220-83---admit-the-paired-tiny-screen-agent). One automatic job after the four remaining session arms. Estimate 65 GPU minutes, 120 maximum. Public training histories only.
 - **You** - [Benchmark lapse memory on Tiny first (D-1220-82)](DECISIONS-full.md#d-1220-82---benchmark-lapse-memory-on-tiny-first-you). Compare four past-only variants on matched public inputs after the existing session studies. Require CPU evidence and a bounded protocol before dispatch.
 - **Agent** - [Keep the reserve shortfall visible (D-1220-81)](DECISIONS-full.md#d-1220-81---keep-the-reserve-shortfall-visible-agent). The source reviews are complete. Preserve all four remaining permits. Reassess on new evidence or the next wake.
 - **Agent** - [Hold both Tiny compiler checks (D-1220-80)](DECISIONS-full.md#d-1220-80---hold-both-tiny-compiler-checks-agent). Preserve the isolation failure. Investigate event identity, native score routing and driver dependencies from source only.

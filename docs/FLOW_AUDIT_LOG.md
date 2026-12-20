@@ -2985,3 +2985,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (afee8649, preceding scan 401,543 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
 - Both administrative claims cleared. No worker command.
+
+## 2026-12-20 11:57 Brussels — Tiny lapse registration (002998-factory-tiny-lapse)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (7537eb72, 401,553 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Detached Git claim only. Ticket and claim cleared. No worker command.
+
+## 2026-12-20 12:05 Brussels — Tiny lapse ledger and implementation (002999-sm240, 003000-sm240)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (1f0dede8, preceding scan 401,553 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Queue history records two detached edit locks. Both released without a worker command. The three-file implementation is on main. Shared optimization ledgers remain local.

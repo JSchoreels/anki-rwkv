@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-83 - Admit the paired Tiny screen (Agent)
+
+Under D-1220-82, the [paired Tiny protocol](../sm240/HANDOFF.md) and [launcher](../../scripts/sm240_tiny.py) passed admission at the [reviewed revision](https://github.com/JSchoreels/anki-rwkv/commit/1f0dede8856e931f2da20db4250deda70ea08ce5). The independent roster calculation matched the pinned split of 768 fitting and 128 screening histories from the filtered public training tier. Each prefix contains 16,384 answers. Use no prior checkpoint or donor inputs. Keep the six session inputs and the same fresh initialization across arms. Only the added columns vary.
+
+Admit exactly one automatic job (SM240-PAIR), estimated 65 GPU minutes with a 120-minute wall limit for all four arms including setup and readout. Retain the queue and training-source guards. The permit expires December 25 at 18:00 Brussels time, matching the session permits. Withdraw the unstarted permit on any source, data, scope or control change. Stop on failure or partial output without automatic retry.
+
+Small gap and combined inputs (SM238-GAP and SM238-BOTH) remain ahead, followed by both Tiny session arms (SM239-NONE and SM239-HISTORY). No job is displaced. The five permits cover 2,005 minutes, 109 below the warning. The next Small start leaves 1,331 minutes, 109 below the floor. Keep the shortage open. The CPU prerequisites in D-1220-81 and December 28 exploration review remain in force.
+
+Verify the full receipt, four distinct checkpoints, all 896 paired history records, identical outcomes, coverage and grade and calibration limits before drawing conclusions. The screen only supports discovery on the training tier. No release, validation expansion, change to scheduling or additional size follows.
+
 ### D-1220-82 - Benchmark lapse memory on Tiny first (You)
 
 Jonathan requested all four variants in the factory backlog and a Tiny benchmark first. Keep Small session factorial (SM238) and Tiny session history (SM239) ahead. No approved arm is superseded. The operator registered [Tiny lapse memory (SM240)](../FACTORY_SESSION_RESERVE.md#tiny-lapse-memory-sm240) as a single paired comparison. Do not start four independent studies.
