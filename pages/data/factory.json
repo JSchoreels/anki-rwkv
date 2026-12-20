@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:00:28+01:00",
- "updated": "2026-12-20 02:00",
- "material": "d34dc01c22d4f712",
+ "generated_at": "2026-12-20T02:09:21+01:00",
+ "updated": "2026-12-20 02:09",
+ "material": "526319e7e117fc1c",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4000,13 +4000,14 @@
     "effective": 102,
     "level": 13,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Inspect pinned source rewrites for 16-channel heads without compiling. Compare generic and exact four-row indices to an independent CPU reference at 31, 32, 33 and 65,516 steps. Check state and checkpoint writes, partial tiles and separate 16-lane reductions. Reject deliberate stride, shuffle and tail faults. Stop on ambiguity, collision, missed faults, source drift or device dependence.",
     "ref": "W03-INDEX",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T00:57:54+00:00",
+    "ended_at": "2026-12-20T01:07:12+00:00",
     "milestone": "W03-INDEX"
    },
    {
@@ -4022,13 +4023,13 @@
     "effective": 103,
     "level": 13,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Use the pinned carried equations and synthetic CPU autograd to trace gradient strides and storage sharing at normalization and recurrence. Compare packed and padded upstream inputs at 128, 129 and a partial tile in FP32 and BF16. Require direct padded controls to copy. Stop on missed controls, ambiguous backend assumptions, source drift or equivalent evidence. No device or timing claim.",
     "ref": "W05-GRAD-FLOW",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T01:07:12+00:00",
     "milestone": "W05-GRAD-FLOW"
    },
    {
@@ -9497,10 +9498,10 @@
     "members": [
      "W03-INDEX"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 102,
     "effective": 102,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W03-ROUTE",
      "W03-START",
@@ -9513,8 +9514,9 @@
     "deliverables": [
      "W03-INDEX"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T00:57:54+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T00:57:54+00:00",
+    "ended_at": "2026-12-20T01:07:12+00:00"
    },
    {
     "id": "W05-GRAD-FLOW",
@@ -9530,11 +9532,10 @@
     "members": [
      "W05-GRAD-FLOW"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 103,
     "effective": 103,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W05-LAYOUT",
      "W02-ROUTE",
@@ -9547,7 +9548,8 @@
     "deliverables": [
      "W05-GRAD-FLOW"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T01:07:12+00:00"
    },
    {
     "id": "SESSION-COVERAGE",
@@ -9921,9 +9923,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -10773,7 +10775,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "6:02",
+   "elapsed": "6:11",
    "progress": null,
    "eta": "~07:11"
   }
