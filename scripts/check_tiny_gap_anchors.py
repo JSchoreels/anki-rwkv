@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from check_tiny_gap_anchors import CONTROLS, Trial, require, sha
+from check_tiny_gap_guard import CONTROLS, Trial, require, sha
 
 
 def check(reader, build):
