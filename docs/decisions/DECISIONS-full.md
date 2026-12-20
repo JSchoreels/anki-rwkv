@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-67 - Require verified Tiny controls before launch (Agent)
+
+The [synthetic report](../session-selector/HANDOFF.md#tiny-gap-contrasts-tiny-gap-report) checked all paired effects at both clocks. Its invented direction change is no evidence about model quality. The [control specification](../FACTORY_SESSION_RESERVE.md#tiny-control-eligibility-tiny-gap-group) requires both independently verified receipts before launch. The existing per-task guard does not enforce this. Keep both proposed Tiny arms out of the reserve.
+
+The fresh ranking under D-1219-02 keeps scheduling and size first. Four-week shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery. Preserve the running Small history comparison and four unused permits. Coverage remains 1,940 minutes against a warning of 2,114. The next Small start would leave 1,266. The proposed 592 minutes need a separate ranking and budget after control enforcement, preparation and evaluation feasibility. Neither scoring nor training is authorized here.
+
+1. Tiny candidate preflight (TINY-GAP-PREFLIGHT). Use one single-thread CPU ticket within D-1220-66, five minutes reserved and 275 seconds maximum. Prepare the two draft configurations only. Stop on pause, missing evidence, drift, discrepancy, existing output, attempted execution, timeout or device use. Preserve failures without retry. Keep Tiny packed shifts (TINY-F8-SHIFT) next.
+2. Tiny control enforcement prototype (TINY-GAP-GUARD), 30 CPU minutes. In scratch test projected coverage, reservation and ticket entry with invented receipts and no live queue access. Inject expiry, STOP, missing or mismatched completion, lineage drift and a failure after admission. Require zero candidate credit and no launch on failure. Stop on ineffective faults or any production write.
+3. Tiny scoring adapter (TINY-F8-ADAPTER), 30 CPU minutes. Use a dummy model with the Tiny architecture settings, four explicit masks, eight-bit factors and shifts and separate card and note counts. Check uninterrupted versus inserted live and boundary queries across rank transitions. Reject six-bit state, bare presets, swapped identities and silent cold starts. Stop on divergence or any real data, trained weights or device requirement.
+
+Withdraw superseded steps. Keep the numerical grade stops, precision and calibration gates, scope and December 28 exploration review unchanged. No production service change or transfer of speed budget.
+
 ### D-1220-66 - Check Tiny endpoints and packed shifts (Agent)
 
 The [Tiny restore check](../session-selector/HANDOFF.md#tiny-eight-bit-query-and-restore-tiny-f8-seams) preserved 68 updates across 204 probes. Its synthetic recurrence did not consume the shift fields. The [launcher comparison](../FACTORY_SESSION_RESERVE.md#tiny-launcher-comparison-tiny-gap-diff) checked syntax and structure only. Fresh ranking under D-1219-02 keeps scheduling first. Over four weeks, completed GPU work spent 81.81% on accuracy, 12.54% on size, 0.72% on speed and 4.94% on delivery, rounded independently.

@@ -71,14 +71,14 @@ The [synthetic cache check](session-selector/HANDOFF.md#benchmark-cache-provenan
 
 [Training receipt to export](session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) bound 12 synthetic files to six final masters and rejected all 48 substitutions. The [reserve review](#reserve-eligibility-decision-session-refill) found five unused permits. The [shown-card recovery check](cadence-pack/HANDOFF.md#shown-card-recovery-after-refresh-due-pin-recovery) found that fresh counts and first-card identity require separate evidence. The [Tiny encoder checks](session-mask/HANDOFF.md#tiny-gap-mask-proof-tiny-gap-mask) passed. The [offline diff](#tiny-launcher-comparison-tiny-gap-diff) leaves the training loop unchanged. [Mixed precision and grade extraction](session-selector/COMPARISONS.md#tiny-scheduling-precision-tiny-f8-route) remain separate from any numerical scoring decision.
 
-The [Tiny restore check](session-selector/HANDOFF.md#tiny-eight-bit-query-and-restore-tiny-f8-seams) matched 68 invented updates across 15 restores. The [next priorities](decisions/DECISIONS-full.md#d-1220-66---check-tiny-endpoints-and-packed-shifts-agent) cost zero GPU minutes.
+The [Tiny restore check](session-selector/HANDOFF.md#tiny-eight-bit-query-and-restore-tiny-f8-seams) matched 68 invented updates across 15 restores. The [endpoint reader](session-selector/HANDOFF.md#tiny-endpoint-reader-tiny-gap-receipt) caught two internally consistent substitutions through the independent digest. The [contrast report](session-selector/HANDOFF.md#tiny-gap-contrasts-tiny-gap-report) matched the synthetic reference at both clocks. The [control specification](#tiny-control-eligibility-tiny-gap-group) keeps both proposed arms out of ready coverage.
 
-The [Tiny endpoint reader](session-selector/HANDOFF.md#tiny-endpoint-reader-tiny-gap-receipt) rejected two internally consistent substitutions only because it retained the original completion digest separately. Preserve that independent reference for any future comparison.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-67---require-verified-tiny-controls-before-launch-agent) cost zero GPU minutes.
 
-1. Tiny gap contrasts (TINY-GAP-REPORT) tests the two-clock report before scoring.
-2. Tiny control eligibility (TINY-GAP-GROUP) checks both controls at admission and dispatch.
-3. Tiny candidate preflight (TINY-GAP-PREFLIGHT) checks the isolated draft against independent protocol and output pins.
-4. Tiny packed shifts (TINY-F8-SHIFT) tests whether the restored shifts preserve the next invented update.
+1. Tiny candidate preflight (TINY-GAP-PREFLIGHT) checks the isolated draft against independent protocol and output pins.
+2. Tiny packed shifts (TINY-F8-SHIFT) tests whether the restored shifts preserve the next invented update.
+3. Tiny control enforcement prototype (TINY-GAP-GUARD) checks that a failed control blocks both proposed arms.
+4. Tiny scoring adapter (TINY-F8-ADAPTER) compares inserted queries against uninterrupted updates with a dummy model.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
@@ -167,3 +167,28 @@ The offline candidate adds just two definitions each to the launcher and the ind
 Both draft files compiled as syntax, and the trees matched their originals exactly after removing the added table entries. The four prospective pass roots were distinct and absent. The verified Tiny starting master (9f850726), plan (0a77c095) and options (b7663cb0) match the existing controls. The launcher retains both order digests, optimizer and pass checks. A future result still has to demonstrate those orders. The corrected four-line diff passed the repository applicability check. Its SHA256 is `1e9356e0ca3eb88ac09f2c7d0a33aba92ac0e7c8515d5af9e883954bf94565ed`.
 
 The endpoint reader still accepts just the two existing Tiny masks. Require an independent reader, control eligibility protection, precision evidence and separate admission before assigning any time. A code comparison cannot authorize a launch.
+
+## Tiny control eligibility (TINY-GAP-GROUP)
+
+**Keep both proposed arms out of the reserve until the checks below are enforced.** The current [permit reader](../scripts/factory_reserve.py#L22-L73) checks individual tasks. The [ticket guard](../scripts/factory_dispatch.py#L103-L175) rechecks the active task, without checking both controls. Neither an approval file nor a completed graph node alone is sufficient. This specification changes no service or approval.
+
+For Tiny gap alone and Tiny gap with history, bind the group to both original Tiny controls, their distinct task and work identities, and the original registry digests starting f1e2832d and c951300c. Verify full digests. Require one consistent snapshot of effective dependencies, attempts, queue history, permits and completion records. Match the filtered revision, trainer, stock master, schedule, both pass orders and base options. Validate each role's own mask and approved launcher digest separately. The proposed launcher differs from the frozen controls.
+
+| Evidence for each control | Admission and reserve | Launch |
+| --- | --- | --- |
+| Successful terminal ticket, released claims, independently anchored and verified two-pass receipt | Accept as completed even if the old launch permission later expired | Accept |
+| Never attempted, approved and eligible, destination absent, ahead of the candidates, permit remains valid through its latest slot | Accept provisionally only while all these conditions hold | Defer until both controls have verified receipts |
+| Running or queued without verified completion | Defer and withhold credit for the candidates | Defer without another ticket |
+| Failed, ambiguous, stale, conflicting or missing evidence | Reject both candidates | Reject both candidates |
+
+At registration and every reserve calculation, require both controls to pass independently. Use the actual frontier and preceding hard caps, including the current GPU reservation, quiet windows and each arm's own cap. Require expiry strictly after the latest finish. Reject duplicate identities and overlapping destinations. Do not treat a failed or previously attempted control as unused. Never count either candidate solely because its sibling is valid.
+
+At dispatch, re-read both independent completion anchors before reserving a ticket. Recheck them when the ticket acquires its claims and immediately before consuming the launcher bytes. Reject changes to a pinned snapshot, a sibling failure, a pause, or loss of eligibility. Preserve any issued ticket and attempt markers for reconciliation. Never retry automatically. A failed candidate invalidates the pair for comparison. Leave the existing control schedule intact.
+
+The conservative alternative until group enforcement exists is to wait for both verified receipts and withhold both proposals from ready coverage. Require a separate ranked training decision and a tested guard before using either path. No new training or evaluation is implied.
+
+## Tiny candidate preflight (TINY-GAP-PREFLIGHT)
+
+Under D-1220-66 and D-1220-67, use one detached single-thread cpu-heavy ticket for [configuration preparation](../scripts/check_tiny_gap_preflight.py). Reserve five minutes with a 275-second cap. Reconstruct only the pinned draft modules inside temporary scratch. Import both together and call preparation for the two proposed Tiny masks only. Never invoke the full checker or a trainer. The frozen control launchers stay unchanged. Read only the pinned public protocol, source and filtered view evidence and hash the required masters without loading a model.
+
+Check the live queue, pause markers and `artifacts/factory-page/codex/tiny-gap-preflight/fixtures.py` (SHA256 `67ca5453487cdfa562b04a474147df9904fb4f702c531b1b15ad8ea00c4a8111`). Verify ticket, exit, claim release and `artifacts/factory-page/codex/tiny-gap-preflight/queue.log`. Require `artifacts/factory-page/codex/tiny-gap-preflight/passed.json` with two arms, four absent destinations, plan 0a77c095, base options b7663cb0 and ordered configuration digest `68f8f9ff1f9f37d703a530a6d5f37258638278b9d9aacd16e733be4a6afe106a`. Preserve STOP or discrepancies. No retry, permit creation, model execution, GPU work or scoring.

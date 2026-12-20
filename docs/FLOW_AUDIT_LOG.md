@@ -2725,3 +2725,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,426 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified all three source pins and receipt 44f9380b. Two invented arms, four passes and 30 rejections.
+
+## 2026-12-20 07:43 Brussels — Tiny endpoint publication (002961-factory-tiny-endpoint)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, preceding scan 401,426 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Tiny endpoint publication (84a21184) verified.
+
+## 2026-12-20 07:44 Brussels — Tiny gap contrasts (002962-tinygapreport)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.8 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,433 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified wrapper, three source pins and receipt 9f22f6d5. Eight cells, 256 paired draws and 105 rejections.
