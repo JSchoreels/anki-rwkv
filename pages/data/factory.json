@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:14:48+01:00",
- "updated": "2026-12-20 02:14",
- "material": "024207189d7172a3",
+ "generated_at": "2026-12-20T02:15:36+01:00",
+ "updated": "2026-12-20 02:15",
+ "material": "68a904e7388c5a7b",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -10892,7 +10892,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "6:17",
+   "elapsed": "6:18",
    "progress": null,
    "eta": "~07:11"
   }
@@ -16276,6 +16276,24 @@
   }
  ],
  "results": [
+  {
+   "id": "W05-GRAD-FLOW",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T02:11:19+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny gradient copies (W05-GRAD-FLOW)",
+   "eval": "Packed and padded upstream gradients in six synthetic CPU cases",
+   "takeaway": "Both conversions reused storage in all 12 traces. All 12 directly padded controls forced copies.",
+   "detail": {
+    "verdict": "No explicit copies at either tested CPU boundary.",
+    "notes": [
+     "Gradients matched exactly within each precision at 128, 129 and 140 rows.",
+     "Direct controls copied 16,384 to 35,840 bytes each. Internal allocations, GPU behavior and speed remain unknown."
+    ]
+   }
+  },
   {
    "id": "W03-INDEX",
    "track": "speed",

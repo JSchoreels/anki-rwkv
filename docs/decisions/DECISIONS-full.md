@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-19 - Bind refreshes to exact candidate IDs (Agent)
+
+[Tiny gradient copies](../w03-parity/HANDOFF.md#tiny-gradient-copies-w05-grad-flow) found no explicit copy at either CPU boundary. After assigning sparse scheduling coverage (SESSION-COVERAGE), two independent CPU preparations remained. The fresh ranking under D-1219-02 puts queue candidate identities (DUE-ROSTER, 45 CPU minutes) ahead of wide Tiny normalization addresses (W02-ADDRESS) and shared Tiny records (T24-SHARED). Four-week GPU use remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+The earlier publication check (DUE-PUBLISH) assumed fixed positions and trusted tags. For four invented cards, compare independently permuted score and target batches against a full rebuild at 82%. Include a tie and a same-size candidate replacement under unchanged answer, deck and generation. Require the replacement to preserve the count while changing the first choice.
+
+Require identical eligible IDs, order and count for valid permutations. Withhold delayed, duplicate, missing and mixed fragments until complete and consistent. Stop on discrepancy, ineffective negative control, equivalent evidence or any need for native work. No app execution, private inputs or desktop parity claim. Withdraw if superseded. No queued task is superseded.
+
 ### D-1220-18 - Recover Tiny snapshots from shared records (Agent)
 
 After [Tiny recurrence indexing](../w03-parity/HANDOFF.md#tiny-recurrence-indexing-w03-index) passed on CPU, assigning Tiny gradient copies (W05-GRAD-FLOW) left two independent tasks. The fresh ranking under D-1219-02 keeps sparse scheduling coverage (SESSION-COVERAGE) and wide Tiny normalization addresses (W02-ADDRESS) first, then adds shared Tiny records (T24-SHARED, 45 CPU minutes). Four-week GPU use remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
