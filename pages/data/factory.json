@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T05:03:31+01:00",
- "updated": "2026-12-20 05:03",
- "material": "c30caba8eb07b5df",
+ "generated_at": "2026-12-20T05:07:24+01:00",
+ "updated": "2026-12-20 05:07",
+ "material": "b87e79097b6d3d14",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3125,13 +3125,13 @@
     "effective": 128,
     "level": 7,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Trace where logits, grade, masks and native reductions coexist before clipping and duplicate removal. Specify the minimum evidence for a future common source. Preserve the grade stop. Source only, no execution or retry.",
     "ref": "SESSION-GRADE-SOURCE",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T04:06:19+00:00",
     "milestone": "SESSION-GRADE-SOURCE"
    },
    {
@@ -3988,13 +3988,14 @@
     "effective": 127,
     "level": 10,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check exact ordered roster, models, fresh output and complete receipts on invented requests against the pinned scorer source. Reject filtering, fallback, stale and incomplete results. Stop on missed faults, source drift, timeout, equivalent evidence or real inputs. No scoring.",
     "ref": "SESSION-REQUEST",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T04:01:07+00:00",
+    "ended_at": "2026-12-20T04:06:19+00:00",
     "milestone": "SESSION-REQUEST"
    },
    {
@@ -9583,11 +9584,10 @@
     "members": [
      "SESSION-GRADE-SOURCE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 128,
     "effective": 128,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-COST",
      "SESSION-REPORT"
@@ -9599,7 +9599,8 @@
     "deliverables": [
      "SESSION-GRADE-SOURCE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T04:06:19+00:00"
    },
    {
     "id": "SESSION-META",
@@ -11115,10 +11116,10 @@
     "members": [
      "SESSION-REQUEST"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 127,
     "effective": 127,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-SPLIT",
      "SESSION-ISSUER",
@@ -11131,8 +11132,9 @@
     "deliverables": [
      "SESSION-REQUEST"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T04:01:07+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:01:07+00:00",
+    "ended_at": "2026-12-20T04:06:19+00:00"
    },
    {
     "id": "SESSION-META-PIPE",
@@ -11896,9 +11898,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -12748,7 +12750,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "9:06",
+   "elapsed": "9:09",
    "progress": null,
    "eta": "~07:11"
   }
