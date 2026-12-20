@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:32:21+01:00",
- "updated": "2026-12-20 01:32",
- "material": "6949dcba320a0b7d",
+ "generated_at": "2026-12-20T01:37:45+01:00",
+ "updated": "2026-12-20 01:37",
+ "material": "1fd20ac87896ada8",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1356,13 +1356,14 @@
     "effective": 97,
     "level": 2,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare full snapshots with bases and patches at identical recovery points in invented rolling histories. Measure retained and peak replacement bytes and replay depth. Verify exact recovery after pruning and reject missing or corrupt dependencies. Stop on recovery failure, equivalent evidence or native format change. No device or app edits.",
     "ref": "T24-RETENTION",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T00:29:48+00:00",
+    "ended_at": "2026-12-20T00:35:42+00:00",
     "milestone": "T24-RETENTION"
    },
    {
@@ -1742,6 +1743,27 @@
     "assigned_at": "2026-12-17T14:55:05+00:00",
     "ended_at": "2026-12-17T14:55:44+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "T24-REVERSE",
+    "title": "Keep the newest Tiny recovery point complete",
+    "lane": "CPU",
+    "needs": [
+     "T24-RETENTION",
+     "T24-RESTORE"
+    ],
+    "priority": 101,
+    "effective": 101,
+    "level": 3,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare newest-first patches with full and forward snapshots at four and eight retained points. Count stored bytes, replacement peak, cumulative writes and replay depth across synthetic sparse, dense and alternating changes. Verify exact recovery after pruning and rejection of broken dependencies. Stop on mismatch, equivalent evidence or native change.",
+    "ref": "T24-REVERSE",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "T24-REVERSE"
    },
    {
     "id": "SESSION-PAIR-PINS",
@@ -3908,13 +3930,13 @@
     "effective": 98,
     "level": 13,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Stream all ten invented fields for four distinct heads in canonical order under the 128 MiB paired storage limit. Compare with full small digests. Reject swapped heads, missing or repeated blocks, seam faults and oversized backing storage. Stop on missed faults, equivalent evidence, overrun or device dependence. No actual kernels or timing.",
     "ref": "W03-STREAM",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T00:35:42+00:00",
     "milestone": "W03-STREAM"
    },
    {
@@ -6116,10 +6138,10 @@
     "members": [
      "T24-RETENTION"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 97,
     "effective": 97,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "T24-SNAPSHOT-REPLAY",
      "T24-RESTORE"
@@ -6131,8 +6153,10 @@
     "deliverables": [
      "T24-RETENTION"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T00:29:48+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T00:29:48+00:00",
+    "ended_at": "2026-12-20T00:35:42+00:00",
+    "outcome": "All 1,746 synthetic restores matched. With eight sparse recovery points maximum retained bytes fell 59.3% at up to seven patch reads. No savings with one point or dense changes."
    },
    {
     "id": "LIVE-GRADE-SOURCE",
@@ -6684,6 +6708,38 @@
     "assigned_at": "2026-12-19T18:59:15+00:00",
     "ended_at": "2026-12-19T18:59:24+00:00",
     "outcome": "At answers 50 and 100, intervals of 10, 25 and 50 hid 2, 2 and 30 membership changes respectively across the same 5,551 remaining card observations."
+   },
+   {
+    "id": "T24-REVERSE",
+    "title": "Keep the newest Tiny recovery point complete",
+    "action": "Compare newest-first patches with full and forward snapshots at four and eight retained points. Count stored bytes, replacement peak, cumulative writes and replay depth across synthetic sparse, dense and alternating changes. Verify exact recovery after pruning and rejection of broken dependencies. Stop on mismatch, equivalent evidence or native change.",
+    "goal": "Size reduction",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Recall-weighted Tiny (SM217)"
+    ],
+    "members": [
+     "T24-REVERSE"
+    ],
+    "state": "waiting",
+    "priority": 101,
+    "effective": 101,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "T24-RETENTION",
+     "T24-RESTORE"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "T24-REVERSE",
+    "deliverables": [
+     "T24-REVERSE"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-PAIR-PINS",
@@ -9277,11 +9333,10 @@
     "members": [
      "W03-STREAM"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 98,
     "effective": 98,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W05-LAYOUT",
      "W03-HARNESS",
@@ -9294,7 +9349,8 @@
     "deliverables": [
      "W03-STREAM"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T00:35:42+00:00"
    },
    {
     "id": "SESSION-META-EXACT",
@@ -10483,7 +10539,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:34",
+   "elapsed": "5:40",
    "progress": null,
    "eta": "~07:11"
   }
