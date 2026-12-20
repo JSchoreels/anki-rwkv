@@ -1864,3 +1864,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (420045b1, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,958 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Receipt and source pins matched. Both CPU formats passed all 24 vector and 10 matrix cases. No device claim.
+
+## 2026-12-20 00:56 Brussels — Publish low-rank evidence (002838-factory-factor-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 400,958 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Low-rank evidence and comparison checks (b9de36c3) verified.
+
+## 2026-12-20 00:58 Brussels — Matched endpoint provenance (002839-sessionpairpins)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.1 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (b9de36c3, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,966 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Receipt, runner and three source pins matched. All four combinations of descriptive endpoints passed. The check rejected 114 invalid inputs.

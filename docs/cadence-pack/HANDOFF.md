@@ -258,3 +258,19 @@ Build 126 has no third snapshot stream for previous Small (SM113). [Paired bytes
 3. [File-backed restoration](https://github.com/JSchoreels/anki/blob/98489228fd3bc12e052bf2cd81dd32ab5f8cdb97/qt/aqt/rwkv/cache_read.py#L1304-L1331) checks snapshot ID, hash and replay key, then applies bounded deltas and requires matching final ID, count and hash.
 
 A separate scorer would need its own verified model and prefix before applying a suffix. Without such a checkpoint it would require replay from the beginning of the retained history. Suppress mixed scores until all streams agree on the prefix and answer clock. This is a source review only. No desktop restart, cache migration or persistence change was attempted.
+
+## Stable queue requirements (DUE-CONTRACT)
+
+**December 20 source review.** For the same-model option, reuse one authenticated Curve and Instant state pair. This avoids a third recurrent state. It still requires a separate scheduling result tied to the last completed answer. Keep question-time prediction, answer logging and the restored prediction fallback isolated from that result. A previous Small scorer would require its [own checkpoint or replay](#fallback-persistence-state-reopen).
+
+Before comparing the reviewer with the deck browser, resolve the [same deck scope](#deck-browser-and-reviewer-counts-due-scope), settings, counters, spacing and generation. Compare eligible card IDs, capped available count and uncapped count separately. Compare the first choice and Ascending R order on the same eligible set where observable. A parent count can differ from the sum of child counts.
+
+| Transition | Required behavior for both consumers | Minimum evidence still needed |
+| --- | --- | --- |
+| Answer | Use the [last retained timed update](#recover-the-last-completed-answer-due-history), including repeats. Bind elapsed time and query time to that answer for scheduling. Keep actual show time for live prediction. | Expose answer ID, generation and both resolved input clocks per scope. An empty timed prefix has no verified anchor. |
+| Idle timer | Hold scheduling scores and targets at their common generation. Apply actual spacing, learning and day deadlines on reads. Allow a count or first choice to change for those reasons. | Record the [triggering deadline](#timer-driven-queue-refresh-due-deadlines) and before/after eligible IDs. A read predicate alone does not establish a redraw. |
+| Undo | Invalidate abandoned work, restore the retained prefix and issue a new generation even at the same timestamp. Prevent scheduling values from reaching the [card-only prediction fallback](#restored-review-prediction-due-restore-role). | Observe restored answer, prediction role, card identity and live timer at the cache read and answer writer. |
+| Reopen | Check paired model identity, replay key, ordered prefix hash, count and deltas. Rebuild when they disagree. Do not infer identity from the final timestamp. | Compare the cold and incremental anchors, session state and query clocks after replay, including missing per-card origins. |
+| Delayed completion | Install scores and targets [together](#atomic-queue-publication-due-publish) for the same scope and generation. Reject late pieces. Preserve an already shown card. | Record request, install and display generations. An ordinary [deferred refresh](#background-refresh-due-async) after answer N may first affect choice N+2. Verify which snapshot each consumer read. |
+
+The synthetic publication test assumed atomic installation. The existing build 126 source traces cannot show runtime callback order, actual cache roles or cross-view parity. Stop at that evidence boundary. No new fixtures, app execution, app change or release recommendation.

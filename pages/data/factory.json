@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:01:54+01:00",
- "updated": "2026-12-20 01:01",
- "material": "04cdbbef14475c69",
+ "generated_at": "2026-12-20T01:03:24+01:00",
+ "updated": "2026-12-20 01:03",
+ "material": "78de304019402a6d",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2037,7 +2037,7 @@
     "state": "waiting",
     "reason": "CPU already reserved",
     "ticket": null,
-    "action": "Feed the isolated reader synthetic two-pass records. Authenticate original receipt bytes, settings and tickets across the handoff to the comparison binder. Stop on missing independent pins, inconsistent settings or accepted substitution. No real inputs.",
+    "action": "Deliver a reusable adapter from independently verified two-pass records to a comparison manifest. Use synthetic records only. Authenticate original receipt bytes, settings and tickets across the handoff to the comparison binder. Stop on missing independent pins, inconsistent settings or accepted substitution. No real inputs.",
     "ref": "SESSION-RECEIPT-BRIDGE",
     "wait_for": "lane",
     "path_minutes": 50,
@@ -4443,13 +4443,7 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "SESSION-RECEIPT-BRIDGE",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -7036,7 +7030,7 @@
    {
     "id": "SESSION-RECEIPT-BRIDGE",
     "title": "Bind comparison roles directly to verified receipts",
-    "action": "Feed the isolated reader synthetic two-pass records. Authenticate original receipt bytes, settings and tickets across the handoff to the comparison binder. Stop on missing independent pins, inconsistent settings or accepted substitution. No real inputs.",
+    "action": "Deliver a reusable adapter from independently verified two-pass records to a comparison manifest. Use synthetic records only. Authenticate original receipt bytes, settings and tickets across the handoff to the comparison binder. Stop on missing independent pins, inconsistent settings or accepted substitution. No real inputs.",
     "goal": "Accuracy",
     "sizes": [
      "Small",
@@ -10197,7 +10191,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:04",
+   "elapsed": "5:05",
    "progress": null,
    "eta": "~07:11"
   }
@@ -15581,6 +15575,57 @@
   }
  ],
  "results": [
+  {
+   "id": "DUE-CONTRACT",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T01:01:15+01:00",
+   "gpu_minutes": 0,
+   "name": "Stable queue requirements (DUE-CONTRACT)",
+   "eval": "Build 126 source and existing synthetic evidence",
+   "takeaway": "The same model can share the paired recurrent state. Scheduling and live predictions still need separate cache roles.",
+   "detail": {
+    "verdict": "The same model can share the paired recurrent state. Scheduling and live predictions still need separate cache roles.",
+    "notes": [
+     "Five transition requirements cover answers, idle timers, undo, reopen and delayed completion. No app execution or runtime parity claim."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-CLOCK-EVIDENCE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T01:00:39+01:00",
+   "gpu_minutes": 0,
+   "name": "Clock evidence feasibility (SESSION-CLOCK-EVIDENCE)",
+   "eval": "Two documented revisions and pinned source",
+   "takeaway": "The timestamped export recovers a stored review ID. The join lacks independent proof of its partner in the original export.",
+   "detail": {
+    "verdict": "The timestamped export recovers a stored review ID. The join lacks independent proof of its partner in the original export.",
+    "notes": [
+     "Keep clock-sensitive scoring on hold. No exports were opened and no actual pairing error was demonstrated."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-PAIR-PINS",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T00:58:08+01:00",
+   "gpu_minutes": 0,
+   "name": "Matched endpoint provenance (SESSION-PAIR-PINS)",
+   "eval": "Six required and two optional synthetic endpoints",
+   "takeaway": "All four combinations of archived controls preserved the required roles. The check rejected 114 invalid inputs.",
+   "detail": {
+    "verdict": "All four combinations of archived controls preserved the required roles. The check rejected 114 invalid inputs.",
+    "notes": [
+     "No trained checkpoint was verified. The next step connects the binder to independently verified synthetic receipts."
+    ]
+   }
+  },
   {
    "id": "SESSION-FACTOR-CODEC",
    "track": "accuracy",

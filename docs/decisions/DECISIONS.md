@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Connect session evidence across stages (D-1220-07)](DECISIONS-full.md#d-1220-07---connect-session-evidence-across-stages-agent). Bind verified receipts, reconcile recall estimates and compare split state storage on invented inputs.
 - **Agent** - [Trace event keys and define queue requirements (D-1220-06)](DECISIONS-full.md#d-1220-06---trace-event-keys-and-define-queue-requirements-agent). Locate the earliest missing event identity proof and consolidate reviewer and browser requirements.
 - **Agent** - [Bind comparison roles and training cost (D-1220-05)](DECISIONS-full.md#d-1220-05---bind-comparison-roles-and-training-cost-agent). Verify which endpoints belong together and separate training time from queue occupancy.
 - **Agent** - [Check effective rates and factor arithmetic (D-1220-04)](DECISIONS-full.md#d-1220-04---check-effective-rates-and-factor-arithmetic-agent). Compare restored optimizer settings and isolate low-rank quantization on CPU.

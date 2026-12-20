@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-07 - Connect session evidence across stages (Agent)
+
+The December 20 ranking under D-1219-02 found two independent CPU preparations after the clock review was assigned. The two source reviews are complete. Keep training cost collection (SESSION-PASS-COST) first and restore three ready preparations behind it.
+
+1. Receipt handoff (SESSION-RECEIPT-BRIDGE, 50 CPU minutes). The [comparison binder](../../scripts/check_session_pair_pins.py) used invented verification summaries. Deliver an adapter using the isolated reader on synthetic receipts and preserve the original bytes. Stop if launch settings or independent pins are missing or a substitution passes.
+2. Primary recall comparison (SESSION-PRIMARY, 60 CPU minutes). Reconcile the two-arm report with the four-cell collector on identical invented Small histories. Require matching eligibility, losses and paired interval ranks. Keep calibration and grade denominators separate. The earlier [grade consistency check](../../scripts/check_session_link.py) stopped. Exclude grade linkage and leave the verdict unset. No retry.
+3. Stateful factor storage (SESSION-FACTOR-CHAIN, 45 CPU minutes). The [arithmetic check](../../scripts/check_session_factor_codec.py) used independent matrices. Compare uninterrupted and restored storage using invented card and shared-note writes, skips and the rank transition. Stop at cross-slot contamination, divergence or device dependence.
+
+The four-week GPU split remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the existing GPU reserve. No new training, real inputs, scoring, device work or speed budget. Withdraw unstarted work if equivalent evidence emerges.
+
 ### D-1220-06 - Trace event keys and define queue requirements (Agent)
 
 After assigning low-rank factor arithmetic (SESSION-FACTOR-CODEC), two independent CPU preparations remained. A fresh ranking under D-1219-02 keeps the factor check and matched endpoint provenance (SESSION-PAIR-PINS) first. Add two source reviews before training cost collection (SESSION-PASS-COST).
