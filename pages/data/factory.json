@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:29:46+01:00",
- "updated": "2026-12-20 08:29",
- "material": "e68e779e63f3a3db",
+ "generated_at": "2026-12-20T08:31:35+01:00",
+ "updated": "2026-12-20 08:31",
+ "material": "e9b815d607443929",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -4744,6 +4744,28 @@
     "assigned_at": "2026-12-20T05:48:33+00:00",
     "ended_at": "2026-12-20T05:54:09+00:00",
     "milestone": "SESSION-CACHE-BIND"
+   },
+   {
+    "id": "SESSION-CROSSWALK",
+    "title": "Benchmark event crosswalk",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-CLOCK",
+     "SESSION-EQUALIZE",
+     "SESSION-ONE-SOURCE"
+    ],
+    "priority": 187,
+    "effective": 187,
+    "level": 10,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether original event keys survive two invented exports, benchmark filtering and both clock queries. Reject ambiguous identities and changed predecessors. No real histories or scoring.",
+    "ref": "SESSION-CROSSWALK",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-CROSSWALK"
    },
    {
     "id": "W03-ROUTE",
@@ -11457,7 +11479,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T07:24:19+00:00",
-    "ended_at": "2026-12-20T07:29:36+00:00"
+    "ended_at": "2026-12-20T07:29:36+00:00",
+    "outcome": "All 272 writes matched across 256 synthetic queries. Four pools covered 19 offsets with six induced rank changes and six threshold crossings."
    },
    {
     "id": "SESSION-LINK",
@@ -13600,6 +13623,41 @@
     "outcome": "Three invented histories supplied 60 events. Independent manifest checks rejected 36 stale contexts and 21 invalid pairs or manifests. No real cache access."
    },
    {
+    "id": "SESSION-CROSSWALK",
+    "title": "Benchmark event crosswalk",
+    "action": "Determine whether original event keys survive two invented exports, benchmark filtering and both clock queries. Reject ambiguous identities and changed predecessors. No real histories or scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-CROSSWALK"
+    ],
+    "state": "waiting",
+    "priority": 187,
+    "effective": 187,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-CLOCK",
+     "SESSION-EQUALIZE",
+     "SESSION-ONE-SOURCE"
+    ],
+    "level": 10,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-CROSSWALK",
+    "deliverables": [
+     "SESSION-CROSSWALK"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-SIBLINGS",
     "title": "Resolve competing reviews of sibling cards",
     "action": "Compare shared notes across deck presets, flipped ascending ranks, new cards and interday learning against a hand-derived order and capped counts. Stop if gather order or bury flags remain unknown. No app execution.",
@@ -15129,7 +15187,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15981,7 +16039,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:07",
+   "elapsed": "1:09",
    "progress": null,
    "eta": "~18:36"
   }
@@ -21435,6 +21493,23 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "TINY-F8-DRIVER",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T08:28:27+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny scheduling driver (TINY-F8-DRIVER)",
+   "eval": "Four Tiny masks, two invented cards sharing one note",
+   "takeaway": "All 272 writes matched across 256 synthetic queries. Four pools covered 19 offsets through a session reset.",
+   "detail": {
+    "verdict": "Artificial slopes induced six common-card rank changes and six threshold crossings. These counts measure test coverage only.",
+    "notes": [
+     "No real predictions or additional GPU work."
     ]
    }
   },

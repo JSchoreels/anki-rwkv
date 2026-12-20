@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-72 - Link benchmark events across both clocks (Agent)
+
+The [Tiny scheduling driver](../session-selector/HANDOFF.md#tiny-scheduling-driver-tiny-f8-driver) preserved 272 stream writes. Its six rank changes and six threshold crossings were deliberately induced. The fresh D-1219-02 review found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.
+
+Proceed with [Tiny candidate handoff](../session-selector/HANDOFF.md#tiny-candidate-handoff-tiny-gap-handover) under D-1220-70. One detached single-thread CPU ticket on invented evidence, five minutes reserved with a 275-second cap. Stop on pause, missing evidence, drift, discrepancy, missed fault, timeout or device use. Preserve failures without retry.
+
+Keep development split feasibility and shared Tiny control records first after handoff. Add benchmark event crosswalk (SESSION-CROSSWALK), 60 CPU minutes of preparation and one single-thread CPU check capped at 275 seconds. Independently author two invented exports and source event expectations. Link the five-fold benchmark generator and timestamped query builder. Verify ordered review identity, ordinal, grade, predecessor, bin and both clocks through ties, card remaps, discarded rows and segment offsets. Reject ambiguous matches, equal-count swaps, predecessor loss and joins by filtered position. Stop at missing source, changed pins, any unexplained discrepancy, timeout or need for actual identities. No cache changes, real roster, scoring or retry. This connects the separate membership and clock checks. Real provenance will still be required.
+
+Small gap (SM238-GAP) is next in the existing queue. The four permits cover 1,940 minutes, 174 below warning. The next assignment would leave 1,266. Keep recovery open. No additional GPU work qualifies. Reassess upon independent control verification, tested enforcement, a feasible evaluation route and a distinct ranked budget. Preserve grade stops and the December 28 exploration review.
+
 ### D-1220-71 - Defer both Tiny gap candidates (Agent)
 
 The [Tiny decision package](../FACTORY_SESSION_RESERVE.md#tiny-training-decision-package-tiny-gap-decision) rules out credit for either proposed arm today. The [synthetic control check](../session-selector/HANDOFF.md#tiny-control-evidence-integration-tiny-gap-anchors) blocked all 22 invalid admission attempts. It simulated release and used separate evidence trees. Keep both grade stops and the December 28 exploration review. The fresh ranking under D-1219-02 found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.

@@ -2838,3 +2838,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,477 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified wrapper, nine pins and receipt c8d0c322. Two synthetic controls, four passes and 22 blocked attempts. No live credit.
+
+## 2026-12-20 08:27 Brussels — Tiny control administration (002977-factory-tiny-clocks)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (origin/main includes 3c2a35c7, preceding scan 401,477 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Both claims cleared. Tiny control evidence and synthetic scheduling driver published.
+
+## 2026-12-20 08:28 Brussels — Tiny scheduling driver (002978-tinyf8driver)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (4 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,485 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified wrapper, 35 pins and receipt 23a86877. All 272 writes matched. Six synthetic rank changes and six threshold crossings.

@@ -79,12 +79,14 @@ The [Small driver](session-selector/HANDOFF.md#small-scheduling-driver-small-dri
 
 The [control evidence test](session-selector/HANDOFF.md#tiny-control-evidence-integration-tiny-gap-anchors) blocked 22 simulated attempts. The [Tiny decision package](#tiny-training-decision-package-tiny-gap-decision) keeps both proposed arms out of the reserve.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-71---defer-both-tiny-gap-candidates-agent) cost zero GPU minutes.
+The [Tiny scheduling driver](session-selector/HANDOFF.md#tiny-scheduling-driver-tiny-f8-driver) preserved 272 writes through clock probes and a session reset on invented inputs. No real accuracy or queue effect was measured.
 
-1. Tiny scheduling driver (TINY-F8-DRIVER) checks whether all clock probes preserve state and ranking rules.
-2. Tiny candidate handoff (TINY-GAP-HANDOVER) tests the remaining reserve after the first candidate in either order.
-3. Development split feasibility (SESSION-SPLIT-MAP) determines whether the public split and historical exposure permit a matched evaluation.
-4. Shared Tiny control records (TINY-GAP-SNAPSHOT) tests one consistent evidence snapshot for both controls.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-72---link-benchmark-events-across-both-clocks-agent) cost zero GPU minutes.
+
+1. Tiny candidate handoff (TINY-GAP-HANDOVER) tests the remaining reserve after the first candidate in either order.
+2. Development split feasibility (SESSION-SPLIT-MAP) determines whether the public split and historical exposure permit a matched evaluation.
+3. Shared Tiny control records (TINY-GAP-SNAPSHOT) tests one consistent evidence snapshot for both controls.
+4. Benchmark event crosswalk (SESSION-CROSSWALK) checks review identities from two invented exports through both query clocks.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
