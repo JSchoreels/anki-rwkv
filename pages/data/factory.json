@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:22:22+01:00",
- "updated": "2026-12-20 04:22",
- "material": "8ff54963b3e5cd89",
+ "generated_at": "2026-12-20T04:27:32+01:00",
+ "updated": "2026-12-20 04:27",
+ "material": "86b3dd368a94df13",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3926,13 +3926,13 @@
     "effective": 118,
     "level": 10,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Decide whether eligible scheduling probes have complete prior context across five layers. Check every required key, exclusion reason and write against independent synthetic prefixes in both orders. Reject missing slots, changed metadata, silently dropped probes, cross-user substitutions and altered updates. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real input dependency. No scoring.",
     "ref": "SESSION-PACK-ADMIT",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T03:25:35+00:00",
     "milestone": "SESSION-PACK-ADMIT"
    },
    {
@@ -4194,13 +4194,14 @@
     "effective": 117,
     "level": 12,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide whether to retain the wide normalization path for future device review or park it for binding repairs. Compare both calls with an independent argument table covering pointers, FP32 scratch, affine outputs and scalar widths on invented FP32 and BF16 inputs. Verify native fallback at 128 and two wide calls at 129 and larger sizes through 102600. Reject swapped statistics, truncation, aliasing, wrong scratch and dtype. Stop on mismatch, ineffective injection, source drift, equivalent evidence or device dependency. No compilation or device work.",
     "ref": "W02-ABI",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T03:20:20+00:00",
+    "ended_at": "2026-12-20T03:25:35+00:00",
     "milestone": "W02-ABI"
    },
    {
@@ -9749,10 +9750,10 @@
     "members": [
      "W02-ABI"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 117,
     "effective": 117,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W02-ROUTE",
      "W02-ADDRESS"
@@ -9764,8 +9765,9 @@
     "deliverables": [
      "W02-ABI"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T03:20:20+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T03:20:20+00:00",
+    "ended_at": "2026-12-20T03:25:35+00:00"
    },
    {
     "id": "SESSION-REPORT-STREAM",
@@ -10788,11 +10790,10 @@
     "members": [
      "SESSION-PACK-ADMIT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 118,
     "effective": 118,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-SHIFT-SELECT",
      "SESSION-SHIFT-RESTORE",
@@ -10805,7 +10806,8 @@
     "deliverables": [
      "SESSION-PACK-ADMIT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T03:25:35+00:00"
    },
    {
     "id": "DUE-SIBLINGS",
@@ -11306,9 +11308,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -12158,7 +12160,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:24",
+   "elapsed": "8:30",
    "progress": null,
    "eta": "~07:11"
   }
