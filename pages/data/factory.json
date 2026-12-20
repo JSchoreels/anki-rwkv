@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T05:59:33+01:00",
- "updated": "2026-12-20 05:59",
- "material": "b81d9ebb32be0f73",
+ "generated_at": "2026-12-20T06:01:59+01:00",
+ "updated": "2026-12-20 06:01",
+ "material": "00cc81c9128316a3",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -5552,13 +5552,14 @@
     "effective": 141,
     "level": 19,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine the smallest independent score movement that changes membership, empty status, first choice or top ten. Check float32 thresholds, exact ties and explicit witnesses on invented pools. No tolerance selection.",
     "ref": "SESSION-QUEUE-MARGIN",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T04:54:21+00:00",
+    "ended_at": "2026-12-20T05:00:14+00:00",
     "milestone": "SESSION-QUEUE-MARGIN"
    },
    {
@@ -5640,13 +5641,13 @@
     "effective": 142,
     "level": 19,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine which next-card outcomes two frozen policies actually share. Bound differences with unobserved alternatives and separate abstentions. Verify bounds exhaustively on invented histories. No retention claim.",
     "ref": "SESSION-CHOICE-SUPPORT",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T05:00:14+00:00",
     "milestone": "SESSION-CHOICE-SUPPORT"
    },
    {
@@ -5715,6 +5716,28 @@
     "assigned_at": "2026-12-20T00:00:39+00:00",
     "ended_at": "2026-12-20T00:01:14+00:00",
     "milestone": "DUE-CONTRACT"
+   },
+   {
+    "id": "SESSION-REPLAY-HISTORY",
+    "title": "Session history after replay",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-PREFIX",
+     "DUE-HISTORY",
+     "SESSION-NATIVE-MASK"
+    ],
+    "priority": 145,
+    "effective": 145,
+    "level": 20,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine when session position and recent Again share can agree again after earlier rows disappear. Compare incremental and cold replay against Python features, separating query and stored state. Source only.",
+    "ref": "SESSION-REPLAY-HISTORY",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-REPLAY-HISTORY"
    },
    {
     "id": "DUE-ROSTER",
@@ -12473,10 +12496,10 @@
     "members": [
      "SESSION-QUEUE-MARGIN"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 141,
     "effective": 141,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-POOL-BRIDGE",
      "DUE-F32"
@@ -12488,8 +12511,10 @@
     "deliverables": [
      "SESSION-QUEUE-MARGIN"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T04:54:21+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:54:21+00:00",
+    "ended_at": "2026-12-20T05:00:14+00:00",
+    "outcome": "At each threshold, one float32 step could change membership in 26 of 27 invented pools. No empirical frequency estimate."
    },
    {
     "id": "SESSION-INFLUENCE",
@@ -12562,6 +12587,41 @@
     "outcome": "Post-quantization masking preserved active bytes on 30 synthetic rows. Masking first changed 12 scales and six active rows. Native parity untested."
    },
    {
+    "id": "SESSION-REPLAY-HISTORY",
+    "title": "Session history after replay",
+    "action": "Determine when session position and recent Again share can agree again after earlier rows disappear. Compare incremental and cold replay against Python features, separating query and stored state. Source only.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-REPLAY-HISTORY"
+    ],
+    "state": "waiting",
+    "priority": 145,
+    "effective": 145,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-PREFIX",
+     "DUE-HISTORY",
+     "SESSION-NATIVE-MASK"
+    ],
+    "level": 14,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-REPLAY-HISTORY",
+    "deliverables": [
+     "SESSION-REPLAY-HISTORY"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-CAL-MARGIN",
     "title": "Calibration around due thresholds",
     "action": "Compare signed residuals above and below fixed control thresholds in invented data. Reconcile pooled bias, cancellation and bin migration between arms. Keep clocks separate. No tolerance selection.",
@@ -12614,11 +12674,10 @@
     "members": [
      "SESSION-CHOICE-SUPPORT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 142,
     "effective": 142,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-POOL-BRIDGE",
      "SESSION-DISAGREE"
@@ -12630,7 +12689,8 @@
     "deliverables": [
      "SESSION-CHOICE-SUPPORT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T05:00:14+00:00"
    },
    {
     "id": "SESSION-MASK-INVARIANT",
@@ -13568,7 +13628,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:02",
+   "elapsed": "10:04",
    "progress": null,
    "eta": "~07:11"
   }

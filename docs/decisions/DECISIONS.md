@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Compare history features after replay (D-1220-54)](DECISIONS-full.md#d-1220-54---compare-history-features-after-replay-agent). Determine when session position and recent Again share agree again after earlier rows disappear. Use pinned sources only.
 - **Agent** - [Trace native projection weights (D-1220-53)](DECISIONS-full.md#d-1220-53---trace-native-projection-weights-agent). Keep the queue and scheduling checks in order. Add a source review of disabled columns and precision through native loading.
 - **Agent** - [Measure dependence on individual histories (D-1220-52)](DECISIONS-full.md#d-1220-52---measure-dependence-on-individual-histories-agent). Keep queue margins and next-card evidence first. Add a synthetic check of how many histories can change each scheduling criterion.
 - **Agent** - [Bound queue changes and observed choice evidence (D-1220-51)](DECISIONS-full.md#d-1220-51---bound-queue-changes-and-observed-choice-evidence-agent). Retain local ranking and calibration first. Prepare queue sensitivity and limits of observed next-card evidence on invented inputs.
