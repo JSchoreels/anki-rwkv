@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:54:27+01:00",
+ "generated_at": "2026-12-20T01:54:53+01:00",
  "updated": "2026-12-20 01:54",
- "material": "7b095a8ef48de8a9",
+ "material": "e0a5b49d3097cb5e",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -10715,7 +10715,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:56",
+   "elapsed": "5:57",
    "progress": null,
    "eta": "~07:11"
   }
@@ -16099,6 +16099,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-REPORT-STREAM",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T01:51:22+01:00",
+   "gpu_minutes": 0,
+   "name": "Streaming paired recall (SESSION-REPORT-STREAM)",
+   "eval": "Four small and three unequal synthetic histories",
+   "takeaway": "The streaming report matched loss, ranking and calibration at both clocks and released the checked buffers after each history.",
+   "detail": {
+    "verdict": "Small reference agreement and 15 rejected faults. No real scoring or model verdict.",
+    "notes": [
+     "The small comparison covered 14 live and ten boundary rows, with 2,000 paired draws for the live interval.",
+     "The separate ranking check counted 1,073,741,850 boundary pairs by sorting. It checked object release, excluding process memory."
+    ]
+   }
+  },
   {
    "id": "SESSION-META-PIPE",
    "track": "accuracy",

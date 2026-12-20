@@ -93,3 +93,11 @@ Count serialized bytes after pruning and at replacement before reclaiming old ob
 | 8 | 232,928 / 262,044 | 109,796 / 112,890 | 94,783 / 97,877 |
 
 Both patch strategies used fewer retained bytes on 24 of 25 sparse steps when keeping four or eight recovery points. Maximum replay depth was three or seven patches. With just the latest point, neither saved space. Dense updates always fell back to full copies. Keep full copies for those cases. The sparse eight-point saving of 59.3% concerns maximum retained bytes only. No native storage, workload or performance inference. Receipt SHA256 `c093b78fa058f78909d6b70195e5a7387021a91fcb20dfcf080f3bba03ac7f38`.
+
+## Newest-first Tiny snapshots (T24-REVERSE)
+
+Run the [newest-first comparison](../../scripts/check_t24_reverse.py) once under the detached cpu-heavy lane, one numerical thread, five minutes reserved with a 275-second worker limit. The private runbook `artifacts/factory-page/codex/t24-reverse/fixtures.py` records the generated ticket and terminal status in `queue.log` and the receipt in `passed.json`. Check the wrapper, two sources, prior receipt, queue history and release. Stop on pause, discrepancy, missed fault, timeout or dependency on native changes. No retry.
+
+Compare 25 synthetic snapshots under sparse, dense and alternating updates. Keep four or eight recovery points. Periods one, four and eight denote full copies and two forward intervals. Period zero keeps the latest point complete and patches backward, reusing an existing full point when a patch is no smaller. Use the earlier sparse and dense control receipts for recovery evidence. Account for all bytes written, including the initial base and reverse patches. Count old and newly written objects together until commit. Exclude indexes, temporary encoding buffers and filesystem costs. Report replay depth for the latest point and the worst retained point separately.
+
+Require 24 cases, 1,596 new byte-exact restores and rejection of missing, damaged and orphaned dependencies. No timing, real histories, native edits or deployment.

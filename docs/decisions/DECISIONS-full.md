@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-16 - Identify sparse scheduling coverage before scoring (Agent)
+
+After assigning newest-first Tiny snapshots (T24-REVERSE), two CPU preparations remained. The fresh ranking under D-1219-02 keeps Tiny recurrence indexing (W03-INDEX) and Tiny gradient copies (W05-GRAD-FLOW) first, then adds sparse scheduling coverage (SESSION-COVERAGE, 45 CPU minutes). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+The [ranking reader](../../scripts/session_rank_stream.py) requires events at both clocks for every history. The [streaming report](../../scripts/session_report_stream.py) also requires a defined AUC comparison at each clock. Use independent invented clocks to count histories with live labels but no eligible boundary pair, single-class outcomes and fully paired controls before reading arm outputs. Detect a missing eligible prediction and exchanged exclusion reasons even at unchanged totals.
+
+Keep the existing report strict and withhold verdicts on undefined endpoints. Stop on mismatch, missed injection or equivalent evidence. No real coverage rule, scoring, grade linkage or model changes. Withdraw the unstarted check if superseded. No queued task is superseded.
+
 ### D-1220-15 - Trace Tiny gradient copies in the carried path (Agent)
 
 After assigning streaming paired recall (SESSION-REPORT-STREAM), two CPU preparations remained. The fresh ranking under D-1219-02 keeps newest-first Tiny snapshots (T24-REVERSE) and Tiny recurrence indexing (W03-INDEX) first, then adds Tiny gradient copies (W05-GRAD-FLOW, 45 CPU minutes). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.

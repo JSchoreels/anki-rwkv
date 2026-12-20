@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Identify sparse scheduling coverage before scoring (D-1220-16)](DECISIONS-full.md#d-1220-16---identify-sparse-scheduling-coverage-before-scoring-agent). Test source-derived coverage and exclusion reasons on invented histories.
 - **Agent** - [Trace Tiny gradient copies in the carried path (D-1220-15)](DECISIONS-full.md#d-1220-15---trace-tiny-gradient-copies-in-the-carried-path-agent). Trace layout changes in a synthetic CPU graph before considering any copy optimization.
 - **Agent** - [Check Tiny recurrence indexing before compilation (D-1220-14)](DECISIONS-full.md#d-1220-14---check-tiny-recurrence-indexing-before-compilation-agent). Inspect the generated offsets and reductions using a CPU reference.
 - **Agent** - [Keep the newest Tiny recovery point complete (D-1220-13)](DECISIONS-full.md#d-1220-13---keep-the-newest-tiny-recovery-point-complete-agent). Compare reverse patches against full and forward snapshots on invented histories.
