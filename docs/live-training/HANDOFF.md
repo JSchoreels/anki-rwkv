@@ -143,3 +143,9 @@ The first number is maximum retained bytes after cleanup. The second is maximum 
 | Alternating | 8 | 286,760 / 323,120 | 199,310 / 204,453 |
 
 With eight recovery points, shared records reduced retained and peak bytes by 74.90% and 76.03% for sparse changes and by 30.50% and 36.73% for alternating changes. Dense changes increased both by about 4.55%. Keep full copies for dense updates. Test [targeted reads](../decisions/DECISIONS-full.md#d-1220-34---test-targeted-tiny-snapshot-reads-agent) next. These deterministic storage comparisons assume one atomic root switch in memory. They establish no filesystem durability or performance result.
+
+## Targeted Tiny snapshot reads (T24-LOOKUP)
+
+Run the [synthetic lookup check](../../scripts/check_t24_lookup.py) once under the detached cpu-heavy lane, one numerical thread, five minutes reserved with a 275-second worker limit. The private runbook `artifacts/factory-page/codex/t24-lookup/fixtures.py` records the generated ticket and terminal status in `queue.log` and the receipt in `passed.json`. Check the wrapper digest, four script pins, prior replacement receipt, queue history and release. Stop on pause, discrepancy, missed control, timeout, lost sparse savings or source drift. Preserve any STOP. No retry. Keep the newest-first stop closed.
+
+Use the six [replacement cases](#safe-replacement-of-shared-tiny-snapshots-t24-commit). Compare signed owner lookup against full recovery across every retained generation, including siblings, deleted and reused IDs, absent and duplicate requests. Require 3,192 queries, 750 fault rejections and 114 evicted points rejected. Count root, journal, index and record storage, lookup and payload bytes and object requests. Separate sparse, alternating and dense cases. A targeted read can miss corruption outside the request. The test assumes a trusted root identity and an in-memory object store. No filesystem, latency or native claim.

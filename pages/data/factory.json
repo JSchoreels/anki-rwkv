@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:03:13+01:00",
- "updated": "2026-12-20 04:03",
- "material": "72ca0b3baa48a3a7",
+ "generated_at": "2026-12-20T04:04:01+01:00",
+ "updated": "2026-12-20 04:04",
+ "material": "038da9b9a64af4b0",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4173,7 +4173,7 @@
     "state": "waiting",
     "reason": "CPU already reserved",
     "ticket": null,
-    "action": "Check whether both host calls preserve distinct pointers, FP32 scratch, affine outputs and scalar widths on invented FP32 and BF16 inputs. Verify native fallback at 128 and two wide calls at 129 and larger sizes through 102600. Reject swapped statistics, truncation, aliasing, wrong scratch and dtype. Stop on mismatch, ineffective injection, source drift, equivalent evidence or device dependency. No compilation or device work.",
+    "action": "Decide whether to retain the wide normalization path for future device review or park it for binding repairs. Compare both calls with an independent argument table covering pointers, FP32 scratch, affine outputs and scalar widths on invented FP32 and BF16 inputs. Verify native fallback at 128 and two wide calls at 129 and larger sizes through 102600. Reject swapped statistics, truncation, aliasing, wrong scratch and dtype. Stop on mismatch, ineffective injection, source drift, equivalent evidence or device dependency. No compilation or device work.",
     "ref": "W02-ABI",
     "wait_for": "lane",
     "path_minutes": 45,
@@ -5139,13 +5139,7 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "W02-ABI",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -9673,7 +9667,7 @@
    {
     "id": "W02-ABI",
     "title": "Verify wide Tiny normalization launch arguments",
-    "action": "Check whether both host calls preserve distinct pointers, FP32 scratch, affine outputs and scalar widths on invented FP32 and BF16 inputs. Verify native fallback at 128 and two wide calls at 129 and larger sizes through 102600. Reject swapped statistics, truncation, aliasing, wrong scratch and dtype. Stop on mismatch, ineffective injection, source drift, equivalent evidence or device dependency. No compilation or device work.",
+    "action": "Decide whether to retain the wide normalization path for future device review or park it for binding repairs. Compare both calls with an independent argument table covering pointers, FP32 scratch, affine outputs and scalar widths on invented FP32 and BF16 inputs. Verify native fallback at 128 and two wide calls at 129 and larger sizes through 102600. Reject swapped statistics, truncation, aliasing, wrong scratch and dtype. Stop on mismatch, ineffective injection, source drift, equivalent evidence or device dependency. No compilation or device work.",
     "goal": "Training speed",
     "sizes": [
      "Tiny"
@@ -11984,7 +11978,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:05",
+   "elapsed": "8:06",
    "progress": null,
    "eta": "~07:11"
   }
@@ -17368,6 +17362,25 @@
   }
  ],
  "results": [
+  {
+   "id": "W03-ABI",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T03:59:10+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny recurrence launch arguments (W03-ABI)",
+   "eval": "Two host paths, 30 saved lengths and five boundary lengths on CPU",
+   "takeaway": "Both paths passed all 140 simulated calls and rejected 356 invalid cases. The trainer restored the sequence limit after the long chunks.",
+   "detail": {
+    "verdict": "The tested host arguments matched both kernel signatures. Device behavior and speed remain open.",
+    "notes": [
+     "The check covered argument order, pointer widths, thread layout, saved checkpoints and six separate gradient outputs.",
+     "The temporary limit rose from 383 to 131,072 and returned to 383.",
+     "The calls used CPU stand-ins. No kernel compilation, numerical comparison or timing."
+    ]
+   }
+  },
   {
    "id": "SESSION-SHIFT-RESTORE",
    "track": "accuracy",

@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-37 - Check wide Tiny normalization launch arguments (Agent)
+
+[Tiny recurrence launch arguments](../w03-parity/HANDOFF.md#tiny-recurrence-launch-arguments-w03-abi) passed both CPU paths. Assigning targeted Tiny reads (T24-LOOKUP) left two independent CPU preparations. The fresh ranking under D-1219-02 keeps completed-answer integrity (SESSION-UPDATES) and joint state restoration (SESSION-STATE-RESTORE) first. Add wide Tiny normalization launch arguments (W02-ABI, 45 CPU minutes) third. Speed has about 1% of four-week GPU time. All three use zero GPU minutes. Keep the 2,614 unstarted GPU minutes and existing holds.
+
+The previous route check used a common dummy address and discarded arguments. Use distinct CPU stand-ins above 32 bits for the pinned bf5c05cd host code. Test 64 channels and four groups in FP32 and BF16 at 128, 129, 511, 512, 513 and 102,600 rows. Require native fallback at 128 and two wide calls otherwise. Check contiguous gradients, shared FP32 scratch, scalar widths and separate affine destinations.
+
+Reject swapped statistics, truncated pointers, scratch substitution, aliasing and wrong dtype. Stop on mismatch, ineffective injection, source drift, equivalent evidence or device dependency. This checks host preparation only. No compilation, timing or device authorization. No queued task is superseded.
+
 ### D-1220-36 - Restore a consistent prefix for both scheduling clocks (Agent)
 
 [Restored shifts](../session-selector/HANDOFF.md#restore-previous-answers-across-packed-batches-session-shift-restore) matched with explicit prior context. Assigning Tiny recurrence launch arguments (W03-ABI) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps targeted Tiny reads (T24-LOOKUP) and completed-answer integrity (SESSION-UPDATES) first. Add joint state restoration (SESSION-STATE-RESTORE, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.
