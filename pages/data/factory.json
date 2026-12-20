@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T05:36:45+01:00",
- "updated": "2026-12-20 05:36",
- "material": "9501f650038ee41d",
+ "generated_at": "2026-12-20T05:40:26+01:00",
+ "updated": "2026-12-20 05:40",
+ "material": "460a8c9eadfb68af",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4327,13 +4327,13 @@
     "effective": 138,
     "level": 11,
     "minutes": 35,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Review the shared codec, slot ownership, diagnostics and cleanup across formats. Specify minimum isolation and withhold unproven parallel paths. Historical source only.",
     "ref": "SESSION-LANE-ISOLATION",
-    "wait_for": "lane",
     "path_minutes": 35,
+    "assigned_at": "2026-12-20T04:40:12+00:00",
     "milestone": "SESSION-LANE-ISOLATION"
    },
    {
@@ -4801,13 +4801,14 @@
     "effective": 137,
     "level": 13,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine how to attribute paired scheduling losses to session resets with timing identities, original denominators and separate missing clocks. Compare both arms at both clocks on invented rows. No timing input to prediction.",
     "ref": "SESSION-RESET-LOSS",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T04:34:24+00:00",
+    "ended_at": "2026-12-20T04:40:12+00:00",
     "milestone": "SESSION-RESET-LOSS"
    },
    {
@@ -11785,11 +11786,10 @@
     "members": [
      "SESSION-LANE-ISOLATION"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 138,
     "effective": 138,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-REQUEST",
      "SESSION-CODEC",
@@ -11802,7 +11802,8 @@
     "deliverables": [
      "SESSION-LANE-ISOLATION"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T04:40:12+00:00"
    },
    {
     "id": "SESSION-ENCODER",
@@ -12202,10 +12203,10 @@
     "members": [
      "SESSION-RESET-LOSS"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 137,
     "effective": 137,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-JOIN",
      "SESSION-BOUNDARY-RISK",
@@ -12218,8 +12219,9 @@
     "deliverables": [
      "SESSION-RESET-LOSS"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T04:34:24+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:34:24+00:00",
+    "ended_at": "2026-12-20T04:40:12+00:00"
    },
    {
     "id": "SESSION-RANK-LOCAL",
@@ -12484,9 +12486,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -13336,7 +13338,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "9:39",
+   "elapsed": "9:42",
    "progress": null,
    "eta": "~07:11"
   }
