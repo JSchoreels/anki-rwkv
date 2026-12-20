@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T03:48:46+01:00",
- "updated": "2026-12-20 03:48",
- "material": "931104d51bbf6349",
+ "generated_at": "2026-12-20T03:54:56+01:00",
+ "updated": "2026-12-20 03:54",
+ "material": "472988fa13ddd562",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3684,13 +3684,14 @@
     "effective": 112,
     "level": 9,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide whether prefix slots can restore the correct shift without replaying prior answers. Compare interrupted and uninterrupted synthetic histories with dormant cards, sibling notes, overlapping IDs, both probe orders and padding. Require exact ownership on five layers, both mixer reads on card and note, and unchanged true updates. Reject missing, stale and cross-user slots, duplicate writes and cold starts. Stop on mismatch, ineffective fault, equivalent evidence, source drift or weight or device dependency. No scoring.",
     "ref": "SESSION-SHIFT-RESTORE",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T02:46:03+00:00",
+    "ended_at": "2026-12-20T02:51:18+00:00",
     "milestone": "SESSION-SHIFT-RESTORE"
    },
    {
@@ -3887,6 +3888,28 @@
     "assigned_at": "2026-12-20T00:41:02+00:00",
     "ended_at": "2026-12-20T00:46:25+00:00",
     "milestone": "SESSION-META-PIPE"
+   },
+   {
+    "id": "SESSION-STATE-RESTORE",
+    "title": "Restore a consistent prefix for both scheduling clocks",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SHIFT-RESTORE",
+     "SESSION-FACTOR-CHAIN",
+     "SESSION-CARRY-KEY"
+    ],
+    "priority": 116,
+    "effective": 116,
+    "level": 10,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Decide whether restored shifts and low-rank state belong to the same previous answer. Compare joint synthetic snapshots across writes 15 through 17 on both formats, both probe orders, siblings and dormant cards. Reject mixed generations even when individual digests match, skipped writes, count drift and wrong owners. Stop on mismatch, ineffective injection, source drift, equivalent evidence or model or device dependency. Preserve cold-start and scoring holds.",
+    "ref": "SESSION-STATE-RESTORE",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-STATE-RESTORE"
    },
    {
     "id": "W03-ROUTE",
@@ -4441,13 +4464,13 @@
     "effective": 113,
     "level": 14,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Decide whether the trainer limit and host bindings admit the long Tiny shapes. Use inert CPU sinks for both launch routes. Verify geometry, pointer order and width, types, checkpoints, restoration and six gradients for the 30 carried lengths and tile and limit boundaries. Stop on mismatch, ineffective injection, source drift, equivalent evidence or device dependency. No compilation, GPU work or timing.",
     "ref": "W03-ABI",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T02:51:18+00:00",
     "milestone": "W03-ABI"
    },
    {
@@ -10313,10 +10336,10 @@
     "members": [
      "SESSION-SHIFT-RESTORE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 112,
     "effective": 112,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-SHIFT-SELECT",
      "SESSION-SHIFT",
@@ -10329,8 +10352,10 @@
     "deliverables": [
      "SESSION-SHIFT-RESTORE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T02:46:03+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T02:46:03+00:00",
+    "ended_at": "2026-12-20T02:51:18+00:00",
+    "outcome": "Across 12 synthetic cuts, 2,100 owner checks, 1,680 mixer reads and 1,260 layer updates matched uninterrupted processing. All 60 faults were caught. No native persistence claim."
    },
    {
     "id": "DUE-PULLS",
@@ -10488,11 +10513,10 @@
     "members": [
      "W03-ABI"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 113,
     "effective": 113,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W03-ROUTE",
      "W03-INDEX",
@@ -10507,7 +10531,8 @@
     "deliverables": [
      "W03-ABI"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T02:51:18+00:00"
    },
    {
     "id": "SESSION-MASK-BIND",
@@ -10582,6 +10607,41 @@
     "assigned_at": "2026-12-20T00:41:02+00:00",
     "ended_at": "2026-12-20T00:46:25+00:00",
     "outcome": "All 68 identity and day features matched the scalar reference across 192 invented rows. Rejected 12 faults. Historical assignments remain unresolved."
+   },
+   {
+    "id": "SESSION-STATE-RESTORE",
+    "title": "Restore a consistent prefix for both scheduling clocks",
+    "action": "Decide whether restored shifts and low-rank state belong to the same previous answer. Compare joint synthetic snapshots across writes 15 through 17 on both formats, both probe orders, siblings and dormant cards. Reject mixed generations even when individual digests match, skipped writes, count drift and wrong owners. Stop on mismatch, ineffective injection, source drift, equivalent evidence or model or device dependency. Preserve cold-start and scoring holds.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-STATE-RESTORE"
+    ],
+    "state": "waiting",
+    "priority": 116,
+    "effective": 116,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SHIFT-RESTORE",
+     "SESSION-FACTOR-CHAIN",
+     "SESSION-CARRY-KEY"
+    ],
+    "level": 10,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-STATE-RESTORE",
+    "deliverables": [
+     "SESSION-STATE-RESTORE"
+    ],
+    "completed": 0
    },
    {
     "id": "DUE-SIBLINGS",
@@ -11862,7 +11922,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "7:51",
+   "elapsed": "7:57",
    "progress": null,
    "eta": "~07:11"
   }
