@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-28 - Trace previous-answer ownership through packed queries (Agent)
+
+[Remaining session clocks](../session-selector/HANDOFF.md#remaining-session-clocks-session-full-clock) passed on synthetic inputs. Assigning scheduling accuracy at matched review times (SESSION-BOUNDARY-RISK) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 puts shared Tiny records (T24-SHARED) and Tiny gradients across capture boundaries (W03-SEAMS) first. Add previous-answer ownership through packed queries (SESSION-SHIFT-SELECT, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.
+
+[Previous-answer shift storage](../session-selector/HANDOFF.md#previous-answer-shift-storage-session-shift) used supplied positions. Check whether the [pinned batch builder](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090/rwkv/prepare_batch.py#L182-L192) can insert paired probes safely or requires prior context. Compare actual gather, skip and previous-answer indices and sentinel reads against an independent map of completed answers. Use invented histories with shared notes, reused IDs, padding, cold and warm starts, both probe orders, a cut on a known entity and the following true update.
+
+Reject cross-owner reads, probe writes, padding and index faults. Stop on mismatch, unsupported context, missed fault, equivalent evidence, source drift or a need for weights or device access. Keep scoring on hold. Withdraw if superseded. No queued task is superseded.
+
 ### D-1220-27 - Compare scheduling accuracy at matched review times (Agent)
 
 [Wide Tiny addresses](../w02-parity/HANDOFF.md#wide-tiny-normalization-addresses-w02-address) passed on the pinned formulas. Assigning remaining session clocks (SESSION-FULL-CLOCK) left two independent CPU preparations. The fresh ranking under D-1219-02 adds scheduling accuracy at matched review times (SESSION-BOUNDARY-RISK, 60 CPU minutes) ahead of shared Tiny records (T24-SHARED) and Tiny gradients across capture boundaries (W03-SEAMS). Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T03:06:02+01:00",
+ "generated_at": "2026-12-20T03:06:41+01:00",
  "updated": "2026-12-20 03:06",
- "material": "26ff07e3f05c62bb",
+ "material": "6bd2ec628541b2c4",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3086,6 +3086,28 @@
     "assigned_at": "2026-12-19T23:31:41+00:00",
     "ended_at": "2026-12-19T23:36:39+00:00",
     "milestone": "SESSION-MUON-MAP"
+   },
+   {
+    "id": "SESSION-SHIFT-SELECT",
+    "title": "Trace previous-answer ownership through packed queries",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SELECTOR",
+     "SESSION-ADAPTER",
+     "SESSION-SHIFT"
+    ],
+    "priority": 108,
+    "effective": 108,
+    "level": 7,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare the pinned batch builder with a last-completed-answer map on invented histories. Check card and note ownership, skipped probes in either order, reused IDs, padding, cold and warm starts, a cut and the next true update. Decide which contexts permit paired probes. Reject owner, probe-write, padding and index faults. Stop on mismatch, unsupported context, missed fault, source drift, equivalent evidence or weights or device dependency. No scoring admission.",
+    "ref": "SESSION-SHIFT-SELECT",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-SHIFT-SELECT"
    },
    {
     "id": "SESSION-CLOCK-EVIDENCE",
@@ -9007,6 +9029,41 @@
     "outcome": "Twelve storage-free layouts matched within size. External name checks rejected all 12 same-shape swaps. No checkpoint verification."
    },
    {
+    "id": "SESSION-SHIFT-SELECT",
+    "title": "Trace previous-answer ownership through packed queries",
+    "action": "Compare the pinned batch builder with a last-completed-answer map on invented histories. Check card and note ownership, skipped probes in either order, reused IDs, padding, cold and warm starts, a cut and the next true update. Decide which contexts permit paired probes. Reject owner, probe-write, padding and index faults. Stop on mismatch, unsupported context, missed fault, source drift, equivalent evidence or weights or device dependency. No scoring admission.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-SHIFT-SELECT"
+    ],
+    "state": "waiting",
+    "priority": 108,
+    "effective": 108,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SELECTOR",
+     "SESSION-ADAPTER",
+     "SESSION-SHIFT"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-SHIFT-SELECT",
+    "deliverables": [
+     "SESSION-SHIFT-SELECT"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-CLOCK-EVIDENCE",
     "title": "Locate the original event key in both clock exports",
     "action": "Map the original event key through filtering, joins and packing using pinned source and documented schemas only. Identify the first missing proof. Stop at circular ordinals, indistinguishable events or unknown lineage. No export access.",
@@ -10477,7 +10534,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T01:57:24+00:00",
-    "ended_at": "2026-12-20T02:03:08+00:00"
+    "ended_at": "2026-12-20T02:03:08+00:00",
+    "outcome": "All eight synthetic configurations preserved primary loss reports. The adapter matched 24 optional loss checks and rejected 40 faulty inputs. Real scoring remains on hold."
    },
    {
     "id": "SESSION-BOUNDARY-RISK",
@@ -10528,9 +10586,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -11380,7 +11438,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "7:08",
+   "elapsed": "7:09",
    "progress": null,
    "eta": "~07:11"
   }
@@ -16764,6 +16822,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-FULL-CLOCK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T03:02:04+01:00",
+   "gpu_minutes": 0,
+   "name": "Remaining session clocks (SESSION-FULL-CLOCK)",
+   "eval": "Two unequal invented histories, four sets of optional controls and two formats",
+   "takeaway": "All eight configurations preserved primary loss reports. All 24 optional loss checks matched and 40 faulty inputs were rejected.",
+   "detail": {
+    "verdict": "The synthetic loss comparisons passed. No model was scored or selected.",
+    "notes": [
+     "Each of 12 distinct format, control and review combinations was checked twice with 2,000 paired draws. Missing controls suppressed only their own comparison.",
+     "Small isolates the remaining clocks. Tiny combines the gap and remaining clocks. This check measured neither ranking nor calibration."
+    ]
+   }
+  },
   {
    "id": "W02-ADDRESS",
    "track": "speed",

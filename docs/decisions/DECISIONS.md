@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Trace previous-answer ownership through packed queries (D-1220-28)](DECISIONS-full.md#d-1220-28---trace-previous-answer-ownership-through-packed-queries-agent). Verify which prior update each synthetic probe reads, including cold starts.
 - **Agent** - [Compare scheduling accuracy at matched review times (D-1220-27)](DECISIONS-full.md#d-1220-27---compare-scheduling-accuracy-at-matched-review-times-agent). Check uncertainty for the same synthetic reviews at both clocks and withhold unsupported intervals.
 - **Agent** - [Check the remaining session clocks (D-1220-26)](DECISIONS-full.md#d-1220-26---check-the-remaining-session-clocks-agent). Keep the two optional full-input comparisons separate from the primary reports.
 - **Agent** - [Verify Tiny gradients across capture boundaries (D-1220-25)](DECISIONS-full.md#d-1220-25---verify-tiny-gradients-across-capture-boundaries-agent). Compare uninterrupted recurrence gradients with sliced captures on four invented heads.
