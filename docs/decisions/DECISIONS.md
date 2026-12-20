@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Verify matched reports from scoring files (D-1220-23)](DECISIONS-full.md#d-1220-23---verify-matched-reports-from-scoring-files-agent). Require the paired report to use exactly the verified synthetic files.
 - **Agent** - [Verify previous-answer shift storage (D-1220-22)](DECISIONS-full.md#d-1220-22---verify-previous-answer-shift-storage-agent). Compare the next true read with and without extra synthetic scheduling probes.
 - **Agent** - [Bind scoring packets to trained endpoints (D-1220-21)](DECISIONS-full.md#d-1220-21---bind-scoring-packets-to-trained-endpoints-agent). Require evidence of the checkpoint, mask and actual state format before reduction.
 - **Agent** - [Authenticate benchmark membership (D-1220-20)](DECISIONS-full.md#d-1220-20---authenticate-benchmark-membership-agent). Test source mask changes that preserve prediction bytes and coverage totals.

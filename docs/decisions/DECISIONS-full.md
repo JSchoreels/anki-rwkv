@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-23 - Verify matched reports from scoring files (Agent)
+
+[Scoring packet identity](../session-selector/HANDOFF.md#scoring-packet-identity-session-score-pins) passed on synthetic inputs. Assigning previous-answer shift storage (SESSION-SHIFT) left two independent CPU preparations. The fresh ranking under D-1219-02 puts matched reports from scoring files (SESSION-SCORE-REPORT, 60 CPU minutes) ahead of wide Tiny normalization addresses (W02-ADDRESS) and shared Tiny records (T24-SHARED). Four-week GPU use remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+The packet verifier uses placeholder files. The [streaming reader](../../scripts/session_report_stream.py) trusts independently supplied hashes of joined predictions. Deliver one synthetic adapter from verified live and boundary files through the actual join and streaming reader. Batch the primary Small and Tiny pairs, testing reference and low-rank formats separately. Compare matched counts, loss, AUC, calibration and paired intervals against an independent reference.
+
+Reject valid-looking file replacement after verification, cross-size or clock swaps and changed source masks. Discard partial reports. Stop on mismatch, ineffective injection, missed fault, source drift, equivalent evidence or any real input requirement. No scoring admission, grade retry or format selection. Withdraw if superseded. No queued task is superseded.
+
 ### D-1220-22 - Verify previous-answer shift storage (Agent)
 
 [Benchmark membership](../session-selector/HANDOFF.md#benchmark-membership-session-mask-bind) passed on synthetic inputs. Assigning scoring packet identity (SESSION-SCORE-PINS) left two independent CPU preparations. The fresh ranking under D-1219-02 puts previous-answer shift storage (SESSION-SHIFT, 45 CPU minutes) ahead of wide Tiny normalization addresses (W02-ADDRESS) and shared Tiny records (T24-SHARED). Four-week GPU use remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
