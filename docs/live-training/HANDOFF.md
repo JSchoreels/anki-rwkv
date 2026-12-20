@@ -173,3 +173,20 @@ Across 172 queries per request type at eight sparse points, full copies read 4,5
 | Complete | 4,442,168 | 4,695,944 | 4,432 | +3.61% |
 
 The synthetic reader assumes a trusted current root identity. A partial read missed deliberately damaged untouched records that full recovery rejected. Keep a separate full integrity check. No latency, filesystem durability or native performance claim. Receipt `9de5efb976348c3c8005edad27eefd0c256544d9d2e7034839c5f0c6d8abd67e`. No rerun.
+
+## Tiny snapshot read economics (T24-BREAKEVEN)
+
+**December 20 aggregate review.** For the [eight-point sparse workload](#targeted-tiny-snapshot-reads-t24-lookup), indexed partial reads can save bytes even after paying for extra requests. Complete reads cannot. This is a cost model using the published 172-query totals, with no timing measurement.
+
+Let C be the per-request overhead expressed in equivalent transferred bytes. For example, multiply latency in seconds by effective bytes per second for a serial reader. The full-copy reference costs 4,532,424 + 344C. For each partial workload the saving equals bytes avoided minus extra requests × C. The break-even overhead is the ratio of those two counts.
+
+| Indexed request | Bytes avoided | Extra requests | Break-even C | Extra complete checks at C = 0 | At C = 1,024 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Card and note | 3,808,864 | 344 | 11,072.28 | 81.11% | 37.43% |
+| Siblings | 3,594,708 | 516 | 6,966.49 | 76.55% | 33.21% |
+| Scattered | 3,156,760 | 992 | 3,182.22 | 67.22% | 23.18% |
+| Complete | −163,520 | 4,088 | None | None | None |
+
+The final columns are break-even ratios of additional complete reads to partial reads, assuming the same query mix and no cache reuse. Divide the remaining saving by 4,695,944 + 4,432C, the cost of a complete indexed workload. One extra complete read per partial read erases every saving even at zero overhead. Keep integrity verification independent. Neither example prescribes its frequency. Shared copies without an index also lose on both bytes and requests for complete reads.
+
+For dense changes, the [eight-point full copies](#safe-replacement-of-shared-tiny-snapshots-t24-commit) retain 286,760 bytes against 301,352 indexed, a 14,592-byte disadvantage before read costs. Keep full copies for dense storage. Dense partial and complete read totals are absent from the published table, so neither dense request threshold can be estimated. Do not substitute retained bytes for read traffic. Native latency, caching and concurrency remain unmeasured.

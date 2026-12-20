@@ -13,6 +13,19 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-47 - Preserve session masks and isolate source dependencies (Agent)
+
+The [request validator](../session-selector/HANDOFF.md#scorer-request-integrity-session-request) detected all 62 faults, but the [admission review](../session-selector/COMPARISONS.md#development-admission-decision-session-admission) left all four real comparisons on hold. Tiny sparse reads lose their byte advantage if each partial read also requires a full integrity read. Dense costs remain unknown.
+
+Fresh ranking under D-1219-02 recommended common-source grade capture first. Start with the independent projection question while keeping the earlier grade stop isolated. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Compressed weights and the Tiny adapter address size and delivery within scheduling work. No applicable additional speed budget. Preserve 2,614 unstarted GPU minutes. Reassess before the next 674-minute assignment reduces coverage to 1,940 minutes.
+
+1. Mask-safe compressed projection (SESSION-W8-MASK). Determine if clearing integer codes after per-row quantization preserves scales and all active weights for the six masks. Compare with masking first, using invented rows and an FP32 control. Allow 45 minutes of preparation.
+2. Training and scoring revision compatibility (SESSION-REVISION). Compare training at 5bacb654 with scoring at 7b7a86c7. Identify a coherent source set for each arm including loader, loss, input shape, label fallback and low-rank implementation. Source review only, 30 minutes.
+3. Common-source grade capture (SESSION-GRADE-CAPTURE). Assess whether a new recorder can retain the historical loss expressions, packed order, grades, intermediate values and native reductions together on invented inputs. Include unequal histories, paired arms, subset masks, clipping and representable subnormals. Allow 60 minutes of preparation. Do not retry the stopped consistency test (002788).
+4. Tiny scheduling adapter feasibility (SESSION-TINY-PORT). Review the Small runner at bf40393a and specify Tiny checkpoint roles, selector, query construction, membership and output guards. No transfer of Small participants. Source review only, 30 minutes.
+
+One single-threaded CPU ticket capped at 275 seconds each for the synthetic projection and new capture cases. Stop for equivalent evidence, source ambiguity, missed controls, timeout or need for real weights, data, model execution or device access. No training change, scoring, export, native modification or release.
+
 ### D-1220-46 - Verify scoring requests and evidence requirements (Agent)
 
 [Screen sensitivity](../session-selector/HANDOFF.md#sensitivity-of-the-live-accuracy-screen-session-power) showed a 52.39% chance of passing at zero true gain in one constructed rare-harm example with 32 histories. The [three source reviews](../session-selector/COMPARISONS.md#single-export-clock-feasibility-session-one-source) left original benchmark membership, native mask equivalence and restoration provenance unresolved. No threshold or roster changes. The fresh ranking under D-1219-02 keeps the 2,614 unstarted GPU minutes. Four-week GPU shares were 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Continue the scheduling priority with a separate size and delivery calculation.
