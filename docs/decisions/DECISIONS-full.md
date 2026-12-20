@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-08 - Assess Tiny backward memory layout (Agent)
+
+After assigning receipt handoff (SESSION-RECEIPT-BRIDGE), two independent CPU preparations remained. The fresh ranking under D-1219-02 keeps primary recall comparison (SESSION-PRIMARY) and stateful factor storage (SESSION-FACTOR-CHAIN) first. Add one independent Tiny layout assessment (W05-LAYOUT, 60 CPU minutes).
+
+The four-week GPU split is about 81% accuracy, 13% size, 1% speed and 5% delivery. The [normalization](../../scripts/check_w02_route.py) and [recurrence](../../scripts/check_w03_route.py) routing checks use stand-ins that cannot show the cost of making tensors contiguous. At bf5c05cd compare the required strides, dtype conversions, materialized copies and explicit scratch bytes in each control and candidate. Include fresh and carried paths, padded views, lengths 128 and 129 and a long partial tile. Check representative storage sharing with small invented CPU tensors.
+
+Stop if the layout or ownership cannot be traced, the source changes, or device execution is required. No training, GPU reservation, timing or device parity claim. Keep the existing device budget gate. Withdraw unstarted work if equivalent evidence emerges.
+
 ### D-1220-07 - Connect session evidence across stages (Agent)
 
 The December 20 ranking under D-1219-02 found two independent CPU preparations after the clock review was assigned. The two source reviews are complete. Keep training cost collection (SESSION-PASS-COST) first and restore three ready preparations behind it.
