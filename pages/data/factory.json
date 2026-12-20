@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T03:43:05+01:00",
- "updated": "2026-12-20 03:43",
- "material": "770a3dfa47ce0375",
+ "generated_at": "2026-12-20T03:48:19+01:00",
+ "updated": "2026-12-20 03:48",
+ "material": "2e637ab3e10b9dea",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3684,13 +3684,13 @@
     "effective": 112,
     "level": 9,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Decide whether prefix slots can restore the correct shift without replaying prior answers. Compare interrupted and uninterrupted synthetic histories with dormant cards, sibling notes, overlapping IDs, both probe orders and padding. Require exact ownership on five layers, both mixer reads on card and note, and unchanged true updates. Reject missing, stale and cross-user slots, duplicate writes and cold starts. Stop on mismatch, ineffective fault, equivalent evidence, source drift or weight or device dependency. No scoring.",
     "ref": "SESSION-SHIFT-RESTORE",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T02:46:03+00:00",
     "milestone": "SESSION-SHIFT-RESTORE"
    },
    {
@@ -4082,13 +4082,14 @@
     "effective": 111,
     "level": 11,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide whether the batched builder preserves all 98 fields across six masks at the encoder. Compare independent scalar references for invented mixed metadata, both clocks, changed batch width, probe order, rollover, reset and suffixes. Preserve true updates and frozen prefixes. Reject clock, field, identity and mask swaps. Stop on mismatch, ineffective fault, equivalent evidence, source drift or weight or real input dependency. No scoring.",
     "ref": "SESSION-ENCODER",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T02:40:02+00:00",
+    "ended_at": "2026-12-20T02:46:03+00:00",
     "milestone": "SESSION-ENCODER"
    },
    {
@@ -4243,6 +4244,29 @@
     "assigned_at": "2026-12-20T02:03:08+00:00",
     "ended_at": "2026-12-20T02:10:03+00:00",
     "milestone": "SESSION-BOUNDARY-RISK"
+   },
+   {
+    "id": "SESSION-UPDATES",
+    "title": "Preserve completed answers through scheduling probes",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ENCODER",
+     "SESSION-SELECTOR",
+     "SESSION-TIME-FRAME",
+     "SESSION-ID-BATCH"
+    ],
+    "priority": 115,
+    "effective": 115,
+    "level": 12,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Decide whether both clocks can share the same verified completed-answer stream. Compare all 98 fields by source event before and after probes on invented histories using the historical preprocessing path. Cover grade, duration, reset, masks, order and suffix changes. Reject missing or duplicate writes, query writes, clock and field swaps. Stop on mismatch, ineffective injection, source drift, equivalent evidence or model or device dependency. No scoring.",
+    "ref": "SESSION-UPDATES",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-UPDATES"
    },
    {
     "id": "W05-BUDGET",
@@ -10289,11 +10313,10 @@
     "members": [
      "SESSION-SHIFT-RESTORE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 112,
     "effective": 112,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-SHIFT-SELECT",
      "SESSION-SHIFT",
@@ -10306,7 +10329,8 @@
     "deliverables": [
      "SESSION-SHIFT-RESTORE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T02:46:03+00:00"
    },
    {
     "id": "DUE-PULLS",
@@ -10760,10 +10784,10 @@
     "members": [
      "SESSION-ENCODER"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 111,
     "effective": 111,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-CLOCK",
      "SESSION-PREFIX",
@@ -10778,8 +10802,10 @@
     "deliverables": [
      "SESSION-ENCODER"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T02:40:02+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T02:40:02+00:00",
+    "ended_at": "2026-12-20T02:46:03+00:00",
+    "outcome": "All 98 input fields matched across 5,184 masked synthetic queries in 72 batches. Eight injected faults were detected. Completed answers used fixed sentinels. Model projection remains untested."
    },
    {
     "id": "DUE-ROSTER",
@@ -10896,6 +10922,42 @@
     "assigned_at": "2026-12-20T02:03:08+00:00",
     "ended_at": "2026-12-20T02:10:03+00:00",
     "outcome": "All 27 resamples per synthetic case matched. One undefined draw in each affected ranking comparison led to 16 withheld intervals. All 20 faults were rejected. No model verdict."
+   },
+   {
+    "id": "SESSION-UPDATES",
+    "title": "Preserve completed answers through scheduling probes",
+    "action": "Decide whether both clocks can share the same verified completed-answer stream. Compare all 98 fields by source event before and after probes on invented histories using the historical preprocessing path. Cover grade, duration, reset, masks, order and suffix changes. Reject missing or duplicate writes, query writes, clock and field swaps. Stop on mismatch, ineffective injection, source drift, equivalent evidence or model or device dependency. No scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-UPDATES"
+    ],
+    "state": "waiting",
+    "priority": 115,
+    "effective": 115,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ENCODER",
+     "SESSION-SELECTOR",
+     "SESSION-TIME-FRAME",
+     "SESSION-ID-BATCH"
+    ],
+    "level": 12,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-UPDATES",
+    "deliverables": [
+     "SESSION-UPDATES"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-POOL-BRIDGE",
@@ -11800,7 +11862,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "7:45",
+   "elapsed": "7:50",
    "progress": null,
    "eta": "~07:11"
   }
