@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:18:31+01:00",
- "updated": "2026-12-20 08:18",
- "material": "185c916b72541d98",
+ "generated_at": "2026-12-20T08:23:39+01:00",
+ "updated": "2026-12-20 08:23",
+ "material": "34d21755d099e80b",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -3452,13 +3452,14 @@
     "effective": 181,
     "level": 7,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether the isolated verifier can bind both controls to independent two-pass, registry and queue evidence through state changes. Never operate the live dispatcher.",
     "ref": "TINY-GAP-ANCHORS",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T07:16:26+00:00",
+    "ended_at": "2026-12-20T07:23:31+00:00",
     "milestone": "TINY-GAP-ANCHORS"
    },
    {
@@ -3474,13 +3475,13 @@
     "effective": 182,
     "level": 7,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Deliver a non-executable pair manifest and admission table with projected slots, costs, missing proofs and explicit stop conditions. Do not create launch packets.",
     "ref": "TINY-GAP-DECISION",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T07:23:31+00:00",
     "milestone": "TINY-GAP-DECISION"
    },
    {
@@ -11295,10 +11296,10 @@
     "members": [
      "TINY-GAP-ANCHORS"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 181,
     "effective": 181,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TINY-GAP-GUARD",
      "TINY-GAP-RECEIPT"
@@ -11310,8 +11311,9 @@
     "deliverables": [
      "TINY-GAP-ANCHORS"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T07:16:26+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T07:16:26+00:00",
+    "ended_at": "2026-12-20T07:23:31+00:00"
    },
    {
     "id": "TINY-GAP-DECISION",
@@ -11327,11 +11329,10 @@
     "members": [
      "TINY-GAP-DECISION"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 182,
     "effective": 182,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "TINY-GAP-PREFLIGHT",
      "TINY-GAP-GROUP",
@@ -11344,7 +11345,8 @@
     "deliverables": [
      "TINY-GAP-DECISION"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T07:23:31+00:00"
    },
    {
     "id": "TINY-GAP-HANDOVER",
@@ -15015,7 +15017,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15867,7 +15869,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:55",
+   "elapsed": "1:01",
    "progress": null,
    "eta": "~18:36"
   }
