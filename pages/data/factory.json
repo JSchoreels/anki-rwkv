@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T19:21:15+01:00",
- "updated": "2026-12-20 19:21",
- "material": "a8003e6443651bb1",
+ "generated_at": "2026-12-20T19:25:28+01:00",
+ "updated": "2026-12-20 19:25",
+ "material": "646f48ca4525fd3a",
  "summary": "running 003002",
  "graph": {
   "version": 1,
@@ -1731,13 +1731,14 @@
     "effective": 202,
     "level": 2,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether saved outcome hashes and slice totals can be reconciled with independently reconstructed events. Reject shifted keys and incorrect coverage on invented histories only.",
     "ref": "SM240-COVERAGE",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T18:19:50+00:00",
+    "ended_at": "2026-12-20T18:23:39+00:00",
     "milestone": "SM240-COVERAGE"
    },
    {
@@ -6684,13 +6685,13 @@
     "effective": 203,
     "level": 18,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Deliver a full Tiny state validator using the independently pinned inventory expanded to 105 inputs. Reject malformed or substituted tensors on invented states only. No real weights.",
     "ref": "SM240-SCHEMA",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T18:23:39+00:00",
     "milestone": "SM240-SCHEMA"
    },
    {
@@ -9210,10 +9211,10 @@
     "members": [
      "SM240-COVERAGE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 202,
     "effective": 202,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SM240-RECEIPT"
     ],
@@ -9224,8 +9225,9 @@
     "deliverables": [
      "SM240-COVERAGE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T18:19:50+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T18:19:50+00:00",
+    "ended_at": "2026-12-20T18:23:39+00:00"
    },
    {
     "id": "SM240-LOSS",
@@ -16074,11 +16076,10 @@
     "members": [
      "SM240-SCHEMA"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 203,
     "effective": 203,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SM240-IDENTITY",
      "SESSION-EXPORT-SCHEMA"
@@ -16090,7 +16091,8 @@
     "deliverables": [
      "SM240-SCHEMA"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T18:23:39+00:00"
    },
    {
     "id": "SESSION-EXPORT-BIND",
@@ -16243,7 +16245,7 @@
     "SM239-HISTORY",
     "SM240-PAIR"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -17095,7 +17097,7 @@
    "track": "accuracy",
    "ticket": "003002-sm238",
    "started": "18:55",
-   "elapsed": "0:25",
+   "elapsed": "0:29",
    "progress": null,
    "eta": "~06:09"
   }
