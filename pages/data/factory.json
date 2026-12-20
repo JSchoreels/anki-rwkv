@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:56:43+01:00",
- "updated": "2026-12-20 08:56",
- "material": "ca5be709e9e71494",
+ "generated_at": "2026-12-20T08:59:38+01:00",
+ "updated": "2026-12-20 08:59",
+ "material": "5e76bda7fe9c1ea1",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -5031,13 +5031,14 @@
     "effective": 189,
     "level": 11,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether exact per-card multisets agree with source-index mapping on one fixed retained public training partition. Count ambiguity, collisions and predecessor conflicts. No tie breaking or scoring.",
     "ref": "SESSION-CARD-MAP",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T07:54:30+00:00",
+    "ended_at": "2026-12-20T07:59:22+00:00",
     "milestone": "SESSION-CARD-MAP"
    },
    {
@@ -6749,13 +6750,13 @@
     "effective": 190,
     "level": 21,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine whether synthetic two-pass receipts bind the source master to masked FP32 and W8 bytes while preserving active codes and scales. Reject hidden session weights, wrong masks, substituted arms or passes and rescaling. No real weights or export.",
     "ref": "SESSION-MASK-DERIVE",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T07:59:22+00:00",
     "milestone": "SESSION-MASK-DERIVE"
    },
    {
@@ -14153,10 +14154,10 @@
     "members": [
      "SESSION-CARD-MAP"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 189,
     "effective": 189,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-CROSSWALK"
     ],
@@ -14167,8 +14168,9 @@
     "deliverables": [
      "SESSION-CARD-MAP"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T07:54:30+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T07:54:30+00:00",
+    "ended_at": "2026-12-20T07:59:22+00:00"
    },
    {
     "id": "DUE-ROSTER",
@@ -15437,11 +15439,10 @@
     "members": [
      "SESSION-MASK-DERIVE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 190,
     "effective": 190,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-MASTER-MASK",
      "SESSION-EXPORT-BIND"
@@ -15453,7 +15454,8 @@
     "deliverables": [
      "SESSION-MASK-DERIVE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T07:59:22+00:00"
    }
   ],
   "reserve": {
@@ -15467,7 +15469,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16319,7 +16321,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:34",
+   "elapsed": "1:37",
    "progress": null,
    "eta": "~18:36"
   }
