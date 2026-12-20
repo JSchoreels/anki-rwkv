@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **You** - [Benchmark lapse memory on Tiny first (D-1220-82)](DECISIONS-full.md#d-1220-82---benchmark-lapse-memory-on-tiny-first-you). Compare four past-only variants on matched public inputs after the existing session studies. Require CPU evidence and a bounded protocol before dispatch.
 - **Agent** - [Keep the reserve shortfall visible (D-1220-81)](DECISIONS-full.md#d-1220-81---keep-the-reserve-shortfall-visible-agent). The source reviews are complete. Preserve all four remaining permits. Reassess on new evidence or the next wake.
 - **Agent** - [Hold both Tiny compiler checks (D-1220-80)](DECISIONS-full.md#d-1220-80---hold-both-tiny-compiler-checks-agent). Preserve the isolation failure. Investigate event identity, native score routing and driver dependencies from source only.
 - **Agent** - [Trace the fused cutoff decision (D-1220-79)](DECISIONS-full.md#d-1220-79---trace-the-fused-cutoff-decision-agent). Different retained ranks block arithmetic parity. Keep both offline speed checks and starting checkpoint exposure first. No additional device work.

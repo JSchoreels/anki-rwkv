@@ -13,6 +13,21 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-82 - Benchmark lapse memory on Tiny first (You)
+
+Jonathan requested all four variants in the factory backlog and a Tiny benchmark first. Keep Small session factorial (SM238) and Tiny session history (SM239) ahead. No approved arm is superseded. The operator registered [Tiny lapse memory (SM240)](../FACTORY_SESSION_RESERVE.md#tiny-lapse-memory-sm240) as a single paired comparison. Do not start four independent studies.
+
+| Variant | Signal to compare |
+| --- | --- |
+| Baseline (SM240-A) | Matched Tiny reference |
+| Per-card prior lapse statistics (SM240-B) | Earlier lapses on this card |
+| Synthetic leech threshold (SM240-C) | A threshold derived from earlier answers |
+| Prior sibling difficulty (SM240-D) | Earlier answers on other cards linked to the same note |
+
+Use only the filtered public inputs. Compute features before the current answer. Require the reviewed implementation and CPU evidence, matched controls and a feasible paired outcome definition. Freeze the exact sample, exposure, metrics, stop conditions, cost estimate and hard cap before dispatch. No budget transfers from the two-pass session arms. No reserve credit or launch until admitted. Keep all existing isolation, quality and exploration rules. No other size, validation expansion, donor input, deployment or application change.
+
+The fresh admission review leaves the four existing permits at 1,940 minutes. The next Small start leaves 1,266 minutes. Neither this proposal nor the separate Tiny gap idea supplies the missing coverage. Reassess on receipt of the implementation or another material change. Withdraw only unstarted work if superseded.
+
 ### D-1220-81 - Keep the reserve shortfall visible (Agent)
 
 The [native score trace](../cadence-pack/HANDOFF.md#native-queue-score-routing-due-score-route) shows a one-row batch tail on production macOS and separate scalar and fallback paths. The [isolation review](../w03-parity/HANDOFF.md#offline-compiler-isolation-w03-isolation) found no intermediate evidence to identify when the driver loaded. No timing or prediction comparison resulted.

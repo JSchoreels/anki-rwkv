@@ -23,6 +23,12 @@ Use the two public filtered partitions (DQ08 v2) with the existing historical pa
 
 Reuse full-input Small (SM234-STOCK) and Tiny (SM226-STOCK) for descriptive contrasts. Do not retrain those arms or use either as the no-session control. Small estimates use 672–675 measured training minutes on the three matched full-pass runs. The latest Tiny run took about 297 minutes. One ticket per arm, 3,288 estimated GPU minutes in total, 4,120 maximum across all six. Count only verified unstarted packets with permits valid through their projected slot. A failure holds the other arms of its study for review. Respect quiet windows, stops and the exploration rule.
 
+## Tiny lapse memory (SM240)
+
+The [Tiny-first request](decisions/DECISIONS-full.md#d-1220-82---benchmark-lapse-memory-on-tiny-first-you) follows the session studies. Compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D) on identical filtered public inputs. Use only history available before each answer. Keep this screen separate from the session factorial.
+
+Before admission, review the study handoff, CPU controls, input lineage, sibling mapping, paired outcome coverage, exact launch command and hard stops. Confirm that chunk boundaries and changes to future answers cannot change earlier feature values. Require a matched reference and report any training-only evidence as such. The study has no verified GPU allocation yet.
+
 ## Evaluation is separate
 
 The [matched comparison specification](session-selector/COMPARISONS.md) maps all eight endpoints and the distinct recall and grade denominators. The [synthetic label trace](session-selector/HANDOFF.md) preserved all repeat-review labels across a split. The [refresh consistency protocol](cadence-pack/HANDOFF.md) addresses a different question about inserting additional queries on a fixed history.

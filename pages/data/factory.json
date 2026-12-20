@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T09:30:43+01:00",
- "updated": "2026-12-20 09:30",
- "material": "5142875e58153178",
+ "generated_at": "2026-12-20T11:56:53+01:00",
+ "updated": "2026-12-20 11:56",
+ "material": "38ad00d18507fbdc",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -615,6 +615,25 @@
     "milestone": "SM237-PORT"
    },
    {
+    "id": "SM240-ADMIT",
+    "title": "Review the Tiny lapse protocol and CPU evidence",
+    "lane": "CPU",
+    "needs": [],
+    "priority": 17,
+    "effective": 17,
+    "level": 0,
+    "minutes": 60,
+    "state": "held",
+    "reason": "The isolated implementation and CPU evidence are in preparation.",
+    "ticket": null,
+    "action": "Decide whether the four matched variants can run on the same filtered Tiny inputs. Verify baseline equivalence, past-only history across chunks, sibling identity, paired outcomes and budget.",
+    "ref": "SM240",
+    "owner": "Benchmark implementation",
+    "resume_when": "The study handoff supplies the pinned implementation, CPU results, data lineage, paired evaluation route, estimate and hard stops.",
+    "path_minutes": 60,
+    "milestone": "SM240"
+   },
+   {
     "id": "SM232-TRAIN",
     "title": "Causal Small training",
     "lane": "GPU",
@@ -1196,6 +1215,29 @@
     "milestone": "SESSION-SELECTOR"
    },
    {
+    "id": "SM240-PAIR",
+    "title": "Compare four Tiny lapse variants",
+    "lane": "GPU",
+    "needs": [
+     "SM240-ADMIT"
+    ],
+    "priority": 18,
+    "effective": 18,
+    "level": 1,
+    "minutes": 1,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D) on matched public prefixes. No time allocated yet.",
+    "ref": "SM240",
+    "wait_for": "dependencies",
+    "blocked_by": [
+     "SM240-ADMIT"
+    ],
+    "path_minutes": 1,
+    "milestone": "SM240"
+   },
+   {
     "id": "SM232-CHECK",
     "title": "Training receipt review",
     "lane": "CPU",
@@ -1617,6 +1659,29 @@
     "assigned_at": "2026-12-19T19:55:19+00:00",
     "ended_at": "2026-12-19T19:57:42+00:00",
     "milestone": "SESSION-EXPORT"
+   },
+   {
+    "id": "SM240-READOUT",
+    "title": "Review the paired Tiny results",
+    "lane": "CPU",
+    "needs": [
+     "SM240-PAIR"
+    ],
+    "priority": 19,
+    "effective": 19,
+    "level": 2,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Check every receipt and matched reference before interpreting paired differences. Report coverage, uncertainty and limits. Stop at failed controls or partial output. No validation expansion.",
+    "ref": "SM240",
+    "wait_for": "dependencies",
+    "blocked_by": [
+     "SM240-ADMIT"
+    ],
+    "path_minutes": 45,
+    "milestone": "SM240"
    },
    {
     "id": "TIME-ALIGN",
@@ -7748,6 +7813,41 @@
     "assigned_at": "2026-12-19T20:55:30+00:00",
     "ended_at": "2026-12-19T20:56:55+00:00",
     "outcome": "The two separate source trees need a combined port. Preserve stream-major carry, configure master and reload heads, and prevent dual penalties. Execution remains on hold."
+   },
+   {
+    "id": "SM240",
+    "title": "Tiny lapse memory",
+    "action": "Determine whether any of three signals from earlier answers improves prediction against the same Tiny baseline after the session studies.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Baseline (SM240-A)",
+     "Per-card prior lapse statistics (SM240-B)",
+     "Synthetic leech threshold (SM240-C)",
+     "Prior sibling difficulty (SM240-D)"
+    ],
+    "members": [
+     "SM240-ADMIT",
+     "SM240-PAIR",
+     "SM240-READOUT"
+    ],
+    "state": "held",
+    "priority": 17,
+    "effective": 17,
+    "reason": "The isolated implementation and CPU evidence are in preparation.",
+    "owner": "Benchmark implementation",
+    "resume_when": "The study handoff supplies the pinned implementation, CPU results, data lineage, paired evaluation route, estimate and hard stops.",
+    "needs": [],
+    "level": 0,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM240-ADMIT",
+    "deliverables": [
+     "SM240-READOUT"
+    ],
+    "completed": 0
    },
    {
     "id": "SM232",
@@ -16667,7 +16767,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "2:08",
+   "elapsed": "4:34",
    "progress": null,
    "eta": "~18:36"
   }
@@ -20968,6 +21068,14 @@
    "item": "Tiny session history (SM239)",
    "why": "Test session position and recent lapses against a matched no-session control on Tiny. Verify the feature mask and state precision separately from checkpoint weights before scoring.",
    "since": "12-19T19:55"
+  },
+  {
+   "id": "SM240",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Tiny lapse memory (SM240)",
+   "why": "After the session studies, compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Use earlier answers only on matched filtered public inputs. Awaiting implementation, CPU evidence and a bounded protocol. Tiny only.",
+   "since": "12-20T11:53"
   },
   {
    "id": "SESSION-CADENCE",
