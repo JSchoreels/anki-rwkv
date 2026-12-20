@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:54:31+01:00",
- "updated": "2026-12-20 04:54",
- "material": "03046c299e4f0cd4",
+ "generated_at": "2026-12-20T04:58:17+01:00",
+ "updated": "2026-12-20 04:58",
+ "material": "b1b0fadec58ff69e",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3490,13 +3490,13 @@
     "effective": 124,
     "level": 8,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Trace whether one timestamped partition could supply every field for paired development comparisons. Report field compatibility, first mismatch and evidence needed. Stop on missing or conflicting sources, equivalent evidence, timeout or need for data or execution. No substitution or scoring.",
     "ref": "SESSION-ONE-SOURCE",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T03:57:08+00:00",
     "milestone": "SESSION-ONE-SOURCE"
    },
    {
@@ -4345,13 +4345,14 @@
     "effective": 123,
     "level": 12,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide how reliably the fixed live screen distinguishes small gains from rare harm in invented paired losses. Compare 32, 100 and 250 simulated histories with exact two-point checks and Monte Carlo uncertainty. Reject unpaired evidence. Stop on estimator mismatch, ineffective injection, source drift, timeout, equivalent evidence or real inputs. No roster or scoring decision.",
     "ref": "SESSION-POWER",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T03:52:18+00:00",
+    "ended_at": "2026-12-20T03:57:08+00:00",
     "milestone": "SESSION-POWER"
    },
    {
@@ -10133,11 +10134,10 @@
     "members": [
      "SESSION-ONE-SOURCE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 124,
     "effective": 124,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-CLOCK-EVIDENCE",
      "SESSION-SCOPE"
@@ -10149,7 +10149,8 @@
     "deliverables": [
      "SESSION-ONE-SOURCE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T03:57:08+00:00"
    },
    {
     "id": "DUE-CAPACITY",
@@ -11328,10 +11329,10 @@
     "members": [
      "SESSION-POWER"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 123,
     "effective": 123,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-SCORE-REPORT",
      "SESSION-INTERVAL",
@@ -11344,8 +11345,9 @@
     "deliverables": [
      "SESSION-POWER"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T03:52:18+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T03:52:18+00:00",
+    "ended_at": "2026-12-20T03:57:08+00:00"
    },
    {
     "id": "SESSION-FULL-CLOCK",
@@ -11660,9 +11662,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -12512,7 +12514,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:57",
+   "elapsed": "9:00",
    "progress": null,
    "eta": "~07:11"
   }
