@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:15:36+01:00",
- "updated": "2026-12-20 02:15",
- "material": "68a904e7388c5a7b",
+ "generated_at": "2026-12-20T02:20:04+01:00",
+ "updated": "2026-12-20 02:20",
+ "material": "6357f3e8c4c96ec9",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3505,13 +3505,14 @@
     "effective": 104,
     "level": 9,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Use invented source clocks to count live-only, single-class and fully paired histories before reading arm outputs. Detect omitted eligible predictions and exchanged exclusion reasons even at unchanged totals. Preserve the strict report and withhold undefined verdicts. Stop on mismatch, missed injection or equivalent evidence. No real data, scoring or rule change.",
     "ref": "SESSION-COVERAGE",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T01:12:56+00:00",
+    "ended_at": "2026-12-20T01:18:27+00:00",
     "milestone": "SESSION-COVERAGE"
    },
    {
@@ -4702,13 +4703,13 @@
     "effective": 103,
     "level": 21,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare independently permuted score and target fragments against a full 82% rebuild on four invented cards. Detect a same-size roster replacement that preserves count but changes first choice. Withhold delayed, duplicate, missing and mixed fragments. Require exact eligible IDs, rank and count. Stop on discrepancy, missed control, equivalent evidence or native dependency. No app execution.",
     "ref": "DUE-ROSTER",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T01:18:27+00:00",
     "milestone": "DUE-ROSTER"
    }
   ],
@@ -9647,10 +9648,10 @@
     "members": [
      "SESSION-COVERAGE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 104,
     "effective": 104,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-ENDPOINTS",
      "SESSION-JOIN",
@@ -9663,8 +9664,9 @@
     "deliverables": [
      "SESSION-COVERAGE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T01:12:56+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T01:12:56+00:00",
+    "ended_at": "2026-12-20T01:18:27+00:00"
    },
    {
     "id": "SESSION-META-EXACT",
@@ -10007,11 +10009,10 @@
     "members": [
      "DUE-ROSTER"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 103,
     "effective": 103,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "DUE-PUBLISH",
      "DUE-PARTIAL",
@@ -10025,7 +10026,8 @@
     "deliverables": [
      "DUE-ROSTER"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T01:18:27+00:00"
    }
   ],
   "reserve": {
@@ -10040,9 +10042,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -10892,7 +10894,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "6:18",
+   "elapsed": "6:22",
    "progress": null,
    "eta": "~07:11"
   }
