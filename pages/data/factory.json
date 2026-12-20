@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T07:24:17+01:00",
- "updated": "2026-12-20 07:24",
- "material": "8b923f1ed2af5432",
+ "generated_at": "2026-12-20T07:29:23+01:00",
+ "updated": "2026-12-20 07:29",
+ "material": "09be7d87bb572683",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -2337,13 +2337,14 @@
     "effective": 167,
     "level": 4,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Map control lineage and coupled holds to the scheduler using invented packet records. Reject failed controls, duplicate output, shared failure and expiry. No permits.",
     "ref": "TINY-GAP-BIND",
     "path_minutes": 30,
     "assigned_at": "2026-12-20T06:24:12+00:00",
+    "ended_at": "2026-12-20T06:25:18+00:00",
     "milestone": "TINY-GAP-BIND"
    },
    {
@@ -2357,13 +2358,14 @@
     "effective": 168,
     "level": 4,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace where the Small scorer assumes six-bit factors. Specify an independent eight-bit Tiny adapter and resume checks without loading weights.",
     "ref": "TINY-F8-ROUTE",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T06:25:18+00:00",
+    "ended_at": "2026-12-20T06:25:58+00:00",
     "milestone": "TINY-F8-ROUTE"
    },
    {
@@ -2625,6 +2627,112 @@
     "assigned_at": "2026-12-20T00:16:07+00:00",
     "ended_at": "2026-12-20T00:21:04+00:00",
     "milestone": "SESSION-FACTOR-CHAIN"
+   },
+   {
+    "id": "TINY-GAP-DIFF",
+    "title": "Tiny launcher comparison",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-PLAN",
+     "TINY-GAP-MASK"
+    ],
+    "priority": 170,
+    "effective": 170,
+    "level": 5,
+    "minutes": 25,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Verify an offline two-mask diff against Tiny controls, base options, output roots and pinned pass orders. Leave all launchers untouched.",
+    "ref": "TINY-GAP-DIFF",
+    "path_minutes": 25,
+    "assigned_at": "2026-12-20T06:27:00+00:00",
+    "ended_at": "2026-12-20T06:28:33+00:00",
+    "milestone": "TINY-GAP-DIFF"
+   },
+   {
+    "id": "TINY-GAP-RECEIPT",
+    "title": "Tiny endpoint reader",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-PLAN",
+     "TINY-GAP-BIND"
+    ],
+    "priority": 172,
+    "effective": 172,
+    "level": 5,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Check an isolated draft two-pass reader against invented Tiny receipts with changed mask, optimizer, order, master or launcher. No real permits.",
+    "ref": "TINY-GAP-RECEIPT",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "TINY-GAP-RECEIPT"
+   },
+   {
+    "id": "TINY-GAP-REPORT",
+    "title": "Tiny gap contrasts",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-PLAN",
+     "TINY-GAP-BIND"
+    ],
+    "priority": 173,
+    "effective": 173,
+    "level": 5,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Verify both clocks, primary and secondary effects and interaction on invented summaries. Reject wrong size, precision, six-input substitution and changed keys.",
+    "ref": "TINY-GAP-REPORT",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "TINY-GAP-REPORT"
+   },
+   {
+    "id": "TINY-GAP-GROUP",
+    "title": "Tiny control eligibility",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-PLAN",
+     "TINY-GAP-BIND"
+    ],
+    "priority": 174,
+    "effective": 174,
+    "level": 5,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Design an independent receipt or live permit check at admission and dispatch. Withhold both contrasts on missing evidence, incompatible source or failed controls. No production changes.",
+    "ref": "TINY-GAP-GROUP",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "TINY-GAP-GROUP"
+   },
+   {
+    "id": "TINY-F8-SEAMS",
+    "title": "Tiny eight-bit query and restore",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-PLAN",
+     "TINY-F8-ROUTE"
+    ],
+    "priority": 171,
+    "effective": 171,
+    "level": 5,
+    "minutes": 30,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Check invented cold, split and resumed streams across rank transitions. Reject changed precision, stale generations and answer mutations during queries. No inference.",
+    "ref": "TINY-F8-SEAMS",
+    "path_minutes": 30,
+    "assigned_at": "2026-12-20T06:28:33+00:00",
+    "milestone": "TINY-F8-SEAMS"
    },
    {
     "id": "SESSION-GRADE",
@@ -3706,13 +3814,14 @@
     "effective": 169,
     "level": 8,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Map hard-label syntax to enclosing branches and separate reduction nodes. Validate generated syntax without running it. Preserve all stopped attempts.",
     "ref": "SESSION-GRADE-AST",
-    "wait_for": "lane",
     "path_minutes": 20,
+    "assigned_at": "2026-12-20T06:25:58+00:00",
+    "ended_at": "2026-12-20T06:27:00+00:00",
     "milestone": "SESSION-GRADE-AST"
    },
    {
@@ -6305,7 +6414,33 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [],
+  "reviews": [
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "TINY-GAP-DIFF",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "TINY-F8-SEAMS",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "TINY-GAP-RECEIPT",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "TINY-GAP-REPORT",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "TINY-GAP-GROUP",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   }
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -9375,7 +9510,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T06:17:54+00:00",
-    "ended_at": "2026-12-20T06:24:12+00:00"
+    "ended_at": "2026-12-20T06:24:12+00:00",
+    "outcome": "Four synthetic encoder comparisons isolated column 24. Twelve faults were rejected. No trained weights were tested."
    },
    {
     "id": "TINY-GAP-BIND",
@@ -9391,10 +9527,10 @@
     "members": [
      "TINY-GAP-BIND"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 167,
     "effective": 167,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TINY-GAP-PLAN"
     ],
@@ -9405,8 +9541,10 @@
     "deliverables": [
      "TINY-GAP-BIND"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T06:24:12+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:24:12+00:00",
+    "ended_at": "2026-12-20T06:25:18+00:00",
+    "outcome": "A shared study stops siblings on failure. Expired or missing controls need an additional check."
    },
    {
     "id": "TINY-F8-ROUTE",
@@ -9422,11 +9560,10 @@
     "members": [
      "TINY-F8-ROUTE"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 168,
     "effective": 168,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "TINY-GAP-PLAN"
     ],
@@ -9437,7 +9574,10 @@
     "deliverables": [
      "TINY-F8-ROUTE"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:25:18+00:00",
+    "ended_at": "2026-12-20T06:25:58+00:00",
+    "outcome": "The stock Small route fixes six-bit factors. Tiny needs explicit eight-bit state and separate resume evidence."
    },
    {
     "id": "SESSION-COST",
@@ -9858,6 +9998,167 @@
     "assigned_at": "2026-12-20T00:16:07+00:00",
     "ended_at": "2026-12-20T00:21:04+00:00",
     "outcome": "All 74 synthetic restores matched uninterrupted storage at both widths. No native persistence or device parity claim."
+   },
+   {
+    "id": "TINY-GAP-DIFF",
+    "title": "Tiny launcher comparison",
+    "action": "Verify an offline two-mask diff against Tiny controls, base options, output roots and pinned pass orders. Leave all launchers untouched.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-GAP-DIFF"
+    ],
+    "state": "done",
+    "priority": 170,
+    "effective": 170,
+    "reason": "",
+    "needs": [
+     "TINY-GAP-PLAN",
+     "TINY-GAP-MASK"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-GAP-DIFF",
+    "deliverables": [
+     "TINY-GAP-DIFF"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:27:00+00:00",
+    "ended_at": "2026-12-20T06:28:33+00:00"
+   },
+   {
+    "id": "TINY-GAP-RECEIPT",
+    "title": "Tiny endpoint reader",
+    "action": "Check an isolated draft two-pass reader against invented Tiny receipts with changed mask, optimizer, order, master or launcher. No real permits.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-GAP-RECEIPT"
+    ],
+    "state": "waiting",
+    "priority": 172,
+    "effective": 172,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TINY-GAP-PLAN",
+     "TINY-GAP-BIND"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-GAP-RECEIPT",
+    "deliverables": [
+     "TINY-GAP-RECEIPT"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "TINY-GAP-REPORT",
+    "title": "Tiny gap contrasts",
+    "action": "Verify both clocks, primary and secondary effects and interaction on invented summaries. Reject wrong size, precision, six-input substitution and changed keys.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-GAP-REPORT"
+    ],
+    "state": "waiting",
+    "priority": 173,
+    "effective": 173,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TINY-GAP-PLAN",
+     "TINY-GAP-BIND"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-GAP-REPORT",
+    "deliverables": [
+     "TINY-GAP-REPORT"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "TINY-GAP-GROUP",
+    "title": "Tiny control eligibility",
+    "action": "Design an independent receipt or live permit check at admission and dispatch. Withhold both contrasts on missing evidence, incompatible source or failed controls. No production changes.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-GAP-GROUP"
+    ],
+    "state": "waiting",
+    "priority": 174,
+    "effective": 174,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TINY-GAP-PLAN",
+     "TINY-GAP-BIND"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-GAP-GROUP",
+    "deliverables": [
+     "TINY-GAP-GROUP"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "TINY-F8-SEAMS",
+    "title": "Tiny eight-bit query and restore",
+    "action": "Check invented cold, split and resumed streams across rank transitions. Reject changed precision, stale generations and answer mutations during queries. No inference.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-F8-SEAMS"
+    ],
+    "state": "claimed",
+    "priority": 171,
+    "effective": 171,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "TINY-GAP-PLAN",
+     "TINY-F8-ROUTE"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-F8-SEAMS",
+    "deliverables": [
+     "TINY-F8-SEAMS"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-20T06:28:33+00:00"
    },
    {
     "id": "SESSION-GRADE",
@@ -11437,11 +11738,10 @@
     "members": [
      "SESSION-GRADE-AST"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 169,
     "effective": 169,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-GRADE-SOURCE"
     ],
@@ -11452,7 +11752,10 @@
     "deliverables": [
      "SESSION-GRADE-AST"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:25:58+00:00",
+    "ended_at": "2026-12-20T06:27:00+00:00",
+    "outcome": "Both source fragments compiled as complete syntax nodes. No numerical execution or grade verdict."
    },
    {
     "id": "SESSION-META-PREFIX",
@@ -14169,7 +14472,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15021,7 +15324,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:01",
+   "elapsed": "0:06",
    "progress": null,
    "eta": "~18:36"
   }
