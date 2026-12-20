@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-20T18:55:58+01:00",
- "updated": "2026-12-20 18:55",
- "material": "8d0ac83157ee3c2c",
- "summary": "running 003002, finished 002956",
+ "generated_at": "2026-12-20T19:01:04+01:00",
+ "updated": "2026-12-20 19:01",
+ "material": "b6a0daa9d0f55143",
+ "summary": "running 003002",
  "graph": {
   "version": 1,
   "paused": false,
@@ -1234,6 +1234,46 @@
     "path_minutes": 165,
     "automatic": true,
     "milestone": "SM240"
+   },
+   {
+    "id": "SM240-RECEIPT",
+    "title": "Tiny lapse paired evidence verifier",
+    "lane": "CPU",
+    "needs": [
+     "SM240-ADMIT"
+    ],
+    "priority": 200,
+    "effective": 200,
+    "level": 1,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Build an independent reader for ordered Tiny lapse records. Reject missing or reordered rows, digest and total mismatches and invalid costs. Reconstruct the contrasts and decision gates on unequal synthetic histories only.",
+    "ref": "SM240-RECEIPT",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SM240-RECEIPT"
+   },
+   {
+    "id": "SM240-IDENTITY",
+    "title": "Tiny lapse arm identity",
+    "lane": "CPU",
+    "needs": [
+     "SM240-ADMIT"
+    ],
+    "priority": 201,
+    "effective": 201,
+    "level": 1,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Verify arm assignment by the seven added projection columns using invented Tiny states. Reject swapped arms, masked leakage and nonfinite weights. No model loading or execution.",
+    "ref": "SM240-IDENTITY",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SM240-IDENTITY"
    },
    {
     "id": "SM232-CHECK",
@@ -6949,6 +6989,27 @@
     "milestone": "SESSION-MASK-DERIVE"
    },
    {
+    "id": "SESSION-HISTORY-MASK",
+    "title": "Small history projection weights",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-MASTER-MASK",
+     "SM238-HISTORY"
+    ],
+    "priority": 199,
+    "effective": 199,
+    "level": 21,
+    "minutes": 30,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Check the two completed history masters for finite tensors, disabled timing columns, active history weights and inherited preset weights. Stop on mismatch. No inference or export.",
+    "ref": "SESSION-HISTORY-MASK",
+    "path_minutes": 30,
+    "assigned_at": "2026-12-20T18:01:00+00:00",
+    "milestone": "SESSION-HISTORY-MASK"
+   },
+   {
     "id": "DUE-LIFECYCLE",
     "title": "Anchored queue lifecycle",
     "lane": "CPU",
@@ -7000,10 +7061,20 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "review-backlog"
+   "failed:W01-OBSERVED"
   ],
-  "reviews": [],
+  "reviews": [
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SESSION-HISTORY-MASK",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   },
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SM240-IDENTITY",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   }
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -8360,6 +8431,74 @@
     "assigned_at": "2026-12-19T19:33:25+00:00",
     "ended_at": "2026-12-19T19:39:14+00:00",
     "outcome": "Both layouts preserved all 32,787 Instant keys and grades from 32,791 synthetic rows. The benchmark intersection retained 7,287 of 7,288 selected rows."
+   },
+   {
+    "id": "SM240-RECEIPT",
+    "title": "Tiny lapse paired evidence verifier",
+    "action": "Build an independent reader for ordered Tiny lapse records. Reject missing or reordered rows, digest and total mismatches and invalid costs. Reconstruct the contrasts and decision gates on unequal synthetic histories only.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Baseline (SM240-A)",
+     "Per-card prior lapse statistics (SM240-B)",
+     "Synthetic leech threshold (SM240-C)",
+     "Prior sibling difficulty (SM240-D)"
+    ],
+    "members": [
+     "SM240-RECEIPT"
+    ],
+    "state": "waiting",
+    "priority": 200,
+    "effective": 200,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SM240"
+    ],
+    "level": 1,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM240-RECEIPT",
+    "deliverables": [
+     "SM240-RECEIPT"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SM240-IDENTITY",
+    "title": "Tiny lapse arm identity",
+    "action": "Verify arm assignment by the seven added projection columns using invented Tiny states. Reject swapped arms, masked leakage and nonfinite weights. No model loading or execution.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Baseline (SM240-A)",
+     "Per-card prior lapse statistics (SM240-B)",
+     "Synthetic leech threshold (SM240-C)",
+     "Prior sibling difficulty (SM240-D)"
+    ],
+    "members": [
+     "SM240-IDENTITY"
+    ],
+    "state": "waiting",
+    "priority": 201,
+    "effective": 201,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SM240"
+    ],
+    "level": 1,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM240-IDENTITY",
+    "deliverables": [
+     "SM240-IDENTITY"
+    ],
+    "completed": 0
    },
    {
     "id": "SM230-STATE",
@@ -15897,6 +16036,38 @@
     "assigned_at": "2026-12-20T07:59:22+00:00",
     "ended_at": "2026-12-20T08:05:27+00:00",
     "outcome": "Eight synthetic containers matched across four Small arms. Masking after quantization preserved scales and active codes. All 48 faults rejected. No real export."
+   },
+   {
+    "id": "SESSION-HISTORY-MASK",
+    "title": "Small history projection weights",
+    "action": "Check the two completed history masters for finite tensors, disabled timing columns, active history weights and inherited preset weights. Stop on mismatch. No inference or export.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Small session factorial (SM238)"
+    ],
+    "members": [
+     "SESSION-HISTORY-MASK"
+    ],
+    "state": "claimed",
+    "priority": 199,
+    "effective": 199,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SESSION-MASTER-MASK",
+     "SM238"
+    ],
+    "level": 21,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-HISTORY-MASK",
+    "deliverables": [
+     "SESSION-HISTORY-MASK"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-20T18:01:00+00:00"
    }
   ],
   "reserve": {
@@ -15910,7 +16081,7 @@
     "SM239-HISTORY",
     "SM240-PAIR"
    ],
-   "cpu_milestones": 0,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16762,7 +16933,7 @@
    "track": "accuracy",
    "ticket": "003002-sm238",
    "started": "18:55",
-   "elapsed": "0:00",
+   "elapsed": "0:05",
    "progress": null,
    "eta": "~06:09"
   }
