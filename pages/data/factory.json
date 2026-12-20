@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:59:38+01:00",
- "updated": "2026-12-20 08:59",
- "material": "5e76bda7fe9c1ea1",
+ "generated_at": "2026-12-20T09:02:43+01:00",
+ "updated": "2026-12-20 09:02",
+ "material": "8f8ecd48d4c8f733",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -2650,6 +2650,26 @@
     "assigned_at": "2026-12-20T00:16:07+00:00",
     "ended_at": "2026-12-20T00:21:04+00:00",
     "milestone": "SESSION-FACTOR-CHAIN"
+   },
+   {
+    "id": "SESSION-FACTOR-CUTOFF",
+    "title": "Low-rank cutoff sensitivity",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-FACTOR-CODEC"
+    ],
+    "priority": 191,
+    "effective": 191,
+    "level": 5,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether FP32 and FP64 normalization change retained rank near the fixed eigenvalue cutoff on synthetic vectors. Compare reconstruction errors before and after six-bit and eight-bit quantization. No device or native claim.",
+    "ref": "SESSION-FACTOR-CUTOFF",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-FACTOR-CUTOFF"
    },
    {
     "id": "TINY-GAP-DIFF",
@@ -5615,8 +5635,8 @@
      "W02-ABI",
      "W02-ARITHMETIC"
     ],
-    "priority": 192,
-    "effective": 192,
+    "priority": 193,
+    "effective": 193,
     "level": 14,
     "minutes": 60,
     "state": "waiting",
@@ -5946,8 +5966,8 @@
      "W03-ARITHMETIC",
      "W03-ABI"
     ],
-    "priority": 191,
-    "effective": 191,
+    "priority": 192,
+    "effective": 192,
     "level": 16,
     "minutes": 60,
     "state": "waiting",
@@ -10408,6 +10428,39 @@
     "outcome": "All 74 synthetic restores matched uninterrupted storage at both widths. No native persistence or device parity claim."
    },
    {
+    "id": "SESSION-FACTOR-CUTOFF",
+    "title": "Low-rank cutoff sensitivity",
+    "action": "Determine whether FP32 and FP64 normalization change retained rank near the fixed eigenvalue cutoff on synthetic vectors. Compare reconstruction errors before and after six-bit and eight-bit quantization. No device or native claim.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-FACTOR-CUTOFF"
+    ],
+    "state": "waiting",
+    "priority": 191,
+    "effective": 191,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-FACTOR-CODEC"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-FACTOR-CUTOFF",
+    "deliverables": [
+     "SESSION-FACTOR-CUTOFF"
+    ],
+    "completed": 0
+   },
+   {
     "id": "TINY-GAP-DIFF",
     "title": "Tiny launcher comparison",
     "action": "Verify an offline two-mask diff against Tiny controls, base options, output roots and pinned pass orders. Leave all launchers untouched.",
@@ -13530,8 +13583,8 @@
      "W02-CODEGEN"
     ],
     "state": "waiting",
-    "priority": 192,
-    "effective": 192,
+    "priority": 193,
+    "effective": 193,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -14170,7 +14223,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T07:54:30+00:00",
-    "ended_at": "2026-12-20T07:59:22+00:00"
+    "ended_at": "2026-12-20T07:59:22+00:00",
+    "outcome": "57,371 of 61,095 cards matched uniquely on one public training partition. The other 3,724 had ambiguous signatures. No predecessor conflicts. Admission blocked."
    },
    {
     "id": "DUE-ROSTER",
@@ -14226,8 +14280,8 @@
      "W03-CODEGEN"
     ],
     "state": "waiting",
-    "priority": 191,
-    "effective": 191,
+    "priority": 192,
+    "effective": 192,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -15469,7 +15523,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16321,7 +16375,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:37",
+   "elapsed": "1:40",
    "progress": null,
    "eta": "~18:36"
   }
@@ -21775,6 +21829,23 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-CARD-MAP",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T08:58:15+01:00",
+   "gpu_minutes": 0,
+   "name": "Cross-export card mapping (SESSION-CARD-MAP)",
+   "eval": "One fixed public training partition in two exports",
+   "takeaway": "57,371 of 61,095 cards matched uniquely in both directions, covering 474,276 of 478,000 rows. No conflicting mappings or predecessor differences.",
+   "detail": {
+    "verdict": "3,724 ambiguous cards block admission. Repeated events within cards involved 294 rows per view. Independent keys are still required.",
+    "notes": [
+     "No real predictions or additional GPU work."
     ]
    }
   },

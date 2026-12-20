@@ -2915,3 +2915,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,517 ignored files, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified committed runbook, wrapper, checker and receipt e4ef1f96. Both passes require explicit preset masking.
+
+## 2026-12-20 08:54 Brussels — Card mapping administration (002988-factory-card-map)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (origin/main includes 7fdba3cc, preceding scan 401,517 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Both claims cleared. Small preset weight findings and public card mapping protocol published.
+
+## 2026-12-20 08:58 Brussels — Cross-export card mapping (002989-sessioncardmap)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (2.4 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,524 ignored files, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified committed runbook, wrapper, checker and receipt e607b607. Both directions found 3,724 ambiguous cards. Admission remains blocked.

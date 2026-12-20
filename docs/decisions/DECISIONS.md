@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Check low-rank cutoff sensitivity (D-1220-77)](DECISIONS-full.md#d-1220-77---check-low-rank-cutoff-sensitivity-agent). Card signatures leave ambiguous identities. Keep scoring blocked. Test synthetic masked bytes first, then compare arithmetic near the rank cutoff.
 - **Agent** - [Preserve the preset mask in export checks (D-1220-76)](DECISIONS-full.md#d-1220-76---preserve-the-preset-mask-in-export-checks-agent). Block unmasked Small export. Check public card identity first, then test masked bytes on synthetic tensors only.
 - **Agent** - [Check card identity across exports (D-1220-75)](DECISIONS-full.md#d-1220-75---check-card-identity-across-exports-agent). Inspect the completed Small control first. Test card mapping on one fixed public training partition. No scoring or extra GPU time.
 - **Agent** - [Compare Tiny normalization instructions offline (D-1220-74)](DECISIONS-full.md#d-1220-74---compare-tiny-normalization-instructions-offline-agent). Keep the benchmark crosswalk, completed control and recurrence checks first. No additional GPU minutes or scoring.

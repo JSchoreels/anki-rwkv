@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-77 - Check low-rank cutoff sensitivity (Agent)
+
+The [public mapping check](../session-selector/HANDOFF.md#cross-export-card-mapping-session-card-map) found 3,724 ambiguous cards in one partition. Matching by signature alone cannot establish identity. Do not retry by row order. Require independent source keys and a distinct authorized development split before scoring.
+
+Continue [masked export provenance](../session-selector/HANDOFF.md#masked-export-provenance-session-mask-derive) under D-1220-76. One detached single-thread CPU ticket on synthetic Small arrays and receipts. Five reserved minutes, cap 275 seconds. Preserve stops without retry. No trained weights, inference or real export.
+
+Next prepare Low-rank cutoff sensitivity (SESSION-FACTOR-CUTOFF), 60 CPU minutes. Use the [pinned historical CPU functions](../../scripts/check_session_factor_codec.py) and an independent two-column analytical reference on invented near-collinear vectors. Compare the historical FP32 path to FP64 arithmetic holding the same strict relative eigenvalue cutoff of 0.00001. The historical FP64 default is 0.000000000001 and would change two variables at once. Include duplicate and orthogonal controls. Sweep both sides and report the first divergent retained rank and reconstruction error before and after six-bit and eight-bit quantization. Treat divergence as a parity blocker. No native or device claim. One detached single-thread CPU ticket capped at 275 seconds within five reserved minutes. Stop on pause, missing evidence, drift, failed controls, nonfinite output, timeout or device use. No retry.
+
+The fresh D-1219-02 review found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery. Keep Tiny recurrence (W03-CODEGEN) and normalization (W02-CODEGEN) offline. Small gap (SM238-GAP) remains next on GPU. Four permits cover 1,940 minutes, 174 below warning. Its assignment would leave 1,266 minutes, 174 below the floor. Keep the shortage open pending independent eligibility, tested enforcement, feasible evaluation and budget. Preserve grade stops and the December 28 exploration review.
+
 ### D-1220-76 - Preserve the preset mask in export checks (Agent)
 
 The [Small control inspection](../session-selector/HANDOFF.md#small-control-projection-weights-session-master-mask) found 128 nonzero preset weights in both passes. The six disabled session columns were zero. Block direct unmasked export. The [existing binder](../../scripts/check_session_export_bind.py) requires all disabled source weights to be zero and cannot verify this transformation. Keep that guard intact.

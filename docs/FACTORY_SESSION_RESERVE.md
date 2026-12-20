@@ -89,10 +89,12 @@ The [benchmark event crosswalk](session-selector/HANDOFF.md#benchmark-event-cros
 
 The [Small control inspection](session-selector/HANDOFF.md#small-control-projection-weights-session-master-mask) found 128 nonzero preset weights in both completed passes. The six disabled session columns stayed zero. Unmasked export is blocked.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-76---preserve-the-preset-mask-in-export-checks-agent) cost zero GPU minutes.
+The [cross-export card check](session-selector/HANDOFF.md#cross-export-card-mapping-session-card-map) found 3,724 ambiguous cards among 61,095 in one retained training partition. Keep scoring blocked pending independent event keys and a separate authorized development split.
 
-1. Cross-export card mapping (SESSION-CARD-MAP) compares unique card signatures to the index mapping on one retained public training partition.
-2. Masked export provenance (SESSION-MASK-DERIVE) checks whether clearing the preset preserves all active FP32 and W8 bytes and scales on synthetic Small tensors.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-77---check-low-rank-cutoff-sensitivity-agent) cost zero GPU minutes.
+
+1. Masked export provenance (SESSION-MASK-DERIVE) checks whether clearing the preset preserves all active FP32 and W8 bytes and scales on synthetic Small tensors.
+2. Low-rank cutoff sensitivity (SESSION-FACTOR-CUTOFF) tests whether precision changes the number of retained directions at the same cutoff.
 3. Tiny recurrence instruction order (W03-CODEGEN) checks arithmetic dependencies from offline compiler output.
 4. Tiny normalization instruction order (W02-CODEGEN) compares the native and candidate 64-channel gradients offline.
 
