@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T06:54:13+01:00",
- "updated": "2026-12-20 06:54",
- "material": "85c9868baf79e379",
+ "generated_at": "2026-12-20T06:56:31+01:00",
+ "updated": "2026-12-20 06:56",
+ "material": "ea6fd188679d7549",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1533,6 +1533,26 @@
     "assigned_at": "2026-12-20T00:01:14+00:00",
     "ended_at": "2026-12-20T00:05:49+00:00",
     "milestone": "SESSION-PASS-COST"
+   },
+   {
+    "id": "SESSION-REFILL",
+    "title": "Reserve eligibility decision",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-RECEIPT"
+    ],
+    "priority": 159,
+    "effective": 159,
+    "level": 2,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Rank eligible GPU successors and document minutes, blocked options and restart conditions under both success and failure of the Small control. Keep unauthorized or repeated work out of the reserve.",
+    "ref": "SESSION-REFILL",
+    "wait_for": "lane",
+    "path_minutes": 20,
+    "milestone": "SESSION-REFILL"
    },
    {
     "id": "SESSION-INTERVAL",
@@ -4799,8 +4819,8 @@
      "W02-ROUTE",
      "W02-ADDRESS"
     ],
-    "priority": 160,
-    "effective": 160,
+    "priority": 161,
+    "effective": 161,
     "level": 13,
     "minutes": 45,
     "state": "waiting",
@@ -6097,8 +6117,8 @@
      "DUE-PIN",
      "DUE-DEADLINES"
     ],
-    "priority": 159,
-    "effective": 159,
+    "priority": 160,
+    "effective": 160,
     "level": 23,
     "minutes": 60,
     "state": "waiting",
@@ -7934,6 +7954,39 @@
     "assigned_at": "2026-12-20T00:01:14+00:00",
     "ended_at": "2026-12-20T00:05:49+00:00",
     "outcome": "Two invented passes used only training seconds in the combined rate. Waiting and residual occupancy stayed separate. All 25 invalid inputs were rejected. No speed measurement."
+   },
+   {
+    "id": "SESSION-REFILL",
+    "title": "Reserve eligibility decision",
+    "action": "Rank eligible GPU successors and document minutes, blocked options and restart conditions under both success and failure of the Small control. Keep unauthorized or repeated work out of the reserve.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-REFILL"
+    ],
+    "state": "waiting",
+    "priority": 159,
+    "effective": 159,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-RECEIPT"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-REFILL",
+    "deliverables": [
+     "SESSION-REFILL"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-INTERVAL",
@@ -11549,8 +11602,8 @@
      "W02-ARITHMETIC"
     ],
     "state": "waiting",
-    "priority": 160,
-    "effective": 160,
+    "priority": 161,
+    "effective": 161,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -12218,7 +12271,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T05:48:33+00:00",
-    "ended_at": "2026-12-20T05:54:09+00:00"
+    "ended_at": "2026-12-20T05:54:09+00:00",
+    "outcome": "Three invented histories supplied 60 events. Independent manifest checks rejected 36 stale contexts and 21 invalid pairs or manifests. No real cache access."
    },
    {
     "id": "DUE-SIBLINGS",
@@ -13101,8 +13155,8 @@
      "DUE-PIN-RECOVERY"
     ],
     "state": "waiting",
-    "priority": 159,
-    "effective": 159,
+    "priority": 160,
+    "effective": 160,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -13676,9 +13730,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -14528,7 +14582,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:56",
+   "elapsed": "10:59",
    "progress": null,
    "eta": "~07:11"
   }
@@ -19912,6 +19966,23 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-CACHE-BIND",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T06:52:36+01:00",
+   "gpu_minutes": 0,
+   "name": "Benchmark cache provenance (SESSION-CACHE-BIND)",
+   "eval": "Three invented histories, 15 folds, 60 selected events",
+   "takeaway": "Independent manifest checks rejected 36 stale contexts and 21 invalid pair or manifest cases, including equal-length substitutions.",
+   "detail": {
+    "verdict": "Keep the trusted record separate from the cached values. Real cache membership remains unverified.",
+    "notes": [
+     "A replacement vector and its new digest failed against the original external record. No actual cache access."
+    ]
+   }
+  },
   {
    "id": "DUE-LIFECYCLE",
    "track": "accuracy",

@@ -63,9 +63,11 @@ All twelve [full-size synthetic exports](session-selector/HANDOFF.md#full-export
 
 The [anchored queue lifecycle](cadence-pack/HANDOFF.md#anchored-queue-lifecycle-due-lifecycle) matched full rebuilds across 1,152 invented traces. Spacing deadlines could change counts and order while scores stayed fixed. The test assumed successful reservation of an in-scope displayed card.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-60---test-recovery-when-a-shown-card-cannot-be-kept-agent) cost zero GPU minutes. [Benchmark cache provenance](session-selector/HANDOFF.md#benchmark-cache-provenance-session-cache-bind) tests stale keys with unchanged event counts.
+The [synthetic cache check](session-selector/HANDOFF.md#benchmark-cache-provenance-session-cache-bind) rejected all 36 stale contexts and 21 invalid pairs or manifests. Matching lengths cannot establish membership without a trusted original record.
 
-1. Training receipt to export (SESSION-EXPORT-BIND) tests whether the issued arm and exact final tensors can be verified independently.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-61---assess-coverage-before-the-next-small-assignments-agent) cost zero GPU minutes. [Training receipt to export](session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) connects both file formats to the exact issued master using invented tensors.
+
+1. Reserve eligibility decision (SESSION-REFILL) ranks possible successors under both successful and failed Small control outcomes. Document missing approvals, evidence and restart conditions before counting any additional minutes.
 2. Shown-card recovery after refresh (DUE-PIN-RECOVERY) determines when the count and first choice need fresh evidence.
 3. Wide Tiny reduction arithmetic (W02-ARITHMETIC) identifies what future comparisons must distinguish.
 

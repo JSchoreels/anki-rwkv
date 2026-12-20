@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-61 - Assess coverage before the next Small assignments (Agent)
+
+[Benchmark cache provenance](../session-selector/HANDOFF.md#benchmark-cache-provenance-session-cache-bind) rejected 36 stale contexts and 21 invalid cases on invented histories. Real cache membership remains unverified. Fresh ranking under D-1219-02 keeps [training receipt to export](../session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) first. Insert reserve eligibility decision (SESSION-REFILL) before shown-card recovery after refresh (DUE-PIN-RECOVERY) and wide Tiny reduction arithmetic (W02-ARITHMETIC). All remain independent. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve the scheduling priority, grade stops, scoring gates and device budgets.
+
+Allow 20 CPU minutes and zero GPU minutes to rank existing candidate permits and their dependencies. With 2,614 unstarted minutes, a 674-minute Small history assignment would leave 1,940 minutes, below the 2,114 warning. Another 674-minute assignment without a refill would leave 1,266 minutes, 174 below the floor. If a failure instead requires holding all remaining Small arms, the two Tiny permits together cover only 592 minutes assuming they remain eligible. Recheck actual permits and the failure scope before acting.
+
+Deliver eligible minutes, exact blockers and restart conditions for both outcomes. Stop at an eligible recovery path or the first missing prerequisite with a quantified gap. Follow the existing recovery process on a warning. No changes to the dispatcher, new experiment authorization, automatic retry, scoring or release. Never count blocked studies or assume an additional speed budget.
+
 ### D-1220-60 - Test recovery when a shown card cannot be kept (Agent)
 
 All 13,824 complete synthetic reads in [anchored queue lifecycle](../cadence-pack/HANDOFF.md#anchored-queue-lifecycle-due-lifecycle) agreed with a full rebuild. Expiry changed counts and first choices without new scores. The test assumed a successful shown-card reservation. Fresh ranking under D-1219-02 keeps scheduling first under D-1217-11. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve training, scoring gates, grade stops and device budgets.
