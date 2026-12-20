@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-58 - Test what exported bytes can prove (Agent)
+
+[Small and Tiny inventories](../session-selector/HANDOFF.md#independent-export-inventory-session-export-schema) agree across revisions. Layout alone leaves the mask unresolved. [Native routing](../session-selector/COMPARISONS.md#native-layer-routing-session-native-layers) also depends on the declared preset. [Shift storage](../session-selector/COMPARISONS.md#stored-shift-compatibility-session-native-shift) and [recurrence arithmetic](../w03-parity/HANDOFF.md#tiny-arithmetic-parity-limits-w03-arithmetic) need separate evidence. Fresh ranking under D-1219-02 keeps scheduling first under D-1217-11. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. No change to the five unstarted training arms, grade stops or device budgets.
+
+1. Full export round trip (SESSION-EXPORT-ROUNDTRIP), 60 CPU minutes. Use the pinned writer on all six masks with invented full-size arrays. Compare complete FP32 and W8 bytes, sizes and decoded values. Determine whether a small nonzero disabled value can disappear or the same bytes fit different arms. Require independent input and identity controls.
+2. Anchored queue lifecycle (DUE-LIFECYCLE), 75 CPU minutes. Combine the roster, publication, shown-card, deadline and restore contracts. Compare both consumers with full rebuilds through undo at an unchanged time, late results, reopening with a different prefix and spacing expiry. Reject stale generations and scheduling values reaching the live answer writer. Record remaining runtime requirements.
+3. Benchmark cache provenance (SESSION-CACHE-BIND), 60 CPU minutes. Use invented histories and independent issuer controls to detect substitutions after changed source order, grade, split, arguments, source role or bins. Require detection at unchanged event counts. No existing cache access or grade capture.
+4. Wide Tiny reduction arithmetic (W02-ARITHMETIC), 45 CPU minutes. Trace 32 residue chains, fused operations, tree order and FP32 and BF16 rounding at bf5c05cd. Use cancellation examples to distinguish reorderings and early rounding. Stop before compilation or any device parity claim.
+
+Allow one single-threaded CPU check per synthetic milestone, five minutes reserved with a 275-second cap. Stop on duplicate evidence, source drift, disagreement, undetected fault, timeout or need for real inputs. No retry, training, scoring, client execution or release. Reassess upon the next CPU assignment and before another 674-minute GPU assignment reduces unstarted coverage from 2,614 to 1,940 minutes.
+
 ### D-1220-57 - Derive independent export schemas (Agent)
 
 The [strict reader](../session-selector/HANDOFF.md#strict-export-validator-session-weight-guard) depends on a caller-supplied inventory. The [clock](../session-selector/COMPARISONS.md#non-session-clocks-across-engines-session-native-clock) and [identity](../session-selector/COMPARISONS.md#native-entity-identity-session-native-id) reviews identified independent limits on comparison. [Tiny storage](../live-training/HANDOFF.md#tiny-storage-crossover-t24-storage-crossover) depends on actual reuse. Fresh ranking under D-1219-02 keeps scheduling first under D-1217-11. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve grade stops and device budgets.

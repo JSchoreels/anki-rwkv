@@ -79,3 +79,15 @@ Run the [host argument check](../../scripts/check_w03_abi.py) once under the det
 Use inert CPU objects for the generic and exact four-row raw-pointer paths at bf5c05cd with detached starts. Cover all 30 carried lengths plus 31, 32, 33, 383 and 384. For 32,768-review chunks require the limit to rise to 131,072 and return to 383. Verify both kernel signatures, grid and block geometry, pointer widths, argument order, saved checkpoints and six distinct gradient destinations. Require 140 intercepted calls and 356 rejections including invalid lengths. No CUDA compilation, device execution, speed or numerical parity verdict.
 
 **Outcome, December 20.** Tiny recurrence launch arguments (002899-w03abi) passed both paths at all 35 lengths. All 140 simulated forward and backward calls matched. The test rejected 356 invalid cases and verified restoration of the 383 limit after the temporary increase to 131,072. This verifies the host arguments only. Device execution, numerical agreement and speed remain untested. Receipt `de7c0ec371b96bb8c6a8090aa213eda80ccdb0763235bafafdfb57d4d07ee08d`. No rerun.
+
+## Tiny arithmetic parity limits (W03-ARITHMETIC)
+
+**December 20 source review.** The [generic rewrite](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd/rwkv/model/nvrtc.py) and [four-row rewrite](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd/scripts/gpu_row_tiles.py) both reduce within 16 lanes using shuffle offsets 8, 4, 2 and 1. Their floating-point contraction constraints differ.
+
+| Stage | Generic recurrence | Exact four-row recurrence |
+| --- | --- | --- |
+| Forward and backward recomputation | Compute the decayed state, subtract the removal term and add the value times key. Ordinary multiply and add expressions allow compiler contraction. | Both paths call the same advance routine. Two rounded products form the removal. A fused decay and subtraction feeds a fused value times key plus state. |
+| Backward state products | Accumulate the previous-state transpose times the state derivative in index order. | Explicit round-to-nearest fused multiply-add for each of the 16 terms. |
+| Gradient carry | Accumulate decay minus the removal product, resetting the incoming carry for an ordinary row. | Round the removal product, fuse decay and subtraction, then add the retained or reset carry separately. A skipped row keeps its earlier carry. |
+
+The [four-row source](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd/scripts/kernels/rwkv_row_tiles_exact.cu#L1-L21) cites a particular production instruction sequence on sm_120 with NVRTC 13.4. The [generic expressions](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd/rwkv/model/csrc/cuda/rwkv7_cuda.cu) do not guarantee that sequence on another build. Stop at this compiler dependency. Future device admission requires a matching toolchain and flags, inspection of both emitted kernels, and comparisons of per-step output, carried and recomputed states and all six gradients over the registered lengths, skips and seams before timing. No compilation, device use, speed result or parity verdict.

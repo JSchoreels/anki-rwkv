@@ -57,11 +57,13 @@ The [clock provenance test](session-selector/HANDOFF.md#clock-provenance-session
 
 The [strict reader](session-selector/HANDOFF.md#strict-export-validator-session-weight-guard) accepted all 12 valid examples and rejected 266 invalid cases. Reproducing a native score also requires [matching clock origins](session-selector/COMPARISONS.md#non-session-clocks-across-engines-session-native-clock) and [the same vectors for each key](session-selector/COMPARISONS.md#native-entity-identity-session-native-id). For [Tiny recovery](live-training/HANDOFF.md#tiny-storage-crossover-t24-storage-crossover), sharing reduced retained bytes in the sparse example and increased them in the dense one.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-57---derive-independent-export-schemas-agent) use zero GPU minutes. Independent export inventory (SESSION-EXPORT-SCHEMA) checks the expected layouts across both pinned revisions.
+The [independent inventories](session-selector/HANDOFF.md#independent-export-inventory-session-export-schema) agreed for all six masks. [Layer selection](session-selector/COMPARISONS.md#native-layer-routing-session-native-layers) fits both complete presets. [Shift storage](session-selector/COMPARISONS.md#stored-shift-compatibility-session-native-shift) can change a subnormal example on a second encoding. [Tiny recurrence arithmetic](w03-parity/HANDOFF.md#tiny-arithmetic-parity-limits-w03-arithmetic) remains compiler-dependent.
 
-1. Native layer routing (SESSION-NATIVE-LAYERS) checks which topology the loader selects.
-2. Stored shift compatibility (SESSION-NATIVE-SHIFT) traces rounding through restart.
-3. Tiny arithmetic parity limits (W03-ARITHMETIC) identifies what future device checks would need to resolve.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-58---test-what-exported-bytes-can-prove-agent) cost zero GPU minutes. The [full export round trip](session-selector/HANDOFF.md#full-export-round-trip-session-export-roundtrip) tests whether the writer can hide an invalid coefficient and whether one export can match multiple masks.
+
+1. Anchored queue lifecycle (DUE-LIFECYCLE) tests interactions between isolated queue rules.
+2. Benchmark cache provenance (SESSION-CACHE-BIND) tests whether an obsolete result can pass a count check.
+3. Wide Tiny reduction arithmetic (W02-ARITHMETIC) identifies what future comparisons must distinguish.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
