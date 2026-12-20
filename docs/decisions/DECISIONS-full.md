@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-35 - Preserve completed answers through scheduling probes (Agent)
+
+[Complete scheduling inputs](../session-selector/HANDOFF.md#complete-batched-scheduling-inputs-session-encoder) passed with fixed values for 30 answer fields. Assigning previous answers across packed batches (SESSION-SHIFT-RESTORE) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps Tiny recurrence launch arguments (W03-ABI) and targeted snapshot reads (T24-LOOKUP) first. Add completed answers through scheduling probes (SESSION-UPDATES, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.
+
+Use the historical in-memory preprocessing path at 7b7a86c7 on invented reviews. Decide whether all six arms can share one verified completed-answer stream across both clocks. Compare all 98 masked fields by original one-based update identity with the uninterrupted answer-only reference before projection. Include all grades, changed durations, rollover and reset, shared notes, cuts, reversed probe order and changed suffixes. Changing a completed grade or duration must affect the appropriate update without affecting earlier probes.
+
+Reject queries counted as updates, shifted grades or clocks, missing or duplicate writes, resets and mask faults. Stop on mismatch, ineffective injection, source drift or dependence on real inputs, weights or device access. Keep the cold-start, context, clock and metadata restrictions. No model scoring or replay of closed checks. Withdraw if equivalent evidence appears. No queued task is superseded.
+
 ### D-1220-34 - Test targeted Tiny snapshot reads (Agent)
 
 [Interrupted replacement](../live-training/HANDOFF.md#safe-replacement-of-shared-tiny-snapshots-t24-commit) preserved sparse savings under a simulated atomic root switch. Keep full copies for dense changes. Assigning complete batched scheduling inputs (SESSION-ENCODER) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps previous answers across packed batches (SESSION-SHIFT-RESTORE) and Tiny recurrence launch arguments (W03-ABI) first. Add targeted Tiny snapshot reads (T24-LOOKUP, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.

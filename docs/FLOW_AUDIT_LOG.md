@@ -2256,3 +2256,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (0a7df19e, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,157 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified runner, three script pins and receipt. Six comparisons covered 7,796 interruptions and 600 injected faults. Both sparse windows passed.
+
+## 2026-12-20 03:41 Brussels — Publish Tiny replacement evidence and complete encoder plan (002894-factory-commit-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,157 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Tiny recovery evidence (2751be33) verified.
+
+## 2026-12-20 03:45 Brussels — Complete batched scheduling inputs (002895-sessionencoder)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.4 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (2751be33, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,164 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified runner, 28 pins and receipt. All 98 fields matched across 5,184 masked queries in 72 batches. Eight injected faults were detected.

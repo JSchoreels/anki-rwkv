@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T03:48:19+01:00",
+ "generated_at": "2026-12-20T03:48:46+01:00",
  "updated": "2026-12-20 03:48",
- "material": "2e637ab3e10b9dea",
+ "material": "931104d51bbf6349",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -11862,7 +11862,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "7:50",
+   "elapsed": "7:51",
    "progress": null,
    "eta": "~07:11"
   }
@@ -17246,6 +17246,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-ENCODER",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T03:45:06+01:00",
+   "gpu_minutes": 0,
+   "name": "Complete batched scheduling inputs (SESSION-ENCODER)",
+   "eval": "Two synthetic histories, six arms with four distinct masks, 72 batches at two clocks",
+   "takeaway": "All 98 input fields matched the reference across 5,184 masked queries. Changing batch width, query order and future rows preserved the inputs.",
+   "detail": {
+    "verdict": "The synthetic inputs passed through masking. Verify completed-answer features separately.",
+    "notes": [
+     "The check covered missing metadata, a five-second gap and a 30-minute reset with day rollover. All eight clock, field, identity and mask faults were detected.",
+     "The first 30 answer fields used fixed sentinels. The check stopped before model projection. It does not measure real model accuracy."
+    ]
+   }
+  },
   {
    "id": "T24-COMMIT",
    "track": "size",
