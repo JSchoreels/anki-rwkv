@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T06:45:04+01:00",
- "updated": "2026-12-20 06:45",
- "material": "d679259ac0bbe046",
+ "generated_at": "2026-12-20T06:50:40+01:00",
+ "updated": "2026-12-20 06:50",
+ "material": "b22e738883f7892a",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4217,13 +4217,13 @@
     "effective": 157,
     "level": 10,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Reject equal-count substitutions and stale cache keys after ordering, grade, split, source, argument or bin changes on invented histories. No cache reads.",
     "ref": "SESSION-CACHE-BIND",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T05:48:33+00:00",
     "milestone": "SESSION-CACHE-BIND"
    },
    {
@@ -4798,8 +4798,8 @@
      "W02-ROUTE",
      "W02-ADDRESS"
     ],
-    "priority": 159,
-    "effective": 159,
+    "priority": 160,
+    "effective": 160,
     "level": 13,
     "minutes": 45,
     "state": "waiting",
@@ -6077,14 +6077,37 @@
     "effective": 156,
     "level": 22,
     "minutes": 75,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Combine undo, reopen, stale publication, shown cards and spacing expiry in one synthetic trace. Compare both consumers with full rebuilds. Keep scheduling values out of the answer writer.",
     "ref": "DUE-LIFECYCLE",
     "path_minutes": 75,
     "assigned_at": "2026-12-20T05:42:25+00:00",
+    "ended_at": "2026-12-20T05:48:33+00:00",
     "milestone": "DUE-LIFECYCLE"
+   },
+   {
+    "id": "DUE-PIN-RECOVERY",
+    "title": "Shown-card recovery after refresh",
+    "lane": "CPU",
+    "needs": [
+     "DUE-LIFECYCLE",
+     "DUE-PIN",
+     "DUE-DEADLINES"
+    ],
+    "priority": 159,
+    "effective": 159,
+    "level": 23,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine when count or first-choice claims must be withheld after a failed or ignored shown-card reservation. Trace pinned callers and compare generation, display and queue identities on synthetic transitions.",
+    "ref": "DUE-PIN-RECOVERY",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "DUE-PIN-RECOVERY"
    }
   ],
   "ready": [],
@@ -11525,8 +11548,8 @@
      "W02-ARITHMETIC"
     ],
     "state": "waiting",
-    "priority": 159,
-    "effective": 159,
+    "priority": 160,
+    "effective": 160,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -12177,11 +12200,10 @@
     "members": [
      "SESSION-CACHE-BIND"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 157,
     "effective": 157,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-EQUALIZE",
      "SESSION-ISSUER"
@@ -12193,7 +12215,8 @@
     "deliverables": [
      "SESSION-CACHE-BIND"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T05:48:33+00:00"
    },
    {
     "id": "DUE-SIBLINGS",
@@ -12773,10 +12796,10 @@
     "members": [
      "DUE-LIFECYCLE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 156,
     "effective": 156,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "DUE-ROSTER",
      "DUE-PIN",
@@ -12791,8 +12814,10 @@
     "deliverables": [
      "DUE-LIFECYCLE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T05:42:25+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:42:25+00:00",
+    "ended_at": "2026-12-20T05:48:33+00:00",
+    "outcome": "All 13,824 complete synthetic reads matched full rebuilds. Spacing expiry changed 384 counts and 768 first choices at fixed scores. No desktop verdict."
    },
    {
     "id": "SESSION-ADMISSION",
@@ -13055,6 +13080,42 @@
     "assigned_at": "2026-12-20T03:58:31+00:00",
     "ended_at": "2026-12-20T03:59:37+00:00",
     "outcome": "No per-arm native mask established for any of the six arms. Require explicit mapping or proof of zero contribution."
+   },
+   {
+    "id": "DUE-PIN-RECOVERY",
+    "title": "Shown-card recovery after refresh",
+    "action": "Determine when count or first-choice claims must be withheld after a failed or ignored shown-card reservation. Trace pinned callers and compare generation, display and queue identities on synthetic transitions.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Big"
+    ],
+    "models": [
+     "Matched six-bit Small (SM231)",
+     "Causal Small (SM232)",
+     "Session-aware Big (SM188)"
+    ],
+    "members": [
+     "DUE-PIN-RECOVERY"
+    ],
+    "state": "waiting",
+    "priority": 159,
+    "effective": 159,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-LIFECYCLE",
+     "DUE-PIN",
+     "DUE-DEADLINES"
+    ],
+    "level": 14,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-PIN-RECOVERY",
+    "deliverables": [
+     "DUE-PIN-RECOVERY"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-TINY-PORT",
@@ -14465,7 +14526,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:47",
+   "elapsed": "10:53",
    "progress": null,
    "eta": "~07:11"
   }
@@ -19849,6 +19910,23 @@
   }
  ],
  "results": [
+  {
+   "id": "DUE-LIFECYCLE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T06:46:35+01:00",
+   "gpu_minutes": 0,
+   "name": "Anchored queue lifecycle (DUE-LIFECYCLE)",
+   "eval": "1,152 synthetic traces across undo and reopening",
+   "takeaway": "All 13,824 complete reads matched full rebuilds. At fixed scores, spacing expiry changed 384 counts and 768 first choices.",
+   "detail": {
+    "verdict": "Spacing alone can change a synthetic queue. App behavior and user frequencies remain unverified.",
+    "notes": [
+     "Withheld 18,432 partial reads and rejected 99,072 invalid operations. Shown-card reservation was assumed successful."
+    ]
+   }
+  },
   {
    "id": "SESSION-EXPORT-ROUNDTRIP",
    "track": "accuracy",

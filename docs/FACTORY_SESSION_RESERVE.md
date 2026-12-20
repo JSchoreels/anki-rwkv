@@ -61,10 +61,12 @@ The [independent inventories](session-selector/HANDOFF.md#independent-export-inv
 
 All twelve [full-size synthetic exports](session-selector/HANDOFF.md#full-export-round-trip-session-export-roundtrip) matched the expected format. Quantization hid six injected errors and four files met another mask. Require independent source and arm evidence.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-59---bind-exports-to-the-final-training-pass-agent) cost zero GPU minutes. The [anchored queue lifecycle](cadence-pack/HANDOFF.md#anchored-queue-lifecycle-due-lifecycle) tests whether the reviewer and browser agree with complete rebuilds after undo and reopening.
+The [anchored queue lifecycle](cadence-pack/HANDOFF.md#anchored-queue-lifecycle-due-lifecycle) matched full rebuilds across 1,152 invented traces. Spacing deadlines could change counts and order while scores stayed fixed. The test assumed successful reservation of an in-scope displayed card.
 
-1. Benchmark cache provenance (SESSION-CACHE-BIND) tests stale keys with unchanged event counts.
-2. Training receipt to export (SESSION-EXPORT-BIND) tests whether a valid file can be traced to the issued arm and exact final tensors.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-60---test-recovery-when-a-shown-card-cannot-be-kept-agent) cost zero GPU minutes. [Benchmark cache provenance](session-selector/HANDOFF.md#benchmark-cache-provenance-session-cache-bind) tests stale keys with unchanged event counts.
+
+1. Training receipt to export (SESSION-EXPORT-BIND) tests whether the issued arm and exact final tensors can be verified independently.
+2. Shown-card recovery after refresh (DUE-PIN-RECOVERY) determines when the count and first choice need fresh evidence.
 3. Wide Tiny reduction arithmetic (W02-ARITHMETIC) identifies what future comparisons must distinguish.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.

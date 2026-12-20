@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Test recovery when a shown card cannot be kept (D-1220-60)](DECISIONS-full.md#d-1220-60---test-recovery-when-a-shown-card-cannot-be-kept-agent). Keep the cache and export work first. Identify when fresh counts and queue identity are required.
 - **Agent** - [Bind exports to the final training pass (D-1220-59)](DECISIONS-full.md#d-1220-59---bind-exports-to-the-final-training-pass-agent). Keep the queue lifecycle and cache provenance first. Test source identity independently of exported values.
 - **Agent** - [Test what exported bytes can prove (D-1220-58)](DECISIONS-full.md#d-1220-58---test-what-exported-bytes-can-prove-agent). Compare full synthetic exports and require independent mask evidence. Prepare queue lifecycle, cache provenance and wide reduction work.
 - **Agent** - [Derive independent export schemas (D-1220-57)](DECISIONS-full.md#d-1220-57---derive-independent-export-schemas-agent). Check both model definitions without loading weights. Review native layers, shifts and Tiny kernel arithmetic.

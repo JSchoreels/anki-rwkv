@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-60 - Test recovery when a shown card cannot be kept (Agent)
+
+All 13,824 complete synthetic reads in [anchored queue lifecycle](../cadence-pack/HANDOFF.md#anchored-queue-lifecycle-due-lifecycle) agreed with a full rebuild. Expiry changed counts and first choices without new scores. The test assumed a successful shown-card reservation. Fresh ranking under D-1219-02 keeps scheduling first under D-1217-11. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve training, scoring gates, grade stops and device budgets.
+
+Keep [benchmark cache provenance](../session-selector/HANDOFF.md#benchmark-cache-provenance-session-cache-bind) and training receipt to export (SESSION-EXPORT-BIND) first under D-1220-58 and D-1220-59. Insert shown-card recovery after refresh (DUE-PIN-RECOVERY) before wide Tiny reduction arithmetic (W02-ARITHMETIC). All remain independent. No earlier work needs repeating.
+
+Allow 60 CPU minutes to trace the build 126 refresh, reservation and undo callers and compare invented cases with a moved, deleted, buried or suspended card, stale work and day change. Decide when to rebuild or withhold a claim about counts or the next choice. Require independent evidence for score generation, displayed ID, queue head and count freshness. Stop at unsupported callback ordering, source drift, any missed fault or need for actual inputs. One single-threaded CPU check capped at 275 seconds within five reserved minutes. No retry, app execution, scoring or release. Reassess upon the next CPU assignment and before another 674-minute GPU assignment reduces unstarted coverage from 2,614 to 1,940 minutes.
+
 ### D-1220-59 - Bind exports to the final training pass (Agent)
 
 All twelve [synthetic exports](../session-selector/HANDOFF.md#full-export-round-trip-session-export-roundtrip) matched their independent layouts. Six nonzero coefficients vanished from W8 and four files satisfied a second arm. An export reader alone cannot certify training identity. Fresh ranking under D-1219-02 keeps scheduling first under D-1217-11. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. No change to active training, five unstarted arms, scoring gates, grade stops or device budgets.
