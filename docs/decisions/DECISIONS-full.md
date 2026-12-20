@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-42 - Measure live gain retained without the gap (Agent)
+
+[Scheduling context admission](../session-selector/HANDOFF.md#scheduling-context-admission-session-pack-admit) passed on synthetic inputs. Assigning accuracy on changed due decisions (SESSION-DISAGREE) left two independent CPU preparations. The fresh ranking under D-1219-02 puts separate live and scheduling decisions (SESSION-DECISION) first, then live gain retained without the gap (SESSION-RETAIN, 60 CPU minutes), then sensitivity of the live accuracy screen (SESSION-POWER). The new comparison addresses the immediate session priority and uses zero GPU minutes. Keep all 2,614 unstarted GPU minutes and existing evidence holds.
+
+For each size and precision use invented matched triples only. Compute equal-history live losses and share 2,000 paired history draws. Report the two absolute gains over the same no-session control and the history-only loss minus full loss. Divide the history-only gain by the full gain only if the latter is positive with its paired interval strictly above zero. Suppress the fraction if a full control is missing. Test zero, half, greater than full, negative and undefined fractions, unequal histories and rehashed swaps. Require unchanged primary reports.
+
+Stop on mismatch, ineffective injection, source drift, timeout, equivalent evidence or any need for real inputs. No selection, scoring or change to the grade-link and clock requirements. Remove this unstarted task if equivalent evidence emerges.
+
 ### D-1220-41 - Measure sensitivity of the live accuracy screen (Agent)
 
 [Wide Tiny normalization](../w02-parity/HANDOFF.md#wide-tiny-normalization-launch-arguments-w02-abi) passed host checks only. Assigning scheduling context admission (SESSION-PACK-ADMIT) left two independent CPU preparations. The fresh ranking under D-1219-02 keeps accuracy on changed due decisions (SESSION-DISAGREE) and separate live and scheduling decisions (SESSION-DECISION) first. Add sensitivity of the live accuracy screen (SESSION-POWER, 60 CPU minutes) third. All three use zero GPU minutes. Keep the 2,614 unstarted GPU minutes and device holds.

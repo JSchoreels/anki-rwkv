@@ -2354,3 +2354,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (2179fb9c, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,206 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified runner, two script pins, prior receipt and historical source. Both native fallbacks and all 20 simulated wide calls matched. The check rejected 80 injected faults.
+
+## 2026-12-20 04:27 Brussels — Publish wide Tiny evidence and scheduling context plan (002908-factory-wide-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,206 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Wide Tiny evidence (231166a2) verified.
+
+## 2026-12-20 04:29 Brussels — Scheduling context admission (002909-sessionpackadmit)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.1 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (231166a2, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,213 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified wrapper, six scripts, prior receipt and five historical source hashes. Six synthetic packets preserved all 104 mandatory queries and rejected 108 faults.

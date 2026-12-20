@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:34:59+01:00",
- "updated": "2026-12-20 04:34",
- "material": "f83031eceb63cb59",
+ "generated_at": "2026-12-20T04:35:45+01:00",
+ "updated": "2026-12-20 04:35",
+ "material": "6d733d1caba84f63",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -12280,7 +12280,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:37",
+   "elapsed": "8:38",
    "progress": null,
    "eta": "~07:11"
   }
@@ -17664,6 +17664,25 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-PACK-ADMIT",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T04:29:34+01:00",
+   "gpu_minutes": 0,
+   "name": "Scheduling context admission (SESSION-PACK-ADMIT)",
+   "eval": "Six synthetic packets across two users, two query orders and three cut points",
+   "takeaway": "All 104 required queries survived packing. A previously reviewed card can still lack the prior context needed for a new deck or preset.",
+   "detail": {
+    "verdict": "Require prior context for every mandatory query before packing.",
+    "notes": [
+     "All 920 layer reads and 400 answer writes matched.",
+     "The check rejected 108 faults before packing, including missing context and changed metadata.",
+     "Synthetic CPU check only. No prediction or device comparison."
+    ]
+   }
+  },
   {
    "id": "W02-ABI",
    "track": "speed",
