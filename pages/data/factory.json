@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:31:35+01:00",
- "updated": "2026-12-20 08:31",
- "material": "e9b815d607443929",
+ "generated_at": "2026-12-20T08:34:33+01:00",
+ "updated": "2026-12-20 08:34",
+ "material": "9ec9050a27f3f155",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -3497,13 +3497,14 @@
     "effective": 184,
     "level": 7,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether the second proposed arm retains exactly its own estimate after a verified first candidate in either order. Reject duplicate or ambiguous transitions in scratch.",
     "ref": "TINY-GAP-HANDOVER",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T07:29:36+00:00",
+    "ended_at": "2026-12-20T07:34:22+00:00",
     "milestone": "TINY-GAP-HANDOVER"
    },
    {
@@ -5860,13 +5861,13 @@
     "effective": 185,
     "level": 15,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine which public split and historical initialization rules bound the possible benchmark intersection. Identify the first unavailable record using source only. No protected rosters or scoring.",
     "ref": "SESSION-SPLIT-MAP",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T07:34:22+00:00",
     "milestone": "SESSION-SPLIT-MAP"
    },
    {
@@ -11430,10 +11431,10 @@
     "members": [
      "TINY-GAP-HANDOVER"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 184,
     "effective": 184,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TINY-GAP-GUARD",
      "TINY-GAP-RECEIPT"
@@ -11445,8 +11446,9 @@
     "deliverables": [
      "TINY-GAP-HANDOVER"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T07:29:36+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T07:29:36+00:00",
+    "ended_at": "2026-12-20T07:34:22+00:00"
    },
    {
     "id": "TINY-F8-DRIVER",
@@ -14864,11 +14866,10 @@
     "members": [
      "SESSION-SPLIT-MAP"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 185,
     "effective": 185,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-PACKET",
      "SESSION-ROSTER"
@@ -14880,7 +14881,8 @@
     "deliverables": [
      "SESSION-SPLIT-MAP"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T07:34:22+00:00"
    },
    {
     "id": "SESSION-CAL-MARGIN",
@@ -15187,7 +15189,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16039,7 +16041,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:09",
+   "elapsed": "1:11",
    "progress": null,
    "eta": "~18:36"
   }
