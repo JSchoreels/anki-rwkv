@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:43:35+01:00",
- "updated": "2026-12-20 01:43",
- "material": "9358a740d14ad904",
+ "generated_at": "2026-12-20T01:49:20+01:00",
+ "updated": "2026-12-20 01:49",
+ "material": "98a118ae84ceee8f",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3247,13 +3247,13 @@
     "effective": 100,
     "level": 8,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Deliver a synthetic reducer for both clocks with raw AUC, clipped loss, calibration by metadata source and paired live intervals. Compare small cases with existing references. Require bounded event retention across unequal histories. Stop at mismatched coverage, quadratic fallback or retained prior blocks. No grade linkage, verdict or scoring.",
     "ref": "SESSION-REPORT-STREAM",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T00:46:25+00:00",
     "milestone": "SESSION-REPORT-STREAM"
    },
    {
@@ -3673,13 +3673,14 @@
     "effective": 99,
     "level": 10,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Connect the synthetic Parquet reader, exact integer joins and batch encoder. Compare all 68 identity and day features with literal mappings including repeated missing cards and IDs above 2^53. Preserve shared keys and flags. Stop on ambiguous lineage, collisions, changed features or production dependencies. No real data or scoring.",
     "ref": "SESSION-META-PIPE",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T00:41:02+00:00",
+    "ended_at": "2026-12-20T00:46:25+00:00",
     "milestone": "SESSION-META-PIPE"
    },
    {
@@ -3961,6 +3962,28 @@
     "wait_for": "lane",
     "path_minutes": 60,
     "milestone": "W03-INDEX"
+   },
+   {
+    "id": "W05-GRAD-FLOW",
+    "title": "Trace Tiny gradient copies in the carried path",
+    "lane": "CPU",
+    "needs": [
+     "W05-LAYOUT",
+     "W02-ROUTE",
+     "W03-START"
+    ],
+    "priority": 103,
+    "effective": 103,
+    "level": 13,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Use the pinned carried equations and synthetic CPU autograd to trace gradient strides and storage sharing at normalization and recurrence. Compare packed and padded upstream inputs at 128, 129 and a partial tile in FP32 and BF16. Require direct padded controls to copy. Stop on missed controls, ambiguous backend assumptions, source drift or equivalent evidence. No device or timing claim.",
+    "ref": "W05-GRAD-FLOW",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "W05-GRAD-FLOW"
    },
    {
     "id": "DUE-SMALL",
@@ -8931,11 +8954,10 @@
     "members": [
      "SESSION-REPORT-STREAM"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 100,
     "effective": 100,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-REPORT",
      "SESSION-PRIMARY",
@@ -8949,7 +8971,8 @@
     "deliverables": [
      "SESSION-REPORT-STREAM"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T00:46:25+00:00"
    },
    {
     "id": "SESSION-META-PREFIX",
@@ -9411,6 +9434,39 @@
     "completed": 0
    },
    {
+    "id": "W05-GRAD-FLOW",
+    "title": "Trace Tiny gradient copies in the carried path",
+    "action": "Use the pinned carried equations and synthetic CPU autograd to trace gradient strides and storage sharing at normalization and recurrence. Compare packed and padded upstream inputs at 128, 129 and a partial tile in FP32 and BF16. Require direct padded controls to copy. Stop on missed controls, ambiguous backend assumptions, source drift or equivalent evidence. No device or timing claim.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W05-GRAD-FLOW"
+    ],
+    "state": "waiting",
+    "priority": 103,
+    "effective": 103,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W05-LAYOUT",
+     "W02-ROUTE",
+     "W03-START"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W05-GRAD-FLOW",
+    "deliverables": [
+     "W05-GRAD-FLOW"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-META-EXACT",
     "title": "Preserve exact metadata through both joins",
     "action": "Compare nullable integer joins against an independent synthetic integer oracle. Require exact note, deck and preset groups, flags and order. Reject float input, overflow and unintended collisions. Keep intentional missing deck and preset sharing. No trainer edits.",
@@ -9603,10 +9659,10 @@
     "members": [
      "SESSION-META-PIPE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 99,
     "effective": 99,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-META-EXACT",
      "SESSION-META-ADMIT",
@@ -9619,8 +9675,10 @@
     "deliverables": [
      "SESSION-META-PIPE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T00:41:02+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T00:41:02+00:00",
+    "ended_at": "2026-12-20T00:46:25+00:00",
+    "outcome": "All 68 identity and day features matched the scalar reference across 192 invented rows. Rejected 12 faults. Historical assignments remain unresolved."
    },
    {
     "id": "DUE-SIBLINGS",
@@ -10597,7 +10655,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:46",
+   "elapsed": "5:51",
    "progress": null,
    "eta": "~07:11"
   }
