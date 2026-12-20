@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T06:21:46+01:00",
- "updated": "2026-12-20 06:21",
- "material": "ac423fca75ed6017",
+ "generated_at": "2026-12-20T06:26:52+01:00",
+ "updated": "2026-12-20 06:26",
+ "material": "7f4fc7791393419f",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3083,13 +3083,14 @@
     "effective": 150,
     "level": 7,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine which snapshot representation minimizes retained bytes given recovery counts, record changes and object overhead. Reconcile published aggregate examples only. No timing or migration.",
     "ref": "T24-STORAGE-CROSSOVER",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T05:23:35+00:00",
+    "ended_at": "2026-12-20T05:24:56+00:00",
     "milestone": "T24-STORAGE-CROSSOVER"
    },
    {
@@ -3266,6 +3267,28 @@
     "assigned_at": "2026-12-20T02:23:02+00:00",
     "ended_at": "2026-12-20T02:29:15+00:00",
     "milestone": "SESSION-SHIFT-SELECT"
+   },
+   {
+    "id": "SESSION-NATIVE-SHIFT",
+    "title": "Stored shift compatibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SHIFT",
+     "SESSION-SLOTS",
+     "SESSION-NATIVE-STATE"
+    ],
+    "priority": 153,
+    "effective": 153,
+    "level": 7,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace shift rounding, storage and recovery across engines. Identify differences in scale handling and re-encoding. Source only.",
+    "ref": "SESSION-NATIVE-SHIFT",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-NATIVE-SHIFT"
    },
    {
     "id": "SESSION-CLOCK-EVIDENCE",
@@ -4421,13 +4444,14 @@
     "effective": 149,
     "level": 11,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare assignment order, missing keys, previews and stored random state between Python and native inference. Identify limits for equivalent streams. Source only.",
     "ref": "SESSION-NATIVE-ID",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T05:22:24+00:00",
+    "ended_at": "2026-12-20T05:23:35+00:00",
     "milestone": "SESSION-NATIVE-ID"
    },
    {
@@ -5127,6 +5151,50 @@
     "milestone": "SESSION-W8-MASK"
    },
    {
+    "id": "SESSION-NATIVE-LAYERS",
+    "title": "Native layer routing",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-NATIVE-MASK",
+     "SESSION-NATIVE-STATE",
+     "SESSION-REVISION"
+    ],
+    "priority": 152,
+    "effective": 152,
+    "level": 14,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare Small and Tiny topology, interleaving, omitted mixers and heads with build 126 layer selection. Source only.",
+    "ref": "SESSION-NATIVE-LAYERS",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-NATIVE-LAYERS"
+   },
+   {
+    "id": "W03-ARITHMETIC",
+    "title": "Tiny arithmetic parity limits",
+    "lane": "CPU",
+    "needs": [
+     "W03-INDEX",
+     "W03-SEAMS",
+     "W03-ABI"
+    ],
+    "priority": 154,
+    "effective": 154,
+    "level": 15,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Identify compiler-sensitive arithmetic ordering in generic and four-row Tiny forward, recomputation and backward paths. Source only. No compilation or parity claim.",
+    "ref": "W03-ARITHMETIC",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "W03-ARITHMETIC"
+   },
+   {
     "id": "DUE-GUARDS",
     "title": "Learning guard exceptions",
     "lane": "CPU",
@@ -5436,6 +5504,28 @@
     "milestone": "SESSION-POOL-BRIDGE"
    },
    {
+    "id": "SESSION-EXPORT-SCHEMA",
+    "title": "Independent export inventory",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-WEIGHT-GUARD",
+     "SESSION-MUON-MAP",
+     "SESSION-REVISION"
+    ],
+    "priority": 151,
+    "effective": 151,
+    "level": 17,
+    "minutes": 60,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Derive the expected names, shapes, buffer roles and encodings from isolated storage-free models for all six masks. Reject cross-size and 92-input substitutions. No weights or scoring.",
+    "ref": "SESSION-EXPORT-SCHEMA",
+    "path_minutes": 60,
+    "assigned_at": "2026-12-20T05:24:56+00:00",
+    "milestone": "SESSION-EXPORT-SCHEMA"
+   },
+   {
     "id": "DUE-CAPACITY",
     "title": "Project displayed review counts",
     "lane": "CPU",
@@ -5668,13 +5758,14 @@
     "effective": 148,
     "level": 19,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare elapsed days, cumulative seconds, day offset and daily counters at an invented subsecond boundary and rollover. Identify required origins. Source only.",
     "ref": "SESSION-NATIVE-CLOCK",
     "path_minutes": 30,
     "assigned_at": "2026-12-20T05:21:40+00:00",
+    "ended_at": "2026-12-20T05:22:24+00:00",
     "milestone": "SESSION-NATIVE-CLOCK"
    },
    {
@@ -9965,11 +10056,10 @@
     "members": [
      "T24-STORAGE-CROSSOVER"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 150,
     "effective": 150,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "T24-SHARED",
      "T24-COMMIT",
@@ -9983,7 +10073,10 @@
     "deliverables": [
      "T24-STORAGE-CROSSOVER"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:23:35+00:00",
+    "ended_at": "2026-12-20T05:24:56+00:00",
+    "outcome": "At eight sparse recovery points shared storage saved 175,090 retained bytes versus protected full copies. Dense sharing cost 13,056 bytes more."
    },
    {
     "id": "SESSION-LINK",
@@ -10269,6 +10362,41 @@
     "assigned_at": "2026-12-20T02:23:02+00:00",
     "ended_at": "2026-12-20T02:29:15+00:00",
     "outcome": "All 350 warm reads and 270 restored reads matched. Paired probes without prior context produced 64 wrong reads at cold starts and 96 after a cut. Exclude both until the previous answer can be supplied reliably."
+   },
+   {
+    "id": "SESSION-NATIVE-SHIFT",
+    "title": "Stored shift compatibility",
+    "action": "Trace shift rounding, storage and recovery across engines. Identify differences in scale handling and re-encoding. Source only.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-NATIVE-SHIFT"
+    ],
+    "state": "waiting",
+    "priority": 153,
+    "effective": 153,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SHIFT",
+     "SESSION-SLOTS",
+     "SESSION-NATIVE-STATE"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-NATIVE-SHIFT",
+    "deliverables": [
+     "SESSION-NATIVE-SHIFT"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-CLOCK-EVIDENCE",
@@ -11994,6 +12122,39 @@
     "outcome": "Reusing the same model avoids a third recurrent state. Five transition requirements documented. Runtime parity remains unverified."
    },
    {
+    "id": "W03-ARITHMETIC",
+    "title": "Tiny arithmetic parity limits",
+    "action": "Identify compiler-sensitive arithmetic ordering in generic and four-row Tiny forward, recomputation and backward paths. Source only. No compilation or parity claim.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W03-ARITHMETIC"
+    ],
+    "state": "waiting",
+    "priority": 154,
+    "effective": 154,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W03-INDEX",
+     "W03-SEAMS",
+     "W03-ABI"
+    ],
+    "level": 11,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W03-ARITHMETIC",
+    "deliverables": [
+     "W03-ARITHMETIC"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-SCORE-REPORT",
     "title": "Verify matched reports from scoring files",
     "action": "Deliver one synthetic adapter from verified scoring files to paired reports for primary Small and Tiny roles. Compare both format policies separately against independent loss, AUC, calibration and interval references. Reject post-verification replacement, size or clock swaps and changed masks. Discard partial reports. Stop on mismatch, missed control, source drift, equivalent evidence or real data requirement. No scoring admission or format selection.",
@@ -12160,11 +12321,10 @@
     "members": [
      "SESSION-NATIVE-ID"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 149,
     "effective": 149,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-ID-BATCH",
      "SESSION-ID-RESTORE",
@@ -12177,7 +12337,10 @@
     "deliverables": [
      "SESSION-NATIVE-ID"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:22:24+00:00",
+    "ended_at": "2026-12-20T05:23:35+00:00",
+    "outcome": "The Python warm-up assigns vectors by kind. Build 126 allocates unseen keys in answer order. Matching IDs alone cannot prove vector equality."
    },
    {
     "id": "DUE-ROSTER",
@@ -12386,10 +12549,10 @@
     "members": [
      "SESSION-NATIVE-CLOCK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 148,
     "effective": 148,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-ENCODER",
      "DUE-ANCHOR-CLOCK",
@@ -12402,8 +12565,10 @@
     "deliverables": [
      "SESSION-NATIVE-CLOCK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T05:21:40+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:21:40+00:00",
+    "ended_at": "2026-12-20T05:22:24+00:00",
+    "outcome": "Whole-second origins can differ from flooring a millisecond difference. Anchor the stored cumulative fields and scheduler day separately."
    },
    {
     "id": "SESSION-ADMISSION",
@@ -12884,6 +13049,41 @@
     "outcome": "Ten common answers restore recent Again share. Position can differ until a shared reset. No recurrent state equivalence."
    },
    {
+    "id": "SESSION-NATIVE-LAYERS",
+    "title": "Native layer routing",
+    "action": "Compare Small and Tiny topology, interleaving, omitted mixers and heads with build 126 layer selection. Source only.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-NATIVE-LAYERS"
+    ],
+    "state": "waiting",
+    "priority": 152,
+    "effective": 152,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-NATIVE-MASK",
+     "SESSION-NATIVE-STATE",
+     "SESSION-REVISION"
+    ],
+    "level": 14,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-NATIVE-LAYERS",
+    "deliverables": [
+     "SESSION-NATIVE-LAYERS"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-CAL-MARGIN",
     "title": "Calibration around due thresholds",
     "action": "Compare signed residuals above and below fixed control thresholds in invented data. Reconcile pooled bias, cancellation and bin migration between arms. Keep clocks separate. No tolerance selection.",
@@ -13063,7 +13263,43 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T05:14:09+00:00",
-    "ended_at": "2026-12-20T05:21:40+00:00"
+    "ended_at": "2026-12-20T05:21:40+00:00",
+    "outcome": "All 12 valid invented containers accepted. Rejected 198 malformed or schema cases and 68 disabled-column violations. No actual weights inspected."
+   },
+   {
+    "id": "SESSION-EXPORT-SCHEMA",
+    "title": "Independent export inventory",
+    "action": "Derive the expected names, shapes, buffer roles and encodings from isolated storage-free models for all six masks. Reject cross-size and 92-input substitutions. No weights or scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-EXPORT-SCHEMA"
+    ],
+    "state": "claimed",
+    "priority": 151,
+    "effective": 151,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SESSION-WEIGHT-GUARD",
+     "SESSION-MUON-MAP",
+     "SESSION-REVISION"
+    ],
+    "level": 17,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-EXPORT-SCHEMA",
+    "deliverables": [
+     "SESSION-EXPORT-SCHEMA"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-20T05:24:56+00:00"
    }
   ],
   "reserve": {
@@ -13078,9 +13314,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -13930,7 +14166,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:24",
+   "elapsed": "10:29",
    "progress": null,
    "eta": "~07:11"
   }
