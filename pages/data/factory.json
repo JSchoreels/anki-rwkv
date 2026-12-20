@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:25:21+01:00",
+ "generated_at": "2026-12-20T02:25:58+01:00",
  "updated": "2026-12-20 02:25",
- "material": "3722d38d07045822",
+ "material": "88f21ad4e3480748",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3531,7 +3531,7 @@
     "state": "waiting",
     "reason": "CPU already reserved",
     "ticket": null,
-    "action": "Check six required roles and two optional controls in one synthetic batch. Bind original endpoint, mask, scorer revision, observed card and note routes and ordered output hashes. Verify matched reference and low-rank formats separately. Reject role swaps, preset fallback, mixed precision, source drift and rehashed swaps. Stop on mismatch, ineffective fault, equivalent evidence or real input requirement. No scoring admission or format selection.",
+    "action": "Deliver a verifier that decides whether each packet belongs to its registered training endpoint before reduction. Check six required roles and two optional controls in one synthetic batch. Bind original endpoint, mask, scorer revision, observed card and note routes and ordered output hashes. Verify matched reference and low-rank formats separately. Reject role swaps, preset fallback, mixed precision, source drift and rehashed swaps. Stop on mismatch, ineffective fault, equivalent evidence or real input requirement. No scoring admission or format selection.",
     "ref": "SESSION-SCORE-PINS",
     "wait_for": "lane",
     "path_minutes": 45,
@@ -4763,13 +4763,7 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "SESSION-SCORE-PINS",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -9723,7 +9717,7 @@
    {
     "id": "SESSION-SCORE-PINS",
     "title": "Bind scoring packets to trained endpoints",
-    "action": "Check six required roles and two optional controls in one synthetic batch. Bind original endpoint, mask, scorer revision, observed card and note routes and ordered output hashes. Verify matched reference and low-rank formats separately. Reject role swaps, preset fallback, mixed precision, source drift and rehashed swaps. Stop on mismatch, ineffective fault, equivalent evidence or real input requirement. No scoring admission or format selection.",
+    "action": "Deliver a verifier that decides whether each packet belongs to its registered training endpoint before reduction. Check six required roles and two optional controls in one synthetic batch. Bind original endpoint, mask, scorer revision, observed card and note routes and ordered output hashes. Verify matched reference and low-rank formats separately. Reject role swaps, preset fallback, mixed precision, source drift and rehashed swaps. Stop on mismatch, ineffective fault, equivalent evidence or real input requirement. No scoring admission or format selection.",
     "goal": "Accuracy",
     "sizes": [
      "Small",
@@ -11018,7 +11012,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "6:27",
+   "elapsed": "6:28",
    "progress": null,
    "eta": "~07:11"
   }
@@ -16402,6 +16396,24 @@
   }
  ],
  "results": [
+  {
+   "id": "DUE-ROSTER",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T02:22:04+01:00",
+   "gpu_minutes": 0,
+   "name": "Queue candidate identities (DUE-ROSTER)",
+   "eval": "Two synthetic four-card rosters with fixed and varying targets",
+   "takeaway": "All 55,296 refreshes matched full rebuilds. At 82%, three cards stayed eligible but the first changed from 42 to 17.",
+   "detail": {
+    "verdict": "Passed the synthetic queue check. Desktop behavior remains untested.",
+    "notes": [
+     "Reusing scores by position would have selected card 65 at the same due count.",
+     "The check withheld 16 incomplete updates and rejected 96 invalid fragments and one duplicate roster. It assumes trusted roster tags and correctly labeled values."
+    ]
+   }
+  },
   {
    "id": "SESSION-COVERAGE",
    "track": "accuracy",

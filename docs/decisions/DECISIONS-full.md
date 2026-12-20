@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-21 - Bind scoring packets to trained endpoints (Agent)
+
+[Queue candidate identities](../cadence-pack/HANDOFF.md#queue-candidate-identities-due-roster) passed on synthetic inputs. Assigning benchmark membership (SESSION-MASK-BIND) left two independent CPU preparations. The fresh ranking under D-1219-02 puts scoring packet identity (SESSION-SCORE-PINS, 45 CPU minutes) ahead of wide Tiny normalization addresses (W02-ADDRESS) and shared Tiny records (T24-SHARED). Four-week GPU use remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+The [comparison specification](../session-selector/COMPARISONS.md) requires proof that each output used the intended training endpoint. Deliver one synthetic verifier covering six required roles and both optional controls. Before reduction, bind independent original endpoint records, checkpoint and feature mask, scorer revision, observed card and note routes and ordered output hashes. Test the reference format separately from each size's low-rank format.
+
+Reject role swaps, preset fallback, mixed precision, source drift and rehashed result swaps against original pins. Stop on mismatch, ineffective injection, missed fault, equivalent evidence or any real input requirement. No scoring admission, grade retry or format selection. Withdraw if superseded. No queued task is superseded.
+
 ### D-1220-20 - Authenticate benchmark membership (Agent)
 
 [Sparse coverage](../session-selector/HANDOFF.md#sparse-scheduling-coverage-session-coverage) checked predictions against a fixed source. After assigning queue candidate identities (DUE-ROSTER), two independent CPU preparations remained. The fresh ranking under D-1219-02 puts benchmark membership (SESSION-MASK-BIND, 45 CPU minutes) ahead of wide Tiny normalization addresses (W02-ADDRESS) and shared Tiny records (T24-SHARED). Four-week GPU use remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.

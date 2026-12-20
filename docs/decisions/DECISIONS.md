@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Bind scoring packets to trained endpoints (D-1220-21)](DECISIONS-full.md#d-1220-21---bind-scoring-packets-to-trained-endpoints-agent). Require evidence of the checkpoint, mask and actual state format before reduction.
 - **Agent** - [Authenticate benchmark membership (D-1220-20)](DECISIONS-full.md#d-1220-20---authenticate-benchmark-membership-agent). Test source mask changes that preserve prediction bytes and coverage totals.
 - **Agent** - [Bind refreshes to exact candidate IDs (D-1220-19)](DECISIONS-full.md#d-1220-19---bind-refreshes-to-exact-candidate-ids-agent). Compare reordered score and target fragments with a full synthetic rebuild.
 - **Agent** - [Recover Tiny snapshots from shared records (D-1220-18)](DECISIONS-full.md#d-1220-18---recover-tiny-snapshots-from-shared-records-agent). Test direct recovery and pruning on invented histories. Preserve the reverse test stop.

@@ -2060,3 +2060,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (3fdef3f5, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,059 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified runner, 11 pins and receipt. The strict report stopped on both undefined comparisons and the reader rejected 30 injected faults.
+
+## 2026-12-20 02:19 Brussels — Publish sparse coverage and queue candidate plan (002866-factory-coverage-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,059 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Sparse scheduling evidence (3ade0c35) verified.
+
+## 2026-12-20 02:22 Brussels — Queue candidate identities (002867-dueroster)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.6 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (3ade0c35, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,066 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified runner, both source pins and receipt. All 55,296 synthetic refreshes matched the full rebuilds.
