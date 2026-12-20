@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:08:24+01:00",
- "updated": "2026-12-20 01:08",
- "material": "d7993ad56d9ce5d9",
+ "generated_at": "2026-12-20T01:13:18+01:00",
+ "updated": "2026-12-20 01:13",
+ "material": "e531bb362092af92",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2035,13 +2035,14 @@
     "effective": 93,
     "level": 4,
     "minutes": 50,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Deliver a reusable adapter from independently verified two-pass records to a comparison manifest. Use synthetic records only. Authenticate original receipt bytes, settings and tickets across the handoff to the comparison binder. Stop on missing independent pins, inconsistent settings or accepted substitution. No real inputs.",
     "ref": "SESSION-RECEIPT-BRIDGE",
     "path_minutes": 50,
     "assigned_at": "2026-12-20T00:05:49+00:00",
+    "ended_at": "2026-12-20T00:10:59+00:00",
     "milestone": "SESSION-RECEIPT-BRIDGE"
    },
    {
@@ -2902,13 +2903,13 @@
     "effective": 94,
     "level": 7,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Use one invented Small stream for the two-arm report and four-cell collector. Require identical histories, primary recall estimates and paired interval ranks. Keep grade denominators and calibration separate. Stop on inconsistent eligibility, clipping or pairing. No grade linkage, verdict or scoring.",
     "ref": "SESSION-PRIMARY",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T00:10:59+00:00",
     "milestone": "SESSION-PRIMARY"
    },
    {
@@ -7067,10 +7068,10 @@
     "members": [
      "SESSION-RECEIPT-BRIDGE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 93,
     "effective": 93,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-RECEIPT",
      "SESSION-PAIR-PINS"
@@ -7082,8 +7083,9 @@
     "deliverables": [
      "SESSION-RECEIPT-BRIDGE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T00:05:49+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T00:05:49+00:00",
+    "ended_at": "2026-12-20T00:10:59+00:00"
    },
    {
     "id": "SESSION-ORDER",
@@ -8227,11 +8229,10 @@
     "members": [
      "SESSION-PRIMARY"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 94,
     "effective": 94,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-REPORT",
      "SESSION-FACTORIAL",
@@ -8244,7 +8245,8 @@
     "deliverables": [
      "SESSION-PRIMARY"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T00:10:59+00:00"
    },
    {
     "id": "SESSION-META",
@@ -9395,9 +9397,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -10247,7 +10249,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:10",
+   "elapsed": "5:15",
    "progress": null,
    "eta": "~07:11"
   }
