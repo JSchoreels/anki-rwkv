@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:48:00+01:00",
+ "generated_at": "2026-12-20T02:48:27+01:00",
  "updated": "2026-12-20 02:48",
- "material": "6269176b9125c3ad",
+ "material": "57c21e8924c997f7",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4215,6 +4215,28 @@
     "assigned_at": "2026-12-19T22:14:23+00:00",
     "ended_at": "2026-12-19T22:15:48+00:00",
     "milestone": "STATE-UNDO-COST"
+   },
+   {
+    "id": "W03-SEAMS",
+    "title": "Verify Tiny gradients across capture boundaries",
+    "lane": "CPU",
+    "needs": [
+     "W03-STREAM",
+     "W03-INDEX",
+     "W03-START"
+    ],
+    "priority": 107,
+    "effective": 107,
+    "level": 14,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare six full-sequence gradients and ten field digests from the pinned CPU recurrence with sliced captures across rows 32 and 4096. Use four invented heads, detached initial state, interior skips, padded tails and active losses on both sides. Require an effective interior detach with unchanged forward output. Reject head swaps and nonzero padding gradients. Stop on mismatch, ineffective fault, source drift, paired storage above 128 MiB, equivalent evidence or device dependency. No device approval.",
+    "ref": "W03-SEAMS",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "W03-SEAMS"
    },
    {
     "id": "DUE-200",
@@ -10039,6 +10061,39 @@
     "outcome": "Use the last timed update of the same retained prefix. A running maximum can differ."
    },
    {
+    "id": "W03-SEAMS",
+    "title": "Verify Tiny gradients across capture boundaries",
+    "action": "Compare six full-sequence gradients and ten field digests from the pinned CPU recurrence with sliced captures across rows 32 and 4096. Use four invented heads, detached initial state, interior skips, padded tails and active losses on both sides. Require an effective interior detach with unchanged forward output. Reject head swaps and nonzero padding gradients. Stop on mismatch, ineffective fault, source drift, paired storage above 128 MiB, equivalent evidence or device dependency. No device approval.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W03-SEAMS"
+    ],
+    "state": "waiting",
+    "priority": 107,
+    "effective": 107,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W03-STREAM",
+     "W03-INDEX",
+     "W03-START"
+    ],
+    "level": 10,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W03-SEAMS",
+    "deliverables": [
+     "W03-SEAMS"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-MASK-BIND",
     "title": "Authenticate benchmark membership before paired reporting",
     "action": "Bind both masks and ordered source identities before reading synthetic arm outputs. Swap benchmark membership between first-seen cards without changing prediction bytes or totals. Require a changed unguarded reference and rejection before reduction. Preserve valid results, block release and both sparse stops. Stop on mismatch, ineffective injection, missed fault or equivalent evidence. No scoring or grade linkage.",
@@ -10257,7 +10312,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T01:40:58+00:00",
-    "ended_at": "2026-12-20T01:46:12+00:00"
+    "ended_at": "2026-12-20T01:46:12+00:00",
+    "outcome": "All four synthetic paired reports matched independent references. All 28 faulty inputs were rejected. Real scoring and format choice remain on hold."
    },
    {
     "id": "SESSION-GAP-CLOCK",
@@ -10346,9 +10402,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -16582,6 +16638,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-SCORE-REPORT",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T02:44:59+01:00",
+   "gpu_minutes": 0,
+   "name": "Matched reports from scoring files (SESSION-SCORE-REPORT)",
+   "eval": "Two synthetic histories for each Small and Tiny pair under two format policies",
+   "takeaway": "All four paired reports matched the reference calculations. The adapter rejected all 28 corrupted inputs.",
+   "detail": {
+    "verdict": "The synthetic adapter passed. No model was scored or selected.",
+    "notes": [
+     "Each report used six question-time and four answer-boundary observations. Loss, AUC change and calibration matched at both clocks. Paired intervals covered question-time loss only.",
+     "The check rejected changed probabilities, size and clock swaps and changed benchmark masks. All scores and route observations were invented."
+    ]
+   }
+  },
   {
    "id": "SESSION-SHIFT",
    "track": "accuracy",

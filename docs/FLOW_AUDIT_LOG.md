@@ -2116,3 +2116,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (0057ef65, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,087 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified runner, two script pins, two historical source hashes and receipt. All 720 synthetic reads and 700 splits matched. The check detected all 16 faults.
+
+## 2026-12-20 02:43 Brussels — Publish shift evidence and paired report plan (002874-factory-shift-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,087 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Shift evidence (32bfd365) verified.
+
+## 2026-12-20 02:44 Brussels — Matched reports from scoring files (002875-sessionscorereport)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.8 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (32bfd365, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,094 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified runner, 17 source pins and receipt. Four synthetic reports matched and all 28 corrupted inputs were rejected.

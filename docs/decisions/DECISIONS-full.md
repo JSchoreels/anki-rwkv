@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-25 - Verify Tiny gradients across capture boundaries (Agent)
+
+[Matched reports from scoring files](../session-selector/HANDOFF.md#matched-reports-from-scoring-files-session-score-report) passed on synthetic inputs. Assigning the Small gap comparison (SESSION-GAP-CLOCK) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 preserves wide Tiny addresses (W02-ADDRESS) and shared Tiny records (T24-SHARED) as the first two priorities. Add Tiny gradients across capture boundaries (W03-SEAMS, 60 CPU minutes) third. Preserve 2,614 unstarted GPU minutes.
+
+The [four-head collector](../w03-parity/HANDOFF.md#four-head-tiny-collector-w03-stream) used invented output bytes. Check whether it can preserve full-sequence gradients from the pinned CPU recurrence with four distinct synthetic heads, detached initial state, interior skips, padded tails and active losses across rows 32 and 4,096. Compare six gradients and ten field digests against independently sliced captures. Require an interior detach to alter an earlier gradient while preserving forward output. Reject head swaps and nonzero padding gradients.
+
+Stop on mismatch, missed fault, source drift, equivalent evidence, paired captures above 128 MiB or device dependence. Keep the device budget hold and the stopped reverse snapshot test intact. Withdraw if superseded. No queued task is superseded.
+
 ### D-1220-24 - Separate Small gap effects at both clocks (Agent)
 
 [Previous-answer shift storage](../session-selector/HANDOFF.md#previous-answer-shift-storage-session-shift) passed with supplied indices. Assigning matched reports from scoring files (SESSION-SCORE-REPORT) left two independent CPU preparations. The fresh ranking under D-1219-02 puts separate Small gap effects at both clocks (SESSION-GAP-CLOCK, 60 CPU minutes) first because the four-arm comparison covers live loss only. Wide Tiny addresses (W02-ADDRESS) and shared Tiny records (T24-SHARED) follow. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
