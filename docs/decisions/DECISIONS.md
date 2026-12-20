@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Preserve mixed metadata through encoding (D-1220-11)](DECISIONS-full.md#d-1220-11---preserve-mixed-metadata-through-encoding-agent). Check whether exact integer joins survive batch encoding on invented histories.
 - **Agent** - [Report paired recall one history at a time (D-1220-10)](DECISIONS-full.md#d-1220-10---report-paired-recall-one-history-at-a-time-agent). Combine loss, ranking and calibration in a memory-bounded synthetic report.
 - **Agent** - [Account for retained Tiny snapshots (D-1220-09)](DECISIONS-full.md#d-1220-09---account-for-retained-tiny-snapshots-agent). Count retained bases, replacement peaks and replay depth at identical recovery points.
 - **Agent** - [Assess Tiny backward memory layout (D-1220-08)](DECISIONS-full.md#d-1220-08---assess-tiny-backward-memory-layout-agent). Identify extra copies and scratch storage before any separate device proposal.

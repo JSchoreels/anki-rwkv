@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-11 - Preserve mixed metadata through encoding (Agent)
+
+After assigning Tiny backward memory layout (W05-LAYOUT), two CPU preparations remained. The fresh ranking under D-1219-02 keeps Tiny snapshot retention (T24-RETENTION) first, adds mixed metadata through encoding (SESSION-META-PIPE, 60 CPU minutes), then keeps streaming paired recall (SESSION-REPORT-STREAM). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Leave all 2,614 unstarted GPU minutes intact.
+
+The [metadata and identity checks](../session-selector/HANDOFF.md) established separate reader, join and encoding behavior. Connect the synthetic reader and exact integer joins to the batch encoder in isolation. Compare all 68 columns against literal mappings for repeated missing cards, shared keys and IDs above 2^53. Preserve missing flags. Stop on ambiguous lineage, collisions, changed features or production dependencies. No access to real data, scoring or training changes. Historical assignment and clock identity remain open. Withdraw the unstarted check if equivalent evidence emerges.
+
 ### D-1220-10 - Report paired recall one history at a time (Agent)
 
 After assigning stateful factor storage (SESSION-FACTOR-CHAIN), two independent CPU preparations remained. A fresh ranking under D-1219-02 keeps Tiny backward memory layout (W05-LAYOUT) and Tiny snapshot retention (T24-RETENTION) first. Add one independent paired recall report (SESSION-REPORT-STREAM, 60 CPU minutes).

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:25:51+01:00",
- "updated": "2026-12-20 01:25",
- "material": "de5d97140eaeb566",
+ "generated_at": "2026-12-20T01:26:31+01:00",
+ "updated": "2026-12-20 01:26",
+ "material": "6672cb74e8d2ee48",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3221,8 +3221,8 @@
      "SESSION-RANK-STREAM",
      "SESSION-STRATA"
     ],
-    "priority": 98,
-    "effective": 98,
+    "priority": 99,
+    "effective": 99,
     "level": 8,
     "minutes": 60,
     "state": "waiting",
@@ -3637,6 +3637,28 @@
     "started_at": "2026-12-17T17:38:58+00:00",
     "ended_at": "2026-12-17T17:39:23+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SESSION-META-PIPE",
+    "title": "Preserve mixed metadata through feature encoding",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-META-EXACT",
+     "SESSION-META-ADMIT",
+     "SESSION-ID-BATCH"
+    ],
+    "priority": 98,
+    "effective": 98,
+    "level": 10,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Connect the synthetic Parquet reader, exact integer joins and batch encoder. Compare all 68 identity and day features with literal mappings including repeated missing cards and IDs above 2^53. Preserve shared keys and flags. Stop on ambiguous lineage, collisions, changed features or production dependencies. No real data or scoring.",
+    "ref": "SESSION-META-PIPE",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-META-PIPE"
    },
    {
     "id": "W03-ROUTE",
@@ -7655,7 +7677,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T00:16:07+00:00",
-    "ended_at": "2026-12-20T00:21:04+00:00"
+    "ended_at": "2026-12-20T00:21:04+00:00",
+    "outcome": "All 74 synthetic restores matched uninterrupted storage at both widths. No native persistence or device parity claim."
    },
    {
     "id": "SESSION-GRADE",
@@ -8805,8 +8828,8 @@
      "SESSION-REPORT-STREAM"
     ],
     "state": "waiting",
-    "priority": 98,
-    "effective": 98,
+    "priority": 99,
+    "effective": 99,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -9393,6 +9416,41 @@
     "outcome": "Use the last timed update of the same retained prefix. A running maximum can differ."
    },
    {
+    "id": "SESSION-META-PIPE",
+    "title": "Preserve mixed metadata through feature encoding",
+    "action": "Connect the synthetic Parquet reader, exact integer joins and batch encoder. Compare all 68 identity and day features with literal mappings including repeated missing cards and IDs above 2^53. Preserve shared keys and flags. Stop on ambiguous lineage, collisions, changed features or production dependencies. No real data or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-META-PIPE"
+    ],
+    "state": "waiting",
+    "priority": 98,
+    "effective": 98,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-META-EXACT",
+     "SESSION-META-ADMIT",
+     "SESSION-ID-BATCH"
+    ],
+    "level": 10,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-META-PIPE",
+    "deliverables": [
+     "SESSION-META-PIPE"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-SIBLINGS",
     "title": "Resolve competing reviews of sibling cards",
     "action": "Compare shared notes across deck presets, flipped ascending ranks, new cards and interday learning against a hand-derived order and capped counts. Stop if gather order or bury flags remain unknown. No app execution.",
@@ -9515,9 +9573,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -10367,7 +10425,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:28",
+   "elapsed": "5:29",
    "progress": null,
    "eta": "~07:11"
   }
@@ -15751,6 +15809,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-FACTOR-CHAIN",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T01:20:17+01:00",
+   "gpu_minutes": 0,
+   "name": "Stateful factor storage (SESSION-FACTOR-CHAIN)",
+   "eval": "Two invented cards and one shared note",
+   "takeaway": "All 74 synthetic restores matched uninterrupted CPU storage at both widths.",
+   "detail": {
+    "verdict": "Both six and eight bits preserved the stored matrices and left factors.",
+    "notes": [
+     "Each card received 17 updates and their shared note received 34. Four skipped queries left storage unchanged.",
+     "The check covered 37 split points per width. Native storage and device parity remain untested."
+    ]
+   }
+  },
   {
    "id": "SESSION-PRIMARY",
    "track": "accuracy",
