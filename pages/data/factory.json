@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T00:56:39+01:00",
- "updated": "2026-12-20 00:56",
- "material": "7f046f42aa52a2c2",
+ "generated_at": "2026-12-20T01:01:54+01:00",
+ "updated": "2026-12-20 01:01",
+ "material": "04cdbbef14475c69",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1502,13 +1502,13 @@
     "effective": 92,
     "level": 2,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Derive per-pass and weighted combined throughput from invented receipts with unequal durations. Separate queue wait, occupancy and residual time. Reject partial exits, duplicate tickets, nonfinite durations, label denominators and impossible time totals. No timing benchmark.",
     "ref": "SESSION-PASS-COST",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T00:01:14+00:00",
     "milestone": "SESSION-PASS-COST"
    },
    {
@@ -1733,13 +1733,14 @@
     "effective": 89,
     "level": 3,
     "minutes": 40,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Bind synthetic receipts, second-pass digests and masks to six primary and two descriptive arms. Require matched starts and settings by size. Reject duplicated tickets, swaps, wrong pass or stale evidence. Keep unavailable descriptive controls separate. No real inputs or scoring.",
     "ref": "SESSION-PAIR-PINS",
     "path_minutes": 40,
     "assigned_at": "2026-12-19T23:54:18+00:00",
+    "ended_at": "2026-12-19T23:59:12+00:00",
     "milestone": "SESSION-PAIR-PINS"
    },
    {
@@ -2022,6 +2023,27 @@
     "milestone": "W01"
    },
    {
+    "id": "SESSION-RECEIPT-BRIDGE",
+    "title": "Bind comparison roles directly to verified receipts",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-RECEIPT",
+     "SESSION-PAIR-PINS"
+    ],
+    "priority": 93,
+    "effective": 93,
+    "level": 4,
+    "minutes": 50,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Feed the isolated reader synthetic two-pass records. Authenticate original receipt bytes, settings and tickets across the handoff to the comparison binder. Stop on missing independent pins, inconsistent settings or accepted substitution. No real inputs.",
+    "ref": "SESSION-RECEIPT-BRIDGE",
+    "wait_for": "lane",
+    "path_minutes": 50,
+    "milestone": "SESSION-RECEIPT-BRIDGE"
+   },
+   {
     "id": "SESSION-ORDER",
     "title": "Bind paired draws to roster order",
     "lane": "CPU",
@@ -2300,6 +2322,27 @@
     "assigned_at": "2026-12-19T21:13:12+00:00",
     "ended_at": "2026-12-19T21:14:45+00:00",
     "milestone": "SESSION-ISSUER"
+   },
+   {
+    "id": "SESSION-FACTOR-CHAIN",
+    "title": "Verify state storage across a split history",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SLOTS",
+     "SESSION-FACTOR-CODEC"
+    ],
+    "priority": 95,
+    "effective": 95,
+    "level": 5,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Feed stored factors through invented card and shared-note writes, skips and the rank transition. Compare uninterrupted storage with split and restored arithmetic at both widths. Stop at contamination, divergence or device dependence. No trained weights or inference.",
+    "ref": "SESSION-FACTOR-CHAIN",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-FACTOR-CHAIN"
    },
    {
     "id": "SESSION-GRADE",
@@ -2846,6 +2889,28 @@
     "milestone": "SESSION-LINK"
    },
    {
+    "id": "SESSION-PRIMARY",
+    "title": "Reconcile Small recall reports on shared histories",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-REPORT",
+     "SESSION-FACTORIAL",
+     "SESSION-STRATA"
+    ],
+    "priority": 94,
+    "effective": 94,
+    "level": 7,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Use one invented Small stream for the two-arm report and four-cell collector. Require identical histories, primary recall estimates and paired interval ranks. Keep grade denominators and calibration separate. Stop on inconsistent eligibility, clipping or pairing. No grade linkage, verdict or scoring.",
+    "ref": "SESSION-PRIMARY",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-PRIMARY"
+   },
+   {
     "id": "SESSION-META",
     "title": "Trace metadata at the query boundary",
     "lane": "CPU",
@@ -2942,13 +3007,14 @@
     "effective": 90,
     "level": 7,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Map the original event key through filtering, joins and packing using pinned source and documented schemas only. Identify the first missing proof. Stop at circular ordinals, indistinguishable events or unknown lineage. No export access.",
     "ref": "SESSION-CLOCK-EVIDENCE",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-19T23:59:12+00:00",
+    "ended_at": "2026-12-20T00:00:39+00:00",
     "milestone": "SESSION-CLOCK-EVIDENCE"
    },
    {
@@ -4361,13 +4427,14 @@
     "effective": 91,
     "level": 20,
     "minutes": 50,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Consolidate existing build 126 evidence for answers, idle time, undo, reopen and delayed completion. Identify the required interface for each path and whether the same model avoids a third state. Mark unobservable behavior unknown. No new fixtures, app execution or edits.",
     "ref": "DUE-CONTRACT",
-    "wait_for": "lane",
     "path_minutes": 50,
+    "assigned_at": "2026-12-20T00:00:39+00:00",
+    "ended_at": "2026-12-20T00:01:14+00:00",
     "milestone": "DUE-CONTRACT"
    }
   ],
@@ -4376,7 +4443,13 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [],
+  "reviews": [
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SESSION-RECEIPT-BRIDGE",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   }
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -6142,11 +6215,10 @@
     "members": [
      "SESSION-PASS-COST"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 92,
     "effective": 92,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-RECEIPT"
     ],
@@ -6157,7 +6229,8 @@
     "deliverables": [
      "SESSION-PASS-COST"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T00:01:14+00:00"
    },
    {
     "id": "SESSION-INTERVAL",
@@ -6486,10 +6559,10 @@
     "members": [
      "SESSION-PAIR-PINS"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 89,
     "effective": 89,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-RECEIPT",
      "SESSION-MASK"
@@ -6501,8 +6574,10 @@
     "deliverables": [
      "SESSION-PAIR-PINS"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-19T23:54:18+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-19T23:54:18+00:00",
+    "ended_at": "2026-12-19T23:59:12+00:00",
+    "outcome": "Six required roles survived all four combinations of optional controls. All 114 invalid inputs were rejected. Synthetic records only."
    },
    {
     "id": "SESSION-ROSTER",
@@ -6959,6 +7034,40 @@
     "outcome": "All 579 shared probes and 1,200 true updates matched. Real count drift remains unexplained."
    },
    {
+    "id": "SESSION-RECEIPT-BRIDGE",
+    "title": "Bind comparison roles directly to verified receipts",
+    "action": "Feed the isolated reader synthetic two-pass records. Authenticate original receipt bytes, settings and tickets across the handoff to the comparison binder. Stop on missing independent pins, inconsistent settings or accepted substitution. No real inputs.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-RECEIPT-BRIDGE"
+    ],
+    "state": "waiting",
+    "priority": 93,
+    "effective": 93,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-RECEIPT",
+     "SESSION-PAIR-PINS"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-RECEIPT-BRIDGE",
+    "deliverables": [
+     "SESSION-RECEIPT-BRIDGE"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-ORDER",
     "title": "Bind paired draws to roster order",
     "action": "Build an ordinal mapping preserving original IDs under a nonnumeric synthetic roster order. Prove common draws select intended histories across all cells and discrimination. Reject silently sorted, duplicate, missing or extra identities. No actual roster or predictions.",
@@ -7413,6 +7522,40 @@
     "assigned_at": "2026-12-19T21:13:12+00:00",
     "ended_at": "2026-12-19T21:14:45+00:00",
     "outcome": "Bound two independent synthetic exclusion manifests to an ordered subset. Rejected 23 corruptions. No real identities or attestations."
+   },
+   {
+    "id": "SESSION-FACTOR-CHAIN",
+    "title": "Verify state storage across a split history",
+    "action": "Feed stored factors through invented card and shared-note writes, skips and the rank transition. Compare uninterrupted storage with split and restored arithmetic at both widths. Stop at contamination, divergence or device dependence. No trained weights or inference.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-FACTOR-CHAIN"
+    ],
+    "state": "waiting",
+    "priority": 95,
+    "effective": 95,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SLOTS",
+     "SESSION-FACTOR-CODEC"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-FACTOR-CHAIN",
+    "deliverables": [
+     "SESSION-FACTOR-CHAIN"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-GRADE",
@@ -8053,6 +8196,39 @@
     "outcome": "FAILED. The synthetic fixture incorrectly required exact zero before fault and pooling checks. No consistency verdict or retry."
    },
    {
+    "id": "SESSION-PRIMARY",
+    "title": "Reconcile Small recall reports on shared histories",
+    "action": "Use one invented Small stream for the two-arm report and four-cell collector. Require identical histories, primary recall estimates and paired interval ranks. Keep grade denominators and calibration separate. Stop on inconsistent eligibility, clipping or pairing. No grade linkage, verdict or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Small session factorial (SM238)"
+    ],
+    "members": [
+     "SESSION-PRIMARY"
+    ],
+    "state": "waiting",
+    "priority": 94,
+    "effective": 94,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-REPORT",
+     "SESSION-FACTORIAL",
+     "SESSION-STRATA"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-PRIMARY",
+    "deliverables": [
+     "SESSION-PRIMARY"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-META",
     "title": "Trace metadata at the query boundary",
     "action": "Map invented export metadata to entities and review provenance. Exercise deleted cards, missing presets, shared notes, changed suffixes and repeated cards. Distinguish historical inputs from facts available at the boundary. Stop on unexplained drift or future dependence. No real data or scoring.",
@@ -8209,11 +8385,10 @@
     "members": [
      "SESSION-CLOCK-EVIDENCE"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 90,
     "effective": 90,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-TIME-SOURCE",
      "SESSION-TIME-FRAME"
@@ -8225,7 +8400,10 @@
     "deliverables": [
      "SESSION-CLOCK-EVIDENCE"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-19T23:59:12+00:00",
+    "ended_at": "2026-12-20T00:00:39+00:00",
+    "outcome": "The timestamped side recovers a stored ID. No independent match to the original export is established before preprocessing. Hold clock admission."
    },
    {
     "id": "DUE-INVALIDATION",
@@ -9132,11 +9310,10 @@
     "members": [
      "DUE-CONTRACT"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 91,
     "effective": 91,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "DUE-HISTORY",
      "DUE-PUBLISH",
@@ -9150,7 +9327,10 @@
     "deliverables": [
      "DUE-CONTRACT"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T00:00:39+00:00",
+    "ended_at": "2026-12-20T00:01:14+00:00",
+    "outcome": "Reusing the same model avoids a third recurrent state. Five transition requirements documented. Runtime parity remains unverified."
    }
   ],
   "reserve": {
@@ -10017,7 +10197,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "4:59",
+   "elapsed": "5:04",
    "progress": null,
    "eta": "~07:11"
   }
