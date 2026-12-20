@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-18 - Recover Tiny snapshots from shared records (Agent)
+
+After [Tiny recurrence indexing](../w03-parity/HANDOFF.md#tiny-recurrence-indexing-w03-index) passed on CPU, assigning Tiny gradient copies (W05-GRAD-FLOW) left two independent tasks. The fresh ranking under D-1219-02 keeps sparse scheduling coverage (SESSION-COVERAGE) and wide Tiny normalization addresses (W02-ADDRESS) first, then adds shared Tiny records (T24-SHARED, 45 CPU minutes). Four-week GPU use remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+[Forward patches](../live-training/HANDOFF.md#tiny-snapshot-retention-t24-retention) saved space on sparse histories but needed up to seven patch reads. Compare direct manifests of immutable records with full copies and the published forward costs. Count serialized records, manifests, peak replacement bytes and total writes. Require 532 byte-exact restores across 25 sparse and 25 dense states at four and eight retained points. Require zero dependencies on earlier manifests and zero unreachable records after pruning.
+
+Prove each fault changed the live store and reject missing, damaged and exchanged records. Stop on mismatch, ineffective injection, missed fault or equivalent evidence. Park if neither sparse window beats full copies on both retained and replacement bytes. Preserve the failed reverse check. No real data, native change, timing or device use. Withdraw the unstarted check if superseded. No queued task is superseded.
+
 ### D-1220-17 - Check wide Tiny normalization addresses (Agent)
 
 The [newest-first snapshot test](../live-training/HANDOFF.md#newest-first-tiny-snapshots-t24-reverse) stopped on an ineffective deletion. Its injector correction is untested. Preserve the stop and withhold a comparison verdict. After assigning Tiny recurrence indexing (W03-INDEX), two independent CPU preparations remained. The fresh ranking under D-1219-02 keeps Tiny gradient copies (W05-GRAD-FLOW) and sparse scheduling coverage (SESSION-COVERAGE) first, then adds wide Tiny normalization addresses (W02-ADDRESS, 45 CPU minutes). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.

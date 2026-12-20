@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:09:21+01:00",
- "updated": "2026-12-20 02:09",
- "material": "526319e7e117fc1c",
+ "generated_at": "2026-12-20T02:10:00+01:00",
+ "updated": "2026-12-20 02:10",
+ "material": "21f53996cb14b437",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1765,6 +1765,27 @@
     "assigned_at": "2026-12-20T00:52:36+00:00",
     "ended_at": "2026-12-20T00:57:54+00:00",
     "milestone": "T24-REVERSE"
+   },
+   {
+    "id": "T24-SHARED",
+    "title": "Recover Tiny snapshots from shared immutable records",
+    "lane": "CPU",
+    "needs": [
+     "T24-RETENTION",
+     "T24-RESIDENT"
+    ],
+    "priority": 106,
+    "effective": 106,
+    "level": 3,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare direct manifests over immutable records with full copies and published forward-chain costs. Verify 532 restores at four and eight retained points, no prior manifest dependencies or unreachable records, and rejection of missing, damaged or exchanged live records. Stop on mismatch, ineffective injection, missed fault or equivalent evidence. Keep the failed reverse check closed. No native edits or timing.",
+    "ref": "T24-SHARED",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "T24-SHARED"
    },
    {
     "id": "SESSION-PAIR-PINS",
@@ -6837,6 +6858,38 @@
     "outcome": "FAILED. The orphan test removed no dependency. Preserve the stop. No storage comparison verdict or retry."
    },
    {
+    "id": "T24-SHARED",
+    "title": "Recover Tiny snapshots from shared immutable records",
+    "action": "Compare direct manifests over immutable records with full copies and published forward-chain costs. Verify 532 restores at four and eight retained points, no prior manifest dependencies or unreachable records, and rejection of missing, damaged or exchanged live records. Stop on mismatch, ineffective injection, missed fault or equivalent evidence. Keep the failed reverse check closed. No native edits or timing.",
+    "goal": "Size reduction",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Recall-weighted Tiny (SM217)"
+    ],
+    "members": [
+     "T24-SHARED"
+    ],
+    "state": "waiting",
+    "priority": 106,
+    "effective": 106,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "T24-RETENTION",
+     "T24-RESIDENT"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "T24-SHARED",
+    "deliverables": [
+     "T24-SHARED"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-PAIR-PINS",
     "title": "Bind trained endpoints to comparison roles",
     "action": "Bind synthetic receipts, second-pass digests and masks to six primary and two descriptive arms. Require matched starts and settings by size. Reject duplicated tickets, swaps, wrong pass or stale evidence. Keep unavailable descriptive controls separate. No real inputs or scoring.",
@@ -9516,7 +9569,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T00:57:54+00:00",
-    "ended_at": "2026-12-20T01:07:12+00:00"
+    "ended_at": "2026-12-20T01:07:12+00:00",
+    "outcome": "Both CPU address maps matched at four lengths and rejected six source faults. No compilation or device parity claim."
    },
    {
     "id": "W05-GRAD-FLOW",
@@ -9923,9 +9977,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -10775,7 +10829,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "6:11",
+   "elapsed": "6:12",
    "progress": null,
    "eta": "~07:11"
   }
@@ -16159,6 +16213,24 @@
   }
  ],
  "results": [
+  {
+   "id": "W03-INDEX",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T02:03:37+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny recurrence indexing (W03-INDEX)",
+   "eval": "Two synthetic CPU address maps at four sequence lengths",
+   "takeaway": "Both maps matched the reference and rejected all six source faults. Device behavior remains untested.",
+   "detail": {
+    "verdict": "Passed the CPU indexing check.",
+    "notes": [
+     "The generic and four-row paths matched at 31, 32, 33 and 65,516 steps.",
+     "The check covered checkpoint offsets, partial tiles and 16-lane reductions. No compilation or speed measurement."
+    ]
+   }
+  },
   {
    "id": "T24-REVERSE",
    "track": "size",

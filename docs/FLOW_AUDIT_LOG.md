@@ -2018,3 +2018,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (ac793735, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,037 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - The orphan test removed no dependency from its reversed map. No recovery verdict. The original source and failed log remain available.
+
+## 2026-12-20 01:59 Brussels — Publish snapshot stop and indexing preparation (002860-factory-reverse-stop)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,037 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Snapshot stop and indexing preparation (5552b75e) verified.
+
+## 2026-12-20 02:03 Brussels — Tiny recurrence indexing (002861-w03index)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.2 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (5552b75e, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,045 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified runner, source pins, both generated source digests and receipt. Each route rejected three injected faults.
