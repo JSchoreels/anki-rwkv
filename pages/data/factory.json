@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:09:58+01:00",
- "updated": "2026-12-20 08:09",
- "material": "e2e6e6e093b86fbb",
+ "generated_at": "2026-12-20T08:15:31+01:00",
+ "updated": "2026-12-20 08:15",
+ "material": "6791d0bb2af37d97",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -2318,13 +2318,14 @@
     "effective": 179,
     "level": 4,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare uninterrupted updates with inserted queries across all four Small masks, both clocks and idle pools in a single synthetic driver. Reject changes to outputs, keys or stores.",
     "ref": "SMALL-DRIVER",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T07:07:22+00:00",
+    "ended_at": "2026-12-20T07:15:22+00:00",
     "milestone": "SMALL-DRIVER"
    },
    {
@@ -5617,13 +5618,13 @@
     "effective": 180,
     "level": 14,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Deliver a checkable benchmark protocol with proposed eligibility, event provenance, precision, calibration and resampling rules. Name each missing evidence source. No scoring.",
     "ref": "SESSION-PACKET",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T07:15:22+00:00",
     "milestone": "SESSION-PACKET"
    },
    {
@@ -9647,10 +9648,10 @@
     "members": [
      "SMALL-DRIVER"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 179,
     "effective": 179,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-SCOPE",
      "SESSION-PREFIX",
@@ -9663,8 +9664,9 @@
     "deliverables": [
      "SMALL-DRIVER"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T07:07:22+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T07:07:22+00:00",
+    "ended_at": "2026-12-20T07:15:22+00:00"
    },
    {
     "id": "TINY-GAP-MASK",
@@ -14360,11 +14362,10 @@
     "members": [
      "SESSION-PACKET"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 180,
     "effective": 180,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-ADMISSION",
      "SESSION-ROSTER",
@@ -14377,7 +14378,8 @@
     "deliverables": [
      "SESSION-PACKET"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T07:15:22+00:00"
    },
    {
     "id": "SESSION-DISAGREE",
@@ -14903,7 +14905,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15755,7 +15757,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:47",
+   "elapsed": "0:52",
    "progress": null,
    "eta": "~18:36"
   }
