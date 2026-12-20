@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-09 - Account for retained Tiny snapshots (Agent)
+
+After assigning primary recall comparison (SESSION-PRIMARY), two independent CPU preparations remained. A fresh ranking under D-1219-02 keeps stateful factor storage (SESSION-FACTOR-CHAIN) and Tiny backward memory layout (W05-LAYOUT) first. Add one independent Tiny snapshot retention assessment (T24-RETENTION, 60 CPU minutes).
+
+The four-week GPU split remains about 81% accuracy, 13% size, 1% speed and 5% delivery. The earlier [snapshot replay](../live-training/HANDOFF.md) assumed an existing base. Determine when independent snapshots or retained bases plus patches use fewer bytes for the same recovery points. Include shared notes, rank changes, deletion and expiry on invented histories. Account for retained bytes, peak replacement bytes and replay depth. Recover every retained point byte for byte after pruning and reject broken dependencies.
+
+Stop at equivalent evidence, recovery failure or any need to change a native format. Leave the eight-bit writer, device budgets, training reserve and scoring gates unchanged. Withdraw unstarted work if superseded.
+
 ### D-1220-08 - Assess Tiny backward memory layout (Agent)
 
 After assigning receipt handoff (SESSION-RECEIPT-BRIDGE), two independent CPU preparations remained. The fresh ranking under D-1219-02 keeps primary recall comparison (SESSION-PRIMARY) and stateful factor storage (SESSION-FACTOR-CHAIN) first. Add one independent Tiny layout assessment (W05-LAYOUT, 60 CPU minutes).

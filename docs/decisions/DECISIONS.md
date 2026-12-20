@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Account for retained Tiny snapshots (D-1220-09)](DECISIONS-full.md#d-1220-09---account-for-retained-tiny-snapshots-agent). Count retained bases, replacement peaks and replay depth at identical recovery points.
 - **Agent** - [Assess Tiny backward memory layout (D-1220-08)](DECISIONS-full.md#d-1220-08---assess-tiny-backward-memory-layout-agent). Identify extra copies and scratch storage before any separate device proposal.
 - **Agent** - [Connect session evidence across stages (D-1220-07)](DECISIONS-full.md#d-1220-07---connect-session-evidence-across-stages-agent). Bind verified receipts, reconcile recall estimates and compare split state storage on invented inputs.
 - **Agent** - [Trace event keys and define queue requirements (D-1220-06)](DECISIONS-full.md#d-1220-06---trace-event-keys-and-define-queue-requirements-agent). Locate the earliest missing event identity proof and consolidate reviewer and browser requirements.

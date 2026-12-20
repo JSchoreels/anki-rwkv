@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:13:18+01:00",
+ "generated_at": "2026-12-20T01:13:36+01:00",
  "updated": "2026-12-20 01:13",
- "material": "e531bb362092af92",
+ "material": "43b47382f5649924",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1343,6 +1343,27 @@
     ],
     "path_minutes": 30,
     "milestone": "DX03"
+   },
+   {
+    "id": "T24-RETENTION",
+    "title": "Assess retained Tiny snapshot storage",
+    "lane": "CPU",
+    "needs": [
+     "T24-SNAPSHOT-REPLAY",
+     "T24-RESTORE"
+    ],
+    "priority": 97,
+    "effective": 97,
+    "level": 2,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare full snapshots with bases and patches at identical recovery points in invented rolling histories. Measure retained and peak replacement bytes and replay depth. Verify exact recovery after pruning and reject missing or corrupt dependencies. Stop on recovery failure, equivalent evidence or native format change. No device or app edits.",
+    "ref": "T24-RETENTION",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "T24-RETENTION"
    },
    {
     "id": "LIVE-RECEIPT",
@@ -6012,6 +6033,38 @@
     "outcome": "Every 10 answers retained 51.1% of the LogLoss improvement over freezing at opening. Every 25 and 50 retained 43.3% and 32.0%. Median absolute jumps at 82% rose from 3 to 4 to 5 cards per refresh in 25 sampled pools. All comparisons used controls from the same pass."
    },
    {
+    "id": "T24-RETENTION",
+    "title": "Assess retained Tiny snapshot storage",
+    "action": "Compare full snapshots with bases and patches at identical recovery points in invented rolling histories. Measure retained and peak replacement bytes and replay depth. Verify exact recovery after pruning and reject missing or corrupt dependencies. Stop on recovery failure, equivalent evidence or native format change. No device or app edits.",
+    "goal": "Size reduction",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Recall-weighted Tiny (SM217)"
+    ],
+    "members": [
+     "T24-RETENTION"
+    ],
+    "state": "waiting",
+    "priority": 97,
+    "effective": 97,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "T24-SNAPSHOT-REPLAY",
+     "T24-RESTORE"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "T24-RETENTION",
+    "deliverables": [
+     "T24-RETENTION"
+    ],
+    "completed": 0
+   },
+   {
     "id": "LIVE-GRADE-SOURCE",
     "title": "Live grade evidence",
     "action": "Determine which independent records can authenticate a grade total. Test conflicting final rows, wrong precision, checkpoint swaps and replaced sources with invented receipts. No scoring.",
@@ -7085,7 +7138,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T00:05:49+00:00",
-    "ended_at": "2026-12-20T00:10:59+00:00"
+    "ended_at": "2026-12-20T00:10:59+00:00",
+    "outcome": "Six invented endpoints retained exact receipt bytes from the isolated reader. All 48 invalid handoffs were rejected. No real endpoint validation."
    },
    {
     "id": "SESSION-ORDER",
@@ -9397,9 +9451,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -10249,7 +10303,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:15",
+   "elapsed": "5:16",
    "progress": null,
    "eta": "~07:11"
   }
@@ -15633,6 +15687,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-RECEIPT-BRIDGE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T01:10:18+01:00",
+   "gpu_minutes": 0,
+   "name": "Receipt handoff (SESSION-RECEIPT-BRIDGE)",
+   "eval": "Six invented endpoints from the isolated two-pass reader",
+   "takeaway": "All six roles retained the original receipt bytes. The binder rejected 48 invalid handoffs.",
+   "detail": {
+    "verdict": "The synthetic reader and comparison binder agreed.",
+    "notes": [
+     "The check included cross-ticket substitutions and changed serialization.",
+     "No descriptive controls were supplied. No real checkpoint was validated."
+    ]
+   }
+  },
   {
    "id": "SESSION-PASS-COST",
    "track": "accuracy",
