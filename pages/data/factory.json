@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-20T07:23:02+01:00",
- "updated": "2026-12-20 07:23",
- "material": "e4af207249727370",
- "summary": "running 002956, finished 002750",
+ "generated_at": "2026-12-20T07:24:17+01:00",
+ "updated": "2026-12-20 07:24",
+ "material": "8b923f1ed2af5432",
+ "summary": "running 002956",
  "graph": {
   "version": 1,
   "paused": false,
@@ -2316,13 +2316,14 @@
     "effective": 166,
     "level": 4,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check the two missing masks on invented Tiny batch and recurrent encoder inputs. Compare controls, strict reloads and fault cases before recurrence. No training.",
     "ref": "TINY-GAP-MASK",
     "path_minutes": 30,
     "assigned_at": "2026-12-20T06:17:54+00:00",
+    "ended_at": "2026-12-20T06:24:12+00:00",
     "milestone": "TINY-GAP-MASK"
    },
    {
@@ -2336,13 +2337,13 @@
     "effective": 167,
     "level": 4,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Map control lineage and coupled holds to the scheduler using invented packet records. Reject failed controls, duplicate output, shared failure and expiry. No permits.",
     "ref": "TINY-GAP-BIND",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T06:24:12+00:00",
     "milestone": "TINY-GAP-BIND"
    },
    {
@@ -9358,10 +9359,10 @@
     "members": [
      "TINY-GAP-MASK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 166,
     "effective": 166,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TINY-GAP-PLAN"
     ],
@@ -9372,8 +9373,9 @@
     "deliverables": [
      "TINY-GAP-MASK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T06:17:54+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:17:54+00:00",
+    "ended_at": "2026-12-20T06:24:12+00:00"
    },
    {
     "id": "TINY-GAP-BIND",
@@ -9389,11 +9391,10 @@
     "members": [
      "TINY-GAP-BIND"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 167,
     "effective": 167,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "TINY-GAP-PLAN"
     ],
@@ -9404,7 +9405,8 @@
     "deliverables": [
      "TINY-GAP-BIND"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T06:24:12+00:00"
    },
    {
     "id": "TINY-F8-ROUTE",
@@ -14167,7 +14169,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15019,7 +15021,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:00",
+   "elapsed": "0:01",
    "progress": null,
    "eta": "~18:36"
   }
