@@ -274,3 +274,9 @@ Before comparing the reviewer with the deck browser, resolve the [same deck scop
 | Delayed completion | Install scores and targets [together](#atomic-queue-publication-due-publish) for the same scope and generation. Reject late pieces. Preserve an already shown card. | Record request, install and display generations. An ordinary [deferred refresh](#background-refresh-due-async) after answer N may first affect choice N+2. Verify which snapshot each consumer read. |
 
 The synthetic publication test assumed atomic installation. The existing build 126 source traces cannot show runtime callback order, actual cache roles or cross-view parity. Stop at that evidence boundary. No new fixtures, app execution, app change or release recommendation.
+
+## Queue candidate identities (DUE-ROSTER)
+
+Run the [four-card check](../../scripts/check_due_roster.py) once under the detached cpu-heavy lane, one numerical thread, five minutes reserved with a 275-second worker limit. The private runbook `artifacts/factory-page/codex/due-roster/fixtures.py` records the generated ticket and terminal status in `queue.log` and the receipt in `passed.json`. Check the wrapper, two source pins, queue history and release. Stop on pause, discrepancy, missed control, source drift or timeout. No retry.
+
+At a fixed answer and deck after the spacing deadline, bind each fragment to the full candidate set. Compare two invented rosters at a fixed 82% target and at varying card targets. Independently permute four scores, four targets and the four two-card deliveries. Compare all 55,296 completions with full rebuilds. Require 16 missing-fragment holds, 96 rejected offers and one rejected duplicate roster. At 82%, replacing card 42 with card 65 must preserve three eligible cards but change the first choice from 42 to 17. A positional merge would choose 65. This synthetic contract assumes a trusted roster per fragment. No native calls or desktop parity claim.

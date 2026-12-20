@@ -2046,3 +2046,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (cf4bc5bd, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,052 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified runner, both source pins and six cases. All 12 direct controls detected the expected copies.
+
+## 2026-12-20 02:14 Brussels — Publish Tiny gradient trace and sparse coverage plan (002864-factory-gradient-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,052 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Tiny gradient evidence (3fdef3f5) verified.
+
+## 2026-12-20 02:16 Brussels — Sparse scheduling coverage (002865-sessioncoverage)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.4 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (3fdef3f5, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,059 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified runner, 11 pins and receipt. The strict report stopped on both undefined comparisons and the reader rejected 30 injected faults.

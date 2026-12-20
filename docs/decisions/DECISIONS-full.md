@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-20 - Authenticate benchmark membership (Agent)
+
+[Sparse coverage](../session-selector/HANDOFF.md#sparse-scheduling-coverage-session-coverage) checked predictions against a fixed source. After assigning queue candidate identities (DUE-ROSTER), two independent CPU preparations remained. The fresh ranking under D-1219-02 puts benchmark membership (SESSION-MASK-BIND, 45 CPU minutes) ahead of wide Tiny normalization addresses (W02-ADDRESS) and shared Tiny records (T24-SHARED). Four-week GPU use remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+The [ranking reader](../../scripts/session_rank_stream.py) trusts benchmark membership in its supplied manifest. Use an independent source digest from the [join](../../scripts/session_join.py) and bind the roster order, masks, grades, cards, previous occurrences, substitutions and reasons before consuming invented predictions. Exchange benchmark membership between two first-seen cards with the same passing grade and different scores. Retain both packet hashes, counts and reasons. Include separate paired rows with both outcomes.
+
+Require the unguarded reference to change and the guarded path to reject the altered source before reduction. Also reject a matching rewrite of source and packets against original pins. Preserve valid results, release each consumed history and retain both sparse stops. Stop on mismatch, ineffective injection, missed fault, retained prior block or equivalent evidence. No scoring, grade linkage retry, admission or policy change. Withdraw if superseded. No queued task is superseded.
+
 ### D-1220-19 - Bind refreshes to exact candidate IDs (Agent)
 
 [Tiny gradient copies](../w03-parity/HANDOFF.md#tiny-gradient-copies-w05-grad-flow) found no explicit copy at either CPU boundary. After assigning sparse scheduling coverage (SESSION-COVERAGE), two independent CPU preparations remained. The fresh ranking under D-1219-02 puts queue candidate identities (DUE-ROSTER, 45 CPU minutes) ahead of wide Tiny normalization addresses (W02-ADDRESS) and shared Tiny records (T24-SHARED). Four-week GPU use remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.

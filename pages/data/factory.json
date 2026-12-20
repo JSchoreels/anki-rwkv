@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:20:04+01:00",
+ "generated_at": "2026-12-20T02:20:47+01:00",
  "updated": "2026-12-20 02:20",
- "material": "6357f3e8c4c96ec9",
+ "material": "f710436c3dc9fe04",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3705,6 +3705,28 @@
     "started_at": "2026-12-17T17:38:58+00:00",
     "ended_at": "2026-12-17T17:39:23+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SESSION-MASK-BIND",
+    "title": "Authenticate benchmark membership before paired reporting",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-COVERAGE",
+     "SESSION-REPORT-STREAM",
+     "SESSION-FACTORIAL"
+    ],
+    "priority": 104,
+    "effective": 104,
+    "level": 10,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Bind both masks and ordered source identities before reading synthetic arm outputs. Swap benchmark membership between first-seen cards without changing prediction bytes or totals. Require a changed unguarded reference and rejection before reduction. Preserve valid results, block release and both sparse stops. Stop on mismatch, ineffective injection, missed fault or equivalent evidence. No scoring or grade linkage.",
+    "ref": "SESSION-MASK-BIND",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-MASK-BIND"
    },
    {
     "id": "SESSION-META-PIPE",
@@ -9666,7 +9688,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T01:12:56+00:00",
-    "ended_at": "2026-12-20T01:18:27+00:00"
+    "ended_at": "2026-12-20T01:18:27+00:00",
+    "outcome": "Four invented histories gave 16 live and six boundary rows. All 30 faults were rejected. Both undefined comparisons stopped. No model verdict."
    },
    {
     "id": "SESSION-META-EXACT",
@@ -9844,6 +9867,41 @@
     "assigned_at": "2026-12-19T22:58:39+00:00",
     "ended_at": "2026-12-19T22:59:57+00:00",
     "outcome": "Use the last timed update of the same retained prefix. A running maximum can differ."
+   },
+   {
+    "id": "SESSION-MASK-BIND",
+    "title": "Authenticate benchmark membership before paired reporting",
+    "action": "Bind both masks and ordered source identities before reading synthetic arm outputs. Swap benchmark membership between first-seen cards without changing prediction bytes or totals. Require a changed unguarded reference and rejection before reduction. Preserve valid results, block release and both sparse stops. Stop on mismatch, ineffective injection, missed fault or equivalent evidence. No scoring or grade linkage.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-MASK-BIND"
+    ],
+    "state": "waiting",
+    "priority": 104,
+    "effective": 104,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-COVERAGE",
+     "SESSION-REPORT-STREAM",
+     "SESSION-FACTORIAL"
+    ],
+    "level": 10,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-MASK-BIND",
+    "deliverables": [
+     "SESSION-MASK-BIND"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-META-PIPE",
@@ -10042,9 +10100,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -10894,7 +10952,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "6:22",
+   "elapsed": "6:23",
    "progress": null,
    "eta": "~07:11"
   }
@@ -16278,6 +16336,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-COVERAGE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T02:16:57+01:00",
+   "gpu_minutes": 0,
+   "name": "Sparse scheduling coverage (SESSION-COVERAGE)",
+   "eval": "Four invented histories with 16 live and six boundary rows",
+   "takeaway": "The reader rejected all 30 faults. Both comparisons with insufficient evidence stopped.",
+   "detail": {
+    "verdict": "Passed the synthetic coverage check. No model verdict.",
+    "notes": [
+     "One history lacked a boundary observation and two had only one outcome class at that clock.",
+     "Tests included misplaced predictions and swapped exclusion reasons with unchanged totals. Real coverage remains unknown."
+    ]
+   }
+  },
   {
    "id": "W05-GRAD-FLOW",
    "track": "speed",
