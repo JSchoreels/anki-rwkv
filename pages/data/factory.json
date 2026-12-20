@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:54:41+01:00",
- "updated": "2026-12-20 08:54",
- "material": "1ee00e2207a1c446",
+ "generated_at": "2026-12-20T08:56:43+01:00",
+ "updated": "2026-12-20 08:56",
+ "material": "ca5be709e9e71494",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -5614,8 +5614,8 @@
      "W02-ABI",
      "W02-ARITHMETIC"
     ],
-    "priority": 191,
-    "effective": 191,
+    "priority": 192,
+    "effective": 192,
     "level": 14,
     "minutes": 60,
     "state": "waiting",
@@ -5945,8 +5945,8 @@
      "W03-ARITHMETIC",
      "W03-ABI"
     ],
-    "priority": 190,
-    "effective": 190,
+    "priority": 191,
+    "effective": 191,
     "level": 16,
     "minutes": 60,
     "state": "waiting",
@@ -6736,6 +6736,27 @@
     "assigned_at": "2026-12-20T01:18:27+00:00",
     "ended_at": "2026-12-20T01:23:23+00:00",
     "milestone": "DUE-ROSTER"
+   },
+   {
+    "id": "SESSION-MASK-DERIVE",
+    "title": "Masked export provenance",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-MASTER-MASK",
+     "SESSION-EXPORT-BIND"
+    ],
+    "priority": 190,
+    "effective": 190,
+    "level": 21,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether synthetic two-pass receipts bind the source master to masked FP32 and W8 bytes while preserving active codes and scales. Reject hidden session weights, wrong masks, substituted arms or passes and rescaling. No real weights or export.",
+    "ref": "SESSION-MASK-DERIVE",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-MASK-DERIVE"
    },
    {
     "id": "DUE-LIFECYCLE",
@@ -13508,8 +13529,8 @@
      "W02-CODEGEN"
     ],
     "state": "waiting",
-    "priority": 191,
-    "effective": 191,
+    "priority": 192,
+    "effective": 192,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -14203,8 +14224,8 @@
      "W03-CODEGEN"
     ],
     "state": "waiting",
-    "priority": 190,
-    "effective": 190,
+    "priority": 191,
+    "effective": 191,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -15399,7 +15420,40 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T07:50:05+00:00",
-    "ended_at": "2026-12-20T07:54:30+00:00"
+    "ended_at": "2026-12-20T07:54:30+00:00",
+    "outcome": "Both completed passes had 128 nonzero preset weights and all six disabled session columns were zero. Block unmasked export and require verified mask preservation."
+   },
+   {
+    "id": "SESSION-MASK-DERIVE",
+    "title": "Masked export provenance",
+    "action": "Determine whether synthetic two-pass receipts bind the source master to masked FP32 and W8 bytes while preserving active codes and scales. Reject hidden session weights, wrong masks, substituted arms or passes and rescaling. No real weights or export.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Small session factorial (SM238)"
+    ],
+    "members": [
+     "SESSION-MASK-DERIVE"
+    ],
+    "state": "waiting",
+    "priority": 190,
+    "effective": 190,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-MASTER-MASK",
+     "SESSION-EXPORT-BIND"
+    ],
+    "level": 21,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-MASK-DERIVE",
+    "deliverables": [
+     "SESSION-MASK-DERIVE"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -15413,7 +15467,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16265,7 +16319,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:32",
+   "elapsed": "1:34",
    "progress": null,
    "eta": "~18:36"
   }
@@ -21719,6 +21773,23 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-MASTER-MASK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T08:53:22+01:00",
+   "gpu_minutes": 0,
+   "name": "Small control projection weights (SESSION-MASTER-MASK)",
+   "eval": "Two completed Small control passes, 420 tensors each",
+   "takeaway": "Both completed passes had 128 nonzero preset weights. All six disabled session columns were zero.",
+   "detail": {
+    "verdict": "Block unmasked export. Verify that masking preserves active weights and quantization scales before any export.",
+    "notes": [
+     "No real predictions or additional GPU work."
     ]
    }
   },

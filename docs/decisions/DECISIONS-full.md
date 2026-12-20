@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-76 - Preserve the preset mask in export checks (Agent)
+
+The [Small control inspection](../session-selector/HANDOFF.md#small-control-projection-weights-session-master-mask) found 128 nonzero preset weights in both passes. The six disabled session columns were zero. Block direct unmasked export. The [existing binder](../../scripts/check_session_export_bind.py) requires all disabled source weights to be zero and cannot verify this transformation. Keep that guard intact.
+
+Continue [cross-export card mapping](../session-selector/HANDOFF.md#cross-export-card-mapping-session-card-map) under D-1220-75 on the single fixed training partition. One single-thread CPU ticket, five reserved minutes, cap 275 seconds. Preserve failures, stop before admission on ambiguity or discrepancy, no retry. No scoring.
+
+Next prepare Masked export provenance (SESSION-MASK-DERIVE), 60 CPU minutes. On synthetic full-size Small tensors and two-pass receipts, bind the arm and original master to independently reconstructed FP32 and W8 bytes. Require zero disabled session weights at source. Clear only the preset column in FP32 and clear the corresponding W8 codes after quantization. Preserve scales and all active bytes. Include a preset that determines the row scale. Reject pre-quantization rescaling, missing masks, changed active bytes, hidden session weights and substituted passes or arms. One detached single-thread CPU check capped at 275 seconds within five reserved minutes. Stop on pause, missing evidence, drift, discrepancy, missed fault, timeout or device use. No retry, real weights, inference or export.
+
+The fresh D-1219-02 review found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery. Keep Tiny recurrence (W03-CODEGEN) and normalization (W02-CODEGEN) offline. Small gap (SM238-GAP) remains next on GPU. Four permits cover 1,940 minutes, 174 below warning. Its assignment would leave 1,266 minutes, 174 below the floor. Keep the shortage open pending independent eligibility, tested enforcement, feasible evaluation and budget. Preserve grade stops and the December 28 exploration review.
+
 ### D-1220-75 - Check card identity across exports (Agent)
 
 The [benchmark event crosswalk](../session-selector/HANDOFF.md#benchmark-event-crosswalk-session-crosswalk) matched ten invented events across both clocks with a supplied card map. The fresh D-1219-02 review found no superseded job. Four weeks through December 20 covered 1,721,433 completed GPU seconds. Shares were 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.

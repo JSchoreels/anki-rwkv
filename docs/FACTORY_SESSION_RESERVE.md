@@ -87,10 +87,12 @@ The [shared Tiny control reader](session-selector/HANDOFF.md#shared-tiny-control
 
 The [benchmark event crosswalk](session-selector/HANDOFF.md#benchmark-event-crosswalk-session-crosswalk) verified ten invented events across both clocks and rejected ten faults. It required a supplied card map.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-75---check-card-identity-across-exports-agent) cost zero GPU minutes.
+The [Small control inspection](session-selector/HANDOFF.md#small-control-projection-weights-session-master-mask) found 128 nonzero preset weights in both completed passes. The six disabled session columns stayed zero. Unmasked export is blocked.
 
-1. Small control projection weights (SESSION-MASTER-MASK) checks disabled columns across both completed passes.
-2. Cross-export card mapping (SESSION-CARD-MAP) compares unique card signatures to the index mapping on one retained public training partition.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-76---preserve-the-preset-mask-in-export-checks-agent) cost zero GPU minutes.
+
+1. Cross-export card mapping (SESSION-CARD-MAP) compares unique card signatures to the index mapping on one retained public training partition.
+2. Masked export provenance (SESSION-MASK-DERIVE) checks whether clearing the preset preserves all active FP32 and W8 bytes and scales on synthetic Small tensors.
 3. Tiny recurrence instruction order (W03-CODEGEN) checks arithmetic dependencies from offline compiler output.
 4. Tiny normalization instruction order (W02-CODEGEN) compares the native and candidate 64-channel gradients offline.
 

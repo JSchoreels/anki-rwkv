@@ -2901,3 +2901,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (both branches current, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified wrapper, 23 source pins and six receipt counts. Ten injected faults rejected.
+
+## 2026-12-20 08:47 Brussels — Small control inspection administration (002986-factory-master-mask)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (origin/main includes c1c79e70, preceding scan found zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Both claims cleared. Synthetic benchmark crosswalk and completed Small control inspection protocol published.
+
+## 2026-12-20 08:53 Brussels — Small control projection weights (002987-sessionmastermask)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.8 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,517 ignored files, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified committed runbook, wrapper, checker and receipt e4ef1f96. Both passes require explicit preset masking.
