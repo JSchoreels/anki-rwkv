@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T07:05:25+01:00",
- "updated": "2026-12-20 07:05",
- "material": "8146498bc1ab5aee",
+ "generated_at": "2026-12-20T07:08:47+01:00",
+ "updated": "2026-12-20 07:08",
+ "material": "2a3f8ba4f56549ea",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4864,13 +4864,13 @@
     "effective": 161,
     "level": 13,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Trace 32 residue chains and tree reduction. Construct cancellation examples distinguishing operation order and early rounding. No kernel compilation or parity claim.",
     "ref": "W02-ARITHMETIC",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T06:08:45+00:00",
     "milestone": "W02-ARITHMETIC"
    },
    {
@@ -6163,13 +6163,14 @@
     "effective": 160,
     "level": 23,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine when count or first-choice claims must be withheld after a failed or ignored shown-card reservation. Trace pinned callers and compare generation, display and queue identities on synthetic transitions.",
     "ref": "DUE-PIN-RECOVERY",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T06:03:33+00:00",
+    "ended_at": "2026-12-20T06:08:45+00:00",
     "milestone": "DUE-PIN-RECOVERY"
    }
   ],
@@ -11709,11 +11710,10 @@
     "members": [
      "W02-ARITHMETIC"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 161,
     "effective": 161,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W02-ABI",
      "W02-ROUTE",
@@ -11726,7 +11726,8 @@
     "deliverables": [
      "W02-ARITHMETIC"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T06:08:45+00:00"
    },
    {
     "id": "SESSION-COVERAGE",
@@ -13262,10 +13263,10 @@
     "members": [
      "DUE-PIN-RECOVERY"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 160,
     "effective": 160,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "DUE-LIFECYCLE",
      "DUE-PIN",
@@ -13278,8 +13279,9 @@
     "deliverables": [
      "DUE-PIN-RECOVERY"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T06:03:33+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:03:33+00:00",
+    "ended_at": "2026-12-20T06:08:45+00:00"
    },
    {
     "id": "SESSION-TINY-PORT",
@@ -13840,9 +13842,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -14692,7 +14694,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "11:07",
+   "elapsed": "11:11",
    "progress": null,
    "eta": "~07:11"
   }
