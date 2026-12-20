@@ -164,3 +164,47 @@ and check the following SHA256 pins. Source digests use LF endings.
 Reserve five minutes, one CPU thread and a 275-second worker limit. Verify
 the adjacent `queue.log`, `passed.json` or STOP, terminal exit and release.
 Preserve discrepancies and stop without retry.
+
+## Synthetic checkpoint structure result
+
+Tiny lapse checkpoint structure (003013-sm240schema) finished at 19:27
+Brussels on December 20 with exit 0 in 5.2 seconds. Receipt SHA256
+`67fa58a8842baaaa75bf2cc068cf3fa169dd9fd67232adf57333a3e32f01373a`.
+All four invented states matched the original inventory after reversing
+the projection expansion in metadata. Each expanded state had 210 tensors
+and 186,721 elements. The expanded fingerprint was
+`e15b02a0f0c367e5020d1ceaccebc765880205d92f47db46c9f359341ff5bf79`.
+The checker rejected all nine injected faults. Exchanging two bias vectors
+of the same shape preserved the fingerprint despite different contents.
+Require independent file hashes, structure and arm identity before any
+readout. No real weights were inspected. Do not repeat this test.
+
+## Tiny lapse loss and calibration arithmetic (SM240-LOSS)
+
+Use the [arithmetic check](../../scripts/check_sm240_loss.py) on invented
+CPU logits only under the same procedure. Extract only the pinned loss and
+summary functions. No packet execution, model loading, training, scoring
+of real inputs or device use. Preserve all original decision thresholds.
+
+Use 240 observations covering all four grades, nine interior calibration
+boundaries and both probability clamps. Compare FP32 costs with an
+independent log-space reference on the same input values. Check binary
+loss at the observed probability separately from probability rounding.
+Require finite values, absolute discrepancies at most 4e-7 for recall,
+2e-6 for binary loss at the observed probability and 5e-6 for both grade
+costs. Verify four summaries including empty and no-recall cases to 1e-10.
+Report bin shifts and binary cost differences relative to the higher
+precision reference. Test whether clipping removes an apparent improvement
+on a pair of extreme logits. Compare opposite outcomes close to 0.5 with
+a fixed calibration reference of 0.01. These are isolated components of
+the decision rule. No study verdict follows.
+
+Use `artifacts/factory-page/codex/sm240-loss/fixtures.py` (SHA256
+`143a82c7fc5b3264f80e318b9297e7e15219b5c5dfbb9d47bedba2edce582500`),
+LF-normalized checker SHA256
+`2cc75cb55ae9dadc64d9ef132b5aa22d8c89f41a1f510d8d28958aef8647dfc5`
+and original `scripts/sm240_tiny.py` bytes SHA256
+`455682c0346dc55389f63a21b5bf8aac2e2d6578bc5a6ad3b382439a54890181`.
+Reserve five minutes, one CPU thread and a 275-second worker limit.
+Verify terminal exit and release, adjacent `queue.log` and `passed.json`
+or STOP. Preserve discrepancies and stop without retry.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T19:29:55+01:00",
- "updated": "2026-12-20 19:29",
- "material": "34925446764efb08",
+ "generated_at": "2026-12-20T19:30:13+01:00",
+ "updated": "2026-12-20 19:30",
+ "material": "8bea0811a46aa2c6",
  "summary": "running 003002",
  "graph": {
   "version": 1,
@@ -16095,7 +16095,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T18:23:39+00:00",
-    "ended_at": "2026-12-20T18:28:26+00:00"
+    "ended_at": "2026-12-20T18:28:26+00:00",
+    "outcome": "Four synthetic Tiny states matched the 210-tensor inventory. Rejected nine faults. Equal-shaped exchanges preserved the structure, so separate file authentication remains necessary."
    },
    {
     "id": "SESSION-EXPORT-BIND",
@@ -21422,7 +21423,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Tiny lapse memory (SM240)",
-   "why": "After the session studies, compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Use earlier answers only on matched filtered public inputs. Synthetic receipt and arm checks passed. The synthetic event check passed with a limit on verifying slice membership. Check state structure and loss arithmetic on invented inputs. Run one 65-minute screen with a 120-minute hard limit. Verify real checkpoint hashes and arm assignments before interpreting results. Tiny only.",
+   "why": "After the session studies, compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Use earlier answers only on matched filtered public inputs. Synthetic checks passed for receipts, arm assignment and structure. Counts cannot verify timing membership. Check loss arithmetic on invented inputs. Run one 65-minute screen with a 120-minute hard limit. Verify real checkpoint hashes and arm assignments before interpreting results. Tiny only.",
    "since": "12-20T11:53"
   },
   {
@@ -23121,6 +23122,23 @@
     "verdict": "Require a separate check for both controls at admission and dispatch.",
     "notes": [
      "No permits were created."
+    ]
+   }
+  },
+  {
+   "id": "SM240-SCHEMA",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T19:27:25+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny lapse checkpoint structure (SM240-SCHEMA)",
+   "eval": "Four invented states with 210 tensors and 186,721 elements each",
+   "takeaway": "All four matched the expected structure and nine faults were rejected. Swapping equal-shaped tensors preserved the fingerprint.",
+   "detail": {
+    "verdict": "Require independent file hashes and arm checks before the paired readout.",
+    "notes": [
+     "The check used invented arrays and a storage-free template. No real weights or predictions were inspected."
     ]
    }
   },
