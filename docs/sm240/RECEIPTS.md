@@ -208,3 +208,29 @@ and original `scripts/sm240_tiny.py` bytes SHA256
 Reserve five minutes, one CPU thread and a 275-second worker limit.
 Verify terminal exit and release, adjacent `queue.log` and `passed.json`
 or STOP. Preserve discrepancies and stop without retry.
+
+## Synthetic arithmetic result
+
+Tiny loss arithmetic (003015-sm240loss) finished at 19:32 Brussels on
+December 20 with exit 0 in 2.0 seconds. Receipt SHA256
+`e4adac443d839bc2e13ef7da1b6761cfc1873c240ec922a89cc9462d7e310bc7`.
+The four summaries matched the independent calculation using the observed
+probabilities. The cost and probability checks passed on 240 invented
+observations covering four grades, nine bin boundaries and both clamps.
+
+- The maximum absolute probability difference from the higher-precision
+  reference was 7.65e-8. Recomputing probabilities at higher precision
+  changed individual binary costs by up to 0.00135749. The separate binary
+  cost check at the same observed probability stayed within 2e-6.
+- Rounding changed 44 bin assignments in this boundary-focused fixture.
+  Two opposite outcomes near 0.5 fell into one bin in FP32, giving zero
+  calibration error. They fell into adjacent bins in the higher-precision
+  calculation, giving 0.49999999. That changed which side of the illustrative
+  0.01 reference they fell on.
+- For a separate pair of extreme logits with grade 2, the relative binary
+  cost difference was −6.7108% without clipping and zero after clipping.
+
+Keep the registered arithmetic and decision thresholds. These constructed
+examples cannot estimate the frequency of such changes in actual predictions
+or establish a follow-up decision. No model or real data was used. Do not
+repeat the synthetic check.

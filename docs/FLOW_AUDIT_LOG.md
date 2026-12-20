@@ -3090,3 +3090,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (30325eb1, 401,602 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
 - Single detached CPU ticket released its claim. Wrapper and three source pins matched. All four synthetic arms passed. Nine faults were rejected. Structure alone cannot detect equal-shaped exchanges.
+
+## 2026-12-20 19:29 Brussels — Tiny schema records (003014-factory-lapse-schema)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (5b27f59b, preceding scan 401,602 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative Git and ledger claims released without a worker command.
+
+## 2026-12-20 19:32 Brussels — Tiny lapse loss arithmetic (003015-sm240loss)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (2.0 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (5b27f59b, 401,608 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
+- Single detached CPU ticket released its claim. Three pins matched. Rounding changed 44 bin assignments across 240 synthetic observations and one illustrative calibration comparison. No real model verdict.
