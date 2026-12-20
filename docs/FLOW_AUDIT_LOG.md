@@ -2438,3 +2438,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (fa93094a, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,252 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified wrapper, two scripts, historical scorer source, ten markers, two synthetic requests, 12 ordered pairs and 62 rejected faults. No scorer invocation.
+
+## 2026-12-20 05:07 Brussels — Publish scorer request and admission reviews (002920-factory-request-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,252 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Scorer request and admission reviews (d5c58b9e) verified.
+
+## 2026-12-20 05:15 Brussels — Mask-safe compressed projection (002921-sessionw8mask)
+- verdict: handoff violation corrected with this entry
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.6 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: VIOLATION (d5c58b9e omitted the ticket and explicit log and output paths, added to the [track handoff](session-selector/HANDOFF.md#mask-safe-compressed-projection-session-w8-mask)) · 6 pushed: ok (main matches origin/main, 401,262 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified wrapper, two script pins and historical writer. Six synthetic arms, 30 rows, 12 pre-mask scale changes and six active row changes. Native parity untested.

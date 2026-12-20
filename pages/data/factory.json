@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T05:13:42+01:00",
- "updated": "2026-12-20 05:13",
- "material": "4b3b7a1322fb0b5a",
+ "generated_at": "2026-12-20T05:21:22+01:00",
+ "updated": "2026-12-20 05:21",
+ "material": "f7d27e7c23250980",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3471,13 +3471,14 @@
     "effective": 132,
     "level": 8,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Identify the minimum coherent source set per arm for loading, labels, loss and low-rank state. Reject mixed imports. Read historical code only.",
     "ref": "SESSION-REVISION",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T04:18:00+00:00",
+    "ended_at": "2026-12-20T04:18:51+00:00",
     "milestone": "SESSION-REVISION"
    },
    {
@@ -3492,13 +3493,13 @@
     "effective": 133,
     "level": 8,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Capture synthetic logits, labels, masks and original costs together at the historical loss expressions. Verify packed ordering, unequal histories, clipping and subnormals independently. Preserve the earlier stop. No rerun or model execution.",
     "ref": "SESSION-GRADE-CAPTURE",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T04:18:51+00:00",
     "milestone": "SESSION-GRADE-CAPTURE"
    },
    {
@@ -3846,6 +3847,27 @@
     "assigned_at": "2026-12-20T02:46:03+00:00",
     "ended_at": "2026-12-20T02:51:18+00:00",
     "milestone": "SESSION-SHIFT-RESTORE"
+   },
+   {
+    "id": "SESSION-EQUALIZE",
+    "title": "Benchmark membership reconstruction",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SELECTOR",
+     "SESSION-ONE-SOURCE"
+    ],
+    "priority": 135,
+    "effective": 135,
+    "level": 9,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine which original review identities survive feature filtering and the five temporal test folds. Compare an invented mapping with independent fold boundaries. Stop on lost identity or ambiguous configuration. No real data or cache writes.",
+    "ref": "SESSION-EQUALIZE",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-EQUALIZE"
    },
    {
     "id": "W03-HARNESS",
@@ -4932,13 +4954,14 @@
     "effective": 131,
     "level": 14,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine if post-quantization masking preserves every active coefficient and scale for six arm definitions. Compare against clearing weights first with invented rows only. Stop on source drift, missed controls or real inputs. No export.",
     "ref": "SESSION-W8-MASK",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T04:11:49+00:00",
+    "ended_at": "2026-12-20T04:18:00+00:00",
     "milestone": "SESSION-W8-MASK"
    },
    {
@@ -4983,6 +5006,28 @@
     "assigned_at": "2026-12-19T23:02:54+00:00",
     "ended_at": "2026-12-19T23:04:00+00:00",
     "milestone": "STATE-REOPEN"
+   },
+   {
+    "id": "SESSION-MASK-INVARIANT",
+    "title": "Masked projection through training",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-W8-MASK",
+     "SESSION-MUON-MAP",
+     "SESSION-MUON-RATE"
+    ],
+    "priority": 136,
+    "effective": 136,
+    "level": 15,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether inactive projection columns stay zero across both passes by tracing initialization, gradients, optimizer grouping, matrix mixing, decay and continuation. Identify missing premises separately for inherited and padded columns. Source only.",
+    "ref": "SESSION-MASK-INVARIANT",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "SESSION-MASK-INVARIANT"
    },
    {
     "id": "DUE-ASYNC",
@@ -10278,11 +10323,10 @@
     "members": [
      "SESSION-REVISION"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 132,
     "effective": 132,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-CODEC",
      "SESSION-GRADE-SOURCE"
@@ -10294,7 +10338,10 @@
     "deliverables": [
      "SESSION-REVISION"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:18:00+00:00",
+    "ended_at": "2026-12-20T04:18:51+00:00",
+    "outcome": "Keep both source trees isolated. All six arms require 98 columns and explicit masks. A mixed wrapper can silently use eight bits for a six-bit request."
    },
    {
     "id": "SESSION-GRADE-CAPTURE",
@@ -10312,11 +10359,10 @@
     "members": [
      "SESSION-GRADE-CAPTURE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 133,
     "effective": 133,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-GRADE-SOURCE",
      "SESSION-REPORT"
@@ -10328,7 +10374,8 @@
     "deliverables": [
      "SESSION-GRADE-CAPTURE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T04:18:51+00:00"
    },
    {
     "id": "SESSION-META-PREFIX",
@@ -11042,6 +11089,40 @@
     "assigned_at": "2026-12-20T02:46:03+00:00",
     "ended_at": "2026-12-20T02:51:18+00:00",
     "outcome": "Across 12 synthetic cuts, 2,100 owner checks, 1,680 mixer reads and 1,260 layer updates matched uninterrupted processing. All 60 faults were caught. No native persistence claim."
+   },
+   {
+    "id": "SESSION-EQUALIZE",
+    "title": "Benchmark membership reconstruction",
+    "action": "Determine which original review identities survive feature filtering and the five temporal test folds. Compare an invented mapping with independent fold boundaries. Stop on lost identity or ambiguous configuration. No real data or cache writes.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-EQUALIZE"
+    ],
+    "state": "waiting",
+    "priority": 135,
+    "effective": 135,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SELECTOR",
+     "SESSION-ONE-SOURCE"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-EQUALIZE",
+    "deliverables": [
+     "SESSION-EQUALIZE"
+    ],
+    "completed": 0
    },
    {
     "id": "DUE-PULLS",
@@ -12095,10 +12176,10 @@
     "members": [
      "SESSION-W8-MASK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 131,
     "effective": 131,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-NATIVE-MASK",
      "SESSION-MASK"
@@ -12110,8 +12191,45 @@
     "deliverables": [
      "SESSION-W8-MASK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T04:11:49+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:11:49+00:00",
+    "ended_at": "2026-12-20T04:18:00+00:00",
+    "outcome": "Post-quantization masking preserved active bytes on 30 synthetic rows. Masking first changed 12 scales and six active rows. Native parity untested."
+   },
+   {
+    "id": "SESSION-MASK-INVARIANT",
+    "title": "Masked projection through training",
+    "action": "Determine whether inactive projection columns stay zero across both passes by tracing initialization, gradients, optimizer grouping, matrix mixing, decay and continuation. Identify missing premises separately for inherited and padded columns. Source only.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-MASK-INVARIANT"
+    ],
+    "state": "waiting",
+    "priority": 136,
+    "effective": 136,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-W8-MASK",
+     "SESSION-MUON-MAP",
+     "SESSION-MUON-RATE"
+    ],
+    "level": 15,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-MASK-INVARIANT",
+    "deliverables": [
+     "SESSION-MASK-INVARIANT"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -12978,7 +13096,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "9:16",
+   "elapsed": "9:23",
    "progress": null,
    "eta": "~07:11"
   }
@@ -18362,6 +18480,40 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-REVISION",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:18:56+01:00",
+   "gpu_minutes": 0,
+   "name": "Training and scoring revision compatibility (SESSION-REVISION)",
+   "eval": "Historical loader, loss and low-rank source comparison",
+   "takeaway": "All six arms require 98 inputs and explicit masks. A mixed wrapper could silently turn a six-bit request into eight-bit arithmetic.",
+   "detail": {
+    "verdict": "Keep training and scoring imports separate. No runtime or numerical parity claim.",
+    "notes": [
+     "Do not allow a second label store or optional write-back hooks."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-W8-MASK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:15:26+01:00",
+   "gpu_minutes": 0,
+   "name": "Mask-safe compressed projection (SESSION-W8-MASK)",
+   "eval": "Invented 98-column inputs across six arm definitions",
+   "takeaway": "Clearing integer codes after quantization preserved active coefficients on 30 synthetic rows. Clearing weights first changed 12 scales and six active rows.",
+   "detail": {
+    "verdict": "Six mask definitions and an FP32 control passed. Native parity remains untested.",
+    "notes": [
+     "The control includes ties, a unique masked maximum, an empty row and rounding cases."
+    ]
+   }
+  },
   {
    "id": "T24-BREAKEVEN",
    "track": "size",

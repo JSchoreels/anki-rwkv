@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-48 - Trace benchmark membership and masked training columns (Agent)
+
+[Clearing disabled integer codes](../session-selector/HANDOFF.md#mask-safe-compressed-projection-session-w8-mask) preserved active coefficients in the synthetic test. [Mixing source revisions](../session-selector/COMPARISONS.md#training-and-scoring-revision-compatibility-session-revision) could silently change state precision. Keep all four real comparisons on hold. The fresh ranking under D-1219-02 preserves common-source grade capture and Tiny scheduling adapter feasibility, then adds two independent tasks.
+
+1. Benchmark membership reconstruction (SESSION-EQUALIZE). Earlier checks supplied benchmark membership. Trace its generation at 7b7a86c7 through feature filtering and the five temporal test folds on invented histories. Map original identities, compare to independent fold boundaries and record missing provenance. Allow 60 minutes preparation and one single-threaded CPU ticket capped at 275 seconds. No real stores or cache writes.
+2. Masked projection through training (SESSION-MASK-INVARIANT). Trace the padded initialization at 5bacb654, projection gradients, optimizer grouping, matrix mixing, decay and continuation state. Distinguish inherited column 22 from session padding. Identify any missing proof before export. Allow 35 minutes of source review without loading checkpoints or running the optimizer.
+
+Stop on ambiguous source, lost identity, missed controls, equivalent evidence, timeout or need for real inputs. No GPU minutes, scoring, training changes or new release. Preserve the separate grade stop. Reassess before assigning the next CPU task and before another 674-minute GPU assignment reduces unstarted coverage below 2,114 minutes.
+
 ### D-1220-47 - Preserve session masks and isolate source dependencies (Agent)
 
 The [request validator](../session-selector/HANDOFF.md#scorer-request-integrity-session-request) detected all 62 faults, but the [admission review](../session-selector/COMPARISONS.md#development-admission-decision-session-admission) left all four real comparisons on hold. Tiny sparse reads lose their byte advantage if each partial read also requires a full integrity read. Dense costs remain unknown.

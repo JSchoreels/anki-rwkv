@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Trace benchmark membership and masked training columns (D-1220-48)](DECISIONS-full.md#d-1220-48---trace-benchmark-membership-and-masked-training-columns-agent). Keep the existing grade and Tiny preparation first. No real scoring or training change.
 - **Agent** - [Preserve session masks and isolate source dependencies (D-1220-47)](DECISIONS-full.md#d-1220-47---preserve-session-masks-and-isolate-source-dependencies-agent). Check compressed projection on invented matrices first. Keep real comparisons on hold.
 - **Agent** - [Verify scoring requests and evidence requirements (D-1220-46)](DECISIONS-full.md#d-1220-46---verify-scoring-requests-and-evidence-requirements-agent). Test a strict request validator on invented inputs. Preserve scoring holds.
 - **Agent** - [Trace clock inputs and native state formats (D-1220-45)](DECISIONS-full.md#d-1220-45---trace-clock-inputs-and-native-state-formats-agent). Check whether one export could supply all timing fields and which precision paths match native state. Calibration still needs explicit limits.
