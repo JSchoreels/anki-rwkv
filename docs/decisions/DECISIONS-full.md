@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-56 - Verify exported weights before native comparisons (Agent)
+
+[History sensitivity](../session-selector/HANDOFF.md#history-level-sensitivity-of-the-scheduling-verdict-session-influence) passed on invented summaries. The [native weight reader](../session-selector/COMPARISONS.md#native-projection-weight-compatibility-session-w8-load) accepts duplicate names. The [replay review](../session-selector/COMPARISONS.md#session-history-after-replay-session-replay-history) and [state review](../session-selector/COMPARISONS.md#native-low-rank-state-compatibility-session-factor-parity) identified separate limits on native comparisons. Fresh ranking under D-1219-02 keeps scheduling first under D-1217-11 and adds independent Tiny storage work. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve grade stops and device budgets.
+
+1. Strict export validator (SESSION-WEIGHT-GUARD), 60 CPU minutes. Check invented FP32 and per-row int8 bytes against an independent inventory, shapes and registered mask. Reject duplicate or malformed tensors, nonfinite values, invalid scales and nonzero disabled columns. Separate column 22 from session inputs. Allow one single-threaded check capped at 275 seconds within five reserved minutes. Stop on schema ambiguity, missed fault or rejection of valid evidence. No retry.
+2. Non-session clocks across engines (SESSION-NATIVE-CLOCK), 30 CPU minutes. Compare the historical prospective builder with build 126 on elapsed days, cumulative seconds, day offset and daily counters using a subsecond boundary and rollover. Identify required origins. Stop at an unresolvable clock origin. Source only.
+3. Native entity identity (SESSION-NATIVE-ID), 30 CPU minutes. Trace allocation order, missing note, deck and preset keys, previews and stored random state in both engines. Stop if seed, mapping or order cannot be established. Source only.
+4. Tiny storage crossover (T24-STORAGE-CROSSOVER), 30 CPU minutes. Compare full, indexed and shared snapshots given recovery counts, repeated snapshots, variable record sizes and object overhead. Reconcile with published aggregate examples. Stop on missing counts or disagreement. No migration or timing.
+
+Stop each on duplicate evidence, source drift, timeout or need for real inputs. No model reads, scoring, native execution or release. Reassess upon the next CPU assignment and before another 674-minute GPU assignment reduces unstarted coverage from 2,614 to 1,940 minutes.
+
 ### D-1220-55 - Review native state trajectories (Agent)
 
 [Next-card evidence](../session-selector/HANDOFF.md#evidence-for-the-next-card-choice-session-choice-support) allowed both directions in the invented comparison. Fresh ranking under D-1219-02 preserves history-level sensitivity, native projection compatibility and session history after replay in that order. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Scheduling remains the priority under D-1217-11. No change to device budgets or grade stops.

@@ -2550,3 +2550,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (0e03899b, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,315 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified wrapper, two pins, six invented paired choices, three abstentions, 64 patterns of 64 assignments and eleven rejected faults. No policy verdict.
+
+## 2026-12-20 06:04 Brussels — Publish next-card evidence (002936-factory-choice-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,315 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Next-card evidence and history sensitivity (413b0d7b) verified.
+
+## 2026-12-20 06:08 Brussels — History-level sensitivity of the scheduling verdict (002937-sessioninfluence)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.8 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (413b0d7b, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,322 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified wrapper, two pins, six invented histories, four defined AUCs, reversal distances 1/3/1, 81 patterns and ten rejected faults. No model verdict.

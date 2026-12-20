@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T06:15:29+01:00",
- "updated": "2026-12-20 06:15",
- "material": "fc0fc7b0e1eac765",
+ "generated_at": "2026-12-20T06:17:24+01:00",
+ "updated": "2026-12-20 06:17",
+ "material": "af8cec17950dd66b",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -13928,7 +13928,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:17",
+   "elapsed": "10:19",
    "progress": null,
    "eta": "~07:11"
   }
@@ -19312,6 +19312,74 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-FACTOR-PARITY",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T06:14:09+01:00",
+   "gpu_minutes": 0,
+   "name": "Native low-rank state compatibility (SESSION-FACTOR-PARITY)",
+   "eval": "Pinned Small six-bit and Tiny eight-bit source comparison",
+   "takeaway": "The native factor solve uses float64 for basis normalization while the historical scorer uses float32. Existing chain tests permit numerical differences.",
+   "detail": {
+    "verdict": "No end-to-end equivalence established.",
+    "notes": [
+     "The native restart test is separate from the independent chain comparison."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-REPLAY-HISTORY",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T06:12:47+01:00",
+   "gpu_minutes": 0,
+   "name": "Session history after replay (SESSION-REPLAY-HISTORY)",
+   "eval": "Pinned sources and a worked example",
+   "takeaway": "Ten common answers restore the rolling Again share after a prefix difference. Session position can still differ until a shared reset.",
+   "detail": {
+    "verdict": "A common answer time alone cannot establish equal history features.",
+    "notes": [
+     "A query reset alone leaves the stored prefix untouched."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-W8-LOAD",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T06:11:52+01:00",
+   "gpu_minutes": 0,
+   "name": "Native projection weight compatibility (SESSION-W8-LOAD)",
+   "eval": "Pinned scorer, exporter and build 126 source",
+   "takeaway": "Exact zeros survive valid row quantization and transposition. The native loader accepts repeated tensor names and uses the last occurrence.",
+   "detail": {
+    "verdict": "Independently verify names, shapes, encodings and disabled columns before any future comparison.",
+    "notes": [
+     "No real tensor values were read."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-INFLUENCE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T06:08:51+01:00",
+   "gpu_minutes": 0,
+   "name": "History-level sensitivity of the scheduling verdict (SESSION-INFLUENCE)",
+   "eval": "Six invented histories, four defined AUCs",
+   "takeaway": "In the invented example, omitting one history flipped both live loss and boundary AUC. Boundary loss required three omissions.",
+   "detail": {
+    "verdict": "All 81 additional patterns matched exhaustive enumeration. No model verdict.",
+    "notes": [
+     "Ten faults rejected. The primary evidence and its intervals stay intact."
+    ]
+   }
+  },
   {
    "id": "SESSION-CHOICE-SUPPORT",
    "track": "accuracy",

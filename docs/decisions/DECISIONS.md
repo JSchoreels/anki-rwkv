@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Verify exported weights before native comparisons (D-1220-56)](DECISIONS-full.md#d-1220-56---verify-exported-weights-before-native-comparisons-agent). Test a strict reader on invented containers. Prepare clock and entity reviews and a Tiny storage calculation.
 - **Agent** - [Review native state trajectories (D-1220-55)](DECISIONS-full.md#d-1220-55---review-native-state-trajectories-agent). Determine whether native tests cover independent state histories across rank changes and restores. Inspect pinned sources only.
 - **Agent** - [Compare history features after replay (D-1220-54)](DECISIONS-full.md#d-1220-54---compare-history-features-after-replay-agent). Determine when session position and recent Again share agree again after earlier rows disappear. Use pinned sources only.
 - **Agent** - [Trace native projection weights (D-1220-53)](DECISIONS-full.md#d-1220-53---trace-native-projection-weights-agent). Keep the queue and scheduling checks in order. Add a source review of disabled columns and precision through native loading.
