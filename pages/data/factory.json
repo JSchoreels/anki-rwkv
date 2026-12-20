@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:27:32+01:00",
- "updated": "2026-12-20 04:27",
- "material": "86b3dd368a94df13",
+ "generated_at": "2026-12-20T04:28:06+01:00",
+ "updated": "2026-12-20 04:28",
+ "material": "9002ba9470202aad",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4266,6 +4266,28 @@
     "assigned_at": "2026-12-17T18:05:00+00:00",
     "ended_at": "2026-12-17T18:05:36+00:00",
     "milestone": "STATE-ORDER"
+   },
+   {
+    "id": "SESSION-POWER",
+    "title": "Sensitivity of the live accuracy screen",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SCORE-REPORT",
+     "SESSION-INTERVAL",
+     "SESSION-PRIMARY"
+    ],
+    "priority": 121,
+    "effective": 121,
+    "level": 12,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Decide how reliably the fixed live screen distinguishes small gains from rare harm in invented paired losses. Compare 32, 100 and 250 simulated histories with exact two-point checks and Monte Carlo uncertainty. Reject unpaired evidence. Stop on estimator mismatch, ineffective injection, source drift, timeout, equivalent evidence or real inputs. No roster or scoring decision.",
+    "ref": "SESSION-POWER",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-POWER"
    },
    {
     "id": "SESSION-FULL-CLOCK",
@@ -9767,7 +9789,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T03:20:20+00:00",
-    "ended_at": "2026-12-20T03:25:35+00:00"
+    "ended_at": "2026-12-20T03:25:35+00:00",
+    "outcome": "All 12 host cases passed with two native fallbacks, 20 intercepted wide calls and 80 faults detected. No compilation, speed or numerical claim."
    },
    {
     "id": "SESSION-REPORT-STREAM",
@@ -11073,6 +11096,41 @@
     "outcome": "All 55,296 synthetic refreshes matched full rebuilds. Three cards stayed eligible but the first changed from 42 to 17. Reusing old scores by position would choose 65. No desktop parity claim."
    },
    {
+    "id": "SESSION-POWER",
+    "title": "Sensitivity of the live accuracy screen",
+    "action": "Decide how reliably the fixed live screen distinguishes small gains from rare harm in invented paired losses. Compare 32, 100 and 250 simulated histories with exact two-point checks and Monte Carlo uncertainty. Reject unpaired evidence. Stop on estimator mismatch, ineffective injection, source drift, timeout, equivalent evidence or real inputs. No roster or scoring decision.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-POWER"
+    ],
+    "state": "waiting",
+    "priority": 121,
+    "effective": 121,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SCORE-REPORT",
+     "SESSION-INTERVAL",
+     "SESSION-PRIMARY"
+    ],
+    "level": 12,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-POWER",
+    "deliverables": [
+     "SESSION-POWER"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-FULL-CLOCK",
     "title": "Measure what the remaining session clocks add",
     "action": "Build descriptive comparisons for both optional full-input controls across both format policies and all four presence combinations. Compare full live, matched live and matched boundary on unequal invented histories with paired draws and independent loss arithmetic. Preserve primary results. Reject substituted controls, order, coverage or clock changes and post-verification replacement. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real inputs. No scoring admission or format choice.",
@@ -11308,9 +11366,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -17544,6 +17602,25 @@
   }
  ],
  "results": [
+  {
+   "id": "W02-ABI",
+   "track": "speed",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T04:23:41+01:00",
+   "gpu_minutes": 0,
+   "name": "Wide Tiny normalization launch arguments (W02-ABI)",
+   "eval": "Two data types at six row counts with four groups and 64 channels",
+   "takeaway": "Both 128-row cases used the native fallback. All 20 larger simulated calls passed the expected arguments and shared the correct scratch buffer.",
+   "detail": {
+    "verdict": "Retain the host path for future review. Device work remains on hold.",
+    "notes": [
+     "The check covered FP32 and BF16 at 128, 129, 511, 512, 513 and 102,600 rows.",
+     "All 80 injected faults were detected, including truncated pointers, swapped statistics and aliased gradient outputs.",
+     "CPU stand-ins only. No kernel compilation, numerical result or speed measurement."
+    ]
+   }
+  },
   {
    "id": "SESSION-STATE-RESTORE",
    "track": "accuracy",

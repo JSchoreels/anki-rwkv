@@ -2340,3 +2340,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (167e5cd2, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,199 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified runner, seven script pins, two earlier receipts and three historical source hashes. All 160 subsequent writes matched. The check rejected 280 injected faults.
+
+## 2026-12-20 04:21 Brussels — Publish joint state evidence and normalization plan (002906-factory-joint-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,199 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Joint state evidence (2179fb9c) verified.
+
+## 2026-12-20 04:23 Brussels — Wide Tiny normalization launch arguments (002907-w02abi)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.3 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (2179fb9c, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,206 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified runner, two script pins, prior receipt and historical source. Both native fallbacks and all 20 simulated wide calls matched. The check rejected 80 injected faults.

@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-41 - Measure sensitivity of the live accuracy screen (Agent)
+
+[Wide Tiny normalization](../w02-parity/HANDOFF.md#wide-tiny-normalization-launch-arguments-w02-abi) passed host checks only. Assigning scheduling context admission (SESSION-PACK-ADMIT) left two independent CPU preparations. The fresh ranking under D-1219-02 keeps accuracy on changed due decisions (SESSION-DISAGREE) and separate live and scheduling decisions (SESSION-DECISION) first. Add sensitivity of the live accuracy screen (SESSION-POWER, 60 CPU minutes) third. All three use zero GPU minutes. Keep the 2,614 unstarted GPU minutes and device holds.
+
+Use only invented paired history losses. Estimate the probability that the fixed live loss screen passes under true gains of 0%, 0.05% and 0.10% with 32, 100 and 250 histories. Include symmetric variation and rare harm. Preserve equal history weights, 2,000 paired draws, the two-sided 97.5% interval and the 0.05% minimum improvement. Report simulation uncertainty, verify the estimator against exact binomial calculations for two-point fixtures and include identical-arm and unpaired controls.
+
+Stop on estimator disagreement, ineffective faults, timeout, source drift, equivalent evidence or any need for real inputs. The simulation cannot select a real roster, modify a threshold or authorize scoring. Keep the calibration, grade, clock and precision requirements. No queued task is superseded.
+
 ### D-1220-40 - Separate live and scheduling decisions (Agent)
 
 [Joint restoration](../session-selector/HANDOFF.md#joint-scheduling-state-restoration-session-state-restore) matched subsequent writes with explicit prior context. Assigning wide Tiny normalization launch arguments (W02-ABI) left two independent CPU preparations. The fresh ranking under D-1219-02 keeps scheduling context admission (SESSION-PACK-ADMIT) and accuracy on changed due decisions (SESSION-DISAGREE) first. Add separate live and scheduling decisions (SESSION-DECISION, 60 CPU minutes) third. All three use zero GPU minutes. Keep the 2,614 unstarted GPU minutes and existing holds.

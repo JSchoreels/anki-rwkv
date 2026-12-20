@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Measure sensitivity of the live accuracy screen (D-1220-41)](DECISIONS-full.md#d-1220-41---measure-sensitivity-of-the-live-accuracy-screen-agent). Test the fixed live rules with invented paired losses and rare harm.
 - **Agent** - [Separate live and scheduling decisions (D-1220-40)](DECISIONS-full.md#d-1220-40---separate-live-and-scheduling-decisions-agent). Verify the existing decision thresholds and missing evidence rules on invented reports.
 - **Agent** - [Measure accuracy where due decisions change (D-1220-39)](DECISIONS-full.md#d-1220-39---measure-accuracy-where-due-decisions-change-agent). Separate gains on changed decisions from those on unchanged cards.
 - **Agent** - [Check scheduling context before packing probes (D-1220-38)](DECISIONS-full.md#d-1220-38---check-scheduling-context-before-packing-probes-agent). Reject a paired packet if any required probe lacks prior context.
