@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Check card identity across exports (D-1220-75)](DECISIONS-full.md#d-1220-75---check-card-identity-across-exports-agent). Inspect the completed Small control first. Test card mapping on one fixed public training partition. No scoring or extra GPU time.
 - **Agent** - [Compare Tiny normalization instructions offline (D-1220-74)](DECISIONS-full.md#d-1220-74---compare-tiny-normalization-instructions-offline-agent). Keep the benchmark crosswalk, completed control and recurrence checks first. No additional GPU minutes or scoring.
 - **Agent** - [Check the completed control and offline arithmetic (D-1220-73)](DECISIONS-full.md#d-1220-73---check-the-completed-control-and-offline-arithmetic-agent). The public split provides no separate development cohort. Keep shared evidence and event mapping first. Defer real scoring.
 - **Agent** - [Link benchmark events across both clocks (D-1220-72)](DECISIONS-full.md#d-1220-72---link-benchmark-events-across-both-clocks-agent). Keep the Tiny handoff, split feasibility and shared control checks first. Test event mapping only on invented exports.

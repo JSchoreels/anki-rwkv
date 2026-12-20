@@ -2887,3 +2887,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,500 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified wrapper, checker, reader and receipt 6cfc00ff. Two synthetic controls, four passes and 15 rejected faults including three during verification.
+
+## 2026-12-20 08:45 Brussels — Benchmark mapping administration (002984-factory-session-crosswalk)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (origin/main includes 086823dc, preceding scan 401,500 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Both claims cleared. Shared Tiny evidence and synthetic event mapping test published.
+
+## 2026-12-20 08:46 Brussels — Benchmark event crosswalk (002985-sessioncrosswalk)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (5.6 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (both branches current, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified wrapper, 23 source pins and six receipt counts. Ten injected faults rejected.

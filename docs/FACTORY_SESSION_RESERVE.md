@@ -85,10 +85,12 @@ Both [Tiny handoff orders](session-selector/HANDOFF.md#tiny-candidate-handoff-ti
 
 The [shared Tiny control reader](session-selector/HANDOFF.md#shared-tiny-control-records-tiny-gap-snapshot) verified both invented controls together and rejected 15 faults. The check does not establish real control eligibility.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-74---compare-tiny-normalization-instructions-offline-agent) cost zero GPU minutes.
+The [benchmark event crosswalk](session-selector/HANDOFF.md#benchmark-event-crosswalk-session-crosswalk) verified ten invented events across both clocks and rejected ten faults. It required a supplied card map.
 
-1. Benchmark event crosswalk (SESSION-CROSSWALK) checks review identities from two invented exports through both query clocks.
-2. Small control projection weights (SESSION-MASTER-MASK) checks whether the disabled columns stayed zero across both completed passes.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-75---check-card-identity-across-exports-agent) cost zero GPU minutes.
+
+1. Small control projection weights (SESSION-MASTER-MASK) checks disabled columns across both completed passes.
+2. Cross-export card mapping (SESSION-CARD-MAP) compares unique card signatures to the index mapping on one retained public training partition.
 3. Tiny recurrence instruction order (W03-CODEGEN) checks arithmetic dependencies from offline compiler output.
 4. Tiny normalization instruction order (W02-CODEGEN) compares the native and candidate 64-channel gradients offline.
 

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:44:44+01:00",
- "updated": "2026-12-20 08:44",
- "material": "2a3e0a9accc1c538",
+ "generated_at": "2026-12-20T08:51:47+01:00",
+ "updated": "2026-12-20 08:51",
+ "material": "14f75e58379d0f44",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -4760,13 +4760,14 @@
     "effective": 187,
     "level": 10,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether original event keys survive two invented exports, benchmark filtering and both clock queries. Reject ambiguous identities and changed predecessors. No real histories or scoring.",
     "ref": "SESSION-CROSSWALK",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T07:41:52+00:00",
+    "ended_at": "2026-12-20T07:50:05+00:00",
     "milestone": "SESSION-CROSSWALK"
    },
    {
@@ -5018,6 +5019,26 @@
     "assigned_at": "2026-12-20T05:22:24+00:00",
     "ended_at": "2026-12-20T05:23:35+00:00",
     "milestone": "SESSION-NATIVE-ID"
+   },
+   {
+    "id": "SESSION-CARD-MAP",
+    "title": "Cross-export card mapping",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-CROSSWALK"
+    ],
+    "priority": 189,
+    "effective": 189,
+    "level": 11,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether exact per-card multisets agree with source-index mapping on one fixed retained public training partition. Count ambiguity, collisions and predecessor conflicts. No tie breaking or scoring.",
+    "ref": "SESSION-CARD-MAP",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-CARD-MAP"
    },
    {
     "id": "W03-START",
@@ -5593,8 +5614,8 @@
      "W02-ABI",
      "W02-ARITHMETIC"
     ],
-    "priority": 190,
-    "effective": 190,
+    "priority": 191,
+    "effective": 191,
     "level": 14,
     "minutes": 60,
     "state": "waiting",
@@ -5924,8 +5945,8 @@
      "W03-ARITHMETIC",
      "W03-ABI"
     ],
-    "priority": 189,
-    "effective": 189,
+    "priority": 190,
+    "effective": 190,
     "level": 16,
     "minutes": 60,
     "state": "waiting",
@@ -6682,13 +6703,13 @@
     "effective": 188,
     "level": 20,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine whether the disabled columns of the completed Small control are zero in each verified master. Inspect tensor counts only. Stop on drift or any need for inference.",
     "ref": "SESSION-MASTER-MASK",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T07:50:05+00:00",
     "milestone": "SESSION-MASTER-MASK"
    },
    {
@@ -13486,8 +13507,8 @@
      "W02-CODEGEN"
     ],
     "state": "waiting",
-    "priority": 190,
-    "effective": 190,
+    "priority": 191,
+    "effective": 191,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -13740,10 +13761,10 @@
     "members": [
      "SESSION-CROSSWALK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 187,
     "effective": 187,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-CLOCK",
      "SESSION-EQUALIZE",
@@ -13756,8 +13777,10 @@
     "deliverables": [
      "SESSION-CROSSWALK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T07:41:52+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T07:41:52+00:00",
+    "ended_at": "2026-12-20T07:50:05+00:00",
+    "outcome": "Ten matched events across five folds passed both clock checks. All ten synthetic faults rejected. The supplied card mapping leaves real identity unresolved."
    },
    {
     "id": "DUE-SIBLINGS",
@@ -14093,6 +14116,39 @@
     "outcome": "The Python warm-up assigns vectors by kind. Build 126 allocates unseen keys in answer order. Matching IDs alone cannot prove vector equality."
    },
    {
+    "id": "SESSION-CARD-MAP",
+    "title": "Cross-export card mapping",
+    "action": "Determine whether exact per-card multisets agree with source-index mapping on one fixed retained public training partition. Count ambiguity, collisions and predecessor conflicts. No tie breaking or scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-CARD-MAP"
+    ],
+    "state": "waiting",
+    "priority": 189,
+    "effective": 189,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-CROSSWALK"
+    ],
+    "level": 11,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-CARD-MAP",
+    "deliverables": [
+     "SESSION-CARD-MAP"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-ROSTER",
     "title": "Bind queue refreshes to exact candidate IDs",
     "action": "Compare independently permuted score and target fragments against a full 82% rebuild on four invented cards. Detect a same-size roster replacement that preserves count but changes first choice. Withhold delayed, duplicate, missing and mixed fragments. Require exact eligible IDs, rank and count. Stop on discrepancy, missed control, equivalent evidence or native dependency. No app execution.",
@@ -14146,8 +14202,8 @@
      "W03-CODEGEN"
     ],
     "state": "waiting",
-    "priority": 189,
-    "effective": 189,
+    "priority": 190,
+    "effective": 190,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -15325,11 +15381,10 @@
     "members": [
      "SESSION-MASTER-MASK"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 188,
     "effective": 188,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-MASK-INVARIANT",
      "SESSION-EXPORT-BIND"
@@ -15341,7 +15396,8 @@
     "deliverables": [
      "SESSION-MASTER-MASK"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T07:50:05+00:00"
    }
   ],
   "reserve": {
@@ -16207,7 +16263,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:22",
+   "elapsed": "1:29",
    "progress": null,
    "eta": "~18:36"
   }
@@ -21661,6 +21717,23 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-CROSSWALK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T08:46:36+01:00",
+   "gpu_minutes": 0,
+   "name": "Benchmark event crosswalk (SESSION-CROSSWALK)",
+   "eval": "15 invented inputs and two semantic bins",
+   "takeaway": "Ten events matched across five folds and both query clocks. All ten injected faults were rejected.",
+   "detail": {
+    "verdict": "The invented exports used a supplied card mapping. Real card identity and roster authority remain unresolved.",
+    "notes": [
+     "No real predictions or additional GPU work."
     ]
    }
   },

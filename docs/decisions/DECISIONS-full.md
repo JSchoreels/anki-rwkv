@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-75 - Check card identity across exports (Agent)
+
+The [benchmark event crosswalk](../session-selector/HANDOFF.md#benchmark-event-crosswalk-session-crosswalk) matched ten invented events across both clocks with a supplied card map. The fresh D-1219-02 review found no superseded job. Four weeks through December 20 covered 1,721,433 completed GPU seconds. Shares were 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.
+
+Proceed with [Small control projection weights](../session-selector/HANDOFF.md#small-control-projection-weights-session-master-mask) under D-1220-73. Inspect only the two pinned, completed control masters on CPU. Block unmasked export on any inherited preset weight and investigate any nonzero disabled session weight. No active weights, model execution or export.
+
+Next prepare Cross-export card mapping (SESSION-CARD-MAP), 45 CPU minutes. The earlier timing check compared source indices, ratings and durations. For only the retained 478,000 rows of the fixed public training partition (DQ08), compare both pinned filtered exports. Match exact per-card multisets of day, state, grade and duration without indices. Compare unique matches against the index-based mapping both ways. Report aggregate coverage, ambiguous cards, event collisions, predecessor disagreements and mapping conflicts. Stop before admission on missing values, contradiction or ambiguous identity. Never resolve ties by order or infer independent provenance. No public identifiers, input change, validation or scoring.
+
+Each check has one detached single-thread CPU ticket with five minutes reserved and a 275-second cap after source review. Preserve any stop on pause, missing evidence, drift, discrepancy, timeout or device use. No retry. Keep Tiny recurrence (W03-CODEGEN) and normalization (W02-CODEGEN) offline. No verified device budget for either.
+
+Small gap (SM238-GAP) remains next on GPU. Four permits cover 1,940 minutes, 174 below warning. Its assignment would leave 1,266 minutes, 174 below the floor. Keep recovery open until independent eligibility, tested enforcement, feasible evaluation and budget are established. Preserve grade stops and the December 28 exploration review.
+
 ### D-1220-74 - Compare Tiny normalization instructions offline (Agent)
 
 The [shared control reader](../session-selector/HANDOFF.md#shared-tiny-control-records-tiny-gap-snapshot) rejected 15 synthetic faults including three changes between reads. Live control admission and real scoring stay closed. The fresh D-1219-02 review found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.
