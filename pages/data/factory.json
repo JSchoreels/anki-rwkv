@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T19:02:54+01:00",
- "updated": "2026-12-20 19:02",
- "material": "03bb7a7596951b03",
+ "generated_at": "2026-12-20T19:08:42+01:00",
+ "updated": "2026-12-20 19:08",
+ "material": "120fe86ef3b8aacc",
  "summary": "running 003002",
  "graph": {
   "version": 1,
@@ -1246,13 +1246,13 @@
     "effective": 200,
     "level": 1,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Build an independent reader for ordered Tiny lapse records. Reject missing or reordered rows, digest and total mismatches and invalid costs. Reconstruct the contrasts and decision gates on unequal synthetic histories only.",
     "ref": "SM240-RECEIPT",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T18:05:35+00:00",
     "milestone": "SM240-RECEIPT"
    },
    {
@@ -7000,13 +7000,14 @@
     "effective": 199,
     "level": 21,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check the two completed history masters for finite tensors, disabled timing columns, active history weights and inherited preset weights. Stop on mismatch. No inference or export.",
     "ref": "SESSION-HISTORY-MASK",
     "path_minutes": 30,
     "assigned_at": "2026-12-20T18:01:00+00:00",
+    "ended_at": "2026-12-20T18:05:35+00:00",
     "milestone": "SESSION-HISTORY-MASK"
    },
    {
@@ -8438,11 +8439,10 @@
     "members": [
      "SM240-RECEIPT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 200,
     "effective": 200,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SM240"
     ],
@@ -8453,7 +8453,8 @@
     "deliverables": [
      "SM240-RECEIPT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T18:05:35+00:00"
    },
    {
     "id": "SM240-IDENTITY",
@@ -16040,10 +16041,10 @@
     "members": [
      "SESSION-HISTORY-MASK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 199,
     "effective": 199,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-MASTER-MASK",
      "SM238"
@@ -16055,8 +16056,9 @@
     "deliverables": [
      "SESSION-HISTORY-MASK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T18:01:00+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T18:01:00+00:00",
+    "ended_at": "2026-12-20T18:05:35+00:00"
    }
   ],
   "reserve": {
@@ -16070,7 +16072,7 @@
     "SM239-HISTORY",
     "SM240-PAIR"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16922,7 +16924,7 @@
    "track": "accuracy",
    "ticket": "003002-sm238",
    "started": "18:55",
-   "elapsed": "0:07",
+   "elapsed": "0:13",
    "progress": null,
    "eta": "~06:09"
   }
