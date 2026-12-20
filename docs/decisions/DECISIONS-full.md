@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-70 - Test both Tiny clocks and the candidate handoff (Agent)
+
+The [Small scheduling driver](../session-selector/HANDOFF.md#small-scheduling-driver-small-driver) preserved all 96 synthetic writes. The [benchmark proposal](../session-selector/COMPARISONS.md#development-benchmark-admission-packet-session-packet) still lacks an authorized development roster and an authenticated benchmark crosswalk. No scoring admission. Preserve both grade stops. The fresh D-1219-02 review found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.
+
+First complete Tiny control evidence integration (TINY-GAP-ANCHORS) under D-1220-69 with one detached single-thread CPU ticket. Reserve five minutes with a 275-second cap. Use invented two-pass trees. Stop on pause, missing evidence, drift, discrepancy, missed fault, timeout or device use. Preserve failures without retry. Keep the offline Tiny training decision package next. Then take these independent CPU steps.
+
+1. Tiny scheduling driver (TINY-F8-DRIVER), 60 CPU minutes. The previous Tiny probes only changed the gap. Connect the full clock encoder to eight-bit card and note state across rank transitions, the 30-minute reset and 19 idle offsets. Require identical ordered answers and state bytes with and without probes, zero-offset agreement and correct membership and order at 80%, 82% and 85%. Stop on drift, missing provenance, device use or need for real weights or data.
+2. Tiny candidate handoff (TINY-GAP-HANDOVER), 45 CPU minutes. Simulate both candidate orders. Only 296 minutes may remain after the first verified candidate. Withhold all credit on partial or changed receipts, reused outputs or work IDs, duplicate dispatch, stale state or slot expiry. No retry. Stop before any live service, launcher or permit change.
+
+No additional GPU budget. The four unstarted permits cover 1,940 minutes against a warning of 2,114. After the next Small assignment only 1,266 remain. The Tiny proposals require verified controls, tested enforcement, a feasible evaluation route and a distinct ranked budget for 592 estimated minutes and 760 maximum. Even then the second Small assignment would leave 1,184. Keep recovery open and preserve the December 28 exploration review.
+
 ### D-1220-69 - Bind Tiny controls to independent evidence (Agent)
 
 The [Tiny guard prototype](../FACTORY_SESSION_RESERVE.md#tiny-control-enforcement-prototype-tiny-gap-guard) blocked 48 initial and eight later faults in scratch. Both valid cases passed. Its invented completion records cannot establish real control eligibility. Keep both proposed Tiny arms out of coverage. A fresh D-1219-02 review found no other ready GPU successor within current gates. Four-week shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.

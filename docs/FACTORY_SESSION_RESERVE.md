@@ -75,14 +75,14 @@ The [Tiny restore check](session-selector/HANDOFF.md#tiny-eight-bit-query-and-re
 
 The [preflight](#tiny-candidate-preflight-tiny-gap-preflight) verified both configurations in isolation. The [guard prototype](#tiny-control-enforcement-prototype-tiny-gap-guard) blocked invalid simulated submissions. Independent evidence and live enforcement remain open.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-69---bind-tiny-controls-to-independent-evidence-agent) cost zero GPU minutes.
+The [Small driver](session-selector/HANDOFF.md#small-scheduling-driver-small-driver) preserved all 96 invented updates. The [Tiny adapter](session-selector/HANDOFF.md#tiny-scoring-adapter-tiny-f8-adapter) varied the gap alone. The [benchmark proposal](session-selector/COMPARISONS.md#development-benchmark-admission-packet-session-packet) identifies missing roster and event identity records. Scoring remains on hold.
 
-The [Tiny scoring adapter](session-selector/HANDOFF.md#tiny-scoring-adapter-tiny-f8-adapter) matched the no-probe sequence at all 272 writes. The dummy predictor varied only the gap between clocks.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-70---test-both-tiny-clocks-and-the-candidate-handoff-agent) cost zero GPU minutes.
 
-1. Small scheduling driver (SMALL-DRIVER) connects all four masks and both clocks in a synthetic replay.
-2. Development benchmark admission packet (SESSION-PACKET) specifies the evidence needed for a separate scoring decision.
-3. Tiny control evidence integration (TINY-GAP-ANCHORS) connects both pass records to independent control identities.
-4. Tiny training decision package (TINY-GAP-DECISION) documents exactly when the pair must remain on hold.
+1. Tiny control evidence integration (TINY-GAP-ANCHORS) tests both pass records against independent queue and release evidence.
+2. Tiny training decision package (TINY-GAP-DECISION) documents what prevents admission of the proposed pair.
+3. Tiny scheduling driver (TINY-F8-DRIVER) checks whether all clock probes preserve state and ranking rules.
+4. Tiny candidate handoff (TINY-GAP-HANDOVER) tests the remaining reserve after the first candidate in either order.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:15:31+01:00",
- "updated": "2026-12-20 08:15",
- "material": "6791d0bb2af37d97",
+ "generated_at": "2026-12-20T08:18:31+01:00",
+ "updated": "2026-12-20 08:18",
+ "material": "185c916b72541d98",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -3452,13 +3452,13 @@
     "effective": 181,
     "level": 7,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine whether the isolated verifier can bind both controls to independent two-pass, registry and queue evidence through state changes. Never operate the live dispatcher.",
     "ref": "TINY-GAP-ANCHORS",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T07:16:26+00:00",
     "milestone": "TINY-GAP-ANCHORS"
    },
    {
@@ -3482,6 +3482,48 @@
     "wait_for": "lane",
     "path_minutes": 45,
     "milestone": "TINY-GAP-DECISION"
+   },
+   {
+    "id": "TINY-GAP-HANDOVER",
+    "title": "Tiny candidate handoff",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-GUARD",
+     "TINY-GAP-RECEIPT"
+    ],
+    "priority": 184,
+    "effective": 184,
+    "level": 7,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether the second proposed arm retains exactly its own estimate after a verified first candidate in either order. Reject duplicate or ambiguous transitions in scratch.",
+    "ref": "TINY-GAP-HANDOVER",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "TINY-GAP-HANDOVER"
+   },
+   {
+    "id": "TINY-F8-DRIVER",
+    "title": "Tiny scheduling driver",
+    "lane": "CPU",
+    "needs": [
+     "TINY-F8-ADAPTER",
+     "SMALL-DRIVER"
+    ],
+    "priority": 183,
+    "effective": 183,
+    "level": 7,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare the full clock encoder with uninterrupted Tiny card and note updates through rank changes, reset and idle offsets. Use only invented data and dummy weights.",
+    "ref": "TINY-F8-DRIVER",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "TINY-F8-DRIVER"
    },
    {
     "id": "SESSION-LINK",
@@ -5618,13 +5660,14 @@
     "effective": 180,
     "level": 14,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Deliver a checkable benchmark protocol with proposed eligibility, event provenance, precision, calibration and resampling rules. Name each missing evidence source. No scoring.",
     "ref": "SESSION-PACKET",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T07:15:22+00:00",
+    "ended_at": "2026-12-20T07:16:26+00:00",
     "milestone": "SESSION-PACKET"
    },
    {
@@ -9666,7 +9709,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T07:07:22+00:00",
-    "ended_at": "2026-12-20T07:15:22+00:00"
+    "ended_at": "2026-12-20T07:15:22+00:00",
+    "outcome": "All 96 writes matched across four synthetic arms. Eight pools covered 19 offsets and 12 induced rank changes."
    },
    {
     "id": "TINY-GAP-MASK",
@@ -11251,11 +11295,10 @@
     "members": [
      "TINY-GAP-ANCHORS"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 181,
     "effective": 181,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "TINY-GAP-GUARD",
      "TINY-GAP-RECEIPT"
@@ -11267,7 +11310,8 @@
     "deliverables": [
      "TINY-GAP-ANCHORS"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T07:16:26+00:00"
    },
    {
     "id": "TINY-GAP-DECISION",
@@ -11299,6 +11343,70 @@
     "focus": "TINY-GAP-DECISION",
     "deliverables": [
      "TINY-GAP-DECISION"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "TINY-GAP-HANDOVER",
+    "title": "Tiny candidate handoff",
+    "action": "Determine whether the second proposed arm retains exactly its own estimate after a verified first candidate in either order. Reject duplicate or ambiguous transitions in scratch.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-GAP-HANDOVER"
+    ],
+    "state": "waiting",
+    "priority": 184,
+    "effective": 184,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TINY-GAP-GUARD",
+     "TINY-GAP-RECEIPT"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-GAP-HANDOVER",
+    "deliverables": [
+     "TINY-GAP-HANDOVER"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "TINY-F8-DRIVER",
+    "title": "Tiny scheduling driver",
+    "action": "Compare the full clock encoder with uninterrupted Tiny card and note updates through rank changes, reset and idle offsets. Use only invented data and dummy weights.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-F8-DRIVER"
+    ],
+    "state": "waiting",
+    "priority": 183,
+    "effective": 183,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TINY-F8-ADAPTER",
+     "SMALL-DRIVER"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-F8-DRIVER",
+    "deliverables": [
+     "TINY-F8-DRIVER"
     ],
     "completed": 0
    },
@@ -14362,10 +14470,10 @@
     "members": [
      "SESSION-PACKET"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 180,
     "effective": 180,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-ADMISSION",
      "SESSION-ROSTER",
@@ -14378,8 +14486,10 @@
     "deliverables": [
      "SESSION-PACKET"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T07:15:22+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T07:15:22+00:00",
+    "ended_at": "2026-12-20T07:16:26+00:00",
+    "outcome": "The proposed protocol identifies the missing public development roster and benchmark crosswalk. Scoring stays on hold."
    },
    {
     "id": "SESSION-DISAGREE",
@@ -14905,7 +15015,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15757,7 +15867,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:52",
+   "elapsed": "0:55",
    "progress": null,
    "eta": "~18:36"
   }
@@ -21211,6 +21321,40 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-PACKET",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T08:16:25+01:00",
+   "gpu_minutes": 0,
+   "name": "Development benchmark admission packet (SESSION-PACKET)",
+   "eval": "Protocol review only",
+   "takeaway": "Scoring remains on hold. The development roster and benchmark event mapping lack independent evidence.",
+   "detail": {
+    "verdict": "The proposed calibration and sampling rules require a separate scoring decision.",
+    "notes": [
+     "No real predictions or additional GPU work."
+    ]
+   }
+  },
+  {
+   "id": "SMALL-DRIVER",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T08:11:49+01:00",
+   "gpu_minutes": 0,
+   "name": "Small scheduling driver (SMALL-DRIVER)",
+   "eval": "Two invented sequences, four masks",
+   "takeaway": "All 96 writes matched across four synthetic arms and 72 paired queries. Eight pools covered 19 clock offsets.",
+   "detail": {
+    "verdict": "The 12 changes in common-card ordering were deliberately induced. No accuracy or workload estimate.",
+    "notes": [
+     "No real predictions or additional GPU work."
     ]
    }
   },

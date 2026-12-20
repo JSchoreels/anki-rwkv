@@ -2803,3 +2803,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,465 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified wrapper, three sources, historical codec and receipt ef77023d. Four dummy arms, 272 writes, 272 probes and 24 rejected faults.
+
+## 2026-12-20 08:10 Brussels — Small driver administration (002972-factory-small-driver)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, preceding scan 401,465 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Both claims cleared. Small driver publication (430b8f4a) verified.
+
+## 2026-12-20 08:11 Brussels — Small scheduling driver (002973-smalldriver)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.6 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,469 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified wrapper, 35 pins and receipt 38f0906c. Four masks, 96 updates, 144 queries, eight pools and 12 induced rank changes.
