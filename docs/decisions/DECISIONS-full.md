@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-78 - Trace starting checkpoint exposure (Agent)
+
+The [masked export check](../session-selector/HANDOFF.md#masked-export-provenance-session-mask-derive) verified eight synthetic containers and rejected 48 faults. Clearing preset codes after quantization preserved scales and active bytes. Keep unmasked export, pre-quantization preset clearing and card matching by order out of the comparison. No real export or scoring.
+
+Proceed with [low-rank cutoff sensitivity](../session-selector/HANDOFF.md#low-rank-cutoff-sensitivity-session-factor-cutoff) under D-1220-77. One detached single-thread CPU ticket on invented inputs with a 275-second cap within five reserved minutes. Preserve stops without retry. A rank difference blocks parity. Keep Tiny recurrence (W03-CODEGEN) and normalization (W02-CODEGEN) next under D-1220-73 and D-1220-74. Both are offline only. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.
+
+Add Starting checkpoint exposure (SESSION-START-LINEAGE), 90 CPU minutes for a source-cited ancestry and exclusions table after the split review. Investigate the Small readout (1ca81061) and proposed epoch 35 ancestry using the rewritten references (547d105b). For Tiny check the readouts (d8dc7b50 and 9c75b66a) and the proposed Instant-only recovery at epoch 41. Verify each link against source records. Distinguish direct training, inherited weights, teacher exposure and historical evaluation. Record the available digest, split recipe, role and first evidence gap per branch. Stop at undocumented ancestry and list required manifests or attestations. No ticket for this document review. No rosters, weights, dataset access, scoring or validation.
+
+The fresh D-1219-02 review found no superseded job. Small gap (SM238-GAP) remains next on GPU. Four permits cover 1,940 minutes, 174 below warning. Its assignment would leave 1,266 minutes, 174 below the floor. Keep the shortage open pending independent controls, tested enforcement, feasible evaluation and separate budget. Preserve grade stops and the December 28 exploration review.
+
 ### D-1220-77 - Check low-rank cutoff sensitivity (Agent)
 
 The [public mapping check](../session-selector/HANDOFF.md#cross-export-card-mapping-session-card-map) found 3,724 ambiguous cards in one partition. Matching by signature alone cannot establish identity. Do not retry by row order. Require independent source keys and a distinct authorized development split before scoring.

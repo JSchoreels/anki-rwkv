@@ -91,12 +91,14 @@ The [Small control inspection](session-selector/HANDOFF.md#small-control-project
 
 The [cross-export card check](session-selector/HANDOFF.md#cross-export-card-mapping-session-card-map) found 3,724 ambiguous cards among 61,095 in one retained training partition. Keep scoring blocked pending independent event keys and a separate authorized development split.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-77---check-low-rank-cutoff-sensitivity-agent) cost zero GPU minutes.
+The [masked export check](session-selector/HANDOFF.md#masked-export-provenance-session-mask-derive) preserved scales and active codes across four synthetic Small arms by clearing the preset after quantization. All 48 faults were rejected. Real export remains closed.
 
-1. Masked export provenance (SESSION-MASK-DERIVE) checks whether clearing the preset preserves all active FP32 and W8 bytes and scales on synthetic Small tensors.
-2. Low-rank cutoff sensitivity (SESSION-FACTOR-CUTOFF) tests whether precision changes the number of retained directions at the same cutoff.
-3. Tiny recurrence instruction order (W03-CODEGEN) checks arithmetic dependencies from offline compiler output.
-4. Tiny normalization instruction order (W02-CODEGEN) compares the native and candidate 64-channel gradients offline.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-78---trace-starting-checkpoint-exposure-agent) cost zero GPU minutes.
+
+1. Low-rank cutoff sensitivity (SESSION-FACTOR-CUTOFF) tests whether precision changes the number of retained directions at the same cutoff.
+2. Tiny recurrence instruction order (W03-CODEGEN) checks arithmetic dependencies from offline compiler output.
+3. Tiny normalization instruction order (W02-CODEGEN) compares the native and candidate 64-channel gradients offline.
+4. Starting checkpoint exposure (SESSION-START-LINEAGE) documents training, teacher and evaluation history for both starting checkpoints and identifies the missing evidence.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

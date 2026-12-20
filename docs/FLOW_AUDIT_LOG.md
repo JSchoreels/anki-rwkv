@@ -2929,3 +2929,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,524 ignored files, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified committed runbook, wrapper, checker and receipt e607b607. Both directions found 3,724 ambiguous cards. Admission remains blocked.
+
+## 2026-12-20 08:59 Brussels — Masked export administration (002990-factory-mask-derive)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (origin/main includes a1448113, preceding scan 401,524 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Both claims cleared. Aggregate mapping findings and synthetic masked export protocol published.
+
+## 2026-12-20 09:04 Brussels — Masked export provenance (002991-sessionmaskderive)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (6.1 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,528 ignored files, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified committed runbook, wrapper, ten modules, both helpers and receipt e5cc3f19. Eight synthetic containers matched and 48 faults were rejected.
