@@ -1934,3 +1934,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (66ad58e8, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,995 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Receipt and source pins matched. All 74 synthetic CPU restores matched uninterrupted storage across both widths.
+
+## 2026-12-20 01:25 Brussels — Publish stateful storage and Tiny layout plan (002848-factory-chain-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 400,995 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Stateful storage and Tiny layout plan (3e8e1722) verified.
+
+## 2026-12-20 01:28 Brussels — Tiny backward memory layout (002849-w05layout)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (4.9 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (3e8e1722, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,002 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified receipt, source pins and six CPU inventory cases. No timing or peak device memory claim.

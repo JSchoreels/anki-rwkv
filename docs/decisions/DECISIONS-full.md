@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-12 - Compare four Tiny heads within the capture limit (Agent)
+
+After assigning Tiny snapshot retention (T24-RETENTION), two CPU preparations remained. The fresh ranking under D-1219-02 adds the four-head Tiny collector (W03-STREAM, 60 CPU minutes), then keeps mixed metadata through encoding (SESSION-META-PIPE) and streaming paired recall (SESSION-REPORT-STREAM). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+The [one-head collector](../w03-parity/HANDOFF.md#full-length-comparison-harness-w03-harness) counted 37,741,184 bytes for its largest pair. Scaling all ten fields to four heads would require 150,964,736 bytes against a 134,217,728-byte ceiling. Use invented distinct heads and time blocks. Compare output, retained rows, split and final state and all six input gradients with independent small full-buffer digests. Preserve ordering, finiteness, padding and backing storage checks. Reject swapped heads, dropped or repeated blocks, seam corruption and oversized backing allocations.
+
+Stop on any missed fault, storage overrun, equivalent evidence or device dependence. No recurrence, actual gradients, timing or GPU work. Withdraw the unstarted check if superseded. No existing task is displaced from scope.
+
 ### D-1220-11 - Preserve mixed metadata through encoding (Agent)
 
 After assigning Tiny backward memory layout (W05-LAYOUT), two CPU preparations remained. The fresh ranking under D-1219-02 keeps Tiny snapshot retention (T24-RETENTION) first, adds mixed metadata through encoding (SESSION-META-PIPE, 60 CPU minutes), then keeps streaming paired recall (SESSION-REPORT-STREAM). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Leave all 2,614 unstarted GPU minutes intact.
