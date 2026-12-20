@@ -1906,3 +1906,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (a3f2278c, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,982 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - The runner and all five source pins matched. Six synthetic endpoints bound, no descriptive controls, 48 invalid handoffs rejected.
+
+## 2026-12-20 01:12 Brussels — Publish receipt handoff (002844-factory-bridge-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 400,982 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Receipt handoff and primary recall plan (c430df42) verified.
+
+## 2026-12-20 01:15 Brussels — Primary recall comparison (002845-sessionprimary)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.4 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (c430df42, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 400,988 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- All 14 source pins and the runner matched. Nine clamped fields and both interval ranks verified. No model verdict.

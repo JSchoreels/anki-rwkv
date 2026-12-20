@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-10 - Report paired recall one history at a time (Agent)
+
+After assigning stateful factor storage (SESSION-FACTOR-CHAIN), two independent CPU preparations remained. A fresh ranking under D-1219-02 keeps Tiny backward memory layout (W05-LAYOUT) and Tiny snapshot retention (T24-RETENTION) first. Add one independent paired recall report (SESSION-REPORT-STREAM, 60 CPU minutes).
+
+The four-week GPU split remains about 81% accuracy, 13% size, 1% speed and 5% delivery. The [small report](../../scripts/session_report.py) retains event tables and calls an exhaustive AUC reference. The [streaming rank reader](../../scripts/session_rank_stream.py) omits loss and calibration. Combine both clocks, raw ranking scores, clipped loss, calibration bins by metadata source and paired live intervals. Compare invented small cases with the references and check that earlier event blocks are released across histories of unequal lengths.
+
+Stop at coverage ambiguity, disagreement, quadratic ranking in the streaming path or retained prior blocks. Keep grade linkage, verdict, real scoring and device work closed. No existing GPU work changes. Withdraw unstarted work if equivalent evidence emerges.
+
 ### D-1220-09 - Account for retained Tiny snapshots (Agent)
 
 After assigning primary recall comparison (SESSION-PRIMARY), two independent CPU preparations remained. A fresh ranking under D-1219-02 keeps stateful factor storage (SESSION-FACTOR-CHAIN) and Tiny backward memory layout (W05-LAYOUT) first. Add one independent Tiny snapshot retention assessment (T24-RETENTION, 60 CPU minutes).

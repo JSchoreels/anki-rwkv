@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:18:14+01:00",
+ "generated_at": "2026-12-20T01:18:25+01:00",
  "updated": "2026-12-20 01:18",
- "material": "f5479dbc8cd794bc",
+ "material": "c0c3833987e54c55",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3209,6 +3209,29 @@
     "assigned_at": "2026-12-17T17:08:48+00:00",
     "ended_at": "2026-12-17T17:10:50+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SESSION-REPORT-STREAM",
+    "title": "Compare paired recall reports one history at a time",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-REPORT",
+     "SESSION-PRIMARY",
+     "SESSION-RANK-STREAM",
+     "SESSION-STRATA"
+    ],
+    "priority": 98,
+    "effective": 98,
+    "level": 8,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Deliver a synthetic reducer for both clocks with raw AUC, clipped loss, calibration by metadata source and paired live intervals. Compare small cases with existing references. Require bounded event retention across unequal histories. Stop at mismatched coverage, quadratic fallback or retained prior blocks. No grade linkage, verdict or scoring.",
+    "ref": "SESSION-REPORT-STREAM",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-REPORT-STREAM"
    },
    {
     "id": "SESSION-META-PREFIX",
@@ -8302,7 +8325,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T00:10:59+00:00",
-    "ended_at": "2026-12-20T00:16:07+00:00"
+    "ended_at": "2026-12-20T00:16:07+00:00",
+    "outcome": "Two synthetic reports agreed on live loss, primary change and interval endpoints for three histories and 2,000 paired draws. No model verdict."
    },
    {
     "id": "SESSION-META",
@@ -8759,6 +8783,42 @@
     "focus": "W05-LAYOUT",
     "deliverables": [
      "W05-LAYOUT"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-REPORT-STREAM",
+    "title": "Compare paired recall reports one history at a time",
+    "action": "Deliver a synthetic reducer for both clocks with raw AUC, clipped loss, calibration by metadata source and paired live intervals. Compare small cases with existing references. Require bounded event retention across unequal histories. Stop at mismatched coverage, quadratic fallback or retained prior blocks. No grade linkage, verdict or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-REPORT-STREAM"
+    ],
+    "state": "waiting",
+    "priority": 98,
+    "effective": 98,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-REPORT",
+     "SESSION-PRIMARY",
+     "SESSION-RANK-STREAM",
+     "SESSION-STRATA"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-REPORT-STREAM",
+    "deliverables": [
+     "SESSION-REPORT-STREAM"
     ],
     "completed": 0
    },
@@ -9453,9 +9513,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -15689,6 +15749,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-PRIMARY",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T01:15:10+01:00",
+   "gpu_minutes": 0,
+   "name": "Primary recall comparison (SESSION-PRIMARY)",
+   "eval": "Three invented histories and 2,000 paired draws",
+   "takeaway": "The two-arm report and four-cell collector agreed on live loss, primary change and both interval endpoints.",
+   "detail": {
+    "verdict": "Both reporting paths matched the synthetic reference. No model verdict.",
+    "notes": [
+     "Nine live rows, six boundary rows, 12 labels and nine passing grades stayed separate. Nine probabilities required clipping.",
+     "The 97.5% interval used ranks 25 and 1,975. Only calibration counts were checked. Grade linkage remains unresolved."
+    ]
+   }
+  },
   {
    "id": "SESSION-RECEIPT-BRIDGE",
    "track": "accuracy",
