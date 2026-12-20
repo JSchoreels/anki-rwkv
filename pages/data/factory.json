@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T09:14:24+01:00",
- "updated": "2026-12-20 09:14",
- "material": "46568a883225ffaf",
+ "generated_at": "2026-12-20T09:17:30+01:00",
+ "updated": "2026-12-20 09:17",
+ "material": "028651854cf3ad10",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -5660,13 +5660,13 @@
     "effective": 193,
     "level": 14,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine whether native 64-channel affine gradients and the wide candidate share operand order, accumulation, shuffle offsets and final rounding. Offline compiler and disassembly only.",
     "ref": "W02-CODEGEN",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T08:17:26+00:00",
     "milestone": "W02-CODEGEN"
    },
    {
@@ -5991,13 +5991,14 @@
     "effective": 192,
     "level": 16,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether emitted forward, recomputation and gradient instructions preserve the intended dependencies using the offline compiler only. No device or timing.",
     "ref": "W03-CODEGEN",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T08:10:37+00:00",
+    "ended_at": "2026-12-20T08:17:26+00:00",
     "milestone": "W03-CODEGEN"
    },
    {
@@ -13659,11 +13660,10 @@
     "members": [
      "W02-CODEGEN"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 193,
     "effective": 193,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W02-ABI",
      "W02-ARITHMETIC"
@@ -13675,7 +13675,8 @@
     "deliverables": [
      "W02-CODEGEN"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T08:17:26+00:00"
    },
    {
     "id": "SESSION-MASK-BIND",
@@ -14356,10 +14357,10 @@
     "members": [
      "W03-CODEGEN"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 192,
     "effective": 192,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W03-ARITHMETIC",
      "W03-ABI"
@@ -14371,8 +14372,9 @@
     "deliverables": [
      "W03-CODEGEN"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T08:10:37+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T08:10:37+00:00",
+    "ended_at": "2026-12-20T08:17:26+00:00"
    },
    {
     "id": "SESSION-POWER",
@@ -15635,7 +15637,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16487,7 +16489,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:51",
+   "elapsed": "1:54",
    "progress": null,
    "eta": "~18:36"
   }
