@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T06:38:41+01:00",
- "updated": "2026-12-20 06:38",
- "material": "baa24d912d64ff46",
+ "generated_at": "2026-12-20T06:45:04+01:00",
+ "updated": "2026-12-20 06:45",
+ "material": "d679259ac0bbe046",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4798,8 +4798,8 @@
      "W02-ROUTE",
      "W02-ADDRESS"
     ],
-    "priority": 158,
-    "effective": 158,
+    "priority": 159,
+    "effective": 159,
     "level": 13,
     "minutes": 45,
     "state": "waiting",
@@ -5760,13 +5760,14 @@
     "effective": 155,
     "level": 18,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Pass invented full-size arrays through the pinned writer and readers. Verify coefficient layout and sizes. Show when quantization or a different mask can conceal an invalid input. No checkpoints.",
     "ref": "SESSION-EXPORT-ROUNDTRIP",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T05:36:10+00:00",
+    "ended_at": "2026-12-20T05:42:25+00:00",
     "milestone": "SESSION-EXPORT-ROUNDTRIP"
    },
    {
@@ -5926,6 +5927,28 @@
     "milestone": "SESSION-CHOICE-SUPPORT"
    },
    {
+    "id": "SESSION-EXPORT-BIND",
+    "title": "Training receipt to export",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-EXPORT-ROUNDTRIP",
+     "SESSION-EXPORT-SCHEMA",
+     "SESSION-RECEIPT-BRIDGE"
+    ],
+    "priority": 158,
+    "effective": 158,
+    "level": 19,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether synthetic training receipts, original tensors, masks and both exports stay bound to the issued arm. Reject stale passes, same-size swaps and changes that leave W8 bytes intact. No real weights.",
+    "ref": "SESSION-EXPORT-BIND",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-EXPORT-BIND"
+   },
+   {
     "id": "DUE-SIBLINGS",
     "title": "Resolve competing reviews of sibling cards",
     "lane": "CPU",
@@ -6054,13 +6077,13 @@
     "effective": 156,
     "level": 22,
     "minutes": 75,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Combine undo, reopen, stale publication, shown cards and spacing expiry in one synthetic trace. Compare both consumers with full rebuilds. Keep scheduling values out of the answer writer.",
     "ref": "DUE-LIFECYCLE",
-    "wait_for": "lane",
     "path_minutes": 75,
+    "assigned_at": "2026-12-20T05:42:25+00:00",
     "milestone": "DUE-LIFECYCLE"
    }
   ],
@@ -11502,8 +11525,8 @@
      "W02-ARITHMETIC"
     ],
     "state": "waiting",
-    "priority": 158,
-    "effective": 158,
+    "priority": 159,
+    "effective": 159,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -12750,11 +12773,10 @@
     "members": [
      "DUE-LIFECYCLE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 156,
     "effective": 156,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "DUE-ROSTER",
      "DUE-PIN",
@@ -12769,7 +12791,8 @@
     "deliverables": [
      "DUE-LIFECYCLE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T05:42:25+00:00"
    },
    {
     "id": "SESSION-ADMISSION",
@@ -13522,10 +13545,10 @@
     "members": [
      "SESSION-EXPORT-ROUNDTRIP"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 155,
     "effective": 155,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-EXPORT-SCHEMA",
      "SESSION-WEIGHT-GUARD"
@@ -13537,8 +13560,45 @@
     "deliverables": [
      "SESSION-EXPORT-ROUNDTRIP"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T05:36:10+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:36:10+00:00",
+    "ended_at": "2026-12-20T05:42:25+00:00",
+    "outcome": "All 12 invented exports matched. Six errors vanished under quantization and four mask substitutions passed layout checks. Verify the source tensors and arm identity separately."
+   },
+   {
+    "id": "SESSION-EXPORT-BIND",
+    "title": "Training receipt to export",
+    "action": "Determine whether synthetic training receipts, original tensors, masks and both exports stay bound to the issued arm. Reject stale passes, same-size swaps and changes that leave W8 bytes intact. No real weights.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-EXPORT-BIND"
+    ],
+    "state": "waiting",
+    "priority": 158,
+    "effective": 158,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-EXPORT-ROUNDTRIP",
+     "SESSION-EXPORT-SCHEMA",
+     "SESSION-RECEIPT-BRIDGE"
+    ],
+    "level": 19,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-EXPORT-BIND",
+    "deliverables": [
+     "SESSION-EXPORT-BIND"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -14405,7 +14465,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:41",
+   "elapsed": "10:47",
    "progress": null,
    "eta": "~07:11"
   }
@@ -19789,6 +19849,23 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-EXPORT-ROUNDTRIP",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T06:40:34+01:00",
+   "gpu_minutes": 0,
+   "name": "Full export round trip (SESSION-EXPORT-ROUNDTRIP)",
+   "eval": "Six synthetic masks, FP32 and W8",
+   "takeaway": "All 12 invented exports matched. Quantization hid six nonzero coefficients. Four files also passed under another mask.",
+   "detail": {
+    "verdict": "Verify the full-precision inputs and issued arm independently. No trained weights inspected.",
+    "notes": [
+     "Small used 1,354,625 and 437,159 bytes. Tiny used 755,481 and 239,353 bytes, respectively."
+    ]
+   }
+  },
   {
    "id": "W03-ARITHMETIC",
    "track": "speed",

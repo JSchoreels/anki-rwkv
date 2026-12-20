@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-59 - Bind exports to the final training pass (Agent)
+
+All twelve [synthetic exports](../session-selector/HANDOFF.md#full-export-round-trip-session-export-roundtrip) matched their independent layouts. Six nonzero coefficients vanished from W8 and four files satisfied a second arm. An export reader alone cannot certify training identity. Fresh ranking under D-1219-02 keeps scheduling first under D-1217-11. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. No change to active training, five unstarted arms, scoring gates, grade stops or device budgets.
+
+Keep [anchored queue lifecycle](../cadence-pack/HANDOFF.md#anchored-queue-lifecycle-due-lifecycle) first and benchmark cache provenance (SESSION-CACHE-BIND) second under D-1220-58. Insert training receipt to export (SESSION-EXPORT-BIND) before wide Tiny reduction arithmetic (W02-ARITHMETIC). The latter remains independent. No earlier work needs repeating.
+
+Allow 60 CPU minutes to bind invented final-pass receipts, exact FP32 tensors, mask and both exports to a separately issued arm. Use the completed receipt bridge, schemas and writer. Reject same-size swaps, stale pass-one inputs and changes that leave W8 bytes intact. Require one single-threaded check capped at 275 seconds within five reserved minutes. Stop on duplicate evidence, missed fault, drift, timeout or need for actual weights. No retry, real data, GPU minutes, scoring, deployment or release. Reassess upon the next CPU assignment and before another 674-minute GPU assignment reduces unstarted coverage from 2,614 to 1,940 minutes.
+
 ### D-1220-58 - Test what exported bytes can prove (Agent)
 
 [Small and Tiny inventories](../session-selector/HANDOFF.md#independent-export-inventory-session-export-schema) agree across revisions. Layout alone leaves the mask unresolved. [Native routing](../session-selector/COMPARISONS.md#native-layer-routing-session-native-layers) also depends on the declared preset. [Shift storage](../session-selector/COMPARISONS.md#stored-shift-compatibility-session-native-shift) and [recurrence arithmetic](../w03-parity/HANDOFF.md#tiny-arithmetic-parity-limits-w03-arithmetic) need separate evidence. Fresh ranking under D-1219-02 keeps scheduling first under D-1217-11. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. No change to the five unstarted training arms, grade stops or device budgets.

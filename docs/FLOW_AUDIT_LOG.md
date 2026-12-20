@@ -2592,3 +2592,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (a1271981, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,342 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified wrapper, five source pins and two clean source revisions. All six masks matched. Small 420 tensors and Tiny 210. Rejected 24 structural faults. No model verdict.
+
+## 2026-12-20 06:32 Brussels — Record export inventory and compatibility evidence (002942-factory-inventory-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,347 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Inventory publication (d0d8ea83) verified.
+
+## 2026-12-20 06:40 Brussels — Full export round trip (002943-sessionexporttrip)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (5.1 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (d0d8ea83, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,352 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Independent review confirmed all six pins and the exporter. All twelve synthetic exports matched. Six errors vanished under quantization and four mask substitutions passed the layout check. No real weights used.

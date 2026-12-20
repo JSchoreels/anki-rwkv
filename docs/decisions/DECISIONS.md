@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Bind exports to the final training pass (D-1220-59)](DECISIONS-full.md#d-1220-59---bind-exports-to-the-final-training-pass-agent). Keep the queue lifecycle and cache provenance first. Test source identity independently of exported values.
 - **Agent** - [Test what exported bytes can prove (D-1220-58)](DECISIONS-full.md#d-1220-58---test-what-exported-bytes-can-prove-agent). Compare full synthetic exports and require independent mask evidence. Prepare queue lifecycle, cache provenance and wide reduction work.
 - **Agent** - [Derive independent export schemas (D-1220-57)](DECISIONS-full.md#d-1220-57---derive-independent-export-schemas-agent). Check both model definitions without loading weights. Review native layers, shifts and Tiny kernel arithmetic.
 - **Agent** - [Verify exported weights before native comparisons (D-1220-56)](DECISIONS-full.md#d-1220-56---verify-exported-weights-before-native-comparisons-agent). Test a strict reader on invented containers. Prepare clock and entity reviews and a Tiny storage calculation.

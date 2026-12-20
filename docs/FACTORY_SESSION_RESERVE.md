@@ -59,10 +59,12 @@ The [strict reader](session-selector/HANDOFF.md#strict-export-validator-session-
 
 The [independent inventories](session-selector/HANDOFF.md#independent-export-inventory-session-export-schema) agreed for all six masks. [Layer selection](session-selector/COMPARISONS.md#native-layer-routing-session-native-layers) fits both complete presets. [Shift storage](session-selector/COMPARISONS.md#stored-shift-compatibility-session-native-shift) can change a subnormal example on a second encoding. [Tiny recurrence arithmetic](w03-parity/HANDOFF.md#tiny-arithmetic-parity-limits-w03-arithmetic) remains compiler-dependent.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-58---test-what-exported-bytes-can-prove-agent) cost zero GPU minutes. The [full export round trip](session-selector/HANDOFF.md#full-export-round-trip-session-export-roundtrip) tests whether the writer can hide an invalid coefficient and whether one export can match multiple masks.
+All twelve [full-size synthetic exports](session-selector/HANDOFF.md#full-export-round-trip-session-export-roundtrip) matched the expected format. Quantization hid six injected errors and four files met another mask. Require independent source and arm evidence.
 
-1. Anchored queue lifecycle (DUE-LIFECYCLE) tests interactions between isolated queue rules.
-2. Benchmark cache provenance (SESSION-CACHE-BIND) tests whether an obsolete result can pass a count check.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-59---bind-exports-to-the-final-training-pass-agent) cost zero GPU minutes. The [anchored queue lifecycle](cadence-pack/HANDOFF.md#anchored-queue-lifecycle-due-lifecycle) tests whether the reviewer and browser agree with complete rebuilds after undo and reopening.
+
+1. Benchmark cache provenance (SESSION-CACHE-BIND) tests stale keys with unchanged event counts.
+2. Training receipt to export (SESSION-EXPORT-BIND) tests whether a valid file can be traced to the issued arm and exact final tensors.
 3. Wide Tiny reduction arithmetic (W02-ARITHMETIC) identifies what future comparisons must distinguish.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
