@@ -93,12 +93,14 @@ The [cross-export card check](session-selector/HANDOFF.md#cross-export-card-mapp
 
 The [masked export check](session-selector/HANDOFF.md#masked-export-provenance-session-mask-derive) preserved scales and active codes across four synthetic Small arms by clearing the preset after quantization. All 48 faults were rejected. Real export remains closed.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-78---trace-starting-checkpoint-exposure-agent) cost zero GPU minutes.
+The [cutoff check](session-selector/HANDOFF.md#low-rank-cutoff-sensitivity-session-factor-cutoff) found different retained ranks at 17 of 401 synthetic CPU points near the same cutoff. The frequency and impact on real histories remain unknown.
 
-1. Low-rank cutoff sensitivity (SESSION-FACTOR-CUTOFF) tests whether precision changes the number of retained directions at the same cutoff.
-2. Tiny recurrence instruction order (W03-CODEGEN) checks arithmetic dependencies from offline compiler output.
-3. Tiny normalization instruction order (W02-CODEGEN) compares the native and candidate 64-channel gradients offline.
-4. Starting checkpoint exposure (SESSION-START-LINEAGE) documents training, teacher and evaluation history for both starting checkpoints and identifies the missing evidence.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-79---trace-the-fused-cutoff-decision-agent) cost zero GPU minutes.
+
+1. Tiny recurrence instruction order (W03-CODEGEN) checks arithmetic dependencies from offline compiler output.
+2. Tiny normalization instruction order (W02-CODEGEN) compares the native and candidate 64-channel gradients offline.
+3. Starting checkpoint exposure (SESSION-START-LINEAGE) documents training, teacher and evaluation history for both starting checkpoints and identifies the missing evidence.
+4. Fused factor cutoff semantics (SESSION-FACTOR-ROUTE) traces how the CPU, fused and native paths decide which directions to retain.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

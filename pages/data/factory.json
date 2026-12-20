@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T09:10:52+01:00",
- "updated": "2026-12-20 09:10",
- "material": "f3ee8aa392a51232",
+ "generated_at": "2026-12-20T09:14:24+01:00",
+ "updated": "2026-12-20 09:14",
+ "material": "46568a883225ffaf",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -3088,6 +3088,26 @@
     "assigned_at": "2026-12-19T22:06:26+00:00",
     "ended_at": "2026-12-19T22:11:42+00:00",
     "milestone": "SESSION-RANK-STREAM"
+   },
+   {
+    "id": "SESSION-FACTOR-ROUTE",
+    "title": "Fused factor cutoff semantics",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-FACTOR-CUTOFF"
+    ],
+    "priority": 195,
+    "effective": 195,
+    "level": 6,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine what rank decisions transfer from the CPU check to the fused and native paths. Trace threshold types and reductions on pinned sources and analytical boundary cases. No compilation or device use.",
+    "ref": "SESSION-FACTOR-ROUTE",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-FACTOR-ROUTE"
    },
    {
     "id": "TINY-GAP-PREFLIGHT",
@@ -10481,7 +10501,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T08:05:27+00:00",
-    "ended_at": "2026-12-20T08:10:37+00:00"
+    "ended_at": "2026-12-20T08:10:37+00:00",
+    "outcome": "Retained rank differed on 17 of 401 near-threshold synthetic CPU cases at the same cutoff. Arithmetic parity blocked. No native or prediction claim."
    },
    {
     "id": "TINY-GAP-DIFF",
@@ -11040,6 +11061,39 @@
     "assigned_at": "2026-12-19T22:06:26+00:00",
     "ended_at": "2026-12-19T22:11:42+00:00",
     "outcome": "Both synthetic clocks matched exhaustive ranking. Counted 1,073,741,824 boundary pairs in a separate case and rejected 21 faults."
+   },
+   {
+    "id": "SESSION-FACTOR-ROUTE",
+    "title": "Fused factor cutoff semantics",
+    "action": "Determine what rank decisions transfer from the CPU check to the fused and native paths. Trace threshold types and reductions on pinned sources and analytical boundary cases. No compilation or device use.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-FACTOR-ROUTE"
+    ],
+    "state": "waiting",
+    "priority": 195,
+    "effective": 195,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-FACTOR-CUTOFF"
+    ],
+    "level": 6,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-FACTOR-ROUTE",
+    "deliverables": [
+     "SESSION-FACTOR-ROUTE"
+    ],
+    "completed": 0
    },
    {
     "id": "TINY-GAP-PREFLIGHT",
@@ -15581,7 +15635,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16433,7 +16487,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:48",
+   "elapsed": "1:51",
    "progress": null,
    "eta": "~18:36"
   }
@@ -21887,6 +21941,23 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-FACTOR-CUTOFF",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T09:09:27+01:00",
+   "gpu_minutes": 0,
+   "name": "Low-rank cutoff sensitivity (SESSION-FACTOR-CUTOFF)",
+   "eval": "Two controls and 401 invented matrices",
+   "takeaway": "FP32 and FP64 retained different ranks at 17 of 401 synthetic points near the same cutoff. The first difference occurred before quantization.",
+   "detail": {
+    "verdict": "Do not assume arithmetic parity. These targeted CPU cases cannot estimate frequency or impact on real reviews.",
+    "notes": [
+     "No real predictions or additional GPU work."
     ]
    }
   },

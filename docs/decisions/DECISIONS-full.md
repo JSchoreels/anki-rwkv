@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-79 - Trace the fused cutoff decision (Agent)
+
+The [cutoff sensitivity check](../session-selector/HANDOFF.md#low-rank-cutoff-sensitivity-session-factor-cutoff) found 17 retained-rank disagreements among 401 synthetic CPU cases near the same cutoff. At the first disagreement FP32 kept two directions while FP64 and the analytical reference kept one. Do not assume parity or infer prevalence on real examples.
+
+Proceed with [Tiny recurrence instruction order](../w03-parity/HANDOFF.md#tiny-recurrence-instruction-order-w03-codegen) under D-1220-73. One detached single-thread offline compilation ticket with five reserved minutes and a 275-second cap. Use pinned BF16 sources and matching flags for the two routes. Review saved instructions and preserve any ambiguity or mismatch as a blocker. No retry, driver use, device execution, speed or numerical parity claim. Keep Tiny normalization (W02-CODEGEN) and Starting checkpoint exposure (SESSION-START-LINEAGE) next.
+
+Add Fused factor cutoff semantics (SESSION-FACTOR-ROUTE), 60 CPU minutes. Compare the pinned historical CPU, fused CUDA and native decisions from source. Trace the effective threshold types, normalization and reductions. Use analytical scalar examples just below, at and above the rounded cutoff. Identify where rounding or compiler choices prevent extending the CPU finding to an actual scoring route. Stop at undocumented sources or precision ambiguity. No compilation, device, model, data, scoring or parity claim.
+
+The fresh D-1219-02 review found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery. Small gap (SM238-GAP) remains next on GPU. Four permits cover 1,940 minutes, 174 below warning. Its assignment would leave 1,266 minutes, 174 below the floor. Keep the shortage open pending independent controls, tested enforcement, feasible evaluation and separate budget. Preserve grade stops and the December 28 exploration review.
+
 ### D-1220-78 - Trace starting checkpoint exposure (Agent)
 
 The [masked export check](../session-selector/HANDOFF.md#masked-export-provenance-session-mask-derive) verified eight synthetic containers and rejected 48 faults. Clearing preset codes after quantization preserved scales and active bytes. Keep unmasked export, pre-quantization preset clearing and card matching by order out of the comparison. No real export or scoring.

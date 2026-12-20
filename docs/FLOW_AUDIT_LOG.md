@@ -2943,3 +2943,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,528 ignored files, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified committed runbook, wrapper, ten modules, both helpers and receipt e5cc3f19. Eight synthetic containers matched and 48 faults were rejected.
+
+## 2026-12-20 09:05 Brussels — Low-rank cutoff administration (002992-factory-factor-cutoff)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (origin/main includes 68e5c814, preceding scan 401,528 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Both claims cleared. Synthetic masked export findings and cutoff protocol published.
+
+## 2026-12-20 09:09 Brussels — Low-rank cutoff sensitivity (002993-sessionfactorcutoff)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (2.8 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,538 ignored files, zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified committed runbook, wrapper, loader, checker and receipt 03ed5faf. Both controls passed. Rank diverged in 17 synthetic cases.

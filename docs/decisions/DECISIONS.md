@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Trace the fused cutoff decision (D-1220-79)](DECISIONS-full.md#d-1220-79---trace-the-fused-cutoff-decision-agent). Different retained ranks block arithmetic parity. Keep both offline speed checks and starting checkpoint exposure first. No additional device work.
 - **Agent** - [Trace starting checkpoint exposure (D-1220-78)](DECISIONS-full.md#d-1220-78---trace-starting-checkpoint-exposure-agent). Synthetic masking preserved active codes. Check the cutoff and both offline speed proposals first. Document inherited exposure before scoring.
 - **Agent** - [Check low-rank cutoff sensitivity (D-1220-77)](DECISIONS-full.md#d-1220-77---check-low-rank-cutoff-sensitivity-agent). Card signatures leave ambiguous identities. Keep scoring blocked. Test synthetic masked bytes first, then compare arithmetic near the rank cutoff.
 - **Agent** - [Preserve the preset mask in export checks (D-1220-76)](DECISIONS-full.md#d-1220-76---preserve-the-preset-mask-in-export-checks-agent). Block unmasked Small export. Check public card identity first, then test masked bytes on synthetic tensors only.
