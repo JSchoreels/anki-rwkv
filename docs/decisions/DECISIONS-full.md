@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-84 - Verify the Small history mask and Tiny evidence (Agent)
+
+Small with position and recent lapses (SM238-HISTORY, 002956) matched the control's order and completed 44,012 updates in 693.0 of 840 GPU minutes. [Small with gap alone](../FACTORY_SESSION_RESERVE.md#operator-handoff) (SM238-GAP, 003002) started once at 18:55 Brussels. Both starts used the existing permits. No accuracy estimate is available.
+
+The independent refill review under D-1219-02 ranks three newly feasible CPU deliverables. First, [inspect the history projections](../session-selector/HANDOFF.md#small-history-projection-weights-session-history-mask) against the archived control inventory (30 minutes including preparation). Require zero weights on the four masked session columns and support on both history columns in each pass. Preserve the preset mask. Next, build an independent [Tiny lapse](../sm240/HANDOFF.md) paired evidence verifier for unequal history sizes, ordered records, finite costs, digests and decision thresholds (45 minutes). Then build an arm identity validator that rejects swapped checkpoints and masked weights using invented states (30 minutes). Use synthetic inputs only for both Tiny deliverables. Apply them to real receipts only after a successful paired run. Stop and retain discrepancies. To reverse, hold any unstarted CPU work and preserve completed evidence.
+
+Four unstarted packets cover 1,331 minutes, 109 below the minimum and 783 below the refill threshold. The next start leaves 657 minutes. Keep both refill requests open with two CPU milestones available after taking the first. D-1220-81 still requires producer evidence and exposure checks for scoring, desktop evidence for scheduling, and a verified compiler path for speed work. Tiny gap needs both controls, enforcement tests, a feasible evaluation and its own budget. No new GPU allocation or validation. Keep the December 28 exploration review.
+
 ### D-1220-83 - Admit the paired Tiny screen (Agent)
 
 Under D-1220-82, the [paired Tiny protocol](../sm240/HANDOFF.md) and [launcher](../../scripts/sm240_tiny.py) passed admission at the [reviewed revision](https://github.com/JSchoreels/anki-rwkv/commit/1f0dede8856e931f2da20db4250deda70ea08ce5). The independent roster calculation matched the pinned split of 768 fitting and 128 screening histories from the filtered public training tier. Each prefix contains 16,384 answers. Use no prior checkpoint or donor inputs. Keep the six session inputs and the same fresh initialization across arms. Only the added columns vary.

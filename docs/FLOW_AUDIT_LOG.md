@@ -2999,3 +2999,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (1f0dede8, preceding scan 401,553 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
 - Queue history records two detached edit locks. Both released without a worker command. The three-file implementation is on main. Shared optimization ledgers remain local.
+
+## 2026-12-20 12:06 Brussels — Tiny lapse admission (003001-factory-lapse-admit)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (716b5b54, preceding scan 401,553 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Detached Git claim released with no worker command. The Tiny screen has a single future permit.
+
+## 2026-12-20 18:55 Brussels — Small with position and recent lapses (002956-sm238)
+- verdict: clean after same-ticket bookkeeping recovery
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (693.0 minutes, 674 estimated, 840 reserved) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,566 ignored files scanned and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
+- Both passes recorded 22,006 updates. A restricted process view caused an erroneous stale retirement at 11:51 Brussels. The preserved record matched the original wrapper, child, creation time and start. Host verification confirmed both restored claims on the same ticket. No duplicate or timing overlap. Both lanes transferred to Small gap (003002-sm238) at 18:55:35, the same second as exit.

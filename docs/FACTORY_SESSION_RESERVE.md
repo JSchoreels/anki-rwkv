@@ -47,7 +47,9 @@ The Small control without session inputs (SM238-NONE, 002750-sm238) started auto
 
 **December 20, 07:22 Brussels.** Small without session inputs (002750-sm238) finished in 685.1 GPU minutes within its 840-minute cap. The two passes matched the expected seven masked columns and 332,279 parameters, both orders, optimizer continuation and checkpoint hashes. They covered 1,159,171,972 presentations, 1,007,137,044 Instant labels and 44,012 updates. Final master SHA256 `b2e8212feda4d2048c4e1619524b2c007a117988fd79514badb41f3260986447`. Completion receipt `b97e108acb3bed85a1dcca06a6b4ae01a0e72c91aa67344558433f64b5cdc102`. No scoring or accuracy conclusion.
 
-The dispatcher started Small with position and recent lapses (SM238-HISTORY, 002956-sm238) once. Its launch receipts confirm columns 22 and 24–27 disabled, the same protocol and base options, full grade weight and seed 2026. Verify both passes before any comparison. The four remaining session permits cover 1,940 minutes. Tiny lapse memory adds 65 minutes behind them.
+**December 20, 18:55 Brussels.** Small with position and recent lapses (SM238-HISTORY, 002956-sm238) finished in 693.0 GPU minutes against 674 estimated and 840 maximum. The two passes matched the control's orders, starting state and counts across 8,000 public histories. Verified columns 22 and 24–27 disabled, seed 2026, full grade weight, optimizer continuation, both master hashes and finite training diagnostics across 44,012 updates. The passes covered 1,159,171,972 presentations and 1,007,137,044 Instant labels. Final master SHA256 `a00d25320b76cc91db8bbf51f26090ace87b23b7a8477a0cee592ec57360c0a6`. Completion receipt `c5835051b43c8ff8a3afe1f21bcee3bfdc0fc3c31ad419128ba259a0ca4e4085`. No scoring or accuracy conclusion.
+
+The dispatcher started Small with gap alone (SM238-GAP, 003002-sm238) once at 18:55:35. Its receipts confirm columns 22 and 25–29 disabled, matched options and seed. Verify both passes before comparison. The four-arm review waits for the combined Small arm. Keep scoring separate.
 
 ## CPU priorities for session comparisons
 
@@ -107,7 +109,7 @@ The [public export specifications](session-selector/COMPARISONS.md#public-event-
 
 [Native queue scoring](cadence-pack/HANDOFF.md#native-queue-score-routing-due-score-route) keeps a one-row batch tail on production macOS for 129 misses. [Compiler isolation](w03-parity/HANDOFF.md#offline-compiler-isolation-w03-isolation) remains unverified across the process tree.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-81---keep-the-reserve-shortfall-visible-agent) require new evidence. All three CPU reserve slots are open. Five approved packets cover 2,005 minutes, 109 below the refill threshold. The next Small start would leave 1,331 minutes.
+The [December 20 evening ranking](decisions/DECISIONS-full.md#d-1220-84---verify-the-small-history-mask-and-tiny-evidence-agent) prioritizes the completed Small history projections, followed by two independent Tiny lapse validators for paired evidence and arm identity. The first is claimed. Two remain available against a target of three. Four approved packets cover 1,331 GPU minutes, 109 below the floor. The order is combined Small, both Tiny session arms, then the paired Tiny lapse screen. The next start leaves 657 minutes. No additional GPU work cleared the following gates.
 
 1. Require producer and checkpoint evidence for evaluation and observed desktop routing for scheduling. No new GPU allocation.
 2. Reconsider Tiny speed only with authenticated matching builds or verified driver exclusion. Zero GPU minutes.
