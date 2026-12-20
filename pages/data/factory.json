@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T06:05:20+01:00",
- "updated": "2026-12-20 06:05",
- "material": "ae68cea9b0df6f90",
+ "generated_at": "2026-12-20T06:07:20+01:00",
+ "updated": "2026-12-20 06:07",
+ "material": "0259f51b485e963d",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3785,6 +3785,28 @@
     "milestone": "SESSION-SCORE-PINS"
    },
    {
+    "id": "SESSION-FACTOR-PARITY",
+    "title": "Native low-rank state compatibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-NATIVE-STATE",
+     "SESSION-FACTOR-CHAIN",
+     "SESSION-REVISION"
+    ],
+    "priority": 146,
+    "effective": 146,
+    "level": 9,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether native tests establish independent state trajectories through rank changes and restores. Identify arithmetic differences and evidence limits for each size. Pinned sources only.",
+    "ref": "SESSION-FACTOR-PARITY",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-FACTOR-PARITY"
+   },
+   {
     "id": "SESSION-META-EXACT",
     "title": "Preserve exact metadata through both joins",
     "lane": "CPU",
@@ -5026,13 +5048,13 @@
     "effective": 143,
     "level": 14,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine the fewest paired histories whose omission could flip each primary point criterion. Compare witnesses against exhaustive subsets of invented data. Preserve full decisions, intervals and undefined cases.",
     "ref": "SESSION-INFLUENCE",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T05:05:53+00:00",
     "milestone": "SESSION-INFLUENCE"
    },
    {
@@ -5641,13 +5663,14 @@
     "effective": 142,
     "level": 19,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine which next-card outcomes two frozen policies actually share. Bound differences with unobserved alternatives and separate abstentions. Verify bounds exhaustively on invented histories. No retention claim.",
     "ref": "SESSION-CHOICE-SUPPORT",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T05:00:14+00:00",
+    "ended_at": "2026-12-20T05:05:53+00:00",
     "milestone": "SESSION-CHOICE-SUPPORT"
    },
    {
@@ -11189,6 +11212,41 @@
     "outcome": "All eight synthetic configurations passed and all 256 invalid cases were rejected. Scoring and format selection remain on hold."
    },
    {
+    "id": "SESSION-FACTOR-PARITY",
+    "title": "Native low-rank state compatibility",
+    "action": "Determine whether native tests establish independent state trajectories through rank changes and restores. Identify arithmetic differences and evidence limits for each size. Pinned sources only.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-FACTOR-PARITY"
+    ],
+    "state": "waiting",
+    "priority": 146,
+    "effective": 146,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-NATIVE-STATE",
+     "SESSION-FACTOR-CHAIN",
+     "SESSION-REVISION"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-FACTOR-PARITY",
+    "deliverables": [
+     "SESSION-FACTOR-PARITY"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-META-EXACT",
     "title": "Preserve exact metadata through both joins",
     "action": "Compare nullable integer joins against an independent synthetic integer oracle. Require exact note, deck and preset groups, flags and order. Reject float input, overflow and unintended collisions. Keep intentional missing deck and preset sharing. No trainer edits.",
@@ -12532,11 +12590,10 @@
     "members": [
      "SESSION-INFLUENCE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 143,
     "effective": 143,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-BOUNDARY-RISK",
      "SESSION-DECISION"
@@ -12548,7 +12605,8 @@
     "deliverables": [
      "SESSION-INFLUENCE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T05:05:53+00:00"
    },
    {
     "id": "SESSION-W8-MASK",
@@ -12674,10 +12732,10 @@
     "members": [
      "SESSION-CHOICE-SUPPORT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 142,
     "effective": 142,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-POOL-BRIDGE",
      "SESSION-DISAGREE"
@@ -12689,8 +12747,10 @@
     "deliverables": [
      "SESSION-CHOICE-SUPPORT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T05:00:14+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:00:14+00:00",
+    "ended_at": "2026-12-20T05:05:53+00:00",
+    "outcome": "Across six invented paired choices the same observations allowed two fewer to three more forgotten cards. No policy verdict."
    },
    {
     "id": "SESSION-MASK-INVARIANT",
@@ -13628,7 +13688,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:07",
+   "elapsed": "10:09",
    "progress": null,
    "eta": "~07:11"
   }

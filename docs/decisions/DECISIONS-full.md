@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-55 - Review native state trajectories (Agent)
+
+[Next-card evidence](../session-selector/HANDOFF.md#evidence-for-the-next-card-choice-session-choice-support) allowed both directions in the invented comparison. Fresh ranking under D-1219-02 preserves history-level sensitivity, native projection compatibility and session history after replay in that order. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Scheduling remains the priority under D-1217-11. No change to device budgets or grade stops.
+
+Native low-rank state compatibility (SESSION-FACTOR-PARITY) builds on native state precision (SESSION-NATIVE-STATE), factor restoration (SESSION-FACTOR-CHAIN) and scoring revision compatibility (SESSION-REVISION). Compare the historical scorer (7b7a86c7) and build 126 (98489228f) for Small six-bit and Tiny eight-bit factors. Distinguish single writes seeded from scorer state from independent chains through rank changes and restores. Identify the first arithmetic difference and missing evidence for each size. Allow 30 CPU minutes for source inspection. Stop on duplicate evidence, source drift, ambiguous routing, timeout or any need for execution, models or real inputs. No new test, precision selection or scoring. Reassess upon the next CPU assignment and before another 674-minute GPU assignment reduces unstarted coverage from 2,614 to 1,940 minutes.
+
 ### D-1220-54 - Compare history features after replay (Agent)
 
 [Queue stability margins](../session-selector/HANDOFF.md#queue-stability-margins-session-queue-margin) established exact perturbation distances on invented near-threshold pools. Fresh ranking under D-1219-02 preserves next-card choice evidence, history-level sensitivity and native projection compatibility in that order. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Scheduling remains the priority under D-1217-11. No change to device budgets or grade stops.
