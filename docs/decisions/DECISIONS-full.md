@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-81 - Keep the reserve shortfall visible (Agent)
+
+The [native score trace](../cadence-pack/HANDOFF.md#native-queue-score-routing-due-score-route) shows a one-row batch tail on production macOS and separate scalar and fallback paths. The [isolation review](../w03-parity/HANDOFF.md#offline-compiler-isolation-w03-isolation) found no intermediate evidence to identify when the driver loaded. No timing or prediction comparison resulted.
+
+Fresh ranking under D-1219-02 after D-1220-80 found no further independent CPU deliverable that could change these decisions within scope. The three ready CPU slots remain unfilled. No pending arm is superseded. The four approved jobs cover 1,940 minutes, 174 below warning. After Small gap (SM238-GAP), 1,266 minutes would remain, 174 below the floor. Keep the shortage open. No extension, retry or new experiment approved. Four-week shares and the December 28 exploration review remain as recorded in D-1220-80.
+
+1. Session evaluation needs authenticated event and card mapping and independent checkpoint exposure records. Desktop scheduling needs evidence of the actual platform, cache and fallback path. No new scoring budget.
+2. Tiny speed checks need authenticated matching archive builds or independent proof of driver exclusion across the process tree. Both stops stand. Zero GPU minutes.
+3. Tiny gap training needs both verified controls, tested live enforcement, feasible paired evaluation and a separate ranked budget. Exclude the proposed 592 minutes from available work.
+
+Keep Small history (SM238-HISTORY) running. Reassess at the next existing wake or material change. Avoid repeating source checks without new evidence.
+
 ### D-1220-80 - Hold both Tiny compiler checks (Agent)
 
 [Tiny recurrence instruction order](../w03-parity/HANDOFF.md#tiny-recurrence-instruction-order-w03-codegen) stopped after the first compilation and disassembly when a CUDA driver module appeared. No explicit context or kernel launch was requested. The load point and implicit activity are unknown. Preserve the stop and exclude partial outputs. [Tiny normalization](../w02-parity/HANDOFF.md#tiny-normalization-instruction-order-w02-codegen) shares that route and lacks independently authenticated matching builds. Hold both. No retry, agreement or speed claim.

@@ -306,3 +306,18 @@ Cross three callers, six card states, four work stamps, two displayed IDs, three
 Run private `artifacts/factory-page/codex/due-pin-recovery/fixtures.py` once under cpu-heavy, one thread, five CPU minutes reserved and a 275-second cap. Read ticket and exit in `artifacts/factory-page/codex/due-pin-recovery/queue.log`. Verify terminal history and release with `.venv/Scripts/python.exe -B scripts/r01_queue.py status --read-only`, then `artifacts/factory-page/codex/due-pin-recovery/passed.json` or STOP. Require the three build 126 blobs, wrapper SHA256 `0070aca0f64937fbff9cfe93793eb6052e784ab69c52693aec3d095c2c58116e` and UTF-8 checker `e55683370a4c79cea14fde55b88cd4a64bc974d7381cda017c99d0c7a8b84aca`. Stop on pause, discrepancy, missed fault, source drift or timeout. No retry, app execution, scoring or release.
 
 **Outcome, December 20.** Shown-card recovery after refresh (002951-duepinrecovery) passed 1,728 invented cases and 1,728 failed-install controls in 0.8 seconds. Six cases supported both fields. Twelve supported the count alone and twelve the head alone. Eighteen fresh but conflicting heads invalidated an otherwise plausible reservation. Require independent fresh witnesses before claiming that both the count and first card survived. These are designed cases, not observed app frequencies. Callback order and real behavior remain unverified. Receipt SHA256 `5f34388f4e19bbb52cf7557082fc2717d17ea96e6fa9c22fcc2beae500867d82`. No rerun.
+
+## Native queue score routing (DUE-SCORE-ROUTE)
+
+Build 126. The [full refresh](#full-refresh-work-state-refresh) and [partial refresh](https://github.com/JSchoreels/anki/blob/98489228f/qt/aqt/rwkv/queue_scores.py#L316-L401) can supply different candidate subsets and cache hits to scoring. Count misses per native request, after cache lookup and any split. For a reviewer or browser using the retrievability interface, [explicit and warm states](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/engine.rs#L1147-L1193) converge at the [same dispatch](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/engine.rs#L4521-L4617).
+
+| Misses in one call | Production macOS chunk sizes | Other platforms and default test dispatch |
+| ---: | --- | --- |
+| 1 | 1 | 1 scalar row |
+| 127 | 127 | 127 scalar rows |
+| 128 | 128 | 128 scalar rows |
+| 129 | 128 + 1 | 129 scalar rows |
+
+The tail remains on the batch path even for one row. Independent scalar rows can still run in parallel. The first potentially different operation is the feature projection after masking. The [scalar projection](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/engine.rs#L8365-L8450) starts from bias or zero. The production macOS batch projection uses matrix multiplication then adds any bias. Accumulation order and actual differences for a given weight remain unverified.
+
+[Fallback requests](https://github.com/JSchoreels/anki/blob/98489228f/qt/aqt/rwkv/prediction_batches.py#L558-L660) can use full review prediction when retrievability is unavailable, or call predict_review per candidate when the batch interface is missing. [Full heads](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/engine.rs#L4496-L4520) use review_features per row. A single fallback and a one-row fast request can therefore use different paths. The actual backend and cached path for an individual refresh remain unknown. The [129-row test](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/engine.rs#L13615-L13674) allows a maximum difference of 0.000001 on one fixture. It does not certify threshold membership, rank ties or cross-platform agreement. No execution or new latency measurement.

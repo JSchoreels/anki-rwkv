@@ -99,10 +99,13 @@ The [compiler checks](decisions/DECISIONS-full.md#d-1220-80---hold-both-tiny-com
 
 The [public export specifications](session-selector/COMPARISONS.md#public-event-identity-across-exports-session-index-provenance) do not provide the common pre-filter identity and card map needed to resolve 3,724 ambiguous signatures.
 
-The remaining source reviews cost zero GPU minutes.
+[Native queue scoring](cadence-pack/HANDOFF.md#native-queue-score-routing-due-score-route) keeps a one-row batch tail on production macOS for 129 misses. [Compiler isolation](w03-parity/HANDOFF.md#offline-compiler-isolation-w03-isolation) remains unverified across the process tree.
 
-1. Trace how reviewer and browser dispatch scores around 128 candidates.
-2. Identify which compiler dependencies prevent a verified driver-free check.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-81---keep-the-reserve-shortfall-visible-agent) require new evidence. All three CPU reserve slots are open. Four approved GPU arms cover 1,940 minutes.
+
+1. Require producer and checkpoint evidence for evaluation and observed desktop routing for scheduling. No new GPU allocation.
+2. Reconsider Tiny speed only with authenticated matching builds or verified driver exclusion. Zero GPU minutes.
+3. Require both controls, live enforcement tests, feasible evaluation and separate budget before Tiny gap training. Its proposed 592 minutes are excluded.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

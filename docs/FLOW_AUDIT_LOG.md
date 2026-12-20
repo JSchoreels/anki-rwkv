@@ -2971,3 +2971,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,543 ignored files, zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - A driver module was present after generic forward compilation and disassembly, absent at entry. The precise load point and implicit activity are unknown. No explicit context or kernel launch requested. Preserve STOP and exclude partial outputs. No retry.
+
+## 2026-12-20 09:27 Brussels — Tiny isolation stop publication (002996-factory-offline-stop)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (5cd9b4cf, preceding scan 401,543 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Detached administrative record with no worker command. Both Git and ledger claims cleared.

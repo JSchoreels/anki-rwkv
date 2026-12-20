@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Keep the reserve shortfall visible (D-1220-81)](DECISIONS-full.md#d-1220-81---keep-the-reserve-shortfall-visible-agent). The source reviews are complete. Preserve all four remaining permits. Reassess on new evidence or the next wake.
 - **Agent** - [Hold both Tiny compiler checks (D-1220-80)](DECISIONS-full.md#d-1220-80---hold-both-tiny-compiler-checks-agent). Preserve the isolation failure. Investigate event identity, native score routing and driver dependencies from source only.
 - **Agent** - [Trace the fused cutoff decision (D-1220-79)](DECISIONS-full.md#d-1220-79---trace-the-fused-cutoff-decision-agent). Different retained ranks block arithmetic parity. Keep both offline speed checks and starting checkpoint exposure first. No additional device work.
 - **Agent** - [Trace starting checkpoint exposure (D-1220-78)](DECISIONS-full.md#d-1220-78---trace-starting-checkpoint-exposure-agent). Synthetic masking preserved active codes. Check the cutoff and both offline speed proposals first. Document inherited exposure before scoring.
