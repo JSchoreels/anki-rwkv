@@ -2753,3 +2753,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,441 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified three source pins and receipt 9101a7c2. Both configuration digests matched and four output destinations were absent.
+
+## 2026-12-20 07:51 Brussels — Tiny shift preparation (002965-factory-tiny-shifts)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, preceding scan 401,441 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Tiny preflight publication (e0016b83) verified.
+
+## 2026-12-20 07:55 Brussels — Tiny packed shifts (002966-tinyf8shift)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (5 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,450 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified pinned sources and receipt ddec6fcb. The 130 swaps and two forced re-encodings were effective.

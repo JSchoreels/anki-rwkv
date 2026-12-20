@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T07:56:29+01:00",
- "updated": "2026-12-20 07:56",
- "material": "b41e0a84d380055e",
+ "generated_at": "2026-12-20T07:58:14+01:00",
+ "updated": "2026-12-20 07:58",
+ "material": "6e50cb32d75384e4",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -10795,7 +10795,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T06:52:03+00:00",
-    "ended_at": "2026-12-20T06:56:20+00:00"
+    "ended_at": "2026-12-20T06:56:20+00:00",
+    "outcome": "All 15 restores matched the synthetic reference. Re-encoding the constructed subnormal example changed the next read and stored shift in both roles."
    },
    {
     "id": "TINY-F8-ADAPTER",
@@ -15640,7 +15641,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:33",
+   "elapsed": "0:35",
    "progress": null,
    "eta": "~18:36"
   }
@@ -21094,6 +21095,23 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "TINY-F8-SHIFT",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T07:55:22+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny packed shifts (TINY-F8-SHIFT)",
+   "eval": "Two invented cards and a shared note",
+   "takeaway": "The stored shifts matched the CPU reference across 68 writes, 136 queries and 15 splits. All 130 swaps and two forced re-encodings changed the next read and store.",
+   "detail": {
+    "verdict": "Preserve encoded bytes on read. The constructed example cannot estimate the frequency of changes in production.",
+    "notes": [
+     "Invented recurrence only. Native parity and trained predictions remain untested."
     ]
    }
   },

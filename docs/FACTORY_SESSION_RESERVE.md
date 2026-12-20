@@ -75,11 +75,12 @@ The [Tiny restore check](session-selector/HANDOFF.md#tiny-eight-bit-query-and-re
 
 The [preflight](#tiny-candidate-preflight-tiny-gap-preflight) verified both configurations in isolation. The [next priorities](decisions/DECISIONS-full.md#d-1220-68---connect-scheduling-checks-before-scoring-agent) cost zero GPU minutes.
 
-1. Tiny packed shifts (TINY-F8-SHIFT) tests whether the restored shifts preserve the next invented update.
-2. Tiny control enforcement prototype (TINY-GAP-GUARD) checks that a failed control blocks both proposed arms.
-3. Tiny scoring adapter (TINY-F8-ADAPTER) compares inserted queries against uninterrupted updates with a dummy model.
-4. Small scheduling driver (SMALL-DRIVER) connects all four masks and both clocks in a synthetic replay.
-5. Development benchmark admission packet (SESSION-PACKET) specifies the evidence needed for a separate scoring decision.
+The [packed shift check](session-selector/HANDOFF.md#tiny-packed-shifts-tiny-f8-shift) reproduced the reference across all 15 splits. Re-encoding a constructed subnormal example altered the next read and store.
+
+1. Tiny control enforcement prototype (TINY-GAP-GUARD) checks that a failed control blocks both proposed arms.
+2. Tiny scoring adapter (TINY-F8-ADAPTER) compares inserted queries against uninterrupted updates with a dummy model.
+3. Small scheduling driver (SMALL-DRIVER) connects all four masks and both clocks in a synthetic replay.
+4. Development benchmark admission packet (SESSION-PACKET) specifies the evidence needed for a separate scoring decision.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
@@ -195,3 +196,9 @@ Under D-1220-66 and D-1220-67, use one detached single-thread cpu-heavy ticket f
 Check the live queue, pause markers and `artifacts/factory-page/codex/tiny-gap-preflight/fixtures.py` (SHA256 `67ca5453487cdfa562b04a474147df9904fb4f702c531b1b15ad8ea00c4a8111`). Verify ticket, exit, claim release and `artifacts/factory-page/codex/tiny-gap-preflight/queue.log`. Require `artifacts/factory-page/codex/tiny-gap-preflight/passed.json` with two arms, four absent destinations, plan 0a77c095, base options b7663cb0 and ordered configuration digest `68f8f9ff1f9f37d703a530a6d5f37258638278b9d9aacd16e733be4a6afe106a`. Preserve STOP or discrepancies. No retry, permit creation, model execution, GPU work or scoring.
 
 **Outcome, December 20.** Tiny candidate preflight (002964-tinygappreflight) prepared both draft configurations in scratch. Both matched the original filtered plan, base options, stock master and optimizer requirements. All four pass destinations were absent. Configuration digest 68f8f9ff matched the independent expectation. The frozen launcher and permits stayed unchanged. This removes the preparation blocker only. Control enforcement, evaluation feasibility and a separate training budget remain open. Receipt SHA256 `9101a7c20aa1fd0a98a974b911cbb13e2f7c90c0f63c82c842a98d16bd0b2a62`.
+
+## Tiny control enforcement prototype (TINY-GAP-GUARD)
+
+Use one detached cpu-heavy ticket under D-1220-67. Reserve five CPU minutes with one thread and a 275-second cap. The [scratch prototype](../scripts/check_tiny_gap_guard.py) uses the existing reserve calculation, dispatch sequence and ticket check with temporary invented records. Both reservations and submissions are simulated. The synthetic receipt stands in for a separately authenticated result. The test does not install a guard or validate a production snapshot.
+
+Check queue and pause markers before dispatch. The wrapper at `artifacts/factory-page/codex/tiny-gap-guard/fixtures.py` has SHA256 `22ce4d13129bdbc75ef1ef689b173e4263b9111744c405b0e946e27259a30c86`. Confirm ticket exit and release in `artifacts/factory-page/codex/tiny-gap-guard/queue.log`. Require `artifacts/factory-page/codex/tiny-gap-guard/passed.json` with 48 blocked attempts, eight interruptions before simulated execution and two clean paths. The provisional 592 minutes are invented test coverage only. Require zero candidate credit on each fault. Stop on pause, drift, discrepancy, missed fault, timeout or access to live operations by the test. Preserve STOP and never retry. No new GPU work or service changes.
