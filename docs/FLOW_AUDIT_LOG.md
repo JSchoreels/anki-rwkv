@@ -1976,3 +1976,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (43911d54, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,016 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified runner, checker, prior and receipt. All 30 cases passed. Peak paired capture storage was 9,445,376 bytes.
+
+## 2026-12-20 01:42 Brussels — Publish four-head storage and metadata plan (002854-factory-stream-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,016 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Four-head storage and metadata plan (e57079f7) verified.
+
+## 2026-12-20 01:45 Brussels — Mixed metadata through encoding (002855-sessionmetapipe)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (4.2 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (e57079f7, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,024 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified runner, all nine pins and receipt. All 24 synthetic comparisons passed and 12 metadata faults were rejected.

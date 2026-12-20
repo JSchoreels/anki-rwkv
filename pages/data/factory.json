@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:49:20+01:00",
+ "generated_at": "2026-12-20T01:49:35+01:00",
  "updated": "2026-12-20 01:49",
- "material": "98a118ae84ceee8f",
+ "material": "aaecc0efadd983dc",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -10655,7 +10655,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:51",
+   "elapsed": "5:52",
    "progress": null,
    "eta": "~07:11"
   }
@@ -16039,6 +16039,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-META-PIPE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T01:45:09+01:00",
+   "gpu_minutes": 0,
+   "name": "Mixed metadata through encoding (SESSION-META-PIPE)",
+   "eval": "24 synthetic comparisons across 192 query rows",
+   "takeaway": "All 68 identity and day features matched the scalar reference after the isolated integer join.",
+   "detail": {
+    "verdict": "The synthetic reader and encoder preserved missing-card identities and shared groups.",
+    "notes": [
+     "Rejected 12 metadata faults. Invented rows included repeated missing cards and IDs above 2^53.",
+     "Historical assignments and clock evidence remain unresolved. No production changes or real scoring."
+    ]
+   }
+  },
   {
    "id": "W03-STREAM",
    "track": "speed",

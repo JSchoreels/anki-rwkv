@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-15 - Trace Tiny gradient copies in the carried path (Agent)
+
+After assigning streaming paired recall (SESSION-REPORT-STREAM), two CPU preparations remained. The fresh ranking under D-1219-02 keeps newest-first Tiny snapshots (T24-REVERSE) and Tiny recurrence indexing (W03-INDEX) first, then adds Tiny gradient copies (W05-GRAD-FLOW, 45 CPU minutes). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+The [layout check](../w03-parity/HANDOFF.md#tiny-backward-memory-layout-w05-layout) priced a hypothetical padded FP32 copy at nearly 16 MiB. Trace the [carried equations](../../scripts/state_carry_train.py) at `bf5c05cd` using invented CPU tensors and autograd hooks from the output projection through the gate, bonus and normalization to the recurrence boundary. Record incoming strides, storage sharing and bytes copied at both contiguous conversions. Compare packed and padded upstream gradients at 128, 129 and a partial-tile length in FP32 and BF16. Require deliberately padded direct controls to force detected copies.
+
+Stop on source drift, ambiguous backend assumptions, missed controls or equivalent evidence. Keep real inputs, native kernels, device and timing work closed. Withdraw the unstarted check if superseded. No queued task is superseded.
+
 ### D-1220-14 - Check Tiny recurrence indexing before compilation (Agent)
 
 After assigning mixed metadata through encoding (SESSION-META-PIPE), two CPU preparations remained. The fresh ranking under D-1219-02 keeps streaming paired recall (SESSION-REPORT-STREAM) and newest-first Tiny snapshots (T24-REVERSE) first, then adds Tiny recurrence indexing (W03-INDEX, 60 CPU minutes). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
