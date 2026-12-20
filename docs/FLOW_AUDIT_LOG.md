@@ -3013,3 +3013,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,566 ignored files scanned and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
 - Both passes recorded 22,006 updates. A restricted process view caused an erroneous stale retirement at 11:51 Brussels. The preserved record matched the original wrapper, child, creation time and start. Host verification confirmed both restored claims on the same ticket. No duplicate or timing overlap. Both lanes transferred to Small gap (003002-sm238) at 18:55:35, the same second as exit.
+
+## 2026-12-20 19:03 Brussels — Small history receipt (003003-factory-history-receipt)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (630665e4, preceding scan 401,566 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- The administrative lock released Git and ledger without a worker command.
+
+## 2026-12-20 19:04 Brussels — Small history projection weights (003004-sessionhistorymask)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3.2 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (630665e4, 401,574 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
+- Single detached CPU ticket released its claim. No timing overlap. Receipt and source pins matched. Both passes met the session mask expectations. Preset weights still block unmasked export.
