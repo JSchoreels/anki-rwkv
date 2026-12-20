@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-63 - Separate scoring costs and peak replacement space (Agent)
+
+[Shown-card recovery](../cadence-pack/HANDOFF.md#shown-card-recovery-after-refresh-due-pin-recovery) found that twelve synthetic cases supported a count alone and twelve a head alone. Withhold unsupported claims about either field. No actual callback order was tested. The fresh ranking under D-1219-02 keeps scheduling first under D-1217-11. After wide Tiny reduction arithmetic (W02-ARITHMETIC), prioritize Tiny gap transfer feasibility (TINY-GAP-PLAN) and native packed state ownership (SESSION-PACK-OWNER). Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve grading stops and existing budgets. The possible Tiny gap pair would still leave coverage 256 minutes below the current warning after the second Small handoff. Neither arm counts today.
+
+Allow 20 CPU minutes for session scoring cost (SESSION-SCORE-COST). Compare published matched Small (SM231) and four-arm pilot (SM232) timings. Separate queue occupancy, synchronized scoring, preparation, extra queries and unknown overhead. Identify comparable units and leave Tiny or unknown work unpriced. Stop at unsupported scaling or need for fresh data.
+
+Allow 20 CPU minutes for Tiny replacement peak space (T24-PEAK). Use the existing six published peak totals and source to separate old and candidate roots, shared records, journal and index before reclamation. Derive when the replacement cannot fit despite sufficient retained space. Stop on missing generation evidence or source drift. Withdraw either pending review if superseded. No execution of the studies, data access, migration, scoring, new GPU minutes or release.
+
 ### D-1220-62 - Check Tiny gap feasibility and native state ownership (Agent)
 
 [Training receipt to export](../session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) caught all 48 synthetic substitutions, including changes hidden by W8 quantization. Real weights remain unverified. The [reserve decision](../FACTORY_SESSION_RESERVE.md#reserve-eligibility-decision-session-refill) found five authorized unstarted packets and no other eligible minutes. A fresh ranking under D-1219-02 keeps scheduling first under D-1217-11. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Keep shown-card recovery after refresh (DUE-PIN-RECOVERY) first and retain wide Tiny reduction arithmetic (W02-ARITHMETIC).

@@ -2648,3 +2648,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (af2d3947, ticket in queue.log) · 6 pushed: ok (no ahead commits, 401,373 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified wrapper, nine pins, both helpers, exporter and schema fingerprints. All six synthetic roles bound. Twelve exports and 48 rejections. Six hidden changes each to active and disabled columns.
+
+## 2026-12-20 06:59 Brussels — Record training receipt to export and reserve eligibility (002950-factory-export-reserve)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, preceding scan 401,373 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Export and reserve publication (c026e36d) verified.
+
+## 2026-12-20 07:07 Brussels — Shown-card recovery after refresh (002951-duepinrecovery)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.8 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (c026e36d, ticket in queue.log) · 6 pushed: ok (no ahead commits or stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified wrapper, checker and three build 126 source blobs. All 1,728 invented cases and 1,728 failed-install controls passed. Eighteen conflicting heads required a rebuild.

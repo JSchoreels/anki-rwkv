@@ -65,12 +65,13 @@ The [anchored queue lifecycle](cadence-pack/HANDOFF.md#anchored-queue-lifecycle-
 
 The [synthetic cache check](session-selector/HANDOFF.md#benchmark-cache-provenance-session-cache-bind) rejected all 36 stale contexts and 21 invalid pairs or manifests. Matching lengths cannot establish membership without a trusted original record.
 
-[Training receipt to export](session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) bound 12 synthetic files to six final masters and rejected all 48 substitutions. The [reserve review](#reserve-eligibility-decision-session-refill) found five unused permits. The [next priorities](decisions/DECISIONS-full.md#d-1220-62---check-tiny-gap-feasibility-and-native-state-ownership-agent) cost zero GPU minutes.
+[Training receipt to export](session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) bound 12 synthetic files to six final masters and rejected all 48 substitutions. The [reserve review](#reserve-eligibility-decision-session-refill) found five unused permits. The [shown-card recovery check](cadence-pack/HANDOFF.md#shown-card-recovery-after-refresh-due-pin-recovery) found that fresh counts and first-card identity require separate evidence. The [next priorities](decisions/DECISIONS-full.md#d-1220-63---separate-scoring-costs-and-peak-replacement-space-agent) cost zero GPU minutes.
 
-1. Shown-card recovery after refresh (DUE-PIN-RECOVERY) determines when the count and first choice need fresh evidence.
-2. Wide Tiny reduction arithmetic (W02-ARITHMETIC) identifies what future comparisons must distinguish.
-3. Tiny gap transfer feasibility (TINY-GAP-PLAN) checks whether two missing contrasts can use the existing controls.
-4. Native packed state ownership (SESSION-PACK-OWNER) traces whether an unchanged state can be encoded twice.
+1. Wide Tiny reduction arithmetic (W02-ARITHMETIC) identifies what future comparisons must distinguish.
+2. Tiny gap transfer feasibility (TINY-GAP-PLAN) checks whether two missing contrasts can use the existing controls.
+3. Native packed state ownership (SESSION-PACK-OWNER) traces whether an unchanged state can be encoded twice.
+4. Session scoring cost (SESSION-SCORE-COST) separates comparable Small work from unknown timing costs.
+5. Tiny replacement peak space (T24-PEAK) examines how much storage is required before cleanup.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
