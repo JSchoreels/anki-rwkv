@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:36:33+01:00",
- "updated": "2026-12-20 02:36",
- "material": "ac717d419d5abd25",
+ "generated_at": "2026-12-20T02:42:53+01:00",
+ "updated": "2026-12-20 02:42",
+ "material": "76e346244e164da6",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2754,13 +2754,14 @@
     "effective": 104,
     "level": 6,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare card and shared-note shifts with a scalar reference for both mixer roles. Determine whether extra live and boundary probes or split restoration change the next true read. Require exact bytes, unchanged inputs and rejection of owner, scale, self-selection and probe-write faults. Stop on ambiguity, mismatch, missed control, source drift, equivalent evidence or device dependency. No inference or scoring.",
     "ref": "SESSION-SHIFT",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T01:34:05+00:00",
+    "ended_at": "2026-12-20T01:40:58+00:00",
     "milestone": "SESSION-SHIFT"
    },
    {
@@ -3940,14 +3941,38 @@
     "effective": 104,
     "level": 11,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Deliver one synthetic adapter from verified scoring files to paired reports for primary Small and Tiny roles. Compare both format policies separately against independent loss, AUC, calibration and interval references. Reject post-verification replacement, size or clock swaps and changed masks. Discard partial reports. Stop on mismatch, missed control, source drift, equivalent evidence or real data requirement. No scoring admission or format selection.",
     "ref": "SESSION-SCORE-REPORT",
+    "path_minutes": 60,
+    "assigned_at": "2026-12-20T01:40:58+00:00",
+    "milestone": "SESSION-SCORE-REPORT"
+   },
+   {
+    "id": "SESSION-GAP-CLOCK",
+    "title": "Separate Small gap effects at both clocks",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-FACTORIAL",
+     "SESSION-PRIMARY",
+     "SESSION-COVERAGE",
+     "SESSION-MASK-BIND",
+     "SESSION-SCORE-PINS"
+    ],
+    "priority": 104,
+    "effective": 104,
+    "level": 11,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare the four synthetic Small roles under each format policy. Match live and boundary keys, retain full live separately and estimate gap effects and interaction with paired history draws. Require an effective membership reversal. Reject swapped roles, clock leakage, mismatched masks and missing rows. Stop on arithmetic mismatch, missed control, source drift, equivalent evidence or real inputs. Descriptive only. No scoring admission.",
+    "ref": "SESSION-GAP-CLOCK",
     "wait_for": "lane",
     "path_minutes": 60,
-    "milestone": "SESSION-SCORE-REPORT"
+    "milestone": "SESSION-GAP-CLOCK"
    },
    {
     "id": "W03-START",
@@ -8466,10 +8491,10 @@
     "members": [
      "SESSION-SHIFT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 104,
     "effective": 104,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-SLOTS",
      "SESSION-FACTOR-CHAIN",
@@ -8482,8 +8507,10 @@
     "deliverables": [
      "SESSION-SHIFT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T01:34:05+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T01:34:05+00:00",
+    "ended_at": "2026-12-20T01:40:58+00:00",
+    "outcome": "All 720 synthetic reads and 700 split histories matched. All 16 injected faults were detected. Real selector behavior and native persistence remain untested."
    },
    {
     "id": "SESSION-TIME-SOURCE",
@@ -10210,11 +10237,10 @@
     "members": [
      "SESSION-SCORE-REPORT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 104,
     "effective": 104,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-SCORE-PINS",
      "SESSION-MASK-BIND",
@@ -10227,6 +10253,42 @@
     "focus": "SESSION-SCORE-REPORT",
     "deliverables": [
      "SESSION-SCORE-REPORT"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-20T01:40:58+00:00"
+   },
+   {
+    "id": "SESSION-GAP-CLOCK",
+    "title": "Separate Small gap effects at both clocks",
+    "action": "Compare the four synthetic Small roles under each format policy. Match live and boundary keys, retain full live separately and estimate gap effects and interaction with paired history draws. Require an effective membership reversal. Reject swapped roles, clock leakage, mismatched masks and missing rows. Stop on arithmetic mismatch, missed control, source drift, equivalent evidence or real inputs. Descriptive only. No scoring admission.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Small session factorial (SM238)"
+    ],
+    "members": [
+     "SESSION-GAP-CLOCK"
+    ],
+    "state": "waiting",
+    "priority": 104,
+    "effective": 104,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-FACTORIAL",
+     "SESSION-PRIMARY",
+     "SESSION-COVERAGE",
+     "SESSION-MASK-BIND",
+     "SESSION-SCORE-PINS"
+    ],
+    "level": 11,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-GAP-CLOCK",
+    "deliverables": [
+     "SESSION-GAP-CLOCK"
     ],
     "completed": 0
    },
@@ -11134,7 +11196,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "6:39",
+   "elapsed": "6:45",
    "progress": null,
    "eta": "~07:11"
   }
