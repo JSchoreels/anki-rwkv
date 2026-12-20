@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-21T00:00:14+01:00",
- "updated": "2026-12-21 00:00",
- "material": "c6c07cb751df9460",
+ "generated_at": "2026-12-21T00:48:47+01:00",
+ "updated": "2026-12-21 00:48",
+ "material": "c7540c1983332be3",
  "summary": "running 003002",
  "graph": {
   "version": 1,
@@ -16321,8 +16321,8 @@
   }
  },
  "roadmap": {
-  "reviewed": "2026-12-17",
-  "weekly": "First priority · Keep the gain from session inputs when a question appears and keep the due count and Ascending R stable between answers. Anchored membership and order passed the Small fixture. Real timer behavior and desktop parity remain open. Grade weighting is background work.",
+  "reviewed": "2026-12-21",
+  "weekly": "21–27 December · Finish the Small session comparison (SM238), then train the Tiny control and history pair (SM239). Run Tiny lapse memory (SM240) last. Keep live prediction separate from scheduling. Last week accuracy took 99.76% of completed GPU time. Favor a credible size or speed improvement at the next ranking.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -16330,28 +16330,28 @@
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Six session inputs helped live recall and hurt last-answer estimates near 82%. Test the anchored queue separately from live recall."
+    "milestone": "Isolate the gap and two history inputs on Small. Before scoring, verify event and card identities, checkpoint exposure and independent evaluation histories."
    },
    {
     "key": "size",
     "name": "Smaller models",
     "target": 30,
     "metric": "Weight size, state bytes and replay cost",
-    "milestone": "Keep the existing state format. Compact headers saved space but required reconstruction in synthetic maps. Reopen only with a credible replay benefit."
+    "milestone": "Keep Tiny’s current state format. Six-bit Tiny (SM225) exceeded the numerical limit. Require a demonstrated precision fix or a smaller format with a measurable replay benefit."
    },
    {
     "key": "speed",
     "name": "Training speed",
     "target": 20,
     "metric": "Reviews/s and elapsed time at equal quality",
-    "milestone": "Tiny matched all 25 updates. Speed experiments can proceed automatically within budget if correctness is preserved."
+    "milestone": "Keep the Tiny selector control. Its 0.56% estimated gain was below 1.10% control variation. Reopen kernel work with matching compiler evidence or verified driver isolation."
    },
    {
     "key": "delivery",
     "name": "Confirmation and delivery",
     "target": 10,
     "metric": "Replicated gains and verified integrations",
-    "milestone": "Keep build 126 unchanged. Test a stable queue across reopen, restore and undo. Allow real learning steps and spacing timers to expire."
+    "milestone": "Check real desktop cache and fallback behavior before changing due counts or Ascending R. Freezing at session opening raised Small LogLoss by 6.88% in the pilot."
    }
   ],
   "windows": [
@@ -17166,7 +17166,7 @@
    "track": "accuracy",
    "ticket": "003002-sm238",
    "started": "18:55",
-   "elapsed": "5:04",
+   "elapsed": "5:53",
    "progress": null,
    "eta": "~06:09"
   }
@@ -17453,7 +17453,7 @@
    "minutes": 674,
    "what": "Small with gap, position and recent lapses (SM238-BOTH).",
    "when": "Two public training passes · 674 GPU minutes estimated, 840 maximum",
-   "decides": "Test whether the gap adds information beyond the two history features. Verify masks and both pass orders before separate scoring.",
+   "decides": "Does the gap add predictive value beyond session position and recent lapses? Verify both pass orders and masks against the three other Small arms. Training alone cannot answer the accuracy question.",
    "state": "planned"
   },
   {
@@ -17483,7 +17483,7 @@
    "minutes": 65,
    "what": "Tiny lapse memory (SM240-PAIR). Fit and compare all four variants in one paired screen.",
    "when": "After session training · 65 GPU minutes estimated, 120 maximum",
-   "decides": "Compare three past-only signals against the same Tiny baseline on 128 public training histories held out of these fits. Require matched labels, calibration and grade checks. Discovery only.",
+   "decides": "Compare three past-only signals against baseline on 128 public training histories held out of these fits. Verify all four file hashes before loading, then arm identities, matched labels, calibration and grade losses. Discovery only.",
    "state": "planned"
   },
   {
@@ -21472,7 +21472,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Small session factorial (SM238)",
-   "why": "The control and history arms finished training. Gap alone is running and combined Small follows. Before scoring, verify shared event and card identities, checkpoint exposure and feature masks. Accuracy remains unmeasured. Keep the six-input baseline for context.",
+   "why": "The control and history arms finished training. Gap alone is on its second pass. Combined Small follows. Verify both passes, orders and feature masks. Scoring needs producer event and card mappings, checkpoint exposure and an independent cohort. Accuracy remains unmeasured.",
    "since": "12-19T19:55"
   },
   {
@@ -21574,15 +21574,15 @@
   {
    "id": "SM236",
    "track": "accuracy",
-   "status": "next",
+   "status": "parked",
    "item": "Big layer order (SM236)",
-   "why": "Compare the two presets from PR #8 after independent design review and synthetic checks of architecture and head monotonicity. No GPU time approved.",
+   "why": "The two presets from PR #8 need a pinned implementation and permission for isolated synthetic tests. Check that the monotone head applies to the model used for evaluation. No GPU time approved.",
    "since": "12-19T11:09"
   },
   {
    "id": "SM237",
    "track": "accuracy",
-   "status": "next",
+   "status": "parked",
    "item": "Big carry regularization (SM237)",
    "why": "The trainer source matches the contributor’s clarification. Review the combined implementation and obtain permission for synthetic stability tests before comparing scales 0 and 0.1 with identical cool-downs. No GPU time approved.",
    "since": "12-19T11:09"
@@ -22028,11 +22028,11 @@
    "since": "12-13T16:53"
   },
   {
-   "status": "next",
+   "status": "parked",
    "id": "SM176",
    "track": "data readiness",
    "item": "January donation-only training feasibility (SM176)",
-   "why": "The 14 December summary shows 7,921 groups with reviews, 921 above the 7,000 target. Require eligible disjoint groups after deduplication and exclusions before any training. Keep the 2,000 test donors sealed.",
+   "why": "Wait for the January snapshot and authorized eligibility counts. Verify disjoint groups after deduplication and exclusions before any training. Keep the 2,000 test donors sealed.",
    "since": "12-13T10:06"
   },
   {

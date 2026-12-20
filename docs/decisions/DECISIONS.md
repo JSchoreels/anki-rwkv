@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-21
+
+- **Agent** - [Keep session training first and separate held work from the queue (D-1221-01)](DECISIONS-full.md#d-1221-01---keep-session-training-first-and-separate-held-work-from-the-queue-agent). Finish Small and Tiny session training before Tiny lapse memory. At the next ranking favor a credible size or speed improvement. Big proposals and January readiness still have unmet prerequisites.
+
 ## 2026-12-20
 
 - **Agent** - [Verify Tiny checkpoint files before loading (D-1220-87)](DECISIONS-full.md#d-1220-87---verify-tiny-checkpoint-files-before-loading-agent). Test the four file hashes and arm assignments together on invented states. Preserve all four GPU slots.

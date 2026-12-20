@@ -13,6 +13,20 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1221-01 - Keep session training first and separate held work from the queue (Agent)
+
+**Monday review, 21–27 December.** Completed GPU work in Brussels, including failed attempts. The active Small gap job is excluded. No time was unassigned.
+
+| Window | GPU hours | Accuracy | Size | Speed | Delivery |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 14–20 December | 94.12 | 99.76% | 0.01% | 0.24% | 0% |
+| 24 November–21 December | 472.92 | 85.16% | 9.12% | 0.72% | 4.99% |
+| Flexible goals | | 40% | 30% | 20% | 10% |
+
+**Why session work stays first.** Matched six-bit Small (SM231) improved live LogLoss by 0.873% relative to prior Small but lost 0.000653 at the previous answer. Freezing at session opening (SESSION-LOCK) raised LogLoss by 6.88% in the public pilot. A stable count alone is insufficient. Verify both passes and masks for Small gap and combined Small (SM238), then train the Tiny control and history arms (SM239). Separate live and scheduling evidence. Scoring still needs producer keys, checkpoint exposure and independent histories. Desktop cache and fallback observations remain necessary. Run the approved Tiny lapse comparison (SM240) last.
+
+**Balance and limits.** Prefer a credible size or speed candidate at the next ranking. Six-bit Tiny (SM225) exceeded the numerical limit. The Tiny selector (W01-DEVICE) preserved updates but the estimated 0.56% gain was smaller than 1.10% control variation. Require a precision fix or a real replay benefit for size, and matching compiler evidence or driver isolation for the stopped speed work. Keep the four permits under D-1220-86. No extra quota runs, validation or release. Align the backlog with the graph by parking Big layer order (SM236), Big carry (SM237) and January readiness (SM176) until their recorded prerequisites clear. Restore them to the active plan when eligible. Keep the 28 December exploration review.
+
 ### D-1220-87 - Verify Tiny checkpoint files before loading (Agent)
 
 The December 20 refill review identified one independent CPU task. The Tiny structure check accepted a same-shape tensor exchange, and the paired reader checks only the reported digest strings. [Tiny lapse checkpoint verification (SM240-BIND)](../sm240/RECEIPTS.md#tiny-lapse-checkpoint-verification-sm240-bind) must verify all four frozen hashes before decoding the same bytes and checking learned columns. Allow 45 minutes for preparation including a single five-minute CPU reservation on invented states. Stop on any mismatch. No real files before a successful paired run and independent evidence checks. Revert the helper and retain manual file verification if unsuitable.
