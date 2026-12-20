@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T05:43:10+01:00",
- "updated": "2026-12-20 05:43",
- "material": "3d0cf9f68422dee9",
+ "generated_at": "2026-12-20T05:46:53+01:00",
+ "updated": "2026-12-20 05:46",
+ "material": "64ba866ec1ae6cc2",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4825,13 +4825,14 @@
     "effective": 139,
     "level": 13,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine how same-session and cross-session pairs contribute to discrimination at both clocks. Reconcile correct, tied and reversed pairs and show whether pooled improvement can mask local deterioration on invented outcomes only.",
     "ref": "SESSION-RANK-LOCAL",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T04:41:04+00:00",
+    "ended_at": "2026-12-20T04:46:39+00:00",
     "milestone": "SESSION-RANK-LOCAL"
    },
    {
@@ -5575,13 +5576,13 @@
     "effective": 140,
     "level": 19,
     "minutes": 50,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare signed residuals above and below fixed control thresholds in invented data. Reconcile pooled bias, cancellation and bin migration between arms. Keep clocks separate. No tolerance selection.",
     "ref": "SESSION-CAL-MARGIN",
-    "wait_for": "lane",
     "path_minutes": 50,
+    "assigned_at": "2026-12-20T04:46:39+00:00",
     "milestone": "SESSION-CAL-MARGIN"
    },
    {
@@ -12285,10 +12286,10 @@
     "members": [
      "SESSION-RANK-LOCAL"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 139,
     "effective": 139,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-AUC",
      "SESSION-JOIN",
@@ -12301,8 +12302,9 @@
     "deliverables": [
      "SESSION-RANK-LOCAL"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T04:41:04+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:41:04+00:00",
+    "ended_at": "2026-12-20T04:46:39+00:00"
    },
    {
     "id": "SESSION-NATIVE-MASK",
@@ -12497,11 +12499,10 @@
     "members": [
      "SESSION-CAL-MARGIN"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 140,
     "effective": 140,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-CAL",
      "SESSION-DISAGREE",
@@ -12514,7 +12515,8 @@
     "deliverables": [
      "SESSION-CAL-MARGIN"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T04:46:39+00:00"
    },
    {
     "id": "SESSION-CHOICE-SUPPORT",
@@ -12600,9 +12602,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -13452,7 +13454,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "9:45",
+   "elapsed": "9:49",
    "progress": null,
    "eta": "~07:11"
   }
