@@ -67,6 +67,7 @@ def read_pair(reader, root, arguments, trust, between=lambda: None):
         result.append(report)
         if i == 0:
             between()
+            require(inventory(root) == before, "changed during read")
     require(result[0]["order_sha256"] == result[1]["order_sha256"], "order")
     require(inventory(root) == before, "changed during read")
     return tuple(result)

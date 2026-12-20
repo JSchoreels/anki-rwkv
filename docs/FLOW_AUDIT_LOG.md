@@ -2866,3 +2866,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,492 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified wrapper, eight pins and receipt 8683b60f. Two simulated orders, 20 invalid states and four duplicate attempts rejected.
+
+## 2026-12-20 08:38 Brussels — Tiny snapshot administration (002981-factory-tiny-snapshot)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (origin/main includes 03c30a39, preceding scan 401,492 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Both claims cleared. Tiny handoff evidence and development split review published.
