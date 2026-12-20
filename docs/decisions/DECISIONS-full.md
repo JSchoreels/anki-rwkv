@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-29 - Match idle queue scores to recorded scheduling predictions (Agent)
+
+[Matched scheduling uncertainty](../session-selector/HANDOFF.md#scheduling-accuracy-at-matched-review-times-session-boundary-risk) passed on synthetic inputs. Assigning shared Tiny records (T24-SHARED) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps Tiny gradients across capture boundaries (W03-SEAMS) and previous-answer ownership (SESSION-SHIFT-SELECT) first. Add matched queue and scheduling scores (SESSION-POOL-BRIDGE, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.
+
+The [pool reader](../../scripts/session_pool.py) verifies the queue separately from the scheduling report. On invented inputs for both primary sizes and format policies, freeze prefix membership and the last completed event for each card before revealing the next review. Pin role, format, history, prefix, time grid and frames independently. Match the actual repeated card by event and card. Require exact agreement between raw zero-offset recall and its previous-answer prediction. Preserve unknown-card and overlap exclusions. Test divergent suffixes with the same prefix. Independently reconstruct fixed and moving ranks and count transitions at 82%, 80% and 85%.
+
+Reject a rehashed zero-time score swap that preserves counts, wrong ownership after a repeat, arm, format or clock substitutions and future membership. Stop on mismatch, ineffective control, equivalent evidence, source drift or a need for real scoring or device access. Never infer alternative-card outcomes. Withdraw if superseded. No queued task is superseded.
+
 ### D-1220-28 - Trace previous-answer ownership through packed queries (Agent)
 
 [Remaining session clocks](../session-selector/HANDOFF.md#remaining-session-clocks-session-full-clock) passed on synthetic inputs. Assigning scheduling accuracy at matched review times (SESSION-BOUNDARY-RISK) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 puts shared Tiny records (T24-SHARED) and Tiny gradients across capture boundaries (W03-SEAMS) first. Add previous-answer ownership through packed queries (SESSION-SHIFT-SELECT, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T03:12:08+01:00",
+ "generated_at": "2026-12-20T03:12:54+01:00",
  "updated": "2026-12-20 03:12",
- "material": "29242f822b83ee91",
+ "material": "2d5b02697e603c33",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4612,6 +4612,29 @@
     "assigned_at": "2026-12-19T22:19:35+00:00",
     "ended_at": "2026-12-19T22:24:45+00:00",
     "milestone": "DUE-CACHE"
+   },
+   {
+    "id": "SESSION-POOL-BRIDGE",
+    "title": "Match idle queue scores to recorded scheduling predictions",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ENDPOINTS",
+     "SESSION-POOL",
+     "SESSION-SCORE-REPORT",
+     "SESSION-BOUNDARY-RISK"
+    ],
+    "priority": 109,
+    "effective": 109,
+    "level": 17,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Deliver a paired report that decides whether idle queue stability and scheduling accuracy can be interpreted together. Require identical zero-offset scores for the same repeated card at the previous answer in synthetic pools. Verify both primary sizes and format policies, source ownership, prefix-only membership, ranks and transitions. Reject score swaps, clock, arm, format, owner and suffix faults. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real inputs. No alternative-card outcomes or scoring admission.",
+    "ref": "SESSION-POOL-BRIDGE",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-POOL-BRIDGE"
    },
    {
     "id": "DUE-CAPACITY",
@@ -10573,7 +10596,44 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T02:03:08+00:00",
-    "ended_at": "2026-12-20T02:10:03+00:00"
+    "ended_at": "2026-12-20T02:10:03+00:00",
+    "outcome": "All 27 resamples per synthetic case matched. One undefined draw in each affected ranking comparison led to 16 withheld intervals. All 20 faults were rejected. No model verdict."
+   },
+   {
+    "id": "SESSION-POOL-BRIDGE",
+    "title": "Match idle queue scores to recorded scheduling predictions",
+    "action": "Deliver a paired report that decides whether idle queue stability and scheduling accuracy can be interpreted together. Require identical zero-offset scores for the same repeated card at the previous answer in synthetic pools. Verify both primary sizes and format policies, source ownership, prefix-only membership, ranks and transitions. Reject score swaps, clock, arm, format, owner and suffix faults. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real inputs. No alternative-card outcomes or scoring admission.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-POOL-BRIDGE"
+    ],
+    "state": "waiting",
+    "priority": 109,
+    "effective": 109,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ENDPOINTS",
+     "SESSION-POOL",
+     "SESSION-SCORE-REPORT",
+     "SESSION-BOUNDARY-RISK"
+    ],
+    "level": 13,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-POOL-BRIDGE",
+    "deliverables": [
+     "SESSION-POOL-BRIDGE"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -10588,9 +10648,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -11440,7 +11500,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "7:14",
+   "elapsed": "7:15",
    "progress": null,
    "eta": "~07:11"
   }
@@ -16824,6 +16884,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-BOUNDARY-RISK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T03:09:04+01:00",
+   "gpu_minutes": 0,
+   "name": "Scheduling accuracy at matched review times (SESSION-BOUNDARY-RISK)",
+   "eval": "Four synthetic cases with three unequal histories and 27 ordered resamples each",
+   "takeaway": "The report withheld 16 ranking intervals because one draw in each contained only a single outcome class.",
+   "detail": {
+    "verdict": "The uncertainty checks passed. These invented scores give no model verdict.",
+    "notes": [
+     "Loss, within-history AUC, absolute bias and ten-bin calibration matched independent calculations. Changing membership reversed the apparent timing effect in all four constructed cases.",
+     "All 20 faulty inputs were rejected, including swapped clocks with recalculated file hashes."
+    ]
+   }
+  },
   {
    "id": "SESSION-FULL-CLOCK",
    "track": "accuracy",

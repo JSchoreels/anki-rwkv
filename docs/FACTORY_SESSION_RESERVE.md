@@ -51,11 +51,13 @@ The [clock provenance test](session-selector/HANDOFF.md#clock-provenance-session
 
 [Small gap effects at both clocks](session-selector/HANDOFF.md#small-gap-effects-at-both-clocks-session-gap-clock) showed a reversal from changing review membership in two constructed examples. The [wide Tiny address check](w02-parity/HANDOFF.md#wide-tiny-normalization-addresses-w02-address) matched all 4,096 partial slots and tree reads at each of six sizes. No kernel ran.
 
-[Remaining session clocks](session-selector/HANDOFF.md#remaining-session-clocks-session-full-clock) preserved the primary loss reports under all eight synthetic configurations. The [matched scheduling check](session-selector/HANDOFF.md#scheduling-accuracy-at-matched-review-times-session-boundary-risk) tests whether the report separates timing changes from differences in which reviews qualify. The [next priorities](decisions/DECISIONS-full.md#d-1220-28---trace-previous-answer-ownership-through-packed-queries-agent) each use zero GPU minutes.
+[Remaining session clocks](session-selector/HANDOFF.md#remaining-session-clocks-session-full-clock) preserved the primary loss reports under all eight synthetic configurations. The [matched scheduling check](session-selector/HANDOFF.md#scheduling-accuracy-at-matched-review-times-session-boundary-risk) withheld 16 ranking intervals because one resample per comparison had only one outcome class.
 
-1. Shared Tiny records (T24-SHARED) test whether several recovery points can reuse unchanged data without replaying patches.
-2. Tiny gradients across capture boundaries (W03-SEAMS) test whether the four-head collector preserves gradients through long sequences under the storage limit.
-3. Previous-answer ownership through packed queries (SESSION-SHIFT-SELECT) checks when the batch builder can insert scheduling probes without changing the state used at the next answer.
+[Shared Tiny records](live-training/HANDOFF.md#shared-tiny-records-t24-shared) tests whether recovery points can reuse unchanged data without replaying patches. The [next priorities](decisions/DECISIONS-full.md#d-1220-29---match-idle-queue-scores-to-recorded-scheduling-predictions-agent) each use zero GPU minutes.
+
+1. Tiny gradients across capture boundaries (W03-SEAMS) test whether the four-head collector preserves gradients through long sequences under the storage limit.
+2. Previous-answer ownership through packed queries (SESSION-SHIFT-SELECT) checks when the batch builder can insert scheduling probes without changing the state used at the next answer.
+3. Match idle queue scores to recorded scheduling predictions (SESSION-POOL-BRIDGE) checks whether queue stability and accuracy reports use the same scores for the same cards.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
