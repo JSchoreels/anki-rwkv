@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:03:24+01:00",
- "updated": "2026-12-20 01:03",
- "material": "78de304019402a6d",
+ "generated_at": "2026-12-20T01:08:11+01:00",
+ "updated": "2026-12-20 01:08",
+ "material": "5869e8accdc95e8e",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1502,13 +1502,14 @@
     "effective": 92,
     "level": 2,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Derive per-pass and weighted combined throughput from invented receipts with unequal durations. Separate queue wait, occupancy and residual time. Reject partial exits, duplicate tickets, nonfinite durations, label denominators and impossible time totals. No timing benchmark.",
     "ref": "SESSION-PASS-COST",
     "path_minutes": 30,
     "assigned_at": "2026-12-20T00:01:14+00:00",
+    "ended_at": "2026-12-20T00:05:49+00:00",
     "milestone": "SESSION-PASS-COST"
    },
    {
@@ -2034,13 +2035,13 @@
     "effective": 93,
     "level": 4,
     "minutes": 50,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Deliver a reusable adapter from independently verified two-pass records to a comparison manifest. Use synthetic records only. Authenticate original receipt bytes, settings and tickets across the handoff to the comparison binder. Stop on missing independent pins, inconsistent settings or accepted substitution. No real inputs.",
     "ref": "SESSION-RECEIPT-BRIDGE",
-    "wait_for": "lane",
     "path_minutes": 50,
+    "assigned_at": "2026-12-20T00:05:49+00:00",
     "milestone": "SESSION-RECEIPT-BRIDGE"
    },
    {
@@ -6209,10 +6210,10 @@
     "members": [
      "SESSION-PASS-COST"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 92,
     "effective": 92,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-RECEIPT"
     ],
@@ -6223,8 +6224,9 @@
     "deliverables": [
      "SESSION-PASS-COST"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T00:01:14+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T00:01:14+00:00",
+    "ended_at": "2026-12-20T00:05:49+00:00"
    },
    {
     "id": "SESSION-INTERVAL",
@@ -7043,11 +7045,10 @@
     "members": [
      "SESSION-RECEIPT-BRIDGE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 93,
     "effective": 93,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-RECEIPT",
      "SESSION-PAIR-PINS"
@@ -7059,7 +7060,8 @@
     "deliverables": [
      "SESSION-RECEIPT-BRIDGE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T00:05:49+00:00"
    },
    {
     "id": "SESSION-ORDER",
@@ -9339,9 +9341,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -10191,7 +10193,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:05",
+   "elapsed": "5:10",
    "progress": null,
    "eta": "~07:11"
   }
