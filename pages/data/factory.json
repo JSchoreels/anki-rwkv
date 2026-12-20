@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T06:07:20+01:00",
- "updated": "2026-12-20 06:07",
- "material": "0259f51b485e963d",
+ "generated_at": "2026-12-20T06:15:29+01:00",
+ "updated": "2026-12-20 06:15",
+ "material": "fc0fc7b0e1eac765",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3070,6 +3070,29 @@
     "milestone": "W01"
    },
    {
+    "id": "T24-STORAGE-CROSSOVER",
+    "title": "Tiny storage crossover",
+    "lane": "CPU",
+    "needs": [
+     "T24-SHARED",
+     "T24-COMMIT",
+     "T24-LOOKUP",
+     "T24-BREAKEVEN"
+    ],
+    "priority": 150,
+    "effective": 150,
+    "level": 7,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine which snapshot representation minimizes retained bytes given recovery counts, record changes and object overhead. Reconcile published aggregate examples only. No timing or migration.",
+    "ref": "T24-STORAGE-CROSSOVER",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "T24-STORAGE-CROSSOVER"
+   },
+   {
     "id": "SESSION-LINK",
     "title": "Bind live recall to grade costs",
     "lane": "CPU",
@@ -3797,13 +3820,14 @@
     "effective": 146,
     "level": 9,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether native tests establish independent state trajectories through rank changes and restores. Identify arithmetic differences and evidence limits for each size. Pinned sources only.",
     "ref": "SESSION-FACTOR-PARITY",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T05:12:47+00:00",
+    "ended_at": "2026-12-20T05:14:09+00:00",
     "milestone": "SESSION-FACTOR-PARITY"
    },
    {
@@ -4383,6 +4407,28 @@
     "assigned_at": "2026-12-20T02:40:02+00:00",
     "ended_at": "2026-12-20T02:46:03+00:00",
     "milestone": "SESSION-ENCODER"
+   },
+   {
+    "id": "SESSION-NATIVE-ID",
+    "title": "Native entity identity",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ID-BATCH",
+     "SESSION-ID-RESTORE",
+     "SESSION-META-PIPE"
+    ],
+    "priority": 149,
+    "effective": 149,
+    "level": 11,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare assignment order, missing keys, previews and stored random state between Python and native inference. Identify limits for equivalent streams. Source only.",
+    "ref": "SESSION-NATIVE-ID",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-NATIVE-ID"
    },
    {
     "id": "W03-START",
@@ -5048,13 +5094,14 @@
     "effective": 143,
     "level": 14,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine the fewest paired histories whose omission could flip each primary point criterion. Compare witnesses against exhaustive subsets of invented data. Preserve full decisions, intervals and undefined cases.",
     "ref": "SESSION-INFLUENCE",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T05:05:53+00:00",
+    "ended_at": "2026-12-20T05:11:11+00:00",
     "milestone": "SESSION-INFLUENCE"
    },
    {
@@ -5201,14 +5248,37 @@
     "effective": 144,
     "level": 16,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace quantization and export through native weight loading and projection. Identify mask, precision, layout and duplicate tensor rejection requirements by source inspection only. No weights or execution.",
     "ref": "SESSION-W8-LOAD",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T05:11:11+00:00",
+    "ended_at": "2026-12-20T05:11:52+00:00",
     "milestone": "SESSION-W8-LOAD"
+   },
+   {
+    "id": "SESSION-WEIGHT-GUARD",
+    "title": "Strict export validator",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-MASK-INVARIANT",
+     "SESSION-NATIVE-MASK",
+     "SESSION-W8-MASK"
+    ],
+    "priority": 147,
+    "effective": 147,
+    "level": 16,
+    "minutes": 60,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Validate invented FP32 and per-row int8 containers against an independent schema and arm. Reject malformed or duplicate tensors, nonfinite values and nonzero disabled columns. No real weights.",
+    "ref": "SESSION-WEIGHT-GUARD",
+    "path_minutes": 60,
+    "assigned_at": "2026-12-20T05:14:09+00:00",
+    "milestone": "SESSION-WEIGHT-GUARD"
    },
    {
     "id": "DUE-INVALIDATION",
@@ -5585,6 +5655,28 @@
     "milestone": "SESSION-QUEUE-MARGIN"
    },
    {
+    "id": "SESSION-NATIVE-CLOCK",
+    "title": "Non-session clocks across engines",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ENCODER",
+     "DUE-ANCHOR-CLOCK",
+     "DUE-ROLLOVER"
+    ],
+    "priority": 148,
+    "effective": 148,
+    "level": 19,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare elapsed days, cumulative seconds, day offset and daily counters at an invented subsecond boundary and rollover. Identify required origins. Source only.",
+    "ref": "SESSION-NATIVE-CLOCK",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-NATIVE-CLOCK"
+   },
+   {
     "id": "DUE-TARGET-FALLBACK",
     "title": "Trace the source of dynamic targets",
     "lane": "CPU",
@@ -5753,13 +5845,14 @@
     "effective": 145,
     "level": 20,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine when session position and recent Again share can agree again after earlier rows disappear. Compare incremental and cold replay against Python features, separating query and stored state. Source only.",
     "ref": "SESSION-REPLAY-HISTORY",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T05:11:52+00:00",
+    "ended_at": "2026-12-20T05:12:47+00:00",
     "milestone": "SESSION-REPLAY-HISTORY"
    },
    {
@@ -9858,6 +9951,40 @@
     "outcome": "Six synthetic sizes matched all 4,096 partial slots and 4,096 reads per layout. All six faults were rejected. No kernel execution, numerical comparison or timing."
    },
    {
+    "id": "T24-STORAGE-CROSSOVER",
+    "title": "Tiny storage crossover",
+    "action": "Determine which snapshot representation minimizes retained bytes given recovery counts, record changes and object overhead. Reconcile published aggregate examples only. No timing or migration.",
+    "goal": "Size reduction",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Recall-weighted Tiny (SM217)"
+    ],
+    "members": [
+     "T24-STORAGE-CROSSOVER"
+    ],
+    "state": "waiting",
+    "priority": 150,
+    "effective": 150,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "T24-SHARED",
+     "T24-COMMIT",
+     "T24-LOOKUP",
+     "T24-BREAKEVEN"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "T24-STORAGE-CROSSOVER",
+    "deliverables": [
+     "T24-STORAGE-CROSSOVER"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-LINK",
     "title": "Bind live recall to grade costs",
     "action": "Use a single invented source for live probabilities and original FP32 costs on all labeled queries including those outside the benchmark. Reject re-pinned inconsistencies, swapped costs and clamp errors. Preserve pooled reductions. No scoring or real data.",
@@ -11227,11 +11354,10 @@
     "members": [
      "SESSION-FACTOR-PARITY"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 146,
     "effective": 146,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-NATIVE-STATE",
      "SESSION-FACTOR-CHAIN",
@@ -11244,7 +11370,10 @@
     "deliverables": [
      "SESSION-FACTOR-PARITY"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:12:47+00:00",
+    "ended_at": "2026-12-20T05:14:09+00:00",
+    "outcome": "Native tests include independent chains but permit numerical differences. No full model or restore parity established."
    },
    {
     "id": "SESSION-META-EXACT",
@@ -12015,6 +12144,41 @@
     "outcome": "All 98 input fields matched across 5,184 masked synthetic queries in 72 batches. Eight injected faults were detected. Completed answers used fixed sentinels. Model projection remains untested."
    },
    {
+    "id": "SESSION-NATIVE-ID",
+    "title": "Native entity identity",
+    "action": "Compare assignment order, missing keys, previews and stored random state between Python and native inference. Identify limits for equivalent streams. Source only.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-NATIVE-ID"
+    ],
+    "state": "waiting",
+    "priority": 149,
+    "effective": 149,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ID-BATCH",
+     "SESSION-ID-RESTORE",
+     "SESSION-META-PIPE"
+    ],
+    "level": 11,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-NATIVE-ID",
+    "deliverables": [
+     "SESSION-NATIVE-ID"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-ROSTER",
     "title": "Bind queue refreshes to exact candidate IDs",
     "action": "Compare independently permuted score and target fragments against a full 82% rebuild on four invented cards. Detect a same-size roster replacement that preserves count but changes first choice. Withhold delayed, duplicate, missing and mixed fragments. Require exact eligible IDs, rank and count. Stop on discrepancy, missed control, equivalent evidence or native dependency. No app execution.",
@@ -12204,6 +12368,41 @@
     "assigned_at": "2026-12-20T03:07:13+00:00",
     "ended_at": "2026-12-20T03:14:35+00:00",
     "outcome": "All 98 fields matched on 1,152 synthetic completed-answer rows across 96 comparisons. All 28 faults were caught. No prediction or state restoration verdict."
+   },
+   {
+    "id": "SESSION-NATIVE-CLOCK",
+    "title": "Non-session clocks across engines",
+    "action": "Compare elapsed days, cumulative seconds, day offset and daily counters at an invented subsecond boundary and rollover. Identify required origins. Source only.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-NATIVE-CLOCK"
+    ],
+    "state": "waiting",
+    "priority": 148,
+    "effective": 148,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ENCODER",
+     "DUE-ANCHOR-CLOCK",
+     "DUE-ROLLOVER"
+    ],
+    "level": 12,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-NATIVE-CLOCK",
+    "deliverables": [
+     "SESSION-NATIVE-CLOCK"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-ADMISSION",
@@ -12590,10 +12789,10 @@
     "members": [
      "SESSION-INFLUENCE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 143,
     "effective": 143,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-BOUNDARY-RISK",
      "SESSION-DECISION"
@@ -12605,8 +12804,10 @@
     "deliverables": [
      "SESSION-INFLUENCE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T05:05:53+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:05:53+00:00",
+    "ended_at": "2026-12-20T05:11:11+00:00",
+    "outcome": "In six invented histories one omission flipped live loss and boundary AUC, while boundary loss required three. No model verdict."
    },
    {
     "id": "SESSION-W8-MASK",
@@ -12660,11 +12861,10 @@
     "members": [
      "SESSION-REPLAY-HISTORY"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 145,
     "effective": 145,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-PREFIX",
      "DUE-HISTORY",
@@ -12677,7 +12877,10 @@
     "deliverables": [
      "SESSION-REPLAY-HISTORY"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:11:52+00:00",
+    "ended_at": "2026-12-20T05:12:47+00:00",
+    "outcome": "Ten common answers restore recent Again share. Position can differ until a shared reset. No recurrent state equivalence."
    },
    {
     "id": "SESSION-CAL-MARGIN",
@@ -12805,11 +13008,10 @@
     "members": [
      "SESSION-W8-LOAD"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 144,
     "effective": 144,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-MASK-INVARIANT",
      "SESSION-REVISION"
@@ -12821,7 +13023,45 @@
     "deliverables": [
      "SESSION-W8-LOAD"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:11:11+00:00",
+    "ended_at": "2026-12-20T05:11:52+00:00",
+    "outcome": "Exact zero survives valid row quantization and transposition. Duplicate names overwrite prior entries and require independent rejection."
+   },
+   {
+    "id": "SESSION-WEIGHT-GUARD",
+    "title": "Strict export validator",
+    "action": "Validate invented FP32 and per-row int8 containers against an independent schema and arm. Reject malformed or duplicate tensors, nonfinite values and nonzero disabled columns. No real weights.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-WEIGHT-GUARD"
+    ],
+    "state": "claimed",
+    "priority": 147,
+    "effective": 147,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SESSION-MASK-INVARIANT",
+     "SESSION-NATIVE-MASK",
+     "SESSION-W8-MASK"
+    ],
+    "level": 16,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-WEIGHT-GUARD",
+    "deliverables": [
+     "SESSION-WEIGHT-GUARD"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-20T05:14:09+00:00"
    }
   ],
   "reserve": {
@@ -13688,7 +13928,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:09",
+   "elapsed": "10:17",
    "progress": null,
    "eta": "~07:11"
   }
