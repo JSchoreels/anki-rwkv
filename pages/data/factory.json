@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:47:30+01:00",
- "updated": "2026-12-20 04:47",
- "material": "bda2f0f3ca0dd96e",
+ "generated_at": "2026-12-20T04:52:10+01:00",
+ "updated": "2026-12-20 04:52",
+ "material": "0bb3c4fec4781096",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1843,13 +1843,13 @@
     "effective": 122,
     "level": 3,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine which calibration rules apply to live and previous-answer comparisons. Trace each size, reference, denominator, probability field and tolerance to its source. Mark unresolved rules explicitly. Stop on missing or conflicting authority, equivalent evidence, inaccessible source, timeout or need for real inputs. No threshold selection or scoring.",
     "ref": "SESSION-CAL-SCOPE",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T03:50:22+00:00",
     "milestone": "SESSION-CAL-SCOPE"
    },
    {
@@ -4553,13 +4553,14 @@
     "effective": 121,
     "level": 13,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide when a fraction of live gain retained is interpretable on synthetic triples. Test equal-history means, shared paired draws and missing or weak denominators. Stop on mismatch, ineffective injection, source drift, timeout, equivalent evidence or real inputs. No selection or scoring admission.",
     "ref": "SESSION-RETAIN",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T03:44:48+00:00",
+    "ended_at": "2026-12-20T03:50:22+00:00",
     "milestone": "SESSION-RETAIN"
    },
    {
@@ -7583,11 +7584,10 @@
     "members": [
      "SESSION-CAL-SCOPE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 122,
     "effective": 122,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-SCOPE",
      "SESSION-CAL"
@@ -7599,7 +7599,8 @@
     "deliverables": [
      "SESSION-CAL-SCOPE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T03:50:22+00:00"
    },
    {
     "id": "SESSION-SLOTS",
@@ -11441,10 +11442,10 @@
     "members": [
      "SESSION-RETAIN"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 121,
     "effective": 121,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-FULL-CLOCK",
      "SESSION-BOUNDARY-RISK",
@@ -11457,8 +11458,9 @@
     "deliverables": [
      "SESSION-RETAIN"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T03:44:48+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T03:44:48+00:00",
+    "ended_at": "2026-12-20T03:50:22+00:00"
    },
    {
     "id": "SESSION-NATIVE-MASK",
@@ -11544,9 +11546,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -12396,7 +12398,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:50",
+   "elapsed": "8:54",
    "progress": null,
    "eta": "~07:11"
   }
