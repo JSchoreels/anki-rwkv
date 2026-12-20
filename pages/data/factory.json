@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:49:35+01:00",
- "updated": "2026-12-20 01:49",
- "material": "aaecc0efadd983dc",
+ "generated_at": "2026-12-20T01:54:27+01:00",
+ "updated": "2026-12-20 01:54",
+ "material": "7b095a8ef48de8a9",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1756,13 +1756,13 @@
     "effective": 101,
     "level": 3,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare newest-first patches with full and forward snapshots at four and eight retained points. Count stored bytes, replacement peak, cumulative writes and replay depth across synthetic sparse, dense and alternating changes. Verify exact recovery after pruning and rejection of broken dependencies. Stop on mismatch, equivalent evidence or native change.",
     "ref": "T24-REVERSE",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T00:52:36+00:00",
     "milestone": "T24-REVERSE"
    },
    {
@@ -3247,13 +3247,14 @@
     "effective": 100,
     "level": 8,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Deliver a synthetic reducer for both clocks with raw AUC, clipped loss, calibration by metadata source and paired live intervals. Compare small cases with existing references. Require bounded event retention across unequal histories. Stop at mismatched coverage, quadratic fallback or retained prior blocks. No grade linkage, verdict or scoring.",
     "ref": "SESSION-REPORT-STREAM",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T00:46:25+00:00",
+    "ended_at": "2026-12-20T00:52:36+00:00",
     "milestone": "SESSION-REPORT-STREAM"
    },
    {
@@ -3468,6 +3469,28 @@
     "assigned_at": "2026-12-17T17:13:36+00:00",
     "ended_at": "2026-12-17T17:17:56+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SESSION-COVERAGE",
+    "title": "Identify sparse scheduling coverage before scoring",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ENDPOINTS",
+     "SESSION-JOIN",
+     "SESSION-REPORT-STREAM"
+    ],
+    "priority": 104,
+    "effective": 104,
+    "level": 9,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Use invented source clocks to count live-only, single-class and fully paired histories before reading arm outputs. Detect omitted eligible predictions and exchanged exclusion reasons even at unchanged totals. Preserve the strict report and withhold undefined verdicts. Stop on mismatch, missed injection or equivalent evidence. No real data, scoring or rule change.",
+    "ref": "SESSION-COVERAGE",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-COVERAGE"
    },
    {
     "id": "SESSION-META-EXACT",
@@ -6769,11 +6792,10 @@
     "members": [
      "T24-REVERSE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 101,
     "effective": 101,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "T24-RETENTION",
      "T24-RESTORE"
@@ -6785,7 +6807,8 @@
     "deliverables": [
      "T24-REVERSE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T00:52:36+00:00"
    },
    {
     "id": "SESSION-PAIR-PINS",
@@ -8954,10 +8977,10 @@
     "members": [
      "SESSION-REPORT-STREAM"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 100,
     "effective": 100,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-REPORT",
      "SESSION-PRIMARY",
@@ -8971,8 +8994,10 @@
     "deliverables": [
      "SESSION-REPORT-STREAM"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T00:46:25+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T00:46:25+00:00",
+    "ended_at": "2026-12-20T00:52:36+00:00",
+    "outcome": "Both synthetic clocks matched the small references. Rejected 15 faults and verified packet release across three histories. No grade linkage or model verdict."
    },
    {
     "id": "SESSION-META-PREFIX",
@@ -9463,6 +9488,41 @@
     "focus": "W05-GRAD-FLOW",
     "deliverables": [
      "W05-GRAD-FLOW"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-COVERAGE",
+    "title": "Identify sparse scheduling coverage before scoring",
+    "action": "Use invented source clocks to count live-only, single-class and fully paired histories before reading arm outputs. Detect omitted eligible predictions and exchanged exclusion reasons even at unchanged totals. Preserve the strict report and withhold undefined verdicts. Stop on mismatch, missed injection or equivalent evidence. No real data, scoring or rule change.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-COVERAGE"
+    ],
+    "state": "waiting",
+    "priority": 104,
+    "effective": 104,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ENDPOINTS",
+     "SESSION-JOIN",
+     "SESSION-REPORT-STREAM"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-COVERAGE",
+    "deliverables": [
+     "SESSION-COVERAGE"
     ],
     "completed": 0
    },
@@ -10655,7 +10715,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:52",
+   "elapsed": "5:56",
    "progress": null,
    "eta": "~07:11"
   }
