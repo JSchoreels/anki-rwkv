@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-50 - Distinguish local ranking and calibration (Agent)
+
+[Benchmark reconstruction](../session-selector/HANDOFF.md#benchmark-membership-reconstruction-session-equalize) matched all 240 invented identities. The [training source review](../session-selector/COMPARISONS.md#masked-projection-through-training-session-mask-invariant) leaves inherited column 22 unverified. No real data, deployment or scoring claim. Both grade stops remain closed. Fresh ranking under D-1219-02 keeps session reset attribution and scoring isolation first. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Scheduling remains the explicit priority and no device budget transfers to speed work.
+
+1. Ascending R discrimination within sessions (SESSION-RANK-LOCAL). For each history decompose AUC into remembered and forgotten pairs within sessions and between sessions. Reconcile correct, tied and reversed pairs at both clocks. Include a pooled gain hiding a local loss. Verify session boundaries and matched identities. Separate missing clocks and single-class sessions. Allow 60 CPU minutes. Alternative cards still lack observed outcomes.
+2. Calibration around due thresholds (SESSION-CAL-MARGIN). Compare signed residuals on both sides of 82%, then 80% and 85%, within two percentage points of each target using the control to fix membership. Keep the two clocks separate. Reconcile overall bias, cancellation and migration across ten bins. Check empty bands and a hidden local deterioration independently. Allow 50 CPU minutes. No tolerance selection.
+
+Each task allows one single-threaded check on invented inputs capped at 275 seconds within five reserved minutes. Stop on duplicate evidence, source drift, ambiguous identities, missed controls or timeout. No retries, real data or GPU work. Reassess upon the next CPU assignment and before another 674-minute GPU assignment reduces unstarted coverage from 2,614 to 1,940 minutes.
+
 ### D-1220-49 - Separate benchmark identity and scheduling evidence (Agent)
 
 [Common-source grade capture](../session-selector/HANDOFF.md#common-source-grade-capture-session-grade-capture) stopped during source compilation. There is no numerical verdict. Preserve both grade failures without retries. The [Tiny scheduling review](../session-selector/COMPARISONS.md#tiny-scheduling-adapter-feasibility-session-tiny-port) identified Small-specific architecture, roster and reference assumptions. All four real comparisons remain on hold. Check generated syntax before any independent extraction runs.

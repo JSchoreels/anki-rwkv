@@ -2466,3 +2466,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (423504f3, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,270 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Wrapper, checker and both source digests matched. Mixed indentation stopped compilation before any comparison. STOP retained without a pass receipt. No retry.
+
+## 2026-12-20 05:24 Brussels — Publish grade stop and Tiny scheduling review (002924-factory-grade-stop)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,270 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Grade stop and Tiny scheduling review (afe0dd67) verified.
+
+## 2026-12-20 05:30 Brussels — Benchmark membership reconstruction (002925-sessionequalize)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (4.8 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (afe0dd67, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,278 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified all three pins and 240 invented mappings across 11 cases and 55 temporal splits. No real membership claim.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T05:32:58+01:00",
- "updated": "2026-12-20 05:32",
- "material": "36ba765ab9a5628f",
+ "generated_at": "2026-12-20T05:36:45+01:00",
+ "updated": "2026-12-20 05:36",
+ "material": "9501f650038ee41d",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4801,14 +4801,36 @@
     "effective": 137,
     "level": 13,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine how to attribute paired scheduling losses to session resets with timing identities, original denominators and separate missing clocks. Compare both arms at both clocks on invented rows. No timing input to prediction.",
     "ref": "SESSION-RESET-LOSS",
+    "path_minutes": 60,
+    "assigned_at": "2026-12-20T04:34:24+00:00",
+    "milestone": "SESSION-RESET-LOSS"
+   },
+   {
+    "id": "SESSION-RANK-LOCAL",
+    "title": "Ascending R discrimination within sessions",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-AUC",
+     "SESSION-JOIN",
+     "SESSION-BOUNDARY-RISK"
+    ],
+    "priority": 139,
+    "effective": 139,
+    "level": 13,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine how same-session and cross-session pairs contribute to discrimination at both clocks. Reconcile correct, tied and reversed pairs and show whether pooled improvement can mask local deterioration on invented outcomes only.",
+    "ref": "SESSION-RANK-LOCAL",
     "wait_for": "lane",
     "path_minutes": 60,
-    "milestone": "SESSION-RESET-LOSS"
+    "milestone": "SESSION-RANK-LOCAL"
    },
    {
     "id": "SESSION-NATIVE-MASK",
@@ -5067,13 +5089,14 @@
     "effective": 136,
     "level": 15,
     "minutes": 35,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether inactive projection columns stay zero across both passes by tracing initialization, gradients, optimizer grouping, matrix mixing, decay and continuation. Identify missing premises separately for inherited and padded columns. Source only.",
     "ref": "SESSION-MASK-INVARIANT",
     "path_minutes": 35,
     "assigned_at": "2026-12-20T04:32:48+00:00",
+    "ended_at": "2026-12-20T04:34:24+00:00",
     "milestone": "SESSION-MASK-INVARIANT"
    },
    {
@@ -5515,6 +5538,28 @@
     "assigned_at": "2026-12-19T22:58:39+00:00",
     "ended_at": "2026-12-19T22:59:57+00:00",
     "milestone": "DUE-HISTORY"
+   },
+   {
+    "id": "SESSION-CAL-MARGIN",
+    "title": "Calibration around due thresholds",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-CAL",
+     "SESSION-DISAGREE",
+     "SESSION-CAL-SCOPE"
+    ],
+    "priority": 140,
+    "effective": 140,
+    "level": 19,
+    "minutes": 50,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare signed residuals above and below fixed control thresholds in invented data. Reconcile pooled bias, cancellation and bin migration between arms. Keep clocks separate. No tolerance selection.",
+    "ref": "SESSION-CAL-MARGIN",
+    "wait_for": "lane",
+    "path_minutes": 50,
+    "milestone": "SESSION-CAL-MARGIN"
    },
    {
     "id": "DUE-SIBLINGS",
@@ -11172,7 +11217,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T04:26:33+00:00",
-    "ended_at": "2026-12-20T04:32:48+00:00"
+    "ended_at": "2026-12-20T04:32:48+00:00",
+    "outcome": "All 240 original synthetic identities matched across 55 temporal splits. No real cache membership established."
    },
    {
     "id": "DUE-PULLS",
@@ -12156,11 +12202,10 @@
     "members": [
      "SESSION-RESET-LOSS"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 137,
     "effective": 137,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-JOIN",
      "SESSION-BOUNDARY-RISK",
@@ -12172,6 +12217,42 @@
     "focus": "SESSION-RESET-LOSS",
     "deliverables": [
      "SESSION-RESET-LOSS"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-20T04:34:24+00:00"
+   },
+   {
+    "id": "SESSION-RANK-LOCAL",
+    "title": "Ascending R discrimination within sessions",
+    "action": "Determine how same-session and cross-session pairs contribute to discrimination at both clocks. Reconcile correct, tied and reversed pairs and show whether pooled improvement can mask local deterioration on invented outcomes only.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-RANK-LOCAL"
+    ],
+    "state": "waiting",
+    "priority": 139,
+    "effective": 139,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-AUC",
+     "SESSION-JOIN",
+     "SESSION-BOUNDARY-RISK"
+    ],
+    "level": 13,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-RANK-LOCAL",
+    "deliverables": [
+     "SESSION-RANK-LOCAL"
     ],
     "completed": 0
    },
@@ -12319,6 +12400,41 @@
     "outcome": "Post-quantization masking preserved active bytes on 30 synthetic rows. Masking first changed 12 scales and six active rows. Native parity untested."
    },
    {
+    "id": "SESSION-CAL-MARGIN",
+    "title": "Calibration around due thresholds",
+    "action": "Compare signed residuals above and below fixed control thresholds in invented data. Reconcile pooled bias, cancellation and bin migration between arms. Keep clocks separate. No tolerance selection.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-CAL-MARGIN"
+    ],
+    "state": "waiting",
+    "priority": 140,
+    "effective": 140,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-CAL",
+     "SESSION-DISAGREE",
+     "SESSION-CAL-SCOPE"
+    ],
+    "level": 15,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-CAL-MARGIN",
+    "deliverables": [
+     "SESSION-CAL-MARGIN"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-MASK-INVARIANT",
     "title": "Masked projection through training",
     "action": "Determine whether inactive projection columns stay zero across both passes by tracing initialization, gradients, optimizer grouping, matrix mixing, decay and continuation. Identify missing premises separately for inherited and padded columns. Source only.",
@@ -12334,10 +12450,10 @@
     "members": [
      "SESSION-MASK-INVARIANT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 136,
     "effective": 136,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-W8-MASK",
      "SESSION-MUON-MAP",
@@ -12350,8 +12466,10 @@
     "deliverables": [
      "SESSION-MASK-INVARIANT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T04:32:48+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:32:48+00:00",
+    "ended_at": "2026-12-20T04:34:24+00:00",
+    "outcome": "Disabled zero padding remains zero under finite updates with correct state restoration. Column 22 needs separate evidence."
    }
   ],
   "reserve": {
@@ -12366,9 +12484,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -13218,7 +13336,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "9:35",
+   "elapsed": "9:39",
    "progress": null,
    "eta": "~07:11"
   }
@@ -18602,6 +18720,40 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-MASK-INVARIANT",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:34:27+01:00",
+   "gpu_minutes": 0,
+   "name": "Masked projection through training (SESSION-MASK-INVARIANT)",
+   "eval": "Small and Tiny two-pass training sources",
+   "takeaway": "Disabled session padding stays zero under finite updates with correct state restoration. Inherited column 22 needs separate evidence.",
+   "detail": {
+    "verdict": "Source argument only. No weights or optimizer state inspected.",
+    "notes": [
+     "Verify masks, zero starting columns, momentum ownership and export layout before any native use."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-EQUALIZE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:30:58+01:00",
+   "gpu_minutes": 0,
+   "name": "Benchmark membership reconstruction (SESSION-EQUALIZE)",
+   "eval": "Synthetic FSRS-6 label filtering and five-fold membership",
+   "takeaway": "All 240 original synthetic review IDs matched across 11 histories and 55 temporal splits.",
+   "detail": {
+    "verdict": "Two earlier valid entries consumed sequence slots before interval filtering. Real cache membership remains unverified.",
+    "notes": [
+     "Original ordinals and independent source IDs matched. No data stores accessed."
+    ]
+   }
+  },
   {
    "id": "SESSION-TINY-PORT",
    "track": "accuracy",

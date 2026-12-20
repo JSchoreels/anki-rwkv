@@ -209,3 +209,20 @@ Require import provenance for each path, effective state formats, label source, 
 | Roster and outputs | Require a newly authorized ordered public manifest, keys, labels, eligibility and matching pool identities. Replace the Small reference, 723-user register, preflight blocks, OOM allowances and [fixed output checks](https://github.com/JSchoreels/anki-rwkv/blob/bf40393a/artifacts/small-model/sm231/score.py#L337-L352). Enforce full paired coverage, overlap flags, identical real updates, independent live parity and both clocks. No inherited Curve reference for this Instant comparison. |
 
 The historical scorer injects a sweep into the evaluator, rewrites selected query rows and saves separate arm files. A future adapter must bind those mutation points to a verified scorer revision and refuse stale output. No Tiny implementation, model access, cohort transfer or scoring. The comparison remains on hold.
+
+## Masked projection through training (SESSION-MASK-INVARIANT)
+
+**December 20 source review.** Under the documented finite training path, a disabled session column that starts at zero with zero momentum stays zero. The same conclusion does not follow for inherited column 22. This is a conditional argument about the training recipe, without reading any actual weights.
+
+| Columns in the first projection | Small session factorial (SM238) | Tiny session history (SM239) | Consequence |
+| --- | --- | --- | --- |
+| 22 | All arms mask it | Both arms mask it | The padded starts copy this older weight column. An initial nonzero value can survive decay. Check actual weights or explicitly mask the input. |
+| 24 | Disabled in control and history | Disabled in both | Zero invariant only in the disabled arms. |
+| 25–27 | Disabled in all four | Disabled in both | Zero invariant in all six arms. |
+| 28–29 | Disabled in control and gap | Disabled in control | Zero invariant only in the disabled arms. |
+
+The [Small initialization](https://github.com/JSchoreels/anki-rwkv/blob/4e5c609f/artifacts/small-model/sm185/sm185_prepare.py#L82-L95) and [Tiny initialization](https://github.com/JSchoreels/anki-rwkv/blob/a85f8357/artifacts/small-model/sm183/sm183_prepare.py#L67-L80) insert six zeros starting at column 24. The [launcher](../../scripts/factory_live_train.py#L105-L150) pins the two source masters, masks and fresh first pass. The [encoder](https://github.com/JSchoreels/anki-rwkv/blob/5bacb654/expertium/model/variant_model.py#L445-L449) zeros disabled inputs before the first linear projection. Each gradient entry in a disabled column is a sum of upstream derivatives multiplied by zero.
+
+The [encoder weight group](https://github.com/JSchoreels/anki-rwkv/blob/5bacb654/rwkv/train_rwkv.py#L65-L110) moves to Muon under [the iteration 53 configuration](https://github.com/JSchoreels/anki-rwkv/blob/5bacb654/scripts/muon_optimizer.py#L72-L107). The [reviewed Torch source](../../scripts/check_session_muon_rate.py) has SHA256 `74ebe39f3ba167cf9306ba4f5c44984b3de027ea4d74b35183cbf405b0c89599`. Fresh zero momentum and a zero gradient leave the corresponding update column zero after momentum interpolation and normalization. Newton–Schulz left multiplication preserves a zero column. If the matrix is transposed, the zero row makes its Gram row zero, so both polynomial terms preserve that row before transposing back. Multiplicative decay also preserves zero. This argument assumes finite intermediates, unchanged masks and no independent weight or gradient injection.
+
+The [second pass](../../scripts/factory_live_train.py#L232-L248) checks and restores both files. The [optimizer loader](https://github.com/JSchoreels/anki-rwkv/blob/5bacb654/scripts/gpu_r01_training.py#L468-L471) needs the same parameter order, column map and state ownership. A swapped or nonzero buffer breaks the argument. Require evidence for actual initialization, optimizer settings, state restoration and exported layout before inferring native behavior. No checkpoint, optimizer run or export was used.
