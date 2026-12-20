@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T07:14:09+01:00",
- "updated": "2026-12-20 07:14",
- "material": "079f483d7b5449e7",
+ "generated_at": "2026-12-20T07:19:15+01:00",
+ "updated": "2026-12-20 07:19",
+ "material": "b6892d0c97356025",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1928,13 +1928,14 @@
     "effective": 164,
     "level": 3,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Separate historical Small scoring occupancy from synchronized passes, preparation, extra queries and unknown overhead. Identify comparable work and leave unsupported estimates open. No scoring.",
     "ref": "SESSION-SCORE-COST",
-    "wait_for": "lane",
     "path_minutes": 20,
+    "assigned_at": "2026-12-20T06:16:05+00:00",
+    "ended_at": "2026-12-20T06:16:51+00:00",
     "milestone": "SESSION-SCORE-COST"
    },
    {
@@ -1948,13 +1949,14 @@
     "effective": 162,
     "level": 3,
     "minutes": 20,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether two Tiny gap contrasts can use the existing controls. Check masks, protocol, cost and scoring prerequisites before any training decision.",
     "ref": "TINY-GAP-PLAN",
     "path_minutes": 20,
     "assigned_at": "2026-12-20T06:14:01+00:00",
+    "ended_at": "2026-12-20T06:14:36+00:00",
     "milestone": "TINY-GAP-PLAN"
    },
    {
@@ -2301,6 +2303,66 @@
     "assigned_at": "2026-12-19T23:49:18+00:00",
     "ended_at": "2026-12-19T23:54:18+00:00",
     "milestone": "SESSION-FACTOR-CODEC"
+   },
+   {
+    "id": "TINY-GAP-MASK",
+    "title": "Tiny gap mask proof",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-PLAN"
+    ],
+    "priority": 166,
+    "effective": 166,
+    "level": 4,
+    "minutes": 30,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Check the two missing masks on invented Tiny batch and recurrent encoder inputs. Compare controls, strict reloads and fault cases before recurrence. No training.",
+    "ref": "TINY-GAP-MASK",
+    "path_minutes": 30,
+    "assigned_at": "2026-12-20T06:17:54+00:00",
+    "milestone": "TINY-GAP-MASK"
+   },
+   {
+    "id": "TINY-GAP-BIND",
+    "title": "Tiny paired admission",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-PLAN"
+    ],
+    "priority": 167,
+    "effective": 167,
+    "level": 4,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Map control lineage and coupled holds to the scheduler using invented packet records. Reject failed controls, duplicate output, shared failure and expiry. No permits.",
+    "ref": "TINY-GAP-BIND",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "TINY-GAP-BIND"
+   },
+   {
+    "id": "TINY-F8-ROUTE",
+    "title": "Tiny scheduling precision",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-PLAN"
+    ],
+    "priority": 168,
+    "effective": 168,
+    "level": 4,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace where the Small scorer assumes six-bit factors. Specify an independent eight-bit Tiny adapter and resume checks without loading weights.",
+    "ref": "TINY-F8-ROUTE",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "TINY-F8-ROUTE"
    },
    {
     "id": "SESSION-COST",
@@ -3553,13 +3615,14 @@
     "effective": 165,
     "level": 8,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine when replacing a snapshot requires more space than the retained data suggests. Reconcile published peak totals with roots, shared records, journal and index. No migration.",
     "ref": "T24-PEAK",
-    "wait_for": "lane",
     "path_minutes": 20,
+    "assigned_at": "2026-12-20T06:16:51+00:00",
+    "ended_at": "2026-12-20T06:17:54+00:00",
     "milestone": "T24-PEAK"
    },
    {
@@ -3629,6 +3692,26 @@
     "assigned_at": "2026-12-20T04:18:51+00:00",
     "ended_at": "2026-12-20T04:25:19+00:00",
     "milestone": "SESSION-GRADE-CAPTURE"
+   },
+   {
+    "id": "SESSION-GRADE-AST",
+    "title": "Grade extraction contract",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-GRADE-SOURCE"
+    ],
+    "priority": 169,
+    "effective": 169,
+    "level": 8,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Map hard-label syntax to enclosing branches and separate reduction nodes. Validate generated syntax without running it. Preserve all stopped attempts.",
+    "ref": "SESSION-GRADE-AST",
+    "wait_for": "lane",
+    "path_minutes": 20,
+    "milestone": "SESSION-GRADE-AST"
    },
    {
     "id": "SESSION-META-PREFIX",
@@ -3705,13 +3788,14 @@
     "effective": 163,
     "level": 8,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace which build 126 callers can re-encode unchanged packed state without another answer. Identify byte preservation, ownership and unknown paths. Source only.",
     "ref": "SESSION-PACK-OWNER",
-    "wait_for": "lane",
     "path_minutes": 20,
+    "assigned_at": "2026-12-20T06:14:36+00:00",
+    "ended_at": "2026-12-20T06:16:05+00:00",
     "milestone": "SESSION-PACK-OWNER"
    },
    {
@@ -8647,11 +8731,10 @@
     "members": [
      "SESSION-SCORE-COST"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 164,
     "effective": 164,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-PASS-COST"
     ],
@@ -8662,7 +8745,10 @@
     "deliverables": [
      "SESSION-SCORE-COST"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:16:05+00:00",
+    "ended_at": "2026-12-20T06:16:51+00:00",
+    "outcome": "The pilot listed 1,163.70 synchronized seconds within 65.7 minutes. New Tiny and grade capture costs remain unpriced."
    },
    {
     "id": "TINY-GAP-PLAN",
@@ -8678,10 +8764,10 @@
     "members": [
      "TINY-GAP-PLAN"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 162,
     "effective": 162,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-REFILL"
     ],
@@ -8692,8 +8778,10 @@
     "deliverables": [
      "TINY-GAP-PLAN"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T06:14:01+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:14:01+00:00",
+    "ended_at": "2026-12-20T06:14:36+00:00",
+    "outcome": "The two missing masks require independent Tiny checks and a supported evaluation path. No new GPU minutes admitted."
    },
    {
     "id": "SESSION-ENDPOINTS",
@@ -9254,6 +9342,99 @@
     "assigned_at": "2026-12-19T23:49:18+00:00",
     "ended_at": "2026-12-19T23:54:18+00:00",
     "outcome": "Both CPU formats matched 24 vectors and ten signed matrices. The stored rank rose from two to four at write 16. Device parity remains untested."
+   },
+   {
+    "id": "TINY-GAP-MASK",
+    "title": "Tiny gap mask proof",
+    "action": "Check the two missing masks on invented Tiny batch and recurrent encoder inputs. Compare controls, strict reloads and fault cases before recurrence. No training.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-GAP-MASK"
+    ],
+    "state": "claimed",
+    "priority": 166,
+    "effective": 166,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "TINY-GAP-PLAN"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-GAP-MASK",
+    "deliverables": [
+     "TINY-GAP-MASK"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-20T06:17:54+00:00"
+   },
+   {
+    "id": "TINY-GAP-BIND",
+    "title": "Tiny paired admission",
+    "action": "Map control lineage and coupled holds to the scheduler using invented packet records. Reject failed controls, duplicate output, shared failure and expiry. No permits.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-GAP-BIND"
+    ],
+    "state": "waiting",
+    "priority": 167,
+    "effective": 167,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TINY-GAP-PLAN"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-GAP-BIND",
+    "deliverables": [
+     "TINY-GAP-BIND"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "TINY-F8-ROUTE",
+    "title": "Tiny scheduling precision",
+    "action": "Trace where the Small scorer assumes six-bit factors. Specify an independent eight-bit Tiny adapter and resume checks without loading weights.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-F8-ROUTE"
+    ],
+    "state": "waiting",
+    "priority": 168,
+    "effective": 168,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TINY-GAP-PLAN"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-F8-ROUTE",
+    "deliverables": [
+     "TINY-F8-ROUTE"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-COST",
@@ -11108,11 +11289,10 @@
     "members": [
      "T24-PEAK"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 165,
     "effective": 165,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "T24-STORAGE-CROSSOVER"
     ],
@@ -11123,7 +11303,10 @@
     "deliverables": [
      "T24-PEAK"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:16:51+00:00",
+    "ended_at": "2026-12-20T06:17:54+00:00",
+    "outcome": "Eight sparse indexed snapshots used 60,214 bytes after cleanup and peaked at 64,896. A 64,000-byte store would be too small during replacement."
    },
    {
     "id": "SESSION-REPORT-STREAM",
@@ -11234,6 +11417,39 @@
     "assigned_at": "2026-12-20T04:18:51+00:00",
     "ended_at": "2026-12-20T04:25:19+00:00",
     "outcome": "Stopped before comparison. Mixed indentation prevented expression compilation. No numerical result or retry."
+   },
+   {
+    "id": "SESSION-GRADE-AST",
+    "title": "Grade extraction contract",
+    "action": "Map hard-label syntax to enclosing branches and separate reduction nodes. Validate generated syntax without running it. Preserve all stopped attempts.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-GRADE-AST"
+    ],
+    "state": "waiting",
+    "priority": 169,
+    "effective": 169,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-GRADE-SOURCE"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-GRADE-AST",
+    "deliverables": [
+     "SESSION-GRADE-AST"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-META-PREFIX",
@@ -11357,11 +11573,10 @@
     "members": [
      "SESSION-PACK-OWNER"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 163,
     "effective": 163,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-NATIVE-SHIFT"
     ],
@@ -11372,7 +11587,10 @@
     "deliverables": [
      "SESSION-PACK-OWNER"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:14:36+00:00",
+    "ended_at": "2026-12-20T06:16:05+00:00",
+    "outcome": "Packed streams preserved their bytes in the inspected native restore paths. The actual generation supplied by callers remains open."
    },
    {
     "id": "SESSION-ONE-SOURCE",
@@ -11832,7 +12050,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T06:08:45+00:00",
-    "ended_at": "2026-12-20T06:14:01+00:00"
+    "ended_at": "2026-12-20T06:14:01+00:00",
+    "outcome": "All twelve arithmetic variants were distinguished and all four rounding ties matched. No device claim."
    },
    {
     "id": "SESSION-COVERAGE",
@@ -14800,7 +15019,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "11:16",
+   "elapsed": "11:21",
    "progress": null,
    "eta": ""
   }
