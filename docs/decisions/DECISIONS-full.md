@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-30 - Test safe replacement of shared Tiny snapshots (Agent)
+
+[Shared Tiny records](../live-training/HANDOFF.md#shared-tiny-records-t24-shared) passed the sparse storage screen at both window sizes. Keep full copies for dense updates. Assigning Tiny gradients across capture boundaries (W03-SEAMS) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps previous-answer ownership (SESSION-SHIFT-SELECT) and matched queue scores (SESSION-POOL-BRIDGE) first. Add safe replacement of shared Tiny snapshots (T24-COMMIT, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.
+
+The first check assumed uninterrupted replacement. On invented sparse, dense and alternating updates at four and eight retained points, interrupt each record write, manifest publication, root switch and reclamation stage in a simulated store. Restart from committed roots only. Require byte-exact recovery of the entire old or new window, idempotent cleanup and no unreachable records. Include journal and root bytes in retained and peak costs against equally protected full copies.
+
+Park on partial recovery, missed fault, source drift or lost sparse savings. Report dense overhead separately. Preserve the stopped reverse check. No real inputs, native edits, filesystem durability claims or deployment. Withdraw if superseded. No queued task is superseded.
+
 ### D-1220-29 - Match idle queue scores to recorded scheduling predictions (Agent)
 
 [Matched scheduling uncertainty](../session-selector/HANDOFF.md#scheduling-accuracy-at-matched-review-times-session-boundary-risk) passed on synthetic inputs. Assigning shared Tiny records (T24-SHARED) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps Tiny gradients across capture boundaries (W03-SEAMS) and previous-answer ownership (SESSION-SHIFT-SELECT) first. Add matched queue and scheduling scores (SESSION-POOL-BRIDGE, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.

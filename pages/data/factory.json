@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T03:17:45+01:00",
- "updated": "2026-12-20 03:17",
- "material": "322dd532569bc515",
+ "generated_at": "2026-12-20T03:18:30+01:00",
+ "updated": "2026-12-20 03:18",
+ "material": "a8febb85a8545c69",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2088,6 +2088,27 @@
     "assigned_at": "2026-12-17T14:55:44+00:00",
     "ended_at": "2026-12-17T14:56:24+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "T24-COMMIT",
+    "title": "Safe replacement of shared Tiny snapshots",
+    "lane": "CPU",
+    "needs": [
+     "T24-SHARED",
+     "T24-RETENTION"
+    ],
+    "priority": 110,
+    "effective": 110,
+    "level": 4,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Decide whether shared storage can keep sparse savings under simulated interruptions. Interrupt writes, manifest publication, root changes and reclamation for sparse, dense and alternating updates. Require exact old or new recovery, repeatable cleanup and no unreachable records. Count journal and root bytes against equally protected full copies. Park on partial recovery, missed fault, source drift or lost sparse savings. No filesystem durability claim or native edits.",
+    "ref": "T24-COMMIT",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "T24-COMMIT"
    },
    {
     "id": "SESSION-RECEIPT-BRIDGE",
@@ -7148,7 +7169,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T02:10:03+00:00",
-    "ended_at": "2026-12-20T02:15:30+00:00"
+    "ended_at": "2026-12-20T02:15:30+00:00",
+    "outcome": "With eight recovery points, peak retained bytes fell 75.76% for sparse updates and rose 2.15% for dense updates versus full copies. All 532 synthetic restores matched without patch replay. Keep full copies for dense updates."
    },
    {
     "id": "SESSION-PAIR-PINS",
@@ -7639,6 +7661,38 @@
     "assigned_at": "2026-12-19T19:40:18+00:00",
     "ended_at": "2026-12-19T19:46:08+00:00",
     "outcome": "All 579 shared probes and 1,200 true updates matched. Real count drift remains unexplained."
+   },
+   {
+    "id": "T24-COMMIT",
+    "title": "Safe replacement of shared Tiny snapshots",
+    "action": "Decide whether shared storage can keep sparse savings under simulated interruptions. Interrupt writes, manifest publication, root changes and reclamation for sparse, dense and alternating updates. Require exact old or new recovery, repeatable cleanup and no unreachable records. Count journal and root bytes against equally protected full copies. Park on partial recovery, missed fault, source drift or lost sparse savings. No filesystem durability claim or native edits.",
+    "goal": "Size reduction",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Recall-weighted Tiny (SM217)"
+    ],
+    "members": [
+     "T24-COMMIT"
+    ],
+    "state": "waiting",
+    "priority": 110,
+    "effective": 110,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "T24-SHARED",
+     "T24-RETENTION"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "T24-COMMIT",
+    "deliverables": [
+     "T24-COMMIT"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-RECEIPT-BRIDGE",
@@ -10650,9 +10704,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -16886,6 +16940,25 @@
   }
  ],
  "results": [
+  {
+   "id": "T24-SHARED",
+   "track": "size",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T03:14:21+01:00",
+   "gpu_minutes": 0,
+   "name": "Shared Tiny records (T24-SHARED)",
+   "eval": "25 sparse and 25 dense synthetic snapshots with four or eight recovery points",
+   "takeaway": "With eight recovery points, shared records cut peak retained bytes by 75.76% for sparse updates but added 2.15% for dense updates.",
+   "detail": {
+    "verdict": "Keep shared records as a candidate for sparse updates and full copies for dense updates.",
+    "notes": [
+     "At eight sparse recovery points, shared records peaked at 56,470 bytes retained and 60,268 during replacement. Full copies used 232,928 and 262,044. Forward patches with a base every eight used 94,783 and 97,877.",
+     "All 532 restores matched byte for byte without patch replay. The check rejected 1,596 missing, damaged or exchanged records.",
+     "These serialized sizes exclude external indexes, temporary buffers and filesystem costs. Interrupted replacement remains untested."
+    ]
+   }
+  },
   {
    "id": "SESSION-BOUNDARY-RISK",
    "track": "accuracy",

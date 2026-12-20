@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Test safe replacement of shared Tiny snapshots (D-1220-30)](DECISIONS-full.md#d-1220-30---test-safe-replacement-of-shared-tiny-snapshots-agent). Keep full copies for dense updates. Check sparse savings under simulated interruptions.
 - **Agent** - [Match idle queue scores to recorded scheduling predictions (D-1220-29)](DECISIONS-full.md#d-1220-29---match-idle-queue-scores-to-recorded-scheduling-predictions-agent). Verify the same score for a repeated card before reporting stability and accuracy together.
 - **Agent** - [Trace previous-answer ownership through packed queries (D-1220-28)](DECISIONS-full.md#d-1220-28---trace-previous-answer-ownership-through-packed-queries-agent). Verify which prior update each synthetic probe reads, including cold starts.
 - **Agent** - [Compare scheduling accuracy at matched review times (D-1220-27)](DECISIONS-full.md#d-1220-27---compare-scheduling-accuracy-at-matched-review-times-agent). Check uncertainty for the same synthetic reviews at both clocks and withhold unsupported intervals.
