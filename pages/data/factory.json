@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T19:13:39+01:00",
+ "generated_at": "2026-12-20T19:13:51+01:00",
  "updated": "2026-12-20 19:13",
- "material": "2796570fd7008cd2",
+ "material": "b933f924e55de7b2",
  "summary": "running 003002",
  "graph": {
   "version": 1,
@@ -8456,7 +8456,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T18:05:35+00:00",
-    "ended_at": "2026-12-20T18:12:11+00:00"
+    "ended_at": "2026-12-20T18:12:11+00:00",
+    "outcome": "Reconstructed the expected paired results across 896 synthetic records. Rejected 18 injected faults and passed three loss guards. Real Tiny results remain pending."
    },
    {
     "id": "SM240-IDENTITY",
@@ -22948,6 +22949,23 @@
     "verdict": "Require a separate check for both controls at admission and dispatch.",
     "notes": [
      "No permits were created."
+    ]
+   }
+  },
+  {
+   "id": "SM240-RECEIPT",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T19:10:46+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny lapse paired evidence verifier (SM240-RECEIPT)",
+   "eval": "896 synthetic records including 128 pilot histories and 512 scored events",
+   "takeaway": "The verifier reproduced the paired contrasts, rejected all 18 injected faults and passed three loss guards.",
+   "detail": {
+    "verdict": "Use the verifier only after the paired Tiny run succeeds. Model accuracy remains unknown.",
+    "notes": [
+     "The synthetic pooled cost was 0.625 versus 0.75 with equal weight per history. The fixture used two or six scored events per history. No training or GPU use."
     ]
    }
   },

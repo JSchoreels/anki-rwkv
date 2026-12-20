@@ -3027,3 +3027,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (630665e4, 401,574 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
 - Single detached CPU ticket released its claim. No timing overlap. Receipt and source pins matched. Both passes met the session mask expectations. Preset weights still block unmasked export.
+
+## 2026-12-20 19:08 Brussels — Small history projection records (003005-factory-history-mask)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (baed23e1, preceding scan 401,574 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative Git and ledger claims released without a worker command.
+
+## 2026-12-20 19:10 Brussels — Tiny lapse paired evidence verifier (003006-sm240receipt)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.7 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (baed23e1, 401,581 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
+- Single detached CPU ticket released its claim. The three source pins matched. All 18 injected faults were rejected and all three loss guards passed on invented records.

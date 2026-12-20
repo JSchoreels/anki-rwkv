@@ -45,3 +45,43 @@ It cannot recover raw outcomes from hashes, prove the truth of reported
 timing, or authenticate checkpoint content. Check each checkpoint separately
 against its digest and expected arm. Preserve any mismatch and stop the
 readout. There is no new validation or scoring permission.
+
+## Synthetic receipt result
+
+The Tiny paired evidence verifier (003006-sm240receipt) finished at 19:10
+Brussels on December 20 with exit 0 in 1.7 seconds. Receipt SHA256
+`85e3252c9a964c2df52e5981ec91e579da2018808f797769e0e3d15dede1550d`.
+The reader recovered both expected means, paired intervals and follow-up
+decisions across 896 records, including 512 events in 128 invented pilot
+histories. It rejected all 18 injected faults and passed the three additional
+loss guards. No real model accuracy was measured. Do not repeat this test.
+
+## Tiny lapse arm identity (SM240-IDENTITY)
+
+Under the same decision run the [arm identity check](../../scripts/check_sm240_identity.py)
+once on invented CPU arrays. The Tiny projection at the pinned training
+revision has 128 rows (64 model dimensions times two) and 98 original
+inputs. The seven added inputs occupy zero-based columns 98–104.
+Require no learned weights there for the baseline, support only on 98–100
+for card history, only on 101 for the synthetic leech flag and only on
+102–104 for sibling history. Every assigned column must have nonzero
+support. A single unexpected nonzero weight fails the check. The original
+preset column does not distinguish these arms.
+
+Use the CPU procedure above with the separate wrapper
+`artifacts/factory-page/codex/sm240-identity/fixtures.py` (SHA256
+`5a726afc4dd1c1046e2829b0adbafe77d50fee3d5774e9d561a915feb73309f5`)
+and LF-normalized checker SHA256
+`7a07f5161a61f8cf0f63cea73fa392944384fade264c74146a32b0573dfd6172`.
+Reserve five minutes, one CPU thread, hard worker cutoff 275 seconds.
+Check the adjacent `queue.log`, `passed.json` or STOP, terminal exit and
+release. Require exactly four accepted arm and pattern combinations
+among 512, only ABCD among 24 permutations and rejection of all 14
+additional faults. No model loading, training, scoring or device use.
+Preserve discrepancies and stop without retry.
+
+Only after the paired run succeeds and all four checkpoint hashes are
+independently verified, check the corresponding CPU state arrays with
+`verify_group`. Keep file and schema checks separate. Support identifies
+the arm's projection pattern, but cannot prove training provenance or
+prediction quality.
