@@ -39,6 +39,10 @@ Only the existing dispatcher launches reviewed packets. For each ID verify the p
 
 The Small control without session inputs (SM238-NONE, 002750-sm238) started automatically on December 19. Its launch receipt selected the expected seven masked columns at full grade weight and seed 2026. Five unstarted permits remained, worth 2,614 estimated GPU minutes. Recheck the live reserve before relying on this historical count.
 
+**December 20, 07:22 Brussels.** Small without session inputs (002750-sm238) finished in 685.1 GPU minutes within its 840-minute cap. The two passes matched the expected seven masked columns and 332,279 parameters, both orders, optimizer continuation and checkpoint hashes. They covered 1,159,171,972 presentations, 1,007,137,044 Instant labels and 44,012 updates. Final master SHA256 `b2e8212feda4d2048c4e1619524b2c007a117988fd79514badb41f3260986447`. Completion receipt `b97e108acb3bed85a1dcca06a6b4ae01a0e72c91aa67344558433f64b5cdc102`. No scoring or accuracy conclusion.
+
+The dispatcher started Small with position and recent lapses (SM238-HISTORY, 002956-sm238) once. Its launch receipts confirm columns 22 and 24–27 disabled, the same protocol and base options, full grade weight and seed 2026. Verify both passes before any comparison. The four remaining permits cover 1,940 minutes, 174 below the warning and 500 above the floor.
+
 ## CPU priorities for session comparisons
 
 The [December 20 review](decisions/DECISIONS-full.md#d-1220-03---trace-clock-ownership-agent) follows two synthetic findings. The [integer prototype](session-selector/HANDOFF.md#exact-metadata-joins-session-meta-exact) preserved distinct notes across 720 orders. The [clock check](session-selector/HANDOFF.md#review-clock-identity-session-time-join) missed 552 deliberately reassigned arrangements when it relied on grades and durations. No real exports were tested.
@@ -65,14 +69,14 @@ The [anchored queue lifecycle](cadence-pack/HANDOFF.md#anchored-queue-lifecycle-
 
 The [synthetic cache check](session-selector/HANDOFF.md#benchmark-cache-provenance-session-cache-bind) rejected all 36 stale contexts and 21 invalid pairs or manifests. Matching lengths cannot establish membership without a trusted original record.
 
-[Training receipt to export](session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) bound 12 synthetic files to six final masters and rejected all 48 substitutions. The [reserve review](#reserve-eligibility-decision-session-refill) found five unused permits. The [shown-card recovery check](cadence-pack/HANDOFF.md#shown-card-recovery-after-refresh-due-pin-recovery) found that fresh counts and first-card identity require separate evidence. The [Tiny feasibility review](#tiny-gap-transfer-feasibility-tiny-gap-plan) found two missing encoder checks. [Native packed state ownership and historical scoring costs](session-selector/COMPARISONS.md#native-packed-state-ownership-session-pack-owner) leave client generation selection and Tiny scoring time open. [Wide Tiny arithmetic](w02-parity/HANDOFF.md#wide-tiny-reduction-arithmetic-w02-arithmetic) identified sensitive operations. [Snapshot replacement](live-training/HANDOFF.md#tiny-replacement-peak-space-t24-peak) needs temporary space before cleanup.
+[Training receipt to export](session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) bound 12 synthetic files to six final masters and rejected all 48 substitutions. The [reserve review](#reserve-eligibility-decision-session-refill) found five unused permits. The [shown-card recovery check](cadence-pack/HANDOFF.md#shown-card-recovery-after-refresh-due-pin-recovery) found that fresh counts and first-card identity require separate evidence. The [Tiny encoder checks](session-mask/HANDOFF.md#tiny-gap-mask-proof-tiny-gap-mask) passed. The [offline diff](#tiny-launcher-comparison-tiny-gap-diff) leaves the training loop unchanged. [Mixed precision and grade extraction](session-selector/COMPARISONS.md#tiny-scheduling-precision-tiny-f8-route) remain separate from any numerical scoring decision.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-64---prepare-the-two-missing-tiny-gap-comparisons-agent) cost zero GPU minutes.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-65---verify-tiny-query-state-before-training-admission-agent) cost zero GPU minutes.
 
-1. Tiny gap mask proof (TINY-GAP-MASK) compares both new masks against their controls on invented inputs.
-2. Tiny paired admission (TINY-GAP-BIND) checks how failed controls affect the proposed pair.
-3. Tiny scheduling precision (TINY-F8-ROUTE) identifies unsupported assumptions in the Small scoring path.
-4. Grade extraction contract (SESSION-GRADE-AST) checks source boundaries before any future numerical work.
+1. Tiny eight-bit query and restore (TINY-F8-SEAMS) compares restored state with uninterrupted updates.
+2. Tiny endpoint reader (TINY-GAP-RECEIPT) verifies the proposed masks and lineage using invented records.
+3. Tiny gap contrasts (TINY-GAP-REPORT) tests the two-clock report before any scoring.
+4. Tiny control eligibility (TINY-GAP-GROUP) determines whether both controls are protected at admission and dispatch.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
@@ -119,6 +123,23 @@ These secondary contrasts could isolate the current gap without adding moving wi
 
 The [evaluation specification](session-selector/COMPARISONS.md) still lacks verified Tiny precision coverage in the paired Small entry point. A separate Tiny path needs matched grade capture, ordered events, precision, calibration and paired contrast controls before scoring. Preserve prior stops. Resolve feasibility and freeze a separate ranked budget before any new packets. At 296 minutes per arm, the provisional 592 minutes would leave 1,858 after the second Small assignment and 1,184 after the third. Two proposed 380-minute ceilings are outside the six existing caps. Zero new minutes admitted.
 
+## Tiny paired admission (TINY-GAP-BIND)
+
+The [synthetic mask proof](session-mask/HANDOFF.md#tiny-gap-mask-proof-tiny-gap-mask) passed. Keep distinct task IDs, work IDs and output directories for the gap and combined arms. Both must match the Tiny plan, base options, stock master, two orders, exposure, schedule and grade weight above. Only the explicit masks differ. Reject an existing output in either pass even with a new work ID. The [permit reader](../scripts/factory_reserve.py#L22-L73) rejects attempted or repeated work IDs. The [training guard](../scripts/factory_live_train.py#L143-L150) separately checks destination collisions. Neither authenticates the other control's completion.
+
+Six invented frontiers exercised [scheduling](../scripts/factory_dag.py#L191-L207) and [coverage](../scripts/factory_reserve.py#L76-L108) in memory with four 296-minute estimates and 380-minute caps per arm. No permits were created.
+
+| Case | Work counted |
+| --- | --- |
+| All eligible, independent from the common start | All four |
+| Failed control, all share the same study reference | None |
+| Control unapproved, no explicit dependencies | History, gap and combined |
+| Control unapproved, both candidates depend on both controls | History only |
+| History permit expires after 600 minutes, before its latest finish at 760 | Control, gap and combined |
+| Common input invalidates all four approvals | None |
+
+**Admission requirement.** A shared study reference prevents dispatch after a sibling fails. It cannot alone enforce control eligibility or common-source failure propagation. Require both verified controls or an explicit group check that validates either completed control evidence or still-eligible control packets before admitting either new arm. Withhold the pair on changed lineage, duplicate work, missing or expired controls or a shared fault. An explicit dependency on unfinished controls excludes the pair from ready coverage. No credit until the real frontier passes.
+
 ## Evidence checks before scoring
 
 The [synthetic reload check](session-mask/HANDOFF.md) confirmed that strict weight loading can succeed with the wrong mask. All six bare presets retained only column 22 in their mask. Explicit architecture dictionaries restored the intended columns at the encoder input. No deployed model or historical score was tested.
@@ -136,3 +157,11 @@ The [format and ranking checks](../scripts/check_session_evidence.py) accepted 1
 The [CPU reference checks](../scripts/check_session_evidence.py) used only invented records. The checkpoint check (SESSION-RELOAD) accepted 12 arm and pass combinations and rejected 144 altered cases. The grade join (LABEL-BIND) rejected 11 corruptions including a swap between passing grades and a mask swap preserving the eligible count. The calibration check (SESSION-CAL) rejected 14 incompatible comparisons and distinguished pooled absolute bias from ten-bin calibration error on unequal histories with empty bins.
 
 For each endpoint, match ordered keys, labels and precision before comparing pooled absolute bias and ten equal-width bins. Keep live and previous-answer comparisons separate. The earlier Small scheduling pilots used a maximum deterioration of 0.005 against their own controls. The full-pass live tolerance and precision still require a decision before scoring. A successful synthetic check supplies no prediction evidence.
+
+## Tiny launcher comparison (TINY-GAP-DIFF)
+
+The offline candidate adds just two definitions each to the launcher and the independent encoder expectations. Tiny gap alone (SM239-GAP) would retain column 24. Tiny gap with history (SM239-BOTH) would retain 24, 28 and 29. Both mask 22. These are proposed identities only. No launcher, approved packet or preflight table changed.
+
+Both draft files compiled as syntax, and the trees matched their originals exactly after removing the added table entries. The four prospective pass roots were distinct and absent. The verified Tiny starting master (9f850726), plan (0a77c095) and options (b7663cb0) match the existing controls. The launcher retains both order digests, optimizer and pass checks. A future result still has to demonstrate those orders. The corrected four-line diff passed the repository applicability check. Its SHA256 is `1e9356e0ca3eb88ac09f2c7d0a33aba92ac0e7c8515d5af9e883954bf94565ed`.
+
+The endpoint reader still accepts just the two existing Tiny masks. Require an independent reader, control eligibility protection, precision evidence and separate admission before assigning any time. A code comparison cannot authorize a launch.

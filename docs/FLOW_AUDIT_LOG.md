@@ -2676,3 +2676,24 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (b7f6ae2a, ticket in queue.log) · 6 pushed: ok (no ahead commits, 401,388 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified wrapper, checker and historical source. All twelve altered arithmetic cases were distinguished and all four rounding ties matched. No numerical device or timing claim.
+
+## 2026-12-20 07:13 Brussels — Record wide Tiny arithmetic, session feasibility and cost reviews (002954-factory-arithmetic-tiny)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, preceding scan 401,388 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Tiny arithmetic publication (009cd7c3) verified.
+
+## 2026-12-20 07:21 Brussels — Tiny gap mask proof (002955-tinygapmask)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (2.5 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (009cd7c3, ticket in queue.log) · 6 pushed: ok (no ahead commits, 401,406 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released, non-timing training only)
+- Verified wrapper, checker and trainer. Four paired encoder checks passed with twelve rejected faults on invented inputs.
+
+## 2026-12-20 07:22 Brussels — Small without session inputs (002750-sm238)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (685.1 minutes against 674 estimated, 840 reserved) · 4 exit: ok (0)
+- 5 handoff: ok (4cd11a46 and queue.log) · 6 pushed: ok (both checkouts and shared scan, 401,406 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (GPU and training-source released)
+- Verified both passes, source, seven masked columns, order, continuation, checkpoint and optimizer pins. No evaluation or speed claim.

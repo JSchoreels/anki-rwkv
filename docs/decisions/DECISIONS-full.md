@@ -13,6 +13,20 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-65 - Verify Tiny query state before training admission (Agent)
+
+[Small without session inputs](../FACTORY_SESSION_RESERVE.md#operator-handoff) completed both training passes and the dispatcher started Small with position and recent lapses (SM238-HISTORY). No accuracy claim. Four remaining permits cover 1,940 minutes, 174 below the warning. The next Small start would leave 1,266, below the floor. Fresh ranking under D-1219-02 favors Tiny because it addresses both scheduling and size. The previous four-week GPU split was 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve the existing queue, caps and stops.
+
+[Four encoder pairs](../session-mask/HANDOFF.md#tiny-gap-mask-proof-tiny-gap-mask) passed. [Control failure](../FACTORY_SESSION_RESERVE.md#tiny-paired-admission-tiny-gap-bind) stops siblings but a permit expiring before its slot needs a separate guard. The [eight-bit route](../session-selector/COMPARISONS.md#tiny-scheduling-precision-tiny-f8-route) needs resume evidence. The grade fragments compiled without numerical execution. Preserve both prior stops.
+
+1. Tiny launcher comparison (TINY-GAP-DIFF), 25 CPU minutes. Review an offline two-mask patch and require unchanged training logic, distinct outputs and matched controls. Leave active sources untouched.
+2. Tiny eight-bit query and restore (TINY-F8-SEAMS), 30 CPU minutes. Compare the pinned CPU codec on invented streams before and after read-only queries and across cold and rank-transition restores. One single-thread ticket, five reserved CPU minutes and a 275-second cap. Stop on pause, missing evidence, drift, discrepancy, missed fault, timeout or device use. No retry.
+3. Tiny endpoint reader (TINY-GAP-RECEIPT), 25 CPU minutes. Prepare a separate reader for both proposed masks and invented two-pass provenance. Preserve the existing reader.
+4. Tiny gap contrasts (TINY-GAP-REPORT), 25 CPU minutes. Require both clocks, four Tiny cells, paired keys and eight-bit identity in a synthetic report. Preserve history against control as primary.
+5. Tiny control eligibility (TINY-GAP-GROUP), 25 CPU minutes. Specify how to refuse either candidate if either control lacks a complete valid receipt or live eligible packet. Check both admission and dispatch. No change to the dispatcher.
+
+Withdraw superseded work. No new GPU minutes, scoring, real weights, grade retry or deployment. Proposed Tiny gap alone and Tiny gap with history (SM239-GAP and SM239-BOTH) would add 592 minutes only after separate ranked admission and all required controls. Verify the real reserve again at that point.
+
 ### D-1220-64 - Prepare the two missing Tiny gap comparisons (Agent)
 
 [Wide Tiny arithmetic](../w02-parity/HANDOFF.md#wide-tiny-reduction-arithmetic-w02-arithmetic) established sensitivity to six changes at two sizes. Device parity remains unverified. A fresh ranking under D-1219-02 prioritizes the [missing Tiny contrasts](../FACTORY_SESSION_RESERVE.md#tiny-gap-transfer-feasibility-tiny-gap-plan). Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve the current schedule and scoring holds. No additional GPU allocation.
