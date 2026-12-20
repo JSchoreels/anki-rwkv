@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-57 - Derive independent export schemas (Agent)
+
+The [strict reader](../session-selector/HANDOFF.md#strict-export-validator-session-weight-guard) depends on a caller-supplied inventory. The [clock](../session-selector/COMPARISONS.md#non-session-clocks-across-engines-session-native-clock) and [identity](../session-selector/COMPARISONS.md#native-entity-identity-session-native-id) reviews identified independent limits on comparison. [Tiny storage](../live-training/HANDOFF.md#tiny-storage-crossover-t24-storage-crossover) depends on actual reuse. Fresh ranking under D-1219-02 keeps scheduling first under D-1217-11. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve grade stops and device budgets.
+
+1. Independent export inventory (SESSION-EXPORT-SCHEMA), 60 CPU minutes. Derive names, shapes, buffer roles and encoding eligibility from isolated storage-free models for all six 98-input masks in both pinned revisions. Include wrong size, 92-input, missing tensor and wrong encoding controls. Allow one single-threaded check capped at 275 seconds within five reserved minutes. Stop on materialized model tensors, mixed imports, disagreement or missed fault. No retry.
+2. Native layer routing (SESSION-NATIVE-LAYERS), 30 CPU minutes. Compare the Small and Tiny stream depths, interleaving, omitted mixers and head requirements with build 126 layer selection and weight loading. Stop at an ambiguous plan or unsupported topology.
+3. Stored shift compatibility (SESSION-NATIVE-SHIFT), 30 CPU minutes. Compare quantization on read with native time and channel shift storage and recovery, including FP16 scales, tiny values, zeros and repeated encoding. Stop at unresolved precision.
+4. Tiny arithmetic parity limits (W03-ARITHMETIC), 30 CPU minutes. Compare generic and exact four-row forward, recomputation and backward expressions for head size 16. Stop where contraction or reduction order depends on compiler output. Record future device prerequisites without claiming parity.
+
+The last three reviews use source alone. Stop each step on duplicate evidence, unavailable or changed source, timeout or need for real inputs. No checkpoint reads, compilation of kernels, training, scoring, native execution or release. Reassess upon the next CPU assignment and before another 674-minute GPU assignment reduces unstarted coverage from 2,614 to 1,940 minutes.
+
 ### D-1220-56 - Verify exported weights before native comparisons (Agent)
 
 [History sensitivity](../session-selector/HANDOFF.md#history-level-sensitivity-of-the-scheduling-verdict-session-influence) passed on invented summaries. The [native weight reader](../session-selector/COMPARISONS.md#native-projection-weight-compatibility-session-w8-load) accepts duplicate names. The [replay review](../session-selector/COMPARISONS.md#session-history-after-replay-session-replay-history) and [state review](../session-selector/COMPARISONS.md#native-low-rank-state-compatibility-session-factor-parity) identified separate limits on native comparisons. Fresh ranking under D-1219-02 keeps scheduling first under D-1217-11 and adds independent Tiny storage work. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve grade stops and device budgets.

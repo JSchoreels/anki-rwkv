@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T06:26:52+01:00",
- "updated": "2026-12-20 06:26",
- "material": "7f4fc7791393419f",
+ "generated_at": "2026-12-20T06:29:23+01:00",
+ "updated": "2026-12-20 06:29",
+ "material": "5bb04cd2c9744b44",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -14166,7 +14166,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:29",
+   "elapsed": "10:31",
    "progress": null,
    "eta": "~07:11"
   }
@@ -19550,6 +19550,74 @@
   }
  ],
  "results": [
+  {
+   "id": "T24-STORAGE-CROSSOVER",
+   "track": "size",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T06:24:56+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny storage crossover (T24-STORAGE-CROSSOVER)",
+   "eval": "Protected synthetic snapshot maxima",
+   "takeaway": "With eight sparse recovery points, shared Tiny snapshots saved 175,090 retained bytes (74.90%) against full copies. With dense changes sharing cost 13,056 bytes more.",
+   "detail": {
+    "verdict": "Choose by actual reuse and lengths. No latency estimate.",
+    "notes": [
+     "At eight points an index added 1,536 bytes over shared storage."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-NATIVE-ID",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T06:23:35+01:00",
+   "gpu_minutes": 0,
+   "name": "Native entity identity (SESSION-NATIVE-ID)",
+   "eval": "Pinned source review and two invented cards",
+   "takeaway": "Python assigns vectors by entity kind. Build 126 assigns unseen keys in answer order.",
+   "detail": {
+    "verdict": "Matching identifiers alone cannot prove vector equality.",
+    "notes": [
+     "Native previews clone the random stream for unseen keys."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-NATIVE-CLOCK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T06:22:24+01:00",
+   "gpu_minutes": 0,
+   "name": "Non-session clocks across engines (SESSION-NATIVE-CLOCK)",
+   "eval": "Pinned source review and a subsecond example",
+   "takeaway": "Subtracting whole seconds can differ from flooring a millisecond difference. The day offset has a separate origin.",
+   "detail": {
+    "verdict": "Match the stored cumulative fields and scheduler day before comparing scores.",
+    "notes": [
+     "The daily counters reset when the normalized day changes."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-WEIGHT-GUARD",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T06:19:06+01:00",
+   "gpu_minutes": 0,
+   "name": "Strict export validator (SESSION-WEIGHT-GUARD)",
+   "eval": "Six masks in two encodings",
+   "takeaway": "Accepted 12 valid invented containers. Rejected 198 malformed or schema cases and 68 disabled-column violations.",
+   "detail": {
+    "verdict": "No actual weights or native behavior verified.",
+    "notes": [
+     "Twelve violations concerned column 22 and 56 concerned session columns."
+    ]
+   }
+  },
   {
    "id": "SESSION-FACTOR-PARITY",
    "track": "accuracy",

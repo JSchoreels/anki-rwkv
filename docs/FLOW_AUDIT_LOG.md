@@ -2564,3 +2564,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (413b0d7b, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,322 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified wrapper, two pins, six invented histories, four defined AUCs, reversal distances 1/3/1, 81 patterns and ten rejected faults. No model verdict.
+
+## 2026-12-20 06:10 Brussels — Publish history sensitivity and native compatibility (002938-factory-history-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,322 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. History sensitivity and native compatibility (e6f50390) verified.
+
+## 2026-12-20 06:19 Brussels — Strict export validator (002939-sessionweightguard)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.3 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (e6f50390, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,332 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified wrapper, three pins, 12 valid containers, 198 invalid containers or schemas, 12 inherited and 56 session column rejections. No model verdict.

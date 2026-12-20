@@ -190,3 +190,29 @@ Let C be the per-request overhead expressed in equivalent transferred bytes. For
 The final columns are break-even ratios of additional complete reads to partial reads, assuming the same query mix and no cache reuse. Divide the remaining saving by 4,695,944 + 4,432C, the cost of a complete indexed workload. One extra complete read per partial read erases every saving even at zero overhead. Keep integrity verification independent. Neither example prescribes its frequency. Shared copies without an index also lose on both bytes and requests for complete reads.
 
 For dense changes, the [eight-point full copies](#safe-replacement-of-shared-tiny-snapshots-t24-commit) retain 286,760 bytes against 301,352 indexed, a 14,592-byte disadvantage before read costs. Keep full copies for dense storage. Dense partial and complete read totals are absent from the published table, so neither dense request threshold can be estimated. Do not substitute retained bytes for read traffic. Native latency, caching and concurrency remain unmeasured.
+
+## Tiny storage crossover (T24-STORAGE-CROSSOVER)
+
+**December 20 arithmetic review.** For minimum retained bytes after cleanup, compare protected full copies and shared records. Adding owner IDs to the shared manifest always adds bytes. Its benefit is [targeted reads](#tiny-snapshot-read-economics-t24-breakeven), which have a separate cost.
+
+Use the [committed root and object overhead](../../scripts/check_t24_commit.py), [full record encoding](../../scripts/check_t24_retention.py), [shared manifest](../../scripts/check_t24_shared.py) and [owner index](../../scripts/check_t24_lookup.py). Assume collision-free object keys. For W retained generations, count each distinct snapshot only once in the store. Let S be the number of such snapshots, N their total owner entries and U their distinct records. For each distinct record j, let mⱼ count appearances across distinct snapshots and Bⱼ equal 12 plus its payload length. A length or content change creates a different record even for the same owner.
+
+| Format | Retained bytes after cleanup |
+| --- | --- |
+| Common overhead H | 40 + 64W + 40S |
+| Full | H + Σ mⱼBⱼ |
+| Shared | H + 32N + 36U + Σ Bⱼ |
+| Indexed | H + 40N + 36U + Σ Bⱼ |
+
+One repeated snapshot adds a 64-byte root entry when extending the window, with no new objects. The record bytes saved by reuse, Σ (mⱼ − 1)Bⱼ, must exceed 32N + 36U for shared to beat full. For indexed the threshold is 40N + 36U. Equality is a tie. Use actual record lengths, especially across a rank change.
+
+| Synthetic changes | Retained points | Full minus shared | Indexed minus shared | Full minus indexed |
+| --- | ---: | ---: | ---: | ---: |
+| Sparse | 4 | 74,106 | 768 | 73,338 |
+| Sparse | 8 | 175,090 | 1,536 | 173,554 |
+| Dense | 4 | −6,528 | 768 | −7,296 |
+| Dense | 8 | −13,056 | 1,536 | −14,592 |
+| Alternating | 4 | 26,974 | 768 | 26,206 |
+| Alternating | 8 | 87,450 | 1,536 | 85,914 |
+
+Differences are between the published maxima for [protected snapshots](#safe-replacement-of-shared-tiny-snapshots-t24-commit) and [indexed snapshots](#targeted-tiny-snapshot-reads-t24-lookup). Each index premium matches eight bytes times 24 owners per point. At eight points the dense premium for shared is exactly 192 × (32 + 36), the no-reuse cost. At eight sparse points the protected shared maximum is 74.90% smaller than full. Separate maxima need not occur at the same generation. Without a particular window's multiplicities and lengths, stop at the formula. No population frequency, latency, migration or peak-space conclusion.
