@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:28:06+01:00",
- "updated": "2026-12-20 04:28",
- "material": "9002ba9470202aad",
+ "generated_at": "2026-12-20T04:34:59+01:00",
+ "updated": "2026-12-20 04:34",
+ "material": "f83031eceb63cb59",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3926,13 +3926,14 @@
     "effective": 118,
     "level": 10,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide whether eligible scheduling probes have complete prior context across five layers. Check every required key, exclusion reason and write against independent synthetic prefixes in both orders. Reject missing slots, changed metadata, silently dropped probes, cross-user substitutions and altered updates. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real input dependency. No scoring.",
     "ref": "SESSION-PACK-ADMIT",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T03:25:35+00:00",
+    "ended_at": "2026-12-20T03:31:29+00:00",
     "milestone": "SESSION-PACK-ADMIT"
    },
    {
@@ -4276,8 +4277,8 @@
      "SESSION-INTERVAL",
      "SESSION-PRIMARY"
     ],
-    "priority": 121,
-    "effective": 121,
+    "priority": 122,
+    "effective": 122,
     "level": 12,
     "minutes": 60,
     "state": "waiting",
@@ -4516,6 +4517,28 @@
     "wait_for": "lane",
     "path_minutes": 60,
     "milestone": "SESSION-DECISION"
+   },
+   {
+    "id": "SESSION-RETAIN",
+    "title": "Live gain retained without the gap",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-FULL-CLOCK",
+     "SESSION-BOUNDARY-RISK",
+     "SESSION-SCORE-REPORT"
+    ],
+    "priority": 121,
+    "effective": 121,
+    "level": 13,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Decide when a fraction of live gain retained is interpretable on synthetic triples. Test equal-history means, shared paired draws and missing or weak denominators. Stop on mismatch, ineffective injection, source drift, timeout, equivalent evidence or real inputs. No selection or scoring admission.",
+    "ref": "SESSION-RETAIN",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-RETAIN"
    },
    {
     "id": "W03-SEAMS",
@@ -5059,13 +5082,13 @@
     "effective": 119,
     "level": 18,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Decide whether accuracy gains occur on recorded cards whose due status changes. Partition synthetic paired outcomes by both due, neither due and each arm alone at 82%, then 80% and 85%. Reconcile equal-history loss, errors and paired uncertainty. Reject membership swaps, future clocks, alternative labels and denominator drift. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real inputs. No scoring or retention claim.",
     "ref": "SESSION-DISAGREE",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T03:31:29+00:00",
     "milestone": "SESSION-DISAGREE"
    },
    {
@@ -10813,10 +10836,10 @@
     "members": [
      "SESSION-PACK-ADMIT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 118,
     "effective": 118,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-SHIFT-SELECT",
      "SESSION-SHIFT-RESTORE",
@@ -10829,8 +10852,10 @@
     "deliverables": [
      "SESSION-PACK-ADMIT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T03:25:35+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T03:25:35+00:00",
+    "ended_at": "2026-12-20T03:31:29+00:00",
+    "outcome": "Six synthetic packets preserved all 104 mandatory probes. The guard rejected 108 faults before packing. A known card still needs prior context for its deck and preset."
    },
    {
     "id": "DUE-SIBLINGS",
@@ -11112,8 +11137,8 @@
      "SESSION-POWER"
     ],
     "state": "waiting",
-    "priority": 121,
-    "effective": 121,
+    "priority": 122,
+    "effective": 122,
     "reason": "CPU already reserved",
     "wait_for": "lane",
     "needs": [
@@ -11319,6 +11344,43 @@
     "completed": 0
    },
    {
+    "id": "SESSION-RETAIN",
+    "title": "Live gain retained without the gap",
+    "action": "Decide when a fraction of live gain retained is interpretable on synthetic triples. Test equal-history means, shared paired draws and missing or weak denominators. Stop on mismatch, ineffective injection, source drift, timeout, equivalent evidence or real inputs. No selection or scoring admission.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)",
+     "Full-input Small (SM234-STOCK)",
+     "Full-input Tiny (SM226-STOCK)"
+    ],
+    "members": [
+     "SESSION-RETAIN"
+    ],
+    "state": "waiting",
+    "priority": 121,
+    "effective": 121,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-FULL-CLOCK",
+     "SESSION-BOUNDARY-RISK",
+     "SESSION-SCORE-REPORT"
+    ],
+    "level": 13,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-RETAIN",
+    "deliverables": [
+     "SESSION-RETAIN"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-DISAGREE",
     "title": "Accuracy when scheduling decisions disagree",
     "action": "Decide whether accuracy gains occur on recorded cards whose due status changes. Partition synthetic paired outcomes by both due, neither due and each arm alone at 82%, then 80% and 85%. Reconcile equal-history loss, errors and paired uncertainty. Reject membership swaps, future clocks, alternative labels and denominator drift. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real inputs. No scoring or retention claim.",
@@ -11334,11 +11396,10 @@
     "members": [
      "SESSION-DISAGREE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 119,
     "effective": 119,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-POOL-BRIDGE",
      "SESSION-BOUNDARY-RISK",
@@ -11351,7 +11412,8 @@
     "deliverables": [
      "SESSION-DISAGREE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T03:31:29+00:00"
    }
   ],
   "reserve": {
@@ -12218,7 +12280,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:30",
+   "elapsed": "8:37",
    "progress": null,
    "eta": "~07:11"
   }
