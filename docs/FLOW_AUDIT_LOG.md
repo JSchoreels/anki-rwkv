@@ -2130,3 +2130,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (32bfd365, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,094 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified runner, 17 source pins and receipt. Four synthetic reports matched and all 28 corrupted inputs were rejected.
+
+## 2026-12-20 02:47 Brussels — Publish matched report evidence and clock plan (002876-factory-report-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,094 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Matched report evidence (ca212987) verified.
+
+## 2026-12-20 02:50 Brussels — Small gap effects at both clocks (002877-sessiongapclock)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.1 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (ca212987, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,100 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified runner, 18 source pins and receipt. All 24 estimates matched, two synthetic reversals occurred and all 20 faulty inputs were rejected.

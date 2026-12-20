@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Check the remaining session clocks (D-1220-26)](DECISIONS-full.md#d-1220-26---check-the-remaining-session-clocks-agent). Keep the two optional full-input comparisons separate from the primary reports.
 - **Agent** - [Verify Tiny gradients across capture boundaries (D-1220-25)](DECISIONS-full.md#d-1220-25---verify-tiny-gradients-across-capture-boundaries-agent). Compare uninterrupted recurrence gradients with sliced captures on four invented heads.
 - **Agent** - [Separate Small gap effects at both clocks (D-1220-24)](DECISIONS-full.md#d-1220-24---separate-small-gap-effects-at-both-clocks-agent). Compare four Small arms on identical eligible reviews and retain the full live reference separately.
 - **Agent** - [Verify matched reports from scoring files (D-1220-23)](DECISIONS-full.md#d-1220-23---verify-matched-reports-from-scoring-files-agent). Require the paired report to use exactly the verified synthetic files.

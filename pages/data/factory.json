@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:53:57+01:00",
- "updated": "2026-12-20 02:53",
- "material": "8a6bf1c468ba2eab",
+ "generated_at": "2026-12-20T02:54:35+01:00",
+ "updated": "2026-12-20 02:54",
+ "material": "437866393bdbecfa",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4081,6 +4081,28 @@
     "assigned_at": "2026-12-17T18:05:00+00:00",
     "ended_at": "2026-12-17T18:05:36+00:00",
     "milestone": "STATE-ORDER"
+   },
+   {
+    "id": "SESSION-FULL-CLOCK",
+    "title": "Measure what the remaining session clocks add",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SCORE-REPORT",
+     "SESSION-GAP-CLOCK",
+     "SESSION-SCORE-PINS"
+    ],
+    "priority": 105,
+    "effective": 105,
+    "level": 12,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Build descriptive comparisons for both optional full-input controls across both format policies and all four presence combinations. Compare full live, matched live and matched boundary on unequal invented histories with paired draws and independent loss arithmetic. Preserve primary results. Reject substituted controls, order, coverage or clock changes and post-verification replacement. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real inputs. No scoring admission or format choice.",
+    "ref": "SESSION-FULL-CLOCK",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-FULL-CLOCK"
    },
    {
     "id": "W05-BUDGET",
@@ -10350,7 +10372,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T01:46:12+00:00",
-    "ended_at": "2026-12-20T01:51:58+00:00"
+    "ended_at": "2026-12-20T01:51:58+00:00",
+    "outcome": "All 24 estimates matched on synthetic inputs. Changing review membership reversed the apparent clock effect in both invented examples. All 20 faults were rejected. No model verdict."
    },
    {
     "id": "DUE-ROSTER",
@@ -10390,6 +10413,43 @@
     "assigned_at": "2026-12-20T01:18:27+00:00",
     "ended_at": "2026-12-20T01:23:23+00:00",
     "outcome": "All 55,296 synthetic refreshes matched full rebuilds. Three cards stayed eligible but the first changed from 42 to 17. Reusing old scores by position would choose 65. No desktop parity claim."
+   },
+   {
+    "id": "SESSION-FULL-CLOCK",
+    "title": "Measure what the remaining session clocks add",
+    "action": "Build descriptive comparisons for both optional full-input controls across both format policies and all four presence combinations. Compare full live, matched live and matched boundary on unequal invented histories with paired draws and independent loss arithmetic. Preserve primary results. Reject substituted controls, order, coverage or clock changes and post-verification replacement. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real inputs. No scoring admission or format choice.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)",
+     "Full-input Small (SM234-STOCK)",
+     "Full-input Tiny (SM226-STOCK)"
+    ],
+    "members": [
+     "SESSION-FULL-CLOCK"
+    ],
+    "state": "waiting",
+    "priority": 105,
+    "effective": 105,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SCORE-REPORT",
+     "SESSION-GAP-CLOCK",
+     "SESSION-SCORE-PINS"
+    ],
+    "level": 12,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-FULL-CLOCK",
+    "deliverables": [
+     "SESSION-FULL-CLOCK"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -10404,9 +10464,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -11256,7 +11316,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "6:56",
+   "elapsed": "6:57",
    "progress": null,
    "eta": "~07:11"
   }
@@ -16640,6 +16700,24 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-GAP-CLOCK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T02:50:22+01:00",
+   "gpu_minutes": 0,
+   "name": "Small gap effects at both clocks (SESSION-GAP-CLOCK)",
+   "eval": "Four synthetic Small arms, two histories and two format policies",
+   "takeaway": "In both invented examples, changing which reviews counted reversed the apparent clock effect.",
+   "detail": {
+    "verdict": "The comparison passed all 24 estimates and rejected 20 faulty inputs. No model verdict.",
+    "notes": [
+     "The check compared question-time and previous-answer loss on identical eligible reviews. Including new cards only at question time reversed the sign in these constructed examples.",
+     "Each format used 2,000 paired history draws. Frozen bytes detect changed scores after issuance. Actual clock provenance remains unverified."
+    ]
+   }
+  },
   {
    "id": "SESSION-SCORE-REPORT",
    "track": "accuracy",

@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-26 - Check the remaining session clocks (Agent)
+
+[Small gap effects at both clocks](../session-selector/HANDOFF.md#small-gap-effects-at-both-clocks-session-gap-clock) passed on synthetic inputs. Assigning wide Tiny addresses (W02-ADDRESS) left two independent CPU preparations. The fresh ranking under D-1219-02 adds remaining session clocks (SESSION-FULL-CLOCK, 60 CPU minutes) ahead of shared Tiny records (T24-SHARED) and Tiny gradients across capture boundaries (W03-SEAMS). Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+The [optional controls](../session-selector/COMPARISONS.md) have identity checks but lack descriptive paired reports. Compare full-input Small (SM234-STOCK) to Small gap and history (SM238-BOTH) for the remaining clocks. Compare full-input Tiny (SM226-STOCK) to Tiny history (SM239-HISTORY) for the gap and remaining clocks together. Use unequal synthetic histories, both format policies and all four combinations of control availability. Check full live, matched live and matched previous-answer losses with paired draws and an independent reference. An absent control must suppress only its comparison. Primary results must stay unchanged.
+
+Reject substituted no-session controls, order, coverage or clock changes and replacement after verification. Stop on mismatch, ineffective injection, source drift, equivalent evidence or any real input requirement. No scoring admission or precision choice. Withdraw if superseded. No queued task is superseded.
+
 ### D-1220-25 - Verify Tiny gradients across capture boundaries (Agent)
 
 [Matched reports from scoring files](../session-selector/HANDOFF.md#matched-reports-from-scoring-files-session-score-report) passed on synthetic inputs. Assigning the Small gap comparison (SESSION-GAP-CLOCK) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 preserves wide Tiny addresses (W02-ADDRESS) and shared Tiny records (T24-SHARED) as the first two priorities. Add Tiny gradients across capture boundaries (W03-SEAMS, 60 CPU minutes) third. Preserve 2,614 unstarted GPU minutes.

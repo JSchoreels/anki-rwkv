@@ -23,3 +23,9 @@ Wide Tiny comparison harness (002768-w02harness) exited successfully after 22.4 
 ## Effective wide normalization routes (W02-ROUTE)
 
 The [dispatch check](../../scripts/check_w02_route.py) isolated the pinned trainer option, fresh and carried paths, and backward branches at `bf5c05cd`. Both FP32 and BF16 controls entered ordinary GroupNorm at 64 channels. With exact normalization enabled, 128 rows still used native gradients for all three outputs. At 129 the native backward provided the input gradient only and the two wide reductions handled weight and bias. A future device comparison must separate the native fallback from actual wide cases. All calls were stubs. Numerical equality, memory use and speed remain unmeasured.
+
+## Wide Tiny normalization addresses (W02-ADDRESS)
+
+Run the [CPU address check](../../scripts/check_w02_address.py) once under the detached cpu-heavy lane, one numerical thread, five minutes reserved with a 275-second worker limit. The private runbook `artifacts/factory-page/codex/w02-address/fixtures.py` records the generated ticket and terminal status in `queue.log` and the receipt in `passed.json`. Check the wrapper, two script pins, historical source hash, queue history and release. Stop on pause, discrepancy, missed control, ambiguous extraction, source drift or timeout. Preserve any STOP. No retry.
+
+Use the [pinned wide source](https://github.com/JSchoreels/anki-rwkv/blob/bf5c05cd15f21cb2c03c694f453fd78987e96621/rwkv/model/exact_group_norm.py) only. Check 64 channels and four groups at 128, 129, 511, 512, 513 and 102,600 rows. The 128-row case is a synthetic boundary because the real dispatch there uses native gradients. Require 4,096 unique partial slots and 32 ordered reads per output across 128 outputs in each layout. Check both row paths and all channel and group indices. Require six effective faults. No compilation, CUDA, timing or device admission. This checks address arithmetic in the pinned candidate only.
