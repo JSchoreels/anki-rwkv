@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T07:38:22+01:00",
- "updated": "2026-12-20 07:38",
- "material": "18293f62c5a60728",
+ "generated_at": "2026-12-20T07:41:38+01:00",
+ "updated": "2026-12-20 07:41",
+ "material": "0d9c0b9730996e0e",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -2662,13 +2662,14 @@
     "effective": 172,
     "level": 5,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check an isolated draft two-pass reader against invented Tiny receipts with changed mask, optimizer, order, master or launcher. No real permits.",
     "ref": "TINY-GAP-RECEIPT",
     "path_minutes": 25,
     "assigned_at": "2026-12-20T06:34:06+00:00",
+    "ended_at": "2026-12-20T06:41:23+00:00",
     "milestone": "TINY-GAP-RECEIPT"
    },
    {
@@ -2683,13 +2684,13 @@
     "effective": 173,
     "level": 5,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Verify both clocks, primary and secondary effects and interaction on invented summaries. Reject wrong size, precision, six-input substitution and changed keys.",
     "ref": "TINY-GAP-REPORT",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-20T06:41:23+00:00",
     "milestone": "TINY-GAP-REPORT"
    },
    {
@@ -10064,10 +10065,10 @@
     "members": [
      "TINY-GAP-RECEIPT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 172,
     "effective": 172,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TINY-GAP-PLAN",
      "TINY-GAP-BIND"
@@ -10079,8 +10080,9 @@
     "deliverables": [
      "TINY-GAP-RECEIPT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T06:34:06+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:34:06+00:00",
+    "ended_at": "2026-12-20T06:41:23+00:00"
    },
    {
     "id": "TINY-GAP-REPORT",
@@ -10096,11 +10098,10 @@
     "members": [
      "TINY-GAP-REPORT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 173,
     "effective": 173,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "TINY-GAP-PLAN",
      "TINY-GAP-BIND"
@@ -10112,7 +10113,8 @@
     "deliverables": [
      "TINY-GAP-REPORT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T06:41:23+00:00"
    },
    {
     "id": "TINY-GAP-GROUP",
@@ -14556,7 +14558,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15408,7 +15410,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:15",
+   "elapsed": "0:19",
    "progress": null,
    "eta": "~18:36"
   }
