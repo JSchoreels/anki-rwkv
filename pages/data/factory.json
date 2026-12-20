@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:41:16+01:00",
- "updated": "2026-12-20 04:41",
- "material": "bd06cc4004ff892c",
+ "generated_at": "2026-12-20T04:42:03+01:00",
+ "updated": "2026-12-20 04:42",
+ "material": "a083efe9350e2c2d",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1830,6 +1830,27 @@
     "assigned_at": "2026-12-19T19:57:42+00:00",
     "ended_at": "2026-12-19T19:58:28+00:00",
     "milestone": "SESSION-ROSTER"
+   },
+   {
+    "id": "SESSION-CAL-SCOPE",
+    "title": "Calibration rules for full-pass comparisons",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SCOPE",
+     "SESSION-CAL"
+    ],
+    "priority": 123,
+    "effective": 123,
+    "level": 3,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine which calibration rules apply to live and previous-answer comparisons. Trace each size, reference, denominator, probability field and tolerance to its source. Mark unresolved rules explicitly. Stop on missing or conflicting authority, equivalent evidence, inaccessible source, timeout or need for real inputs. No threshold selection or scoring.",
+    "ref": "SESSION-CAL-SCOPE",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-CAL-SCOPE"
    },
    {
     "id": "SESSION-SLOTS",
@@ -7525,6 +7546,40 @@
     "outcome": "Historical ordering reproduced on invented inputs. No authenticated roster bound to the six arms. Scoring remains on hold."
    },
    {
+    "id": "SESSION-CAL-SCOPE",
+    "title": "Calibration rules for full-pass comparisons",
+    "action": "Determine which calibration rules apply to live and previous-answer comparisons. Trace each size, reference, denominator, probability field and tolerance to its source. Mark unresolved rules explicitly. Stop on missing or conflicting authority, equivalent evidence, inaccessible source, timeout or need for real inputs. No threshold selection or scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-CAL-SCOPE"
+    ],
+    "state": "waiting",
+    "priority": 123,
+    "effective": 123,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SCOPE",
+     "SESSION-CAL"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-CAL-SCOPE",
+    "deliverables": [
+     "SESSION-CAL-SCOPE"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-SLOTS",
     "title": "Trace effective card and note formats",
     "action": "Exercise historical loader and hook configuration with invented slots and kernel stubs. Verify quantizers, writes 15 and 16, skips, shifts and reset between arms. Reject bypass, residual configuration and missing slots. Stop before any device or trained weight dependency.",
@@ -11415,7 +11470,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T03:31:29+00:00",
-    "ended_at": "2026-12-20T03:39:02+00:00"
+    "ended_at": "2026-12-20T03:39:02+00:00",
+    "outcome": "All six synthetic examples detected worse predictions on changed decisions despite better overall loss. Keep separate contributions. No model verdict."
    }
   ],
   "reserve": {
@@ -11430,9 +11486,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -12282,7 +12338,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:43",
+   "elapsed": "8:44",
    "progress": null,
    "eta": "~07:11"
   }
@@ -17666,6 +17722,25 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-DISAGREE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T04:37:36+01:00",
+   "gpu_minutes": 0,
+   "name": "Accuracy on changed due decisions (SESSION-DISAGREE)",
+   "eval": "Invented Small and Tiny scores at 82%, 80% and 85%, with three histories per case",
+   "takeaway": "All six examples exposed the intended reversal. Overall loss improved while the changed decisions got worse.",
+   "detail": {
+    "verdict": "Report changed decisions separately. This synthetic check makes no claim about model performance.",
+    "notes": [
+     "At 82%, two of nine outcomes switched in each example. One missed card was deferred and one remembered card was marked due.",
+     "Changed decisions contributed +0.07061 to mean LogLoss in each example (descriptive 95% interval 0 to +0.21182). Overall changes were −0.34947 and −0.31990.",
+     "All 27 ordered history resamples per case reconciled. The check rejected 24 faults."
+    ]
+   }
+  },
   {
    "id": "SESSION-PACK-ADMIT",
    "track": "accuracy",

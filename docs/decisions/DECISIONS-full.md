@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-43 - Trace calibration rules for full-pass comparisons (Agent)
+
+[Accuracy on changed due decisions](../session-selector/HANDOFF.md#accuracy-on-changed-due-decisions-session-disagree) detected all six synthetic reversals. Assigning separate live and scheduling decisions (SESSION-DECISION) left two independent CPU preparations. The fresh ranking under D-1219-02 keeps live gain retained without the gap (SESSION-RETAIN) and sensitivity of the live accuracy screen (SESSION-POWER) first. Add calibration rules for full-pass comparisons (SESSION-CAL-SCOPE) third. This addresses an open scoring requirement with 30 light CPU minutes and zero GPU minutes. Keep 2,614 unstarted GPU minutes and the existing device holds.
+
+Reconcile the [prior gate](../FACTORY_LIVE_RESERVE.md) with the [matched protocol](../session-selector/COMPARISONS.md) using the frozen protocols and evaluator sources for filtered Tiny (SM226), matched Small (SM231) and causal Small (SM232). For each size and clock, document the benchmark, cohort, matched reference, denominator, raw or clipped recall, pooled absolute bias, ten-bin calibration error, allowed increase and equality rule. Cite the controlling source or identify the exact unresolved decision. Never transfer the pilot tolerance by analogy.
+
+Stop on missing or conflicting authority, equivalent evidence, inaccessible source, time cap or a need for real inputs. Keep unresolved rules open. No threshold selection, scoring, validation or change to existing holds. Remove the unstarted review if equivalent evidence emerges.
+
 ### D-1220-42 - Measure live gain retained without the gap (Agent)
 
 [Scheduling context admission](../session-selector/HANDOFF.md#scheduling-context-admission-session-pack-admit) passed on synthetic inputs. Assigning accuracy on changed due decisions (SESSION-DISAGREE) left two independent CPU preparations. The fresh ranking under D-1219-02 puts separate live and scheduling decisions (SESSION-DECISION) first, then live gain retained without the gap (SESSION-RETAIN, 60 CPU minutes), then sensitivity of the live accuracy screen (SESSION-POWER). The new comparison addresses the immediate session priority and uses zero GPU minutes. Keep all 2,614 unstarted GPU minutes and existing evidence holds.
