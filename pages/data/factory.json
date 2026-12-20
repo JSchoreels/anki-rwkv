@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T03:32:26+01:00",
- "updated": "2026-12-20 03:32",
- "material": "0a8f24697e447e82",
+ "generated_at": "2026-12-20T03:36:55+01:00",
+ "updated": "2026-12-20 03:36",
+ "material": "7a7798921a2cd198",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2101,13 +2101,13 @@
     "effective": 110,
     "level": 4,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Decide whether shared storage can keep sparse savings under simulated interruptions. Interrupt writes, manifest publication, root changes and reclamation for sparse, dense and alternating updates. Require exact old or new recovery, repeatable cleanup and no unreachable records. Count journal and root bytes against equally protected full copies. Park on partial recovery, missed fault, source drift or lost sparse savings. No filesystem durability claim or native edits.",
     "ref": "T24-COMMIT",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T02:35:01+00:00",
     "milestone": "T24-COMMIT"
    },
    {
@@ -4380,6 +4380,30 @@
     "milestone": "W03-SEAMS"
    },
    {
+    "id": "W03-ABI",
+    "title": "Verify Tiny recurrence launch arguments",
+    "lane": "CPU",
+    "needs": [
+     "W03-ROUTE",
+     "W03-INDEX",
+     "W03-START",
+     "W03-PARITY",
+     "W05-LAYOUT"
+    ],
+    "priority": 113,
+    "effective": 113,
+    "level": 14,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Decide whether the trainer limit and host bindings admit the long Tiny shapes. Use inert CPU sinks for both launch routes. Verify geometry, pointer order and width, types, checkpoints, restoration and six gradients for the 30 carried lengths and tile and limit boundaries. Stop on mismatch, ineffective injection, source drift, equivalent evidence or device dependency. No compilation, GPU work or timing.",
+    "ref": "W03-ABI",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "W03-ABI"
+   },
+   {
     "id": "DUE-200",
     "title": "Small choices over 200 reviews",
     "lane": "CPU",
@@ -4697,13 +4721,14 @@
     "effective": 109,
     "level": 17,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Deliver a paired report that decides whether idle queue stability and scheduling accuracy can be interpreted together. Require identical zero-offset scores for the same repeated card at the previous answer in synthetic pools. Verify both primary sizes and format policies, source ownership, prefix-only membership, ranks and transitions. Reject score swaps, clock, arm, format, owner and suffix faults. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real inputs. No alternative-card outcomes or scoring admission.",
     "ref": "SESSION-POOL-BRIDGE",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T02:29:15+00:00",
+    "ended_at": "2026-12-20T02:35:01+00:00",
     "milestone": "SESSION-POOL-BRIDGE"
    },
    {
@@ -7724,11 +7749,10 @@
     "members": [
      "T24-COMMIT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 110,
     "effective": 110,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "T24-SHARED",
      "T24-RETENTION"
@@ -7740,7 +7764,8 @@
     "deliverables": [
      "T24-COMMIT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T02:35:01+00:00"
    },
    {
     "id": "SESSION-RECEIPT-BRIDGE",
@@ -10368,6 +10393,41 @@
     "outcome": "Both synthetic CPU splits matched all ten fields, including six gradients. Detaching the state changed five earlier gradients in each case despite identical forward outputs. Require gradient checks before considering device parity."
    },
    {
+    "id": "W03-ABI",
+    "title": "Verify Tiny recurrence launch arguments",
+    "action": "Decide whether the trainer limit and host bindings admit the long Tiny shapes. Use inert CPU sinks for both launch routes. Verify geometry, pointer order and width, types, checkpoints, restoration and six gradients for the 30 carried lengths and tile and limit boundaries. Stop on mismatch, ineffective injection, source drift, equivalent evidence or device dependency. No compilation, GPU work or timing.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W03-ABI"
+    ],
+    "state": "waiting",
+    "priority": 113,
+    "effective": 113,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W03-ROUTE",
+     "W03-INDEX",
+     "W03-START",
+     "W03-PARITY",
+     "W05-LAYOUT"
+    ],
+    "level": 10,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W03-ABI",
+    "deliverables": [
+     "W03-ABI"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-MASK-BIND",
     "title": "Authenticate benchmark membership before paired reporting",
     "action": "Bind both masks and ordered source identities before reading synthetic arm outputs. Swap benchmark membership between first-seen cards without changing prediction bytes or totals. Require a changed unguarded reference and rejection before reduction. Preserve valid results, block release and both sparse stops. Stop on mismatch, ineffective injection, missed fault or equivalent evidence. No scoring or grade linkage.",
@@ -10795,10 +10855,10 @@
     "members": [
      "SESSION-POOL-BRIDGE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 109,
     "effective": 109,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-ENDPOINTS",
      "SESSION-POOL",
@@ -10812,8 +10872,10 @@
     "deliverables": [
      "SESSION-POOL-BRIDGE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T02:29:15+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T02:29:15+00:00",
+    "ended_at": "2026-12-20T02:35:01+00:00",
+    "outcome": "All 32 matched synthetic predictions agreed at zero offset. All 1,728 transitions matched and 120 faults were caught, including swaps invisible in the due count. No accuracy or deployment verdict."
    }
   ],
   "reserve": {
@@ -11680,7 +11742,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "7:34",
+   "elapsed": "7:39",
    "progress": null,
    "eta": "~07:11"
   }
