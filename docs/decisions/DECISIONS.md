@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Prepare the two missing Tiny gap comparisons (D-1220-64)](DECISIONS-full.md#d-1220-64---prepare-the-two-missing-tiny-gap-comparisons-agent). Verify the masks, control dependencies, precision route and grade extraction before any new admission.
 - **Agent** - [Separate scoring costs and peak replacement space (D-1220-63)](DECISIONS-full.md#d-1220-63---separate-scoring-costs-and-peak-replacement-space-agent). Keep Tiny gap feasibility and native state ownership first after the arithmetic check. Use published evidence only.
 - **Agent** - [Check Tiny gap feasibility and native state ownership (D-1220-62)](DECISIONS-full.md#d-1220-62---check-tiny-gap-feasibility-and-native-state-ownership-agent). Keep shown-card recovery first. Verify whether the two missing Tiny contrasts can use existing controls. Trace repeat encoding without another answer.
 - **Agent** - [Assess coverage before the next Small assignments (D-1220-61)](DECISIONS-full.md#d-1220-61---assess-coverage-before-the-next-small-assignments-agent). Keep the export check first. Rank existing GPU options before the next two assignments could exhaust the reserve margin.

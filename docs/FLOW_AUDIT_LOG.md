@@ -2662,3 +2662,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (c026e36d, ticket in queue.log) · 6 pushed: ok (no ahead commits or stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified wrapper, checker and three build 126 source blobs. All 1,728 invented cases and 1,728 failed-install controls passed. Eighteen conflicting heads required a rebuild.
+
+## 2026-12-20 07:08 Brussels — Record shown-card recovery and prepare wide Tiny arithmetic (002952-factory-pin-arithmetic)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, preceding scan found zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Shown-card recovery and arithmetic publication (b7f6ae2a) verified.
+
+## 2026-12-20 07:12 Brussels — Wide Tiny reduction arithmetic (002953-w02arithmetic)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.2 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (b7f6ae2a, ticket in queue.log) · 6 pushed: ok (no ahead commits, 401,388 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified wrapper, checker and historical source. All twelve altered arithmetic cases were distinguished and all four rounding ties matched. No numerical device or timing claim.

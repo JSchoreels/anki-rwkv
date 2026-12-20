@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-64 - Prepare the two missing Tiny gap comparisons (Agent)
+
+[Wide Tiny arithmetic](../w02-parity/HANDOFF.md#wide-tiny-reduction-arithmetic-w02-arithmetic) established sensitivity to six changes at two sizes. Device parity remains unverified. A fresh ranking under D-1219-02 prioritizes the [missing Tiny contrasts](../FACTORY_SESSION_RESERVE.md#tiny-gap-transfer-feasibility-tiny-gap-plan). Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve the current schedule and scoring holds. No additional GPU allocation.
+
+1. Tiny gap mask proof (TINY-GAP-MASK), 30 CPU minutes. Verify both Tiny masks in the pinned batch and recurrent constructors with synthetic strict reloads. Stop before inference. Allow one single-thread CPU ticket, five minutes reserved with a 275-second cap. Stop on pause, discrepancy, missed fault, source drift, device access or timeout. No retry.
+2. Tiny paired admission (TINY-GAP-BIND), 30 CPU minutes. Inspect dependency and failure handling on invented records. Require matching controls, distinct identities, expiry and duplicate protection. No permits or real submissions.
+3. Tiny scheduling precision (TINY-F8-ROUTE), 30 CPU minutes. Trace Small-specific assumptions through resume and query bypass. Identify the first missing Tiny adapter requirement without real weights or inference.
+4. Grade extraction contract (SESSION-GRADE-AST), 20 CPU minutes. Check the syntax tree of the historical hard-label branch and subsequent reductions separately. Compile fragments only, with no numerical execution. Preserve all stopped attempts.
+
+Withdraw any superseded task. The source reviews stop on missing context or unsupported assumptions. No new training packets, changes to frozen launchers, scoring, deployment or device timing. Verify actual unstarted minutes after assignment. The hypothetical Tiny pair remains outside the reserve.
+
 ### D-1220-63 - Separate scoring costs and peak replacement space (Agent)
 
 [Shown-card recovery](../cadence-pack/HANDOFF.md#shown-card-recovery-after-refresh-due-pin-recovery) found that twelve synthetic cases supported a count alone and twelve a head alone. Withhold unsupported claims about either field. No actual callback order was tested. The fresh ranking under D-1219-02 keeps scheduling first under D-1217-11. After wide Tiny reduction arithmetic (W02-ARITHMETIC), prioritize Tiny gap transfer feasibility (TINY-GAP-PLAN) and native packed state ownership (SESSION-PACK-OWNER). Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve grading stops and existing budgets. The possible Tiny gap pair would still leave coverage 256 minutes below the current warning after the second Small handoff. Neither arm counts today.

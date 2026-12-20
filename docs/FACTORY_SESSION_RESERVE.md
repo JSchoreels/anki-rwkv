@@ -65,13 +65,14 @@ The [anchored queue lifecycle](cadence-pack/HANDOFF.md#anchored-queue-lifecycle-
 
 The [synthetic cache check](session-selector/HANDOFF.md#benchmark-cache-provenance-session-cache-bind) rejected all 36 stale contexts and 21 invalid pairs or manifests. Matching lengths cannot establish membership without a trusted original record.
 
-[Training receipt to export](session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) bound 12 synthetic files to six final masters and rejected all 48 substitutions. The [reserve review](#reserve-eligibility-decision-session-refill) found five unused permits. The [shown-card recovery check](cadence-pack/HANDOFF.md#shown-card-recovery-after-refresh-due-pin-recovery) found that fresh counts and first-card identity require separate evidence. The [next priorities](decisions/DECISIONS-full.md#d-1220-63---separate-scoring-costs-and-peak-replacement-space-agent) cost zero GPU minutes.
+[Training receipt to export](session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) bound 12 synthetic files to six final masters and rejected all 48 substitutions. The [reserve review](#reserve-eligibility-decision-session-refill) found five unused permits. The [shown-card recovery check](cadence-pack/HANDOFF.md#shown-card-recovery-after-refresh-due-pin-recovery) found that fresh counts and first-card identity require separate evidence. The [Tiny feasibility review](#tiny-gap-transfer-feasibility-tiny-gap-plan) found two missing encoder checks. [Native packed state ownership and historical scoring costs](session-selector/COMPARISONS.md#native-packed-state-ownership-session-pack-owner) leave client generation selection and Tiny scoring time open. [Wide Tiny arithmetic](w02-parity/HANDOFF.md#wide-tiny-reduction-arithmetic-w02-arithmetic) identified sensitive operations. [Snapshot replacement](live-training/HANDOFF.md#tiny-replacement-peak-space-t24-peak) needs temporary space before cleanup.
 
-1. Wide Tiny reduction arithmetic (W02-ARITHMETIC) identifies what future comparisons must distinguish.
-2. Tiny gap transfer feasibility (TINY-GAP-PLAN) checks whether two missing contrasts can use the existing controls.
-3. Native packed state ownership (SESSION-PACK-OWNER) traces whether an unchanged state can be encoded twice.
-4. Session scoring cost (SESSION-SCORE-COST) separates comparable Small work from unknown timing costs.
-5. Tiny replacement peak space (T24-PEAK) examines how much storage is required before cleanup.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-64---prepare-the-two-missing-tiny-gap-comparisons-agent) cost zero GPU minutes.
+
+1. Tiny gap mask proof (TINY-GAP-MASK) compares both new masks against their controls on invented inputs.
+2. Tiny paired admission (TINY-GAP-BIND) checks how failed controls affect the proposed pair.
+3. Tiny scheduling precision (TINY-F8-ROUTE) identifies unsupported assumptions in the Small scoring path.
+4. Grade extraction contract (SESSION-GRADE-AST) checks source boundaries before any future numerical work.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
@@ -104,6 +105,19 @@ Current coverage is 2,614 minutes. The first handoff crosses the 2,114-minute wa
 **First preparation.** Investigate adding only the two missing Tiny gap contrasts to the existing control and history arms. The existing six-input comparison also changes moving windows. At 296 minutes each, a new pair could cover the second handoff shortfall but could not repair a Small failure alone. First verify independent masks, control compatibility, evaluation feasibility and an affordable separate protocol. Require a ranked decision, source and encoder checks, frozen packets and separate permits before counting either arm. Added coverage today is zero.
 
 **Other paths.** Completed live training (SM233–235) and the session arms need separate scoring admission, paired evidence, precision and calibration checks and a working grade recorder. Preserve the stopped attempts. Big layer order (SM236) needs applied architecture and monotonicity checks. Big carry (SM237) needs review of the combined port and authority for isolated tests. Speed checks (W03, W02, W05) have proposed limits of five, five and fifteen minutes only. Verify a separate remaining budget and round limits under D-1219-03. No Tiny selector time transfers. January readiness (SM176) remains separate pending consent and disjointness. None of these paths adds minutes today.
+
+## Tiny gap transfer feasibility (TINY-GAP-PLAN)
+
+**Prepare the missing tests. Defer training.** On 20 December both Tiny permits had the same frozen launcher (SHA256 starting f07f68d9) and protocol (29cee87d). The launcher matched [the registered source](../scripts/factory_live_train.py) byte for byte. It checks the Tiny plan (0a77c095), base options (b7663cb0), stock endpoint (a731ba65) and both pass orders before accepting a completed run. Tiny uses 185,825 parameters. The presets disable column 22. Keep full grade weight, seed 2026 and all filtered pass and update controls above.
+
+| Tiny comparison | Enabled session columns | Zeroed columns | Reference |
+| --- | --- | --- | --- |
+| Gap alone, proposed | 24 | 22, 25–29 | Tiny control (SM239-NONE) |
+| Gap with history, proposed | 24, 28, 29 | 22, 25–27 | Tiny history (SM239-HISTORY) |
+
+These secondary contrasts could isolate the current gap without adding moving windows. Preserve the existing history comparison. The [encoder checks](../scripts/check_factory_session.py) cover these two masks on Small only. Neither proposed Tiny combination exists in the frozen launcher or its independent expected-mask table. Before admission, prove both 98-column Tiny paths on batch and recurrent inputs, with a rejected unmasked reload. Verify fresh identifiers, both control lineages and failure coupling. Stop the comparison on any failed control. Do not copy, rerun or alter an admitted packet.
+
+The [evaluation specification](session-selector/COMPARISONS.md) still lacks verified Tiny precision coverage in the paired Small entry point. A separate Tiny path needs matched grade capture, ordered events, precision, calibration and paired contrast controls before scoring. Preserve prior stops. Resolve feasibility and freeze a separate ranked budget before any new packets. At 296 minutes per arm, the provisional 592 minutes would leave 1,858 after the second Small assignment and 1,184 after the third. Two proposed 380-minute ceilings are outside the six existing caps. Zero new minutes admitted.
 
 ## Evidence checks before scoring
 

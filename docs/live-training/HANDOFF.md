@@ -216,3 +216,20 @@ One repeated snapshot adds a 64-byte root entry when extending the window, with 
 | Alternating | 8 | 87,450 | 1,536 | 85,914 |
 
 Differences are between the published maxima for [protected snapshots](#safe-replacement-of-shared-tiny-snapshots-t24-commit) and [indexed snapshots](#targeted-tiny-snapshot-reads-t24-lookup). Each index premium matches eight bytes times 24 owners per point. At eight points the dense premium for shared is exactly 192 × (32 + 36), the no-reuse cost. At eight sparse points the protected shared maximum is 74.90% smaller than full. Separate maxima need not occur at the same generation. Without a particular window's multiplicities and lengths, stop at the formula. No population frequency, latency, migration or peak-space conclusion.
+
+## Tiny replacement peak space (T24-PEAK)
+
+For each [atomic switch](../../scripts/check_t24_commit.py#L79-L106), let O and P be the old and planned roots, each 40 bytes plus 64 per entry. Hold the union of old and proposed objects, charging 36 bytes plus payload once per distinct object. Add max(len(O), len(P)) for the committed slot and 32 + len(P) for the staging journal. This covers both sides of the switch before reclamation. The [indexed version](../../scripts/check_t24_lookup.py#L82-L98) includes eight bytes per owner entry beyond the shared manifest. Reused records and duplicate manifests count once in the union. A reclaimable object still occupies space until cleanup.
+
+The first three columns of differences below give the excess of maximum replacement bytes over maximum retained bytes for each policy. The final column compares the two peak maxima. All use the [six published windows](#targeted-tiny-snapshot-reads-t24-lookup).
+
+| Changes | Points | Full excess | Shared excess | Indexed excess | Indexed peak minus shared peak |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sparse | 4 | 29480 | 4234 | 4426 | 960 |
+| Sparse | 8 | 29736 | 4490 | 4682 | 1728 |
+| Dense | 4 | 35167 | 36731 | 36915 | 952 |
+| Dense | 8 | 36360 | 37992 | 38184 | 1728 |
+| Alternating | 4 | 36104 | 4887 | 5071 | 952 |
+| Alternating | 8 | 36360 | 5143 | 5327 | 1720 |
+
+A capacity between maximum retained (inclusive) and peak (exclusive) fits every cleaned window but fails at least one replacement. At eight sparse points the indexed version needs 60,214 bytes retained and 64,896 at peak. A 64,000-byte store falls short by 896. Differences of maxima cannot identify a particular generation's temporary allocation. The four-point premiums vary by eight bytes, so assuming five full 24-owner manifests at every switch would be unsafe. Stop at these bounds without per-generation inventories. No rerun, migration or filesystem claim.
