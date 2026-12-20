@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-46 - Verify scoring requests and evidence requirements (Agent)
+
+[Screen sensitivity](../session-selector/HANDOFF.md#sensitivity-of-the-live-accuracy-screen-session-power) showed a 52.39% chance of passing at zero true gain in one constructed rare-harm example with 32 histories. The [three source reviews](../session-selector/COMPARISONS.md#single-export-clock-feasibility-session-one-source) left original benchmark membership, native mask equivalence and restoration provenance unresolved. No threshold or roster changes. The fresh ranking under D-1219-02 keeps the 2,614 unstarted GPU minutes. Four-week GPU shares were 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Continue the scheduling priority with a separate size and delivery calculation.
+
+1. Scorer request integrity (SESSION-REQUEST). The historical scorer can filter or reorder users and count incomplete rows on restart. Build an independent validator for exact requests and receipts. Allow 60 minutes of preparation and one detached synthetic CPU check capped at 275 seconds. Never invoke the scorer.
+2. Shared grade evidence (SESSION-GRADE-SOURCE). Identify where original logits, grade, masks and native reductions coexist before clipping or duplicate removal. Specify minimum future instrumentation. Preserve the failed comparison (002788) without retry.
+3. Development admission decision (SESSION-ADMISSION). Record a decision table for Small and Tiny at both clocks. Separate technical evidence from required choices about cohort, precision and calibration. No roster selection.
+4. Tiny snapshot read economics (T24-BREAKEVEN). Calculate break-even request costs separately for sparse, dense, partial and full reads. Use published aggregates only. Leave native latency unknown.
+
+Each of the three reviews permits 30 light CPU minutes. Stop on changed or missing sources, equivalent evidence, ineffective controls, timeout or need for real inputs, scoring, compilation or device access. Remove redundant unstarted tasks. No training or scoring changes.
+
 ### D-1220-45 - Trace clock inputs and native state formats (Agent)
 
 [Live gain retained](../session-selector/HANDOFF.md#live-gain-retained-without-the-gap-session-retain) passed synthetic arithmetic only. The [calibration review](../session-selector/COMPARISONS.md#calibration-rules-for-full-pass-comparisons-session-cal-scope) found no full-pass tolerance. Keep real scoring on hold. The fresh ranking under D-1219-02 restores three independent CPU preparations after assigning live screen sensitivity (SESSION-POWER). Preserve 2,614 unstarted GPU minutes. Each review permits up to 30 light CPU minutes and zero GPU minutes.

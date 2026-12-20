@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:58:17+01:00",
- "updated": "2026-12-20 04:58",
- "material": "b1b0fadec58ff69e",
+ "generated_at": "2026-12-20T05:03:31+01:00",
+ "updated": "2026-12-20 05:03",
+ "material": "c30caba8eb07b5df",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1887,13 +1887,14 @@
     "effective": 126,
     "level": 3,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare build 126 precision routing and restored state headers with the proposed Python formats for each size. Trace warm-up, resident and restored state. Stop on missing or conflicting sources, equivalent evidence, timeout or need for data, execution or app changes. No format decision or parity claim.",
     "ref": "SESSION-NATIVE-STATE",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T03:59:37+00:00",
+    "ended_at": "2026-12-20T04:01:07+00:00",
     "milestone": "SESSION-NATIVE-STATE"
    },
    {
@@ -2764,6 +2765,27 @@
     "milestone": "W01"
    },
    {
+    "id": "T24-BREAKEVEN",
+    "title": "Tiny snapshot read economics",
+    "lane": "CPU",
+    "needs": [
+     "T24-LOOKUP",
+     "T24-COMMIT"
+    ],
+    "priority": 130,
+    "effective": 130,
+    "level": 6,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Use published aggregates to determine when extra requests and integrity reads erase sparse byte savings. Report sparse, dense, partial and full cases separately. Stop on insufficient counts or need for execution. No measured latency claim.",
+    "ref": "T24-BREAKEVEN",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "T24-BREAKEVEN"
+   },
+   {
     "id": "SESSION-RANK-STREAM",
     "title": "Stream paired recall rankings",
     "lane": "CPU",
@@ -3090,6 +3112,27 @@
     "assigned_at": "2026-12-20T00:10:59+00:00",
     "ended_at": "2026-12-20T00:16:07+00:00",
     "milestone": "SESSION-PRIMARY"
+   },
+   {
+    "id": "SESSION-GRADE-SOURCE",
+    "title": "Shared grade evidence",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-COST",
+     "SESSION-REPORT"
+    ],
+    "priority": 128,
+    "effective": 128,
+    "level": 7,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace where logits, grade, masks and native reductions coexist before clipping and duplicate removal. Specify the minimum evidence for a future common source. Preserve the grade stop. Source only, no execution or retry.",
+    "ref": "SESSION-GRADE-SOURCE",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-GRADE-SOURCE"
    },
    {
     "id": "SESSION-META",
@@ -3490,13 +3533,14 @@
     "effective": 124,
     "level": 8,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace whether one timestamped partition could supply every field for paired development comparisons. Report field compatibility, first mismatch and evidence needed. Stop on missing or conflicting sources, equivalent evidence, timeout or need for data or execution. No substitution or scoring.",
     "ref": "SESSION-ONE-SOURCE",
     "path_minutes": 30,
     "assigned_at": "2026-12-20T03:57:08+00:00",
+    "ended_at": "2026-12-20T03:58:31+00:00",
     "milestone": "SESSION-ONE-SOURCE"
    },
    {
@@ -3930,6 +3974,28 @@
     "assigned_at": "2026-12-20T01:23:23+00:00",
     "ended_at": "2026-12-20T01:28:33+00:00",
     "milestone": "SESSION-MASK-BIND"
+   },
+   {
+    "id": "SESSION-REQUEST",
+    "title": "Scorer request integrity",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SPLIT",
+     "SESSION-ISSUER",
+     "SESSION-SCORE-PINS"
+    ],
+    "priority": 127,
+    "effective": 127,
+    "level": 10,
+    "minutes": 60,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Check exact ordered roster, models, fresh output and complete receipts on invented requests against the pinned scorer source. Reject filtering, fallback, stale and incomplete results. Stop on missed faults, source drift, timeout, equivalent evidence or real inputs. No scoring.",
+    "ref": "SESSION-REQUEST",
+    "path_minutes": 60,
+    "assigned_at": "2026-12-20T04:01:07+00:00",
+    "milestone": "SESSION-REQUEST"
    },
    {
     "id": "SESSION-META-PIPE",
@@ -4562,6 +4628,29 @@
     "milestone": "STATE-UNDO-COST"
    },
    {
+    "id": "SESSION-ADMISSION",
+    "title": "Development admission decision",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-POWER",
+     "SESSION-CAL-SCOPE",
+     "SESSION-SPLIT",
+     "SESSION-ONE-SOURCE"
+    ],
+    "priority": 129,
+    "effective": 129,
+    "level": 13,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Separate technical gaps from required decisions for each size and clock, using the existing evidence and sensitivity result. No threshold or sample selection. Stop on missing authority or need for real inputs.",
+    "ref": "SESSION-ADMISSION",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-ADMISSION"
+   },
+   {
     "id": "SESSION-DECISION",
     "title": "Separate live and scheduling decisions",
     "lane": "CPU",
@@ -4619,13 +4708,14 @@
     "effective": 125,
     "level": 13,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace all six masks from initialization and training through export and build 126 scalar, batch and warm-up paths. Cite the first missing guarantee and minimum prerequisite for future native testing. Stop on inaccessible or conflicting source, equivalent evidence, timeout or need for weights, data, execution or app changes. Source review only.",
     "ref": "SESSION-NATIVE-MASK",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T03:58:31+00:00",
+    "ended_at": "2026-12-20T03:59:37+00:00",
     "milestone": "SESSION-NATIVE-MASK"
    },
    {
@@ -7700,11 +7790,10 @@
     "members": [
      "SESSION-NATIVE-STATE"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 126,
     "effective": 126,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-CODEC",
      "SESSION-PRECISION"
@@ -7716,7 +7805,10 @@
     "deliverables": [
      "SESSION-NATIVE-STATE"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T03:59:37+00:00",
+    "ended_at": "2026-12-20T04:01:07+00:00",
+    "outcome": "Default Small uses six-bit factors and Tiny uses eight. Restore needs independent schedule and model provenance. No numerical parity claim."
    },
    {
     "id": "SESSION-ENDPOINTS",
@@ -9016,6 +9108,38 @@
     "outcome": "At 64 channels both entry paths used native affine gradients at 128 rows and the wide pair at 129 with stubs. No kernel results."
    },
    {
+    "id": "T24-BREAKEVEN",
+    "title": "Tiny snapshot read economics",
+    "action": "Use published aggregates to determine when extra requests and integrity reads erase sparse byte savings. Report sparse, dense, partial and full cases separately. Stop on insufficient counts or need for execution. No measured latency claim.",
+    "goal": "Size reduction",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Recall-weighted Tiny (SM217)"
+    ],
+    "members": [
+     "T24-BREAKEVEN"
+    ],
+    "state": "waiting",
+    "priority": 130,
+    "effective": 130,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "T24-LOOKUP",
+     "T24-COMMIT"
+    ],
+    "level": 6,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "T24-BREAKEVEN",
+    "deliverables": [
+     "T24-BREAKEVEN"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-RANK-STREAM",
     "title": "Stream paired recall rankings",
     "action": "Reduce one invented history at a time for two pinned live and boundary streams. Verify raw recall ranks, ties, equal weighting and single-class exclusions against exhaustive small cases and a wide history. Reject swapped packets, lost coverage and undefined aggregate AUC. No scoring.",
@@ -9442,6 +9566,40 @@
     "assigned_at": "2026-12-20T00:10:59+00:00",
     "ended_at": "2026-12-20T00:16:07+00:00",
     "outcome": "Two synthetic reports agreed on live loss, primary change and interval endpoints for three histories and 2,000 paired draws. No model verdict."
+   },
+   {
+    "id": "SESSION-GRADE-SOURCE",
+    "title": "Shared grade evidence",
+    "action": "Trace where logits, grade, masks and native reductions coexist before clipping and duplicate removal. Specify the minimum evidence for a future common source. Preserve the grade stop. Source only, no execution or retry.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-GRADE-SOURCE"
+    ],
+    "state": "waiting",
+    "priority": 128,
+    "effective": 128,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-COST",
+     "SESSION-REPORT"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-GRADE-SOURCE",
+    "deliverables": [
+     "SESSION-GRADE-SOURCE"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-META",
@@ -10134,10 +10292,10 @@
     "members": [
      "SESSION-ONE-SOURCE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 124,
     "effective": 124,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-CLOCK-EVIDENCE",
      "SESSION-SCOPE"
@@ -10149,8 +10307,10 @@
     "deliverables": [
      "SESSION-ONE-SOURCE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T03:57:08+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T03:57:08+00:00",
+    "ended_at": "2026-12-20T03:58:31+00:00",
+    "outcome": "The timestamped export identifies its own events but cannot independently establish membership in the original benchmark."
    },
    {
     "id": "DUE-CAPACITY",
@@ -10940,6 +11100,41 @@
     "outcome": "Swapping benchmark membership changed synthetic live loss with identical prediction files and counts. The guard rejected all three invalid inputs before reading predictions and preserved valid results."
    },
    {
+    "id": "SESSION-REQUEST",
+    "title": "Scorer request integrity",
+    "action": "Decide whether to admit a scoring request and its complete receipt. Build a reusable validator for exact roster order, model identity and fresh output using invented inputs and the pinned scorer source. Reject filtering, fallback, stale and incomplete results. Stop on missed faults, source drift, timeout, equivalent evidence or real inputs. No scoring.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-REQUEST"
+    ],
+    "state": "claimed",
+    "priority": 127,
+    "effective": 127,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SESSION-SPLIT",
+     "SESSION-ISSUER",
+     "SESSION-SCORE-PINS"
+    ],
+    "level": 10,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-REQUEST",
+    "deliverables": [
+     "SESSION-REQUEST"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-20T04:01:07+00:00"
+   },
+   {
     "id": "SESSION-META-PIPE",
     "title": "Preserve mixed metadata through feature encoding",
     "action": "Connect the synthetic Parquet reader, exact integer joins and batch encoder. Compare all 68 identity and day features with literal mappings including repeated missing cards and IDs above 2^53. Preserve shared keys and flags. Stop on ambiguous lineage, collisions, changed features or production dependencies. No real data or scoring.",
@@ -11347,7 +11542,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T03:52:18+00:00",
-    "ended_at": "2026-12-20T03:57:08+00:00"
+    "ended_at": "2026-12-20T03:57:08+00:00",
+    "outcome": "All 18 simulated cases matched the exact check within tolerance. The rare-harm null passed 52.39% of the time with 32 histories. No real model claim."
    },
    {
     "id": "SESSION-FULL-CLOCK",
@@ -11463,6 +11659,42 @@
     "assigned_at": "2026-12-20T03:07:13+00:00",
     "ended_at": "2026-12-20T03:14:35+00:00",
     "outcome": "All 98 fields matched on 1,152 synthetic completed-answer rows across 96 comparisons. All 28 faults were caught. No prediction or state restoration verdict."
+   },
+   {
+    "id": "SESSION-ADMISSION",
+    "title": "Development admission decision",
+    "action": "Separate technical gaps from required decisions for each size and clock, using the existing evidence and sensitivity result. No threshold or sample selection. Stop on missing authority or need for real inputs.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-ADMISSION"
+    ],
+    "state": "waiting",
+    "priority": 129,
+    "effective": 129,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-POWER",
+     "SESSION-CAL-SCOPE",
+     "SESSION-SPLIT",
+     "SESSION-ONE-SOURCE"
+    ],
+    "level": 13,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-ADMISSION",
+    "deliverables": [
+     "SESSION-ADMISSION"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-POOL-BRIDGE",
@@ -11594,11 +11826,10 @@
     "members": [
      "SESSION-NATIVE-MASK"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 125,
     "effective": 125,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-MASK",
      "SESSION-UPDATES"
@@ -11610,7 +11841,10 @@
     "deliverables": [
      "SESSION-NATIVE-MASK"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T03:58:31+00:00",
+    "ended_at": "2026-12-20T03:59:37+00:00",
+    "outcome": "No per-arm native mask established for any of the six arms. Require explicit mapping or proof of zero contribution."
    },
    {
     "id": "SESSION-DISAGREE",
@@ -11662,9 +11896,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -12514,7 +12748,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "9:00",
+   "elapsed": "9:06",
    "progress": null,
    "eta": "~07:11"
   }
@@ -17898,6 +18132,75 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-NATIVE-STATE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:00:49+01:00",
+   "gpu_minutes": 0,
+   "name": "Native state precision by size (SESSION-NATIVE-STATE)",
+   "eval": "Pinned source review",
+   "takeaway": "Default Small uses six-bit factors and Tiny uses eight. A restored width alone cannot identify the rank schedule.",
+   "detail": {
+    "verdict": "Pin the model and policy independently. No numerical parity claim.",
+    "notes": [
+     "Source review only. No weights or review data accessed."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-NATIVE-MASK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T04:59:35+01:00",
+   "gpu_minutes": 0,
+   "name": "Native session mask compatibility (SESSION-NATIVE-MASK)",
+   "eval": "Pinned source review",
+   "takeaway": "Input width does not specify which session columns to mask in any of the six arms.",
+   "detail": {
+    "verdict": "Require a verified native mask or proof that inactive columns have zero effect.",
+    "notes": [
+     "Source review only. No weights or review data accessed."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-ONE-SOURCE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T04:58:20+01:00",
+   "gpu_minutes": 0,
+   "name": "Single-export clock feasibility (SESSION-ONE-SOURCE)",
+   "eval": "Pinned source review",
+   "takeaway": "Timestamped rows identify their own events. The original benchmark uses independently filtered positions.",
+   "detail": {
+    "verdict": "Require a verified event mapping before reusing original positions.",
+    "notes": [
+     "Source review only. No weights or review data accessed."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-POWER",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T04:56:07+01:00",
+   "gpu_minutes": 0,
+   "name": "Live accuracy screen sensitivity (SESSION-POWER)",
+   "eval": "Invented paired losses under two noise distributions",
+   "takeaway": "With zero true gain and rare harm, the synthetic screen passed 52.39% of the time at 32 histories and 0.64% at 250.",
+   "detail": {
+    "verdict": "All 18 simulated cases agreed with exact binomial checks within tolerance. No real model verdict.",
+    "notes": [
+     "At 32 histories, the chance of missing a 2% harmed group was 52.39%. Simulated pass rate 52.27% with Wilson 95% limits of 50.74% to 53.80%.",
+     "With symmetric variation and zero true gain the exact pass rate was 1.01% at 32 histories. The 18 cases used 4,096 trials and 2,000 paired draws each."
+    ]
+   }
+  },
   {
    "id": "SESSION-CAL-SCOPE",
    "track": "accuracy",

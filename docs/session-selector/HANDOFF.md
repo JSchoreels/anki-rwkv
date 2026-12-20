@@ -517,3 +517,38 @@ The [full-pass calibration review](COMPARISONS.md#calibration-rules-for-full-pas
 Run the [synthetic simulation](../../scripts/check_session_power.py) once under the detached cpu-heavy lane, one numerical thread, five minutes reserved with a 275-second worker limit. Use `artifacts/factory-page/codex/session-power/fixtures.py` with SHA256 `bc19d0c63a999120b6164408d8550bce9ce9dac34c46e86f954bd86673b2d48b`. Verify three source pins including checker `785bc2cbc26cbf68794958e5025e31e79fca62e4b6172e9509e6c5cf3126fef2`, generated ticket and terminal status in `queue.log`, release and `passed.json`. Preserve any STOP. No retry.
 
 Require 18 cases with 4,096 trials, 2,000 paired draws, seed 20261220, three rejected pairing faults and no model verdict. Compare exact binomial probabilities against simulations at 32, 100 and 250 histories for true gains of 0, 5 and 10 basis points over identical reference losses. Zero-mean noise is either ±50 basis points with equal probability or −5 with 98% probability and +245 otherwise. Keep the 0.05% improvement threshold and strict negative upper bound of a two-sided 97.5% interval. Report Wilson 95% simulation intervals. Stop on a discrepancy exceeding six Monte Carlo standard errors plus three trials, failed controls, pause, drift or timeout. No roster choice, threshold changes, scoring or device work.
+
+**Outcome, December 20.** Live accuracy screen sensitivity (002917-sessionpower) passed all 18 comparisons to exact binomial probabilities and rejected three pairing faults. With zero true gain and rare harm, the screen passes whenever a 32-history sample misses the harmed group. That occurs with probability 0.98 raised to the 32nd power, or 52.39%. In this example the favorable histories land exactly on the inclusive improvement threshold. Resampling cannot recover a missing group. With symmetric noise the corresponding probability is 1.01%.
+
+The table gives the probability of passing the loss screen alone. All percentages describe invented distributions. Wilson limits quantify simulation error only.
+
+| Noise | Histories | True gain | Exact pass | Simulated pass | Wilson 95% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| symmetric | 32 | 0.00% | 1.01% | 0.95% | 0.70% to 1.30% |
+| symmetric | 32 | 0.05% | 5.36% | 5.66% | 5.00% to 6.41% |
+| symmetric | 32 | 0.10% | 17.76% | 18.29% | 17.13% to 19.50% |
+| symmetric | 100 | 0.00% | 1.08% | 1.05% | 0.78% to 1.41% |
+| symmetric | 100 | 0.05% | 9.39% | 9.01% | 8.17% to 9.92% |
+| symmetric | 100 | 0.10% | 37.27% | 38.18% | 36.71% to 39.68% |
+| symmetric | 250 | 0.00% | 1.14% | 1.05% | 0.78% to 1.41% |
+| symmetric | 250 | 0.05% | 25.86% | 25.10% | 23.79% to 26.45% |
+| symmetric | 250 | 0.10% | 80.90% | 80.76% | 79.53% to 81.94% |
+| rare harm | 32 | 0.00% | 52.39% | 52.27% | 50.74% to 53.80% |
+| rare harm | 32 | 0.05% | 52.39% | 52.08% | 50.54% to 53.60% |
+| rare harm | 32 | 0.10% | 52.39% | 54.25% | 52.72% to 55.77% |
+| rare harm | 100 | 0.00% | 13.26% | 12.77% | 11.78% to 13.83% |
+| rare harm | 100 | 0.05% | 13.95% | 14.23% | 13.20% to 15.34% |
+| rare harm | 100 | 0.10% | 44.73% | 44.21% | 42.70% to 45.74% |
+| rare harm | 250 | 0.00% | 0.64% | 0.51% | 0.34% to 0.78% |
+| rare harm | 250 | 0.05% | 43.75% | 44.48% | 42.97% to 46.01% |
+| rare harm | 250 | 0.10% | 87.83% | 87.70% | 86.65% to 88.67% |
+
+Keep roster choice and actual model quality unresolved. No change to thresholds or scoring admission. Receipt `203738f11e8e494ac5d4a24b220f649d5aacf28f43002e967764cf98eddb7e70`. No rerun.
+
+### Scorer request integrity (SESSION-REQUEST)
+
+The [historical request parser](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/scripts/small_model_heldout.py#L562-L599) can change roster order, filter users, overwrite repeated tags and count prior rows without checking the checkpoint. A [nonfinite row](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/scripts/small_model_heldout.py#L821-L835) need not have an error field. The [label fallback](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/scripts/small_model_heldout.py#L674-L685) can use a second store. Require an independent manifest and fresh output before any future request.
+
+Run the [request validator](../../scripts/check_session_request.py) once under the detached cpu-heavy lane, one numerical thread, five minutes reserved with a 275-second worker limit. Use `artifacts/factory-page/codex/session-request/fixtures.py` with SHA256 `e7fcdc8da4756152cac2e6cb32de7b04b164d4886881c87cce622b0d58b888ad`. Check two script pins including checker `3a5c823d030c84d57ebca2504d0c962cf8caf69d7ddeca7bb1cce5f92b5d8154`, source digest `8117f45097217a81636438c9e36cb57a7f6be014489066d8356b09658ac324c1`, generated ticket and terminal status in `queue.log`, release and `passed.json`. Preserve any STOP. No retry.
+
+Require ten static source markers, two invented requests, 12 ordered user/model pairs, 62 rejected faults and no model verdict. The normalized input assumes independently verified flags and identities. No scorer invocation, actual inputs, integration or scoring admission. Stop on pause, discrepancy, missed control, source drift or timeout.

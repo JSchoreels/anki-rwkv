@@ -107,3 +107,52 @@ The [matched contrasts](#checkpoints-and-contrasts) establish the same-size refe
 - Both Small pilots retrieved Instant predictions from the [array evaluator](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090/scripts/heldout_fast_metrics.py#L58-L65). The [model](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090/rwkv/model/srs_model.py#L309-L391) had already clipped recall to [0.00001, 0.99999] before returning it.
 
 Keep scoring on hold. Before seeing outcomes, establish the allowed absolute increases and treatment of equality for each metric, reference and clock. No histories or model outputs were opened in this review.
+
+## Single-export clock feasibility (SESSION-ONE-SOURCE)
+
+**December 20 source review.** The timestamped export can identify its own events. The first missing guarantee is the mapping from those events to the existing benchmark ordinals. Rebuilding membership on the timestamped export would define a new comparison unless independent evidence proves the same rows, histories and inputs. It cannot certify the original training alignment. No data was opened or substituted.
+
+| Required field | Available source and remaining limit |
+| --- | --- |
+| Event, card and order | [Timestamp schema](../DATA_QUALITY.md#dq02-timestamped-review-identity-and-containment) supplies raw card ID and signed 64-bit show time plus duration for the stored ID, scoped to a collection. Preserve partition order and independently verify ties and retained predecessors. The [reader](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/rwkv/data_processing.py#L213-L230) assigns one-based positions anew. Raw IDs cannot be equated to remapped card IDs. |
+| Group encoding and missing metadata | The same release provides separate cards and decks tables. The review partition alone lacks the joins. The [left joins and fallbacks](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/rwkv/data_processing.py#L222-L248) synthesize a distinct missing note per card and shared missing deck and preset IDs. Cards metadata is absent for 66 users. Verify grouping, missing flags and the [four independent code maps](HANDOFF.md#batched-entity-codes-session-id-batch) before assuming identical inputs. |
+| Days and segment features | The [segment reader](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/rwkv/data_processing.py#L188-L195) rebases day offsets. [Durations, elapsed values and cumulative features](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/rwkv/data_processing.py#L248-L284) depend on retained order and export conventions. Require matching segment boundaries and field values. |
+| Grades and session clocks | [Recall labels and next reviews](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/rwkv/data_processing.py#L248-L301) use ratings and per-card successors. [Session inputs](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/rwkv/extra_inputs.py#L68-L89) can use timestamps and duration from one release. Capping still limits actual show-time inference. |
+| Benchmark membership | [Filtered positions](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/rwkv/find_equalize_test_reviews.py#L53-L93) are read from a [separate label store](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/scripts/small_model_heldout.py#L674-L685). Require the [independent event mapping](HANDOFF.md#clock-evidence-feasibility-session-clock-evidence) through filtering, eligibility, query and update order, or separate authorization for a newly defined benchmark. |
+
+Keep clock-sensitive scoring on hold. A successful loader smoke check cannot resolve these dependencies.
+
+## Native session mask compatibility (SESSION-NATIVE-MASK)
+
+**December 20 source review.** Build 126 cannot infer which of these six masks to apply from input width. Whether a masked projection column has nonzero weights remains unknown. No checkpoint, export or native run was inspected for values.
+
+| [Training arm](../../scripts/factory_live_train.py#L33-L42) | Session columns retained | Additional columns that must be inactive in all three native paths |
+| --- | --- | --- |
+| Small control (SM238-NONE) | None | 24–29 |
+| Small history (SM238-HISTORY) | 28, 29 | 24–27 |
+| Small gap (SM238-GAP) | 24 | 25–29 |
+| Small gap and history (SM238-BOTH) | 24, 28, 29 | 25–27 |
+| Tiny control (SM239-NONE) | None | 24–29 |
+| Tiny history (SM239-HISTORY) | 28, 29 | 24–27 |
+
+All six also mask column 22. The [training launcher](../../scripts/factory_live_train.py#L139-L150) verifies the padded starting master against a digest and sets the arm mask. The [encoder](https://github.com/JSchoreels/anki-rwkv/blob/5bacb654/expertium/model/variant_model.py#L445-L449) zeros inputs before projection. Neither check certifies that the corresponding weight columns start and remain exactly zero. The [historical exporter](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/scripts/small_model_export.py#L216-L238) serializes the supplied tensors without clearing those columns. Its [preset description](https://github.com/JSchoreels/anki-rwkv/blob/7b7a86c7/scripts/small_model_export.py#L160-L170) lists 92 inputs and cannot certify a custom 98-input path.
+
+Build 126 [enables the session block by width](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/engine.rs#L4474-L4495). The same filter handles [bulk warm-up](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/engine.rs#L4608-L4616), [scalar review](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/engine.rs#L4677-L4686) and [retrievability](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/engine.rs#L4884-L4895). It clears column 22 for Small builds and selected missing-ID flags for leak-free models. It has no per-arm session mask.
+
+Before any future native comparison require an authenticated 98-column mapping and either a verified explicit mask in every path or proof that the inactive columns have zero effect in the actual exported precision. Compare both query scores and subsequent state updates. No native test or change is authorized by this review.
+
+## Native state precision by size (SESSION-NATIVE-STATE)
+
+**December 20 source review.** Build 126's [profile default](https://github.com/JSchoreels/anki/blob/98489228f/qt/aqt/rwkv_precision.py#L26-L42) is `compact_lowrank`. The [engine](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/engine.rs#L1019-L1028) resolves the policy using the loaded card-layer count before assigning card and note precision. The [runtime mapping](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/precision.rs#L94-L158) selects eight-bit factors for a single card layer and six-bit factors for deeper models. The [Python formats](#effective-state-formats-session-codec) describe comparable layouts only.
+
+| Loaded model and policy | Warm-up and resident card / note | Stored module code | Python comparison |
+| --- | --- | --- | --- |
+| Small, default | 6 / 6 bit factors | 0x26 | w8+lr2.16.4q6x8 |
+| Tiny, default | 8 / 8 bit factors | 0x28 | w8+lr2.16.4q8x8 |
+| Explicit compact_lowrank_int6 or compact_lowrank_int8 | Forces both modules to the requested width on either size | 0x26 or 0x28 | Matches the corresponding width only with the same rank schedule |
+| Explicit compact_cards_int8 | 8 / 8 bit rows with half scales | 0x18 | w8+s8hx8 |
+| Profile f32, int8 or compact_cards_int4 | Float, plain int8, or compact four-bit cards and eight-bit notes | Separate layouts | None of the three exact layouts above |
+
+The explicit compact overrides are runtime controls outside the listed profile choices. An unresolved size policy passed straight to module resolution falls back to six bits, so that shortcut cannot represent default Tiny. Verify the policy and layer count on each loaded model. [Low-rank storage](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/lowrank.rs#L37-L47) caps rank at the number of answers, using rank one after one answer, two through 15 and four from 16 by default. Both compact policies use int8 shift codes with FP16 scales. Deck, preset and global state stay FP32.
+
+During [restore](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/engine.rs#L1981-L2004), require the matching generation and inspect both module headers. The [decoder](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/precision.rs#L571-L584) checks magic, [precision byte](https://github.com/JSchoreels/anki/blob/98489228f/rslib/src/rwkv/precision.rs#L225-L248) and layer count. A factor width does not authenticate the schedule for the next write, prior model or mask. Require independent provenance through warm-up, resident use and restore before any comparison. No profile, cache or weights opened. No format selected or numerical parity established.
