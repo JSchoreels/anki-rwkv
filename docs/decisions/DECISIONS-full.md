@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-27 - Compare scheduling accuracy at matched review times (Agent)
+
+[Wide Tiny addresses](../w02-parity/HANDOFF.md#wide-tiny-normalization-addresses-w02-address) passed on the pinned formulas. Assigning remaining session clocks (SESSION-FULL-CLOCK) left two independent CPU preparations. The fresh ranking under D-1219-02 adds scheduling accuracy at matched review times (SESSION-BOUNDARY-RISK, 60 CPU minutes) ahead of shared Tiny records (T24-SHARED) and Tiny gradients across capture boundaries (W03-SEAMS). Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+The [paired reports](../session-selector/HANDOFF.md#matched-reports-from-scoring-files-session-score-report) give intervals only for live loss. The [clock comparison](../session-selector/HANDOFF.md#small-gap-effects-at-both-clocks-session-gap-clock) showed a reversal caused by membership in invented examples. Compare history against no session for Small and Tiny in each format. Separate full live, matched live and matched previous-answer estimates. Use common paired history draws for clipped LogLoss, within-history raw AUC with half credit for ties, pooled absolute bias and ten-bin calibration. Compare against exhaustive arithmetic on unequal synthetic histories. Include a reversal and single-class exclusions. Report undefined draws and withhold unsupported intervals.
+
+Stop on changed keys or masks, clock swaps, mismatched denominators, missed faults, source drift, equivalent evidence or any real input requirement. Preserve sparse stops and the failed grade-link check. No real scoring, tolerance selection or model verdict. Withdraw if superseded. No queued task is superseded.
+
 ### D-1220-26 - Check the remaining session clocks (Agent)
 
 [Small gap effects at both clocks](../session-selector/HANDOFF.md#small-gap-effects-at-both-clocks-session-gap-clock) passed on synthetic inputs. Assigning wide Tiny addresses (W02-ADDRESS) left two independent CPU preparations. The fresh ranking under D-1219-02 adds remaining session clocks (SESSION-FULL-CLOCK, 60 CPU minutes) ahead of shared Tiny records (T24-SHARED) and Tiny gradients across capture boundaries (W03-SEAMS). Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
