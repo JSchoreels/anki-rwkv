@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:54:53+01:00",
- "updated": "2026-12-20 01:54",
- "material": "e0a5b49d3097cb5e",
+ "generated_at": "2026-12-20T02:00:04+01:00",
+ "updated": "2026-12-20 02:00",
+ "material": "8b027154e9ff41e5",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1756,13 +1756,14 @@
     "effective": 101,
     "level": 3,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare newest-first patches with full and forward snapshots at four and eight retained points. Count stored bytes, replacement peak, cumulative writes and replay depth across synthetic sparse, dense and alternating changes. Verify exact recovery after pruning and rejection of broken dependencies. Stop on mismatch, equivalent evidence or native change.",
     "ref": "T24-REVERSE",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T00:52:36+00:00",
+    "ended_at": "2026-12-20T00:57:54+00:00",
     "milestone": "T24-REVERSE"
    },
    {
@@ -3728,6 +3729,28 @@
     "milestone": "W03-ROUTE"
    },
    {
+    "id": "W02-ADDRESS",
+    "title": "Check wide Tiny normalization addresses",
+    "lane": "CPU",
+    "needs": [
+     "W02-ROUTE",
+     "W02-GRAD",
+     "W02-HARNESS"
+    ],
+    "priority": 105,
+    "effective": 105,
+    "level": 11,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare pinned wide kernel addressing with independent CPU indices for 64 channels and four groups. Require 4096 unique partial slots and 32 correct tree reads per output. Reject wrong axis, stride, group and alias mutations. Stop on ambiguous extraction, missed faults, source drift, disagreement or equivalent evidence. No compilation or device work.",
+    "ref": "W02-ADDRESS",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "W02-ADDRESS"
+   },
+   {
     "id": "HEAD-PARITY",
     "title": "Verify read-only scheduling features",
     "lane": "CPU",
@@ -3977,13 +4000,13 @@
     "effective": 102,
     "level": 13,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Inspect pinned source rewrites for 16-channel heads without compiling. Compare generic and exact four-row indices to an independent CPU reference at 31, 32, 33 and 65,516 steps. Check state and checkpoint writes, partial tiles and separate 16-lane reductions. Reject deliberate stride, shuffle and tail faults. Stop on ambiguity, collision, missed faults, source drift or device dependence.",
     "ref": "W03-INDEX",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T00:57:54+00:00",
     "milestone": "W03-INDEX"
    },
    {
@@ -6792,10 +6815,10 @@
     "members": [
      "T24-REVERSE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 101,
     "effective": 101,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "T24-RETENTION",
      "T24-RESTORE"
@@ -6807,8 +6830,10 @@
     "deliverables": [
      "T24-REVERSE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T00:52:36+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T00:52:36+00:00",
+    "ended_at": "2026-12-20T00:57:54+00:00",
+    "outcome": "FAILED. The orphan test removed no dependency. Preserve the stop. No storage comparison verdict or retry."
    },
    {
     "id": "SESSION-PAIR-PINS",
@@ -8431,6 +8456,39 @@
     "outcome": "Generic and exact row tiles use distinct selectors. The six-gradient harness covers only detached starts. No kernel execution."
    },
    {
+    "id": "W02-ADDRESS",
+    "title": "Check wide Tiny normalization addresses",
+    "action": "Compare pinned wide kernel addressing with independent CPU indices for 64 channels and four groups. Require 4096 unique partial slots and 32 correct tree reads per output. Reject wrong axis, stride, group and alias mutations. Stop on ambiguous extraction, missed faults, source drift, disagreement or equivalent evidence. No compilation or device work.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W02-ADDRESS"
+    ],
+    "state": "waiting",
+    "priority": 105,
+    "effective": 105,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W02-ROUTE",
+     "W02-GRAD",
+     "W02-HARNESS"
+    ],
+    "level": 7,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W02-ADDRESS",
+    "deliverables": [
+     "W02-ADDRESS"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-LINK",
     "title": "Bind live recall to grade costs",
     "action": "Use a single invented source for live probabilities and original FP32 costs on all labeled queries including those outside the benchmark. Reject re-pinned inconsistencies, swapped costs and clamp errors. Preserve pooled reductions. No scoring or real data.",
@@ -9439,11 +9497,10 @@
     "members": [
      "W03-INDEX"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 102,
     "effective": 102,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W03-ROUTE",
      "W03-START",
@@ -9456,7 +9513,8 @@
     "deliverables": [
      "W03-INDEX"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T00:57:54+00:00"
    },
    {
     "id": "W05-GRAD-FLOW",
@@ -10715,7 +10773,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:57",
+   "elapsed": "6:02",
    "progress": null,
    "eta": "~07:11"
   }
