@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T19:13:51+01:00",
- "updated": "2026-12-20 19:13",
- "material": "b933f924e55de7b2",
+ "generated_at": "2026-12-20T19:17:05+01:00",
+ "updated": "2026-12-20 19:17",
+ "material": "c33166702d43a7cc",
  "summary": "running 003002",
  "graph": {
   "version": 1,
@@ -1267,13 +1267,14 @@
     "effective": 201,
     "level": 1,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Deliver an independent arm assignment validator using the seven added projection columns on invented Tiny states. Reject swapped arms, masked leakage and nonfinite weights. No model loading or execution.",
     "ref": "SM240-IDENTITY",
     "path_minutes": 30,
     "assigned_at": "2026-12-20T18:12:11+00:00",
+    "ended_at": "2026-12-20T18:16:17+00:00",
     "milestone": "SM240-IDENTITY"
    },
    {
@@ -7063,7 +7064,8 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
   "reviews": [],
   "milestones": [
@@ -8476,10 +8478,10 @@
     "members": [
      "SM240-IDENTITY"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 201,
     "effective": 201,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SM240"
     ],
@@ -8490,8 +8492,10 @@
     "deliverables": [
      "SM240-IDENTITY"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T18:12:11+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T18:12:11+00:00",
+    "ended_at": "2026-12-20T18:16:17+00:00",
+    "outcome": "Only the intended four of 512 synthetic assignments and one of 24 orders passed. All 14 additional faults were rejected. Checkpoint provenance and accuracy remain untested."
    },
    {
     "id": "SM230-STATE",
@@ -16928,7 +16932,7 @@
    "track": "accuracy",
    "ticket": "003002-sm238",
    "started": "18:55",
-   "elapsed": "0:18",
+   "elapsed": "0:21",
    "progress": null,
    "eta": "~06:09"
   }
@@ -21250,7 +21254,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Tiny lapse memory (SM240)",
-   "why": "After the session studies, compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Use earlier answers only on matched filtered public inputs. Admitted as one 65-minute screen with a 120-minute hard limit. Tiny only.",
+   "why": "After the session studies, compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Use earlier answers only on matched filtered public inputs. Synthetic receipt and arm checks passed. Run one 65-minute screen with a 120-minute hard limit. Verify real checkpoint hashes and arm assignments before interpreting results. Tiny only.",
    "since": "12-20T11:53"
   },
   {
@@ -22949,6 +22953,23 @@
     "verdict": "Require a separate check for both controls at admission and dispatch.",
     "notes": [
      "No permits were created."
+    ]
+   }
+  },
+  {
+   "id": "SM240-IDENTITY",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T19:15:12+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny lapse arm identity (SM240-IDENTITY)",
+   "eval": "512 synthetic assignments, 24 arm orders and 14 additional faults",
+   "takeaway": "The checker accepted only the four intended patterns and the correct arm order. It rejected all 14 additional faults.",
+   "detail": {
+    "verdict": "Both synthetic checks passed. Verify the actual checkpoints separately after the paired run.",
+    "notes": [
+     "The seven added columns distinguish the four arms in invented states. No trained checkpoints or predictions were used."
     ]
    }
   },
