@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:10:00+01:00",
- "updated": "2026-12-20 02:10",
- "material": "21f53996cb14b437",
+ "generated_at": "2026-12-20T02:14:48+01:00",
+ "updated": "2026-12-20 02:14",
+ "material": "024207189d7172a3",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3505,13 +3505,13 @@
     "effective": 104,
     "level": 9,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Use invented source clocks to count live-only, single-class and fully paired histories before reading arm outputs. Detect omitted eligible predictions and exchanged exclusion reasons even at unchanged totals. Preserve the strict report and withhold undefined verdicts. Stop on mismatch, missed injection or equivalent evidence. No real data, scoring or rule change.",
     "ref": "SESSION-COVERAGE",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T01:12:56+00:00",
     "milestone": "SESSION-COVERAGE"
    },
    {
@@ -4044,13 +4044,14 @@
     "effective": 103,
     "level": 13,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Use the pinned carried equations and synthetic CPU autograd to trace gradient strides and storage sharing at normalization and recurrence. Compare packed and padded upstream inputs at 128, 129 and a partial tile in FP32 and BF16. Require direct padded controls to copy. Stop on missed controls, ambiguous backend assumptions, source drift or equivalent evidence. No device or timing claim.",
     "ref": "W05-GRAD-FLOW",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T01:07:12+00:00",
+    "ended_at": "2026-12-20T01:12:56+00:00",
     "milestone": "W05-GRAD-FLOW"
    },
    {
@@ -4686,6 +4687,29 @@
     "assigned_at": "2026-12-20T00:00:39+00:00",
     "ended_at": "2026-12-20T00:01:14+00:00",
     "milestone": "DUE-CONTRACT"
+   },
+   {
+    "id": "DUE-ROSTER",
+    "title": "Bind queue refreshes to exact candidate IDs",
+    "lane": "CPU",
+    "needs": [
+     "DUE-PUBLISH",
+     "DUE-PARTIAL",
+     "DUE-TARGET-FALLBACK",
+     "DUE-CONTRACT"
+    ],
+    "priority": 103,
+    "effective": 103,
+    "level": 21,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare independently permuted score and target fragments against a full 82% rebuild on four invented cards. Detect a same-size roster replacement that preserves count but changes first choice. Withhold delayed, duplicate, missing and mixed fragments. Require exact eligible IDs, rank and count. Stop on discrepancy, missed control, equivalent evidence or native dependency. No app execution.",
+    "ref": "DUE-ROSTER",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "DUE-ROSTER"
    }
   ],
   "ready": [],
@@ -9586,10 +9610,10 @@
     "members": [
      "W05-GRAD-FLOW"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 103,
     "effective": 103,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W05-LAYOUT",
      "W02-ROUTE",
@@ -9602,8 +9626,10 @@
     "deliverables": [
      "W05-GRAD-FLOW"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T01:07:12+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T01:07:12+00:00",
+    "ended_at": "2026-12-20T01:12:56+00:00",
+    "outcome": "All six CPU cases matched exactly. No explicit copies in 12 traces at either boundary. All 12 padded direct controls forced copies. GPU behavior remains unknown."
    },
    {
     "id": "SESSION-COVERAGE",
@@ -9621,11 +9647,10 @@
     "members": [
      "SESSION-COVERAGE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 104,
     "effective": 104,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-ENDPOINTS",
      "SESSION-JOIN",
@@ -9638,7 +9663,8 @@
     "deliverables": [
      "SESSION-COVERAGE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T01:12:56+00:00"
    },
    {
     "id": "SESSION-META-EXACT",
@@ -9963,6 +9989,43 @@
     "assigned_at": "2026-12-20T00:00:39+00:00",
     "ended_at": "2026-12-20T00:01:14+00:00",
     "outcome": "Reusing the same model avoids a third recurrent state. Five transition requirements documented. Runtime parity remains unverified."
+   },
+   {
+    "id": "DUE-ROSTER",
+    "title": "Bind queue refreshes to exact candidate IDs",
+    "action": "Compare independently permuted score and target fragments against a full 82% rebuild on four invented cards. Detect a same-size roster replacement that preserves count but changes first choice. Withhold delayed, duplicate, missing and mixed fragments. Require exact eligible IDs, rank and count. Stop on discrepancy, missed control, equivalent evidence or native dependency. No app execution.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Big"
+    ],
+    "models": [
+     "Matched six-bit Small (SM231)",
+     "Causal Small (SM232)",
+     "Session-aware Big (SM188)"
+    ],
+    "members": [
+     "DUE-ROSTER"
+    ],
+    "state": "waiting",
+    "priority": 103,
+    "effective": 103,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "DUE-PUBLISH",
+     "DUE-PARTIAL",
+     "DUE-TARGET-FALLBACK",
+     "DUE-CONTRACT"
+    ],
+    "level": 12,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "DUE-ROSTER",
+    "deliverables": [
+     "DUE-ROSTER"
+    ],
+    "completed": 0
    }
   ],
   "reserve": {
@@ -10829,7 +10892,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "6:12",
+   "elapsed": "6:17",
    "progress": null,
    "eta": "~07:11"
   }
