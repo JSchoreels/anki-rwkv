@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T03:18:30+01:00",
- "updated": "2026-12-20 03:18",
- "material": "a8febb85a8545c69",
+ "generated_at": "2026-12-20T03:25:42+01:00",
+ "updated": "2026-12-20 03:25",
+ "material": "95dc4601a7087075",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3122,13 +3122,13 @@
     "effective": 108,
     "level": 7,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare the pinned batch builder with a last-completed-answer map on invented histories. Check card and note ownership, skipped probes in either order, reused IDs, padding, cold and warm starts, a cut and the next true update. Decide which contexts permit paired probes. Reject owner, probe-write, padding and index faults. Stop on mismatch, unsupported context, missed fault, source drift, equivalent evidence or weights or device dependency. No scoring admission.",
     "ref": "SESSION-SHIFT-SELECT",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T02:23:02+00:00",
     "milestone": "SESSION-SHIFT-SELECT"
    },
    {
@@ -4022,6 +4022,30 @@
     "milestone": "SESSION-GAP-CLOCK"
    },
    {
+    "id": "SESSION-ENCODER",
+    "title": "Check complete batched scheduling inputs",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-CLOCK",
+     "SESSION-PREFIX",
+     "SESSION-META-PIPE",
+     "SESSION-MASK",
+     "SESSION-ADAPTER"
+    ],
+    "priority": 111,
+    "effective": 111,
+    "level": 11,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Decide whether the batched builder preserves all 98 fields across six masks at the encoder. Compare independent scalar references for invented mixed metadata, both clocks, changed batch width, probe order, rollover, reset and suffixes. Preserve true updates and frozen prefixes. Reject clock, field, identity and mask swaps. Stop on mismatch, ineffective fault, equivalent evidence, source drift or weight or real input dependency. No scoring.",
+    "ref": "SESSION-ENCODER",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-ENCODER"
+   },
+   {
     "id": "W03-START",
     "title": "Determine required initial-state gradients",
     "lane": "CPU",
@@ -4322,13 +4346,14 @@
     "effective": 107,
     "level": 14,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare six full-sequence gradients and ten field digests from the pinned CPU recurrence with sliced captures across rows 32 and 4096. Use four invented heads, detached initial state, interior skips, padded tails and active losses on both sides. Require an effective interior detach with unchanged forward output. Reject head swaps and nonzero padding gradients. Stop on mismatch, ineffective fault, source drift, paired storage above 128 MiB, equivalent evidence or device dependency. No device approval.",
     "ref": "W03-SEAMS",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T02:15:30+00:00",
+    "ended_at": "2026-12-20T02:23:02+00:00",
     "milestone": "W03-SEAMS"
    },
    {
@@ -9124,11 +9149,10 @@
     "members": [
      "SESSION-SHIFT-SELECT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 108,
     "effective": 108,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-SELECTOR",
      "SESSION-ADAPTER",
@@ -9141,7 +9165,8 @@
     "deliverables": [
      "SESSION-SHIFT-SELECT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T02:23:02+00:00"
    },
    {
     "id": "SESSION-CLOCK-EVIDENCE",
@@ -10261,10 +10286,10 @@
     "members": [
      "W03-SEAMS"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 107,
     "effective": 107,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W03-STREAM",
      "W03-INDEX",
@@ -10277,8 +10302,10 @@
     "deliverables": [
      "W03-SEAMS"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T02:15:30+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T02:15:30+00:00",
+    "ended_at": "2026-12-20T02:23:02+00:00",
+    "outcome": "Both synthetic CPU splits matched all ten fields, including six gradients. Detaching the state changed five earlier gradients in each case despite identical forward outputs. Require gradient checks before considering device parity."
    },
    {
     "id": "SESSION-MASK-BIND",
@@ -10538,6 +10565,43 @@
     "assigned_at": "2026-12-20T01:46:12+00:00",
     "ended_at": "2026-12-20T01:51:58+00:00",
     "outcome": "All 24 estimates matched on synthetic inputs. Changing review membership reversed the apparent clock effect in both invented examples. All 20 faults were rejected. No model verdict."
+   },
+   {
+    "id": "SESSION-ENCODER",
+    "title": "Check complete batched scheduling inputs",
+    "action": "Decide whether the batched builder preserves all 98 fields across six masks at the encoder. Compare independent scalar references for invented mixed metadata, both clocks, changed batch width, probe order, rollover, reset and suffixes. Preserve true updates and frozen prefixes. Reject clock, field, identity and mask swaps. Stop on mismatch, ineffective fault, equivalent evidence, source drift or weight or real input dependency. No scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-ENCODER"
+    ],
+    "state": "waiting",
+    "priority": 111,
+    "effective": 111,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-CLOCK",
+     "SESSION-PREFIX",
+     "SESSION-META-PIPE",
+     "SESSION-MASK",
+     "SESSION-ADAPTER"
+    ],
+    "level": 11,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-ENCODER",
+    "deliverables": [
+     "SESSION-ENCODER"
+    ],
+    "completed": 0
    },
    {
     "id": "DUE-ROSTER",
@@ -11556,7 +11620,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "7:20",
+   "elapsed": "7:28",
    "progress": null,
    "eta": "~07:11"
   }
