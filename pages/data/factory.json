@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:26:42+01:00",
- "updated": "2026-12-20 08:26",
- "material": "98117fa0e4e438f2",
+ "generated_at": "2026-12-20T08:29:46+01:00",
+ "updated": "2026-12-20 08:29",
+ "material": "e68e779e63f3a3db",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -3497,13 +3497,13 @@
     "effective": 184,
     "level": 7,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine whether the second proposed arm retains exactly its own estimate after a verified first candidate in either order. Reject duplicate or ambiguous transitions in scratch.",
     "ref": "TINY-GAP-HANDOVER",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T07:29:36+00:00",
     "milestone": "TINY-GAP-HANDOVER"
    },
    {
@@ -3518,13 +3518,14 @@
     "effective": 183,
     "level": 7,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare the full clock encoder with uninterrupted Tiny card and note updates through rank changes, reset and idle offsets. Use only invented data and dummy weights.",
     "ref": "TINY-F8-DRIVER",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T07:24:19+00:00",
+    "ended_at": "2026-12-20T07:29:36+00:00",
     "milestone": "TINY-F8-DRIVER"
    },
    {
@@ -11407,11 +11408,10 @@
     "members": [
      "TINY-GAP-HANDOVER"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 184,
     "effective": 184,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "TINY-GAP-GUARD",
      "TINY-GAP-RECEIPT"
@@ -11423,7 +11423,8 @@
     "deliverables": [
      "TINY-GAP-HANDOVER"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T07:29:36+00:00"
    },
    {
     "id": "TINY-F8-DRIVER",
@@ -11439,10 +11440,10 @@
     "members": [
      "TINY-F8-DRIVER"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 183,
     "effective": 183,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TINY-F8-ADAPTER",
      "SMALL-DRIVER"
@@ -11454,8 +11455,9 @@
     "deliverables": [
      "TINY-F8-DRIVER"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T07:24:19+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T07:24:19+00:00",
+    "ended_at": "2026-12-20T07:29:36+00:00"
    },
    {
     "id": "SESSION-LINK",
@@ -15127,7 +15129,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15979,7 +15981,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:04",
+   "elapsed": "1:07",
    "progress": null,
    "eta": "~18:36"
   }
