@@ -65,11 +65,12 @@ The [anchored queue lifecycle](cadence-pack/HANDOFF.md#anchored-queue-lifecycle-
 
 The [synthetic cache check](session-selector/HANDOFF.md#benchmark-cache-provenance-session-cache-bind) rejected all 36 stale contexts and 21 invalid pairs or manifests. Matching lengths cannot establish membership without a trusted original record.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-61---assess-coverage-before-the-next-small-assignments-agent) cost zero GPU minutes. [Training receipt to export](session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) connects both file formats to the exact issued master using invented tensors.
+[Training receipt to export](session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) bound 12 synthetic files to six final masters and rejected all 48 substitutions. The [reserve review](#reserve-eligibility-decision-session-refill) found five unused permits. The [next priorities](decisions/DECISIONS-full.md#d-1220-62---check-tiny-gap-feasibility-and-native-state-ownership-agent) cost zero GPU minutes.
 
-1. Reserve eligibility decision (SESSION-REFILL) ranks possible successors under both successful and failed Small control outcomes. Document missing approvals, evidence and restart conditions before counting any additional minutes.
-2. Shown-card recovery after refresh (DUE-PIN-RECOVERY) determines when the count and first choice need fresh evidence.
-3. Wide Tiny reduction arithmetic (W02-ARITHMETIC) identifies what future comparisons must distinguish.
+1. Shown-card recovery after refresh (DUE-PIN-RECOVERY) determines when the count and first choice need fresh evidence.
+2. Wide Tiny reduction arithmetic (W02-ARITHMETIC) identifies what future comparisons must distinguish.
+3. Tiny gap transfer feasibility (TINY-GAP-PLAN) checks whether two missing contrasts can use the existing controls.
+4. Native packed state ownership (SESSION-PACK-OWNER) traces whether an unchanged state can be encoded twice.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 
@@ -84,6 +85,24 @@ The [four-cell Small collector](session-selector/HANDOFF.md) matched the full-ta
 The [paired report](session-selector/HANDOFF.md) kept the three populations separate. [Exclusion evidence](session-selector/COMPARISONS.md) rejected 23 corruptions. Real membership, calibration tolerance and precision remain open. The [Tiny speed budget review](w01-device/HANDOFF.md) found no transferable allowance.
 
 The [query writer](session-selector/HANDOFF.md) reconstructed pooled grade costs on invented logits. The [development roster](session-selector/COMPARISONS.md) remains unbound. The [long Tiny dry run](w03-parity/HANDOFF.md) checks the comparator only.
+
+## Reserve eligibility decision (SESSION-REFILL)
+
+At 07:00 Brussels on 20 December, Small without session inputs (SM238-NONE) was running. The five unused permits below passed packet, source and protocol checks. They expire on 25 December at 18:00 Brussels. The running job, its remaining time and unused caps add nothing to the unstarted total.
+
+| Next assignment | Estimate | Cap | Unstarted GPU minutes after assignment |
+| --- | ---: | ---: | ---: |
+| Small history (SM238-HISTORY) | 674 | 840 | 1,940 |
+| Small gap (SM238-GAP) | 674 | 840 | 1,266 |
+| Small gap and history (SM238-BOTH) | 674 | 840 | 592 |
+| Tiny control (SM239-NONE) | 296 | 380 | 296 |
+| Tiny history (SM239-HISTORY) | 296 | 380 | 0 |
+
+Current coverage is 2,614 minutes. The first handoff crosses the 2,114-minute warning. At the second handoff at least 174 more eligible minutes are needed for the 1,440-minute floor and 848 to reach the current warning level. Recalculate after each assignment. A Small-specific stop would leave at most 592 minutes from Tiny, 848 short of the floor. A shared input or launcher fault would put both studies on hold. Inspect the failed receipt before any recovery. Never retry automatically.
+
+**First preparation.** Investigate adding only the two missing Tiny gap contrasts to the existing control and history arms. The existing six-input comparison also changes moving windows. At 296 minutes each, a new pair could cover the second handoff shortfall but could not repair a Small failure alone. First verify independent masks, control compatibility, evaluation feasibility and an affordable separate protocol. Require a ranked decision, source and encoder checks, frozen packets and separate permits before counting either arm. Added coverage today is zero.
+
+**Other paths.** Completed live training (SM233–235) and the session arms need separate scoring admission, paired evidence, precision and calibration checks and a working grade recorder. Preserve the stopped attempts. Big layer order (SM236) needs applied architecture and monotonicity checks. Big carry (SM237) needs review of the combined port and authority for isolated tests. Speed checks (W03, W02, W05) have proposed limits of five, five and fifteen minutes only. Verify a separate remaining budget and round limits under D-1219-03. No Tiny selector time transfers. January readiness (SM176) remains separate pending consent and disjointness. None of these paths adds minutes today.
 
 ## Evidence checks before scoring
 

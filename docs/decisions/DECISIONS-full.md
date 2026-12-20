@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-62 - Check Tiny gap feasibility and native state ownership (Agent)
+
+[Training receipt to export](../session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) caught all 48 synthetic substitutions, including changes hidden by W8 quantization. Real weights remain unverified. The [reserve decision](../FACTORY_SESSION_RESERVE.md#reserve-eligibility-decision-session-refill) found five authorized unstarted packets and no other eligible minutes. A fresh ranking under D-1219-02 keeps scheduling first under D-1217-11. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Keep shown-card recovery after refresh (DUE-PIN-RECOVERY) first and retain wide Tiny reduction arithmetic (W02-ARITHMETIC).
+
+Allow 20 CPU minutes for Tiny gap transfer feasibility (TINY-GAP-PLAN). Check the existing Tiny control and history protocols, launcher, feature masks, projected cost and evaluation gates. Decide whether a separate training proposal is justified. Stop at the first missing prerequisite. Two estimates of 296 GPU minutes are planning figures only. No permit, budget transfer, control rerun or new training.
+
+Allow another 20 CPU minutes for native packed state ownership (SESSION-PACK-OWNER). Trace whether build 126 can repack an unchanged card or note during a refresh, warm restore, undo, reopen or bulk update. Distinguish copying bytes from decoding and encoding. Stop at an unverified caller or source mismatch. Both reviews are source only, zero GPU minutes. Withdraw either pending task if equivalent evidence appears. Keep scoring gates, grade stops, release scope and speed budgets unchanged.
+
 ### D-1220-61 - Assess coverage before the next Small assignments (Agent)
 
 [Benchmark cache provenance](../session-selector/HANDOFF.md#benchmark-cache-provenance-session-cache-bind) rejected 36 stale contexts and 21 invalid cases on invented histories. Real cache membership remains unverified. Fresh ranking under D-1219-02 keeps [training receipt to export](../session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) first. Insert reserve eligibility decision (SESSION-REFILL) before shown-card recovery after refresh (DUE-PIN-RECOVERY) and wide Tiny reduction arithmetic (W02-ARITHMETIC). All remain independent. Four-week GPU shares remain 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve the scheduling priority, grade stops, scoring gates and device budgets.

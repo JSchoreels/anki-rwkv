@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Check Tiny gap feasibility and native state ownership (D-1220-62)](DECISIONS-full.md#d-1220-62---check-tiny-gap-feasibility-and-native-state-ownership-agent). Keep shown-card recovery first. Verify whether the two missing Tiny contrasts can use existing controls. Trace repeat encoding without another answer.
 - **Agent** - [Assess coverage before the next Small assignments (D-1220-61)](DECISIONS-full.md#d-1220-61---assess-coverage-before-the-next-small-assignments-agent). Keep the export check first. Rank existing GPU options before the next two assignments could exhaust the reserve margin.
 - **Agent** - [Test recovery when a shown card cannot be kept (D-1220-60)](DECISIONS-full.md#d-1220-60---test-recovery-when-a-shown-card-cannot-be-kept-agent). Keep the cache and export work first. Identify when fresh counts and queue identity are required.
 - **Agent** - [Bind exports to the final training pass (D-1220-59)](DECISIONS-full.md#d-1220-59---bind-exports-to-the-final-training-pass-agent). Keep the queue lifecycle and cache provenance first. Test source identity independently of exported values.

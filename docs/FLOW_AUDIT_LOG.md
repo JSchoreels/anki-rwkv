@@ -2634,3 +2634,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (16912340, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,366 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified wrapper, six source pins and serializer. Three synthetic histories, 15 folds, 60 selected events, 36 stale and 21 invalid cases rejected. No real membership verdict.
+
+## 2026-12-20 06:53 Brussels — Record cache evidence and prepare export binding (002948-factory-cache-export)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, preceding scan 401,366 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Cache and export publication (af2d3947) verified.
+
+## 2026-12-20 06:58 Brussels — Training receipt to export (002949-sessionexportbind)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (5 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok (af2d3947, ticket in queue.log) · 6 pushed: ok (no ahead commits, 401,373 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified wrapper, nine pins, both helpers, exporter and schema fingerprints. All six synthetic roles bound. Twelve exports and 48 rejections. Six hidden changes each to active and disabled columns.
