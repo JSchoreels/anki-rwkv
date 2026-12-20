@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T06:17:24+01:00",
- "updated": "2026-12-20 06:17",
- "material": "af8cec17950dd66b",
+ "generated_at": "2026-12-20T06:21:46+01:00",
+ "updated": "2026-12-20 06:21",
+ "material": "ac423fca75ed6017",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -5271,13 +5271,14 @@
     "effective": 147,
     "level": 16,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Validate invented FP32 and per-row int8 containers against an independent schema and arm. Reject malformed or duplicate tensors, nonfinite values and nonzero disabled columns. No real weights.",
     "ref": "SESSION-WEIGHT-GUARD",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T05:14:09+00:00",
+    "ended_at": "2026-12-20T05:21:40+00:00",
     "milestone": "SESSION-WEIGHT-GUARD"
    },
    {
@@ -5667,13 +5668,13 @@
     "effective": 148,
     "level": 19,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare elapsed days, cumulative seconds, day offset and daily counters at an invented subsecond boundary and rollover. Identify required origins. Source only.",
     "ref": "SESSION-NATIVE-CLOCK",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T05:21:40+00:00",
     "milestone": "SESSION-NATIVE-CLOCK"
    },
    {
@@ -12385,11 +12386,10 @@
     "members": [
      "SESSION-NATIVE-CLOCK"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 148,
     "effective": 148,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-ENCODER",
      "DUE-ANCHOR-CLOCK",
@@ -12402,7 +12402,8 @@
     "deliverables": [
      "SESSION-NATIVE-CLOCK"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T05:21:40+00:00"
    },
    {
     "id": "SESSION-ADMISSION",
@@ -13044,10 +13045,10 @@
     "members": [
      "SESSION-WEIGHT-GUARD"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 147,
     "effective": 147,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-MASK-INVARIANT",
      "SESSION-NATIVE-MASK",
@@ -13060,8 +13061,9 @@
     "deliverables": [
      "SESSION-WEIGHT-GUARD"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T05:14:09+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:14:09+00:00",
+    "ended_at": "2026-12-20T05:21:40+00:00"
    }
   ],
   "reserve": {
@@ -13076,9 +13078,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -13928,7 +13930,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:19",
+   "elapsed": "10:24",
    "progress": null,
    "eta": "~07:11"
   }
