@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T19:36:27+01:00",
- "updated": "2026-12-20 19:36",
- "material": "ceddb74750249455",
+ "generated_at": "2026-12-20T21:52:12+01:00",
+ "updated": "2026-12-20 21:52",
+ "material": "efaac5762b7e8570",
  "summary": "running 003002",
  "graph": {
   "version": 1,
@@ -6876,6 +6876,28 @@
     "milestone": "SESSION-EXPORT-BIND"
    },
    {
+    "id": "SM240-BIND",
+    "title": "Tiny lapse checkpoint verification",
+    "lane": "CPU",
+    "needs": [
+     "SM240-SCHEMA",
+     "SM240-IDENTITY",
+     "SM240-RECEIPT"
+    ],
+    "priority": 205,
+    "effective": 205,
+    "level": 19,
+    "minutes": 45,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Verify all four serialized Tiny states against frozen per-arm hashes before decoding those same bytes on CPU. Check schema and learned columns. Reject damaged, exchanged or substituted states. Invented data only.",
+    "ref": "SM240-BIND",
+    "path_minutes": 45,
+    "assigned_at": "2026-12-20T20:50:19+00:00",
+    "milestone": "SM240-BIND"
+   },
+   {
     "id": "DUE-SIBLINGS",
     "title": "Resolve competing reviews of sibling cards",
     "lane": "CPU",
@@ -7128,10 +7150,15 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "review-backlog"
+   "failed:W01-OBSERVED"
   ],
-  "reviews": [],
+  "reviews": [
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SM240-BIND",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   }
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -16140,6 +16167,42 @@
     "outcome": "All 12 synthetic files matched their six issued masters. All 48 substitutions failed, including changes hidden by quantization."
    },
    {
+    "id": "SM240-BIND",
+    "title": "Tiny lapse checkpoint verification",
+    "action": "Verify all four serialized Tiny states against frozen per-arm hashes before decoding those same bytes on CPU. Check schema and learned columns. Reject damaged, exchanged or substituted states. Invented data only.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Baseline (SM240-A)",
+     "Per-card prior lapse statistics (SM240-B)",
+     "Synthetic leech threshold (SM240-C)",
+     "Prior sibling difficulty (SM240-D)"
+    ],
+    "members": [
+     "SM240-BIND"
+    ],
+    "state": "claimed",
+    "priority": 205,
+    "effective": 205,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SM240-SCHEMA",
+     "SM240-IDENTITY",
+     "SM240-RECEIPT"
+    ],
+    "level": 19,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM240-BIND",
+    "deliverables": [
+     "SM240-BIND"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-20T20:50:19+00:00"
+   },
+   {
     "id": "SESSION-MASTER-MASK",
     "title": "Small control projection weights",
     "action": "Determine whether the disabled columns of the completed Small control are zero in each verified master. Inspect tensor counts only. Stop on drift or any need for inference.",
@@ -17105,7 +17168,7 @@
    "track": "accuracy",
    "ticket": "003002-sm238",
    "started": "18:55",
-   "elapsed": "0:40",
+   "elapsed": "2:56",
    "progress": null,
    "eta": "~06:09"
   }
