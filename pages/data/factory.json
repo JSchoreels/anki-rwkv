@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:51:47+01:00",
- "updated": "2026-12-20 08:51",
- "material": "14f75e58379d0f44",
+ "generated_at": "2026-12-20T08:54:41+01:00",
+ "updated": "2026-12-20 08:54",
+ "material": "1ee00e2207a1c446",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -5031,13 +5031,13 @@
     "effective": 189,
     "level": 11,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine whether exact per-card multisets agree with source-index mapping on one fixed retained public training partition. Count ambiguity, collisions and predecessor conflicts. No tie breaking or scoring.",
     "ref": "SESSION-CARD-MAP",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T07:54:30+00:00",
     "milestone": "SESSION-CARD-MAP"
    },
    {
@@ -6703,13 +6703,14 @@
     "effective": 188,
     "level": 20,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether the disabled columns of the completed Small control are zero in each verified master. Inspect tensor counts only. Stop on drift or any need for inference.",
     "ref": "SESSION-MASTER-MASK",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T07:50:05+00:00",
+    "ended_at": "2026-12-20T07:54:30+00:00",
     "milestone": "SESSION-MASTER-MASK"
    },
    {
@@ -14131,11 +14132,10 @@
     "members": [
      "SESSION-CARD-MAP"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 189,
     "effective": 189,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-CROSSWALK"
     ],
@@ -14146,7 +14146,8 @@
     "deliverables": [
      "SESSION-CARD-MAP"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T07:54:30+00:00"
    },
    {
     "id": "DUE-ROSTER",
@@ -15381,10 +15382,10 @@
     "members": [
      "SESSION-MASTER-MASK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 188,
     "effective": 188,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-MASK-INVARIANT",
      "SESSION-EXPORT-BIND"
@@ -15396,8 +15397,9 @@
     "deliverables": [
      "SESSION-MASTER-MASK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T07:50:05+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T07:50:05+00:00",
+    "ended_at": "2026-12-20T07:54:30+00:00"
    }
   ],
   "reserve": {
@@ -15411,7 +15413,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16263,7 +16265,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:29",
+   "elapsed": "1:32",
    "progress": null,
    "eta": "~18:36"
   }
