@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T05:56:43+01:00",
- "updated": "2026-12-20 05:56",
- "material": "ed090fd9575924d0",
+ "generated_at": "2026-12-20T05:59:33+01:00",
+ "updated": "2026-12-20 05:59",
+ "material": "b81d9ebb32be0f73",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -13568,7 +13568,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "9:59",
+   "elapsed": "10:02",
    "progress": null,
    "eta": "~07:11"
   }
@@ -18952,6 +18952,23 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-QUEUE-MARGIN",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:58:05+01:00",
+   "gpu_minutes": 0,
+   "name": "Queue stability margins (SESSION-QUEUE-MARGIN)",
+   "eval": "30,375 comparisons across 81 invented pools at 80%, 82% and 85%",
+   "takeaway": "At each threshold, a one-step float32 movement could change membership in 26 of 27 invented pools and empty status in eight. With membership fixed it could change first choice in all 20 pools with competing eligible cards.",
+   "detail": {
+    "verdict": "The calculations matched exhaustive enumeration. These deliberately near-threshold pools cannot estimate real-world frequency.",
+    "notes": [
+     "The same result held for a tenth-place contest behind nine earlier cards. Scores started at most one representable step from the threshold. Five invalid designs were rejected."
+    ]
+   }
+  },
   {
    "id": "SESSION-CAL-MARGIN",
    "track": "accuracy",
