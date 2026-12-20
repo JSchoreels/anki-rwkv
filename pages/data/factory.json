@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T19:17:05+01:00",
- "updated": "2026-12-20 19:17",
- "material": "c33166702d43a7cc",
+ "generated_at": "2026-12-20T19:20:01+01:00",
+ "updated": "2026-12-20 19:20",
+ "material": "3b0b3b11aed70844",
  "summary": "running 003002",
  "graph": {
   "version": 1,
@@ -1719,6 +1719,46 @@
     "wait_for": "dependencies",
     "path_minutes": 45,
     "milestone": "SM240"
+   },
+   {
+    "id": "SM240-COVERAGE",
+    "title": "Tiny lapse outcome and slice coverage",
+    "lane": "CPU",
+    "needs": [
+     "SM240-RECEIPT"
+    ],
+    "priority": 202,
+    "effective": 202,
+    "level": 2,
+    "minutes": 45,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Determine whether saved outcome hashes and slice totals can be reconciled with independently reconstructed events. Reject shifted keys and incorrect coverage on invented histories only.",
+    "ref": "SM240-COVERAGE",
+    "path_minutes": 45,
+    "assigned_at": "2026-12-20T18:19:50+00:00",
+    "milestone": "SM240-COVERAGE"
+   },
+   {
+    "id": "SM240-LOSS",
+    "title": "Tiny lapse loss and calibration arithmetic",
+    "lane": "CPU",
+    "needs": [
+     "SM240-RECEIPT"
+    ],
+    "priority": 204,
+    "effective": 204,
+    "level": 2,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare the frozen per-event costs and calibration bins with an independent reference at probability clamps and bin boundaries on invented logits only. Preserve all thresholds. No training or inference.",
+    "ref": "SM240-LOSS",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SM240-LOSS"
    },
    {
     "id": "TIME-ALIGN",
@@ -6633,6 +6673,27 @@
     "milestone": "SESSION-EXPORT-ROUNDTRIP"
    },
    {
+    "id": "SM240-SCHEMA",
+    "title": "Tiny lapse checkpoint structure",
+    "lane": "CPU",
+    "needs": [
+     "SM240-IDENTITY",
+     "SESSION-EXPORT-SCHEMA"
+    ],
+    "priority": 203,
+    "effective": 203,
+    "level": 18,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Deliver a full Tiny state validator using the independently pinned inventory expanded to 105 inputs. Reject malformed or substituted tensors on invented states only. No real weights.",
+    "ref": "SM240-SCHEMA",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SM240-SCHEMA"
+   },
+   {
     "id": "DUE-PULLS",
     "title": "Verify minimum-pull card identities",
     "lane": "CPU",
@@ -7064,8 +7125,7 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "review-backlog"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -9132,6 +9192,74 @@
     "assigned_at": "2026-12-19T19:55:19+00:00",
     "ended_at": "2026-12-19T19:57:42+00:00",
     "outcome": "Six chunk boundaries gave identical bytes. Reconstructed both losses and rejected 16 malformed inputs or denominators."
+   },
+   {
+    "id": "SM240-COVERAGE",
+    "title": "Tiny lapse outcome and slice coverage",
+    "action": "Determine whether saved outcome hashes and slice totals can be reconciled with independently reconstructed events. Reject shifted keys and incorrect coverage on invented histories only.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Baseline (SM240-A)",
+     "Per-card prior lapse statistics (SM240-B)",
+     "Synthetic leech threshold (SM240-C)",
+     "Prior sibling difficulty (SM240-D)"
+    ],
+    "members": [
+     "SM240-COVERAGE"
+    ],
+    "state": "claimed",
+    "priority": 202,
+    "effective": 202,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SM240-RECEIPT"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM240-COVERAGE",
+    "deliverables": [
+     "SM240-COVERAGE"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-20T18:19:50+00:00"
+   },
+   {
+    "id": "SM240-LOSS",
+    "title": "Tiny lapse loss and calibration arithmetic",
+    "action": "Compare the frozen per-event costs and calibration bins with an independent reference at probability clamps and bin boundaries on invented logits only. Preserve all thresholds. No training or inference.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Baseline (SM240-A)",
+     "Per-card prior lapse statistics (SM240-B)",
+     "Synthetic leech threshold (SM240-C)",
+     "Prior sibling difficulty (SM240-D)"
+    ],
+    "members": [
+     "SM240-LOSS"
+    ],
+    "state": "waiting",
+    "priority": 204,
+    "effective": 204,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SM240-RECEIPT"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM240-LOSS",
+    "deliverables": [
+     "SM240-LOSS"
+    ],
+    "completed": 0
    },
    {
     "id": "SM230-HEAD",
@@ -15930,6 +16058,41 @@
     "outcome": "All 12 invented exports matched. Six errors vanished under quantization and four mask substitutions passed layout checks. Verify the source tensors and arm identity separately."
    },
    {
+    "id": "SM240-SCHEMA",
+    "title": "Tiny lapse checkpoint structure",
+    "action": "Deliver a full Tiny state validator using the independently pinned inventory expanded to 105 inputs. Reject malformed or substituted tensors on invented states only. No real weights.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Baseline (SM240-A)",
+     "Per-card prior lapse statistics (SM240-B)",
+     "Synthetic leech threshold (SM240-C)",
+     "Prior sibling difficulty (SM240-D)"
+    ],
+    "members": [
+     "SM240-SCHEMA"
+    ],
+    "state": "waiting",
+    "priority": 203,
+    "effective": 203,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SM240-IDENTITY",
+     "SESSION-EXPORT-SCHEMA"
+    ],
+    "level": 18,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM240-SCHEMA",
+    "deliverables": [
+     "SM240-SCHEMA"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-EXPORT-BIND",
     "title": "Training receipt to export",
     "action": "Determine whether synthetic training receipts, original tensors, masks and both exports stay bound to the issued arm. Reject stale passes, same-size swaps and changes that leave W8 bytes intact. No real weights.",
@@ -16080,7 +16243,7 @@
     "SM239-HISTORY",
     "SM240-PAIR"
    ],
-   "cpu_milestones": 0,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16932,7 +17095,7 @@
    "track": "accuracy",
    "ticket": "003002-sm238",
    "started": "18:55",
-   "elapsed": "0:21",
+   "elapsed": "0:24",
    "progress": null,
    "eta": "~06:09"
   }
