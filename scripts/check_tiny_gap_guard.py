@@ -77,9 +77,9 @@ class Trial:
                 require(not receipt.exists() and not (folder / "output").exists(), "collision")
                 require(key in projected and packets[key]["work_id"] == key, "slot")
                 if key in CONTROLS:
-                    require(not launch, "incomplete control")
                     require(all(projected.index(key) < projected.index(k)
                                 for k in PROPOSALS if k in projected), "order")
+                    require(not launch, "incomplete control")
             else:
                 raise ValueError("unresolved task")
         return sum(packets[k]["minutes"] for k in PROPOSALS if k in projected)
