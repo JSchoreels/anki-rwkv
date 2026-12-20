@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T07:30:48+01:00",
- "updated": "2026-12-20 07:30",
- "material": "5416b65854a68e55",
+ "generated_at": "2026-12-20T07:34:20+01:00",
+ "updated": "2026-12-20 07:34",
+ "material": "073fc1aa8ed62bb5",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -2662,13 +2662,13 @@
     "effective": 172,
     "level": 5,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Check an isolated draft two-pass reader against invented Tiny receipts with changed mask, optimizer, order, master or launcher. No real permits.",
     "ref": "TINY-GAP-RECEIPT",
-    "wait_for": "lane",
     "path_minutes": 25,
+    "assigned_at": "2026-12-20T06:34:06+00:00",
     "milestone": "TINY-GAP-RECEIPT"
    },
    {
@@ -2725,13 +2725,14 @@
     "effective": 171,
     "level": 5,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check invented cold, split and resumed streams across rank transitions. Reject changed precision, stale generations and answer mutations during queries. No inference.",
     "ref": "TINY-F8-SEAMS",
     "path_minutes": 30,
     "assigned_at": "2026-12-20T06:28:33+00:00",
+    "ended_at": "2026-12-20T06:34:06+00:00",
     "milestone": "TINY-F8-SEAMS"
    },
    {
@@ -10021,11 +10022,10 @@
     "members": [
      "TINY-GAP-RECEIPT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 172,
     "effective": 172,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "TINY-GAP-PLAN",
      "TINY-GAP-BIND"
@@ -10037,7 +10037,8 @@
     "deliverables": [
      "TINY-GAP-RECEIPT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T06:34:06+00:00"
    },
    {
     "id": "TINY-GAP-REPORT",
@@ -10117,10 +10118,10 @@
     "members": [
      "TINY-F8-SEAMS"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 171,
     "effective": 171,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TINY-GAP-PLAN",
      "TINY-F8-ROUTE"
@@ -10132,8 +10133,9 @@
     "deliverables": [
      "TINY-F8-SEAMS"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T06:28:33+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:28:33+00:00",
+    "ended_at": "2026-12-20T06:34:06+00:00"
    },
    {
     "id": "SESSION-GRADE",
@@ -14447,7 +14449,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15299,7 +15301,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:08",
+   "elapsed": "0:11",
    "progress": null,
    "eta": "~18:36"
   }
