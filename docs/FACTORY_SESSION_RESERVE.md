@@ -71,12 +71,13 @@ The [synthetic cache check](session-selector/HANDOFF.md#benchmark-cache-provenan
 
 [Training receipt to export](session-selector/HANDOFF.md#training-receipt-to-export-session-export-bind) bound 12 synthetic files to six final masters and rejected all 48 substitutions. The [reserve review](#reserve-eligibility-decision-session-refill) found five unused permits. The [shown-card recovery check](cadence-pack/HANDOFF.md#shown-card-recovery-after-refresh-due-pin-recovery) found that fresh counts and first-card identity require separate evidence. The [Tiny encoder checks](session-mask/HANDOFF.md#tiny-gap-mask-proof-tiny-gap-mask) passed. The [offline diff](#tiny-launcher-comparison-tiny-gap-diff) leaves the training loop unchanged. [Mixed precision and grade extraction](session-selector/COMPARISONS.md#tiny-scheduling-precision-tiny-f8-route) remain separate from any numerical scoring decision.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-65---verify-tiny-query-state-before-training-admission-agent) cost zero GPU minutes.
+The [Tiny restore check](session-selector/HANDOFF.md#tiny-eight-bit-query-and-restore-tiny-f8-seams) matched 68 invented updates across 15 restores. The [next priorities](decisions/DECISIONS-full.md#d-1220-66---check-tiny-endpoints-and-packed-shifts-agent) cost zero GPU minutes.
 
-1. Tiny eight-bit query and restore (TINY-F8-SEAMS) compares restored state with uninterrupted updates.
-2. Tiny endpoint reader (TINY-GAP-RECEIPT) verifies the proposed masks and lineage using invented records.
-3. Tiny gap contrasts (TINY-GAP-REPORT) tests the two-clock report before any scoring.
-4. Tiny control eligibility (TINY-GAP-GROUP) determines whether both controls are protected at admission and dispatch.
+1. Tiny endpoint reader (TINY-GAP-RECEIPT) checks the proposed masks and two-pass records against invented evidence.
+2. Tiny gap contrasts (TINY-GAP-REPORT) tests the two-clock report before scoring.
+3. Tiny control eligibility (TINY-GAP-GROUP) checks both controls at admission and dispatch.
+4. Tiny candidate preflight (TINY-GAP-PREFLIGHT) checks the isolated draft against independent protocol and output pins.
+5. Tiny packed shifts (TINY-F8-SHIFT) tests whether the restored shifts preserve the next invented update.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

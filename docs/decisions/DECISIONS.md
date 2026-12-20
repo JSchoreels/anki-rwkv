@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Check Tiny endpoints and packed shifts (D-1220-66)](DECISIONS-full.md#d-1220-66---check-tiny-endpoints-and-packed-shifts-agent). Add isolated preparation and decoded shift checks. Preserve the running Small comparison and four unused permits.
 - **Agent** - [Verify Tiny query state before training admission (D-1220-65)](DECISIONS-full.md#d-1220-65---verify-tiny-query-state-before-training-admission-agent). Keep Small history running. The proposed Tiny pair needs evidence for state, control eligibility, endpoints and comparisons.
 - **Agent** - [Prepare the two missing Tiny gap comparisons (D-1220-64)](DECISIONS-full.md#d-1220-64---prepare-the-two-missing-tiny-gap-comparisons-agent). Verify the masks, control dependencies, precision route and grade extraction before any new admission.
 - **Agent** - [Separate scoring costs and peak replacement space (D-1220-63)](DECISIONS-full.md#d-1220-63---separate-scoring-costs-and-peak-replacement-space-agent). Keep Tiny gap feasibility and native state ownership first after the arithmetic check. Use published evidence only.

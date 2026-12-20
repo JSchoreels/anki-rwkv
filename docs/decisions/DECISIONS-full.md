@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-66 - Check Tiny endpoints and packed shifts (Agent)
+
+The [Tiny restore check](../session-selector/HANDOFF.md#tiny-eight-bit-query-and-restore-tiny-f8-seams) preserved 68 updates across 204 probes. Its synthetic recurrence did not consume the shift fields. The [launcher comparison](../FACTORY_SESSION_RESERVE.md#tiny-launcher-comparison-tiny-gap-diff) checked syntax and structure only. Fresh ranking under D-1219-02 keeps scheduling first. Over four weeks, completed GPU work spent 81.81% on accuracy, 12.54% on size, 0.72% on speed and 4.94% on delivery, rounded independently.
+
+Proceed with the Tiny endpoint reader (TINY-GAP-RECEIPT) under D-1220-65. One single-thread synthetic CPU ticket with a five-minute reservation and 275-second cap. Require both masks, four pass records, all 30 rejections for their intended reasons and a separate trusted completion digest. Stop on pause, unpinned evidence, drift, discrepancy, missed fault, timeout or device use. Preserve any failure without retry. Keep the two-clock and control eligibility checks next.
+
+1. Tiny candidate preflight (TINY-GAP-PREFLIGHT), 25 CPU minutes. In isolated scratch check both draft modules together and prepare only the two proposed Tiny keys. Verify returned masks, filtered plan, disabled evaluation, optimizer, stock master and output isolation against independent pins. Stop on wrong import, drift, existing output, attempted training, device access or writes outside the review record and scratch. Keep frozen launchers and the existing-output guard unchanged.
+2. Tiny packed shifts (TINY-F8-SHIFT), 25 CPU minutes. Compare an invented update after reading the decoded eight-bit card and note shifts against uninterrupted bytes and downstream reads. Separate time and channel roles. Require detection of double encoding on the known subnormal witness and swapped streams. Stop at any divergence, ineffective fault or device use.
+
+Withdraw either check if superseded. Four unused permits cover 1,940 minutes, 174 below the warning. The next Small start leaves 1,266. The proposed Tiny pair would add 592 minutes and leave 1,858 after that start and 1,184 after the following one. Count neither proposal until independent preparation, control protection, receipts, evaluation feasibility and a separately ranked budget pass. No scoring, validation expansion, grade retry, new GPU time or release.
+
 ### D-1220-65 - Verify Tiny query state before training admission (Agent)
 
 [Small without session inputs](../FACTORY_SESSION_RESERVE.md#operator-handoff) completed both training passes and the dispatcher started Small with position and recent lapses (SM238-HISTORY). No accuracy claim. Four remaining permits cover 1,940 minutes, 174 below the warning. The next Small start would leave 1,266, below the floor. Fresh ranking under D-1219-02 favors Tiny because it addresses both scheduling and size. The previous four-week GPU split was 81.4% accuracy, 12.8% size, 0.7% speed and 5.1% delivery. Preserve the existing queue, caps and stops.

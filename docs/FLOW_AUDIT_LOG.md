@@ -2697,3 +2697,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (4cd11a46 and queue.log) · 6 pushed: ok (both checkouts and shared scan, 401,406 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (GPU and training-source released)
 - Verified both passes, source, seven masked columns, order, continuation, checkpoint and optimizer pins. No evaluation or speed claim.
+
+## 2026-12-20 07:23 Brussels — Record Small control and Tiny mask evidence and advance scoring controls (002957-factory-history-tiny)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, preceding scan 401,406 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Small control and Tiny mask publication (ffd53f9c) verified.
+
+## 2026-12-20 07:32 Brussels — Tiny eight-bit query and restore (002958-tinyf8seams)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (2.5 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,422 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified source pins and receipt 51b0e4fa. Three invented streams, 68 writes, 204 queries, 15 restores and 90 rejected changes.

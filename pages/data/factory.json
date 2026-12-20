@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T07:34:20+01:00",
- "updated": "2026-12-20 07:34",
- "material": "073fc1aa8ed62bb5",
+ "generated_at": "2026-12-20T07:38:22+01:00",
+ "updated": "2026-12-20 07:38",
+ "material": "18293f62c5a60728",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -3041,6 +3041,48 @@
     "assigned_at": "2026-12-19T22:06:26+00:00",
     "ended_at": "2026-12-19T22:11:42+00:00",
     "milestone": "SESSION-RANK-STREAM"
+   },
+   {
+    "id": "TINY-GAP-PREFLIGHT",
+    "title": "Tiny candidate preflight",
+    "lane": "CPU",
+    "needs": [
+     "TINY-GAP-PLAN",
+     "TINY-GAP-DIFF"
+    ],
+    "priority": 175,
+    "effective": 175,
+    "level": 6,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether the isolated draft prepares both Tiny masks with the same filtered protocol, stock weights, optimizer and separate output roots. Stop before training.",
+    "ref": "TINY-GAP-PREFLIGHT",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "TINY-GAP-PREFLIGHT"
+   },
+   {
+    "id": "TINY-F8-SHIFT",
+    "title": "Tiny packed shifts",
+    "lane": "CPU",
+    "needs": [
+     "TINY-F8-ROUTE",
+     "TINY-F8-SEAMS"
+    ],
+    "priority": 176,
+    "effective": 176,
+    "level": 6,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare decoded eight-bit shifts through an invented next update after restore. Detect a second encoding and swapped streams. No inference.",
+    "ref": "TINY-F8-SHIFT",
+    "wait_for": "lane",
+    "path_minutes": 25,
+    "milestone": "TINY-F8-SHIFT"
    },
    {
     "id": "SESSION-REPORT",
@@ -10135,7 +10177,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T06:28:33+00:00",
-    "ended_at": "2026-12-20T06:34:06+00:00"
+    "ended_at": "2026-12-20T06:34:06+00:00",
+    "outcome": "The CPU codec preserved all 68 invented updates across 204 probes and 15 restores. Shift fields still need a downstream check."
    },
    {
     "id": "SESSION-GRADE",
@@ -10524,6 +10567,70 @@
     "assigned_at": "2026-12-19T22:06:26+00:00",
     "ended_at": "2026-12-19T22:11:42+00:00",
     "outcome": "Both synthetic clocks matched exhaustive ranking. Counted 1,073,741,824 boundary pairs in a separate case and rejected 21 faults."
+   },
+   {
+    "id": "TINY-GAP-PREFLIGHT",
+    "title": "Tiny candidate preflight",
+    "action": "Determine whether the isolated draft prepares both Tiny masks with the same filtered protocol, stock weights, optimizer and separate output roots. Stop before training.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-GAP-PREFLIGHT"
+    ],
+    "state": "waiting",
+    "priority": 175,
+    "effective": 175,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TINY-GAP-PLAN",
+     "TINY-GAP-DIFF"
+    ],
+    "level": 6,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-GAP-PREFLIGHT",
+    "deliverables": [
+     "TINY-GAP-PREFLIGHT"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "TINY-F8-SHIFT",
+    "title": "Tiny packed shifts",
+    "action": "Compare decoded eight-bit shifts through an invented next update after restore. Detect a second encoding and swapped streams. No inference.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-F8-SHIFT"
+    ],
+    "state": "waiting",
+    "priority": 176,
+    "effective": 176,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "TINY-F8-ROUTE",
+     "TINY-F8-SEAMS"
+    ],
+    "level": 6,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-F8-SHIFT",
+    "deliverables": [
+     "TINY-F8-SHIFT"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-REPORT",
@@ -14449,7 +14556,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15301,7 +15408,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:11",
+   "elapsed": "0:15",
    "progress": null,
    "eta": "~18:36"
   }
@@ -20755,6 +20862,23 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "TINY-F8-SEAMS",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T07:32:30+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny eight-bit query and restore (TINY-F8-SEAMS)",
+   "eval": "Three synthetic streams",
+   "takeaway": "All 68 invented updates matched across 204 queries and 15 restores. The CPU check rejected 90 faults.",
+   "detail": {
+    "verdict": "Shift fields were stored separately. Native resume and trained outputs remain unverified.",
+    "notes": [
+     "The CPU codec used a synthetic update. The next check feeds decoded shifts into that update."
     ]
    }
   },
