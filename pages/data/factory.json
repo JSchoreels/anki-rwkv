@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T03:37:33+01:00",
- "updated": "2026-12-20 03:37",
- "material": "3c41837712724a21",
+ "generated_at": "2026-12-20T03:42:12+01:00",
+ "updated": "2026-12-20 03:42",
+ "material": "0d2531bca3a57cf9",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2101,13 +2101,14 @@
     "effective": 110,
     "level": 4,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide whether shared storage can keep sparse savings under simulated interruptions. Interrupt writes, manifest publication, root changes and reclamation for sparse, dense and alternating updates. Require exact old or new recovery, repeatable cleanup and no unreachable records. Count journal and root bytes against equally protected full copies. Park on partial recovery, missed fault, source drift or lost sparse savings. No filesystem durability claim or native edits.",
     "ref": "T24-COMMIT",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T02:35:01+00:00",
+    "ended_at": "2026-12-20T02:40:02+00:00",
     "milestone": "T24-COMMIT"
    },
    {
@@ -2368,6 +2369,28 @@
     "assigned_at": "2026-12-17T15:03:15+00:00",
     "ended_at": "2026-12-17T15:04:42+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "T24-LOOKUP",
+    "title": "Read only requested Tiny cards and notes",
+    "lane": "CPU",
+    "needs": [
+     "T24-COMMIT",
+     "T24-SHARED",
+     "T24-RETENTION"
+    ],
+    "priority": 114,
+    "effective": 114,
+    "level": 5,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Decide if an owner index bound to the committed root preserves sparse storage savings while reducing read volume. Compare single, sibling, scattered and full requests to complete recovery on synthetic sparse, dense and alternating windows. Check missing, reused and duplicate keys, generations, reads, index costs and faults. Park on mismatch, ineffective injection, lost sparse savings, source drift or native dependency. No timing or persistence claim.",
+    "ref": "T24-LOOKUP",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "T24-LOOKUP"
    },
    {
     "id": "SESSION-AUC-SCALE",
@@ -4059,13 +4082,13 @@
     "effective": 111,
     "level": 11,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Decide whether the batched builder preserves all 98 fields across six masks at the encoder. Compare independent scalar references for invented mixed metadata, both clocks, changed batch width, probe order, rollover, reset and suffixes. Preserve true updates and frozen prefixes. Reject clock, field, identity and mask swaps. Stop on mismatch, ineffective fault, equivalent evidence, source drift or weight or real input dependency. No scoring.",
     "ref": "SESSION-ENCODER",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T02:40:02+00:00",
     "milestone": "SESSION-ENCODER"
    },
    {
@@ -7749,10 +7772,10 @@
     "members": [
      "T24-COMMIT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 110,
     "effective": 110,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "T24-SHARED",
      "T24-RETENTION"
@@ -7764,8 +7787,10 @@
     "deliverables": [
      "T24-COMMIT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T02:35:01+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T02:35:01+00:00",
+    "ended_at": "2026-12-20T02:40:02+00:00",
+    "outcome": "All 7,796 simulated interruptions recovered the expected window. At eight points shared records reduced retained bytes by 74.90% for sparse and 30.50% for alternating changes. Dense updates added 4.55%. Keep full copies for dense updates."
    },
    {
     "id": "SESSION-RECEIPT-BRIDGE",
@@ -8187,6 +8212,39 @@
     "assigned_at": "2026-12-19T20:05:52+00:00",
     "ended_at": "2026-12-19T20:10:47+00:00",
     "outcome": "All 6,750 injected faults detected. Verified 1,800 field digests in 450 synthetic cases. No kernel or speed verdict."
+   },
+   {
+    "id": "T24-LOOKUP",
+    "title": "Read only requested Tiny cards and notes",
+    "action": "Decide if an owner index bound to the committed root preserves sparse storage savings while reducing read volume. Compare single, sibling, scattered and full requests to complete recovery on synthetic sparse, dense and alternating windows. Check missing, reused and duplicate keys, generations, reads, index costs and faults. Park on mismatch, ineffective injection, lost sparse savings, source drift or native dependency. No timing or persistence claim.",
+    "goal": "Size reduction",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Recall-weighted Tiny (SM217)"
+    ],
+    "members": [
+     "T24-LOOKUP"
+    ],
+    "state": "waiting",
+    "priority": 114,
+    "effective": 114,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "T24-COMMIT",
+     "T24-SHARED",
+     "T24-RETENTION"
+    ],
+    "level": 5,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "T24-LOOKUP",
+    "deliverables": [
+     "T24-LOOKUP"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-AUC-SCALE",
@@ -10702,11 +10760,10 @@
     "members": [
      "SESSION-ENCODER"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 111,
     "effective": 111,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-CLOCK",
      "SESSION-PREFIX",
@@ -10721,7 +10778,8 @@
     "deliverables": [
      "SESSION-ENCODER"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T02:40:02+00:00"
    },
    {
     "id": "DUE-ROSTER",
@@ -11742,7 +11800,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "7:40",
+   "elapsed": "7:44",
    "progress": null,
    "eta": "~07:11"
   }
