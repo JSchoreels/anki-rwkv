@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:38:12+01:00",
- "updated": "2026-12-20 01:38",
- "material": "ad275b04dcc6180f",
+ "generated_at": "2026-12-20T01:43:13+01:00",
+ "updated": "2026-12-20 01:43",
+ "material": "d76c0c23e2c42918",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3673,13 +3673,13 @@
     "effective": 99,
     "level": 10,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Connect the synthetic Parquet reader, exact integer joins and batch encoder. Compare all 68 identity and day features with literal mappings including repeated missing cards and IDs above 2^53. Preserve shared keys and flags. Stop on ambiguous lineage, collisions, changed features or production dependencies. No real data or scoring.",
     "ref": "SESSION-META-PIPE",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T00:41:02+00:00",
     "milestone": "SESSION-META-PIPE"
    },
    {
@@ -3930,14 +3930,37 @@
     "effective": 98,
     "level": 13,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Stream all ten invented fields for four distinct heads in canonical order under the 128 MiB paired storage limit. Compare with full small digests. Reject swapped heads, missing or repeated blocks, seam faults and oversized backing storage. Stop on missed faults, equivalent evidence, overrun or device dependence. No actual kernels or timing.",
     "ref": "W03-STREAM",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T00:35:42+00:00",
+    "ended_at": "2026-12-20T00:41:02+00:00",
     "milestone": "W03-STREAM"
+   },
+   {
+    "id": "W03-INDEX",
+    "title": "Check Tiny recurrence indexing before compilation",
+    "lane": "CPU",
+    "needs": [
+     "W03-ROUTE",
+     "W03-START",
+     "W05-LAYOUT"
+    ],
+    "priority": 102,
+    "effective": 102,
+    "level": 13,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Inspect pinned source rewrites for 16-channel heads without compiling. Compare generic and exact four-row indices to an independent CPU reference at 31, 32, 33 and 65,516 steps. Check state and checkpoint writes, partial tiles and separate 16-lane reductions. Reject deliberate stride, shuffle and tail faults. Stop on ambiguity, collision, missed faults, source drift or device dependence.",
+    "ref": "W03-INDEX",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "W03-INDEX"
    },
    {
     "id": "DUE-SMALL",
@@ -9333,10 +9356,10 @@
     "members": [
      "W03-STREAM"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 98,
     "effective": 98,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "W05-LAYOUT",
      "W03-HARNESS",
@@ -9349,8 +9372,43 @@
     "deliverables": [
      "W03-STREAM"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T00:35:42+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T00:35:42+00:00",
+    "ended_at": "2026-12-20T00:41:02+00:00",
+    "outcome": "All 30 synthetic cases matched in 369 blocks. Peak paired capture storage was 9,445,376 bytes under a 128 MiB limit. Rejected 24 faults. No device or speed claim."
+   },
+   {
+    "id": "W03-INDEX",
+    "title": "Check Tiny recurrence indexing before compilation",
+    "action": "Inspect pinned source rewrites for 16-channel heads without compiling. Compare generic and exact four-row indices to an independent CPU reference at 31, 32, 33 and 65,516 steps. Check state and checkpoint writes, partial tiles and separate 16-lane reductions. Reject deliberate stride, shuffle and tail faults. Stop on ambiguity, collision, missed faults, source drift or device dependence.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W03-INDEX"
+    ],
+    "state": "waiting",
+    "priority": 102,
+    "effective": 102,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W03-ROUTE",
+     "W03-START",
+     "W05-LAYOUT"
+    ],
+    "level": 9,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W03-INDEX",
+    "deliverables": [
+     "W03-INDEX"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-META-EXACT",
@@ -9545,11 +9603,10 @@
     "members": [
      "SESSION-META-PIPE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 99,
     "effective": 99,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-META-EXACT",
      "SESSION-META-ADMIT",
@@ -9562,7 +9619,8 @@
     "deliverables": [
      "SESSION-META-PIPE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T00:41:02+00:00"
    },
    {
     "id": "DUE-SIBLINGS",
@@ -10539,7 +10597,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "5:40",
+   "elapsed": "5:45",
    "progress": null,
    "eta": "~07:11"
   }
