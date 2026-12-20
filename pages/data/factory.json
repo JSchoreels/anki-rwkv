@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T05:25:30+01:00",
- "updated": "2026-12-20 05:25",
- "material": "56fa837e1c5f4545",
+ "generated_at": "2026-12-20T05:29:04+01:00",
+ "updated": "2026-12-20 05:29",
+ "material": "e69f8f160c5dac07",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3861,13 +3861,13 @@
     "effective": 135,
     "level": 9,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine which original review identities survive feature filtering and the five temporal test folds. Compare an invented mapping with independent fold boundaries. Stop on lost identity or ambiguous configuration. No real data or cache writes.",
     "ref": "SESSION-EQUALIZE",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T04:26:33+00:00",
     "milestone": "SESSION-EQUALIZE"
    },
    {
@@ -4312,6 +4312,28 @@
     "assigned_at": "2026-12-20T01:46:12+00:00",
     "ended_at": "2026-12-20T01:51:58+00:00",
     "milestone": "SESSION-GAP-CLOCK"
+   },
+   {
+    "id": "SESSION-LANE-ISOLATION",
+    "title": "Scoring lane isolation",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-REQUEST",
+     "SESSION-CODEC",
+     "SESSION-REVISION"
+    ],
+    "priority": 138,
+    "effective": 138,
+    "level": 11,
+    "minutes": 35,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Review the shared codec, slot ownership, diagnostics and cleanup across formats. Specify minimum isolation and withhold unproven parallel paths. Historical source only.",
+    "ref": "SESSION-LANE-ISOLATION",
+    "wait_for": "lane",
+    "path_minutes": 35,
+    "milestone": "SESSION-LANE-ISOLATION"
    },
    {
     "id": "SESSION-ENCODER",
@@ -4766,6 +4788,28 @@
     "milestone": "SESSION-RETAIN"
    },
    {
+    "id": "SESSION-RESET-LOSS",
+    "title": "Session resets and scheduling loss",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-JOIN",
+     "SESSION-BOUNDARY-RISK",
+     "SESSION-PREFIX"
+    ],
+    "priority": 137,
+    "effective": 137,
+    "level": 13,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine how to attribute paired scheduling losses to session resets with timing identities, original denominators and separate missing clocks. Compare both arms at both clocks on invented rows. No timing input to prediction.",
+    "ref": "SESSION-RESET-LOSS",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-RESET-LOSS"
+   },
+   {
     "id": "SESSION-NATIVE-MASK",
     "title": "Native session mask compatibility",
     "lane": "CPU",
@@ -4934,13 +4978,14 @@
     "effective": 134,
     "level": 14,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Specify a Tiny scheduling interface and unsupported paths from the historical Small runner. Trace checkpoint roles, clocks, masks and cohort assumptions. Source only. No scoring or cohort transfer.",
     "ref": "SESSION-TINY-PORT",
     "path_minutes": 30,
     "assigned_at": "2026-12-20T04:25:19+00:00",
+    "ended_at": "2026-12-20T04:26:33+00:00",
     "milestone": "SESSION-TINY-PORT"
    },
    {
@@ -10377,7 +10422,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T04:18:51+00:00",
-    "ended_at": "2026-12-20T04:25:19+00:00"
+    "ended_at": "2026-12-20T04:25:19+00:00",
+    "outcome": "Stopped before comparison. Mixed indentation prevented expression compilation. No numerical result or retry."
    },
    {
     "id": "SESSION-META-PREFIX",
@@ -11108,11 +11154,10 @@
     "members": [
      "SESSION-EQUALIZE"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 135,
     "effective": 135,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-SELECTOR",
      "SESSION-ONE-SOURCE"
@@ -11124,7 +11169,8 @@
     "deliverables": [
      "SESSION-EQUALIZE"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T04:26:33+00:00"
    },
    {
     "id": "DUE-PULLS",
@@ -11676,6 +11722,41 @@
     "outcome": "All 24 estimates matched on synthetic inputs. Changing review membership reversed the apparent clock effect in both invented examples. All 20 faults were rejected. No model verdict."
    },
    {
+    "id": "SESSION-LANE-ISOLATION",
+    "title": "Scoring lane isolation",
+    "action": "Review the shared codec, slot ownership, diagnostics and cleanup across formats. Specify minimum isolation and withhold unproven parallel paths. Historical source only.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-LANE-ISOLATION"
+    ],
+    "state": "waiting",
+    "priority": 138,
+    "effective": 138,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-REQUEST",
+     "SESSION-CODEC",
+     "SESSION-REVISION"
+    ],
+    "level": 11,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-LANE-ISOLATION",
+    "deliverables": [
+     "SESSION-LANE-ISOLATION"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-ENCODER",
     "title": "Check complete batched scheduling inputs",
     "action": "Decide whether the batched builder preserves all 98 fields across six masks at the encoder. Compare independent scalar references for invented mixed metadata, both clocks, changed batch width, probe order, rollover, reset and suffixes. Preserve true updates and frozen prefixes. Reject clock, field, identity and mask swaps. Stop on mismatch, ineffective fault, equivalent evidence, source drift or weight or real input dependency. No scoring.",
@@ -12058,6 +12139,41 @@
     "outcome": "All 32 synthetic cases matched. Reported 16 fractions and withheld 16 where the full gain was missing, nonpositive or uncertain. Rejected eight swaps."
    },
    {
+    "id": "SESSION-RESET-LOSS",
+    "title": "Session resets and scheduling loss",
+    "action": "Determine how to attribute paired scheduling losses to session resets with timing identities, original denominators and separate missing clocks. Compare both arms at both clocks on invented rows. No timing input to prediction.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-RESET-LOSS"
+    ],
+    "state": "waiting",
+    "priority": 137,
+    "effective": 137,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-JOIN",
+     "SESSION-BOUNDARY-RISK",
+     "SESSION-PREFIX"
+    ],
+    "level": 13,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-RESET-LOSS",
+    "deliverables": [
+     "SESSION-RESET-LOSS"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-NATIVE-MASK",
     "title": "Native session mask compatibility",
     "action": "Trace all six masks from initialization and training through export and build 126 scalar, batch and warm-up paths. Cite the first missing guarantee and minimum prerequisite for future native testing. Stop on inaccessible or conflicting source, equivalent evidence, timeout or need for weights, data, execution or app changes. Source review only.",
@@ -12107,10 +12223,10 @@
     "members": [
      "SESSION-TINY-PORT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 134,
     "effective": 134,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-ADMISSION",
      "SESSION-CODEC"
@@ -12122,8 +12238,10 @@
     "deliverables": [
      "SESSION-TINY-PORT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T04:25:19+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:25:19+00:00",
+    "ended_at": "2026-12-20T04:26:33+00:00",
+    "outcome": "Tiny needs two full-width masked architectures, verified clock paths and its own paired evidence. The Small runner cannot be used unchanged."
    },
    {
     "id": "SESSION-DISAGREE",
@@ -12246,9 +12364,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -13098,7 +13216,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "9:28",
+   "elapsed": "9:31",
    "progress": null,
    "eta": "~07:11"
   }
@@ -18482,6 +18600,40 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-TINY-PORT",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:26:34+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny scheduling adapter feasibility (SESSION-TINY-PORT)",
+   "eval": "Source review of the Small paired runner",
+   "takeaway": "The prior Small route disables session inputs. Both Tiny arms need all 98 inputs with their own masks.",
+   "detail": {
+    "verdict": "Require Tiny checkpoint roles, state formats, clock and paired roster checks. No Small cohort transfer.",
+    "notes": [
+     "The six-bit state assertion and reference losses belong to Small."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-GRADE-CAPTURE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:23:00+01:00",
+   "gpu_minutes": 0,
+   "name": "Common-source grade capture (SESSION-GRADE-CAPTURE)",
+   "eval": "Synthetic CPU preparation, no numerical coverage",
+   "takeaway": "Stopped before comparison. Extracted loss expressions had inconsistent indentation.",
+   "detail": {
+    "verdict": "No numerical result or retry. Preserve the stop and compile future independent extractions before dispatch.",
+    "notes": [
+     "All source pins matched. CPU claim released. No scoring or grade verdict."
+    ]
+   }
+  },
   {
    "id": "SESSION-REVISION",
    "track": "accuracy",

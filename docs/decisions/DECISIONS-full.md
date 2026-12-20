@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-49 - Separate benchmark identity and scheduling evidence (Agent)
+
+[Common-source grade capture](../session-selector/HANDOFF.md#common-source-grade-capture-session-grade-capture) stopped during source compilation. There is no numerical verdict. Preserve both grade failures without retries. The [Tiny scheduling review](../session-selector/COMPARISONS.md#tiny-scheduling-adapter-feasibility-session-tiny-port) identified Small-specific architecture, roster and reference assumptions. All four real comparisons remain on hold. Check generated syntax before any independent extraction runs.
+
+Fresh ranking under D-1219-02 keeps benchmark membership reconstruction (SESSION-EQUALIZE) and masked projection through training (SESSION-MASK-INVARIANT) first. Two independent preparations follow.
+
+1. Session resets and scheduling loss (SESSION-RESET-LOSS). Separate the contributions of session resets and intervening events to the equal-history live and boundary loss difference. Use invented timing records with verified identities. Reconcile original denominators, both arms and both clocks. Reject switched timing identities, report missing strata, overlaps and unknown clocks separately. Use the realized gap only for descriptive grouping. Allow 60 CPU minutes including one single-threaded check capped at 275 seconds.
+2. Scoring lane isolation (SESSION-LANE-ISOLATION). Review shared state, per-model slots, diagnostics and cleanup for low-rank and integer formats at 7b7a86c7. Record minimum isolation and withhold unproven parallel combinations. Allow 35 minutes of source review without model access.
+
+Stop on ambiguous source, lost identity, missed controls, equivalent evidence, timeout or need for real inputs. No GPU minutes, scoring, training changes or release. Preserve the 2,614-minute reserve. Reassess upon the next CPU assignment and before another 674-minute GPU assignment reduces unstarted coverage below 2,114 minutes.
+
 ### D-1220-48 - Trace benchmark membership and masked training columns (Agent)
 
 [Clearing disabled integer codes](../session-selector/HANDOFF.md#mask-safe-compressed-projection-session-w8-mask) preserved active coefficients in the synthetic test. [Mixing source revisions](../session-selector/COMPARISONS.md#training-and-scoring-revision-compatibility-session-revision) could silently change state precision. Keep all four real comparisons on hold. The fresh ranking under D-1219-02 preserves common-source grade capture and Tiny scheduling adapter feasibility, then adds two independent tasks.

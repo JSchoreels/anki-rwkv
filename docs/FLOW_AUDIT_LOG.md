@@ -2452,3 +2452,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: VIOLATION (d5c58b9e omitted the ticket and explicit log and output paths, added to the [track handoff](session-selector/HANDOFF.md#mask-safe-compressed-projection-session-w8-mask)) · 6 pushed: ok (main matches origin/main, 401,262 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified wrapper, two script pins and historical writer. Six synthetic arms, 30 rows, 12 pre-mask scale changes and six active row changes. Native parity untested.
+
+## 2026-12-20 05:17 Brussels — Publish mask evidence and revision review (002922-factory-mask-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,262 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Mask and source evidence (423504f3) verified.
+
+## 2026-12-20 05:22 Brussels — Common-source grade capture (002923-sessiongradecapture)
+- verdict: clean flow, failed test
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (3 seconds of five minutes) · 4 exit: ok (1, explained and stopped)
+- 5 handoff: ok (423504f3, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,270 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Wrapper, checker and both source digests matched. Mixed indentation stopped compilation before any comparison. STOP retained without a pass receipt. No retry.

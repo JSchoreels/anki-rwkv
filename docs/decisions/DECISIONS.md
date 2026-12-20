@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Separate benchmark identity and scheduling evidence (D-1220-49)](DECISIONS-full.md#d-1220-49---separate-benchmark-identity-and-scheduling-evidence-agent). Preserve the grade stop. Follow the benchmark and masking work with reset attribution and a source review of scoring isolation.
 - **Agent** - [Trace benchmark membership and masked training columns (D-1220-48)](DECISIONS-full.md#d-1220-48---trace-benchmark-membership-and-masked-training-columns-agent). Keep the existing grade and Tiny preparation first. No real scoring or training change.
 - **Agent** - [Preserve session masks and isolate source dependencies (D-1220-47)](DECISIONS-full.md#d-1220-47---preserve-session-masks-and-isolate-source-dependencies-agent). Check compressed projection on invented matrices first. Keep real comparisons on hold.
 - **Agent** - [Verify scoring requests and evidence requirements (D-1220-46)](DECISIONS-full.md#d-1220-46---verify-scoring-requests-and-evidence-requirements-agent). Test a strict request validator on invented inputs. Preserve scoring holds.
