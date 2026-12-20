@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T03:06:41+01:00",
- "updated": "2026-12-20 03:06",
- "material": "6bd2ec628541b2c4",
+ "generated_at": "2026-12-20T03:12:08+01:00",
+ "updated": "2026-12-20 03:12",
+ "material": "29242f822b83ee91",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1778,13 +1778,13 @@
     "effective": 106,
     "level": 3,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare direct manifests over immutable records with full copies and published forward-chain costs. Verify 532 restores at four and eight retained points, no prior manifest dependencies or unreachable records, and rejection of missing, damaged or exchanged live records. Stop on mismatch, ineffective injection, missed fault or equivalent evidence. Keep the failed reverse check closed. No native edits or timing.",
     "ref": "T24-SHARED",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T02:10:03+00:00",
     "milestone": "T24-SHARED"
    },
    {
@@ -4142,13 +4142,14 @@
     "effective": 105,
     "level": 12,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Distinguish timing changes from review membership in synthetic primary Small and Tiny pairs under both format policies. Compare full live, matched live and matched boundary loss, raw AUC and calibration using common history draws. Check unequal histories, reversal, ties and single-class exclusions against exhaustive arithmetic. Count undefined draws and withhold unsupported intervals. Stop on changed keys or masks, clock swaps, denominator drift, missed faults, source drift, equivalent evidence or real inputs. No model verdict or scoring admission.",
     "ref": "SESSION-BOUNDARY-RISK",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T02:03:08+00:00",
+    "ended_at": "2026-12-20T02:10:03+00:00",
     "milestone": "SESSION-BOUNDARY-RISK"
    },
    {
@@ -7106,11 +7107,10 @@
     "members": [
      "T24-SHARED"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 106,
     "effective": 106,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "T24-RETENTION",
      "T24-RESIDENT"
@@ -7122,7 +7122,8 @@
     "deliverables": [
      "T24-SHARED"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T02:10:03+00:00"
    },
    {
     "id": "SESSION-PAIR-PINS",
@@ -10553,10 +10554,10 @@
     "members": [
      "SESSION-BOUNDARY-RISK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 105,
     "effective": 105,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-SCORE-REPORT",
      "SESSION-REPORT-STREAM",
@@ -10570,8 +10571,9 @@
     "deliverables": [
      "SESSION-BOUNDARY-RISK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T02:03:08+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T02:03:08+00:00",
+    "ended_at": "2026-12-20T02:10:03+00:00"
    }
   ],
   "reserve": {
@@ -10586,9 +10588,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -11438,7 +11440,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "7:09",
+   "elapsed": "7:14",
    "progress": null,
    "eta": "~07:11"
   }
