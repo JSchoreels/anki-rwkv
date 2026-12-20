@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T07:54:02+01:00",
- "updated": "2026-12-20 07:54",
- "material": "7c2829ff4d145866",
+ "generated_at": "2026-12-20T07:56:29+01:00",
+ "updated": "2026-12-20 07:56",
+ "material": "b41e0a84d380055e",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -3101,13 +3101,13 @@
     "effective": 177,
     "level": 6,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine whether a scratch guard can withhold both proposals through reservation and ticket entry when a control changes. Leave all production paths untouched.",
     "ref": "TINY-GAP-GUARD",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T06:56:20+00:00",
     "milestone": "TINY-GAP-GUARD"
    },
    {
@@ -3122,13 +3122,14 @@
     "effective": 176,
     "level": 6,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare decoded eight-bit shifts through an invented next update after restore. Detect a second encoding and swapped streams. No inference.",
     "ref": "TINY-F8-SHIFT",
     "path_minutes": 25,
     "assigned_at": "2026-12-20T06:52:03+00:00",
+    "ended_at": "2026-12-20T06:56:20+00:00",
     "milestone": "TINY-F8-SHIFT"
    },
    {
@@ -10745,11 +10746,10 @@
     "members": [
      "TINY-GAP-GUARD"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 177,
     "effective": 177,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "TINY-GAP-GROUP",
      "TINY-GAP-RECEIPT"
@@ -10761,7 +10761,8 @@
     "deliverables": [
      "TINY-GAP-GUARD"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T06:56:20+00:00"
    },
    {
     "id": "TINY-F8-SHIFT",
@@ -10777,10 +10778,10 @@
     "members": [
      "TINY-F8-SHIFT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 176,
     "effective": 176,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TINY-F8-ROUTE",
      "TINY-F8-SEAMS"
@@ -10792,8 +10793,9 @@
     "deliverables": [
      "TINY-F8-SHIFT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T06:52:03+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T06:52:03+00:00",
+    "ended_at": "2026-12-20T06:56:20+00:00"
    },
    {
     "id": "TINY-F8-ADAPTER",
@@ -14786,7 +14788,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 4,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15638,7 +15640,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:31",
+   "elapsed": "0:33",
    "progress": null,
    "eta": "~18:36"
   }
