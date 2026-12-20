@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T19:25:28+01:00",
+ "generated_at": "2026-12-20T19:25:39+01:00",
  "updated": "2026-12-20 19:25",
- "material": "646f48ca4525fd3a",
+ "material": "34f0d4b08bdd6f1f",
  "summary": "running 003002",
  "graph": {
   "version": 1,
@@ -9227,7 +9227,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T18:19:50+00:00",
-    "ended_at": "2026-12-20T18:23:39+00:00"
+    "ended_at": "2026-12-20T18:23:39+00:00",
+    "outcome": "All 16 injected faults were rejected. Swapping strict eligibility between two failed reviews preserved counts. Totals alone cannot identify slice membership."
    },
    {
     "id": "SM240-LOSS",
@@ -17097,7 +17098,7 @@
    "track": "accuracy",
    "ticket": "003002-sm238",
    "started": "18:55",
-   "elapsed": "0:29",
+   "elapsed": "0:30",
    "progress": null,
    "eta": "~06:09"
   }
@@ -21419,7 +21420,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Tiny lapse memory (SM240)",
-   "why": "After the session studies, compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Use earlier answers only on matched filtered public inputs. Synthetic receipt and arm checks passed. Prepare independent event, schema and loss checks on invented inputs. Run one 65-minute screen with a 120-minute hard limit. Verify real checkpoint hashes and arm assignments before interpreting results. Tiny only.",
+   "why": "After the session studies, compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Use earlier answers only on matched filtered public inputs. Synthetic receipt and arm checks passed. The synthetic event check passed with a limit on verifying slice membership. Check state structure and loss arithmetic on invented inputs. Run one 65-minute screen with a 120-minute hard limit. Verify real checkpoint hashes and arm assignments before interpreting results. Tiny only.",
    "since": "12-20T11:53"
   },
   {
@@ -23118,6 +23119,23 @@
     "verdict": "Require a separate check for both controls at admission and dispatch.",
     "notes": [
      "No permits were created."
+    ]
+   }
+  },
+  {
+   "id": "SM240-COVERAGE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T19:22:31+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny lapse outcome and slice coverage (SM240-COVERAGE)",
+   "eval": "One invented history of 16,384 reviews, 18 repeats, eight primary events and five slices",
+   "takeaway": "All 16 injected faults were rejected. Moving timing eligibility between two failed reviews left totals unchanged.",
+   "detail": {
+    "verdict": "Counts alone cannot establish which reviews met the timing criteria. Keep these slices descriptive.",
+    "notes": [
+     "The ordered repeat and grade digest also stayed the same. No real histories or predictions were used."
     ]
    }
   },

@@ -123,3 +123,44 @@ Reserve five minutes, one CPU thread, 275-second worker limit. Verify
 the terminal ticket, release, adjacent `queue.log` and `passed.json`
 or STOP. Preserve discrepancies and stop without retry. No real source
 records, weights, scoring, packet edits or GPU use.
+
+## Synthetic coverage result
+
+Tiny lapse outcome coverage (003011-sm240coverage) finished at 19:22
+Brussels on December 20 with exit 0 in 0.9 seconds. Receipt SHA256
+`d6719a290c41a1b314b2257f8cbfdf7856fcbecb1a1738ae1a2e133dff91779f`.
+All five slices matched the expected membership. The checker rejected
+all 16 injected faults. Moving strict eligibility from failed review index
+1003 to failed review index 1004 preserved all counts and the outcome
+digest. The digest covers repeat positions and grades. It cannot certify
+which reviews met the timing criteria. Keep these slices descriptive.
+No real reviews were read. Do not repeat this test.
+
+## Tiny lapse checkpoint structure (SM240-SCHEMA)
+
+Use the [independent state check](../../scripts/check_sm240_schema.py) once
+under the same CPU procedure. The archived Tiny inventory retained a
+fingerprint, so build a single storage-free 105-input template from pinned
+source `5bacb65424d4a5b2c7995c5e2138ad1836fb797c`. Do not repeat the prior
+six-arm inventory. Reverse only the seven-column expansion in the shape
+metadata. Require the original Tiny inventory fingerprint
+`c10cd94cbbc642b6526e598c303e771e90e1a879788478cfbd78784c54c7f634`.
+Use invented FP32 arrays for all four arms. Require 210 tensors, 186,721
+elements per arm, correct projection support and rejection of nine faults.
+Include a control exchanging equal-shaped tensors to distinguish structural
+checks from content authentication. Keep the independent file hash gate.
+No real checkpoints, data, GPU access, inference or changes to training.
+
+Use the separate wrapper `artifacts/factory-page/codex/sm240-schema/fixtures.py`
+and check the following SHA256 pins. Source digests use LF endings.
+
+| File | SHA256 |
+| --- | --- |
+| fixtures.py | `88e0092546fff28dbe614c70d06c9210934495b76228ea7650100b5db0f2f97c` |
+| check_sm240_schema.py | `cac64febe5caea6de945934f2ae36565c61cfba5183e8e79514e4cc844dd3269` |
+| check_sm240_identity.py | `7a07f5161a61f8cf0f63cea73fa392944384fade264c74146a32b0573dfd6172` |
+| check_session_export_schema.py | `5be050cb368a5546e5a01bff1b2bf9e8777ba3902abef6cd36724180aa0e3d32` |
+
+Reserve five minutes, one CPU thread and a 275-second worker limit. Verify
+the adjacent `queue.log`, `passed.json` or STOP, terminal exit and release.
+Preserve discrepancies and stop without retry.

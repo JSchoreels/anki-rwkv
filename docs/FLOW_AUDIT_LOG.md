@@ -3062,3 +3062,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (429665e6, preceding scan 401,587 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
 - Administrative Git and ledger claims released without a worker command.
+
+## 2026-12-20 19:19 Brussels — Tiny outcome coverage records (003010-factory-lapse-source)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (5d92964d, preceding scan 401,587 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative Git and ledger claims released without a worker command.
+
+## 2026-12-20 19:22 Brussels — Tiny lapse outcome coverage (003011-sm240coverage)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (0.9 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (5d92964d, 401,595 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
+- Single detached CPU ticket released its claim. Pins and receipt matched. All 16 injected faults were rejected. The equal-count substitution control confirmed a limit on verifying timing membership.
