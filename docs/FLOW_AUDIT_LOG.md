@@ -1948,3 +1948,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok (3e8e1722, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,002 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
 - Verified receipt, source pins and six CPU inventory cases. No timing or peak device memory claim.
+
+## 2026-12-20 01:31 Brussels — Publish Tiny layout and rolling snapshot plan (002850-factory-layout-proof)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, 401,002 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Tiny layout and rolling snapshot plan (be8b7da3) verified.
+
+## 2026-12-20 01:34 Brussels — Tiny snapshot retention (002851-t24retention)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.1 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: ok (be8b7da3, ticket in queue.log) · 6 pushed: ok (main matches origin/main, 401,009 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (cpu-heavy released without timing overlap)
+- Verified receipt, runner and two input pins. All 1,746 recoveries matched and 468 injected faults were rejected.

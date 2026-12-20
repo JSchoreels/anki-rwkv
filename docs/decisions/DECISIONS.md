@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Keep the newest Tiny recovery point complete (D-1220-13)](DECISIONS-full.md#d-1220-13---keep-the-newest-tiny-recovery-point-complete-agent). Compare reverse patches against full and forward snapshots on invented histories.
 - **Agent** - [Compare four Tiny heads within the capture limit (D-1220-12)](DECISIONS-full.md#d-1220-12---compare-four-tiny-heads-within-the-capture-limit-agent). Test a blockwise comparator under the existing 128 MiB limit.
 - **Agent** - [Preserve mixed metadata through encoding (D-1220-11)](DECISIONS-full.md#d-1220-11---preserve-mixed-metadata-through-encoding-agent). Check whether exact integer joins survive batch encoding on invented histories.
 - **Agent** - [Report paired recall one history at a time (D-1220-10)](DECISIONS-full.md#d-1220-10---report-paired-recall-one-history-at-a-time-agent). Combine loss, ranking and calibration in a memory-bounded synthetic report.

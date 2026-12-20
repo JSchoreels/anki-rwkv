@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T01:37:45+01:00",
- "updated": "2026-12-20 01:37",
- "material": "1fd20ac87896ada8",
+ "generated_at": "2026-12-20T01:38:12+01:00",
+ "updated": "2026-12-20 01:38",
+ "material": "ad275b04dcc6180f",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -15923,6 +15923,24 @@
   }
  ],
  "results": [
+  {
+   "id": "T24-RETENTION",
+   "track": "size",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T01:34:15+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny snapshot retention (T24-RETENTION)",
+   "eval": "18 synthetic cases with 25 snapshots each",
+   "takeaway": "For eight sparse recovery points, maximum retained bytes fell 59.3% at the cost of replaying up to seven patches.",
+   "detail": {
+    "verdict": "Full copies remain preferable for a single point. Dense updates always fell back to full copies.",
+    "notes": [
+     "With a full base every eight steps, maximum retained bytes fell from 232,928 to 94,783. The replacement peak fell from 262,044 to 97,877 bytes.",
+     "All 1,746 recoveries matched and 468 injected faults were rejected. Serialized payloads only. No native performance measurement."
+    ]
+   }
+  },
   {
    "id": "W05-LAYOUT",
    "track": "speed",

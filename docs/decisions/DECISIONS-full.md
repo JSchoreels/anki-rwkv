@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-13 - Keep the newest Tiny recovery point complete (Agent)
+
+After assigning the four-head Tiny collector (W03-STREAM), two CPU preparations remained. The fresh ranking under D-1219-02 keeps mixed metadata through encoding (SESSION-META-PIPE) and streaming paired recall (SESSION-REPORT-STREAM) first, then adds newest-first Tiny snapshots (T24-REVERSE, 60 CPU minutes). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.
+
+The [rolling snapshot check](../live-training/HANDOFF.md#tiny-snapshot-retention-t24-retention) saved space on sparse histories with multiple recovery points but required up to seven patches. Check whether a complete newest point with reverse patches avoids that replay and expired dependencies at an acceptable write cost. Compare retained bytes, peak replacement bytes, cumulative bytes written and recovery depth at four and eight retained points. Use invented sparse, dense and alternating updates with shared notes, deletion, reappearance and rank changes. Treat dense updates as a fallback control only. Keep full copies for single points.
+
+Require exact recovery after pruning and rejection of missing or corrupt links. Stop at equivalent evidence, failure or native changes. Keep the existing writer and device gates. Withdraw the unstarted check if superseded. No queued task is superseded.
+
 ### D-1220-12 - Compare four Tiny heads within the capture limit (Agent)
 
 After assigning Tiny snapshot retention (T24-RETENTION), two CPU preparations remained. The fresh ranking under D-1219-02 adds the four-head Tiny collector (W03-STREAM, 60 CPU minutes), then keeps mixed metadata through encoding (SESSION-META-PIPE) and streaming paired recall (SESSION-REPORT-STREAM). Four-week GPU time remains about 81% accuracy, 13% size, 1% speed and 5% delivery. Preserve the 2,614 unstarted GPU minutes.

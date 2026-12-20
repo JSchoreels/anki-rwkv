@@ -83,3 +83,13 @@ Run the [rolling storage check](../../scripts/check_t24_retention.py) once under
 Compare 25 synthetic snapshots of 16 cards and eight shared notes, including a deletion, reappearance and rank changes. Use opaque equal-rank paired payloads sized against the three earlier 64-entry controls. Update either a small subset or every remaining card. Keep the latest one, four or eight recovery points. Compare full copies with complete bases every four or eight points and patches from each previous point, falling back to full copies when a patch is no smaller. Include dependencies older than the recovery window. Verify each retained point byte for byte after pruning and inject missing and damaged base and patch records.
 
 Count serialized bytes after pruning and at replacement before reclaiming old objects. Report maximum replay depth and how often the chain is smaller than the full copies. Exclude external indexes, reference copies, temporary encodings, native workspaces and filesystem overhead. No real histories, native format changes, timing or device use.
+
+**Outcome, December 20.** Tiny snapshot retention (002851-t24retention) passed 1,746 byte comparisons and rejected 468 missing or corrupt links across 18 cases. The table shows maxima in serialized bytes for sparse updates over 25 steps. Each entry gives retained bytes after pruning and replacement bytes before pruning, respectively.
+
+| Recovery points | Full copies | Base every four | Base every eight |
+| ---: | ---: | ---: | ---: |
+| 1 | 29,116 / 58,232 | 38,398 / 67,514 | 50,774 / 79,890 |
+| 4 | 116,464 / 145,580 | 73,702 / 76,796 | 82,407 / 85,501 |
+| 8 | 232,928 / 262,044 | 109,796 / 112,890 | 94,783 / 97,877 |
+
+Both patch strategies used fewer retained bytes on 24 of 25 sparse steps when keeping four or eight recovery points. Maximum replay depth was three or seven patches. With just the latest point, neither saved space. Dense updates always fell back to full copies. Keep full copies for those cases. The sparse eight-point saving of 59.3% concerns maximum retained bytes only. No native storage, workload or performance inference. Receipt SHA256 `c093b78fa058f78909d6b70195e5a7387021a91fcb20dfcf080f3bba03ac7f38`.
