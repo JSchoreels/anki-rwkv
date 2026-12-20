@@ -2711,3 +2711,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok · 6 pushed: ok (401,422 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
 - Verified source pins and receipt 51b0e4fa. Three invented streams, 68 writes, 204 queries, 15 restores and 90 rejected changes.
+
+## 2026-12-20 07:33 Brussels — Record Tiny query restore and prepare independent endpoint reader (002959-factory-tiny-state)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (main matches origin/main, preceding scan 401,422 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative claim only. Both claims cleared. Tiny restore publication (3da93a0e) verified.
+
+## 2026-12-20 07:39 Brussels — Tiny endpoint reader (002960-tinygapreceipt)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.2 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,426 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified all three source pins and receipt 44f9380b. Two invented arms, four passes and 30 rejections.
