@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:04:01+01:00",
- "updated": "2026-12-20 04:04",
- "material": "038da9b9a64af4b0",
+ "generated_at": "2026-12-20T04:09:50+01:00",
+ "updated": "2026-12-20 04:09",
+ "material": "c95d16be60fd5636",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2383,13 +2383,14 @@
     "effective": 114,
     "level": 5,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide if an owner index bound to the committed root preserves sparse storage savings while reducing read volume. Compare single, sibling, scattered and full requests to complete recovery on synthetic sparse, dense and alternating windows. Check missing, reused and duplicate keys, generations, reads, index costs and faults. Park on mismatch, ineffective injection, lost sparse savings, source drift or native dependency. No timing or persistence claim.",
     "ref": "T24-LOOKUP",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T03:01:24+00:00",
+    "ended_at": "2026-12-20T03:07:13+00:00",
     "milestone": "T24-LOOKUP"
    },
    {
@@ -3912,6 +3913,28 @@
     "milestone": "SESSION-STATE-RESTORE"
    },
    {
+    "id": "SESSION-PACK-ADMIT",
+    "title": "Check scheduling context before packing probes",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SHIFT-SELECT",
+     "SESSION-SHIFT-RESTORE",
+     "SESSION-COVERAGE"
+    ],
+    "priority": 118,
+    "effective": 118,
+    "level": 10,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Decide whether eligible scheduling probes have complete prior context across five layers. Check every required key, exclusion reason and write against independent synthetic prefixes in both orders. Reject missing slots, changed metadata, silently dropped probes, cross-user substitutions and altered updates. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real input dependency. No scoring.",
+    "ref": "SESSION-PACK-ADMIT",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-PACK-ADMIT"
+   },
+   {
     "id": "W03-ROUTE",
     "title": "Distinguish Tiny recurrence implementations",
     "lane": "CPU",
@@ -4303,13 +4326,13 @@
     "effective": 115,
     "level": 12,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Decide whether both clocks can share the same verified completed-answer stream. Compare all 98 fields by source event before and after probes on invented histories using the historical preprocessing path. Cover grade, duration, reset, masks, order and suffix changes. Reject missing or duplicate writes, query writes, clock and field swaps. Stop on mismatch, ineffective injection, source drift, equivalent evidence or model or device dependency. No scoring.",
     "ref": "SESSION-UPDATES",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T03:07:13+00:00",
     "milestone": "SESSION-UPDATES"
    },
    {
@@ -8296,10 +8319,10 @@
     "members": [
      "T24-LOOKUP"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 114,
     "effective": 114,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "T24-COMMIT",
      "T24-SHARED",
@@ -8312,8 +8335,10 @@
     "deliverables": [
      "T24-LOOKUP"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T03:01:24+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T03:01:24+00:00",
+    "ended_at": "2026-12-20T03:07:13+00:00",
+    "outcome": "At eight sparse recovery points, a card and note needed 84.04% fewer bytes than a full copy but twice the requests. Full reads cost 3.61% more bytes. Keep full copies for dense updates. No latency claim."
    },
    {
     "id": "SESSION-AUC-SCALE",
@@ -10700,6 +10725,41 @@
     "completed": 0
    },
    {
+    "id": "SESSION-PACK-ADMIT",
+    "title": "Check scheduling context before packing probes",
+    "action": "Decide whether eligible scheduling probes have complete prior context across five layers. Check every required key, exclusion reason and write against independent synthetic prefixes in both orders. Reject missing slots, changed metadata, silently dropped probes, cross-user substitutions and altered updates. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real input dependency. No scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-PACK-ADMIT"
+    ],
+    "state": "waiting",
+    "priority": 118,
+    "effective": 118,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SHIFT-SELECT",
+     "SESSION-SHIFT-RESTORE",
+     "SESSION-COVERAGE"
+    ],
+    "level": 10,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-PACK-ADMIT",
+    "deliverables": [
+     "SESSION-PACK-ADMIT"
+    ],
+    "completed": 0
+   },
+   {
     "id": "DUE-SIBLINGS",
     "title": "Resolve competing reviews of sibling cards",
     "action": "Compare shared notes across deck presets, flipped ascending ranks, new cards and interday learning against a hand-derived order and capped counts. Stop if gather order or bury flags remain unknown. No app execution.",
@@ -11055,11 +11115,10 @@
     "members": [
      "SESSION-UPDATES"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 115,
     "effective": 115,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-ENCODER",
      "SESSION-SELECTOR",
@@ -11073,7 +11132,8 @@
     "deliverables": [
      "SESSION-UPDATES"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T03:07:13+00:00"
    },
    {
     "id": "SESSION-POOL-BRIDGE",
@@ -11978,7 +12038,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:06",
+   "elapsed": "8:12",
    "progress": null,
    "eta": "~07:11"
   }
