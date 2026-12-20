@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T05:21:22+01:00",
- "updated": "2026-12-20 05:21",
- "material": "f7d27e7c23250980",
+ "generated_at": "2026-12-20T05:25:30+01:00",
+ "updated": "2026-12-20 05:25",
+ "material": "56fa837e1c5f4545",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3493,13 +3493,14 @@
     "effective": 133,
     "level": 8,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Capture synthetic logits, labels, masks and original costs together at the historical loss expressions. Verify packed ordering, unequal histories, clipping and subnormals independently. Preserve the earlier stop. No rerun or model execution.",
     "ref": "SESSION-GRADE-CAPTURE",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T04:18:51+00:00",
+    "ended_at": "2026-12-20T04:25:19+00:00",
     "milestone": "SESSION-GRADE-CAPTURE"
    },
    {
@@ -4933,13 +4934,13 @@
     "effective": 134,
     "level": 14,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Specify a Tiny scheduling interface and unsupported paths from the historical Small runner. Trace checkpoint roles, clocks, masks and cohort assumptions. Source only. No scoring or cohort transfer.",
     "ref": "SESSION-TINY-PORT",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T04:25:19+00:00",
     "milestone": "SESSION-TINY-PORT"
    },
    {
@@ -10359,10 +10360,10 @@
     "members": [
      "SESSION-GRADE-CAPTURE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 133,
     "effective": 133,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-GRADE-SOURCE",
      "SESSION-REPORT"
@@ -10374,8 +10375,9 @@
     "deliverables": [
      "SESSION-GRADE-CAPTURE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T04:18:51+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:18:51+00:00",
+    "ended_at": "2026-12-20T04:25:19+00:00"
    },
    {
     "id": "SESSION-META-PREFIX",
@@ -12105,11 +12107,10 @@
     "members": [
      "SESSION-TINY-PORT"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 134,
     "effective": 134,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-ADMISSION",
      "SESSION-CODEC"
@@ -12121,7 +12122,8 @@
     "deliverables": [
      "SESSION-TINY-PORT"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T04:25:19+00:00"
    },
    {
     "id": "SESSION-DISAGREE",
@@ -12244,9 +12246,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -13096,7 +13098,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "9:23",
+   "elapsed": "9:28",
    "progress": null,
    "eta": "~07:11"
   }
