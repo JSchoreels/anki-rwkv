@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T04:42:03+01:00",
- "updated": "2026-12-20 04:42",
- "material": "a083efe9350e2c2d",
+ "generated_at": "2026-12-20T04:46:43+01:00",
+ "updated": "2026-12-20 04:46",
+ "material": "a31d138eac2a1f7b",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -4530,13 +4530,14 @@
     "effective": 120,
     "level": 13,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Decide whether a synthetic report can distinguish live improvement, scheduling regression and missing evidence for both sizes. Verify exact thresholds and evidence holds against independent expected decisions. Reject false passes, omitted gates and altered comparisons. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real inputs. No scoring or real verdict.",
     "ref": "SESSION-DECISION",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T03:39:02+00:00",
+    "ended_at": "2026-12-20T03:44:48+00:00",
     "milestone": "SESSION-DECISION"
    },
    {
@@ -4552,13 +4553,13 @@
     "effective": 121,
     "level": 13,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Decide when a fraction of live gain retained is interpretable on synthetic triples. Test equal-history means, shared paired draws and missing or weak denominators. Stop on mismatch, ineffective injection, source drift, timeout, equivalent evidence or real inputs. No selection or scoring admission.",
     "ref": "SESSION-RETAIN",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T03:44:48+00:00",
     "milestone": "SESSION-RETAIN"
    },
    {
@@ -11380,10 +11381,10 @@
     "members": [
      "SESSION-DECISION"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 120,
     "effective": 120,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-SCORE-REPORT",
      "SESSION-BOUNDARY-RISK",
@@ -11396,8 +11397,9 @@
     "deliverables": [
      "SESSION-DECISION"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T03:39:02+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T03:39:02+00:00",
+    "ended_at": "2026-12-20T03:44:48+00:00"
    },
    {
     "id": "SESSION-RETAIN",
@@ -11417,11 +11419,10 @@
     "members": [
      "SESSION-RETAIN"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 121,
     "effective": 121,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-FULL-CLOCK",
      "SESSION-BOUNDARY-RISK",
@@ -11434,7 +11435,8 @@
     "deliverables": [
      "SESSION-RETAIN"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T03:44:48+00:00"
    },
    {
     "id": "SESSION-DISAGREE",
@@ -11486,9 +11488,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -12338,7 +12340,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "8:44",
+   "elapsed": "8:49",
    "progress": null,
    "eta": "~07:11"
   }
@@ -17722,6 +17724,25 @@
   }
  ],
  "results": [
+  {
+   "id": "SESSION-DECISION",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T04:43:33+01:00",
+   "gpu_minutes": 0,
+   "name": "Separate live and scheduling decisions (SESSION-DECISION)",
+   "eval": "24 synthetic comparisons for Small and Tiny, plus missing and invalid evidence",
+   "takeaway": "All 24 combinations matched expectations. A live gain could coexist with worse previous-answer loss or ranking.",
+   "detail": {
+    "verdict": "Keep the two outcomes separate. No real model verdict.",
+    "notes": [
+     "The check withheld both judgments in 32 cases with incomplete evidence and rejected 16 invalid inputs.",
+     "Tests included exact live and grade cost thresholds, a paired interval touching zero and ties at the previous answer.",
+     "Calibration flags were invented. The grade link and scoring holds remain in place."
+    ]
+   }
+  },
   {
    "id": "SESSION-DISAGREE",
    "track": "accuracy",
