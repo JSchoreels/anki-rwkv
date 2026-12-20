@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-73 - Check the completed control and offline arithmetic (Agent)
+
+The [Tiny handoff](../session-selector/HANDOFF.md#tiny-candidate-handoff-tiny-gap-handover) rejected 20 invalid states and four duplicate attempts. The [development split review](../session-selector/COMPARISONS.md#development-split-feasibility-session-split-map) found all 10,000 histories allocated to training, validation or final test. No independent development cohort is established. Keep scoring on hold. The fresh D-1219-02 review found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.
+
+Proceed with [shared Tiny control records](../session-selector/HANDOFF.md#shared-tiny-control-records-tiny-gap-snapshot) under D-1220-71. One detached single-thread CPU ticket on invented evidence, five minutes reserved with a 275-second cap. Stop on pause, missing evidence, drift, discrepancy, missed fault, timeout or device use. Preserve failures without retry. Benchmark event crosswalk (SESSION-CROSSWALK) stays next under D-1220-72. Then prepare the following independent checks.
+
+1. Small control projection weights (SESSION-MASTER-MASK), 45 CPU minutes of preparation. Pin the completed no-session Small control (002750) and its two master digests. Check only those masters, with CPU weights-only loading, schema and finiteness guards. Count nonzero weights in projection columns 22 and 24–29 separately per pass. A nonzero inherited preset blocks unmasked export. Investigate any nonzero disabled session column. Stop on unknown provenance, digest, parsing or schema mismatch. No active-arm reads, inference or export.
+2. Tiny recurrence instruction order (W03-CODEGEN), 60 CPU minutes of preparation. Trace the two pinned source transforms through the existing offline compiler and disassembler with matched BF16 flags. Check forward, recomputation and gradient carry against the documented arithmetic order. Stop at ambiguous flags, toolchain, operands or mismatch. No installation, CUDA context, device execution, timing or parity claim.
+
+Limit each to one isolated single-thread CPU check capped at 275 seconds after source verification and review. No retry. No additional GPU work qualifies. The four permits cover 1,940 minutes, 174 below warning. The next Small assignment would leave 1,266. Keep recovery open until independent eligibility, enforcement, evaluation feasibility and budget are established. Preserve grade stops and the December 28 exploration review.
+
 ### D-1220-72 - Link benchmark events across both clocks (Agent)
 
 The [Tiny scheduling driver](../session-selector/HANDOFF.md#tiny-scheduling-driver-tiny-f8-driver) preserved 272 stream writes. Its six rank changes and six threshold crossings were deliberately induced. The fresh D-1219-02 review found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.

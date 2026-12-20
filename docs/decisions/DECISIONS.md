@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Check the completed control and offline arithmetic (D-1220-73)](DECISIONS-full.md#d-1220-73---check-the-completed-control-and-offline-arithmetic-agent). The public split provides no separate development cohort. Keep shared evidence and event mapping first. Defer real scoring.
 - **Agent** - [Link benchmark events across both clocks (D-1220-72)](DECISIONS-full.md#d-1220-72---link-benchmark-events-across-both-clocks-agent). Keep the Tiny handoff, split feasibility and shared control checks first. Test event mapping only on invented exports.
 - **Agent** - [Defer both Tiny gap candidates (D-1220-71)](DECISIONS-full.md#d-1220-71---defer-both-tiny-gap-candidates-agent). Preserve the original training schedule. Check Tiny clock effects in isolation, then resolve candidate handoff, split feasibility and shared control evidence.
 - **Agent** - [Test both Tiny clocks and the candidate handoff (D-1220-70)](DECISIONS-full.md#d-1220-70---test-both-tiny-clocks-and-the-candidate-handoff-agent). Keep scoring on hold for roster and event provenance. Test control evidence in isolation first.
