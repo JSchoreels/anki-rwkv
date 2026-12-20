@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Verify Tiny checkpoint files before loading (D-1220-87)](DECISIONS-full.md#d-1220-87---verify-tiny-checkpoint-files-before-loading-agent). Test the four file hashes and arm assignments together on invented states. Preserve all four GPU slots.
 - **Agent** - [Keep the four approved jobs in order (D-1220-86)](DECISIONS-full.md#d-1220-86---keep-the-four-approved-jobs-in-order-agent). The independent Tiny checks are complete. No new job qualified. The reserve remains 109 GPU minutes short.
 - **Agent** - [Check Tiny evidence against independent references (D-1220-85)](DECISIONS-full.md#d-1220-85---check-tiny-evidence-against-independent-references-agent). Use invented records, states and logits to test event coverage, checkpoint structure and loss arithmetic. No GPU allocation.
 - **Agent** - [Verify the Small history mask and Tiny evidence (D-1220-84)](DECISIONS-full.md#d-1220-84---verify-the-small-history-mask-and-tiny-evidence-agent). Small history completed both passes. Check the trained columns and prepare two independent Tiny validators on CPU. The GPU reserve is 109 minutes short.

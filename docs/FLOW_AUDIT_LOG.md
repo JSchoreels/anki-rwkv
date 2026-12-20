@@ -3111,3 +3111,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (acc22d2b, preceding scan 401,608 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
 - Administrative Git and ledger claims released without a worker command.
+
+## 2026-12-20 19:36 Brussels — Reserve review publication (003017-factory-reserve-review)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (af60e0ca, preceding scan 401,608 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative Git and ledger claims released without a worker command.
+
+## 2026-12-20 21:51 Brussels — Tiny lapse checkpoint verification (003018-sm240bind)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (7.3 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (main current at 3216d103, 401,613 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
+- Single detached CPU ticket released its claim. Five pins and the receipt matched. Six file faults stopped before loading and the learned-column check caught a relabeled pair. Invented data only.

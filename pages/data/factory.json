@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T21:52:12+01:00",
- "updated": "2026-12-20 21:52",
- "material": "efaac5762b7e8570",
+ "generated_at": "2026-12-20T21:54:15+01:00",
+ "updated": "2026-12-20 21:54",
+ "material": "23daaaf3c907e819",
  "summary": "running 003002",
  "graph": {
   "version": 1,
@@ -6888,13 +6888,14 @@
     "effective": 205,
     "level": 19,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Verify all four serialized Tiny states against frozen per-arm hashes before decoding those same bytes on CPU. Check schema and learned columns. Reject damaged, exchanged or substituted states. Invented data only.",
     "ref": "SM240-BIND",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T20:50:19+00:00",
+    "ended_at": "2026-12-20T20:52:27+00:00",
     "milestone": "SM240-BIND"
    },
    {
@@ -7150,15 +7151,10 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "SM240-BIND",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -16183,10 +16179,10 @@
     "members": [
      "SM240-BIND"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 205,
     "effective": 205,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SM240-SCHEMA",
      "SM240-IDENTITY",
@@ -16199,8 +16195,10 @@
     "deliverables": [
      "SM240-BIND"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T20:50:19+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T20:50:19+00:00",
+    "ended_at": "2026-12-20T20:52:27+00:00",
+    "outcome": "All four invented checkpoints passed. Six file faults stopped before decoding. Relabeling both files and hashes failed the learned-column check."
    },
    {
     "id": "SESSION-MASTER-MASK",
@@ -17168,7 +17166,7 @@
    "track": "accuracy",
    "ticket": "003002-sm238",
    "started": "18:55",
-   "elapsed": "2:56",
+   "elapsed": "2:58",
    "progress": null,
    "eta": "~06:09"
   }
@@ -23189,6 +23187,24 @@
     "verdict": "Require a separate check for both controls at admission and dispatch.",
     "notes": [
      "No permits were created."
+    ]
+   }
+  },
+  {
+   "id": "SM240-BIND",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T21:51:56+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny lapse checkpoint verification (SM240-BIND)",
+   "eval": "Four invented Tiny checkpoints and seven injected faults",
+   "takeaway": "The reader caught a same-shape tensor swap that the structure check alone missed.",
+   "detail": {
+    "verdict": "Verify each file against a trusted digest before loading it. Check learned columns separately to identify each arm.",
+    "notes": [
+     "All four invented states passed. Six file faults stopped before decoding. Relabeling both files and hashes failed the column check.",
+     "This tests the reader only. The paired Tiny training run and its accuracy results are pending."
     ]
    }
   },

@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-87 - Verify Tiny checkpoint files before loading (Agent)
+
+The December 20 refill review identified one independent CPU task. The Tiny structure check accepted a same-shape tensor exchange, and the paired reader checks only the reported digest strings. [Tiny lapse checkpoint verification (SM240-BIND)](../sm240/RECEIPTS.md#tiny-lapse-checkpoint-verification-sm240-bind) must verify all four frozen hashes before decoding the same bytes and checking learned columns. Allow 45 minutes for preparation including a single five-minute CPU reservation on invented states. Stop on any mismatch. No real files before a successful paired run and independent evidence checks. Revert the helper and retain manual file verification if unsuitable.
+
+Keep D-1220-86 in force. Session scoring still needs producer keys, exposure evidence and independent histories. Desktop scheduling needs cache and fallback observations. Neither speed path has new build or driver evidence. Tiny gap lacks verified controls, launch enforcement, feasible evaluation and budget. The four-week allocation is unchanged. The four approved packets cover 1,331 unstarted GPU minutes, 109 below the floor. No new GPU work. Reassess on a new assignment, changed evidence or session completion.
+
 ### D-1220-86 - Keep the four approved jobs in order (Agent)
 
 The [Tiny evidence checks](../sm240/RECEIPTS.md) in D-1220-85 are complete. They establish limits of the synthetic checks without changing the paired comparison. Preserve the frozen arithmetic, independent file verification and descriptive timing slices. The new reserve review under D-1219-02 found no additional eligible GPU packet or independent CPU milestone. Keep both shortages open.

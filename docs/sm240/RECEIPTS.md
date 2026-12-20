@@ -234,3 +234,37 @@ Keep the registered arithmetic and decision thresholds. These constructed
 examples cannot estimate the frequency of such changes in actual predictions
 or establish a follow-up decision. No model or real data was used. Do not
 repeat the synthetic check.
+
+## Tiny lapse checkpoint verification (SM240-BIND)
+
+Under [D-1220-87](../decisions/DECISIONS-full.md#d-1220-87---verify-tiny-checkpoint-files-before-loading-agent),
+run the [checkpoint reader](../../scripts/check_sm240_binding.py) on four
+invented states serialized in memory. All four hashes must match before
+the first CPU decode. Require rejection before decoding for a file swap,
+truncation, equal-shape substitution, missing or extra arm and mutable input.
+When both the files and hashes are relabeled together, the learned columns
+must expose the error. No real files, model execution or GPU use.
+
+Follow the CPU procedure above once with
+`artifacts/factory-page/codex/sm240-bind/fixtures.py` (SHA256
+`803cad77ee3165874ebd7613b2573a98189243488fc5ac6b26915038e3ae6375`).
+The LF-normalized reader SHA256 is
+`2f94541bc74fe91660b97d961c13ba60ce8a7c6f66ac22345471e1e75f63a8a6`.
+Check all five pins, exit, release and receipt. Preserve any stop.
+
+For later use after successful paired completion, verify the ticket,
+source and paired receipt first. Pass a dictionary of the immutable bytes
+from each `arm-{letter}.pth` and the independently verified checkpoint
+digests to `verify`. A digest obtained from the file being checked cannot
+serve as its own reference. Matching hashes do not establish provenance.
+
+### Synthetic file verification result
+
+Tiny lapse checkpoint verification (003018-sm240bind) exited zero at
+21:51:56 Brussels on December 20. The lane was released after seven
+seconds. All five pins matched. Receipt SHA256
+`92a5d6409545219d0c287db7b8621803be794d5b68ac1ab1af2f86b68e53eff1`.
+All four invented checkpoints passed. All six file faults stopped before
+decoding, including the same-shape exchange. Reassigning both hashes and
+files passed the digest check but failed the learned-column check.
+No real weights were accessed. Keep both checks for the paired readout.

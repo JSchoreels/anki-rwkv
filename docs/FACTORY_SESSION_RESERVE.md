@@ -25,6 +25,8 @@ Reuse full-input Small (SM234-STOCK) and Tiny (SM226-STOCK) for descriptive cont
 
 ## Tiny lapse memory (SM240)
 
+[Checkpoint verification (SM240-BIND)](sm240/RECEIPTS.md#synthetic-file-verification-result) caught all seven invented faults. Check trusted file hashes before loading and verify the learned columns independently at readout. The paired screen remains fourth in the reserve.
+
 The [Tiny-first request](decisions/DECISIONS-full.md#d-1220-82---benchmark-lapse-memory-on-tiny-first-you) follows the session studies. Compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D) on identical filtered public inputs. Use only history available before each answer. Keep this screen separate from the session factorial.
 
 The [reviewed protocol](sm240/HANDOFF.md) uses 768 fitting histories and 128 disjoint screening histories within the filtered public training tier. The [admission decision](decisions/DECISIONS-full.md#d-1220-83---admit-the-paired-tiny-screen-agent) covers one job (SM240-PAIR) with a 65-minute estimate and 120-minute total limit. Use its own single-pass receipt checks in place of the two-pass instructions below. No automatic retry or validation expansion.
