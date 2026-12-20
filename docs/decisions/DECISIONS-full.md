@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-68 - Connect scheduling checks before scoring (Agent)
+
+The [Tiny candidate preflight](../FACTORY_SESSION_RESERVE.md#tiny-candidate-preflight-tiny-gap-preflight) matched both control configurations apart from the intended masks. Keep both proposed Tiny arms outside the reserve pending enforced control checks, evaluation feasibility and a separately ranked budget. The six previous permits do not cover another 592 estimated minutes or 760 maximum. The current 1,940 minutes would fall to 1,266 after the next Small start. No additional GPU or speed budget.
+
+The D-1219-02 reassessment keeps the Tiny packed shifts check first, then the control enforcement prototype and Tiny scoring adapter. Scheduling and size remain priorities. Four-week shares are 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery. For Tiny packed shifts (TINY-F8-SHIFT) use one synthetic single-thread CPU ticket under D-1220-66, five minutes reserved and 275 seconds maximum. Stop at drift, divergence, ineffective fault, pause, timeout or device use. Preserve failures without retry.
+
+1. Small scheduling driver (SMALL-DRIVER), 60 CPU minutes. Combine the current encoder, prefix, query, mask, packing and report helpers in one isolated driver with a deterministic dummy predictor. Test all four Small masks, both clocks, inserted queries, idle pools and rank changes. Require exact ordered keys, zero-offset parity and identical answer updates. Stop at divergence, unverified imports or need for real inputs or device use.
+2. Development benchmark admission packet (SESSION-PACKET), 45 CPU minutes. Produce a single reviewable protocol with proposed roster and exclusion evidence, event provenance, precision by size, calibration bounds and equality rules, matched coverage and paired resampling. Identify the issuer and exact record for each missing item. Stop at unprovable alignment. Do not silently adopt a historical roster or calibration limit.
+
+Withdraw superseded steps. No real scoring, training, numerical grade retry, validation expansion or rollout. Preserve the December 28 exploration review.
+
 ### D-1220-67 - Require verified Tiny controls before launch (Agent)
 
 The [synthetic report](../session-selector/HANDOFF.md#tiny-gap-contrasts-tiny-gap-report) checked all paired effects at both clocks. Its invented direction change is no evidence about model quality. The [control specification](../FACTORY_SESSION_RESERVE.md#tiny-control-eligibility-tiny-gap-group) requires both independently verified receipts before launch. The existing per-task guard does not enforce this. Keep both proposed Tiny arms out of the reserve.

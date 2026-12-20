@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T07:52:12+01:00",
- "updated": "2026-12-20 07:52",
- "material": "0d017167acec95c4",
+ "generated_at": "2026-12-20T07:54:02+01:00",
+ "updated": "2026-12-20 07:54",
+ "material": "7c2829ff4d145866",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -2304,6 +2304,28 @@
     "assigned_at": "2026-12-19T23:49:18+00:00",
     "ended_at": "2026-12-19T23:54:18+00:00",
     "milestone": "SESSION-FACTOR-CODEC"
+   },
+   {
+    "id": "SMALL-DRIVER",
+    "title": "Small scheduling driver",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-SCOPE",
+     "SESSION-PREFIX",
+     "SESSION-SLOTS"
+    ],
+    "priority": 179,
+    "effective": 179,
+    "level": 4,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Compare uninterrupted updates with inserted queries across all four Small masks, both clocks and idle pools in a single synthetic driver. Reject changes to outputs, keys or stores.",
+    "ref": "SMALL-DRIVER",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SMALL-DRIVER"
    },
    {
     "id": "TINY-GAP-MASK",
@@ -5535,6 +5557,28 @@
     "assigned_at": "2026-12-20T04:25:19+00:00",
     "ended_at": "2026-12-20T04:26:33+00:00",
     "milestone": "SESSION-TINY-PORT"
+   },
+   {
+    "id": "SESSION-PACKET",
+    "title": "Development benchmark admission packet",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ADMISSION",
+     "SESSION-ROSTER",
+     "TINY-GAP-REPORT"
+    ],
+    "priority": 180,
+    "effective": 180,
+    "level": 14,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Deliver a checkable benchmark protocol with proposed eligibility, event provenance, precision, calibration and resampling rules. Name each missing evidence source. No scoring.",
+    "ref": "SESSION-PACKET",
+    "wait_for": "lane",
+    "path_minutes": 45,
+    "milestone": "SESSION-PACKET"
    },
    {
     "id": "SESSION-INFLUENCE",
@@ -9544,6 +9588,39 @@
     "outcome": "Both CPU formats matched 24 vectors and ten signed matrices. The stored rank rose from two to four at write 16. Device parity remains untested."
    },
    {
+    "id": "SMALL-DRIVER",
+    "title": "Small scheduling driver",
+    "action": "Compare uninterrupted updates with inserted queries across all four Small masks, both clocks and idle pools in a single synthetic driver. Reject changes to outputs, keys or stores.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Small session factorial (SM238)"
+    ],
+    "members": [
+     "SMALL-DRIVER"
+    ],
+    "state": "waiting",
+    "priority": 179,
+    "effective": 179,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-SCOPE",
+     "SESSION-PREFIX",
+     "SESSION-SLOTS"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SMALL-DRIVER",
+    "deliverables": [
+     "SMALL-DRIVER"
+    ],
+    "completed": 0
+   },
+   {
     "id": "TINY-GAP-MASK",
     "title": "Tiny gap mask proof",
     "action": "Check the two missing masks on invented Tiny batch and recurrent encoder inputs. Compare controls, strict reloads and fault cases before recurrence. No training.",
@@ -10651,7 +10728,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T06:47:02+00:00",
-    "ended_at": "2026-12-20T06:52:03+00:00"
+    "ended_at": "2026-12-20T06:52:03+00:00",
+    "outcome": "Both isolated configurations matched the filtered Tiny controls. All four output destinations were absent. Training remains gated."
    },
    {
     "id": "TINY-GAP-GUARD",
@@ -14150,6 +14228,41 @@
     "outcome": "Tiny needs two full-width masked architectures, verified clock paths and its own paired evidence. The Small runner cannot be used unchanged."
    },
    {
+    "id": "SESSION-PACKET",
+    "title": "Development benchmark admission packet",
+    "action": "Deliver a checkable benchmark protocol with proposed eligibility, event provenance, precision, calibration and resampling rules. Name each missing evidence source. No scoring.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-PACKET"
+    ],
+    "state": "waiting",
+    "priority": 180,
+    "effective": 180,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ADMISSION",
+     "SESSION-ROSTER",
+     "TINY-GAP-REPORT"
+    ],
+    "level": 14,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-PACKET",
+    "deliverables": [
+     "SESSION-PACKET"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-DISAGREE",
     "title": "Accuracy when scheduling decisions disagree",
     "action": "Decide whether accuracy gains occur on recorded cards whose due status changes. Partition synthetic paired outcomes by both due, neither due and each arm alone at 82%, then 80% and 85%. Reconcile equal-history loss, errors and paired uncertainty. Reject membership swaps, future clocks, alternative labels and denominator drift. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real inputs. No scoring or retention claim.",
@@ -14673,7 +14786,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 4,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -15525,7 +15638,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "0:29",
+   "elapsed": "0:31",
    "progress": null,
    "eta": "~18:36"
   }
@@ -20979,6 +21092,23 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "TINY-GAP-PREFLIGHT",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T07:50:44+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny candidate preflight (TINY-GAP-PREFLIGHT)",
+   "eval": "Two proposed Tiny configurations",
+   "takeaway": "Both draft Tiny masks matched the filtered control plan and base options. All four pass destinations were unused.",
+   "detail": {
+    "verdict": "Preparation passed. Control enforcement, evaluation feasibility and a separate training budget remain open.",
+    "notes": [
+     "The isolated check prepared configuration only. No weights were trained or scored."
     ]
    }
   },
