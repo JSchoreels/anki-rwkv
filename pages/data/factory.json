@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T03:12:54+01:00",
- "updated": "2026-12-20 03:12",
- "material": "2d5b02697e603c33",
+ "generated_at": "2026-12-20T03:17:45+01:00",
+ "updated": "2026-12-20 03:17",
+ "material": "322dd532569bc515",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1778,13 +1778,14 @@
     "effective": 106,
     "level": 3,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare direct manifests over immutable records with full copies and published forward-chain costs. Verify 532 restores at four and eight retained points, no prior manifest dependencies or unreachable records, and rejection of missing, damaged or exchanged live records. Stop on mismatch, ineffective injection, missed fault or equivalent evidence. Keep the failed reverse check closed. No native edits or timing.",
     "ref": "T24-SHARED",
     "path_minutes": 45,
     "assigned_at": "2026-12-20T02:10:03+00:00",
+    "ended_at": "2026-12-20T02:15:30+00:00",
     "milestone": "T24-SHARED"
    },
    {
@@ -4300,13 +4301,13 @@
     "effective": 107,
     "level": 14,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare six full-sequence gradients and ten field digests from the pinned CPU recurrence with sliced captures across rows 32 and 4096. Use four invented heads, detached initial state, interior skips, padded tails and active losses on both sides. Require an effective interior detach with unchanged forward output. Reject head swaps and nonzero padding gradients. Stop on mismatch, ineffective fault, source drift, paired storage above 128 MiB, equivalent evidence or device dependency. No device approval.",
     "ref": "W03-SEAMS",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T02:15:30+00:00",
     "milestone": "W03-SEAMS"
    },
    {
@@ -7130,10 +7131,10 @@
     "members": [
      "T24-SHARED"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 106,
     "effective": 106,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "T24-RETENTION",
      "T24-RESIDENT"
@@ -7145,8 +7146,9 @@
     "deliverables": [
      "T24-SHARED"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T02:10:03+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T02:10:03+00:00",
+    "ended_at": "2026-12-20T02:15:30+00:00"
    },
    {
     "id": "SESSION-PAIR-PINS",
@@ -10205,11 +10207,10 @@
     "members": [
      "W03-SEAMS"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 107,
     "effective": 107,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W03-STREAM",
      "W03-INDEX",
@@ -10222,7 +10223,8 @@
     "deliverables": [
      "W03-SEAMS"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T02:15:30+00:00"
    },
    {
     "id": "SESSION-MASK-BIND",
@@ -10648,9 +10650,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -11500,7 +11502,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "7:15",
+   "elapsed": "7:20",
    "progress": null,
    "eta": "~07:11"
   }
