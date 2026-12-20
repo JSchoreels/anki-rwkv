@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T02:48:27+01:00",
- "updated": "2026-12-20 02:48",
- "material": "57c21e8924c997f7",
+ "generated_at": "2026-12-20T02:53:57+01:00",
+ "updated": "2026-12-20 02:53",
+ "material": "8a6bf1c468ba2eab",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -3832,13 +3832,13 @@
     "effective": 105,
     "level": 11,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Compare pinned wide kernel addressing with independent CPU indices for 64 channels and four groups. Require 4096 unique partial slots and 32 correct tree reads per output. Reject wrong axis, stride, group and alias mutations. Stop on ambiguous extraction, missed faults, source drift, disagreement or equivalent evidence. No compilation or device work.",
     "ref": "W02-ADDRESS",
-    "wait_for": "lane",
     "path_minutes": 45,
+    "assigned_at": "2026-12-20T01:51:58+00:00",
     "milestone": "W02-ADDRESS"
    },
    {
@@ -3966,13 +3966,14 @@
     "effective": 104,
     "level": 11,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Compare the four synthetic Small roles under each format policy. Match live and boundary keys, retain full live separately and estimate gap effects and interaction with paired history draws. Require an effective membership reversal. Reject swapped roles, clock leakage, mismatched masks and missing rows. Stop on arithmetic mismatch, missed control, source drift, equivalent evidence or real inputs. Descriptive only. No scoring admission.",
     "ref": "SESSION-GAP-CLOCK",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T01:46:12+00:00",
+    "ended_at": "2026-12-20T01:51:58+00:00",
     "milestone": "SESSION-GAP-CLOCK"
    },
    {
@@ -8725,11 +8726,10 @@
     "members": [
      "W02-ADDRESS"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 105,
     "effective": 105,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "W02-ROUTE",
      "W02-GRAD",
@@ -8742,7 +8742,8 @@
     "deliverables": [
      "W02-ADDRESS"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T01:51:58+00:00"
    },
    {
     "id": "SESSION-LINK",
@@ -10329,10 +10330,10 @@
     "members": [
      "SESSION-GAP-CLOCK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 104,
     "effective": 104,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-FACTORIAL",
      "SESSION-PRIMARY",
@@ -10347,8 +10348,9 @@
     "deliverables": [
      "SESSION-GAP-CLOCK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T01:46:12+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T01:46:12+00:00",
+    "ended_at": "2026-12-20T01:51:58+00:00"
    },
    {
     "id": "DUE-ROSTER",
@@ -10402,9 +10404,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
-   "needs_refill": false,
+   "needs_refill": true,
    "watchdog": "active"
   }
  },
@@ -11254,7 +11256,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "6:50",
+   "elapsed": "6:56",
    "progress": null,
    "eta": "~07:11"
   }
