@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-40 - Separate live and scheduling decisions (Agent)
+
+[Joint restoration](../session-selector/HANDOFF.md#joint-scheduling-state-restoration-session-state-restore) matched subsequent writes with explicit prior context. Assigning wide Tiny normalization launch arguments (W02-ABI) left two independent CPU preparations. The fresh ranking under D-1219-02 keeps scheduling context admission (SESSION-PACK-ADMIT) and accuracy on changed due decisions (SESSION-DISAGREE) first. Add separate live and scheduling decisions (SESSION-DECISION, 60 CPU minutes) third. All three use zero GPU minutes. Keep the 2,614 unstarted GPU minutes and existing holds.
+
+Use hand-calculated expectations for synthetic Small and Tiny reports under the [existing protocol](../FACTORY_SESSION_RESERVE.md). Test the inclusive 0.05% relative live improvement, a 97.5% paired interval touching zero, and the strict four-grade and conditional cost limits of 0.5% and 1%. Test ties and regressions for boundary loss and within-history AUC. Include a live-only improvement, a scheduling regression and a blocked case. Withhold judgments when required calibration, format, roster or grade linkage is absent. Do not invent missing calibration limits.
+
+Stop on a false pass, missed fault, source drift, equivalent evidence or any need for real inputs. Preserve the grade-link stop, real readers without verdicts and all scoring restrictions. No queued task is superseded.
+
 ### D-1220-39 - Measure accuracy where due decisions change (Agent)
 
 [Completed answers](../session-selector/HANDOFF.md#completed-answers-through-scheduling-probes-session-updates) survived both probe orders on invented inputs. Assigning joint state restoration (SESSION-STATE-RESTORE) left two independent CPU preparations. The fresh ranking under D-1219-02 keeps wide Tiny normalization launch arguments (W02-ABI) and scheduling context admission (SESSION-PACK-ADMIT) first. Add accuracy when scheduling decisions disagree (SESSION-DISAGREE, 60 CPU minutes) third. All three use zero GPU minutes. Keep the 2,614 unstarted GPU minutes and existing holds.
