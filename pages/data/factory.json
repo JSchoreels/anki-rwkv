@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T06:56:31+01:00",
- "updated": "2026-12-20 06:56",
- "material": "ea6fd188679d7549",
+ "generated_at": "2026-12-20T07:04:41+01:00",
+ "updated": "2026-12-20 07:04",
+ "material": "b687d79c0cd75c9c",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -1545,13 +1545,14 @@
     "effective": 159,
     "level": 2,
     "minutes": 20,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Rank eligible GPU successors and document minutes, blocked options and restart conditions under both success and failure of the Small control. Keep unauthorized or repeated work out of the reserve.",
     "ref": "SESSION-REFILL",
-    "wait_for": "lane",
     "path_minutes": 20,
+    "assigned_at": "2026-12-20T05:59:46+00:00",
+    "ended_at": "2026-12-20T06:03:33+00:00",
     "milestone": "SESSION-REFILL"
    },
    {
@@ -1916,6 +1917,26 @@
     "assigned_at": "2026-12-20T03:59:37+00:00",
     "ended_at": "2026-12-20T04:01:07+00:00",
     "milestone": "SESSION-NATIVE-STATE"
+   },
+   {
+    "id": "TINY-GAP-PLAN",
+    "title": "Tiny gap transfer feasibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-REFILL"
+    ],
+    "priority": 162,
+    "effective": 162,
+    "level": 3,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether two Tiny gap contrasts can use the existing controls. Check masks, protocol, cost and scoring prerequisites before any training decision.",
+    "ref": "TINY-GAP-PLAN",
+    "wait_for": "lane",
+    "path_minutes": 20,
+    "milestone": "TINY-GAP-PLAN"
    },
    {
     "id": "SESSION-ENDPOINTS",
@@ -3633,6 +3654,26 @@
     "assigned_at": "2026-12-19T23:36:39+00:00",
     "ended_at": "2026-12-19T23:41:30+00:00",
     "milestone": "SESSION-CARRY-KEY"
+   },
+   {
+    "id": "SESSION-PACK-OWNER",
+    "title": "Native packed state ownership",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-NATIVE-SHIFT"
+    ],
+    "priority": 163,
+    "effective": 163,
+    "level": 8,
+    "minutes": 20,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Trace which build 126 callers can re-encode unchanged packed state without another answer. Identify byte preservation, ownership and unknown paths. Source only.",
+    "ref": "SESSION-PACK-OWNER",
+    "wait_for": "lane",
+    "path_minutes": 20,
+    "milestone": "SESSION-PACK-OWNER"
    },
    {
     "id": "SESSION-ONE-SOURCE",
@@ -5960,13 +6001,14 @@
     "effective": 158,
     "level": 19,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether synthetic training receipts, original tensors, masks and both exports stay bound to the issued arm. Reject stale passes, same-size swaps and changes that leave W8 bytes intact. No real weights.",
     "ref": "SESSION-EXPORT-BIND",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T05:54:09+00:00",
+    "ended_at": "2026-12-20T05:59:46+00:00",
     "milestone": "SESSION-EXPORT-BIND"
    },
    {
@@ -6121,13 +6163,13 @@
     "effective": 160,
     "level": 23,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine when count or first-choice claims must be withheld after a failed or ignored shown-card reservation. Trace pinned callers and compare generation, display and queue identities on synthetic transitions.",
     "ref": "DUE-PIN-RECOVERY",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T06:03:33+00:00",
     "milestone": "DUE-PIN-RECOVERY"
    }
   ],
@@ -7971,11 +8013,10 @@
     "members": [
      "SESSION-REFILL"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 159,
     "effective": 159,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-RECEIPT"
     ],
@@ -7986,7 +8027,10 @@
     "deliverables": [
      "SESSION-REFILL"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:59:46+00:00",
+    "ended_at": "2026-12-20T06:03:33+00:00",
+    "outcome": "Five unstarted permits covered 2,614 minutes. The next two Small starts would leave a 174-minute deficit. Check Tiny gap transfer feasibility before counting any further time."
    },
    {
     "id": "SESSION-INTERVAL",
@@ -8545,6 +8589,37 @@
     "assigned_at": "2026-12-20T03:59:37+00:00",
     "ended_at": "2026-12-20T04:01:07+00:00",
     "outcome": "Default Small uses six-bit factors and Tiny uses eight. Restore needs independent schedule and model provenance. No numerical parity claim."
+   },
+   {
+    "id": "TINY-GAP-PLAN",
+    "title": "Tiny gap transfer feasibility",
+    "action": "Determine whether two Tiny gap contrasts can use the existing controls. Check masks, protocol, cost and scoring prerequisites before any training decision.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "TINY-GAP-PLAN"
+    ],
+    "state": "waiting",
+    "priority": 162,
+    "effective": 162,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-REFILL"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "TINY-GAP-PLAN",
+    "deliverables": [
+     "TINY-GAP-PLAN"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-ENDPOINTS",
@@ -11162,6 +11237,39 @@
     "outcome": "All 340 synthetic lookups matched across two users including 16 after an intervening window. No model or checkpoint claim."
    },
    {
+    "id": "SESSION-PACK-OWNER",
+    "title": "Native packed state ownership",
+    "action": "Trace which build 126 callers can re-encode unchanged packed state without another answer. Identify byte preservation, ownership and unknown paths. Source only.",
+    "goal": "Scheduling",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-PACK-OWNER"
+    ],
+    "state": "waiting",
+    "priority": 163,
+    "effective": 163,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-NATIVE-SHIFT"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-PACK-OWNER",
+    "deliverables": [
+     "SESSION-PACK-OWNER"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-ONE-SOURCE",
     "title": "Single-export clock feasibility",
     "action": "Trace whether one timestamped partition could supply every field for paired development comparisons. Report field compatibility, first mismatch and evidence needed. Stop on missing or conflicting sources, equivalent evidence, timeout or need for data or execution. No substitution or scoring.",
@@ -13154,11 +13262,10 @@
     "members": [
      "DUE-PIN-RECOVERY"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 160,
     "effective": 160,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "DUE-LIFECYCLE",
      "DUE-PIN",
@@ -13171,7 +13278,8 @@
     "deliverables": [
      "DUE-PIN-RECOVERY"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T06:03:33+00:00"
    },
    {
     "id": "SESSION-TINY-PORT",
@@ -13698,10 +13806,10 @@
     "members": [
      "SESSION-EXPORT-BIND"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 158,
     "effective": 158,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-EXPORT-ROUNDTRIP",
      "SESSION-EXPORT-SCHEMA",
@@ -13714,8 +13822,10 @@
     "deliverables": [
      "SESSION-EXPORT-BIND"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T05:54:09+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T05:54:09+00:00",
+    "ended_at": "2026-12-20T05:59:46+00:00",
+    "outcome": "All 12 synthetic files matched their six issued masters. All 48 substitutions failed, including changes hidden by quantization."
    }
   ],
   "reserve": {
@@ -14582,7 +14692,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "10:59",
+   "elapsed": "11:07",
    "progress": null,
    "eta": "~07:11"
   }
