@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-36 - Restore a consistent prefix for both scheduling clocks (Agent)
+
+[Restored shifts](../session-selector/HANDOFF.md#restore-previous-answers-across-packed-batches-session-shift-restore) matched with explicit prior context. Assigning Tiny recurrence launch arguments (W03-ABI) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps targeted Tiny reads (T24-LOOKUP) and completed-answer integrity (SESSION-UPDATES) first. Add joint state restoration (SESSION-STATE-RESTORE, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.
+
+The shift fixture ended before write 16. The factor chain tested the rank change separately. Combine both in synthetic snapshots. Compare both FP32 shift slots, matrix, factors and write count for each owner against uninterrupted answer-only processing. Check both query orders and the next update at cuts around writes 15 through 17, separately for six- and eight-bit factors. Include siblings whose note changes rank before the card, dormant cards and reused IDs across users.
+
+Reject components from different generations even if their individual digests match, skipped writes, count drift and wrong owners. Stop on mismatch, ineffective injection, source drift or dependence on weights or device access. Keep cold-start, context and scoring restrictions. No native persistence claim. Withdraw if equivalent evidence appears. No queued task is superseded.
+
 ### D-1220-35 - Preserve completed answers through scheduling probes (Agent)
 
 [Complete scheduling inputs](../session-selector/HANDOFF.md#complete-batched-scheduling-inputs-session-encoder) passed with fixed values for 30 answer fields. Assigning previous answers across packed batches (SESSION-SHIFT-RESTORE) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps Tiny recurrence launch arguments (W03-ABI) and targeted snapshot reads (T24-LOOKUP) first. Add completed answers through scheduling probes (SESSION-UPDATES, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.
