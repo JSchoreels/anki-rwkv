@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T05:07:24+01:00",
- "updated": "2026-12-20 05:07",
- "material": "b87e79097b6d3d14",
+ "generated_at": "2026-12-20T05:12:30+01:00",
+ "updated": "2026-12-20 05:12",
+ "material": "790dae86cf8a8a4c",
  "summary": "running 002750",
  "graph": {
   "version": 1,
@@ -2776,13 +2776,14 @@
     "effective": 130,
     "level": 6,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Use published aggregates to determine when extra requests and integrity reads erase sparse byte savings. Report sparse, dense, partial and full cases separately. Stop on insufficient counts or need for execution. No measured latency claim.",
     "ref": "T24-BREAKEVEN",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T04:08:03+00:00",
+    "ended_at": "2026-12-20T04:11:49+00:00",
     "milestone": "T24-BREAKEVEN"
    },
    {
@@ -3125,13 +3126,14 @@
     "effective": 128,
     "level": 7,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Trace where logits, grade, masks and native reductions coexist before clipping and duplicate removal. Specify the minimum evidence for a future common source. Preserve the grade stop. Source only, no execution or retry.",
     "ref": "SESSION-GRADE-SOURCE",
     "path_minutes": 30,
     "assigned_at": "2026-12-20T04:06:19+00:00",
+    "ended_at": "2026-12-20T04:07:35+00:00",
     "milestone": "SESSION-GRADE-SOURCE"
    },
    {
@@ -3456,6 +3458,48 @@
     "assigned_at": "2026-12-20T00:46:25+00:00",
     "ended_at": "2026-12-20T00:52:36+00:00",
     "milestone": "SESSION-REPORT-STREAM"
+   },
+   {
+    "id": "SESSION-REVISION",
+    "title": "Training and scoring revision compatibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-CODEC",
+     "SESSION-GRADE-SOURCE"
+    ],
+    "priority": 132,
+    "effective": 132,
+    "level": 8,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Identify the minimum coherent source set per arm for loading, labels, loss and low-rank state. Reject mixed imports. Read historical code only.",
+    "ref": "SESSION-REVISION",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-REVISION"
+   },
+   {
+    "id": "SESSION-GRADE-CAPTURE",
+    "title": "Common-source grade capture",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-GRADE-SOURCE",
+     "SESSION-REPORT"
+    ],
+    "priority": 133,
+    "effective": 133,
+    "level": 8,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Capture synthetic logits, labels, masks and original costs together at the historical loss expressions. Verify packed ordering, unequal histories, clipping and subnormals independently. Preserve the earlier stop. No rerun or model execution.",
+    "ref": "SESSION-GRADE-CAPTURE",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "SESSION-GRADE-CAPTURE"
    },
    {
     "id": "SESSION-META-PREFIX",
@@ -4642,13 +4686,14 @@
     "effective": 129,
     "level": 13,
     "minutes": 30,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Separate technical gaps from required decisions for each size and clock, using the existing evidence and sensitivity result. No threshold or sample selection. Stop on missing authority or need for real inputs.",
     "ref": "SESSION-ADMISSION",
-    "wait_for": "lane",
     "path_minutes": 30,
+    "assigned_at": "2026-12-20T04:07:35+00:00",
+    "ended_at": "2026-12-20T04:08:03+00:00",
     "milestone": "SESSION-ADMISSION"
    },
    {
@@ -4853,6 +4898,48 @@
     "assigned_at": "2026-12-19T22:40:07+00:00",
     "ended_at": "2026-12-19T22:40:56+00:00",
     "milestone": "STATE-BATCH-BOUND"
+   },
+   {
+    "id": "SESSION-TINY-PORT",
+    "title": "Tiny scheduling adapter feasibility",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-ADMISSION",
+     "SESSION-CODEC"
+    ],
+    "priority": 134,
+    "effective": 134,
+    "level": 14,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Specify a Tiny scheduling interface and unsupported paths from the historical Small runner. Trace checkpoint roles, clocks, masks and cohort assumptions. Source only. No scoring or cohort transfer.",
+    "ref": "SESSION-TINY-PORT",
+    "wait_for": "lane",
+    "path_minutes": 30,
+    "milestone": "SESSION-TINY-PORT"
+   },
+   {
+    "id": "SESSION-W8-MASK",
+    "title": "Mask-safe compressed projection",
+    "lane": "CPU",
+    "needs": [
+     "SESSION-NATIVE-MASK",
+     "SESSION-MASK"
+    ],
+    "priority": 131,
+    "effective": 131,
+    "level": 14,
+    "minutes": 45,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Determine if post-quantization masking preserves every active coefficient and scale for six arm definitions. Compare against clearing weights first with invented rows only. Stop on source drift, missed controls or real inputs. No export.",
+    "ref": "SESSION-W8-MASK",
+    "path_minutes": 45,
+    "assigned_at": "2026-12-20T04:11:49+00:00",
+    "milestone": "SESSION-W8-MASK"
    },
    {
     "id": "DUE-GUARDS",
@@ -5434,7 +5521,13 @@
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED"
   ],
-  "reviews": [],
+  "reviews": [
+   {
+    "kind": "possible-superficial-milestone",
+    "id": "SESSION-GRADE-CAPTURE",
+    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
+   }
+  ],
   "milestones": [
    {
     "id": "SM231",
@@ -9122,11 +9215,10 @@
     "members": [
      "T24-BREAKEVEN"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 130,
     "effective": 130,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "T24-LOOKUP",
      "T24-COMMIT"
@@ -9138,7 +9230,10 @@
     "deliverables": [
      "T24-BREAKEVEN"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:08:03+00:00",
+    "ended_at": "2026-12-20T04:11:49+00:00",
+    "outcome": "Sparse savings disappear with one extra complete integrity read per partial read. Dense request totals remain unknown."
    },
    {
     "id": "SESSION-RANK-STREAM",
@@ -9584,10 +9679,10 @@
     "members": [
      "SESSION-GRADE-SOURCE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 128,
     "effective": 128,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-COST",
      "SESSION-REPORT"
@@ -9599,8 +9694,10 @@
     "deliverables": [
      "SESSION-GRADE-SOURCE"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T04:06:19+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:06:19+00:00",
+    "ended_at": "2026-12-20T04:07:35+00:00",
+    "outcome": "Original grade logits and costs coexist inside the variant loss function. Evidence must be captured before reduction."
    },
    {
     "id": "SESSION-META",
@@ -10170,6 +10267,74 @@
     "assigned_at": "2026-12-20T00:46:25+00:00",
     "ended_at": "2026-12-20T00:52:36+00:00",
     "outcome": "Both synthetic clocks matched the small references. Rejected 15 faults and verified packet release across three histories. No grade linkage or model verdict."
+   },
+   {
+    "id": "SESSION-REVISION",
+    "title": "Training and scoring revision compatibility",
+    "action": "Identify the minimum coherent source set per arm for loading, labels, loss and low-rank state. Reject mixed imports. Read historical code only.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-REVISION"
+    ],
+    "state": "waiting",
+    "priority": 132,
+    "effective": 132,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-CODEC",
+     "SESSION-GRADE-SOURCE"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-REVISION",
+    "deliverables": [
+     "SESSION-REVISION"
+    ],
+    "completed": 0
+   },
+   {
+    "id": "SESSION-GRADE-CAPTURE",
+    "title": "Common-source grade capture",
+    "action": "Capture synthetic logits, labels, masks and original costs together at the historical loss expressions. Verify packed ordering, unequal histories, clipping and subnormals independently. Preserve the earlier stop. No rerun or model execution.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-GRADE-CAPTURE"
+    ],
+    "state": "waiting",
+    "priority": 133,
+    "effective": 133,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-GRADE-SOURCE",
+     "SESSION-REPORT"
+    ],
+    "level": 8,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-GRADE-CAPTURE",
+    "deliverables": [
+     "SESSION-GRADE-CAPTURE"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-META-PREFIX",
@@ -11134,7 +11299,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T04:01:07+00:00",
-    "ended_at": "2026-12-20T04:06:19+00:00"
+    "ended_at": "2026-12-20T04:06:19+00:00",
+    "outcome": "Two invented requests preserved 12 ordered pairs. All 62 faulty cases were rejected. No integration or model verdict."
    },
    {
     "id": "SESSION-META-PIPE",
@@ -11678,11 +11844,10 @@
     "members": [
      "SESSION-ADMISSION"
     ],
-    "state": "waiting",
+    "state": "done",
     "priority": 129,
     "effective": 129,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SESSION-POWER",
      "SESSION-CAL-SCOPE",
@@ -11696,7 +11861,10 @@
     "deliverables": [
      "SESSION-ADMISSION"
     ],
-    "completed": 0
+    "completed": 1,
+    "assigned_at": "2026-12-20T04:07:35+00:00",
+    "ended_at": "2026-12-20T04:08:03+00:00",
+    "outcome": "All four real comparisons remain on hold. Cohort, precision and decision rules are unresolved."
    },
    {
     "id": "SESSION-POOL-BRIDGE",
@@ -11849,6 +12017,38 @@
     "outcome": "No per-arm native mask established for any of the six arms. Require explicit mapping or proof of zero contribution."
    },
    {
+    "id": "SESSION-TINY-PORT",
+    "title": "Tiny scheduling adapter feasibility",
+    "action": "Specify a Tiny scheduling interface and unsupported paths from the historical Small runner. Trace checkpoint roles, clocks, masks and cohort assumptions. Source only. No scoring or cohort transfer.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-TINY-PORT"
+    ],
+    "state": "waiting",
+    "priority": 134,
+    "effective": 134,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "SESSION-ADMISSION",
+     "SESSION-CODEC"
+    ],
+    "level": 14,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-TINY-PORT",
+    "deliverables": [
+     "SESSION-TINY-PORT"
+    ],
+    "completed": 0
+   },
+   {
     "id": "SESSION-DISAGREE",
     "title": "Accuracy when scheduling decisions disagree",
     "action": "Decide whether accuracy gains occur on recorded cards whose due status changes. Partition synthetic paired outcomes by both due, neither due and each arm alone at 82%, then 80% and 85%. Reconcile equal-history loss, errors and paired uncertainty. Reject membership swaps, future clocks, alternative labels and denominator drift. Stop on mismatch, ineffective injection, source drift, equivalent evidence or real inputs. No scoring or retention claim.",
@@ -11884,6 +12084,40 @@
     "assigned_at": "2026-12-20T03:31:29+00:00",
     "ended_at": "2026-12-20T03:39:02+00:00",
     "outcome": "All six synthetic examples detected worse predictions on changed decisions despite better overall loss. Keep separate contributions. No model verdict."
+   },
+   {
+    "id": "SESSION-W8-MASK",
+    "title": "Mask-safe compressed projection",
+    "action": "Determine if post-quantization masking preserves every active coefficient and scale for six arm definitions. Compare against clearing weights first with invented rows only. Stop on source drift, missed controls or real inputs. No export.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small",
+     "Tiny"
+    ],
+    "models": [
+     "Small session factorial (SM238)",
+     "Tiny session history (SM239)"
+    ],
+    "members": [
+     "SESSION-W8-MASK"
+    ],
+    "state": "claimed",
+    "priority": 131,
+    "effective": 131,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SESSION-NATIVE-MASK",
+     "SESSION-MASK"
+    ],
+    "level": 14,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SESSION-W8-MASK",
+    "deliverables": [
+     "SESSION-W8-MASK"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-20T04:11:49+00:00"
    }
   ],
   "reserve": {
@@ -11898,9 +12132,9 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
-   "needs_refill": true,
+   "needs_refill": false,
    "watchdog": "active"
   }
  },
@@ -12750,7 +12984,7 @@
    "track": "accuracy",
    "ticket": "002750-sm238",
    "started": "19:57",
-   "elapsed": "9:09",
+   "elapsed": "9:15",
    "progress": null,
    "eta": "~07:11"
   }
@@ -18134,6 +18368,74 @@
   }
  ],
  "results": [
+  {
+   "id": "T24-BREAKEVEN",
+   "track": "size",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:08:30+01:00",
+   "gpu_minutes": 0,
+   "name": "Tiny snapshot read economics (T24-BREAKEVEN)",
+   "eval": "Aggregate cost model over 172 queries per request type",
+   "takeaway": "At eight sparse recovery points, a card and note save bytes below 11,072 equivalent bytes of overhead per extra request.",
+   "detail": {
+    "verdict": "One additional full integrity read per partial read erases the savings. Dense read costs and native latency remain unknown.",
+    "notes": [
+     "The sibling and scattered thresholds are 6,966 and 3,182 equivalent bytes per additional request."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-ADMISSION",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:07:58+01:00",
+   "gpu_minutes": 0,
+   "name": "Development admission decision (SESSION-ADMISSION)",
+   "eval": "Two sizes at question time and the previous answer",
+   "takeaway": "All four Small and Tiny comparisons remain on hold. Training receipts alone cannot establish scoring eligibility.",
+   "detail": {
+    "verdict": "Freeze the cohort, precision and calibration rules separately from verifying the event mapping and grade evidence.",
+    "notes": [
+     "No cohort selection, scoring, deployment or training change."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-GRADE-SOURCE",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:07:30+01:00",
+   "gpu_minutes": 0,
+   "name": "Shared grade evidence (SESSION-GRADE-SOURCE)",
+   "eval": "Pinned source review only",
+   "takeaway": "The variant loss function retains the original logits and grade costs together immediately before it returns statistics.",
+   "detail": {
+    "verdict": "Future grade evidence must link these rows to the same evaluator totals before duplicate removal. The previous failure remains closed.",
+    "notes": [
+     "The returned statistics omit the original logits and individual four-grade costs."
+    ]
+   }
+  },
+  {
+   "id": "SESSION-REQUEST",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T05:05:13+01:00",
+   "gpu_minutes": 0,
+   "name": "Scorer request integrity (SESSION-REQUEST)",
+   "eval": "Synthetic Small and Tiny requests",
+   "takeaway": "Two invented requests accepted 12 ordered user and model pairs and rejected 62 faulty cases.",
+   "detail": {
+    "verdict": "Ten source markers matched. Effective flags and identities still need independent verification. No real scoring.",
+    "notes": [
+     "Rejected changed membership, alternate labels, stale output and incomplete results."
+    ]
+   }
+  },
   {
    "id": "SESSION-NATIVE-STATE",
    "track": "accuracy",
