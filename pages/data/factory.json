@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:37:50+01:00",
- "updated": "2026-12-20 08:37",
- "material": "3b4fa4a6a9f57319",
+ "generated_at": "2026-12-20T08:42:01+01:00",
+ "updated": "2026-12-20 08:42",
+ "material": "5039ed80faee246e",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -3950,13 +3950,14 @@
     "effective": 186,
     "level": 8,
     "minutes": 60,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Determine whether a single read-only snapshot can link both Tiny controls to a shared queue and registry without per-arm overrides. Reject substitutions and partial releases on invented records.",
     "ref": "TINY-GAP-SNAPSHOT",
     "path_minutes": 60,
     "assigned_at": "2026-12-20T07:35:39+00:00",
+    "ended_at": "2026-12-20T07:41:52+00:00",
     "milestone": "TINY-GAP-SNAPSHOT"
    },
    {
@@ -4759,13 +4760,13 @@
     "effective": 187,
     "level": 10,
     "minutes": 60,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Determine whether original event keys survive two invented exports, benchmark filtering and both clock queries. Reject ambiguous identities and changed predecessors. No real histories or scoring.",
     "ref": "SESSION-CROSSWALK",
-    "wait_for": "lane",
     "path_minutes": 60,
+    "assigned_at": "2026-12-20T07:41:52+00:00",
     "milestone": "SESSION-CROSSWALK"
    },
    {
@@ -12250,10 +12251,10 @@
     "members": [
      "TINY-GAP-SNAPSHOT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 186,
     "effective": 186,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "TINY-GAP-ANCHORS"
     ],
@@ -12264,8 +12265,9 @@
     "deliverables": [
      "TINY-GAP-SNAPSHOT"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-20T07:35:39+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-20T07:35:39+00:00",
+    "ended_at": "2026-12-20T07:41:52+00:00"
    },
    {
     "id": "SESSION-REPORT-STREAM",
@@ -13684,11 +13686,10 @@
     "members": [
      "SESSION-CROSSWALK"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 187,
     "effective": 187,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-CLOCK",
      "SESSION-EQUALIZE",
@@ -13701,7 +13702,8 @@
     "deliverables": [
      "SESSION-CROSSWALK"
     ],
-    "completed": 0
+    "completed": 0,
+    "assigned_at": "2026-12-20T07:41:52+00:00"
    },
    {
     "id": "DUE-SIBLINGS",
@@ -15299,7 +15301,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 3,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16151,7 +16153,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:15",
+   "elapsed": "1:19",
    "progress": null,
    "eta": "~18:36"
   }
