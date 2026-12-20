@@ -83,12 +83,14 @@ The [Tiny scheduling driver](session-selector/HANDOFF.md#tiny-scheduling-driver-
 
 Both [Tiny handoff orders](session-selector/HANDOFF.md#tiny-candidate-handoff-tiny-gap-handover) passed on invented evidence. The [public split](session-selector/COMPARISONS.md#development-split-feasibility-session-split-map) assigns all histories to training, validation or final test. No independent development cohort is established. Keep real scoring on hold.
 
-The [next priorities](decisions/DECISIONS-full.md#d-1220-73---check-the-completed-control-and-offline-arithmetic-agent) cost zero GPU minutes.
+The [shared Tiny control reader](session-selector/HANDOFF.md#shared-tiny-control-records-tiny-gap-snapshot) verified both invented controls together and rejected 15 faults. The check does not establish real control eligibility.
 
-1. Shared Tiny control records (TINY-GAP-SNAPSHOT) tests one consistent evidence snapshot for both controls.
-2. Benchmark event crosswalk (SESSION-CROSSWALK) checks review identities from two invented exports through both query clocks.
-3. Small control projection weights (SESSION-MASTER-MASK) checks whether the disabled columns stayed zero across both completed passes.
-4. Tiny recurrence instruction order (W03-CODEGEN) checks arithmetic dependencies from offline compiler output.
+The [next priorities](decisions/DECISIONS-full.md#d-1220-74---compare-tiny-normalization-instructions-offline-agent) cost zero GPU minutes.
+
+1. Benchmark event crosswalk (SESSION-CROSSWALK) checks review identities from two invented exports through both query clocks.
+2. Small control projection weights (SESSION-MASTER-MASK) checks whether the disabled columns stayed zero across both completed passes.
+3. Tiny recurrence instruction order (W03-CODEGEN) checks arithmetic dependencies from offline compiler output.
+4. Tiny normalization instruction order (W02-CODEGEN) compares the native and candidate 64-channel gradients offline.
 
 The [build 126 traces](cadence-pack/HANDOFF.md) found two moving clocks and limited refresh coverage at fixed ranks. A queue read can reuse installed scores. The [streamed rank check](session-selector/HANDOFF.md) matched the small exhaustive reference at both clocks. These results do not establish desktop behavior or accuracy.
 

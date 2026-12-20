@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-74 - Compare Tiny normalization instructions offline (Agent)
+
+The [shared control reader](../session-selector/HANDOFF.md#shared-tiny-control-records-tiny-gap-snapshot) rejected 15 synthetic faults including three changes between reads. Live control admission and real scoring stay closed. The fresh D-1219-02 review found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.
+
+Proceed with the [benchmark event crosswalk](../session-selector/HANDOFF.md#benchmark-event-crosswalk-session-crosswalk) under D-1220-72. One detached single-thread CPU ticket on invented evidence, five minutes reserved with a 275-second cap. Stop on pause, missing evidence, drift, discrepancy, missed fault, timeout or device use. Preserve failures without retry. Keep Small control projection weights (SESSION-MASTER-MASK) and Tiny recurrence instruction order (W03-CODEGEN) next under D-1220-73.
+
+Add Tiny normalization instruction order (W02-CODEGEN), 60 CPU minutes of preparation and one isolated single-thread CPU check capped at five minutes. Earlier 32-channel checks cannot establish the native 64-channel behavior. Use the existing offline compiler and installed binary only. Compare the pinned wide candidate to native 64-channel FP32 and BF16 affine gradients. Record source and binary hashes, operand order, fused operations, accumulation precision, shuffle offsets and final rounding. Stop on missing tooling, ambiguous symbols, architecture or flags, mismatched arithmetic or any need for device access. No installation, CUDA context, device parity or timing claim.
+
+Small gap (SM238-GAP) remains next. The four permits cover 1,940 minutes, 174 below warning. The next Small assignment would leave 1,266. Keep recovery open until independent eligibility, enforcement, evaluation feasibility and budget are established. Preserve grade stops and the December 28 exploration review.
+
 ### D-1220-73 - Check the completed control and offline arithmetic (Agent)
 
 The [Tiny handoff](../session-selector/HANDOFF.md#tiny-candidate-handoff-tiny-gap-handover) rejected 20 invalid states and four duplicate attempts. The [development split review](../session-selector/COMPARISONS.md#development-split-feasibility-session-split-map) found all 10,000 histories allocated to training, validation or final test. No independent development cohort is established. Keep scoring on hold. The fresh D-1219-02 review found no superseded job. Four-week GPU shares remain 81.81% accuracy, 12.54% size, 0.72% speed and 4.94% delivery.

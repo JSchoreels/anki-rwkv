@@ -2873,3 +2873,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 6 pushed: ok (origin/main includes 03c30a39, preceding scan 401,492 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
 - Both claims cleared. Tiny handoff evidence and development split review published.
+
+## 2026-12-20 08:39 Brussels — Tiny snapshot guard administration (002982-factory-snapshot-guard)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a · 5 handoff: n/a
+- 6 pushed: ok (origin/main includes c13e5d69, preceding scan 401,492 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Both claims cleared. Mid-read guard corrected before the first submission.
+
+## 2026-12-20 08:40 Brussels — Shared Tiny control records (002983-tinygapsnapshot)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: ok (1.3 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: ok · 6 pushed: ok (401,500 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 detached: ok · 9 outside work: ok (CPU claim released, no timing overlap)
+- Verified wrapper, checker, reader and receipt 6cfc00ff. Two synthetic controls, four passes and 15 rejected faults including three during verification.

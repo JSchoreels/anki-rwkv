@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T08:42:01+01:00",
- "updated": "2026-12-20 08:42",
- "material": "5039ed80faee246e",
+ "generated_at": "2026-12-20T08:44:44+01:00",
+ "updated": "2026-12-20 08:44",
+ "material": "2a3e0a9accc1c538",
  "summary": "running 002956",
  "graph": {
   "version": 1,
@@ -5584,6 +5584,27 @@
     "assigned_at": "2026-12-20T02:51:18+00:00",
     "ended_at": "2026-12-20T03:01:24+00:00",
     "milestone": "W03-ABI"
+   },
+   {
+    "id": "W02-CODEGEN",
+    "title": "Tiny normalization instruction order",
+    "lane": "CPU",
+    "needs": [
+     "W02-ABI",
+     "W02-ARITHMETIC"
+    ],
+    "priority": 190,
+    "effective": 190,
+    "level": 14,
+    "minutes": 60,
+    "state": "waiting",
+    "reason": "CPU already reserved",
+    "ticket": null,
+    "action": "Determine whether native 64-channel affine gradients and the wide candidate share operand order, accumulation, shuffle offsets and final rounding. Offline compiler and disassembly only.",
+    "ref": "W02-CODEGEN",
+    "wait_for": "lane",
+    "path_minutes": 60,
+    "milestone": "W02-CODEGEN"
    },
    {
     "id": "DUE-200",
@@ -12267,7 +12288,8 @@
     ],
     "completed": 1,
     "assigned_at": "2026-12-20T07:35:39+00:00",
-    "ended_at": "2026-12-20T07:41:52+00:00"
+    "ended_at": "2026-12-20T07:41:52+00:00",
+    "outcome": "Two synthetic controls and four passes verified together. All 15 faults were rejected, including three changes between reads. No live control admission."
    },
    {
     "id": "SESSION-REPORT-STREAM",
@@ -13448,6 +13470,38 @@
     "assigned_at": "2026-12-20T02:51:18+00:00",
     "ended_at": "2026-12-20T03:01:24+00:00",
     "outcome": "Both Tiny host paths passed 140 simulated calls over 35 lengths. All 356 invalid cases were rejected. The trainer restored its length limit. Device behavior and speed remain untested."
+   },
+   {
+    "id": "W02-CODEGEN",
+    "title": "Tiny normalization instruction order",
+    "action": "Determine whether native 64-channel affine gradients and the wide candidate share operand order, accumulation, shuffle offsets and final rounding. Offline compiler and disassembly only.",
+    "goal": "Training speed",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Filtered Tiny (SM226)"
+    ],
+    "members": [
+     "W02-CODEGEN"
+    ],
+    "state": "waiting",
+    "priority": 190,
+    "effective": 190,
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
+    "needs": [
+     "W02-ABI",
+     "W02-ARITHMETIC"
+    ],
+    "level": 10,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "W02-CODEGEN",
+    "deliverables": [
+     "W02-CODEGEN"
+    ],
+    "completed": 0
    },
    {
     "id": "SESSION-MASK-BIND",
@@ -15301,7 +15355,7 @@
     "SM239-NONE",
     "SM239-HISTORY"
    ],
-   "cpu_milestones": 2,
+   "cpu_milestones": 3,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16153,7 +16207,7 @@
    "track": "accuracy",
    "ticket": "002956-sm238",
    "started": "07:22",
-   "elapsed": "1:19",
+   "elapsed": "1:22",
    "progress": null,
    "eta": "~18:36"
   }
@@ -21607,6 +21661,23 @@
     "verdict": "Prepare the masks first. No additional GPU minutes admitted.",
     "notes": [
      "The proposed contrasts each change only column 24 relative to their matched control."
+    ]
+   }
+  },
+  {
+   "id": "TINY-GAP-SNAPSHOT",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-20",
+   "ended_at": "2026-12-20T08:40:31+01:00",
+   "gpu_minutes": 0,
+   "name": "Shared Tiny control records (TINY-GAP-SNAPSHOT)",
+   "eval": "One invented registry, queue and release list",
+   "takeaway": "Both synthetic controls and all four passes verified together. The reader rejected 15 faults including three changes between reads.",
+   "detail": {
+    "verdict": "A before-and-after check cannot detect changes restored between reads. No real controls were admitted.",
+    "notes": [
+     "No real predictions or additional GPU work."
     ]
    }
   },
