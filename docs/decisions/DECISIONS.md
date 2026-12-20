@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-20
 
+- **Agent** - [Restore previous answers across packed batches (D-1220-32)](DECISIONS-full.md#d-1220-32---restore-previous-answers-across-packed-batches-agent). Exclude cold starts and cuts without prior context. Check dormant cards without replaying answers.
 - **Agent** - [Check complete batched scheduling inputs (D-1220-31)](DECISIONS-full.md#d-1220-31---check-complete-batched-scheduling-inputs-agent). Require all 98 fields to agree with scalar references across six masks.
 - **Agent** - [Test safe replacement of shared Tiny snapshots (D-1220-30)](DECISIONS-full.md#d-1220-30---test-safe-replacement-of-shared-tiny-snapshots-agent). Keep full copies for dense updates. Check sparse savings under simulated interruptions.
 - **Agent** - [Match idle queue scores to recorded scheduling predictions (D-1220-29)](DECISIONS-full.md#d-1220-29---match-idle-queue-scores-to-recorded-scheduling-predictions-agent). Verify the same score for a repeated card before reporting stability and accuracy together.

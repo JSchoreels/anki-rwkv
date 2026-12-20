@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1220-32 - Restore previous answers across packed batches (Agent)
+
+[Packed query ownership](../session-selector/HANDOFF.md#previous-answer-ownership-through-packed-queries-session-shift-select) matched with prior context. Cold starts and cuts without context remain ineligible. Assigning matched queue scores (SESSION-POOL-BRIDGE) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps safe replacement of shared Tiny snapshots (T24-COMMIT) and complete batched scheduling inputs (SESSION-ENCODER) first. Add previous answers across packed batches (SESSION-SHIFT-RESTORE, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.
+
+Three prior rows covered every entity in the fixture. A dormant card may need a much older answer. Compare stored shifts for each history, layer and entity against uninterrupted synthetic reads without replaying earlier answers. Include dormant cards, sibling notes, overlapping IDs, unequal histories, both query orders, padding and cuts before and between queries. Require exact ownership on five layers, exact eight-bit shift reads for both mixers on card and note, and unchanged true updates.
+
+Reject missing, stale and cross-user slots, duplicate writes and cold probe starts. Stop on mismatch, ineffective fault, source drift or weight or device dependence. No native persistence claim, scoring or change to training. Withdraw if equivalent evidence appears. No queued task is superseded.
+
 ### D-1220-31 - Check complete batched scheduling inputs (Agent)
 
 [Tiny gradients across capture boundaries](../w03-parity/HANDOFF.md#tiny-gradients-across-capture-boundaries-w03-seams) passed on the CPU. Retain the gradient controls because forward outputs missed the deliberate detach. Assigning previous-answer ownership (SESSION-SHIFT-SELECT) left two independent CPU preparations. Four-week GPU shares remain about 81% accuracy, 13% size, 1% speed and 5% delivery. The fresh ranking under D-1219-02 keeps matched queue scores (SESSION-POOL-BRIDGE) and safe replacement of shared Tiny snapshots (T24-COMMIT) first. Add complete batched scheduling inputs (SESSION-ENCODER, 60 CPU minutes) third. Preserve the 2,614 unstarted GPU minutes.
