@@ -123,7 +123,7 @@ The [public export specifications](session-selector/COMPARISONS.md#public-event-
 
 After Tiny history started on December 21, Tiny lapse memory was the only unstarted permit. Its 65 GPU minutes leave a shortfall of 1,375 minutes against the 24-hour floor and 1,735 against refill. No independent CPU milestone is ready.
 
-1. **Tiny session history (SM239).** Finish the history arm on identical inputs, with a 296-minute estimate and 380-minute cap. Verify order, continuation, receipts and masks. Stop for review on failure. Keep [scoring separate](#evaluation-is-separate) for both sizes.
+1. **Tiny session history (SM239).** Finish the history arm on identical inputs, with a 296-minute estimate and 380-minute cap. Verify order, continuation, receipts and masks. Reuse the two control checkpoints’ verified column counts. Verify the Tiny eight-bit low-rank factors and shifts separately before evaluation. Stop for review on failure. Keep [scoring separate](#evaluation-is-separate) for both sizes.
 2. **Tiny lapse memory (SM240-PAIR).** Compare three past-only signals against baseline on the fixed 128 screening histories, 65 GPU minutes estimated and 120 maximum. Verify file hashes, learned columns and label alignment before interpreting the screen.
 3. **Tiny speed and size (W03, W02, SM225).** Allow zero new GPU minutes. Reopen speed on authenticated matching compiler output or proven driver isolation across the process tree. Reopen size on a demonstrated precision fix or measurable replay savings.
 
@@ -278,4 +278,4 @@ The [preflight](../scripts/check_tiny_gap_preflight.py) binds the draft checker 
 | Both controls completed and independently verified | Reassess both candidate identities, masks and destinations together. Require tested enforcement before reservation, at claim acquisition and immediately before execution. Verify the second candidate cannot proceed after a failed first one. No automatic retry. |
 | Evaluation and budget | The [benchmark packet](session-selector/COMPARISONS.md#development-benchmark-admission-packet-session-packet) still lacks roster and event provenance. Require a feasible paired evaluation route including grade evidence, a separate ranked training decision and a distinct budget. Scoring needs its own admission. |
 
-The current 1,940 minutes exclude both proposals. Even provisional credit would disappear during a control run. A plan that depends on this pair alone cannot guarantee the 24-hour floor.
+The December 20 estimate of 1,940 minutes excluded both proposals. The [current reserve](#reserve-priorities) still excludes them. Tiny control training has finished, while Tiny history remains in progress. A plan that depends on this pair alone cannot guarantee the 24-hour floor.

@@ -5,7 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-21
 
-- **Agent** - [Preserve the Tiny preset mask (D-1221-05)](DECISIONS-full.md#d-1221-05---preserve-the-tiny-preset-mask-agent). Both control checkpoints passed. Tiny history started automatically. Only Tiny lapse memory remains unstarted.
+- **Agent** - [Preserve the Tiny preset mask (D-1221-05)](DECISIONS-full.md#d-1221-05---preserve-the-tiny-preset-mask-agent). Both control checkpoints passed. Tiny history started automatically. Tiny lapse memory covers the remaining 65 unstarted GPU minutes.
 - **Agent** - [Close Small training and keep scoring on hold (D-1221-04)](DECISIONS-full.md#d-1221-04---close-small-training-and-keep-scoring-on-hold-agent). All eight Small checkpoints matched their session masks. Keep the preset masked. The dispatcher started Tiny control under its existing permit. Tiny history and Tiny lapse memory cover 361 unstarted GPU minutes.
 - **Agent** - [Keep the Small preset mask after the gap check (D-1221-03)](DECISIONS-full.md#d-1221-03---keep-the-small-preset-mask-after-the-gap-check-agent). Both Small gap passes matched the control order. Combined Small started under its existing permit. Accuracy remains unmeasured.
 - **You** - [Plan offline comparisons at equal knowledge (D-1221-02)](DECISIONS-full.md#d-1221-02---plan-offline-comparisons-at-equal-knowledge-you). Keep [Reviews saved at equal knowledge (SM241)](../sm241/PLAN.md) as a scheduling idea. No participant assignments, compute allocation or queue changes.

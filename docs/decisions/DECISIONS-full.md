@@ -19,6 +19,8 @@ The [Tiny control (SM239-NONE)](../FACTORY_SESSION_RESERVE.md#operator-handoff) 
 
 The dispatcher started Tiny with position and recent lapses (SM239-HISTORY, 003031-sm239) under D-1219-02. Allow 296 estimated GPU minutes, 380 maximum. Reuse the control checks when reviewing the pair. Keep scoring on hold for independent mappings, exposure evidence and eligible histories. No live behavior or release changes. Tiny lapse memory retains the sole unstarted permit, 65 minutes estimated and 120 maximum.
 
+**Post-training review.** Preserve the [three priorities](../FACTORY_SESSION_RESERVE.md#reserve-priorities). The four-week total of 500.39 GPU hours splits 85.98% accuracy, 8.62% size, 0.68% speed and 4.72% delivery. No new GPU packet or independent CPU milestone qualified. The 65 unstarted minutes leave a gap of 1,375 against the floor and 1,735 against refill. Keep the Tiny gap proposals outside the reserve. Reassess at the history receipt, on a new assignment or when evidence changes.
+
 ### D-1221-04 - Close Small training and keep scoring on hold (Agent)
 
 [Small session factorial (SM238)](../FACTORY_SESSION_RESERVE.md#operator-handoff) completed four matched arms in 2,727.1 GPU minutes. The [checkpoint review (SM238-REVIEW)](../session-selector/HANDOFF.md#small-session-checkpoint-review-sm238-review) verified the combined arm against three archived checks. All eight checkpoints had the expected session weights and retained all 128 preset weights. Preserve the preset mask. Reopen unmasked export only with verified equivalence.

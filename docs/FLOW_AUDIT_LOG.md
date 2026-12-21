@@ -3218,3 +3218,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 6 pushed: ok, main current and zero stray copies among 401,664 ignored files · 7 timing docs: n/a · 8 waiting agent: ok, detached launcher · 9 outside work: ok, held cpu-heavy throughout
 - The receipt (b9e883d9) matches the log. Both passes require the preset mask.
 - Resolved in the result publication. The selector handoff now includes the ticket, both output paths and receipt hash.
+
+## 2026-12-21 22:29 Brussels — Tiny control publication (003032-factory-tiny-control)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok, Tiny control publication (4967d32d) on origin/main. The projection check scan found zero stray copies among 401,664 ignored files.
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- The operator released both Git and ledger claims without launching a worker. The publication includes the corrected [selector handoff](session-selector/HANDOFF.md#tiny-control-projection-weights-sm239-control-mask).
