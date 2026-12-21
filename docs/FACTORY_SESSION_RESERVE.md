@@ -57,7 +57,9 @@ The Small control without session inputs (SM238-NONE, 002750-sm238) started auto
 
 All four Small arms completed training in 2,727.1 GPU minutes. The [checkpoint review (SM238-REVIEW)](session-selector/HANDOFF.md#small-session-checkpoint-review-sm238-review) verified both passes for each arm. Preserve the preset mask. No accuracy or scheduling result is available. The [evaluation requirements](#evaluation-is-separate) still apply.
 
-The dispatcher started Tiny without session inputs (SM239-NONE, 003027-sm239) at 17:24:37 Brussels. Its input receipt confirms the Tiny architecture, columns 22 and 24–29 masked, seed 2026 and full grade weight. Allow 296 estimated GPU minutes, 380 maximum. Check both passes against the Tiny template at completion. Tiny history and Tiny lapse memory have 361 estimated minutes between them.
+**December 21, 22:23 Brussels.** Tiny without session inputs (SM239-NONE, 003027-sm239) finished in 299.0 GPU minutes against 296 estimated and 380 maximum. Both filtered passes matched the planned orders, initialization, continuous schedule and optimizer handoff. Verified both master and optimizer hashes, 44,012 finite updates, 8,000 histories, 1,159,171,972 presentations and 1,007,137,044 Instant labels. Final master SHA256 `53c4ad44cb2796ecefc1d0a37cfea6193c4392ea4878840eac45e6239ac1c697`. Receipt `02e7a211278da335b557d9aff0356fc4e1362e28c805bc85493e1158939cf998`. The [control projection check](session-selector/HANDOFF.md#tiny-control-projection-weights-sm239-control-mask) found zero weights across all six session columns in both passes. Preserve the preset mask.
+
+Tiny with position and recent lapses (SM239-HISTORY, 003031-sm239) started automatically at 22:23:39 Brussels. The input receipt confirms the same Tiny architecture, columns 22 and 24–27 masked, seed 2026 and full grade weight. Allow 296 estimated GPU minutes, 380 maximum. After successful exit verify both pass receipts, orders, continuation and hashes. Verify the history checkpoints against the same Tiny inventory. Check for active columns 28 and 29, zeros on 24–27 and preset 22 separately. Reuse the control evidence. No scoring or accuracy conclusion.
 
 ## CPU priorities for session comparisons
 
@@ -119,9 +121,9 @@ The [public export specifications](session-selector/COMPARISONS.md#public-event-
 
 ### Reserve priorities
 
-After the Tiny control started on December 21, the two unstarted permits covered 361 GPU minutes. That leaves 1,079 minutes below the 24-hour floor and 1,439 below refill. The next start leaves 65 minutes. No independent CPU milestone is ready. Preparing the Tiny checkpoint reader belongs to the existing review and adds no reserve credit.
+After Tiny history started on December 21, Tiny lapse memory was the only unstarted permit. Its 65 GPU minutes leave a shortfall of 1,375 minutes against the 24-hour floor and 1,735 against refill. No independent CPU milestone is ready.
 
-1. **Tiny session history (SM239).** Finish the control, then test position and recent lapses on identical inputs. Each arm has a 296-minute estimate and 380-minute cap. Verify order, continuation, receipts and both masks. A failure holds the other arm for review. Keep [scoring separate](#evaluation-is-separate) for both sizes.
+1. **Tiny session history (SM239).** Finish the history arm on identical inputs, with a 296-minute estimate and 380-minute cap. Verify order, continuation, receipts and masks. Stop for review on failure. Keep [scoring separate](#evaluation-is-separate) for both sizes.
 2. **Tiny lapse memory (SM240-PAIR).** Compare three past-only signals against baseline on the fixed 128 screening histories, 65 GPU minutes estimated and 120 maximum. Verify file hashes, learned columns and label alignment before interpreting the screen.
 3. **Tiny speed and size (W03, W02, SM225).** Allow zero new GPU minutes. Reopen speed on authenticated matching compiler output or proven driver isolation across the process tree. Reopen size on a demonstrated precision fix or measurable replay savings.
 

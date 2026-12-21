@@ -3196,3 +3196,25 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (d7a0404d on origin/main, preceding scan 401,644 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
 - The operator released the Git and ledger claims without launching a worker. The publication includes the corrected [selector handoff](session-selector/HANDOFF.md#small-session-checkpoint-review-sm238-review).
+
+## 2026-12-21 17:33 Brussels — Small training priorities review (003030-factory-small-review)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok, reserve update (d78c00be) on origin/main. The preceding scan (003028) found zero stray copies among 401,644 ignored files.
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- The operator released the Git claim. Only documentation changed and the claim launched no worker.
+
+## 2026-12-21 22:25 Brussels — Tiny training without session inputs (003027-sm239)
+- verdict: clean
+- 1 lane: ok, accuracy training · 2 quiet: n/a · 3 expected: ok (299.0 GPU minutes against 296 estimated and 380 reserved) · 4 exit: ok (0)
+- 5 handoff: ok, [operator handoff](FACTORY_SESSION_RESERVE.md#operator-handoff) names the ticket and both output paths · 6 pushed: ok, main current and training revision 5bacb654 on remote branches, 401,656 ignored files and zero stray copies
+- 7 timing docs: n/a · 8 waiting agent: ok, detached watchdog · 9 outside work: ok, concurrent CPU inspection held its own claim
+- The queue released GPU and training-source at 22:23:39 Brussels. The completion receipt (02e7a211) matches this ticket. No scoring or speed result.
+
+## 2026-12-21 22:27 Brussels — Tiny control projection verification (003033-tinycontrolmask)
+- verdict: 1 violation
+- 1 lane: ok, CPU verification · 2 quiet: n/a · 3 expected: ok (2.2 seconds of 5 minutes) · 4 exit: ok (0)
+- 5 handoff: VIOLATION, the committed [selector handoff](session-selector/HANDOFF.md#tiny-control-projection-weights-sm239-control-mask) at 55a79089 lacks the ticket and output paths. The local update names the ticket, `queue.log` and `passed.json`. Include it in the pending publication.
+- 6 pushed: ok, main current and zero stray copies among 401,664 ignored files · 7 timing docs: n/a · 8 waiting agent: ok, detached launcher · 9 outside work: ok, held cpu-heavy throughout
+- The receipt (b9e883d9) matches the log. Both passes require the preset mask.
+- Resolved in the result publication. The selector handoff now includes the ticket, both output paths and receipt hash.

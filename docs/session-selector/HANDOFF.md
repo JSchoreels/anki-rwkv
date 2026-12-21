@@ -855,3 +855,11 @@ The local records for Combined Small projection verification (003028-sessionboth
 Counts are nonzero weights per input column and agree across both passes. Preset column 22 retained 128 nonzero weights in every checkpoint. Keep the input mask during inference and block unmasked export. Receipt SHA256 `7508e95dde22505039199cc38bf4d129ff9e2c2bc83330996f154ba5b85050fb`.
 
 Scoring still requires independent producer event and card mappings, exposure records for the starting weights, eligible histories and authenticated label masks. Keep the [paired comparison requirements](COMPARISONS.md). Training alone establishes neither prediction quality nor due count stability.
+
+## Tiny control projection weights (SM239-CONTROL-MASK)
+
+After the successful Tiny control (003027-sm239) receipt check, inspect both completed master files once with the [CPU checker](../../scripts/check_tiny_control_mask.py). Require frozen receipt and pass hashes before weights-only decoding on one CPU thread. Compare against the independent Tiny inventory of 210 finite FP32 tensors and 185,825 parameters. Require exact zeros on columns 24–29 in both passes. Record preset 22 separately and keep the mask. Stop on mismatch. No inference or active checkpoint access.
+
+Use the local launcher `artifacts/factory-page/codex/tiny-control-mask/fixtures.py` (SHA256 `a8d8189539da40a0b18e712e7112c4e63fbe574e99a8eee5cfc59c3fedfece64`) and LF-normalized checker `03cbfac2eaf1ce4319da97331a21f072a99d0a41bbc666da09b6aa0192422954`. Reserve five minutes in the CPU-heavy lane, with a 275-second child limit. The launcher writes `queue.log` and `passed.json` beside it. Reuse this evidence when the Tiny history arm completes.
+
+**December 21, 22:26 Brussels.** Tiny control projection verification (003033-tinycontrolmask) passed in 2.2 seconds. Both files matched the pinned inventory. All six session columns were zero in both passes. Each retained 128 nonzero preset weights. Preserve the preset mask at inference and keep unmasked export blocked. Receipt SHA256 `b9e883d9959e6ac236f140be72085593899c8fd39478281b62cde97e31f96d15`. This check establishes the input support only.

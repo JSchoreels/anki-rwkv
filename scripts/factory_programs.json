@@ -407,13 +407,24 @@
       "dispatch": "c951300c6cca355717259496541f9464e2b8988354022d65e453e0daf45b4bf0"
     },
     {
+      "id": "SM239-CONTROL-MASK",
+      "title": "Tiny control projection weights",
+      "priority": 16,
+      "lane": "CPU",
+      "needs": ["SM239-NONE", "SESSION-EXPORT-SCHEMA"],
+      "minutes": 15,
+      "action": "Bind both completed Tiny control checkpoint hashes to the archived Tiny inventory. Check the six disabled session columns and record the inherited preset separately. No inference.",
+      "ref": "SM239"
+    },
+    {
       "id": "SM239-REVIEW",
       "title": "Review Tiny session checkpoints",
       "priority": 16,
       "lane": "CPU",
       "needs": [
         "SM239-NONE",
-        "SM239-HISTORY"
+        "SM239-HISTORY",
+        "SM239-CONTROL-MASK"
       ],
       "minutes": 25,
       "action": "Bind masks and pass digests to each checkpoint. Verify all controls, outcomes, costs and independent label requirements before any scoring decision.",
@@ -984,6 +995,7 @@
       "members": [
         "SM239-NONE",
         "SM239-HISTORY",
+        "SM239-CONTROL-MASK",
         "SM239-REVIEW"
       ]
     },
