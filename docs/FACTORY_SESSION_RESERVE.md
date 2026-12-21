@@ -119,11 +119,13 @@ The [public export specifications](session-selector/COMPARISONS.md#public-event-
 
 ### Reserve priorities
 
-After the December 21 combined Small start, the two Tiny session arms and paired Tiny lapse screen cover 657 unstarted GPU minutes. That leaves a gap of 783 minutes to the 24-hour floor and 1,143 to the refill threshold. The next start leaves 361 minutes. No independent CPU milestone is ready against three required.
+After the Tiny control started on December 21, the two unstarted permits covered 361 GPU minutes. That leaves 1,079 minutes below the 24-hour floor and 1,439 below refill. The next start leaves 65 minutes. No independent CPU milestone is ready. Preparing the Tiny checkpoint reader belongs to the existing review and adds no reserve credit.
 
-1. **Session accuracy and scheduling (SM238, SM239).** Keep the approved training order. Before scoring, require a common event and card mapping from the producer and independent checkpoint exposure evidence. Verify the actual desktop cache and fallback path before drawing conclusions about scheduling. Zero additional GPU minutes.
-2. **Tiny training speed (W03, W02).** Reopen only on matching authenticated compiler outputs or verified driver isolation across the process tree. Preserve both stops. Zero GPU minutes.
-3. **Tiny gap comparison.** Require both verified controls, tested launch enforcement, feasible paired evaluation and a separate budget. Exclude the proposed 592 minutes and 760-minute cap from available work.
+1. **Tiny session history (SM239).** Finish the control, then test position and recent lapses on identical inputs. Each arm has a 296-minute estimate and 380-minute cap. Verify order, continuation, receipts and both masks. A failure holds the other arm for review. Keep [scoring separate](#evaluation-is-separate) for both sizes.
+2. **Tiny lapse memory (SM240-PAIR).** Compare three past-only signals against baseline on the fixed 128 screening histories, 65 GPU minutes estimated and 120 maximum. Verify file hashes, learned columns and label alignment before interpreting the screen.
+3. **Tiny speed and size (W03, W02, SM225).** Allow zero new GPU minutes. Reopen speed on authenticated matching compiler output or proven driver isolation across the process tree. Reopen size on a demonstrated precision fix or measurable replay savings.
+
+Keep Tiny gap outside the reserve. Its two arms need verified controls, tested launch enforcement, feasible paired evaluation and a separate budget. Keep actual desktop cache and fallback observations as prerequisites for claims about scheduling behavior.
 
 The [Small history projection check](session-selector/HANDOFF.md#small-history-projection-weights-session-history-mask) confirmed both history inputs were active. Preserve the preset mask. The [Tiny synthetic checks](sm240/RECEIPTS.md) are complete. Verify actual hashes, structures and arm assignments after the paired run. Counts cannot identify timing membership, so keep timing slices descriptive. Preserve the registered arithmetic and thresholds because rounding can change calibration near bin boundaries.
 

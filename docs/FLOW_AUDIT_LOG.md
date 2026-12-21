@@ -3189,3 +3189,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 7 timing docs: n/a · 8 waiting agent: ok, detached · 9 outside work: ok
 - The CPU claim released at 17:27:03. Local evidence under `artifacts/factory-page/codex/session-both-mask/` includes `queue.log` and `passed.json` (7508e95d). No scoring or rerun needed.
 - Resolved in the result publication. The [checkpoint review](session-selector/HANDOFF.md#small-session-checkpoint-review-sm238-review) now records the ticket, both local evidence paths and the receipt hash.
+
+## 2026-12-21 17:30 Brussels — Small session results publication (003029-factory-small-result)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (d7a0404d on origin/main, preceding scan 401,644 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- The operator released the Git and ledger claims without launching a worker. The publication includes the corrected [selector handoff](session-selector/HANDOFF.md#small-session-checkpoint-review-sm238-review).
