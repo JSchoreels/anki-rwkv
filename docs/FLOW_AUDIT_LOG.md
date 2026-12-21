@@ -3167,3 +3167,25 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (507b2778, preceding scan 401,623 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
 - Administrative Git and ledger claims released without a worker command.
+
+## 2026-12-21 06:21 Brussels — Small gap reserve review (003026-factory-gap-review)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (1ea5de22, preceding scan 401,623 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative Git claim released with no worker command.
+
+## 2026-12-21 17:26 Brussels — Small gap and history training (003023-sm238)
+- verdict: clean
+- 1 lane: ok, accuracy training · 2 quiet: n/a · 3 expected: ok (670.8 GPU minutes against 674 estimated and 840 reserved) · 4 exit: ok (0)
+- 5 handoff: ok, [operator handoff](FACTORY_SESSION_RESERVE.md#operator-handoff) names ticket and both output paths · 6 pushed: ok, main current and training revision 5bacb654 on remote branches, 401,639 ignored files and zero stray copies
+- 7 timing docs: n/a · 8 waiting agent: ok, detached watchdog · 9 outside work: ok
+- The completion receipt (8ee80493) records both passes. The queue released GPU and training-source at 17:24:36 Brussels. No scoring or speed result.
+
+## 2026-12-21 17:28 Brussels — Combined Small projection verification (003028-sessionbothmask)
+- verdict: 1 documentation violation at review
+- 1 lane: ok, CPU inspection · 2 quiet: n/a · 3 expected: ok (2.3 seconds of five minutes) · 4 exit: ok (0)
+- 5 handoff: VIOLATION, the [selector handoff](session-selector/HANDOFF.md) at 1f1ffc71 ends with the gap-only check. Include this ticket and its outputs in the result publication. · 6 pushed: ok, main current and 401,644 ignored files with zero stray copies
+- 7 timing docs: n/a · 8 waiting agent: ok, detached · 9 outside work: ok
+- The CPU claim released at 17:27:03. Local evidence under `artifacts/factory-page/codex/session-both-mask/` includes `queue.log` and `passed.json` (7508e95d). No scoring or rerun needed.
+- Resolved in the result publication. The [checkpoint review](session-selector/HANDOFF.md#small-session-checkpoint-review-sm238-review) now records the ticket, both local evidence paths and the receipt hash.

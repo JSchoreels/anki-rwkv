@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-21T17:28:24+01:00",
- "updated": "2026-12-21 17:28",
- "material": "afa75bca300df55f",
+ "generated_at": "2026-12-21T17:29:27+01:00",
+ "updated": "2026-12-21 17:29",
+ "material": "abbc61d4e8d0292d",
  "summary": "running 003027",
  "graph": {
   "version": 1,
@@ -7175,7 +7175,6 @@
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "missing-plan",
    "review-backlog"
   ],
   "reviews": [],
@@ -7833,7 +7832,8 @@
     ],
     "completed": 5,
     "started_at": "2026-12-19T18:57:30+00:00",
-    "ended_at": "2026-12-21T16:27:54+00:00"
+    "ended_at": "2026-12-21T16:27:54+00:00",
+    "outcome": "Four Small variants completed matched training. Both passes matched the expected session columns in every variant. Keep the preset mask. Accuracy and queue stability still require independent evaluation."
    },
    {
     "id": "SM239",
@@ -17223,7 +17223,7 @@
    "track": "accuracy",
    "ticket": "003027-sm239",
    "started": "17:24",
-   "elapsed": "0:03",
+   "elapsed": "0:04",
    "progress": null,
    "eta": "~22:20"
   }
@@ -17401,7 +17401,7 @@
    "ticket": "003023-sm238",
    "id": "SM238-BOTH",
    "what": "Small with gap, position and recent lapses (SM238-BOTH)",
-   "outcome": "",
+   "outcome": "All four Small variants finished training. Accuracy and queue stability remain unmeasured.",
    "ended": "17:24",
    "date": "12-21",
    "exit": 0,
@@ -21537,9 +21537,9 @@
   {
    "id": "SM238",
    "track": "accuracy",
-   "status": "next",
+   "status": "done",
    "item": "Small session factorial (SM238)",
-   "why": "The control, history and gap arms finished training. Combined Small is running. Verify both passes and all four masks before reviewing the comparison. Scoring needs producer event and card mappings, checkpoint exposure and an independent cohort. Accuracy remains unmeasured.",
+   "why": "All four variants completed two matched passes. Session columns matched all four masks. Keep the preset masked. Scoring awaits producer event and card mappings, checkpoint exposure records and an independent cohort.",
    "since": "12-19T19:55"
   },
   {
@@ -21547,7 +21547,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Tiny session history (SM239)",
-   "why": "Test session position and recent lapses against a matched no-session control on Tiny. Verify the feature mask and state precision separately from checkpoint weights before scoring.",
+   "why": "The no-session control is training. Compare it with position and recent lapses on identical filtered inputs. Verify both passes, masks and state precision before considering scoring.",
    "since": "12-19T19:55"
   },
   {
@@ -23262,6 +23262,41 @@
     "verdict": "Require a separate check for both controls at admission and dispatch.",
     "notes": [
      "No permits were created."
+    ]
+   }
+  },
+  {
+   "id": "SM238-REVIEW",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-21",
+   "ended_at": "2026-12-21T17:27:03+01:00",
+   "gpu_minutes": 0,
+   "name": "Small session checkpoint review (SM238-REVIEW)",
+   "eval": "Four variants · two checkpoints each",
+   "takeaway": "All session columns matched the planned masks. All eight checkpoints retained nonzero preset weights.",
+   "detail": {
+    "verdict": "Preserve the preset mask at inference. Keep unmasked export blocked.",
+    "notes": [
+     "The combined variant had 128 nonzero weights each for gap, position and recent lapses. The other three session columns stayed zero. The review reused the three archived checks."
+    ]
+   }
+  },
+  {
+   "id": "SM238-BOTH",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "date": "12-21",
+   "started_at": "2026-12-21T06:13:51+01:00",
+   "ended_at": "2026-12-21T17:24:36+01:00",
+   "gpu_minutes": 670.8,
+   "name": "Small with gap, position and recent lapses (SM238-BOTH)",
+   "eval": "Two training passes · 8,000 public histories · 44,012 updates",
+   "takeaway": "Both passes matched the control order and counts. All four Small variants finished training in 2,727.1 GPU minutes total.",
+   "detail": {
+    "verdict": "Training passed. Accuracy and queue stability remain unmeasured.",
+    "notes": [
+     "1,159,171,972 presentations and 1,007,137,044 Instant labels. Both checkpoint and optimizer hashes passed. Scoring requires independent event and card mappings, checkpoint exposure records and eligible histories."
     ]
    }
   },

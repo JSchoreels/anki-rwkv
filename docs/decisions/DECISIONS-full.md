@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1221-04 - Close Small training and keep scoring on hold (Agent)
+
+[Small session factorial (SM238)](../FACTORY_SESSION_RESERVE.md#operator-handoff) completed four matched arms in 2,727.1 GPU minutes. The [checkpoint review (SM238-REVIEW)](../session-selector/HANDOFF.md#small-session-checkpoint-review-sm238-review) verified the combined arm against three archived checks. All eight checkpoints had the expected session weights and retained all 128 preset weights. Preserve the preset mask. Reopen unmasked export only with verified equivalence.
+
+Keep scoring on hold until independent event and card mappings, checkpoint exposure evidence and an eligible roster satisfy the [paired protocol](../session-selector/COMPARISONS.md). No accuracy, scheduling or release decision follows from training. Under D-1219-02 the dispatcher started Tiny control (SM239-NONE, 003027-sm239) once at 17:24:37 Brussels, 296 estimated GPU minutes and 380 maximum. Tiny history and Tiny lapse memory remain in order. Keep the reserve shortage visible.
+
 ### D-1221-03 - Keep the Small preset mask after the gap check (Agent)
 
 [Small with gap alone (SM238-GAP)](../FACTORY_SESSION_RESERVE.md#operator-handoff) completed both training passes in 678.3 of 840 GPU minutes. The [projection check (SESSION-GAP-MASK)](../session-selector/HANDOFF.md#small-gap-projection-weights-session-gap-mask) verified all 128 gap weights were active and the other five session columns stayed zero in each pass. All 128 preset weights remained nonzero in both the gap arm and its control. Preserve the preset mask at inference. Keep unmasked export blocked pending a verified equivalent implementation.

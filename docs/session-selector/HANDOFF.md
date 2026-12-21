@@ -838,3 +838,20 @@ Use the [CPU checker](../../scripts/check_session_gap_mask.py) once on the two c
 Check the live queue and pause markers. Verify `artifacts/factory-page/codex/session-gap-mask/fixtures.py` (SHA256 `a3830eb1cf14bfc2e0f5ee8c1a4354236f9ec0486357fb70eb315a25cdf28da3`) and LF-normalized checker `c4e4fc4b74cd8b30fb1abb45793d05987e33ff3f69961cc98a7e7492f46de699`. One detached, single-thread CPU-heavy ticket, five reserved minutes and 275 seconds maximum for the worker. Check queue.log, passed.json, exit and lane release. Stop on any discrepancy. No retry, inference, scoring or export.
 
 **December 21, 06:17 Brussels.** Small gap projection weights (003024-sessiongapmask) passed in 2.3 seconds and released the CPU claim. Receipt SHA256 `c584a762ed4d9c05c3f73498c7a5993410729e017d816d7b2471e70a62d92c45`. All 420 tensors in each pass were finite and matched the independent inventory. All 128 gap weights were nonzero versus zero in the control. Columns 25–29 stayed at zero. Both arms retained 128 nonzero weights on preset column 22. Preserve the mask and block unmasked export. No inference or evaluation. Do not repeat this check.
+
+## Small session checkpoint review (SM238-REVIEW)
+
+The [CPU checker](../../scripts/check_session_both_mask.py) verified the combined Small receipt and both checkpoint hashes before loading the same bytes on CPU. The combined projection check (003028-sessionbothmask) exited 0 in 2.3 seconds on December 21. Both passes matched the independent inventory of 420 finite FP32 tensors. The review bound the three archived projection receipts to the corresponding checkpoint hashes, pass orders and update offsets. It reused those checks without loading the earlier weights again.
+
+| Small variant | Gap (24) | Rolling clocks (25–27) | Position (28) | Recent lapses (29) |
+| --- | ---: | ---: | ---: | ---: |
+| Control (SM238-NONE) | 0 | 0 each | 0 | 0 |
+| History (SM238-HISTORY) | 0 | 0 each | 128 | 128 |
+| Gap (SM238-GAP) | 128 | 0 each | 0 | 0 |
+| Combined (SM238-BOTH) | 128 | 0 each | 128 | 128 |
+
+The local records for Combined Small projection verification (003028-sessionbothmask) are `artifacts/factory-page/codex/session-both-mask/queue.log` and `artifacts/factory-page/codex/session-both-mask/passed.json`. The latter binds all three previous receipts and the checker version.
+
+Counts are nonzero weights per input column and agree across both passes. Preset column 22 retained 128 nonzero weights in every checkpoint. Keep the input mask during inference and block unmasked export. Receipt SHA256 `7508e95dde22505039199cc38bf4d129ff9e2c2bc83330996f154ba5b85050fb`.
+
+Scoring still requires independent producer event and card mappings, exposure records for the starting weights, eligible histories and authenticated label masks. Keep the [paired comparison requirements](COMPARISONS.md). Training alone establishes neither prediction quality nor due count stability.
