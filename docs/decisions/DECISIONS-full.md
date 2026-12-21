@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1221-02 - Plan offline comparisons at equal knowledge (You)
+
+Jonathan requested a plan that avoids exposing people to different scheduling strategies. Add [Reviews saved at equal knowledge (SM241)](../sm241/PLAN.md) to the open scheduling backlog as an idea. The protocol is in commit 145ff7a6.
+
+First inventory the historical simulator and determine which review counts and time measurements are available. Keep recorded prediction and queue checks separate from simulated outcomes. Compare policies across independent simulated learners over 90 days on the same assigned cards, including deferred cards. Estimate review counts and minutes separately at comparable knowledge. Report uncertainty and learner disagreement. If knowledge ranges do not overlap, leave the comparison unavailable.
+
+Planning only. No participants, new data, live changes, experimental tickets, validation, reserve credit or change to work order. Keep the existing eligibility and approval gates. Revisit this entry before scheduling any study. It can be parked or removed without changing the execution graph.
+
 ### D-1221-01 - Keep session training first and separate held work from the queue (Agent)
 
 **Monday review, 21–27 December.** Completed GPU work in Brussels, including failed attempts. The active Small gap job is excluded. No time was unassigned.

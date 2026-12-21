@@ -3132,3 +3132,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok (196ba5d6, preceding scan 401,613 ignored files and zero stray copies)
 - 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
 - Administrative Git and ledger claims released without a worker command.
+
+## 2026-12-21 00:48 Brussels — Monday plan publication (003020-factory-weekly-dec21)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (5ac2ab9c, 401,615 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative Git claim released without a worker command.
+
+## 2026-12-21 01:58 Brussels — Offline scheduling plan (003021-sm241)
+- verdict: clean
+- 1 lane: n/a · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: plan commit 145ff7a6 included in this publication, 401,615 ignored files and zero stray copies
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative Git and ledger claims released. No worker command, experimental ticket or reserve allocation.

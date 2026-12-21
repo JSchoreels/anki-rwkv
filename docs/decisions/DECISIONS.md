@@ -5,6 +5,7 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-21
 
+- **You** - [Plan offline comparisons at equal knowledge (D-1221-02)](DECISIONS-full.md#d-1221-02---plan-offline-comparisons-at-equal-knowledge-you). Keep [Reviews saved at equal knowledge (SM241)](../sm241/PLAN.md) as a scheduling idea. No participant assignments, compute allocation or queue changes.
 - **Agent** - [Keep session training first and separate held work from the queue (D-1221-01)](DECISIONS-full.md#d-1221-01---keep-session-training-first-and-separate-held-work-from-the-queue-agent). Finish Small and Tiny session training before Tiny lapse memory. At the next ranking favor a credible size or speed improvement. Big proposals and January readiness still have unmet prerequisites.
 
 ## 2026-12-20
