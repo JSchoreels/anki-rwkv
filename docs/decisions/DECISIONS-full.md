@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1221-07 - Admit the paired Small screen (Agent)
+
+Under the [measurement decision (D-1221-06)](#d-1221-06---measure-trained-arms-first-you), the [paired Small input check (003038-sm238inputs)](../session-selector/HANDOFF.md#paired-small-scorer-inputs-sm238-preflight) passed all 723 histories in 44 minutes 19 seconds. Both trained masters loaded with the exact training masks. The CPU dry run checked control flow with invented predictions. No measured model comparison yet.
+
+Admit the [two-clock screen (SM238-SCORE)](../session-selector/SCREEN.md) after the active GPU job and applicable quiet windows. Reserve one exclusive timed slot, 210 estimated GPU minutes and 300 maximum for both arms together. Use the same frozen inputs and historical six-bit convention. Stop at any changed identity, coverage error, nonfinite score, drift or timeout. Remove the dispatch binding before start to withdraw the permit. No automatic retry. Retain the separate Tiny lapse gate and existing quality limits. This is reused-cohort model selection only.
+
 ### D-1221-06 - Measure trained arms first (You)
 
 Jonathan approved reusing the 723 public histories from the matched six-bit screen (SM231) for model selection at question time and the previous answer. This replaces the unused-development requirement for this screen only. The existing split accounts for all 10,000 histories. Ten completed arms have consumed 89.87 GPU hours without matched scores. Report cohort reuse prominently. No independent validation claim, sealed test, release, private input or relaxation of grade, quality or exploration limits.

@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-21
 
+- **Agent** - [Admit the paired Small screen (D-1221-07)](DECISIONS-full.md#d-1221-07---admit-the-paired-small-screen-agent). All 723 reused histories passed input checks. Allow one timed comparison when the GPU is free, 210 minutes estimated and 300 maximum. Keep Tiny lapse memory behind the readout.
+
 - **You** - [Measure trained arms first (D-1221-06)](DECISIONS-full.md#d-1221-06---measure-trained-arms-first-you). Use 723 reused public histories for a two-clock screen. Finish Tiny history, then prioritize Small history against its control. Defer Tiny lapse memory until the first scores. Treat 24 hours as a planning target.
 
 - **Agent** - [Preserve the Tiny preset mask (D-1221-05)](DECISIONS-full.md#d-1221-05---preserve-the-tiny-preset-mask-agent). Both control checkpoints passed. Tiny history started automatically. Tiny lapse memory covers the remaining 65 unstarted GPU minutes.
