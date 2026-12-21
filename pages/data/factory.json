@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-21T06:17:26+01:00",
- "updated": "2026-12-21 06:17",
- "material": "8877f387636632a2",
+ "generated_at": "2026-12-21T06:19:19+01:00",
+ "updated": "2026-12-21 06:19",
+ "material": "559a62f3879cf3d3",
  "summary": "running 003023",
  "graph": {
   "version": 1,
@@ -7111,13 +7111,14 @@
     "effective": 198,
     "level": 21,
     "minutes": 30,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Verify the two finished Small gap checkpoints against the archived control. Require finite tensors, active gap weights and zero support on the other five session inputs. Check the inherited preset column separately. No inference or export.",
     "ref": "SESSION-GAP-MASK",
     "path_minutes": 30,
     "assigned_at": "2026-12-21T05:16:10+00:00",
+    "ended_at": "2026-12-21T05:17:33+00:00",
     "milestone": "SESSION-GAP-MASK"
    },
    {
@@ -7172,15 +7173,10 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
-  "reviews": [
-   {
-    "kind": "possible-superficial-milestone",
-    "id": "SESSION-GAP-MASK",
-    "detail": "Single setup or check without a stated decision or deliverable; review its grouping."
-   }
-  ],
+  "reviews": [],
   "milestones": [
    {
     "id": "SM231",
@@ -16342,10 +16338,10 @@
     "members": [
      "SESSION-GAP-MASK"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 198,
     "effective": 198,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SESSION-MASTER-MASK",
      "SM238"
@@ -16357,8 +16353,10 @@
     "deliverables": [
      "SESSION-GAP-MASK"
     ],
-    "completed": 0,
-    "assigned_at": "2026-12-21T05:16:10+00:00"
+    "completed": 1,
+    "assigned_at": "2026-12-21T05:16:10+00:00",
+    "ended_at": "2026-12-21T05:17:33+00:00",
+    "outcome": "Both passes used the gap column and kept the other five session columns at zero. Preserve the preset mask because the inherited weights remain nonzero."
    }
   ],
   "reserve": {
@@ -17223,7 +17221,7 @@
    "track": "accuracy",
    "ticket": "003023-sm238",
    "started": "06:13",
-   "elapsed": "0:03",
+   "elapsed": "0:05",
    "progress": null,
    "eta": "~17:27"
   }
@@ -17401,7 +17399,7 @@
    "ticket": "003002-sm238",
    "id": "SM238-GAP",
    "what": "Small with gap alone (SM238-GAP)",
-   "outcome": "",
+   "outcome": "Two passes matched the control. Training complete, accuracy unmeasured.",
    "ended": "06:13",
    "date": "12-21",
    "exit": 0,
@@ -21534,7 +21532,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Small session factorial (SM238)",
-   "why": "The control and history arms finished training. Gap alone is on its second pass. Combined Small follows. Verify both passes, orders and feature masks. Scoring needs producer event and card mappings, checkpoint exposure and an independent cohort. Accuracy remains unmeasured.",
+   "why": "The control, history and gap arms finished training. Combined Small is running. Verify both passes and all four masks before reviewing the comparison. Scoring needs producer event and card mappings, checkpoint exposure and an independent cohort. Accuracy remains unmeasured.",
    "since": "12-19T19:55"
   },
   {
@@ -23261,6 +23259,42 @@
    }
   },
   {
+   "id": "SESSION-GAP-MASK",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-21",
+   "ended_at": "2026-12-21T06:17:02+01:00",
+   "gpu_minutes": 0,
+   "name": "Small gap projection weights (SESSION-GAP-MASK)",
+   "eval": "Two completed Small gap passes, 420 tensors each",
+   "takeaway": "The gap column had 128 nonzero weights in each pass. The other five session columns stayed at zero.",
+   "detail": {
+    "verdict": "Preserve the preset mask. The inherited preset weights prevent unmasked export.",
+    "notes": [
+     "The control had no active session columns. Both arms retained all 128 preset weights. No scoring ran."
+    ]
+   }
+  },
+  {
+   "id": "SM238-GAP",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "date": "12-21",
+   "started_at": "2026-12-20T18:55:35+01:00",
+   "ended_at": "2026-12-21T06:13:51+01:00",
+   "gpu_minutes": 678.3,
+   "name": "Small with gap alone (SM238-GAP)",
+   "eval": "Two training passes · 8,000 public histories · 44,012 updates",
+   "takeaway": "Both passes matched the control’s input order and update counts. Three of four Small arms have finished training.",
+   "detail": {
+    "verdict": "Training passed. The fourth arm combines gap and history. Accuracy and queue stability remain unmeasured.",
+    "notes": [
+     "1,159,171,972 presentations and 1,007,137,044 Instant labels. Both checkpoint and optimizer hashes matched. The second pass continued the learning-rate schedule.",
+     "The archived starting weights were verified from the effective training path. The inherited summary hash describes an older source."
+    ]
+   }
+  },
+  {
    "id": "SM240-BIND",
    "track": "accuracy",
    "kind": "cpu",
@@ -23392,7 +23426,7 @@
    "eval": "Two training passes · 8,000 public histories · 44,012 updates",
    "takeaway": "Both passes matched the control’s input order and update counts. Accuracy remains unmeasured.",
    "detail": {
-    "verdict": "Two of four Small arms completed training. Gap alone is running.",
+    "verdict": "The history arm was the second of four to finish training. It matched the control’s input order.",
     "notes": [
      "1,159,171,972 presentations and 1,007,137,044 Instant labels. Both checkpoint and optimizer hashes verified. Scoring requires a separate review."
     ]

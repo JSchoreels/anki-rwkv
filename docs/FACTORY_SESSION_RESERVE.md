@@ -51,7 +51,9 @@ The Small control without session inputs (SM238-NONE, 002750-sm238) started auto
 
 **December 20, 18:55 Brussels.** Small with position and recent lapses (SM238-HISTORY, 002956-sm238) finished in 693.0 GPU minutes against 674 estimated and 840 maximum. The two passes matched the control's orders, starting state and counts across 8,000 public histories. Verified columns 22 and 24–27 disabled, seed 2026, full grade weight, optimizer continuation, both master hashes and finite training diagnostics across 44,012 updates. The passes covered 1,159,171,972 presentations and 1,007,137,044 Instant labels. Final master SHA256 `a00d25320b76cc91db8bbf51f26090ace87b23b7a8477a0cee592ec57360c0a6`. Completion receipt `c5835051b43c8ff8a3afe1f21bcee3bfdc0fc3c31ad419128ba259a0ca4e4085`. No scoring or accuracy conclusion.
 
-The dispatcher started Small with gap alone (SM238-GAP, 003002-sm238) once at 18:55:35. Its receipts confirm columns 22 and 25–29 disabled, matched options and seed. Verify both passes before comparison. The four-arm review waits for the combined Small arm. Keep scoring separate.
+**December 21, 06:13 Brussels.** Small with gap alone (SM238-GAP, 003002-sm238) finished in 678.3 GPU minutes against 674 estimated and 840 maximum. The two passes matched the Small control orders and 44,012 updates across 8,000 histories, 1,159,171,972 presentations and 1,007,137,044 Instant labels. Both master and optimizer hashes, finite diagnostics and continuous schedule passed. The effective first-pass start under `full_run.init_master` matched the pinned padded weights (`50cfb643`). The inherited summary digest (`f7577d14`) refers to an earlier source. Use the effective path for lineage checks. Final master SHA256 `479823ae87a5e181356c439c30a3de970b19b3dc1627b7c7affb808b5895c108`. Completion receipt `69beab054046675bb9865f4b5567be1b2d347e14993116bd1872f901963c4b0b`. The [projection check](session-selector/HANDOFF.md#small-gap-projection-weights-session-gap-mask) confirmed only the gap was active among the session columns. Keep the preset mask.
+
+The dispatcher started Small gap and history (SM238-BOTH, 003023-sm238) once at 06:13:51 Brussels. The input receipt confirms columns 22 and 25–27 disabled, seed 2026 and full grade weight. Allow 674 estimated GPU minutes, 840 maximum. Review the four arms only after both passes and masks are verified. No scoring or accuracy conclusion.
 
 ## CPU priorities for session comparisons
 
@@ -113,7 +115,7 @@ The [public export specifications](session-selector/COMPARISONS.md#public-event-
 
 ### Reserve priorities
 
-The [December 20 reserve review](decisions/DECISIONS-full.md#d-1220-86---keep-the-four-approved-jobs-in-order-agent) retained all four unstarted jobs. Combined Small, both Tiny session arms and the paired Tiny lapse screen cover 1,331 GPU minutes, 109 below the floor. The next start leaves 657 minutes. No independent CPU milestone is ready against three required.
+After the December 21 combined Small start, the two Tiny session arms and paired Tiny lapse screen cover 657 unstarted GPU minutes. That leaves a gap of 783 minutes to the 24-hour floor and 1,143 to the refill threshold. The next start leaves 361 minutes. No independent CPU milestone is ready against three required.
 
 1. **Session accuracy and scheduling (SM238, SM239).** Keep the approved training order. Before scoring, require a common event and card mapping from the producer and independent checkpoint exposure evidence. Verify the actual desktop cache and fallback path before drawing conclusions about scheduling. Zero additional GPU minutes.
 2. **Tiny training speed (W03, W02).** Reopen only on matching authenticated compiler outputs or verified driver isolation across the process tree. Preserve both stops. Zero GPU minutes.

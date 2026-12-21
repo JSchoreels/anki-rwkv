@@ -3146,3 +3146,17 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: plan commit 145ff7a6 included in this publication, 401,615 ignored files and zero stray copies
 - 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
 - Administrative Git and ledger claims released. No worker command, experimental ticket or reserve allocation.
+
+## 2026-12-21 02:02 Brussels — Offline plan publication (003022-factory-sm241-plan)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (23e6d182, preceding scan 401,615 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative Git claim released without a worker command.
+
+## 2026-12-21 06:17 Brussels — Small gap training (003002-sm238) and projection verification (003024-sessiongapmask)
+- verdict: clean
+- 1 lane: ok, training and CPU inspection only · 2 quiet: n/a · 3 expected: ok (678.3 GPU minutes against 674 estimated and 840 reserved, 2.3 CPU seconds of five minutes) · 4 exit: ok (both 0)
+- 5 handoff: ok, both receipts and the CPU outcome documented in this publication · 6 pushed: ok, both trees current before publication and 401,623 ignored files with zero stray copies
+- 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
+- Both training passes matched the control order. GPU and source claims transferred at 06:13:51 to combined Small (003023). CPU verification released its separate claim. No overlap of GPU jobs or timing work.

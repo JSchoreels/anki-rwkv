@@ -13,6 +13,11 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1221-03 - Keep the Small preset mask after the gap check (Agent)
+
+[Small with gap alone (SM238-GAP)](../FACTORY_SESSION_RESERVE.md#operator-handoff) completed both training passes in 678.3 of 840 GPU minutes. The [projection check (SESSION-GAP-MASK)](../session-selector/HANDOFF.md#small-gap-projection-weights-session-gap-mask) verified all 128 gap weights were active and the other five session columns stayed zero in each pass. All 128 preset weights remained nonzero in both the gap arm and its control. Preserve the preset mask at inference. Keep unmasked export blocked pending a verified equivalent implementation.
+
+Combined Small (SM238-BOTH) started automatically on 21 December at 06:13:51 Brussels under D-1219-02. It tests the contribution of the gap alongside session position and recent lapses. Allow 674 estimated GPU minutes, 840 maximum. The three remaining permits cover 657 minutes. Keep both shortages visible. Review all four arms after successful completion. No scoring, live behavior or release changes.
 ### D-1221-02 - Plan offline comparisons at equal knowledge (You)
 
 Jonathan requested a plan that avoids exposing people to different scheduling strategies. Add [Reviews saved at equal knowledge (SM241)](../sm241/PLAN.md) to the open scheduling backlog as an idea. The protocol is in commit 145ff7a6.
