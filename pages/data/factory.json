@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-21T22:27:20+01:00",
- "updated": "2026-12-21 22:27",
- "material": "4cb4fb8dbdbad527",
+ "generated_at": "2026-12-21T22:43:45+01:00",
+ "updated": "2026-12-21 22:43",
+ "material": "efa057da55b558da",
  "summary": "running 003031",
  "graph": {
   "version": 1,
@@ -1195,27 +1195,6 @@
     "milestone": "SESSION-SELECTOR"
    },
    {
-    "id": "SM240-PAIR",
-    "title": "Compare four Tiny lapse variants",
-    "lane": "GPU",
-    "needs": [
-     "SM240-ADMIT"
-    ],
-    "priority": 18,
-    "effective": 18,
-    "level": 1,
-    "minutes": 120,
-    "state": "waiting",
-    "reason": "GPU already reserved",
-    "ticket": null,
-    "action": "Run one Tiny-only comparison on matched filtered public prefixes. Compare baseline (SM240-A), card lapse statistics (SM240-B), synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Stop on drift or partial output. No automatic retry.",
-    "ref": "SM240",
-    "wait_for": "lane",
-    "path_minutes": 165,
-    "automatic": true,
-    "milestone": "SM240"
-   },
-   {
     "id": "SM240-RECEIPT",
     "title": "Tiny lapse paired evidence verifier",
     "lane": "CPU",
@@ -1492,6 +1471,27 @@
     "milestone": "TIME-BUFFER"
    },
    {
+    "id": "SM238-PLAN",
+    "title": "Cost the first Small comparison",
+    "lane": "CPU",
+    "needs": [
+     "SM238-REVIEW"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 2,
+    "minutes": 30,
+    "state": "done",
+    "reason": "",
+    "ticket": null,
+    "action": "Freeze the reused public roster, matched checkpoints, two clocks, quality limits and cost before admission.",
+    "ref": "SM238-SCREEN",
+    "path_minutes": 30,
+    "assigned_at": "2026-12-21T21:36:54+00:00",
+    "ended_at": "2026-12-21T21:39:34+00:00",
+    "milestone": "SM238-SCREEN"
+   },
+   {
     "id": "SESSION-MASK",
     "title": "Preserve feature masks on reload",
     "lane": "CPU",
@@ -1679,26 +1679,6 @@
     "assigned_at": "2026-12-19T19:55:19+00:00",
     "ended_at": "2026-12-19T19:57:42+00:00",
     "milestone": "SESSION-EXPORT"
-   },
-   {
-    "id": "SM240-READOUT",
-    "title": "Review the paired Tiny results",
-    "lane": "CPU",
-    "needs": [
-     "SM240-PAIR"
-    ],
-    "priority": 19,
-    "effective": 19,
-    "level": 2,
-    "minutes": 45,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
-    "ticket": null,
-    "action": "Check every receipt and matched reference before interpreting paired differences. Report coverage, uncertainty and limits. Stop at failed controls or partial output. No validation expansion.",
-    "ref": "SM240",
-    "wait_for": "dependencies",
-    "path_minutes": 45,
-    "milestone": "SM240"
    },
    {
     "id": "SM240-COVERAGE",
@@ -1932,6 +1912,26 @@
     "assigned_at": "2026-12-20T02:10:03+00:00",
     "ended_at": "2026-12-20T02:15:30+00:00",
     "milestone": "T24-SHARED"
+   },
+   {
+    "id": "SM238-PREFLIGHT",
+    "title": "Verify the Small scoring path",
+    "lane": "CPU",
+    "needs": [
+     "SM238-PLAN"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 3,
+    "minutes": 90,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Bind the 723 public histories independently of scores. Check true updates, ordered grades, masks, state precision and both query clocks. Require a reviewed packet before dispatch.",
+    "ref": "SM238-SCREEN",
+    "path_minutes": 600,
+    "assigned_at": "2026-12-21T21:39:34+00:00",
+    "milestone": "SM238-SCREEN"
    },
    {
     "id": "SESSION-PAIR-PINS",
@@ -2343,6 +2343,26 @@
     "milestone": "T24-COMMIT"
    },
    {
+    "id": "SM238-SCORE",
+    "title": "Score Small history against control",
+    "lane": "GPU",
+    "needs": [
+     "SM238-PREFLIGHT"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 4,
+    "minutes": 300,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Compare both frozen Small arms at question time and the previous answer. Reused public screen only. Stop on mismatch or missing coverage.",
+    "ref": "SM238-SCREEN",
+    "wait_for": "dependencies",
+    "path_minutes": 510,
+    "milestone": "SM238-SCREEN"
+   },
+   {
     "id": "SESSION-RECEIPT-BRIDGE",
     "title": "Bind comparison roles directly to verified receipts",
     "lane": "CPU",
@@ -2709,6 +2729,26 @@
     "assigned_at": "2026-12-20T03:01:24+00:00",
     "ended_at": "2026-12-20T03:07:13+00:00",
     "milestone": "T24-LOOKUP"
+   },
+   {
+    "id": "SM238-RESULT",
+    "title": "Decide whether Small history helps",
+    "lane": "CPU",
+    "needs": [
+     "SM238-SCORE"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 5,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Verify matched rows, grade costs, calibration and paired uncertainty at both clocks. Record the first scores before admitting Tiny lapse memory.",
+    "ref": "SM238-SCREEN",
+    "wait_for": "dependencies",
+    "path_minutes": 210,
+    "milestone": "SM238-SCREEN"
    },
    {
     "id": "SESSION-AUC-SCALE",
@@ -3191,6 +3231,27 @@
     "milestone": "T24-BREAKEVEN"
    },
    {
+    "id": "SM240-PAIR",
+    "title": "Compare four Tiny lapse variants",
+    "lane": "GPU",
+    "needs": [
+     "SM240-ADMIT",
+     "SM238-RESULT"
+    ],
+    "priority": 18,
+    "effective": 18,
+    "level": 6,
+    "minutes": 120,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Run one Tiny-only comparison on matched filtered public prefixes. Compare baseline (SM240-A), card lapse statistics (SM240-B), synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Stop on drift or partial output. No automatic retry.",
+    "ref": "SM240",
+    "wait_for": "dependencies",
+    "path_minutes": 165,
+    "milestone": "SM240"
+   },
+   {
     "id": "SESSION-RANK-STREAM",
     "title": "Stream paired recall rankings",
     "lane": "CPU",
@@ -3605,6 +3666,26 @@
     "assigned_at": "2026-12-20T05:23:35+00:00",
     "ended_at": "2026-12-20T05:24:56+00:00",
     "milestone": "T24-STORAGE-CROSSOVER"
+   },
+   {
+    "id": "SM240-READOUT",
+    "title": "Review the paired Tiny results",
+    "lane": "CPU",
+    "needs": [
+     "SM240-PAIR"
+    ],
+    "priority": 19,
+    "effective": 19,
+    "level": 7,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Check every receipt and matched reference before interpreting paired differences. Report coverage, uncertainty and limits. Stop at failed controls or partial output. No validation expansion.",
+    "ref": "SM240",
+    "wait_for": "dependencies",
+    "path_minutes": 45,
+    "milestone": "SM240"
    },
    {
     "id": "TINY-GAP-ANCHORS",
@@ -7197,8 +7278,7 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "review-backlog"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -7978,41 +8058,6 @@
     "outcome": "The two separate source trees need a combined port. Preserve stream-major carry, configure master and reload heads, and prevent dual penalties. Execution remains on hold."
    },
    {
-    "id": "SM240",
-    "title": "Tiny lapse memory",
-    "action": "Determine whether any of three signals from earlier answers improves prediction against the same Tiny baseline after the session studies.",
-    "goal": "Accuracy",
-    "sizes": [
-     "Tiny"
-    ],
-    "models": [
-     "Baseline (SM240-A)",
-     "Per-card prior lapse statistics (SM240-B)",
-     "Synthetic leech threshold (SM240-C)",
-     "Prior sibling difficulty (SM240-D)"
-    ],
-    "members": [
-     "SM240-ADMIT",
-     "SM240-PAIR",
-     "SM240-READOUT"
-    ],
-    "state": "waiting",
-    "priority": 18,
-    "effective": 18,
-    "reason": "GPU already reserved",
-    "wait_for": "lane",
-    "needs": [],
-    "level": 0,
-    "lane": "GPU",
-    "ticket": null,
-    "focus": "SM240-PAIR",
-    "deliverables": [
-     "SM240-READOUT"
-    ],
-    "completed": 1,
-    "assigned_at": "2026-12-20T11:06:56+00:00"
-   },
-   {
     "id": "SM232",
     "title": "Causal Small",
     "action": "Decide whether completed session history preserves live accuracy and improves last-answer scheduling across four matched models.",
@@ -8320,6 +8365,41 @@
     "completed": 0
    },
    {
+    "id": "SM238-SCREEN",
+    "title": "Small history at two clocks",
+    "action": "Does position and recent lapse history improve question-time predictions without harming predictions at the last answer? Reused public screen on 723 histories.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Small history (SM238-HISTORY)",
+     "Small without sessions (SM238-NONE)"
+    ],
+    "members": [
+     "SM238-PLAN",
+     "SM238-PREFLIGHT",
+     "SM238-SCORE",
+     "SM238-RESULT"
+    ],
+    "state": "claimed",
+    "priority": 1,
+    "effective": 1,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SM238"
+    ],
+    "level": 1,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM238-PREFLIGHT",
+    "deliverables": [
+     "SM238-RESULT"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-21T21:36:54+00:00"
+   },
+   {
     "id": "SESSION-PRECISION",
     "title": "Separate query precision from feature masks",
     "action": "Review the pinned scorer and training export path for all six feature masks. Use invented manifests to detect wrong state precision, silent missing masks and incompatible reloads before choosing an evaluation path. No model reads or scoring.",
@@ -8528,78 +8608,6 @@
     "assigned_at": "2026-12-19T19:33:25+00:00",
     "ended_at": "2026-12-19T19:39:14+00:00",
     "outcome": "Both layouts preserved all 32,787 Instant keys and grades from 32,791 synthetic rows. The benchmark intersection retained 7,287 of 7,288 selected rows."
-   },
-   {
-    "id": "SM240-RECEIPT",
-    "title": "Tiny lapse paired evidence verifier",
-    "action": "Build an independent reader for ordered Tiny lapse records. Reject missing or reordered rows, digest and total mismatches and invalid costs. Reconstruct the contrasts and decision gates on unequal synthetic histories only.",
-    "goal": "Accuracy",
-    "sizes": [
-     "Tiny"
-    ],
-    "models": [
-     "Baseline (SM240-A)",
-     "Per-card prior lapse statistics (SM240-B)",
-     "Synthetic leech threshold (SM240-C)",
-     "Prior sibling difficulty (SM240-D)"
-    ],
-    "members": [
-     "SM240-RECEIPT"
-    ],
-    "state": "done",
-    "priority": 200,
-    "effective": 200,
-    "reason": "",
-    "needs": [
-     "SM240"
-    ],
-    "level": 1,
-    "lane": "CPU",
-    "ticket": null,
-    "focus": "SM240-RECEIPT",
-    "deliverables": [
-     "SM240-RECEIPT"
-    ],
-    "completed": 1,
-    "assigned_at": "2026-12-20T18:05:35+00:00",
-    "ended_at": "2026-12-20T18:12:11+00:00",
-    "outcome": "Reconstructed the expected paired results across 896 synthetic records. Rejected 18 injected faults and passed three loss guards. Real Tiny results remain pending."
-   },
-   {
-    "id": "SM240-IDENTITY",
-    "title": "Tiny lapse arm identity",
-    "action": "Deliver an independent arm assignment validator using the seven added projection columns on invented Tiny states. Reject swapped arms, masked leakage and nonfinite weights. No model loading or execution.",
-    "goal": "Accuracy",
-    "sizes": [
-     "Tiny"
-    ],
-    "models": [
-     "Baseline (SM240-A)",
-     "Per-card prior lapse statistics (SM240-B)",
-     "Synthetic leech threshold (SM240-C)",
-     "Prior sibling difficulty (SM240-D)"
-    ],
-    "members": [
-     "SM240-IDENTITY"
-    ],
-    "state": "done",
-    "priority": 201,
-    "effective": 201,
-    "reason": "",
-    "needs": [
-     "SM240"
-    ],
-    "level": 1,
-    "lane": "CPU",
-    "ticket": null,
-    "focus": "SM240-IDENTITY",
-    "deliverables": [
-     "SM240-IDENTITY"
-    ],
-    "completed": 1,
-    "assigned_at": "2026-12-20T18:12:11+00:00",
-    "ended_at": "2026-12-20T18:16:17+00:00",
-    "outcome": "Only the intended four of 512 synthetic assignments and one of 24 orders passed. All 14 additional faults were rejected. Checkpoint provenance and accuracy remain untested."
    },
    {
     "id": "SM230-STATE",
@@ -8923,6 +8931,43 @@
     "outcome": "A 346-column example needs 1,408 bytes per row. The flush can exceed one million rows by most of one history. The largest eligible history sets the bound."
    },
    {
+    "id": "SM240",
+    "title": "Tiny lapse memory",
+    "action": "Determine whether any of three signals from earlier answers improves prediction against the same Tiny baseline after the session studies.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Baseline (SM240-A)",
+     "Per-card prior lapse statistics (SM240-B)",
+     "Synthetic leech threshold (SM240-C)",
+     "Prior sibling difficulty (SM240-D)"
+    ],
+    "members": [
+     "SM240-ADMIT",
+     "SM240-PAIR",
+     "SM240-READOUT"
+    ],
+    "state": "waiting",
+    "priority": 18,
+    "effective": 18,
+    "reason": "Waiting for prerequisites",
+    "wait_for": "dependencies",
+    "needs": [
+     "SM238-SCREEN"
+    ],
+    "level": 2,
+    "lane": "GPU",
+    "ticket": null,
+    "focus": "SM240-PAIR",
+    "deliverables": [
+     "SM240-READOUT"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-20T11:06:56+00:00"
+   },
+   {
     "id": "SESSION-MASK",
     "title": "Preserve feature masks on reload",
     "action": "Build an isolated CPU adapter for six signed architecture descriptions and a synthetic reload test against the pinned scorer construction path. Reject bare presets or mismatched masks before inference. No weights or scoring.",
@@ -9238,78 +9283,6 @@
     "outcome": "Six chunk boundaries gave identical bytes. Reconstructed both losses and rejected 16 malformed inputs or denominators."
    },
    {
-    "id": "SM240-COVERAGE",
-    "title": "Tiny lapse outcome and slice coverage",
-    "action": "Determine whether saved outcome hashes and slice totals can be reconciled with independently reconstructed events. Reject shifted keys and incorrect coverage on invented histories only.",
-    "goal": "Accuracy",
-    "sizes": [
-     "Tiny"
-    ],
-    "models": [
-     "Baseline (SM240-A)",
-     "Per-card prior lapse statistics (SM240-B)",
-     "Synthetic leech threshold (SM240-C)",
-     "Prior sibling difficulty (SM240-D)"
-    ],
-    "members": [
-     "SM240-COVERAGE"
-    ],
-    "state": "done",
-    "priority": 202,
-    "effective": 202,
-    "reason": "",
-    "needs": [
-     "SM240-RECEIPT"
-    ],
-    "level": 2,
-    "lane": "CPU",
-    "ticket": null,
-    "focus": "SM240-COVERAGE",
-    "deliverables": [
-     "SM240-COVERAGE"
-    ],
-    "completed": 1,
-    "assigned_at": "2026-12-20T18:19:50+00:00",
-    "ended_at": "2026-12-20T18:23:39+00:00",
-    "outcome": "All 16 injected faults were rejected. Swapping strict eligibility between two failed reviews preserved counts. Totals alone cannot identify slice membership."
-   },
-   {
-    "id": "SM240-LOSS",
-    "title": "Tiny lapse loss and calibration arithmetic",
-    "action": "Compare the frozen per-event costs and calibration bins with an independent reference at probability clamps and bin boundaries on invented logits only. Preserve all thresholds. No training or inference.",
-    "goal": "Accuracy",
-    "sizes": [
-     "Tiny"
-    ],
-    "models": [
-     "Baseline (SM240-A)",
-     "Per-card prior lapse statistics (SM240-B)",
-     "Synthetic leech threshold (SM240-C)",
-     "Prior sibling difficulty (SM240-D)"
-    ],
-    "members": [
-     "SM240-LOSS"
-    ],
-    "state": "done",
-    "priority": 204,
-    "effective": 204,
-    "reason": "",
-    "needs": [
-     "SM240-RECEIPT"
-    ],
-    "level": 2,
-    "lane": "CPU",
-    "ticket": null,
-    "focus": "SM240-LOSS",
-    "deliverables": [
-     "SM240-LOSS"
-    ],
-    "completed": 1,
-    "assigned_at": "2026-12-20T18:28:26+00:00",
-    "ended_at": "2026-12-20T18:33:26+00:00",
-    "outcome": "All four synthetic summaries matched. Rounding moved 44 of 240 boundary-focused observations between bins and changed a constructed calibration comparison. Clipping tied the extreme pair. No model verdict."
-   },
-   {
     "id": "SM230-HEAD",
     "title": "Scheduling head feasibility",
     "action": "Decide whether a separate prediction head can use only information available before the question. Require matching cold starts and training inputs before any fit.",
@@ -9582,6 +9555,78 @@
     "assigned_at": "2026-12-20T02:10:03+00:00",
     "ended_at": "2026-12-20T02:15:30+00:00",
     "outcome": "With eight recovery points, peak retained bytes fell 75.76% for sparse updates and rose 2.15% for dense updates versus full copies. All 532 synthetic restores matched without patch replay. Keep full copies for dense updates."
+   },
+   {
+    "id": "SM240-RECEIPT",
+    "title": "Tiny lapse paired evidence verifier",
+    "action": "Build an independent reader for ordered Tiny lapse records. Reject missing or reordered rows, digest and total mismatches and invalid costs. Reconstruct the contrasts and decision gates on unequal synthetic histories only.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Baseline (SM240-A)",
+     "Per-card prior lapse statistics (SM240-B)",
+     "Synthetic leech threshold (SM240-C)",
+     "Prior sibling difficulty (SM240-D)"
+    ],
+    "members": [
+     "SM240-RECEIPT"
+    ],
+    "state": "done",
+    "priority": 200,
+    "effective": 200,
+    "reason": "",
+    "needs": [
+     "SM240"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM240-RECEIPT",
+    "deliverables": [
+     "SM240-RECEIPT"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-20T18:05:35+00:00",
+    "ended_at": "2026-12-20T18:12:11+00:00",
+    "outcome": "Reconstructed the expected paired results across 896 synthetic records. Rejected 18 injected faults and passed three loss guards. Real Tiny results remain pending."
+   },
+   {
+    "id": "SM240-IDENTITY",
+    "title": "Tiny lapse arm identity",
+    "action": "Deliver an independent arm assignment validator using the seven added projection columns on invented Tiny states. Reject swapped arms, masked leakage and nonfinite weights. No model loading or execution.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Baseline (SM240-A)",
+     "Per-card prior lapse statistics (SM240-B)",
+     "Synthetic leech threshold (SM240-C)",
+     "Prior sibling difficulty (SM240-D)"
+    ],
+    "members": [
+     "SM240-IDENTITY"
+    ],
+    "state": "done",
+    "priority": 201,
+    "effective": 201,
+    "reason": "",
+    "needs": [
+     "SM240"
+    ],
+    "level": 3,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM240-IDENTITY",
+    "deliverables": [
+     "SM240-IDENTITY"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-20T18:12:11+00:00",
+    "ended_at": "2026-12-20T18:16:17+00:00",
+    "outcome": "Only the intended four of 512 synthetic assignments and one of 24 orders passed. All 14 additional faults were rejected. Checkpoint provenance and accuracy remain untested."
    },
    {
     "id": "SESSION-PAIR-PINS",
@@ -10246,6 +10291,78 @@
     "assigned_at": "2026-12-20T02:35:01+00:00",
     "ended_at": "2026-12-20T02:40:02+00:00",
     "outcome": "All 7,796 simulated interruptions recovered the expected window. At eight points shared records reduced retained bytes by 74.90% for sparse and 30.50% for alternating changes. Dense updates added 4.55%. Keep full copies for dense updates."
+   },
+   {
+    "id": "SM240-COVERAGE",
+    "title": "Tiny lapse outcome and slice coverage",
+    "action": "Determine whether saved outcome hashes and slice totals can be reconciled with independently reconstructed events. Reject shifted keys and incorrect coverage on invented histories only.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Baseline (SM240-A)",
+     "Per-card prior lapse statistics (SM240-B)",
+     "Synthetic leech threshold (SM240-C)",
+     "Prior sibling difficulty (SM240-D)"
+    ],
+    "members": [
+     "SM240-COVERAGE"
+    ],
+    "state": "done",
+    "priority": 202,
+    "effective": 202,
+    "reason": "",
+    "needs": [
+     "SM240-RECEIPT"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM240-COVERAGE",
+    "deliverables": [
+     "SM240-COVERAGE"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-20T18:19:50+00:00",
+    "ended_at": "2026-12-20T18:23:39+00:00",
+    "outcome": "All 16 injected faults were rejected. Swapping strict eligibility between two failed reviews preserved counts. Totals alone cannot identify slice membership."
+   },
+   {
+    "id": "SM240-LOSS",
+    "title": "Tiny lapse loss and calibration arithmetic",
+    "action": "Compare the frozen per-event costs and calibration bins with an independent reference at probability clamps and bin boundaries on invented logits only. Preserve all thresholds. No training or inference.",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Baseline (SM240-A)",
+     "Per-card prior lapse statistics (SM240-B)",
+     "Synthetic leech threshold (SM240-C)",
+     "Prior sibling difficulty (SM240-D)"
+    ],
+    "members": [
+     "SM240-LOSS"
+    ],
+    "state": "done",
+    "priority": 204,
+    "effective": 204,
+    "reason": "",
+    "needs": [
+     "SM240-RECEIPT"
+    ],
+    "level": 4,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM240-LOSS",
+    "deliverables": [
+     "SM240-LOSS"
+    ],
+    "completed": 1,
+    "assigned_at": "2026-12-20T18:28:26+00:00",
+    "ended_at": "2026-12-20T18:33:26+00:00",
+    "outcome": "All four synthetic summaries matched. Rounding moved 44 of 240 boundary-focused observations between bins and changed a constructed calibration comparison. Clipping tied the extreme pair. No model verdict."
    },
    {
     "id": "SESSION-RECEIPT-BRIDGE",
@@ -16389,13 +16506,11 @@
    }
   ],
   "reserve": {
-   "gpu_minutes": 65,
+   "gpu_minutes": 0,
    "target_minutes": 1440,
    "refill_minutes": 1800,
-   "shortfall_minutes": 1375,
-   "gpu_jobs": [
-    "SM240-PAIR"
-   ],
+   "shortfall_minutes": 1440,
+   "gpu_jobs": [],
    "cpu_milestones": 0,
    "cpu_target": 3,
    "needs_refill": true,
@@ -16404,7 +16519,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-21",
-  "weekly": "21–27 December · Finish the Small session comparison (SM238), then train the Tiny control and history pair (SM239). Run Tiny lapse memory (SM240) last. Keep live prediction separate from scheduling. Last week accuracy took 99.76% of completed GPU time. Favor a credible size or speed improvement at the next ranking.",
+  "weekly": "21–27 December · Finish Tiny history (SM239). Prioritize measuring the trained arms on 723 reused public histories, starting with Small history versus no sessions (SM238). Compare question time and the last answer. Defer Tiny lapse memory (SM240) until the first scores. Aim for 24 hours of useful GPU work when evidence permits.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -17248,7 +17363,7 @@
    "track": "accuracy",
    "ticket": "003031-sm239",
    "started": "22:23",
-   "elapsed": "0:03",
+   "elapsed": "0:20",
    "progress": null,
    "eta": "~03:19"
   }
@@ -17579,7 +17694,7 @@
    "kind": "gpu-train",
    "minutes": 65,
    "what": "Tiny lapse memory (SM240-PAIR). Fit and compare all four variants in one paired screen.",
-   "when": "After session training · 65 GPU minutes estimated, 120 maximum",
+   "when": "After the first verified Small scores · 65 GPU minutes estimated, 120 maximum",
    "decides": "Compare three past-only signals against baseline on 128 public training histories held out of these fits. Verify all four file hashes before loading, then arm identities, matched labels, calibration and grade losses. Discovery only.",
    "state": "planned"
   },
@@ -21569,8 +21684,16 @@
    "track": "accuracy",
    "status": "done",
    "item": "Small session factorial (SM238)",
-   "why": "All four variants completed two matched passes. Session columns matched all four masks. Keep the preset masked. Scoring awaits producer event and card mappings, checkpoint exposure records and an independent cohort.",
+   "why": "All four variants completed two matched passes. Session columns matched all four masks. Keep the preset masked for scoring.",
    "since": "12-19T19:55"
+  },
+  {
+   "id": "SM238-SCREEN",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Small history at two clocks (SM238-SCREEN)",
+   "why": "Compare Small history with its no-session control on 723 reused public histories. Measure question-time and previous-answer loss, calibration and grade costs. Require matched labels and a verified scorer first. Model selection only.",
+   "since": "12-21T22:35"
   },
   {
    "id": "SM239",
@@ -21585,7 +21708,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Tiny lapse memory (SM240)",
-   "why": "After the session studies, compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Use earlier answers only on matched filtered public inputs. Synthetic checks passed for receipts, arm assignment and structure. Counts cannot verify timing membership. Rounding can affect calibration near bin boundaries. Preserve the frozen arithmetic. Run one 65-minute screen with a 120-minute hard limit. Verify real checkpoint hashes and arm assignments before interpreting results. Tiny only.",
+   "why": "After the first verified Small scores, compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Use earlier answers only on matched filtered public inputs. Synthetic checks passed for receipts, arm assignment and structure. Counts cannot verify timing membership. Rounding can affect calibration near bin boundaries. Preserve the frozen arithmetic. Run one 65-minute screen with a 120-minute hard limit. Verify real checkpoint hashes and arm assignments before interpreting results. Tiny only.",
    "since": "12-20T11:53"
   },
   {
