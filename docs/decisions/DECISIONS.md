@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-21
 
+- **You** - [Measure trained arms first (D-1221-06)](DECISIONS-full.md#d-1221-06---measure-trained-arms-first-you). Use 723 reused public histories for a two-clock screen. Finish Tiny history, then prioritize Small history against its control. Defer Tiny lapse memory until the first scores. Treat 24 hours as a planning target.
+
 - **Agent** - [Preserve the Tiny preset mask (D-1221-05)](DECISIONS-full.md#d-1221-05---preserve-the-tiny-preset-mask-agent). Both control checkpoints passed. Tiny history started automatically. Tiny lapse memory covers the remaining 65 unstarted GPU minutes.
 - **Agent** - [Close Small training and keep scoring on hold (D-1221-04)](DECISIONS-full.md#d-1221-04---close-small-training-and-keep-scoring-on-hold-agent). All eight Small checkpoints matched their session masks. Keep the preset masked. The dispatcher started Tiny control under its existing permit. Tiny history and Tiny lapse memory cover 361 unstarted GPU minutes.
 - **Agent** - [Keep the Small preset mask after the gap check (D-1221-03)](DECISIONS-full.md#d-1221-03---keep-the-small-preset-mask-after-the-gap-check-agent). Both Small gap passes matched the control order. Combined Small started under its existing permit. Accuracy remains unmeasured.

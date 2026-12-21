@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1221-06 - Measure trained arms first (You)
+
+Jonathan approved reusing the 723 public histories from the matched six-bit screen (SM231) for model selection at question time and the previous answer. This replaces the unused-development requirement for this screen only. The existing split accounts for all 10,000 histories. Ten completed arms have consumed 89.87 GPU hours without matched scores. Report cohort reuse prominently. No independent validation claim, sealed test, release, private input or relaxation of grade, quality or exploration limits.
+
+Finish Tiny history (SM239-HISTORY) undisturbed. First compare [Small position and recent lapses against no sessions (SM238-SCREEN)](../session-selector/SCREEN.md). Require a costed protocol and verified preflight before each dispatch. Later contrasts need their own matched controls and costs. Preserve the original Tiny lapse study (SM240) but withhold its dispatch until the first verified Small readout. Recheck expiry and identity before restoring its permit.
+
+This updates reserve ownership (D-1219-02) and the original floor (D-1217-08). Prioritize measurement over new training. Aim for 24 hours of eligible GPU work. A smaller reserve and idle GPU are acceptable when no useful work qualifies. Continue productive preparation. Treat capacity reminders as planning information. Never manufacture work to fill a quota. Reversing this order or restoring a mandatory floor requires Jonathan’s decision.
+
 ### D-1221-05 - Preserve the Tiny preset mask (Agent)
 
 The [Tiny control (SM239-NONE)](../FACTORY_SESSION_RESERVE.md#operator-handoff) completed both training passes in 299.0 of 380 GPU minutes. The [checkpoint check (SM239-CONTROL-MASK)](../session-selector/HANDOFF.md#tiny-control-projection-weights-sm239-control-mask) confirmed all six session inputs had zero weights. Each checkpoint retained 128 nonzero preset weights. Preserve the preset mask at inference. Reopen unmasked export only after verified equivalence.

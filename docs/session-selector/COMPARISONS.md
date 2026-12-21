@@ -1,6 +1,6 @@
 # Matched comparisons for session inputs (SESSION-SCOPE)
 
-This is a specification for the [session reserve](../FACTORY_SESSION_RESERVE.md). **Scoring remains on hold** pending the evidence and protocol choices below. Use only the registered public development scope. Do not select the precision, cohort or contrasts after seeing scores.
+The [reused public screen (D-1221-06)](SCREEN.md) now takes priority. For that screen the frozen 723 histories replace the unused development cohort and historical roster exclusions below. Preserve all label, exposure, timing, verification and quality requirements. The original independent design below remains separate. Never select precision, cohort or contrasts after seeing scores.
 
 ## Checkpoints and contrasts
 

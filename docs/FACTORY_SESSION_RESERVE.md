@@ -25,7 +25,7 @@ Reuse full-input Small (SM234-STOCK) and Tiny (SM226-STOCK) for descriptive cont
 
 ## Tiny lapse memory (SM240)
 
-[Checkpoint verification (SM240-BIND)](sm240/RECEIPTS.md#synthetic-file-verification-result) caught all seven invented faults. Check trusted file hashes before loading and verify the learned columns independently at readout. The paired screen follows the Tiny control and Tiny history arms.
+[Checkpoint verification (SM240-BIND)](sm240/RECEIPTS.md#synthetic-file-verification-result) caught all seven invented faults. Check trusted file hashes before loading and verify the learned columns independently at readout. Wait for the [first verified Small scores](session-selector/SCREEN.md) and recheck the permit before dispatching Tiny lapse memory.
 
 The [Tiny-first request](decisions/DECISIONS-full.md#d-1220-82---benchmark-lapse-memory-on-tiny-first-you) follows the session studies. Compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D) on identical filtered public inputs. Use only history available before each answer. Keep this screen separate from the session factorial.
 
