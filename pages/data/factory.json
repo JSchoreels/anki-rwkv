@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-21T06:19:19+01:00",
- "updated": "2026-12-21 06:19",
- "material": "559a62f3879cf3d3",
- "summary": "running 003023",
+ "generated_at": "2026-12-21T17:25:01+01:00",
+ "updated": "2026-12-21 17:25",
+ "material": "db94034b35312060",
+ "summary": "running 003027, finished 003023",
  "graph": {
   "version": 1,
   "paused": false,
@@ -490,15 +490,15 @@
     "effective": 13,
     "level": 0,
     "minutes": 840,
-    "state": "running",
+    "state": "done",
     "reason": "",
     "ticket": "003023",
     "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
     "ref": "SM238",
-    "path_minutes": 865,
+    "path_minutes": 840,
     "started_at": "2026-12-21T05:13:51+00:00",
-    "milestone": "SM238",
-    "eta_at": "2026-12-21T17:27:51+01:00"
+    "ended_at": "2026-12-21T16:24:36+00:00",
+    "milestone": "SM238"
    },
    {
     "id": "SM239-NONE",
@@ -509,15 +509,15 @@
     "effective": 15,
     "level": 0,
     "minutes": 380,
-    "state": "waiting",
-    "reason": "GPU already reserved",
-    "ticket": null,
+    "state": "running",
+    "reason": "",
+    "ticket": "003027",
     "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
     "ref": "SM239",
-    "wait_for": "lane",
     "path_minutes": 405,
-    "automatic": true,
-    "milestone": "SM239"
+    "started_at": "2026-12-21T16:24:37+00:00",
+    "milestone": "SM239",
+    "eta_at": "2026-12-21T22:20:37+01:00"
    },
    {
     "id": "SM239-HISTORY",
@@ -1058,12 +1058,11 @@
     "effective": 16,
     "level": 1,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Bind masks and pass digests to each checkpoint. Verify all controls, outcomes, costs and independent label requirements before any scoring decision.",
     "ref": "SM238",
-    "wait_for": "dependencies",
     "path_minutes": 25,
     "milestone": "SM238"
    },
@@ -7170,11 +7169,13 @@
     "milestone": "DUE-PIN-RECOVERY"
    }
   ],
-  "ready": [],
+  "ready": [
+   "SM238-REVIEW"
+  ],
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "review-backlog"
+   "unclaimed:SM238-REVIEW"
   ],
   "reviews": [],
   "milestones": [
@@ -7817,19 +7818,19 @@
      "SM238-BOTH",
      "SM238-REVIEW"
     ],
-    "state": "running",
-    "priority": 13,
-    "effective": 13,
+    "state": "ready",
+    "priority": 16,
+    "effective": 16,
     "reason": "",
     "needs": [],
     "level": 0,
-    "lane": "GPU",
-    "ticket": "003023",
-    "focus": "SM238-BOTH",
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM238-REVIEW",
     "deliverables": [
      "SM238-REVIEW"
     ],
-    "completed": 3,
+    "completed": 4,
     "started_at": "2026-12-19T18:57:30+00:00"
    },
    {
@@ -7848,20 +7849,20 @@
      "SM239-HISTORY",
      "SM239-REVIEW"
     ],
-    "state": "waiting",
+    "state": "running",
     "priority": 15,
     "effective": 15,
-    "reason": "GPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [],
     "level": 0,
     "lane": "GPU",
-    "ticket": null,
+    "ticket": "003027",
     "focus": "SM239-NONE",
     "deliverables": [
      "SM239-REVIEW"
     ],
-    "completed": 0
+    "completed": 0,
+    "started_at": "2026-12-21T16:24:37+00:00"
    },
    {
     "id": "SESSION-RELOAD",
@@ -16360,16 +16361,15 @@
    }
   ],
   "reserve": {
-   "gpu_minutes": 657,
+   "gpu_minutes": 361,
    "target_minutes": 1440,
    "refill_minutes": 1800,
-   "shortfall_minutes": 783,
+   "shortfall_minutes": 1079,
    "gpu_jobs": [
-    "SM239-NONE",
     "SM239-HISTORY",
     "SM240-PAIR"
    ],
-   "cpu_milestones": 0,
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16415,7 +16415,7 @@
     "start": "2026-11-24",
     "end": "2026-12-21",
     "seconds": {
-     "accuracy": 1490620,
+     "accuracy": 1530865,
      "size": 155302,
      "speed": 12316,
      "delivery": 84980,
@@ -16427,7 +16427,7 @@
     "start": "2026-12-21",
     "end": "2026-12-21",
     "seconds": {
-     "accuracy": 22431,
+     "accuracy": 62676,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16451,7 +16451,7 @@
     "start": "2026-12-01",
     "end": "2026-12-21",
     "seconds": {
-     "accuracy": 1114533,
+     "accuracy": 1154778,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17211,19 +17211,19 @@
  },
  "now": [
   {
-   "what": "Small with gap, position and recent lapses (SM238-BOTH).",
-   "id": "SM238-BOTH, ticket 003023",
+   "what": "Tiny without session inputs (SM239-NONE).",
+   "id": "SM239-NONE, ticket 003027",
    "kind": "gpu-train",
-   "decides": "Does the gap add predictive value beyond session position and recent lapses? Verify both pass orders and masks against the three other Small arms. Training alone cannot answer the accuracy question.",
+   "decides": "Establish the matched control with all six session features masked. Verify masks and both pass orders before separate scoring.",
    "why": "",
-   "job": "Small with gap, position and recent lapses (SM238-BOTH)",
+   "job": "Tiny without session inputs (SM239-NONE)",
    "linked": true,
    "track": "accuracy",
-   "ticket": "003023-sm238",
-   "started": "06:13",
-   "elapsed": "0:05",
+   "ticket": "003027-sm239",
+   "started": "17:24",
+   "elapsed": "0:00",
    "progress": null,
-   "eta": "~17:27"
+   "eta": "~22:20"
   }
  ],
  "charts": [
@@ -17396,6 +17396,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003023-sm238",
+   "id": "SM238-BOTH",
+   "what": "Small with gap, position and recent lapses (SM238-BOTH)",
+   "outcome": "",
+   "ended": "17:24",
+   "date": "12-21",
+   "exit": 0,
+   "ran": "11:10:45"
+  },
+  {
    "ticket": "003002-sm238",
    "id": "SM238-GAP",
    "what": "Small with gap alone (SM238-GAP)",
@@ -17444,16 +17454,6 @@
    "date": "12-19",
    "exit": 0,
    "ran": "4:57:28"
-  },
-  {
-   "ticket": "002737-sm234",
-   "id": "SM234-MID",
-   "what": "Small with 50% grade weight (SM234-MID)",
-   "outcome": "",
-   "ended": "05:26",
-   "date": "12-19",
-   "exit": 0,
-   "ran": "11:13:15"
   }
  ],
  "plan": [
@@ -17510,11 +17510,12 @@
    "what": "Small with gap, position and recent lapses (SM238-BOTH).",
    "when": "Two public training passes · 674 GPU minutes estimated, 840 maximum",
    "decides": "Does the gap add predictive value beyond session position and recent lapses? Verify both pass orders and masks against the three other Small arms. Training alone cannot answer the accuracy question.",
-   "state": "running",
+   "state": "done",
+   "ended": "17:24",
+   "exit": 0,
    "started": "06:13",
-   "ticket": "003023-sm238",
    "started_at": "2026-12-21T06:13:51+01:00",
-   "ends_at": "2026-12-21T17:27:51+01:00"
+   "ended_at": "2026-12-21T17:24:36+01:00"
   },
   {
    "id": "SM239-NONE",
@@ -17524,7 +17525,11 @@
    "what": "Tiny without session inputs (SM239-NONE).",
    "when": "Two public training passes · 296 GPU minutes estimated, 380 maximum",
    "decides": "Establish the matched control with all six session features masked. Verify masks and both pass orders before separate scoring.",
-   "state": "planned"
+   "state": "running",
+   "started": "17:24",
+   "ticket": "003027-sm239",
+   "started_at": "2026-12-21T17:24:37+01:00",
+   "ends_at": "2026-12-21T22:20:37+01:00"
   },
   {
    "id": "SM239-HISTORY",
