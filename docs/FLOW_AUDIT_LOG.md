@@ -3160,3 +3160,10 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: ok, both receipts and the CPU outcome documented in this publication · 6 pushed: ok, both trees current before publication and 401,623 ignored files with zero stray copies
 - 7 timing docs: n/a · 8 waiting agent: ok · 9 outside work: ok
 - Both training passes matched the control order. GPU and source claims transferred at 06:13:51 to combined Small (003023). CPU verification released its separate claim. No overlap of GPU jobs or timing work.
+
+## 2026-12-21 06:19 Brussels — Small gap publication (003025-factory-gap-result)
+- verdict: clean
+- 1 lane: ok · 2 quiet: n/a · 3 expected: n/a · 4 exit: n/a
+- 5 handoff: n/a · 6 pushed: ok (507b2778, preceding scan 401,623 ignored files and zero stray copies)
+- 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
+- Administrative Git and ledger claims released without a worker command.
