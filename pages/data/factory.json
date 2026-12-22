@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T11:02:06+01:00",
- "updated": "2026-12-22 11:02",
- "material": "21602d7b30742967",
+ "generated_at": "2026-12-22T11:03:22+01:00",
+ "updated": "2026-12-22 11:03",
+ "material": "03ef7d6ab6364fbe",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -7491,20 +7491,22 @@
     "effective": 1,
     "level": 25,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check Tiny input bindings, live repeat, historical updates and the previous-answer query path. Stop before a costed device admission.",
     "ref": "SM239-PREP",
     "path_minutes": 25,
     "assigned_at": "2026-12-22T10:02:01+00:00",
+    "ended_at": "2026-12-22T10:02:07+00:00",
     "milestone": "SM239-PREP"
    }
   ],
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
   "reviews": [],
   "milestones": [
@@ -16581,10 +16583,10 @@
      "SM239-FIXED",
      "SM239-INTERLEAVE"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 1,
     "effective": 1,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SM239",
      "SM238-GAP-SCREEN"
@@ -16596,8 +16598,10 @@
     "deliverables": [
      "SM239-DRIVER"
     ],
-    "completed": 4,
-    "assigned_at": "2026-12-22T09:49:11+00:00"
+    "completed": 5,
+    "assigned_at": "2026-12-22T09:49:11+00:00",
+    "ended_at": "2026-12-22T10:02:07+00:00",
+    "outcome": "CPU checks passed at fixed positions. All 204 writes and 60 direct layer calls verified. No Tiny accuracy or GPU estimate yet."
    },
    {
     "id": "SESSION-EXPORT-BIND",
@@ -16825,7 +16829,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-21",
-  "weekly": "21–27 December · Small gap helped at question time and hurt at the previous answer. Tiny lapse memory did not qualify. Verify the trained Tiny history pair before scoring. Grade weighting follows.",
+  "weekly": "21–27 December · Small gap helped at question time and hurt at the previous answer. Tiny lapse memory did not qualify. Tiny passed fixed-position CPU checks. Review scoring cost before dispatch. Grade weighting follows.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -22011,11 +22015,19 @@
    "since": "12-19T19:55"
   },
   {
+   "id": "SM239-COST",
+   "track": "accuracy",
+   "status": "idea",
+   "item": "Tiny paired scoring budget (SM239-COST)",
+   "why": "Identify representative Tiny throughput and freeze a timed limit before any paired device ticket on the 723 reused public histories.",
+   "since": "12-22T11:02"
+  },
+  {
    "id": "SM239-PREP",
    "track": "accuracy",
-   "status": "next",
+   "status": "done",
    "item": "Tiny history at two clocks (SM239-PREP)",
-   "why": "Check all six direct layer calls and repeated live outputs on CPU. Keep GPU scoring gated.",
+   "why": "CPU checks passed at fixed positions. All 204 writes and 60 direct layer calls verified. No Tiny accuracy or GPU estimate yet.",
    "since": "12-22T10:46"
   },
   {
@@ -23778,6 +23790,23 @@
    }
   },
   {
+   "id": "SM239-DRIVER",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-22",
+   "gpu_minutes": 0,
+   "name": "Tiny paired driver (SM239-DRIVER)",
+   "eval": "Two trained arms · fixed positions · invented CPU inputs",
+   "takeaway": "CPU checks passed at fixed positions. All 204 writes and 60 direct layer calls verified. No Tiny accuracy or GPU estimate yet.",
+   "detail": {
+    "verdict": "CPU preparation complete. Device scoring requires separate admission.",
+    "notes": [
+     "The original placement and outer-observer checks stopped. Both failures are preserved.",
+     "Direct observation captured six ordered calls per forward. Answered activations and repeated live heads matched exactly. One public history used mock predictions."
+    ]
+   }
+  },
+  {
    "id": "SM239-STATE",
    "track": "accuracy",
    "kind": "cpu",
@@ -23785,7 +23814,7 @@
    "gpu_minutes": 0,
    "name": "Tiny card shift check (SM239-STATE)",
    "eval": "Two endpoint identities · 723 input records · control card stream",
-   "takeaway": "Moving answer rows changed the control card shift. At fixed positions, all 204 writes matched. Device scoring remains on hold.",
+   "takeaway": "Moving answer rows changed the control card shift. Fixed-position checks passed on both arms. No device approval.",
    "detail": {
     "verdict": "Stopped before scoring.",
     "notes": [
