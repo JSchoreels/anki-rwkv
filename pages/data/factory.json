@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T10:56:08+01:00",
- "updated": "2026-12-22 10:56",
- "material": "855369d236df0cb4",
+ "generated_at": "2026-12-22T10:58:33+01:00",
+ "updated": "2026-12-22 10:58",
+ "material": "65f2b1beb0040f2f",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -7447,13 +7447,14 @@
     "effective": 1,
     "level": 23,
     "minutes": 5,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Bind both Tiny endpoints and 723 input records. Check real card and note shifts, ranks and read-only state against uninterrupted writes.",
     "ref": "SM239-PREP",
-    "path_minutes": 30,
+    "path_minutes": 5,
     "assigned_at": "2026-12-22T09:56:02+00:00",
+    "ended_at": "2026-12-22T09:57:02+00:00",
     "milestone": "SM239-PREP"
    },
    {
@@ -7467,13 +7468,13 @@
     "effective": 1,
     "level": 24,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Check Tiny input bindings, live repeat, historical updates and the previous-answer query path. Stop before a costed device admission.",
     "ref": "SM239-PREP",
-    "wait_for": "dependencies",
     "path_minutes": 25,
+    "assigned_at": "2026-12-22T09:57:02+00:00",
     "milestone": "SM239-PREP"
    }
   ],
@@ -16567,11 +16568,11 @@
     "level": 19,
     "lane": "CPU",
     "ticket": null,
-    "focus": "SM239-STATE",
+    "focus": "SM239-DRIVER",
     "deliverables": [
      "SM239-DRIVER"
     ],
-    "completed": 2,
+    "completed": 3,
     "assigned_at": "2026-12-22T09:49:11+00:00"
    },
    {
@@ -21990,7 +21991,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Tiny history at two clocks (SM239-PREP)",
-   "why": "Moving answers changed the Tiny control state. Check both trained arms against a write-only reference at fixed positions. No device approval.",
+   "why": "Both Tiny models passed 204 exact writes at fixed positions. Verify the full driver before costing a screen.",
    "since": "12-22T10:46"
   },
   {
@@ -23760,7 +23761,7 @@
    "gpu_minutes": 0,
    "name": "Tiny card shift check (SM239-STATE)",
    "eval": "Two endpoint identities · 723 input records · control card stream",
-   "takeaway": "The control card shift differed with extra read-only queries. Scoring is on hold.",
+   "takeaway": "Moving answer rows changed the control card shift. At fixed positions, all 204 writes matched. Device scoring remains on hold.",
    "detail": {
     "verdict": "Stopped before scoring.",
     "notes": [
