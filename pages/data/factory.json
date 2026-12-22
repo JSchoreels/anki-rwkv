@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T10:43:51+01:00",
- "updated": "2026-12-22 10:43",
- "material": "f0590656cbb40ef8",
+ "generated_at": "2026-12-22T10:48:48+01:00",
+ "updated": "2026-12-22 10:48",
+ "material": "18844a33ee0181f4",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -7273,6 +7273,27 @@
     "milestone": "DUE-SCORE-ROUTE"
    },
    {
+    "id": "SM239-STATE",
+    "title": "Verify trained Tiny streams",
+    "lane": "CPU",
+    "needs": [
+     "SM239-HISTORY-MASK",
+     "SM238-GAP-READ"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 21,
+    "minutes": 5,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Bind both Tiny endpoints and 723 input records. Check real card and note shifts, ranks and read-only state against uninterrupted writes.",
+    "ref": "SM239-PREP",
+    "path_minutes": 30,
+    "assigned_at": "2026-12-22T09:46:58+00:00",
+    "milestone": "SM239-PREP"
+   },
+   {
     "id": "SESSION-MASK-DERIVE",
     "title": "Masked export provenance",
     "lane": "CPU",
@@ -7364,6 +7385,26 @@
     "milestone": "DUE-LIFECYCLE"
    },
    {
+    "id": "SM239-DRIVER",
+    "title": "Verify the paired Tiny driver",
+    "lane": "CPU",
+    "needs": [
+     "SM239-STATE"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 22,
+    "minutes": 25,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Check Tiny input bindings, live repeat, historical updates and the previous-answer query path. Stop before a costed device admission.",
+    "ref": "SM239-PREP",
+    "wait_for": "dependencies",
+    "path_minutes": 25,
+    "milestone": "SM239-PREP"
+   },
+   {
     "id": "DUE-PIN-RECOVERY",
     "title": "Shown-card recovery after refresh",
     "lane": "CPU",
@@ -7390,8 +7431,7 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "review-backlog"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -16450,6 +16490,40 @@
     "outcome": "Four synthetic Tiny states matched the 210-tensor inventory. Rejected nine faults. Equal-shaped exchanges preserved the structure, so separate file authentication remains necessary."
    },
    {
+    "id": "SM239-PREP",
+    "title": "Tiny history measurement readiness",
+    "action": "Are the trained eight-bit pair and both clocks ready for a costed screen on the same 723 public histories?",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny control (SM239-NONE)",
+     "Tiny history (SM239-HISTORY)"
+    ],
+    "members": [
+     "SM239-STATE",
+     "SM239-DRIVER"
+    ],
+    "state": "claimed",
+    "priority": 1,
+    "effective": 1,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SM239",
+     "SM238-GAP-SCREEN"
+    ],
+    "level": 19,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM239-STATE",
+    "deliverables": [
+     "SM239-DRIVER"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-22T09:46:58+00:00"
+   },
+   {
     "id": "SESSION-EXPORT-BIND",
     "title": "Training receipt to export",
     "action": "Determine whether synthetic training receipts, original tensors, masks and both exports stay bound to the issued arm. Reject stale passes, same-size swaps and changes that leave W8 bytes intact. No real weights.",
@@ -16675,7 +16749,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-21",
-  "weekly": "21–27 December · Small gap helped at question time and hurt at the previous answer. Tiny lapse memory did not qualify. Measure the remaining trained arms before new training.",
+  "weekly": "21–27 December · Small gap helped at question time and hurt at the previous answer. Tiny lapse memory did not qualify. Verify the trained Tiny history pair before scoring. Grade weighting follows.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -21859,6 +21933,14 @@
    "item": "Small session factorial (SM238)",
    "why": "All four variants completed two matched passes. Session columns matched all four masks. Keep the preset masked for scoring.",
    "since": "12-19T19:55"
+  },
+  {
+   "id": "SM239-PREP",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Tiny history at two clocks (SM239-PREP)",
+   "why": "Check the trained Tiny pair and eight-bit state before costing a screen on the same 723 public histories. No GPU admission yet.",
+   "since": "12-22T10:46"
   },
   {
    "id": "SM238-GAP-SCREEN",
