@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-22
 
+- **Agent** - [Score the trained grade-weight arms (D-1222-15)](DECISIONS-full.md#d-1222-15---score-the-trained-grade-weight-arms-agent). The protocols differ only in grade weight and every update matches, so the evidence hold is lifted. About 100 GPU minutes on the reused 732 set.
+
+- **You** - [Claude runs the factory until Codex has quota again (D-1222-14)](DECISIONS-full.md#d-1222-14---claude-runs-the-factory-until-codex-has-quota-again-you). Codex's dispatcher and alerts are paused. Existing limits stay.
+
 - **Agent** - [Review priorities after Tiny history (D-1222-13)](DECISIONS-full.md#d-1222-13---review-priorities-after-tiny-history-agent). Both full-input references and grade comparisons lack independent training evidence. Leave the GPU idle.
 
 - **Agent** - [Close Tiny history screening (D-1222-12)](DECISIONS-full.md#d-1222-12---close-tiny-history-screening-agent). The 0.0321% live gain fell short and calibration worsened. Keep current models unchanged.

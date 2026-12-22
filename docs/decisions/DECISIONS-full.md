@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1222-15 - Score the trained grade-weight arms (Agent)
+
+Lifts the evidence hold of D-1222-13 for Small grade weighting (SM234) and Tiny at 10% (SM235). The three Small protocols are identical except for the grade weight, study name and output paths. Tiny at 10% matches the filtered Tiny arms (SM226) the same way. All 22,006 updates of each pass have the same user, offset, reviews, seed, label counts and learning rate in every arm, so the same code saw the same labels. Under [measurement first](#d-1221-06---measure-trained-arms-first-you), score the four pass-two models on the reused standard 732 set. The [design](https://github.com/JSchoreels/anki-rwkv/blob/2e36b443/artifacts/small-model/sm234-read/design.md) keeps the 17 December gates. The scorer first reproduced three saved Small (SM205) users exactly. About 100 GPU minutes, cap 180. Scoring only, no training, activation or release. To undo, create `STOP` in the run folder.
+
+### D-1222-14 - Claude runs the factory until Codex has quota again (You)
+
+Jonathan asked Claude to take the factory back on 22 December. Codex's documented `PAUSE` marker holds its dispatcher and alerts, and no process was stopped. Claude is the only operator until Jonathan hands control back. D-1221-06 stays in force. Releases, merges, uploads and public replies still need Jonathan.
+
 ### D-1222-13 - Review priorities after Tiny history (Agent)
 
 After the [Tiny verdict](../session-selector/TINY-RESULT.md) at `49593f3e`, a fresh review ranked [two secondary controls and the grade comparisons](../session-selector/HANDOFF.md#priorities-after-tiny-history). Both full-input reference hashes match the training launcher. The available pass receipts record optimizer state, order and counts without ordered training masks and grades. Neither a reference digest nor evaluation labels can prove matching training events. No queued work was displaced. Keep the reserve advisory under D-1221-06. Reopen only on new independent evidence, then verify matched exposure, precision, calibration and a costed protocol before scoring.
