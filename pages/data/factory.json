@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T11:00:09+01:00",
- "updated": "2026-12-22 11:00",
- "material": "95d974221cc98909",
+ "generated_at": "2026-12-22T11:02:06+01:00",
+ "updated": "2026-12-22 11:02",
+ "material": "21602d7b30742967",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -7468,14 +7468,15 @@
     "effective": 1,
     "level": 24,
     "minutes": 10,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Verify the six interleaved layer calls from pinned source and require a reviewed observer at actual invocation sites. No repeat of the outer-module driver.",
     "ref": null,
-    "path_minutes": 35,
+    "path_minutes": 10,
     "prepares": "SM239-DRIVER",
     "assigned_at": "2026-12-22T09:59:07+00:00",
+    "ended_at": "2026-12-22T10:02:01+00:00",
     "milestone": "SM239-PREP"
    },
    {
@@ -7490,13 +7491,13 @@
     "effective": 1,
     "level": 25,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Check Tiny input bindings, live repeat, historical updates and the previous-answer query path. Stop before a costed device admission.",
     "ref": "SM239-PREP",
-    "wait_for": "dependencies",
     "path_minutes": 25,
+    "assigned_at": "2026-12-22T10:02:01+00:00",
     "milestone": "SM239-PREP"
    }
   ],
@@ -16591,11 +16592,11 @@
     "level": 19,
     "lane": "CPU",
     "ticket": null,
-    "focus": "SM239-INTERLEAVE",
+    "focus": "SM239-DRIVER",
     "deliverables": [
      "SM239-DRIVER"
     ],
-    "completed": 3,
+    "completed": 4,
     "assigned_at": "2026-12-22T09:49:11+00:00"
    },
    {
@@ -22014,7 +22015,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Tiny history at two clocks (SM239-PREP)",
-   "why": "All 204 fixed-position writes matched. The driver observer missed direct layer calls. Verify all six before scoring.",
+   "why": "Check all six direct layer calls and repeated live outputs on CPU. Keep GPU scoring gated.",
    "since": "12-22T10:46"
   },
   {
