@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-22T07:40:32+01:00",
- "updated": "2026-12-22 07:40",
- "material": "4f6385abb50dc32f",
- "summary": "running 003054",
+ "generated_at": "2026-12-22T10:35:37+01:00",
+ "updated": "2026-12-22 10:35",
+ "material": "98891fc0a4b77944",
+ "summary": "idle, finished 003054",
  "graph": {
   "version": 1,
   "paused": false,
@@ -4244,15 +4244,15 @@
     "effective": 1,
     "level": 8,
     "minutes": 300,
-    "state": "running",
+    "state": "done",
     "reason": "",
     "ticket": "003054",
     "action": "Score only the two remaining trained Small arms at both clocks. Require an authenticated permit after preflight.",
     "ref": "SM238-GAP-SCREEN",
-    "path_minutes": 345,
+    "path_minutes": 300,
     "started_at": "2026-12-22T06:38:42+00:00",
-    "milestone": "SM238-GAP-SCREEN",
-    "eta_at": "2026-12-22T11:08:42+01:00"
+    "ended_at": "2026-12-22T09:35:11+00:00",
+    "milestone": "SM238-GAP-SCREEN"
    },
    {
     "id": "TINY-GAP-SNAPSHOT",
@@ -4631,12 +4631,11 @@
     "effective": 1,
     "level": 9,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Verify controls and compute paired live, boundary, grade, calibration, order and interaction effects. Exploratory only.",
     "ref": "SM238-GAP-SCREEN",
-    "wait_for": "dependencies",
     "path_minutes": 45,
     "milestone": "SM238-GAP-SCREEN"
    },
@@ -7386,11 +7385,13 @@
     "milestone": "DUE-PIN-RECOVERY"
    }
   ],
-  "ready": [],
+  "ready": [
+   "SM238-GAP-READ"
+  ],
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "review-backlog"
+   "unclaimed:SM238-GAP-READ"
   ],
   "reviews": [],
   "milestones": [
@@ -9062,7 +9063,7 @@
      "SM238-GAP-SCORE",
      "SM238-GAP-READ"
     ],
-    "state": "running",
+    "state": "ready",
     "priority": 1,
     "effective": 1,
     "reason": "",
@@ -9070,13 +9071,13 @@
      "SM238-SCREEN"
     ],
     "level": 2,
-    "lane": "GPU",
-    "ticket": "003054",
-    "focus": "SM238-GAP-SCORE",
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM238-GAP-READ",
     "deliverables": [
      "SM238-GAP-READ"
     ],
-    "completed": 2,
+    "completed": 3,
     "assigned_at": "2026-12-22T05:51:48+00:00"
    },
    {
@@ -16664,7 +16665,7 @@
    "refill_minutes": 1800,
    "shortfall_minutes": 1440,
    "gpu_jobs": [],
-   "cpu_milestones": 0,
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16710,7 +16711,7 @@
     "start": "2026-11-25",
     "end": "2026-12-22",
     "seconds": {
-     "accuracy": 1566623,
+     "accuracy": 1577212,
      "size": 112775,
      "speed": 12316,
      "delivery": 83425,
@@ -16722,7 +16723,7 @@
     "start": "2026-12-21",
     "end": "2026-12-22",
     "seconds": {
-     "accuracy": 110194,
+     "accuracy": 120783,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16746,7 +16747,7 @@
     "start": "2026-12-01",
     "end": "2026-12-22",
     "seconds": {
-     "accuracy": 1202296,
+     "accuracy": 1212885,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17504,23 +17505,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Small gap and combined (SM238-GAP-SCORE).",
-   "id": "SM238-GAP-SCORE, ticket 003054",
-   "kind": "gpu-eval",
-   "decides": "Complete the four-cell comparison at both clocks. Reuse both saved controls. Secondary evidence only.",
-   "why": "",
-   "job": "Score Small gap and combined (SM238-GAP-SCORE)",
-   "linked": true,
-   "track": "accuracy",
-   "ticket": "003054-sm238g",
-   "started": "07:38",
-   "elapsed": "0:01",
-   "progress": null,
-   "eta": "~11:08"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -17691,6 +17676,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003054-sm238g",
+   "id": "SM238-GAP-SCORE",
+   "what": "Score Small gap and combined (SM238-GAP-SCORE)",
+   "outcome": "",
+   "ended": "10:35",
+   "date": "12-22",
+   "exit": 0,
+   "ran": "2:56:29"
+  },
+  {
    "ticket": "003047-sm240",
    "id": "SM240-PAIR",
    "what": "Compare four Tiny lapse variants (SM240-PAIR)",
@@ -17739,16 +17734,6 @@
    "date": "12-21",
    "exit": 0,
    "ran": "11:10:45"
-  },
-  {
-   "ticket": "003002-sm238",
-   "id": "SM238-GAP",
-   "what": "Small with gap alone (SM238-GAP)",
-   "outcome": "Two passes matched the control. Training complete, accuracy unmeasured.",
-   "ended": "06:13",
-   "date": "12-21",
-   "exit": 0,
-   "ran": "11:18:16"
   }
  ],
  "plan": [
@@ -17865,11 +17850,12 @@
    "what": "Small gap and combined (SM238-GAP-SCORE).",
    "when": "Started December 22 at 07:38 Brussels · 210 GPU minutes estimated, 300 maximum",
    "decides": "Complete the four-cell comparison at both clocks. Reuse both saved controls. Secondary evidence only.",
-   "state": "running",
+   "state": "done",
+   "ended": "10:35",
+   "exit": 0,
    "started": "07:38",
-   "ticket": "003054-sm238g",
    "started_at": "2026-12-22T07:38:42+01:00",
-   "ends_at": "2026-12-22T11:08:42+01:00"
+   "ended_at": "2026-12-22T10:35:11+01:00"
   },
   {
    "id": "SM240-PAIR",
