@@ -15,7 +15,7 @@ Lower LogLoss is better. Changes are relative to the control, with two-sided 97.
 | Controlled question | 0.27212742 | 0.27207156 | −0.02053% | −0.02916 to −0.01223% |
 | Previous answer | 0.27295168 | 0.27291281 | −0.01424% | −0.02164 to −0.00702% |
 
-The standard comparison covered 30,479,310 events. The 1,000-answer warm-up excluded 2,559 events across 24 histories. Controlled question and previous-answer scores used the same 30,476,751 known-card events, neutral metadata and true updates. Removing 459,828 cases where inferred show preceded the previous answer left 30,016,923 events. The controlled question change was −0.02135% [−0.03009%, −0.01303%] and previous-answer change was −0.01498% [−0.02255%, −0.00765%].
+The standard comparison covered 30,479,310 events. The 1,000-answer warm-up excluded 2,559 events across 24 histories. Controlled question and previous-answer scores used the same 30,476,751 known-card events, neutral metadata and true updates. Removing 459,828 cases where inferred show preceded the previous answer left 30,016,923 events. The controlled question change was −0.02135% [−0.03009%, −0.01303%] and previous-answer change was −0.01498% [−0.02254%, −0.00765%].
 
 Absolute pooled bias and ten-bin expected calibration error coincided to the precision shown. Both had to stay flat or fall. AUC gives tied pairs half credit and excludes histories with a single outcome.
 
