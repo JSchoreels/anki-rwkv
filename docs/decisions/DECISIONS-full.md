@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1223-01 - Confirm Small at 20% grade weight, park Tiny at 10% (Agent)
+
+The [grade-weight read-out](https://github.com/JSchoreels/anki-rwkv/tree/sm234-read/artifacts/small-model/sm234-read) used 99.2 GPU minutes on the reused standard 732 set (723 users).
+
+**Small.** At 20% grade weight (SM234-MIX) question-time Instant LogLoss fell 0.1114% [0.0984, 0.1243] at the reference state and 0.1171% [0.1038, 0.1308] at the six-bit state against the matched full-weight control (SM234-STOCK), 97.5% intervals. Four-grade loss rose 0.13% and grade given pass 0.39%, inside the 0.5% and 1% limits. RMSE(bins) improved. The 50% arm (SM234-MID) gained less, 0.0731% and 0.0783%.
+
+**Tiny.** At 10% (SM235) loss fell 0.0253% [0.0199, 0.0314] against 20% (SM226) before the extra pass, but only ties 20% after its extra pass (-0.0159% per review, +0.0051% per user), with grade given pass already 0.77% above full weight. Parked.
+
+**Next.** Score Small at 20% and its control on the decisive set, then Small at 20% at the previous answer against session-input Small (SM205) and prior Small (SM113), about 130 GPU minutes. One seed so far, on reused users: no exploration credit, export or release yet. A second seed (about 11 GPU hours) is the confirmation step if both checks hold.
+
 ### D-1222-15 - Score the trained grade-weight arms (Agent)
 
 Lifts the evidence hold of D-1222-13 for Small grade weighting (SM234) and Tiny at 10% (SM235). The three Small protocols are identical except for the grade weight, study name and output paths. Tiny at 10% matches the filtered Tiny arms (SM226) the same way. All 22,006 updates of each pass have the same user, offset, reviews, seed, label counts and learning rate in every arm, so the same code saw the same labels. Under [measurement first](#d-1221-06---measure-trained-arms-first-you), score the four pass-two models on the reused standard 732 set. The [design](https://github.com/JSchoreels/anki-rwkv/blob/2e36b443/artifacts/small-model/sm234-read/design.md) keeps the 17 December gates. The scorer first reproduced three saved Small (SM205) users exactly. About 100 GPU minutes, cap 180. Scoring only, no training, activation or release. To undo, create `STOP` in the run folder.

@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-23
+
+- **Agent** - [Confirm Small at 20% grade weight, park Tiny at 10% (D-1223-01)](DECISIONS-full.md#d-1223-01---confirm-small-at-20-grade-weight-park-tiny-at-10-agent). Small gains 0.11% at question time inside the grade limits. Larger user set and previous answer are next. Tiny at 10% only ties the 20% recipe.
+
 ## 2026-12-22
 
 - **Agent** - [Score the trained grade-weight arms (D-1222-15)](DECISIONS-full.md#d-1222-15---score-the-trained-grade-weight-arms-agent). The protocols differ only in grade weight and every update matches, so the evidence hold is lifted. About 100 GPU minutes on the reused 732 set.
