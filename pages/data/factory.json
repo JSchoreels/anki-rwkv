@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-22T11:07:54+01:00",
- "updated": "2026-12-22 11:07",
- "material": "03ef7d6ab6364fbe",
- "summary": "idle",
+ "generated_at": "2026-12-22T11:09:00+01:00",
+ "updated": "2026-12-22 11:09",
+ "material": "e7cca96baa46cfb1",
+ "summary": "running 003068",
  "graph": {
   "version": 1,
   "paused": false,
@@ -7500,6 +7500,47 @@
     "assigned_at": "2026-12-22T10:02:01+00:00",
     "ended_at": "2026-12-22T10:02:07+00:00",
     "milestone": "SM239-PREP"
+   },
+   {
+    "id": "SM239-SCORE",
+    "title": "Score Tiny history against control",
+    "lane": "GPU",
+    "needs": [
+     "SM239-DRIVER"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 26,
+    "minutes": 300,
+    "state": "running",
+    "reason": "",
+    "ticket": "003068",
+    "action": "Score the frozen eight-bit pair once on 723 reused histories at both clocks. Stop on any drift or overrun.",
+    "ref": "SM239-SCREEN",
+    "path_minutes": 345,
+    "started_at": "2026-12-22T10:08:35+00:00",
+    "milestone": "SM239-SCREEN",
+    "eta_at": "2026-12-22T14:38:35+01:00"
+   },
+   {
+    "id": "SM239-READ",
+    "title": "Compare Tiny history at two clocks",
+    "lane": "CPU",
+    "needs": [
+     "SM239-SCORE"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 27,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Authenticate 1,446 files and compare paired losses, grades, calibration, order and due counts including the session reset. No promotion.",
+    "ref": "SM239-SCREEN",
+    "wait_for": "dependencies",
+    "path_minutes": 45,
+    "milestone": "SM239-SCREEN"
    }
   ],
   "ready": [],
@@ -16679,6 +16720,39 @@
     "outcome": "All four invented checkpoints passed. Six file faults stopped before decoding. Relabeling both files and hashes failed the learned-column check."
    },
    {
+    "id": "SM239-SCREEN",
+    "title": "Tiny history at two clocks",
+    "action": "Does Tiny history improve live loss without hurting previous-answer accuracy, calibration or ranking on the reused public screen?",
+    "goal": "Accuracy",
+    "sizes": [
+     "Tiny"
+    ],
+    "models": [
+     "Tiny control (SM239-NONE)",
+     "Tiny history (SM239-HISTORY)"
+    ],
+    "members": [
+     "SM239-SCORE",
+     "SM239-READ"
+    ],
+    "state": "running",
+    "priority": 1,
+    "effective": 1,
+    "reason": "",
+    "needs": [
+     "SM239-PREP"
+    ],
+    "level": 20,
+    "lane": "GPU",
+    "ticket": "003068",
+    "focus": "SM239-SCORE",
+    "deliverables": [
+     "SM239-READ"
+    ],
+    "completed": 0,
+    "started_at": "2026-12-22T10:08:35+00:00"
+   },
+   {
     "id": "SESSION-MASTER-MASK",
     "title": "Small control projection weights",
     "action": "Determine whether the disabled columns of the completed Small control are zero in each verified master. Inspect tensor counts only. Stop on drift or any need for inference.",
@@ -16829,7 +16903,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-21",
-  "weekly": "21–27 December · Small gap helped at question time and hurt at the previous answer. Tiny lapse memory did not qualify. Tiny passed fixed-position CPU checks. Review scoring cost before dispatch. Grade weighting follows.",
+  "weekly": "21–27 December · Small gap helped at question time and hurt at the previous answer. Tiny lapse memory did not qualify. Measure Tiny history at both clocks on the same 723 reused histories. Grade weighting follows.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -17661,7 +17735,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Tiny history versus no sessions (SM239-SCORE).",
+   "id": "SM239-SCORE, ticket 003068",
+   "kind": "gpu-eval",
+   "decides": "Compare live and previous-answer recall on 723 reused histories, including calibration, grade, ranking and idle due counts.",
+   "why": "",
+   "job": "Score Tiny history against control (SM239-SCORE)",
+   "linked": true,
+   "track": "accuracy",
+   "ticket": "003068-sm239score",
+   "started": "11:08",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~14:38"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -17997,6 +18087,20 @@
    "started": "03:21",
    "started_at": "2026-12-22T03:21:44+01:00",
    "ended_at": "2026-12-22T06:18:46+01:00"
+  },
+  {
+   "id": "SM239-SCORE",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "minutes": 210,
+   "what": "Tiny history versus no sessions (SM239-SCORE).",
+   "when": "After verified CPU checks · 210 GPU minutes estimated, 300 maximum",
+   "decides": "Compare live and previous-answer recall on 723 reused histories, including calibration, grade, ranking and idle due counts.",
+   "state": "running",
+   "started": "11:08",
+   "ticket": "003068-sm239score",
+   "started_at": "2026-12-22T11:08:35+01:00",
+   "ends_at": "2026-12-22T14:38:35+01:00"
   },
   {
    "id": "SM238-GAP-SCORE",
@@ -22015,11 +22119,19 @@
    "since": "12-19T19:55"
   },
   {
+   "id": "SM239-SCREEN",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Tiny history at two clocks (SM239-SCREEN)",
+   "why": "Measure the eight-bit pair on reused public histories. Require grade, calibration, ranking and reset checks before any interpretation.",
+   "since": "12-22T11:08"
+  },
+  {
    "id": "SM239-COST",
    "track": "accuracy",
-   "status": "idea",
+   "status": "done",
    "item": "Tiny paired scoring budget (SM239-COST)",
-   "why": "Identify representative Tiny throughput and freeze a timed limit before any paired device ticket on the 723 reused public histories.",
+   "why": "Two Tiny eight-bit dumps took 13.40 and 13.63 GPU minutes. A separate review admitted one paired screen with a 300-minute cap.",
    "since": "12-22T11:02"
   },
   {
