@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T10:52:30+01:00",
- "updated": "2026-12-22 10:52",
- "material": "8f57f3b4cddd0912",
+ "generated_at": "2026-12-22T10:53:55+01:00",
+ "updated": "2026-12-22 10:53",
+ "material": "b11deb90cfde2709",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -7284,14 +7284,15 @@
     "effective": 1,
     "level": 21,
     "minutes": 10,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Locate the first changed card shift and separate row placement from skipped writes before any further measurement. Preserve exact equality and the stopped ticket.",
     "ref": null,
-    "path_minutes": 40,
+    "path_minutes": 10,
     "prepares": "SM239-STATE",
     "assigned_at": "2026-12-22T09:49:11+00:00",
+    "ended_at": "2026-12-22T09:52:34+00:00",
     "milestone": "SM239-PREP"
    },
    {
@@ -7386,8 +7387,8 @@
     "milestone": "DUE-LIFECYCLE"
    },
    {
-    "id": "SM239-STATE",
-    "title": "Verify trained Tiny streams",
+    "id": "SM239-FIXED",
+    "title": "Check a fixed Tiny query layout",
     "lane": "CPU",
     "needs": [
      "SM239-HISTORY-MASK",
@@ -7397,14 +7398,15 @@
     "priority": 1,
     "effective": 1,
     "level": 22,
-    "minutes": 5,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "minutes": 10,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
-    "action": "Bind both Tiny endpoints and 723 input records. Check real card and note shifts, ranks and read-only state against uninterrupted writes.",
-    "ref": "SM239-PREP",
-    "wait_for": "dependencies",
-    "path_minutes": 30,
+    "action": "Keep answer positions fixed for both clocks. Compare every stored value with an independent uninterrupted write-only recurrence, including card and note streams. Leave the failed placement test closed.",
+    "ref": null,
+    "path_minutes": 40,
+    "prepares": "SM239-STATE",
+    "assigned_at": "2026-12-22T09:53:00+00:00",
     "milestone": "SM239-PREP"
    },
    {
@@ -7431,6 +7433,29 @@
     "milestone": "DUE-PIN-RECOVERY"
    },
    {
+    "id": "SM239-STATE",
+    "title": "Verify trained Tiny streams",
+    "lane": "CPU",
+    "needs": [
+     "SM239-HISTORY-MASK",
+     "SM238-GAP-READ",
+     "SM239-SHIFT-CAUSE",
+     "SM239-FIXED"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 23,
+    "minutes": 5,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Bind both Tiny endpoints and 723 input records. Check real card and note shifts, ranks and read-only state against uninterrupted writes.",
+    "ref": "SM239-PREP",
+    "wait_for": "dependencies",
+    "path_minutes": 30,
+    "milestone": "SM239-PREP"
+   },
+   {
     "id": "SM239-DRIVER",
     "title": "Verify the paired Tiny driver",
     "lane": "CPU",
@@ -7439,7 +7464,7 @@
     ],
     "priority": 1,
     "effective": 1,
-    "level": 23,
+    "level": 24,
     "minutes": 25,
     "state": "waiting",
     "reason": "Waiting for prerequisites",
@@ -16527,7 +16552,8 @@
     "members": [
      "SM239-STATE",
      "SM239-DRIVER",
-     "SM239-SHIFT-CAUSE"
+     "SM239-SHIFT-CAUSE",
+     "SM239-FIXED"
     ],
     "state": "claimed",
     "priority": 1,
@@ -16540,11 +16566,11 @@
     "level": 19,
     "lane": "CPU",
     "ticket": null,
-    "focus": "SM239-SHIFT-CAUSE",
+    "focus": "SM239-FIXED",
     "deliverables": [
      "SM239-DRIVER"
     ],
-    "completed": 0,
+    "completed": 1,
     "assigned_at": "2026-12-22T09:49:11+00:00"
    },
    {
@@ -21963,7 +21989,7 @@
    "track": "accuracy",
    "status": "next",
    "item": "Tiny history at two clocks (SM239-PREP)",
-   "why": "Tiny control card shifts changed under inserted queries. Separate answer placement from skipped inputs on CPU before any paired scoring.",
+   "why": "Moving answers changed the Tiny control state. Verify unchanged positions and an independent write-only reference before scoring.",
    "since": "12-22T10:46"
   },
   {
@@ -23737,7 +23763,7 @@
    "detail": {
     "verdict": "Stopped before scoring.",
     "notes": [
-     "The manifest and both masters matched. The first stream failed exact shift equality. Cause unresolved."
+     "The manifest and both masters matched. Moving answers changed the channel shift at answer one and state at five. Changing skipped values at fixed positions left all six traces exact. Device scoring remains blocked."
     ]
    }
   },
