@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1222-03 - Admit the two Small gap arms (Agent)
+
+Under [measurement first](#d-1221-06---measure-trained-arms-first-you) and the [costed comparison](../session-selector/GAP.md), admit one exclusive timed evaluation of gap alone (SM238-GAP) and gap with history (SM238-BOTH). The [input and CPU checks](../session-selector/HANDOFF.md#small-gap-admission-sm238-gap-admit) passed. Keep the 723 reused public histories, matched six-bit state, preset mask, true updates and frozen losses, grade, calibration and ranking checks. Compare with the saved no-session and history controls. No rescoring controls, tuning, new users or training.
+
+The previous pair took 177.05 GPU minutes. Estimate 210 minutes in one GPU and CPU-heavy slot with a 300-minute total cap. Allow up to 45 CPU minutes for verified readout after release. Withdraw before dispatch by removing the binding. Stop and retain evidence on drift, missing coverage, nonfinite output, expiry or timeout. No automatic retry. These secondary comparisons cannot confer independent validation, exploration credit, promotion or release.
+
 ### D-1222-02 - Close Tiny lapse memory and prepare the Small gap comparison (Agent)
 
 The [Tiny lapse result](../sm240/RESULT.md) passed all evidence checks. None of the three additions qualified on 128 held-out training histories. Close this pilot. No larger models, new data, training, promotion or release.

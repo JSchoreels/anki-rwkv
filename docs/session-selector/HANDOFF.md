@@ -919,3 +919,13 @@ Tiny history projection verification (003046-tinyhistorymask) passed in 4.5 seco
 3. Grade weighting (SM233–SM235). Match exposure, controls and grade labels separately for each comparison. No GPU allocation yet.
 
 The Small gap input check (003051-sm238gapinputs) started December 22 at 06:51 Brussels. Keep the operator files in `artifacts/factory-page/codex/sm238-gap-screen/` including `pins.json`, `scorer-inputs/queue.log`, `scorer-inputs/manifest.jsonl` and the required `scorer-inputs/passed.json`. Stop on any mismatch. No GPU admission follows from registration alone.
+
+## Small gap admission (SM238-GAP-ADMIT)
+
+On December 22, Small gap inputs (003051-sm238gapinputs) finished at 07:33:59 Brussels in 2,522.7 seconds. All 723 histories matched the original order, clocks, card mapping, grades and control features after masking gap. Coverage was 42,811,256 source rows, 36,675,119 Instant labels and 30,476,751 controlled keys including 459,828 overlaps. The input receipt starts with `9fe694bfbb42ecee`.
+
+Small gap dry run (003052-sm238gapdry) finished at 07:36:12 in 12.4 seconds. The verifier authenticated 1,446 prior prediction files in filename order. It checked the two masters and projection masks, query delay, unchanged historical inputs and reset handling with invented predictions on one history. Both CPU tickets exited zero and released their claims. No accuracy estimate follows from these checks.
+
+Under `artifacts/factory-page/codex/sm238-gap-screen/` retain `admission/verify.py`, `admission/queue.log`, `admission/passed.json` (prefix `44e1569915275a3c`), `draft/run.py` and `draft/protocol.md`. [Admission](../decisions/DECISIONS-full.md#d-1222-03---admit-the-two-small-gap-arms-agent) permits one timed dispatcher ticket. Keep the raw scores local. Require the exact 723 histories in both arms and authenticated controls at both clocks. Apply the [four-cell protocol](GAP.md) after release. Preserve any stop.
+
+Small gap and combined (003054-sm238g) started automatically at 07:38:42 Brussels on December 22. One exclusive timed ticket holds GPU and CPU-heavy. Estimate 210 minutes, hard limit 300 minutes total. The local operator folder is `artifacts/factory-page/codex/approved/SM238-GAP-SCORE/`. Verify `queue.log`, `admitted`, `executed`, `complete.json`, `members.json`, `raw.jsonl` and all 1,446 prediction files in filename order after exit. Require successful release and consistent evidence before the 45-minute CPU readout. Preserve failed or partial work without a verdict. No automatic retry.
