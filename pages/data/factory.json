@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-22T03:21:33+01:00",
- "updated": "2026-12-22 03:21",
- "material": "521904697062ab8b",
- "summary": "running 003031",
+ "generated_at": "2026-12-22T03:22:09+01:00",
+ "updated": "2026-12-22 03:22",
+ "material": "d7bd322a98e66ccc",
+ "summary": "running 003041, finished 003031",
  "graph": {
   "version": 1,
   "paused": false,
@@ -528,13 +528,14 @@
     "effective": 16,
     "level": 0,
     "minutes": 380,
-    "state": "running",
+    "state": "done",
     "reason": "",
     "ticket": "003031",
     "action": "Train two matched filtered passes. Verify the active feature mask, starting weights, both pass orders and optimizer continuation. No scoring.",
     "ref": "SM239",
-    "path_minutes": 405,
+    "path_minutes": 380,
     "started_at": "2026-12-21T21:23:39+00:00",
+    "ended_at": "2026-12-22T02:21:43+00:00",
     "milestone": "SM239"
    },
    {
@@ -2353,15 +2354,15 @@
     "effective": 1,
     "level": 4,
     "minutes": 300,
-    "state": "waiting",
-    "reason": "GPU already reserved",
-    "ticket": null,
+    "state": "running",
+    "reason": "",
+    "ticket": "003041",
     "action": "Compare both frozen Small arms at question time and the previous answer. Reused public screen only. Stop on mismatch or missing coverage.",
     "ref": "SM238-SCREEN",
-    "wait_for": "lane",
     "path_minutes": 510,
-    "automatic": true,
-    "milestone": "SM238-SCREEN"
+    "started_at": "2026-12-22T02:21:44+00:00",
+    "milestone": "SM238-SCREEN",
+    "eta_at": "2026-12-22T06:51:44+01:00"
    },
    {
     "id": "SESSION-RECEIPT-BRIDGE",
@@ -6949,12 +6950,11 @@
     "effective": 16,
     "level": 19,
     "minutes": 25,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Bind masks and pass digests to each checkpoint. Verify all controls, outcomes, costs and independent label requirements before any scoring decision.",
     "ref": "SM239",
-    "wait_for": "dependencies",
     "path_minutes": 25,
     "milestone": "SM239"
    },
@@ -7276,11 +7276,13 @@
     "milestone": "DUE-PIN-RECOVERY"
    }
   ],
-  "ready": [],
+  "ready": [
+   "SM239-REVIEW"
+  ],
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "review-backlog"
+   "unclaimed:SM239-REVIEW"
   ],
   "reviews": [],
   "milestones": [
@@ -8384,17 +8386,16 @@
      "SM238-SCORE",
      "SM238-RESULT"
     ],
-    "state": "waiting",
+    "state": "running",
     "priority": 1,
     "effective": 1,
-    "reason": "GPU already reserved",
-    "wait_for": "lane",
+    "reason": "",
     "needs": [
      "SM238"
     ],
     "level": 1,
     "lane": "GPU",
-    "ticket": null,
+    "ticket": "003041",
     "focus": "SM238-SCORE",
     "deliverables": [
      "SM238-RESULT"
@@ -16206,7 +16207,7 @@
      "SM239-CONTROL-MASK",
      "SM239-REVIEW"
     ],
-    "state": "running",
+    "state": "ready",
     "priority": 16,
     "effective": 16,
     "reason": "",
@@ -16214,13 +16215,13 @@
      "SESSION-EXPORT-SCHEMA"
     ],
     "level": 18,
-    "lane": "GPU",
-    "ticket": "003031",
-    "focus": "SM239-HISTORY",
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM239-REVIEW",
     "deliverables": [
      "SM239-REVIEW"
     ],
-    "completed": 2,
+    "completed": 3,
     "started_at": "2026-12-21T16:24:37+00:00"
    },
    {
@@ -16509,14 +16510,12 @@
    }
   ],
   "reserve": {
-   "gpu_minutes": 210,
+   "gpu_minutes": 0,
    "target_minutes": 1440,
    "refill_minutes": 1800,
-   "shortfall_minutes": 1230,
-   "gpu_jobs": [
-    "SM238-SCORE"
-   ],
-   "cpu_milestones": 0,
+   "shortfall_minutes": 1440,
+   "gpu_jobs": [],
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16562,7 +16561,7 @@
     "start": "2026-11-25",
     "end": "2026-12-22",
     "seconds": {
-     "accuracy": 1537047,
+     "accuracy": 1554931,
      "size": 112775,
      "speed": 12316,
      "delivery": 83425,
@@ -16574,7 +16573,7 @@
     "start": "2026-12-21",
     "end": "2026-12-22",
     "seconds": {
-     "accuracy": 80618,
+     "accuracy": 98502,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16598,7 +16597,7 @@
     "start": "2026-12-01",
     "end": "2026-12-22",
     "seconds": {
-     "accuracy": 1172720,
+     "accuracy": 1190604,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17358,19 +17357,19 @@
  },
  "now": [
   {
-   "what": "Tiny with position and recent lapses (SM239-HISTORY).",
-   "id": "SM239-HISTORY, ticket 003031",
-   "kind": "gpu-train",
-   "decides": "Test whether two history features preserve the live prediction benefit without the current gap. Verify masks and both pass orders before separate scoring.",
+   "what": "Small history versus no sessions (SM238-SCORE).",
+   "id": "SM238-SCORE, ticket 003041",
+   "kind": "gpu-eval",
+   "decides": "Compare question-time and previous-answer predictions on 723 reused public histories. Require paired grade, calibration and ranking checks before interpreting results.",
    "why": "",
-   "job": "Tiny with position and recent lapses (SM239-HISTORY)",
+   "job": "Score Small history against control (SM238-SCORE)",
    "linked": true,
    "track": "accuracy",
-   "ticket": "003031-sm239",
-   "started": "22:23",
-   "elapsed": "4:57",
+   "ticket": "003041-sm238score",
+   "started": "03:21",
+   "elapsed": "0:00",
    "progress": null,
-   "eta": ""
+   "eta": "~06:51"
   }
  ],
  "charts": [
@@ -17543,6 +17542,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003031-sm239",
+   "id": "SM239-HISTORY",
+   "what": "Tiny with position and recent lapses (SM239-HISTORY)",
+   "outcome": "",
+   "ended": "03:21",
+   "date": "12-22",
+   "exit": 0,
+   "ran": "4:58:04"
+  },
+  {
    "ticket": "003027-sm239",
    "id": "SM239-NONE",
    "what": "Tiny without session inputs (SM239-NONE)",
@@ -17591,16 +17600,6 @@
    "date": "12-20",
    "exit": 0,
    "ran": "11:25:05"
-  },
-  {
-   "ticket": "002747-w01device",
-   "id": "W01-DEVICE",
-   "what": "Tiny selector device comparison (W01-DEVICE), clean paired timing and memory, no evaluation",
-   "outcome": "",
-   "ended": "19:51",
-   "date": "12-19",
-   "exit": 0,
-   "ran": "0:11:21"
   }
  ],
  "plan": [
@@ -17687,11 +17686,12 @@
    "what": "Tiny with position and recent lapses (SM239-HISTORY).",
    "when": "Two public training passes · 296 GPU minutes estimated, 380 maximum",
    "decides": "Test whether two history features preserve the live prediction benefit without the current gap. Verify masks and both pass orders before separate scoring.",
-   "state": "running",
+   "state": "done",
+   "ended": "03:21",
+   "exit": 0,
    "started": "22:23",
-   "ticket": "003031-sm239",
    "started_at": "2026-12-21T22:23:39+01:00",
-   "ends_at": "2026-12-22T03:19:39+01:00"
+   "ended_at": "2026-12-22T03:21:43+01:00"
   },
   {
    "id": "SM238-SCORE",
@@ -17701,7 +17701,11 @@
    "what": "Small history versus no sessions (SM238-SCORE).",
    "when": "After Tiny history and quiet windows · 210 GPU minutes estimated, 300 maximum",
    "decides": "Compare question-time and previous-answer predictions on 723 reused public histories. Require paired grade, calibration and ranking checks before interpreting results.",
-   "state": "planned"
+   "state": "running",
+   "started": "03:21",
+   "ticket": "003041-sm238score",
+   "started_at": "2026-12-22T03:21:44+01:00",
+   "ends_at": "2026-12-22T06:51:44+01:00"
   },
   {
    "id": "SM240-PAIR",
