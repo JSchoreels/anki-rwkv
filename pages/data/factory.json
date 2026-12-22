@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T06:52:28+01:00",
- "updated": "2026-12-22 06:52",
- "material": "2db498636bf8f95d",
+ "generated_at": "2026-12-22T06:55:53+01:00",
+ "updated": "2026-12-22 06:55",
+ "material": "49866f0e6e99a91e",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -7386,8 +7386,7 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "missing-plan"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -16669,7 +16668,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-21",
-  "weekly": "21–27 December · Small history missed the live gain requirement and changed 401 of 723 counts at reset. Run the four Tiny lapse variants (SM240) on the training tier. Keep measuring trained arms before new training, with a matched protocol and budget for each comparison.",
+  "weekly": "21–27 December · Small history missed the live gain requirement. No Tiny lapse variant qualified. Verify the two remaining Small gap arms against saved controls before scoring. Keep measuring trained models before new training.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -17675,7 +17674,7 @@
    "ticket": "003047-sm240",
    "id": "SM240-PAIR",
    "what": "Compare four Tiny lapse variants (SM240-PAIR)",
-   "outcome": "",
+   "outcome": "All four Tiny variants verified. None qualified for follow-up on 1,598,066 outcomes.",
    "ended": "06:46",
    "date": "12-22",
    "exit": 0,
@@ -17839,17 +17838,24 @@
    "ended_at": "2026-12-22T06:18:46+01:00"
   },
   {
+   "id": "SM238-GAP-SCORE",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "minutes": 210,
+   "what": "Small gap and combined (SM238-GAP-SCORE).",
+   "when": "After input verification and admission · 210 GPU minutes estimated, 300 maximum",
+   "decides": "Complete the four-cell comparison at both clocks. Reuse both saved controls. Secondary evidence only.",
+   "state": "planned"
+  },
+  {
    "id": "SM240-PAIR",
    "track": "accuracy",
    "kind": "gpu-train",
    "minutes": 65,
    "what": "Tiny lapse memory (SM240-PAIR). Fit and compare all four variants in one paired screen.",
-   "when": "Small readout complete · 65 GPU minutes estimated, 120 maximum",
-   "decides": "Compare three past-only signals against baseline on 128 public training histories held out of these fits. Verify all four file hashes before loading, then arm identities, matched labels, calibration and grade losses. Discovery only.",
+   "when": "22 December · 17 min 51 s",
+   "decides": "Card history raised LogLoss 0.6219%. The synthetic leech flag raised it 0.0652%. Sibling history was inconclusive.",
    "state": "done",
-   "ended": "06:46",
-   "exit": 0,
-   "started": "06:28",
    "started_at": "2026-12-22T06:28:30+01:00",
    "ended_at": "2026-12-22T06:46:20+01:00"
   },
@@ -21843,11 +21849,19 @@
    "since": "12-19T19:55"
   },
   {
-   "id": "SM240",
+   "id": "SM238-GAP-SCREEN",
    "track": "accuracy",
    "status": "next",
+   "item": "Small gap at two clocks (SM238-GAP-SCREEN)",
+   "why": "Check the two active-gap input streams against the saved controls before scoring. Compare gap alone and gap with history on the same 723 reused histories. Separate live recall from previous-answer accuracy and idle queue movement.",
+   "since": "12-22T06:51"
+  },
+  {
+   "id": "SM240",
+   "track": "accuracy",
+   "status": "done",
    "item": "Tiny lapse memory (SM240)",
-   "why": "The first Small comparison is complete. Compare baseline (SM240-A), per-card prior lapse statistics (SM240-B), a synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Use earlier answers only on matched filtered public inputs. Synthetic checks passed for receipts, arm assignment and structure. Counts cannot verify timing membership. Rounding can affect calibration near bin boundaries. Preserve the frozen arithmetic. Run one 65-minute screen with a 120-minute hard limit. Verify real checkpoint hashes and arm assignments before interpreting results. Tiny only.",
+   "why": "No follow-up. No variant reached the required 0.05% reduction against the same Tiny baseline. Card history raised LogLoss 0.6219%. The synthetic leech flag raised it 0.0652%. Sibling history was inconclusive.",
    "since": "12-20T11:53"
   },
   {
@@ -23570,6 +23584,26 @@
     "verdict": "Keep the inherited preset mask. Accuracy remains unmeasured.",
     "notes": [
      "The matched control had all six session columns zero. Both arms retained 128 nonzero preset weights."
+    ]
+   }
+  },
+  {
+   "id": "SM240-PAIR",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "date": "12-22",
+   "started_at": "2026-12-22T06:28:30+01:00",
+   "ended_at": "2026-12-22T06:46:20+01:00",
+   "gpu_minutes": 17.85,
+   "name": "Tiny lapse memory (SM240-PAIR)",
+   "eval": "128 training-tier histories held out of these fits · 1,598,066 repeat questions",
+   "takeaway": "Card history raised LogLoss 0.6219%. The synthetic leech flag raised it 0.0652%. Sibling history was inconclusive.",
+   "detail": {
+    "verdict": "No follow-up. No variant reached the required 0.05% reduction against the same Tiny baseline.",
+    "notes": [
+     "Pooled Instant LogLoss was 0.2838064 for baseline. Paired 98.3333% intervals for cost changes were +0.3594% to +0.9163% for card history and +0.0247% to +0.1078% for the synthetic flag.",
+     "Sibling history changed loss by +0.0492% (−0.0700% to +0.1656%). Calibration improved only for siblings. All grade cost limits passed.",
+     "Each arm used 768 fitting histories. Training-tier discovery only. No expansion or release."
     ]
    }
   },
