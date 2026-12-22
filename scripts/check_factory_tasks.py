@@ -19,6 +19,15 @@ def task(name, priority=10, deps=(), lane="CPU", **kwargs):
 
 
 class FactoryQueueDisplayTest(unittest.TestCase):
+    def test_generated_members_do_not_mutate_program_registry(self):
+        from factory_prerequisites import include_prerequisites
+        programs = [dict(id="M", members=["CHECK"])]
+        links = {"PREP": "CHECK", "INPUT": "PREP"}
+        for _ in range(2):
+            projected = include_prerequisites([] + programs, links)
+            self.assertEqual(projected[0]["members"], ["CHECK", "PREP", "INPUT"])
+            self.assertEqual(programs[0]["members"], ["CHECK"])
+
     def test_running_estimate_uses_plan_instead_of_quiet_window_cap(self):
         import publish_factory_page as page
         from datetime import timedelta

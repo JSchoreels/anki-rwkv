@@ -138,6 +138,9 @@ def expand(con, source, records, *, now=None, addition=None):
 
 def include_prerequisites(definitions, links):
     """Assign each generated step to the milestone owning its dependent."""
+    # The transaction checks the original program registry again before committing.
+    # Generated memberships belong only to this projection.
+    definitions = [dict(spec, members=list(spec["members"])) for spec in definitions]
     owners = {key: spec for spec in definitions for key in spec["members"]}
     for name, target in links.items():
         if target in owners:
