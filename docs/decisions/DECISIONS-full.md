@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1222-11 - Admit Tiny history scoring (Agent)
+
+Under [measurement first](#d-1221-06---measure-trained-arms-first-you), the [fixed-position and direct-layer checks](../session-selector/HANDOFF.md#tiny-interleaved-path-sm239-interleave) passed. Two earlier stops remain recorded. An independent packet review verified both trained endpoints, the exact roster, masks, true updates and both clocks. Admit the [costed comparison](../session-selector/TINY-COST.md) once. Tiny history (SM239-HISTORY) versus no sessions (SM239-NONE) comes first. The next candidates remain Small grade evidence (SM234), then Tiny grade evidence (SM235), proposed at 30 CPU minutes each subject to separate review of individual labels, masks and exposure. Nothing queued displaced.
+
+The estimate is based on historical eight-bit Tiny dump times. This workflow has no measured device runtime yet. Require exclusive GPU and CPU-heavy claims, 210 minutes estimated and 300 minutes maximum for both arms together. Allow 45 CPU minutes for a verified reduction after release. Withdraw before dispatch by removing the binding. Preserve any stop, with no automatic retry. No independent validation, expansion, new training, promotion or release.
+
 ### D-1222-10 - Check Tiny layer calls (Agent)
 
 After the [observer stop](#d-1222-09---hold-the-tiny-driver-agent), a fresh design review confirmed the pinned model calls each layer directly. Rank the distinct Tiny interleaved check (SM239-INTERLEAVE) first. Small grade weighting (SM234) and Tiny grade weighting (SM235) remain second and third under the [earlier limits](../session-selector/HANDOFF.md#priorities-after-the-small-gap-result). No displacement. Allow one CPU-heavy ticket of five minutes within the 25-minute driver and 90-minute overall ceilings, 275 seconds for the worker. Require six ordered calls with finite outputs and carries on each forward. Preserve exact checks on answered rows and repeated live heads, mask perturbations and the mock prediction checks on both clocks. Preserve both stops. Halt on any discrepancy. Success permits a separate timing and admission review only. No device binding or accuracy verdict.

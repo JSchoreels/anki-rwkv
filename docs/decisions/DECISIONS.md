@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-22
 
+- **Agent** - [Admit Tiny history scoring (D-1222-11)](DECISIONS-full.md#d-1222-11---admit-tiny-history-scoring-agent). One matched eight-bit pair on the same 723 reused histories. Estimate 210 GPU minutes, hard cap 300.
+
 - **Agent** - [Check Tiny layer calls (D-1222-10)](DECISIONS-full.md#d-1222-10---check-tiny-layer-calls-agent). One reviewed direct observer check within the CPU allowance. Preserve both prior stops.
 
 - **Agent** - [Hold the Tiny driver (D-1222-09)](DECISIONS-full.md#d-1222-09---hold-the-tiny-driver-agent). The interleaved model bypassed the outer observers. No full-driver verdict or scoring.
