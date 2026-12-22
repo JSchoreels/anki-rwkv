@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T06:50:21+01:00",
- "updated": "2026-12-22 06:50",
- "material": "880a5e527ae22b4f",
+ "generated_at": "2026-12-22T06:52:28+01:00",
+ "updated": "2026-12-22 06:52",
+ "material": "2db498636bf8f95d",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -3234,6 +3234,26 @@
     "milestone": "T24-BREAKEVEN"
    },
    {
+    "id": "SM238-GAP-INPUTS",
+    "title": "Verify Small gap inputs",
+    "lane": "CPU",
+    "needs": [
+     "SM238-RESULT"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 6,
+    "minutes": 60,
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
+    "ticket": null,
+    "action": "Match both active-gap input streams to the first 723 histories and the saved controls at both clocks. Stop on any drift.",
+    "ref": "SM238-GAP-SCREEN",
+    "path_minutes": 435,
+    "assigned_at": "2026-12-22T05:51:48+00:00",
+    "milestone": "SM238-GAP-SCREEN"
+   },
+   {
     "id": "SM240-PAIR",
     "title": "Compare four Tiny lapse variants",
     "lane": "GPU",
@@ -3672,6 +3692,26 @@
     "milestone": "T24-STORAGE-CROSSOVER"
    },
    {
+    "id": "SM238-GAP-ADMIT",
+    "title": "Check Small gap scorer admission",
+    "lane": "CPU",
+    "needs": [
+     "SM238-GAP-INPUTS"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 7,
+    "minutes": 30,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Verify the active gap, reset and updates. Check all source pins, frozen reference files and exclusive budget before binding a packet.",
+    "ref": "SM238-GAP-SCREEN",
+    "wait_for": "dependencies",
+    "path_minutes": 375,
+    "milestone": "SM238-GAP-SCREEN"
+   },
+   {
     "id": "SM240-READOUT",
     "title": "Review the paired Tiny results",
     "lane": "CPU",
@@ -3682,13 +3722,14 @@
     "effective": 19,
     "level": 7,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Check every receipt and matched reference before interpreting paired differences. Report coverage, uncertainty and limits. Stop at failed controls or partial output. No validation expansion.",
     "ref": "SM240",
     "path_minutes": 45,
     "assigned_at": "2026-12-22T05:48:52+00:00",
+    "ended_at": "2026-12-22T05:51:48+00:00",
     "milestone": "SM240"
    },
    {
@@ -4191,6 +4232,26 @@
     "milestone": "T24-PEAK"
    },
    {
+    "id": "SM238-GAP-SCORE",
+    "title": "Score Small gap and combined",
+    "lane": "GPU",
+    "needs": [
+     "SM238-GAP-ADMIT"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 8,
+    "minutes": 300,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Score only the two remaining trained Small arms at both clocks. Require an authenticated permit after preflight.",
+    "ref": "SM238-GAP-SCREEN",
+    "wait_for": "dependencies",
+    "path_minutes": 345,
+    "milestone": "SM238-GAP-SCREEN"
+   },
+   {
     "id": "TINY-GAP-SNAPSHOT",
     "title": "Shared Tiny control records",
     "lane": "CPU",
@@ -4555,6 +4616,26 @@
     "assigned_at": "2026-12-17T17:13:36+00:00",
     "ended_at": "2026-12-17T17:17:56+00:00",
     "milestone": "W01"
+   },
+   {
+    "id": "SM238-GAP-READ",
+    "title": "Compare all four Small cells",
+    "lane": "CPU",
+    "needs": [
+     "SM238-GAP-SCORE"
+    ],
+    "priority": 1,
+    "effective": 1,
+    "level": 9,
+    "minutes": 45,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "Verify controls and compute paired live, boundary, grade, calibration, order and interaction effects. Exploratory only.",
+    "ref": "SM238-GAP-SCREEN",
+    "wait_for": "dependencies",
+    "path_minutes": 45,
+    "milestone": "SM238-GAP-SCREEN"
    },
    {
     "id": "SESSION-COVERAGE",
@@ -7305,7 +7386,8 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "missing-plan"
   ],
   "reviews": [],
   "milestones": [
@@ -8960,6 +9042,41 @@
     "outcome": "A 346-column example needs 1,408 bytes per row. The flush can exceed one million rows by most of one history. The largest eligible history sets the bound."
    },
    {
+    "id": "SM238-GAP-SCREEN",
+    "title": "Small gap at two clocks",
+    "action": "Does the gap improve live recall while preserving previous-answer accuracy and stable queues on the 723 reused histories?",
+    "goal": "Accuracy",
+    "sizes": [
+     "Small"
+    ],
+    "models": [
+     "Gap alone (SM238-GAP)",
+     "Gap and history (SM238-BOTH)"
+    ],
+    "members": [
+     "SM238-GAP-INPUTS",
+     "SM238-GAP-ADMIT",
+     "SM238-GAP-SCORE",
+     "SM238-GAP-READ"
+    ],
+    "state": "claimed",
+    "priority": 1,
+    "effective": 1,
+    "reason": "Taken by Factory Log",
+    "needs": [
+     "SM238-SCREEN"
+    ],
+    "level": 2,
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM238-GAP-INPUTS",
+    "deliverables": [
+     "SM238-GAP-READ"
+    ],
+    "completed": 0,
+    "assigned_at": "2026-12-22T05:51:48+00:00"
+   },
+   {
     "id": "SM240",
     "title": "Tiny lapse memory",
     "action": "Determine whether any of three signals from earlier answers improves prediction against the same Tiny baseline after the session studies.",
@@ -8978,10 +9095,10 @@
      "SM240-PAIR",
      "SM240-READOUT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 19,
     "effective": 19,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SM238-SCREEN"
     ],
@@ -8992,8 +9109,10 @@
     "deliverables": [
      "SM240-READOUT"
     ],
-    "completed": 2,
-    "assigned_at": "2026-12-20T11:06:56+00:00"
+    "completed": 3,
+    "assigned_at": "2026-12-20T11:06:56+00:00",
+    "ended_at": "2026-12-22T05:51:48+00:00",
+    "outcome": "No follow-up. Card history and synthetic leech flags increased LogLoss. The sibling estimate was inconclusive on 128 training-tier histories."
    },
    {
     "id": "SESSION-MASK",
