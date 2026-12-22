@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-22T06:28:55+01:00",
- "updated": "2026-12-22 06:28",
- "material": "73604899b38a7056",
- "summary": "running 003047",
+ "generated_at": "2026-12-22T06:46:45+01:00",
+ "updated": "2026-12-22 06:46",
+ "material": "e0a45468a8702b49",
+ "summary": "idle, finished 003047",
  "graph": {
   "version": 1,
   "paused": false,
@@ -3245,15 +3245,15 @@
     "effective": 18,
     "level": 6,
     "minutes": 120,
-    "state": "running",
+    "state": "done",
     "reason": "",
     "ticket": "003047",
     "action": "Run one Tiny-only comparison on matched filtered public prefixes. Compare baseline (SM240-A), card lapse statistics (SM240-B), synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Stop on drift or partial output. No automatic retry.",
     "ref": "SM240",
-    "path_minutes": 165,
+    "path_minutes": 120,
     "started_at": "2026-12-22T05:28:30+00:00",
-    "milestone": "SM240",
-    "eta_at": "2026-12-22T07:33:30+01:00"
+    "ended_at": "2026-12-22T05:46:20+00:00",
+    "milestone": "SM240"
    },
    {
     "id": "SESSION-RANK-STREAM",
@@ -3682,12 +3682,11 @@
     "effective": 19,
     "level": 7,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Check every receipt and matched reference before interpreting paired differences. Report coverage, uncertainty and limits. Stop at failed controls or partial output. No validation expansion.",
     "ref": "SM240",
-    "wait_for": "dependencies",
     "path_minutes": 45,
     "milestone": "SM240"
    },
@@ -7302,11 +7301,13 @@
     "milestone": "DUE-PIN-RECOVERY"
    }
   ],
-  "ready": [],
+  "ready": [
+   "SM240-READOUT"
+  ],
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "review-backlog"
+   "unclaimed:SM240-READOUT"
   ],
   "reviews": [],
   "milestones": [
@@ -8979,21 +8980,21 @@
      "SM240-PAIR",
      "SM240-READOUT"
     ],
-    "state": "running",
-    "priority": 18,
-    "effective": 18,
+    "state": "ready",
+    "priority": 19,
+    "effective": 19,
     "reason": "",
     "needs": [
      "SM238-SCREEN"
     ],
     "level": 2,
-    "lane": "GPU",
-    "ticket": "003047",
-    "focus": "SM240-PAIR",
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM240-READOUT",
     "deliverables": [
      "SM240-READOUT"
     ],
-    "completed": 1,
+    "completed": 2,
     "assigned_at": "2026-12-20T11:06:56+00:00"
    },
    {
@@ -16543,7 +16544,7 @@
    "refill_minutes": 1800,
    "shortfall_minutes": 1440,
    "gpu_jobs": [],
-   "cpu_milestones": 0,
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16589,7 +16590,7 @@
     "start": "2026-11-25",
     "end": "2026-12-22",
     "seconds": {
-     "accuracy": 1565553,
+     "accuracy": 1566623,
      "size": 112775,
      "speed": 12316,
      "delivery": 83425,
@@ -16601,7 +16602,7 @@
     "start": "2026-12-21",
     "end": "2026-12-22",
     "seconds": {
-     "accuracy": 109124,
+     "accuracy": 110194,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16625,7 +16626,7 @@
     "start": "2026-12-01",
     "end": "2026-12-22",
     "seconds": {
-     "accuracy": 1201226,
+     "accuracy": 1202296,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17383,23 +17384,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Tiny lapse memory (SM240-PAIR). Fit and compare all four variants in one paired screen.",
-   "id": "SM240-PAIR, ticket 003047",
-   "kind": "gpu-train",
-   "decides": "Compare three past-only signals against baseline on 128 public training histories held out of these fits. Verify all four file hashes before loading, then arm identities, matched labels, calibration and grade losses. Discovery only.",
-   "why": "",
-   "job": "Compare four Tiny lapse variants (SM240-PAIR)",
-   "linked": true,
-   "track": "accuracy",
-   "ticket": "003047-sm240",
-   "started": "06:28",
-   "elapsed": "0:00",
-   "progress": null,
-   "eta": "~07:33"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -17570,6 +17555,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003047-sm240",
+   "id": "SM240-PAIR",
+   "what": "Compare four Tiny lapse variants (SM240-PAIR)",
+   "outcome": "",
+   "ended": "06:46",
+   "date": "12-22",
+   "exit": 0,
+   "ran": "0:17:50"
+  },
+  {
    "ticket": "003041-sm238score",
    "id": "SM238-SCORE",
    "what": "Score Small history against control (SM238-SCORE)",
@@ -17618,16 +17613,6 @@
    "date": "12-21",
    "exit": 0,
    "ran": "11:18:16"
-  },
-  {
-   "ticket": "002956-sm238",
-   "id": "SM238-HISTORY",
-   "what": "Small with position and recent lapses (SM238-HISTORY)",
-   "outcome": "",
-   "ended": "18:55",
-   "date": "12-20",
-   "exit": 0,
-   "ran": "11:33:00"
   }
  ],
  "plan": [
@@ -17744,11 +17729,12 @@
    "what": "Tiny lapse memory (SM240-PAIR). Fit and compare all four variants in one paired screen.",
    "when": "Small readout complete · 65 GPU minutes estimated, 120 maximum",
    "decides": "Compare three past-only signals against baseline on 128 public training histories held out of these fits. Verify all four file hashes before loading, then arm identities, matched labels, calibration and grade losses. Discovery only.",
-   "state": "running",
+   "state": "done",
+   "ended": "06:46",
+   "exit": 0,
    "started": "06:28",
-   "ticket": "003047-sm240",
    "started_at": "2026-12-22T06:28:30+01:00",
-   "ends_at": "2026-12-22T07:33:30+01:00"
+   "ended_at": "2026-12-22T06:46:20+01:00"
   },
   {
    "id": "W01-DEVICE",
