@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T03:26:55+01:00",
- "updated": "2026-12-22 03:26",
- "material": "02d411546f24949f",
+ "generated_at": "2026-12-22T03:29:21+01:00",
+ "updated": "2026-12-22 03:29",
+ "material": "b6234cbc84dea006",
  "summary": "running 003041",
  "graph": {
   "version": 1,
@@ -6950,13 +6950,14 @@
     "effective": 16,
     "level": 19,
     "minutes": 25,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Bind masks and pass digests to each checkpoint. Verify all controls, outcomes, costs and independent label requirements before any scoring decision.",
     "ref": "SM239",
     "path_minutes": 25,
     "assigned_at": "2026-12-22T02:22:39+00:00",
+    "ended_at": "2026-12-22T02:27:51+00:00",
     "milestone": "SM239"
    },
    {
@@ -7094,6 +7095,27 @@
     "assigned_at": "2026-12-20T05:11:52+00:00",
     "ended_at": "2026-12-20T05:12:47+00:00",
     "milestone": "SESSION-REPLAY-HISTORY"
+   },
+   {
+    "id": "SM239-HISTORY-MASK",
+    "title": "Check Tiny history weights",
+    "lane": "CPU",
+    "needs": [
+     "SM239-REVIEW",
+     "SM238-SCORE"
+    ],
+    "priority": 16,
+    "effective": 16,
+    "level": 20,
+    "minutes": 10,
+    "state": "waiting",
+    "reason": "Waiting for prerequisites",
+    "ticket": null,
+    "action": "After exclusive Small timing releases the CPU, verify both Tiny history masters against the frozen inventory and control. Check disabled columns, position, recent lapses and the preset mask. Stop on mismatch. No scoring.",
+    "ref": "SM239",
+    "wait_for": "dependencies",
+    "path_minutes": 10,
+    "milestone": "SM239"
    },
    {
     "id": "SESSION-MASTER-MASK",
@@ -7280,7 +7302,8 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
   "reviews": [],
   "milestones": [
@@ -16203,23 +16226,26 @@
      "SM239-NONE",
      "SM239-HISTORY",
      "SM239-CONTROL-MASK",
-     "SM239-REVIEW"
+     "SM239-REVIEW",
+     "SM239-HISTORY-MASK"
     ],
-    "state": "claimed",
+    "state": "waiting",
     "priority": 16,
     "effective": 16,
-    "reason": "Taken by Factory Log",
+    "reason": "Waiting for prerequisites",
+    "wait_for": "dependencies",
     "needs": [
-     "SESSION-EXPORT-SCHEMA"
+     "SESSION-EXPORT-SCHEMA",
+     "SM238-SCREEN"
     ],
     "level": 18,
     "lane": "CPU",
     "ticket": null,
-    "focus": "SM239-REVIEW",
+    "focus": "SM239-HISTORY-MASK",
     "deliverables": [
-     "SM239-REVIEW"
+     "SM239-HISTORY-MASK"
     ],
-    "completed": 3,
+    "completed": 4,
     "started_at": "2026-12-21T16:24:37+00:00"
    },
    {
@@ -16521,7 +16547,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-21",
-  "weekly": "21–27 December · Finish Tiny history (SM239). Prioritize measuring the trained arms on 723 reused public histories, starting with Small history versus no sessions (SM238). Compare question time and the last answer. Defer Tiny lapse memory (SM240) until the first scores. Aim for 24 hours of useful GPU work when evidence permits.",
+  "weekly": "21–27 December · Verify the trained Tiny history checkpoints (SM239). Prioritize measuring the trained arms on 723 reused public histories, starting with Small history versus no sessions (SM238). Compare question time and the last answer. Defer Tiny lapse memory (SM240) until the first scores. Aim for 24 hours of useful GPU work when evidence permits.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -17365,7 +17391,7 @@
    "track": "accuracy",
    "ticket": "003041-sm238score",
    "started": "03:21",
-   "elapsed": "0:05",
+   "elapsed": "0:07",
    "progress": null,
    "eta": "~06:51"
   }
@@ -17697,7 +17723,7 @@
    "kind": "gpu-eval",
    "minutes": 210,
    "what": "Small history versus no sessions (SM238-SCORE).",
-   "when": "After Tiny history and quiet windows · 210 GPU minutes estimated, 300 maximum",
+   "when": "Started December 22 at 03:21 Brussels · 210 GPU minutes estimated, 300 maximum",
    "decides": "Compare question-time and previous-answer predictions on 723 reused public histories. Require paired grade, calibration and ranking checks before interpreting results.",
    "state": "running",
    "started": "03:21",
@@ -23436,6 +23462,24 @@
    }
   },
   {
+   "id": "SM239-HISTORY",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "date": "12-22",
+   "started_at": "2026-12-21T22:23:39+01:00",
+   "ended_at": "2026-12-22T03:21:43+01:00",
+   "gpu_minutes": 298.08,
+   "name": "Tiny with position and recent lapses (SM239-HISTORY)",
+   "eval": "Two training passes · 8,000 public histories · 44,012 updates",
+   "takeaway": "Both passes matched the control’s update order and label counts. Training took 298.1 GPU minutes versus 299.0 for the control.",
+   "detail": {
+    "verdict": "Training passed. Inspect the history weights after Small scoring. Accuracy remains unmeasured.",
+    "notes": [
+     "1,159,171,972 presentations and 1,007,137,044 Instant labels. Both master and optimizer hashes passed. Only the two history inputs differed in the training options."
+    ]
+   }
+  },
+  {
    "id": "SM238-PREFLIGHT",
    "track": "accuracy",
    "kind": "cpu",
@@ -23482,7 +23526,7 @@
    "eval": "Two training passes · 8,000 public histories · 44,012 updates",
    "takeaway": "The control matched both planned review orders and update counts in 299.0 GPU minutes.",
    "detail": {
-    "verdict": "Training passed. The history arm is running. Accuracy and queue stability remain unmeasured.",
+    "verdict": "Both arms finished training. Accuracy and queue stability remain unmeasured.",
     "notes": [
      "1,159,171,972 presentations and 1,007,137,044 Instant labels. Both master and optimizer hashes passed."
     ]
