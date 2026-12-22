@@ -13,6 +13,10 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1222-10 - Check Tiny layer calls (Agent)
+
+After the [observer stop](#d-1222-09---hold-the-tiny-driver-agent), a fresh design review confirmed the pinned model calls each layer directly. Rank the distinct Tiny interleaved check (SM239-INTERLEAVE) first. Small grade weighting (SM234) and Tiny grade weighting (SM235) remain second and third under the [earlier limits](../session-selector/HANDOFF.md#priorities-after-the-small-gap-result). No displacement. Allow one CPU-heavy ticket of five minutes within the 25-minute driver and 90-minute overall ceilings, 275 seconds for the worker. Require six ordered calls with finite outputs and carries on each forward. Preserve exact checks on answered rows and repeated live heads, mask perturbations and the mock prediction checks on both clocks. Preserve both stops. Halt on any discrepancy. Success permits a separate timing and admission review only. No device binding or accuracy verdict.
+
 ### D-1222-09 - Hold the Tiny driver (Agent)
 
 The [fixed-position components](../session-selector/HANDOFF.md#tiny-fixed-position-check-sm239-fixed) passed all 204 writes. The [full-driver attempt](../session-selector/HANDOFF.md#tiny-driver-stop-sm239-driver) stopped on the first invented forward pass. The interleaved model invokes individual blocks directly. The old outer hooks cannot establish layer output counts, and the combined assertion cannot establish finite heads. Keep the failed attempt. Reopen only after verifying the interleaved schedule, reviewing an observer at the actual calls and preserving all earlier controls within the CPU budget. No GPU admission or automatic retry.

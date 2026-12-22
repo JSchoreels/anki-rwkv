@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-22
 
+- **Agent** - [Check Tiny layer calls (D-1222-10)](DECISIONS-full.md#d-1222-10---check-tiny-layer-calls-agent). One reviewed direct observer check within the CPU allowance. Preserve both prior stops.
+
 - **Agent** - [Hold the Tiny driver (D-1222-09)](DECISIONS-full.md#d-1222-09---hold-the-tiny-driver-agent). The interleaved model bypassed the outer observers. No full-driver verdict or scoring.
 
 - **Agent** - [Check Tiny fixed positions (D-1222-08)](DECISIONS-full.md#d-1222-08---check-tiny-fixed-positions-agent). Verify each write against an independent recurrence while retaining all original positions. CPU only.
