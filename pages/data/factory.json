@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T10:37:33+01:00",
- "updated": "2026-12-22 10:37",
- "material": "9a4985287388cdd5",
+ "generated_at": "2026-12-22T10:43:51+01:00",
+ "updated": "2026-12-22 10:43",
+ "material": "f0590656cbb40ef8",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -4631,13 +4631,14 @@
     "effective": 1,
     "level": 9,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Verify controls and compute paired live, boundary, grade, calibration, order and interaction effects. Exploratory only.",
     "ref": "SM238-GAP-SCREEN",
     "path_minutes": 45,
     "assigned_at": "2026-12-22T09:35:49+00:00",
+    "ended_at": "2026-12-22T09:41:15+00:00",
     "milestone": "SM238-GAP-SCREEN"
    },
    {
@@ -7389,7 +7390,8 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "review-backlog"
   ],
   "reviews": [],
   "milestones": [
@@ -9061,10 +9063,10 @@
      "SM238-GAP-SCORE",
      "SM238-GAP-READ"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 1,
     "effective": 1,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SM238-SCREEN"
     ],
@@ -9075,8 +9077,10 @@
     "deliverables": [
      "SM238-GAP-READ"
     ],
-    "completed": 3,
-    "assigned_at": "2026-12-22T05:51:48+00:00"
+    "completed": 4,
+    "assigned_at": "2026-12-22T05:51:48+00:00",
+    "ended_at": "2026-12-22T09:41:15+00:00",
+    "outcome": "Gap improved live LogLoss by 0.6739% versus no sessions and worsened previous-answer loss by 0.2821%. No comparison passed all safeguards."
    },
    {
     "id": "SM240",
@@ -16671,7 +16675,7 @@
  },
  "roadmap": {
   "reviewed": "2026-12-21",
-  "weekly": "21–27 December · Small history missed the live gain requirement. No Tiny lapse variant qualified. Score the two remaining Small gap arms against the saved controls. Keep measuring trained models before new training.",
+  "weekly": "21–27 December · Small gap helped at question time and hurt at the previous answer. Tiny lapse memory did not qualify. Measure the remaining trained arms before new training.",
   "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
@@ -17677,7 +17681,7 @@
    "ticket": "003054-sm238g",
    "id": "SM238-GAP-SCORE",
    "what": "Score Small gap and combined (SM238-GAP-SCORE)",
-   "outcome": "",
+   "outcome": "Both Small gap arms finished on the same 723 reused histories. All 1,446 files verified.",
    "ended": "10:35",
    "date": "12-22",
    "exit": 0,
@@ -17846,8 +17850,8 @@
    "kind": "gpu-eval",
    "minutes": 210,
    "what": "Small gap and combined (SM238-GAP-SCORE).",
-   "when": "Started December 22 at 07:38 Brussels · 210 GPU minutes estimated, 300 maximum",
-   "decides": "Complete the four-cell comparison at both clocks. Reuse both saved controls. Secondary evidence only.",
+   "when": "Finished December 22 at 10:35 Brussels · 176.50 GPU minutes",
+   "decides": "Gap improved live LogLoss by 0.6739% versus no sessions and worsened previous-answer loss by 0.2821%. No comparison passed all safeguards.",
    "state": "done",
    "ended": "10:35",
    "exit": 0,
@@ -21859,9 +21863,9 @@
   {
    "id": "SM238-GAP-SCREEN",
    "track": "accuracy",
-   "status": "next",
+   "status": "done",
    "item": "Small gap at two clocks (SM238-GAP-SCREEN)",
-   "why": "All 723 histories and 1,446 control files matched. Compare gap alone and gap with history on the same 723 reused histories. Separate live recall from previous-answer accuracy and idle queue movement.",
+   "why": "Gap improved live LogLoss by 0.6739% versus no sessions and worsened previous-answer loss by 0.2821%. No comparison passed all safeguards.",
    "since": "12-22T06:51"
   },
   {
@@ -23612,6 +23616,26 @@
      "Pooled Instant LogLoss was 0.2838064 for baseline. Paired 98.3333% intervals for cost changes were +0.3594% to +0.9163% for card history and +0.0247% to +0.1078% for the synthetic flag.",
      "Sibling history changed loss by +0.0492% (−0.0700% to +0.1656%). Calibration improved only for siblings. All grade cost limits passed.",
      "Each arm used 768 fitting histories. Training-tier discovery only. No expansion or release."
+    ]
+   }
+  },
+  {
+   "id": "SM238-GAP-SCORE",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "date": "12-22",
+   "started_at": "2026-12-22T07:38:42+01:00",
+   "ended_at": "2026-12-22T10:35:11+01:00",
+   "gpu_minutes": 176.5,
+   "name": "Small gap at two clocks (SM238-GAP-SCORE)",
+   "eval": "723 reused public histories · six-bit Instant · four matched arms",
+   "takeaway": "Gap improved live LogLoss by 0.6739% versus no sessions and worsened previous-answer loss by 0.2821%. No comparison passed all safeguards.",
+   "detail": {
+    "verdict": "No promotion. Both arms with gap lost previous-answer accuracy against matched controls.",
+    "notes": [
+     "Gap alone versus no session reduced live LogLoss from 0.270313 to 0.268492. Relative change −0.6739% (97.5% interval −0.7698% to −0.5835%). Previous-answer change +0.2821% (+0.2267% to +0.3558%).",
+     "Gap with history versus history alone changed live loss by −0.6514% and previous-answer loss by +0.2731%. Adding history to gap missed the live gain requirement. Grade checks passed.",
+     "At 82%, idle counts changed in 537 of 723 fixed pools with gap alone and 257 without sessions. At the 30-minute reset, 319 changed with both inputs versus zero with gap alone. No full-deck or retention estimate."
     ]
    }
   },
