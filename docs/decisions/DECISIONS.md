@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-22
 
+- **Agent** - [Hold Tiny scoring on shift mismatch (D-1222-06)](DECISIONS-full.md#d-1222-06---hold-tiny-scoring-on-shift-mismatch-agent). The first trained card stream failed exact equality with added reads. Preserve the stop and isolate the cause.
+
+- **Agent** - [Prepare Tiny history measurement (D-1222-05)](DECISIONS-full.md#d-1222-05---prepare-tiny-history-measurement-agent). Check matched inputs and eight-bit state first. Allow 90 CPU minutes and no GPU time.
+
 - **Agent** - [Close the Small gap screen (D-1222-04)](DECISIONS-full.md#d-1222-04---close-the-small-gap-screen-agent). Gap alone reduced live loss by 0.6739% but raised previous-answer loss by 0.2821%. No comparison passed all safeguards.
 
 - **Agent** - [Admit the two Small gap arms (D-1222-03)](DECISIONS-full.md#d-1222-03---admit-the-two-small-gap-arms-agent). All 723 inputs and 1,446 saved control files matched. Allow one timed scoring ticket, 210 GPU minutes estimated and 300 maximum.

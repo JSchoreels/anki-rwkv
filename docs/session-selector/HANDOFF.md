@@ -935,3 +935,17 @@ Small gap and combined (003054-sm238g) started automatically at 07:38:42 Brussel
 Small gap and combined (003054-sm238g) finished at 10:35:11 Brussels on December 22, exit zero after 10,589.8 seconds. Both claims released. The completion digest was `fe7af8ec13770ae953d994c050fc6f6da27982e0da99f9ae42bd4a65ebdecaa2`.
 
 Four-cell readout (003055-sm238four) finished at 10:39:08, exit zero after 119.1 seconds and CPU-heavy released. Keep `artifacts/factory-page/codex/sm238-gap-screen/four-cell/` with `read.py`, `queue.log` and `passed.json` (SHA-256 `5a755e4d3f05ac31ee7bda1d5c4eb6b6ce2cbef006ab928328e95a36041254be`). The [four-cell result](GAP-RESULT.md) closes this comparison. Both gap arms improve question-time loss and worsen previous-answer loss against their matched controls. No promotion or repeat. Use relative grade contrasts only. The reader's additive grade interactions use history totals and do not estimate per-label changes.
+
+## Priorities after the Small gap result
+
+1. [Tiny history versus no sessions (SM239)](TINY.md). Up to 90 CPU minutes, zero GPU admitted. Verify the paired eight-bit route before costing scoring. The two Small controls establish input identities only.
+2. Small grade weighting (SM234). Proposed 30 CPU minutes, zero GPU. Check grade labels and event masks independently for full, 20% and 50% weight. Stop if only counts survive.
+3. Tiny grade weighting (SM235). Proposed 30 CPU minutes, zero GPU. Check the full, 20% and 10% endpoints before any extra pass. Require the same exposure and grade evidence plus Tiny parity. Reject substitute endpoints. Tiny extra pass (SM233) stays parked.
+
+Nothing queued was displaced. Small gap is closed. No synthetic reserve work or new training.
+
+## Tiny state stop (SM239-STATE)
+
+Tiny trained streams (003058-sm239state) ran on CPU-heavy at 10:48:22 Brussels on December 22. Exit 1 in 3.9 seconds, released. Under `artifacts/factory-page/codex/sm239-screen/admission/` retain `state.py` (SHA-256 `910c1f16528aa3dbdcdca67a1dc02a8f63adff9f16d1fca9ddfa5a951971c653`), `queue.log` (prefix `9417cc45aa7e9e79`), `launch.err` and `STOP`. No success receipt.
+
+The 723 input records and both masters matched. Tiny control (SM239-NONE) failed the card stream's shift equality between answered rows with and without inserted probes. The per-call half-scale quantizer checks passed. This does not identify a cause or establish whether state changed. The note stream and Tiny history (SM239-HISTORY) remain unverified. Keep both driver and GPU blocked. The follow-up (SM239-SHIFT-CAUSE) concerns only the original control card stream and separates placement from skipped writes.

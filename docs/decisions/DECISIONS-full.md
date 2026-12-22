@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1222-06 - Hold Tiny scoring on shift mismatch (Agent)
+
+The [Tiny state check](../session-selector/HANDOFF.md#tiny-state-stop-sm239-state) matched both trained endpoints and the input manifest. Inserting read-only probes changed at least one shift tensor on answered rows in the control card stream. Exact equality is required. No runtime or accuracy conclusion. Do not retry the stopped ticket, relax thresholds, or proceed to the paired driver or device. A separate bounded diagnosis must distinguish moving answer rows within a batch from writes on skipped rows. Resume only under reviewed evidence explaining the discrepancy and a verified parity route within the original CPU ceiling.
+
+### D-1222-05 - Prepare Tiny history measurement (Agent)
+
+Following the [Small verdict](#d-1222-04---close-the-small-gap-screen-agent), the fresh ranking puts [Tiny history versus control](../session-selector/TINY.md) first under measurement first (D-1221-06). The 28-day GPU shares at review were 88.32% accuracy, 6.32% size, 0.69% speed and 4.67% delivery. Closing trained comparisons takes priority over new work to meet a quota. No pending job displaced. Reuse only the authenticated 723-history input manifest with identical masks. Verify the trained Tiny encoder, both independent state streams and the full driver separately. Stop before GPU work until Tiny timing is costed and the comparison admitted. Retire this preparation if the endpoints or inputs disagree and retain the evidence. The [ranked alternatives](../session-selector/HANDOFF.md#priorities-after-the-small-gap-result) require their own admission.
+
 ### D-1222-04 - Close the Small gap screen (Agent)
 
 The [paired results](../session-selector/GAP-RESULT.md) on 723 reused histories show that Small gap alone (SM238-GAP) beat no session (SM238-NONE) at question time by 0.6739% (97.5% interval 0.5835–0.7698% improvement). Previous-answer loss increased by 0.2821% (0.2267–0.3558%). Idle counts changed in 537 versus 257 pools at 82%. Small combined (SM238-BOTH) also worsened previous-answer accuracy versus history (SM238-HISTORY). Adding history to gap missed the live gain requirement. Grade costs passed. No promotion, release, exploration credit or automatic follow-up. Reopen only on a documented evidence correction or separately admitted comparison. Reassess remaining trained arms under [measurement first](#d-1221-06---measure-trained-arms-first-you).

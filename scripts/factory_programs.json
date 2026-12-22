@@ -1,6 +1,8 @@
 {
   "version": 1,
   "tasks": [
+    {"id": "SM239-STATE", "title": "Verify trained Tiny streams", "lane": "CPU", "priority": 1, "minutes": 5, "needs": ["SM239-HISTORY-MASK", "SM238-GAP-READ"], "action": "Bind both Tiny endpoints and 723 input records. Check real card and note shifts, ranks and read-only state against uninterrupted writes.", "ref": "SM239-PREP"},
+    {"id": "SM239-DRIVER", "title": "Verify the paired Tiny driver", "lane": "CPU", "priority": 1, "minutes": 25, "needs": ["SM239-STATE"], "action": "Check Tiny input bindings, live repeat, historical updates and the previous-answer query path. Stop before a costed device admission.", "ref": "SM239-PREP"},
     {
       "id": "SM236-GUARD",
       "title": "Check Big layer order and monotone head",
@@ -715,6 +717,7 @@
     {"id": "SESSION-GAP-MASK", "title": "Small gap projection weights", "priority": 198, "lane": "CPU", "needs": ["SESSION-MASTER-MASK", "SM238-GAP"], "minutes": 30, "action": "Verify the two finished Small gap checkpoints against the archived control. Require finite tensors, active gap weights and zero support on the other five session inputs. Check the inherited preset column separately. No inference or export.", "ref": "SESSION-GAP-MASK"}
   ],
   "milestones": [
+    {"id": "SM239-PREP", "title": "Tiny history measurement readiness", "goal": "Accuracy", "sizes": ["Tiny"], "models": ["Tiny control (SM239-NONE)", "Tiny history (SM239-HISTORY)"], "action": "Are the trained eight-bit pair and both clocks ready for a costed screen on the same 723 public histories?", "members": ["SM239-STATE", "SM239-DRIVER"]},
     {
       "id": "SM236",
       "title": "Big layer order",
