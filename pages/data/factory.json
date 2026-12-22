@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-22T06:19:15+01:00",
- "updated": "2026-12-22 06:19",
- "material": "122cac89cb93b29e",
- "summary": "idle, finished 003041",
+ "generated_at": "2026-12-22T06:22:41+01:00",
+ "updated": "2026-12-22 06:22",
+ "material": "8a048aca2d5e275b",
+ "summary": "idle",
  "graph": {
   "version": 1,
   "paused": false,
@@ -2743,12 +2743,13 @@
     "effective": 1,
     "level": 5,
     "minutes": 45,
-    "state": "ready",
-    "reason": "",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "Verify matched rows, grade costs, calibration and paired uncertainty at both clocks. Record the first scores before admitting Tiny lapse memory.",
     "ref": "SM238-SCREEN",
     "path_minutes": 210,
+    "assigned_at": "2026-12-22T05:19:22+00:00",
     "milestone": "SM238-SCREEN"
    },
    {
@@ -7107,11 +7108,12 @@
     "effective": 16,
     "level": 20,
     "minutes": 10,
-    "state": "ready",
-    "reason": "",
+    "state": "waiting",
+    "reason": "CPU already reserved",
     "ticket": null,
     "action": "After exclusive Small timing releases the CPU, verify both Tiny history masters against the frozen inventory and control. Check disabled columns, position, recent lapses and the preset mask. Stop on mismatch. No scoring.",
     "ref": "SM239",
+    "wait_for": "lane",
     "path_minutes": 10,
     "milestone": "SM239"
    },
@@ -7297,14 +7299,10 @@
     "milestone": "DUE-PIN-RECOVERY"
    }
   ],
-  "ready": [
-   "SM238-RESULT",
-   "SM239-HISTORY-MASK"
-  ],
+  "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "unclaimed:SM238-RESULT"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -8408,10 +8406,10 @@
      "SM238-SCORE",
      "SM238-RESULT"
     ],
-    "state": "ready",
+    "state": "claimed",
     "priority": 1,
     "effective": 1,
-    "reason": "",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SM238"
     ],
@@ -16230,10 +16228,11 @@
      "SM239-REVIEW",
      "SM239-HISTORY-MASK"
     ],
-    "state": "ready",
+    "state": "waiting",
     "priority": 16,
     "effective": 16,
-    "reason": "",
+    "reason": "CPU already reserved",
+    "wait_for": "lane",
     "needs": [
      "SESSION-EXPORT-SCHEMA",
      "SM238-SCREEN"
@@ -16539,7 +16538,7 @@
    "refill_minutes": 1800,
    "shortfall_minutes": 1440,
    "gpu_jobs": [],
-   "cpu_milestones": 2,
+   "cpu_milestones": 1,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
