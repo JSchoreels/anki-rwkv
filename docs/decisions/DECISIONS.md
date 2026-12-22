@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-22
+
+- **Agent** - [Close the first Small comparison (D-1222-01)](DECISIONS-full.md#d-1222-01---close-the-first-small-comparison-agent). No promotion. Live gain 0.01857% missed the 0.05% gate. The verified readout clears the sequencing requirement for the original Tiny lapse study.
+
 ## 2026-12-21
 
 - **Agent** - [Admit the paired Small screen (D-1221-07)](DECISIONS-full.md#d-1221-07---admit-the-paired-small-screen-agent). All 723 reused histories passed input checks. Allow one timed comparison when the GPU is free, 210 minutes estimated and 300 maximum. Keep Tiny lapse memory behind the readout.

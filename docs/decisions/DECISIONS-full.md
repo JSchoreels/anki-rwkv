@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1222-01 - Close the first Small comparison (Agent)
+
+The [paired Small result](../session-selector/RESULT.md) on 723 reused histories fails the live gain and calibration requirements. Previous-answer accuracy improved slightly but 401 of 723 history pools changed due count at the 30-minute reset at 82%. No exploration credit, promotion, release or change of defaults. Retain all training and scoring evidence including the first CPU reader stop.
+
+Following the [measurement decision](#d-1221-06---measure-trained-arms-first-you), the first verified scores now allow [Tiny lapse memory](../sm240/HANDOFF.md) to proceed. Preserve its four arms, original approval scope, split, source, expiry, 65-minute estimate and 120-minute cap. Bind the permit to the added readout prerequisite. Remove the dispatch binding before launch to withdraw it. After launch preserve any stop. The separate Tiny history weight check remains CPU-only. No further scoring follows automatically.
+
 ### D-1221-07 - Admit the paired Small screen (Agent)
 
 Under the [measurement decision (D-1221-06)](#d-1221-06---measure-trained-arms-first-you), the [paired Small input check (003038-sm238inputs)](../session-selector/HANDOFF.md#paired-small-scorer-inputs-sm238-preflight) passed all 723 histories in 44 minutes 19 seconds. Both trained masters loaded with the exact training masks. The CPU dry run checked control flow with invented predictions. No measured model comparison yet.

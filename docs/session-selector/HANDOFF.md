@@ -899,3 +899,15 @@ Keep the two receipt proofs and the mask bindings in the operator directory unde
 ## Tiny history weight check (SM239-HISTORY-MASK)
 
 After the timed Small run releases the CPU, check the two completed history masters once. Use the local `tiny-history-mask/fixtures.py` launcher, SHA256 `bd711e78573dbc0dfd23b6fe45845e8929d13d074f55615201c6790304d4f2a0`, with its pinned reader and the existing control receipt. Reserve five CPU-heavy minutes, with a 275-second worker limit. Verify 210 finite FP32 tensors and 185,825 parameters per pass, zeros in columns 24–27 and 128 nonzero entries each in 28 and 29. Report preset 22 separately and preserve its mask. Reconcile the ticket with `queue.log`, `launch.err` and `passed.json` in the same folder. Preserve any stop and do not retry. No inference or device access.
+
+## Small scoring and paired readout (SM238-RESULT)
+
+Small history against control (003041-sm238score) finished at 06:18:46 Brussels on December 22. The timed queue held GPU and CPU-heavy for 10,622.9 seconds, 177.05 of 300 GPU minutes. The operator folder is `artifacts/factory-page/codex/`. Keep the original `approved/SM238-SCORE/queue.log`, `complete.json`, `raw.jsonl`, roster and all 1,446 prediction files local.
+
+The first CPU reduction (003043-sm238result) stopped after 55.1 seconds. It hashed files in model order. The writer sorted filenames, which places history before control. Preserve `sm238-screen/readout/queue.log`, `launch.err`, `STOP` and `checksum-order.json`. An independent byte check reproduced the writer’s digest and verified the original totals. The models were scored only once.
+
+The filename-ordered reduction (003044-sm238ordered) uses the same inputs, gates and resampling. Check `sm238-screen/ordered-readout/queue.log`, `launch.err`, any `STOP` and `passed.json` against the queue and reader SHA256 `24474bd8b9b3ae1260292545af83b64d80ef1a42cdde3d9a8b9455d47b0e796e`. Its worker has 2,550 seconds within 43 CPU minutes, keeping the combined readout within 45 minutes. Keep control first for every contrast. Require full paired coverage, release of the CPU claim and verified aggregate evidence before the first score decision.
+
+The filename-ordered reduction passed in 55.8 seconds and released the CPU. Verified both digests, 723 pairs and all four denominators. Local aggregate SHA256 `b66f99c3107a404de1955324c6716d6d27aefaabaf9c6c77af8744f9da10a087`. The [paired result](RESULT.md) misses the live gain and calibration requirements.
+
+Tiny history projection verification (003046-tinyhistorymask) passed in 4.5 seconds after Small released the CPU. Both passes had 128 nonzero weights each in columns 28 and 29, and zero in columns 24–27. Both retained 128 in the inherited preset column. Keep the preset mask. The control had all six session columns zero. See the operator folder `tiny-history-mask/queue.log` and `tiny-history-mask/passed.json`. This verifies support only. No Tiny scoring or export.
