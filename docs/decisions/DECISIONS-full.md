@@ -13,6 +13,10 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1222-13 - Review priorities after Tiny history (Agent)
+
+After the [Tiny verdict](../session-selector/TINY-RESULT.md) at `49593f3e`, a fresh review ranked [two secondary controls and the grade comparisons](../session-selector/HANDOFF.md#priorities-after-tiny-history). Both full-input reference hashes match the training launcher. The available pass receipts record optimizer state, order and counts without ordered training masks and grades. Neither a reference digest nor evaluation labels can prove matching training events. No queued work was displaced. Keep the reserve advisory under D-1221-06. Reopen only on new independent evidence, then verify matched exposure, precision, calibration and a costed protocol before scoring.
+
 ### D-1222-12 - Close Tiny history screening (Agent)
 
 Under D-1221-06 and D-1222-11, [Tiny history versus no sessions](../session-selector/TINY-RESULT.md) finished on 723 reused public histories. The live LogLoss gain of 0.0321% missed 0.05%. Both grade checks passed and previous-answer loss improved by 0.0079%, but absolute bias and calibration error increased at all three clocks. At the 30-minute reset, 387 of 723 fixed pools changed counts at 82% versus zero with the control. Retain the current models. No independent validation, exploration credit, promotion or release. Reconsider only with new approved evidence.

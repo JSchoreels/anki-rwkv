@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T12:59:50+01:00",
- "updated": "2026-12-22 12:59",
- "material": "dc04d92fcdceab86",
+ "generated_at": "2026-12-22T13:03:24+01:00",
+ "updated": "2026-12-22 13:03",
+ "material": "244cffaa2261913d",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -16906,15 +16906,15 @@
  },
  "roadmap": {
   "reviewed": "2026-12-21",
-  "weekly": "21–27 December · Small gap helped at question time and hurt at the previous answer. Tiny lapse memory did not qualify. Measure Tiny history at both clocks on the same 723 reused histories. Grade weighting follows.",
-  "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
+  "weekly": "21–27 December · Small gap helped at question time and hurt at the previous answer. Tiny lapse memory did not qualify. Tiny history missed the live target and worsened calibration. Further comparisons need independent training labels and masks.",
+  "monthly": "December · Tiny history missed the accuracy target at eight-bit precision. Keep current models and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
     "key": "accuracy",
     "name": "Prediction accuracy",
     "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Isolate the gap and two history inputs on Small. Before scoring, verify event and card identities, checkpoint exposure and independent evaluation histories."
+    "milestone": "Small and Tiny screens closed on 723 reused histories. Reopen full-input or grade comparisons only with matched training evidence and a separate scoring budget."
    },
    {
     "key": "size",
@@ -22103,7 +22103,7 @@
    "track": "accuracy",
    "status": "done",
    "item": "Small session factorial (SM238)",
-   "why": "All four variants completed two matched passes. Session columns matched all four masks. Keep the preset masked for scoring.",
+   "why": "All four variants were scored. History missed the live target. Gap helped live accuracy but hurt at the previous answer. No promotion.",
    "since": "12-19T19:55"
   },
   {
@@ -22127,7 +22127,7 @@
    "track": "accuracy",
    "status": "done",
    "item": "Tiny history at two clocks (SM239-PREP)",
-   "why": "CPU checks passed at fixed positions. All 204 writes and 60 direct layer calls verified. No Tiny accuracy or GPU estimate yet.",
+   "why": "CPU checks passed at fixed positions. All 204 writes and 60 direct layer calls verified. The subsequent paired screen used 106.1 GPU minutes.",
    "since": "12-22T10:46"
   },
   {

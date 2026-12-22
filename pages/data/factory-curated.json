@@ -131,13 +131,13 @@
  },
  "roadmap": {
   "reviewed": "2026-12-21",
-  "weekly": "21–27 December · Small gap helped at question time and hurt at the previous answer. Tiny lapse memory did not qualify. Measure Tiny history at both clocks on the same 723 reused histories. Grade weighting follows.",
-  "monthly": "December · Check the Tiny gain at deployed precision and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
+  "weekly": "21–27 December · Small gap helped at question time and hurt at the previous answer. Tiny lapse memory did not qualify. Tiny history missed the live target and worsened calibration. Further comparisons need independent training labels and masks.",
+  "monthly": "December · Tiny history missed the accuracy target at eight-bit precision. Keep current models and prepare training-speed improvements. Keep January readiness (SM176) separate. Reassess the exploration stop on 28 December.",
   "goals": [
    {
     "key": "accuracy", "name": "Prediction accuracy", "target": 40,
     "metric": "Curve and Instant LogLoss on matched users",
-    "milestone": "Isolate the gap and two history inputs on Small. Before scoring, verify event and card identities, checkpoint exposure and independent evaluation histories.",
+    "milestone": "Small and Tiny screens closed on 723 reused histories. Reopen full-input or grade comparisons only with matched training evidence and a separate scoring budget.",
     "owners": ["small-model", "sm118", "sm124", "sm132", "sm140", "sm142", "sm143", "sm160", "sm169", "sm172", "sm173", "sm174", "sm176", "sm178", "sm179", "sm181", "sm182", "sm183", "sm185", "sm187", "sm188", "sm189", "sm191", "sm192", "sm193", "sm194", "sm195", "sm196", "sm197", "sm198", "sm201", "sm202", "sm203", "sm204", "sm205", "sm206", "sm207", "sm208", "sm209", "sm210", "sm213", "sm216", "sm217", "sm220", "sm221", "sm222", "sm223", "sm224", "sm226", "sm229", "sm230", "sm231", "sm232", "sm232score", "sm233", "sm234", "sm235", "sm238", "sm238score", "sm238g", "sm239", "sm239score", "sm240", "cam-session"]
    },
    {
@@ -3615,10 +3615,10 @@
   }
  ],
  "backlog": [
-  {"id": "SM238", "track": "accuracy", "status": "done", "item": "Small session factorial (SM238)", "why": "All four variants completed two matched passes. Session columns matched all four masks. Keep the preset masked for scoring.", "since": "12-19T19:55"},
+  {"id": "SM238", "track": "accuracy", "status": "done", "item": "Small session factorial (SM238)", "why": "All four variants were scored. History missed the live target. Gap helped live accuracy but hurt at the previous answer. No promotion.", "since": "12-19T19:55"},
   {"id": "SM239-SCREEN", "track": "accuracy", "status": "done", "item": "Tiny history at two clocks (SM239-SCREEN)", "why": "Tiny history reduced live LogLoss by 0.0321% and previous-answer loss by 0.0079%. It missed the 0.05% live target and worsened calibration at every clock.", "since": "12-22T11:08"},
   {"id": "SM239-COST", "track": "accuracy", "status": "done", "item": "Tiny paired scoring budget (SM239-COST)", "why": "Two Tiny eight-bit dumps took 13.40 and 13.63 GPU minutes. A separate review admitted one paired screen with a 300-minute cap.", "since": "12-22T11:02"},
-  {"id": "SM239-PREP", "track": "accuracy", "status": "done", "item": "Tiny history at two clocks (SM239-PREP)", "why": "CPU checks passed at fixed positions. All 204 writes and 60 direct layer calls verified. No Tiny accuracy or GPU estimate yet.", "since": "12-22T10:46"},
+  {"id": "SM239-PREP", "track": "accuracy", "status": "done", "item": "Tiny history at two clocks (SM239-PREP)", "why": "CPU checks passed at fixed positions. All 204 writes and 60 direct layer calls verified. The subsequent paired screen used 106.1 GPU minutes.", "since": "12-22T10:46"},
   {"id": "SM238-GAP-SCREEN", "track": "accuracy", "status": "done", "item": "Small gap at two clocks (SM238-GAP-SCREEN)", "why": "Gap improved live LogLoss by 0.6739% versus no sessions and worsened previous-answer loss by 0.2821%. No comparison passed all safeguards.", "since": "12-22T06:51"},
   {"id": "SM240", "track": "accuracy", "status": "done", "item": "Tiny lapse memory (SM240)", "why": "No follow-up. No variant reached the required 0.05% reduction against the same Tiny baseline. Card history raised LogLoss 0.6219%. The synthetic leech flag raised it 0.0652%. Sibling history was inconclusive.", "since": "12-20T11:53"},
   {"id": "SM241", "track": "scheduling", "status": "idea", "item": "Reviews saved at equal knowledge (SM241)", "why": "Could a different schedule save reviews and minutes over 90 days while learners remember as much of the same card set? Start with the archived simulator. Check recorded predictions and queue behavior separately, then compare policies across independent simulated learners. Offline plan only. See docs/sm241/PLAN.md.", "since": "12-21T01:59"},

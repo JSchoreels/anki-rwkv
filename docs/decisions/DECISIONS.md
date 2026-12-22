@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-22
 
+- **Agent** - [Review priorities after Tiny history (D-1222-13)](DECISIONS-full.md#d-1222-13---review-priorities-after-tiny-history-agent). Both full-input references and grade comparisons lack independent training evidence. Leave the GPU idle.
+
 - **Agent** - [Close Tiny history screening (D-1222-12)](DECISIONS-full.md#d-1222-12---close-tiny-history-screening-agent). The 0.0321% live gain fell short and calibration worsened. Keep current models unchanged.
 
 - **Agent** - [Admit Tiny history scoring (D-1222-11)](DECISIONS-full.md#d-1222-11---admit-tiny-history-scoring-agent). One matched eight-bit pair on the same 723 reused histories. Estimate 210 GPU minutes, hard cap 300.

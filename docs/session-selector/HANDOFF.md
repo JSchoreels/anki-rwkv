@@ -993,3 +993,13 @@ Tiny history versus no sessions (003068-sm239score) started automatically at 11:
 Tiny scoring (003068-sm239score) finished at 12:54:41 Brussels on December 22, exit zero after 6,366.1 seconds. Both claims released. All three ticket markers, 723 ordered histories, 1,446 files, model pins and hashes matched. The packet above has completion SHA-256 `17f6758d8a9909076b6be0977d82fc768ffd18e65cc2c6bc0cc4bb5416fcf11e`.
 
 Tiny paired readout (003069-sm239read) ran once after release, CPU-heavy only. Exit zero at 12:57:22 after 55.4 seconds. Keep local `artifacts/factory-page/codex/sm239-screen/ordered-readout/` with `read.py`, `release.json`, `queue.log` and `passed.json` (SHA-256 `62c496a0e05d3cda72e6f51e54eb177b4065a9ab664cb27a16b7edaee376c824`). The [paired result](TINY-RESULT.md) failed the live improvement and calibration gates. Keep both prior CPU stops. No retry or model change.
+
+## Priorities after Tiny history
+
+The [secondary comparisons](COMPARISONS.md) remain conditional. No queued step was displaced. No GPU admission or new training.
+
+1. Full-input Tiny (SM226-STOCK) against Tiny history (SM239-HISTORY) would isolate the added gap and rolling clocks together. Evidence review only, zero GPU minutes. The earlier paired screen took 106.1 GPU minutes. There is no estimate or permit for the secondary screen.
+2. Full-input Small (SM234-STOCK) against Small gap and history (SM238-BOTH) would isolate the remaining clocks. Evidence review only, zero GPU minutes. The pass order matches the launcher but cannot establish individual training labels.
+3. Grade weighting in Small (SM234), then Tiny (SM235), would test whether a smaller grade weight improves recall within grade limits. Zero GPU minutes admitted. Retain the pass-two endpoints before extra training. Tiny grade retention (SM233) stays parked.
+
+The two full-input master digests match the pinned controls. Both pass orders matched the launcher for Tiny history, Small gap and history, and full-input Small. None of those pass receipts binds ordered training grades and label masks. Stop until independent evidence is available. Require matched starts and exposure, the same precision, explicit calibration limits and a separate cost review. Do not repeat count checks, substitute post-extra models or use evaluation labels as training evidence.

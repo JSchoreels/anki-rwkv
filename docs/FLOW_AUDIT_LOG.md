@@ -3230,3 +3230,7 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - Scoring **clean**. 1 timing ok · 2 quiet ok · 3 106.1 min of 210 estimated and 300 reserved · 4 exit 0 · 5 committed admission and paths (639b70d7) · 6 main and scorer aligned, zero strays · 7 paired result recorded · 8 detached · 9 released.
 - Readout **handoff violation corrected**. 1 CPU ok · 2 n/a · 3 55.4 s of 45 min · 4 exit 0 · 5 ticket, receipt and paths added to the [track handoff](session-selector/HANDOFF.md) with the verdict · 6 main aligned, zero strays · 7 n/a · 8 detached · 9 CPU-heavy released after exclusive execution.
 - Separate fresh reviews. All 1,446 files matched. [Tiny history](session-selector/TINY-RESULT.md) missed the live gain and calibration criteria. No retry or promotion.
+
+## 2026-12-22 13:00 Brussels — Tiny result publication (003070-factory-tiny-result)
+- Verdict **clean**. 1 metadata only · 2–5 n/a · 6 main aligned, zero strays · 7–8 n/a · 9 Git and ledger claims released.
+- Verified scope of the Tiny verdict (49593f3e). No compute or launcher change.
