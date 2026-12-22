@@ -3225,3 +3225,8 @@ Operator follow-up for Corrected Tiny coverage (002697). CPU reproduction isolat
 - 5 handoff: n/a · 6 pushed: ok, Tiny control publication (4967d32d) on origin/main. The projection check scan found zero stray copies among 401,664 ignored files.
 - 7 timing docs: n/a · 8 waiting agent: n/a · 9 outside work: n/a
 - The operator released both Git and ledger claims without launching a worker. The publication includes the corrected [selector handoff](session-selector/HANDOFF.md#tiny-control-projection-weights-sm239-control-mask).
+
+## 2026-12-22 12:57 Brussels — Tiny history scoring (003068-sm239score) and paired readout (003069-sm239read)
+- Scoring **clean**. 1 timing ok · 2 quiet ok · 3 106.1 min of 210 estimated and 300 reserved · 4 exit 0 · 5 committed admission and paths (639b70d7) · 6 main and scorer aligned, zero strays · 7 paired result recorded · 8 detached · 9 released.
+- Readout **handoff violation corrected**. 1 CPU ok · 2 n/a · 3 55.4 s of 45 min · 4 exit 0 · 5 ticket, receipt and paths added to the [track handoff](session-selector/HANDOFF.md) with the verdict · 6 main aligned, zero strays · 7 n/a · 8 detached · 9 CPU-heavy released after exclusive execution.
+- Separate fresh reviews. All 1,446 files matched. [Tiny history](session-selector/TINY-RESULT.md) missed the live gain and calibration criteria. No retry or promotion.

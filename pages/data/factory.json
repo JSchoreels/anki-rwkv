@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T12:58:43+01:00",
- "updated": "2026-12-22 12:58",
- "material": "1e02e5029507f100",
+ "generated_at": "2026-12-22T12:59:50+01:00",
+ "updated": "2026-12-22 12:59",
+ "material": "dc04d92fcdceab86",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -7548,7 +7548,6 @@
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "missing-plan",
    "review-backlog"
   ],
   "reviews": [],
@@ -16753,7 +16752,8 @@
     ],
     "completed": 2,
     "started_at": "2026-12-22T10:08:35+00:00",
-    "ended_at": "2026-12-22T11:58:13+00:00"
+    "ended_at": "2026-12-22T11:58:13+00:00",
+    "outcome": "Tiny history reduced live LogLoss by 0.0321% and previous-answer loss by 0.0079%. It missed the 0.05% live target and worsened calibration at every clock."
    },
    {
     "id": "SESSION-MASTER-MASK",
@@ -18081,8 +18081,8 @@
    "kind": "gpu-eval",
    "minutes": 210,
    "what": "Tiny history versus no sessions (SM239-SCORE).",
-   "when": "Started December 22 at 11:08 Brussels · 210 GPU minutes estimated, 300 maximum",
-   "decides": "Compare live and previous-answer recall on 723 reused histories, including calibration, grade, ranking and idle due counts.",
+   "when": "Finished December 22 at 12:54 Brussels · 106.10 GPU minutes",
+   "decides": "Tiny history reduced live LogLoss by 0.0321% and previous-answer loss by 0.0079%. It missed the 0.05% live target and worsened calibration at every clock.",
    "state": "done",
    "ended": "12:54",
    "exit": 0,
@@ -22109,9 +22109,9 @@
   {
    "id": "SM239-SCREEN",
    "track": "accuracy",
-   "status": "next",
+   "status": "done",
    "item": "Tiny history at two clocks (SM239-SCREEN)",
-   "why": "Measure the eight-bit pair on reused public histories. Require grade, calibration, ranking and reset checks before any interpretation.",
+   "why": "Tiny history reduced live LogLoss by 0.0321% and previous-answer loss by 0.0079%. It missed the 0.05% live target and worsened calibration at every clock.",
    "since": "12-22T11:08"
   },
   {
@@ -23919,6 +23919,26 @@
     "verdict": "Stopped before scoring.",
     "notes": [
      "The manifest and both masters matched. Moving answers changed the channel shift at answer one and state at five. Changing skipped values at fixed positions left all six traces exact. Device scoring remains blocked."
+    ]
+   }
+  },
+  {
+   "id": "SM239-SCORE",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "date": "12-22",
+   "started_at": "2026-12-22T11:08:35+01:00",
+   "ended_at": "2026-12-22T12:54:41+01:00",
+   "gpu_minutes": 106.1,
+   "name": "Tiny history at two clocks (SM239-SCORE)",
+   "eval": "723 reused public histories · eight-bit Instant · matched pair",
+   "takeaway": "Tiny history reduced live LogLoss by 0.0321% and previous-answer loss by 0.0079%. It missed the 0.05% live target and worsened calibration at every clock.",
+   "detail": {
+    "verdict": "No promotion. Both grade checks passed.",
+    "notes": [
+     "Live LogLoss fell from 0.272039 to 0.271952. The relative change was −0.0321% (97.5% interval −0.0406% to −0.0241%). Previous-answer loss changed by −0.0079% (−0.0150% to −0.0008%).",
+     "At 82%, idle counts changed in 221 fixed pools with history and 225 without. At the 30-minute reset, 387 changed with history and zero without. The first choice changed in 101 versus zero pools at reset.",
+     "These reused histories support screening only. Fixed pools cannot measure full-deck counts or retention."
     ]
    }
   },

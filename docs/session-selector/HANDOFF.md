@@ -987,3 +987,9 @@ The temporary wrappers observed all six ordered layer calls in each of ten inven
 After release verify the queue exit, claims, guard markers, raw rows, completed roster and filename-ordered hashes of both prediction sets in the local operator packet. Require 723 histories per arm, 1,446 files and equal keys, grades, overlaps, cards and delay grids. Apply the first paired screen's readout with explicit Tiny master and precision checks. Use 10,000 paired history draws, seed 20261221 and two-sided 97.5% intervals. No independent claim. Retain all failures and never infer success from partial output.
 
 Tiny history versus no sessions (003068-sm239score) started automatically at 11:08:35 Brussels on December 22. One exclusive timed ticket holds GPU and CPU-heavy. Estimate 210 minutes and cap 300 minutes total. Keep `artifacts/factory-page/codex/approved/SM239-SCORE/` with `approval.json`, `run.py`, `protocol.md`, `admitted`, `executed`, `queue.log`, `members.json`, `raw.jsonl`, the prediction files and required `complete.json`. All three start markers agreed. No interim comparisons.
+
+## Tiny paired result (SM239-READ)
+
+Tiny scoring (003068-sm239score) finished at 12:54:41 Brussels on December 22, exit zero after 6,366.1 seconds. Both claims released. All three ticket markers, 723 ordered histories, 1,446 files, model pins and hashes matched. The packet above has completion SHA-256 `17f6758d8a9909076b6be0977d82fc768ffd18e65cc2c6bc0cc4bb5416fcf11e`.
+
+Tiny paired readout (003069-sm239read) ran once after release, CPU-heavy only. Exit zero at 12:57:22 after 55.4 seconds. Keep local `artifacts/factory-page/codex/sm239-screen/ordered-readout/` with `read.py`, `release.json`, `queue.log` and `passed.json` (SHA-256 `62c496a0e05d3cda72e6f51e54eb177b4065a9ab664cb27a16b7edaee376c824`). The [paired result](TINY-RESULT.md) failed the live improvement and calibration gates. Keep both prior CPU stops. No retry or model change.

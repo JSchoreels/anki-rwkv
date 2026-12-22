@@ -13,6 +13,10 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1222-12 - Close Tiny history screening (Agent)
+
+Under D-1221-06 and D-1222-11, [Tiny history versus no sessions](../session-selector/TINY-RESULT.md) finished on 723 reused public histories. The live LogLoss gain of 0.0321% missed 0.05%. Both grade checks passed and previous-answer loss improved by 0.0079%, but absolute bias and calibration error increased at all three clocks. At the 30-minute reset, 387 of 723 fixed pools changed counts at 82% versus zero with the control. Retain the current models. No independent validation, exploration credit, promotion or release. Reconsider only with new approved evidence.
+
 ### D-1222-11 - Admit Tiny history scoring (Agent)
 
 Under [measurement first](#d-1221-06---measure-trained-arms-first-you), the [fixed-position and direct-layer checks](../session-selector/HANDOFF.md#tiny-interleaved-path-sm239-interleave) passed. Two earlier stops remain recorded. An independent packet review verified both trained endpoints, the exact roster, masks, true updates and both clocks. Admit the [costed comparison](../session-selector/TINY-COST.md) once. Tiny history (SM239-HISTORY) versus no sessions (SM239-NONE) comes first. The next candidates remain Small grade evidence (SM234), then Tiny grade evidence (SM235), proposed at 30 CPU minutes each subject to separate review of individual labels, masks and exposure. Nothing queued displaced.
