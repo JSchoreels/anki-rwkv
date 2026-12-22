@@ -911,3 +911,11 @@ The filename-ordered reduction (003044-sm238ordered) uses the same inputs, gates
 The filename-ordered reduction passed in 55.8 seconds and released the CPU. Verified both digests, 723 pairs and all four denominators. Local aggregate SHA256 `b66f99c3107a404de1955324c6716d6d27aefaabaf9c6c77af8744f9da10a087`. The [paired result](RESULT.md) misses the live gain and calibration requirements.
 
 Tiny history projection verification (003046-tinyhistorymask) passed in 4.5 seconds after Small released the CPU. Both passes had 128 nonzero weights each in columns 28 and 29, and zero in columns 24–27. Both retained 128 in the inherited preset column. Keep the preset mask. The control had all six session columns zero. See the operator folder `tiny-history-mask/queue.log` and `tiny-history-mask/passed.json`. This verifies support only. No Tiny scoring or export.
+
+## Priorities after the first paired result
+
+1. [Small gap at two clocks (SM238-GAP-SCREEN)](GAP.md). Complete the four-cell comparison using two new predictions per question and the saved controls. Estimate 210 GPU minutes, cap 300 after admission.
+2. Tiny history versus control (SM239). Prepare the eight-bit state and shift evidence before costing a paired screen. No GPU allocation yet.
+3. Grade weighting (SM233–SM235). Match exposure, controls and grade labels separately for each comparison. No GPU allocation yet.
+
+The Small gap input check (003051-sm238gapinputs) started December 22 at 06:51 Brussels. Keep the operator files in `artifacts/factory-page/codex/sm238-gap-screen/` including `pins.json`, `scorer-inputs/queue.log`, `scorer-inputs/manifest.jsonl` and the required `scorer-inputs/passed.json`. Stop on any mismatch. No GPU admission follows from registration alone.

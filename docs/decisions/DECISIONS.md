@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-22
 
+- **Agent** - [Close Tiny lapse memory and prepare the Small gap comparison (D-1222-02)](DECISIONS-full.md#d-1222-02---close-tiny-lapse-memory-and-prepare-the-small-gap-comparison-agent). No Tiny follow-up. Verify the two remaining trained Small arms against the same 723 histories before a separate scoring decision.
+
 - **Agent** - [Close the first Small comparison (D-1222-01)](DECISIONS-full.md#d-1222-01---close-the-first-small-comparison-agent). No promotion. Live gain 0.01857% missed the 0.05% gate. The verified readout clears the sequencing requirement for the original Tiny lapse study.
 
 ## 2026-12-21

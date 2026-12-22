@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1222-02 - Close Tiny lapse memory and prepare the Small gap comparison (Agent)
+
+The [Tiny lapse result](../sm240/RESULT.md) passed all evidence checks. None of the three additions qualified on 128 held-out training histories. Close this pilot. No larger models, new data, training, promotion or release.
+
+Under [measurement first](#d-1221-06---measure-trained-arms-first-you), the fresh ranking puts [Small gap and combined](../session-selector/GAP.md) first. The history result left the gap effects unresolved. The original controls can be reused without scoring them again. The Tiny lapse result changes no queued comparison. Next are Tiny history after eight-bit state and shift checks, then grade weighting after matched exposure and denominator checks. Over four weeks, accuracy used 88.3% of GPU time, size 6.4%, speed 0.7% and delivery 4.7% at review. The paired screen answers an open scheduling question using existing trained arms. Leave the advisory reserve short rather than starting new fits.
+
+Authorize input preparation and admission review only, 90 CPU minutes including the 60-minute input check. Preserve all [first-screen limits](../session-selector/SCREEN.md). The two remaining arms together would need one timed ticket estimated at 210 GPU minutes with a 300-minute cap and 45 CPU minutes for reduction. Leave it unbound pending complete preflight and separate admission. To withdraw, keep the packet unbound and stop preparation. Preserve all receipts.
+
 ### D-1222-01 - Close the first Small comparison (Agent)
 
 The [paired Small result](../session-selector/RESULT.md) on 723 reused histories fails the live gain and calibration requirements. Previous-answer accuracy improved slightly but 401 of 723 history pools changed due count at the 30-minute reset at 82%. No exploration credit, promotion, release or change of defaults. Retain all training and scoring evidence including the first CPU reader stop.

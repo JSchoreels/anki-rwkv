@@ -268,3 +268,7 @@ All four invented checkpoints passed. All six file faults stopped before
 decoding, including the same-shape exchange. Reassigning both hashes and
 files passed the digest check but failed the learned-column check.
 No real weights were accessed. Keep both checks for the paired readout.
+
+## Completed paired run
+
+See the [verified result and file handoff](RESULT.md#execution-and-handoff) for the four-arm comparison (003047-sm240) and CPU verification (003049-sm240read). Both passed the evidence checks. No variant qualified.
