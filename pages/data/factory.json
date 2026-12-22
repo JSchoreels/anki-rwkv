@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T06:22:41+01:00",
- "updated": "2026-12-22 06:22",
- "material": "8a048aca2d5e275b",
+ "generated_at": "2026-12-22T06:28:09+01:00",
+ "updated": "2026-12-22 06:28",
+ "material": "d46557d064af8b9a",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -2743,13 +2743,14 @@
     "effective": 1,
     "level": 5,
     "minutes": 45,
-    "state": "claimed",
-    "reason": "Taken by Factory Log",
+    "state": "done",
+    "reason": "",
     "ticket": null,
     "action": "Verify matched rows, grade costs, calibration and paired uncertainty at both clocks. Record the first scores before admitting Tiny lapse memory.",
     "ref": "SM238-SCREEN",
-    "path_minutes": 210,
+    "path_minutes": 45,
     "assigned_at": "2026-12-22T05:19:22+00:00",
+    "ended_at": "2026-12-22T05:27:48+00:00",
     "milestone": "SM238-SCREEN"
    },
    {
@@ -3244,13 +3245,13 @@
     "effective": 18,
     "level": 6,
     "minutes": 120,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Run one Tiny-only comparison on matched filtered public prefixes. Compare baseline (SM240-A), card lapse statistics (SM240-B), synthetic leech threshold (SM240-C) and prior sibling difficulty (SM240-D). Stop on drift or partial output. No automatic retry.",
     "ref": "SM240",
-    "wait_for": "dependencies",
     "path_minutes": 165,
+    "automatic": true,
     "milestone": "SM240"
    },
    {
@@ -7108,13 +7109,13 @@
     "effective": 16,
     "level": 20,
     "minutes": 10,
-    "state": "waiting",
-    "reason": "CPU already reserved",
+    "state": "claimed",
+    "reason": "Taken by Factory Log",
     "ticket": null,
     "action": "After exclusive Small timing releases the CPU, verify both Tiny history masters against the frozen inventory and control. Check disabled columns, position, recent lapses and the preset mask. Stop on mismatch. No scoring.",
     "ref": "SM239",
-    "wait_for": "lane",
     "path_minutes": 10,
+    "assigned_at": "2026-12-22T05:27:48+00:00",
     "milestone": "SM239"
    },
    {
@@ -7299,10 +7300,14 @@
     "milestone": "DUE-PIN-RECOVERY"
    }
   ],
-  "ready": [],
+  "ready": [
+   "SM240-PAIR"
+  ],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "missing-plan",
+   "unclaimed:SM240-PAIR"
   ],
   "reviews": [],
   "milestones": [
@@ -8406,10 +8411,10 @@
      "SM238-SCORE",
      "SM238-RESULT"
     ],
-    "state": "claimed",
+    "state": "done",
     "priority": 1,
     "effective": 1,
-    "reason": "Taken by Factory Log",
+    "reason": "",
     "needs": [
      "SM238"
     ],
@@ -8420,8 +8425,10 @@
     "deliverables": [
      "SM238-RESULT"
     ],
-    "completed": 3,
-    "assigned_at": "2026-12-21T21:36:54+00:00"
+    "completed": 4,
+    "assigned_at": "2026-12-21T21:36:54+00:00",
+    "ended_at": "2026-12-22T05:27:48+00:00",
+    "outcome": "No promotion. Live LogLoss improved 0.01857% against the required 0.05%. At 82%, the reset changed 401 of 723 counts with history versus none for the control."
    },
    {
     "id": "SESSION-PRECISION",
@@ -8973,11 +8980,10 @@
      "SM240-PAIR",
      "SM240-READOUT"
     ],
-    "state": "waiting",
+    "state": "ready",
     "priority": 18,
     "effective": 18,
-    "reason": "Waiting for prerequisites",
-    "wait_for": "dependencies",
+    "reason": "",
     "needs": [
      "SM238-SCREEN"
     ],
@@ -16228,11 +16234,10 @@
      "SM239-REVIEW",
      "SM239-HISTORY-MASK"
     ],
-    "state": "waiting",
+    "state": "claimed",
     "priority": 16,
     "effective": 16,
-    "reason": "CPU already reserved",
-    "wait_for": "lane",
+    "reason": "Taken by Factory Log",
     "needs": [
      "SESSION-EXPORT-SCHEMA",
      "SM238-SCREEN"
@@ -16533,12 +16538,14 @@
    }
   ],
   "reserve": {
-   "gpu_minutes": 0,
+   "gpu_minutes": 65,
    "target_minutes": 1440,
    "refill_minutes": 1800,
-   "shortfall_minutes": 1440,
-   "gpu_jobs": [],
-   "cpu_milestones": 1,
+   "shortfall_minutes": 1375,
+   "gpu_jobs": [
+    "SM240-PAIR"
+   ],
+   "cpu_milestones": 0,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
