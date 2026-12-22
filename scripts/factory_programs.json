@@ -431,6 +431,16 @@
       "ref": "SM239"
     },
     {
+      "id": "SM239-HISTORY-MASK",
+      "title": "Check Tiny history weights",
+      "priority": 16,
+      "lane": "CPU",
+      "needs": ["SM239-REVIEW", "SM238-SCORE"],
+      "minutes": 10,
+      "action": "After exclusive Small timing releases the CPU, verify both Tiny history masters against the frozen inventory and control. Check disabled columns, position, recent lapses and the preset mask. Stop on mismatch. No scoring.",
+      "ref": "SM239"
+    },
+    {
       "id": "CADENCE-DRIFT",
       "title": "Locate refresh discrepancies",
       "priority": 3,
@@ -1000,7 +1010,8 @@
         "SM239-NONE",
         "SM239-HISTORY",
         "SM239-CONTROL-MASK",
-        "SM239-REVIEW"
+        "SM239-REVIEW",
+        "SM239-HISTORY-MASK"
       ]
     },
     {
