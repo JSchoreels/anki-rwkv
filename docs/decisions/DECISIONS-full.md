@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1222-09 - Hold the Tiny driver (Agent)
+
+The [fixed-position components](../session-selector/HANDOFF.md#tiny-fixed-position-check-sm239-fixed) passed all 204 writes. The [full-driver attempt](../session-selector/HANDOFF.md#tiny-driver-stop-sm239-driver) stopped on the first invented forward pass. The interleaved model invokes individual blocks directly. The old outer hooks cannot establish layer output counts, and the combined assertion cannot establish finite heads. Keep the failed attempt. Reopen only after verifying the interleaved schedule, reviewing an observer at the actual calls and preserving all earlier controls within the CPU budget. No GPU admission or automatic retry.
+
+### D-1222-08 - Check Tiny fixed positions (Agent)
+
+The [control diagnosis](../session-selector/HANDOFF.md#tiny-control-placement-diagnosis-sm239-shift-cause) isolates position sensitivity in the tested CPU path. A fresh design review ranked Tiny fixed positions (SM239-FIXED) first, with Small grade weighting (SM234) and Tiny grade weighting (SM235) unchanged behind it. Nothing queued displaced. Assign one five-minute CPU diagnostic from the remaining input allowance, within the original 90 minutes.
+
+Fix the positions of all 17 answers, five probes and two padding rows. In both trained Tiny arms, check actual probe changes, predecessor selection from normalized tensors before gathering, cold reads, ranks, shift rounding and exact answered outputs for both streams. Independently replay each layer from zero using only its 17 answered recurrence inputs, verifying every floating output, encoded matrix and factor. Preserve the earlier failure. Stop on any mismatch, missing evidence or timeout. This tests CPU components only. Driver and GPU stay blocked pending separate review.
+
 ### D-1222-07 - Isolate Tiny control shift changes (Agent)
 
 After the [Tiny stop](#d-1222-06---hold-tiny-scoring-on-shift-mismatch-agent), a fresh ranking puts control card diagnosis (SM239-SHIFT-CAUSE) first within the original 90 CPU minutes. Reserve five minutes from the input allowance saved by reusing the verified manifest. The graph's ten minutes includes review. Hold 24 rows and 17 writes constant. Compare moved rows with neutral skipped inputs, then vary skipped values at fixed positions. Trace both shift roles, their sources and all encoded states and factors. Stop on failure to reproduce or changed pins. Retain the original failed receipt and require separate review before any parity claim. No new eligibility for the paired driver or GPU. Small grade weighting (SM234) and Tiny grade weighting (SM235) remain second and third under the [same limits](../session-selector/HANDOFF.md#priorities-after-the-small-gap-result). No other job displaced.

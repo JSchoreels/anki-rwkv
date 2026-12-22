@@ -957,3 +957,19 @@ Control card diagnostic (003060-sm239shift) finished December 22 at 10:52:09 Bru
 In all six layouts, changing skipped payloads at fixed positions left every observed answer tensor identical. Replacing skipped inputs with zeros preserved the same pattern of divergence across layouts. With all five probes, moving answers changed inputs to the recurrence and the channel shift at answer one, then encoded factors and stored state at answer five. The time shift stayed equal. The largest channel shift difference was 0.02771. This localizes an effect of position in the CPU control fixture. It does not identify a specific arithmetic kernel or prove device parity.
 
 The paired question and previous-answer builder already clones the full feature tensor and replaces only query values. Never remove query rows upstream to build its reference. Require identical positions and shift selectors, independent write-only replay of the actual answered recurrence inputs, and exact comparison of all writes in both streams and arms. Keep stock live, controlled and prefix pools separate. Preserve the previous failed ticket. No change to device eligibility.
+
+## Tiny fixed-position check (SM239-FIXED)
+
+Tiny fixed placement (003062-sm239fixed) finished December 22 at 10:55:32 Brussels, exit zero in 2.5 seconds, CPU-heavy released. Retain `artifacts/factory-page/codex/sm239-screen/fixed/` with `design.md`, `fixed.py`, `queue.log` and `passed.json` (SHA-256 `41c69968b5453c5cfaca028e0a123367803b1e6c6cf4d2f975b1a89ae07cfe3d`).
+
+Card and note streams of both trained arms passed with positions fixed. Each stream had 17 writes under three probe payloads, 204 writes total. All floating recurrence outputs, encoded states and factors matched an uninterrupted write-only loop exactly. Both loops used the same pinned step and codec. Shift sources and half-scale rounding matched. Probe outputs changed and answered outputs stayed identical. This is a component check on invented inputs. Preserve the failed comparison with moved positions. No evidence yet about a full real-user replay, GPU arithmetic or accuracy.
+
+## Tiny CPU driver (SM239-DRIVER)
+
+The component review permits only the CPU driver step under the original 25-minute cap. Verify one ordered input with mock predictions through both clocks and every pool offset, authenticating the roster and manifest. Exercise the two trained eight-bit models end to end on invented rows at identical positions. Require changed queries, unchanged answered activations in every module, unchanged answered heads and exact repeated live output. Keep the device path disabled in the draft. No validation predictions, latency estimate or GPU binding.
+
+## Tiny driver stop (SM239-DRIVER)
+
+Tiny paired driver (003063-sm239driver) exited 1 in 3.8 seconds at 10:58:15 Brussels on December 22. CPU-heavy released. Retain the local `artifacts/factory-page/codex/sm239-screen/` files `driver/check.py`, `driver/queue.log` (SHA-256 prefix `65d1c08b8d684b24`), `driver/launch.err`, `driver/STOP`, `draft/run.py` and `pins.json`. No success receipt.
+
+The combined event count, head count and finiteness assertion stopped on the first invented forward. At pinned scorer revision `7b7a86c7`, Tiny inherits interleaving from the width-64 architecture. The driver registered hooks on five parent modules. The interleaved path calls individual blocks through `block.forward` and bypasses those hooks. The schedule for depths 1, 2, 1, 1, 1 is card, deck, note, preset, user, then deck layer two. Check both output and value carry at those exact call sites. Require six observed calls per forward and separate finite head assertions. No repeat of this ticket.

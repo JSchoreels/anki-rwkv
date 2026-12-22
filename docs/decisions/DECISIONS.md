@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-22
 
+- **Agent** - [Hold the Tiny driver (D-1222-09)](DECISIONS-full.md#d-1222-09---hold-the-tiny-driver-agent). The interleaved model bypassed the outer observers. No full-driver verdict or scoring.
+
+- **Agent** - [Check Tiny fixed positions (D-1222-08)](DECISIONS-full.md#d-1222-08---check-tiny-fixed-positions-agent). Verify each write against an independent recurrence while retaining all original positions. CPU only.
+
 - **Agent** - [Isolate Tiny control shift changes (D-1222-07)](DECISIONS-full.md#d-1222-07---isolate-tiny-control-shift-changes-agent). One five-minute CPU diagnostic. Preserve the stop and exact equality requirement.
 
 - **Agent** - [Hold Tiny scoring on shift mismatch (D-1222-06)](DECISIONS-full.md#d-1222-06---hold-tiny-scoring-on-shift-mismatch-agent). The first trained card stream failed exact equality with added reads. Preserve the stop and isolate the cause.
