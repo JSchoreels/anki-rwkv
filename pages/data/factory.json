@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-22T03:29:21+01:00",
- "updated": "2026-12-22 03:29",
- "material": "b6234cbc84dea006",
- "summary": "running 003041",
+ "generated_at": "2026-12-22T06:19:15+01:00",
+ "updated": "2026-12-22 06:19",
+ "material": "122cac89cb93b29e",
+ "summary": "idle, finished 003041",
  "graph": {
   "version": 1,
   "paused": false,
@@ -2354,15 +2354,15 @@
     "effective": 1,
     "level": 4,
     "minutes": 300,
-    "state": "running",
+    "state": "done",
     "reason": "",
     "ticket": "003041",
     "action": "Compare both frozen Small arms at question time and the previous answer. Reused public screen only. Stop on mismatch or missing coverage.",
     "ref": "SM238-SCREEN",
-    "path_minutes": 510,
+    "path_minutes": 300,
     "started_at": "2026-12-22T02:21:44+00:00",
-    "milestone": "SM238-SCREEN",
-    "eta_at": "2026-12-22T06:51:44+01:00"
+    "ended_at": "2026-12-22T05:18:46+00:00",
+    "milestone": "SM238-SCREEN"
    },
    {
     "id": "SESSION-RECEIPT-BRIDGE",
@@ -2743,12 +2743,11 @@
     "effective": 1,
     "level": 5,
     "minutes": 45,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "Verify matched rows, grade costs, calibration and paired uncertainty at both clocks. Record the first scores before admitting Tiny lapse memory.",
     "ref": "SM238-SCREEN",
-    "wait_for": "dependencies",
     "path_minutes": 210,
     "milestone": "SM238-SCREEN"
    },
@@ -7108,12 +7107,11 @@
     "effective": 16,
     "level": 20,
     "minutes": 10,
-    "state": "waiting",
-    "reason": "Waiting for prerequisites",
+    "state": "ready",
+    "reason": "",
     "ticket": null,
     "action": "After exclusive Small timing releases the CPU, verify both Tiny history masters against the frozen inventory and control. Check disabled columns, position, recent lapses and the preset mask. Stop on mismatch. No scoring.",
     "ref": "SM239",
-    "wait_for": "dependencies",
     "path_minutes": 10,
     "milestone": "SM239"
    },
@@ -7299,11 +7297,14 @@
     "milestone": "DUE-PIN-RECOVERY"
    }
   ],
-  "ready": [],
+  "ready": [
+   "SM238-RESULT",
+   "SM239-HISTORY-MASK"
+  ],
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "review-backlog"
+   "unclaimed:SM238-RESULT"
   ],
   "reviews": [],
   "milestones": [
@@ -8407,7 +8408,7 @@
      "SM238-SCORE",
      "SM238-RESULT"
     ],
-    "state": "running",
+    "state": "ready",
     "priority": 1,
     "effective": 1,
     "reason": "",
@@ -8415,13 +8416,13 @@
      "SM238"
     ],
     "level": 1,
-    "lane": "GPU",
-    "ticket": "003041",
-    "focus": "SM238-SCORE",
+    "lane": "CPU",
+    "ticket": null,
+    "focus": "SM238-RESULT",
     "deliverables": [
      "SM238-RESULT"
     ],
-    "completed": 2,
+    "completed": 3,
     "assigned_at": "2026-12-21T21:36:54+00:00"
    },
    {
@@ -16229,11 +16230,10 @@
      "SM239-REVIEW",
      "SM239-HISTORY-MASK"
     ],
-    "state": "waiting",
+    "state": "ready",
     "priority": 16,
     "effective": 16,
-    "reason": "Waiting for prerequisites",
-    "wait_for": "dependencies",
+    "reason": "",
     "needs": [
      "SESSION-EXPORT-SCHEMA",
      "SM238-SCREEN"
@@ -16539,7 +16539,7 @@
    "refill_minutes": 1800,
    "shortfall_minutes": 1440,
    "gpu_jobs": [],
-   "cpu_milestones": 0,
+   "cpu_milestones": 2,
    "cpu_target": 3,
    "needs_refill": true,
    "watchdog": "active"
@@ -16585,7 +16585,7 @@
     "start": "2026-11-25",
     "end": "2026-12-22",
     "seconds": {
-     "accuracy": 1554931,
+     "accuracy": 1565553,
      "size": 112775,
      "speed": 12316,
      "delivery": 83425,
@@ -16597,7 +16597,7 @@
     "start": "2026-12-21",
     "end": "2026-12-22",
     "seconds": {
-     "accuracy": 98502,
+     "accuracy": 109124,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16621,7 +16621,7 @@
     "start": "2026-12-01",
     "end": "2026-12-22",
     "seconds": {
-     "accuracy": 1190604,
+     "accuracy": 1201226,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17379,23 +17379,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Small history versus no sessions (SM238-SCORE).",
-   "id": "SM238-SCORE, ticket 003041",
-   "kind": "gpu-eval",
-   "decides": "Compare question-time and previous-answer predictions on 723 reused public histories. Require paired grade, calibration and ranking checks before interpreting results.",
-   "why": "",
-   "job": "Score Small history against control (SM238-SCORE)",
-   "linked": true,
-   "track": "accuracy",
-   "ticket": "003041-sm238score",
-   "started": "03:21",
-   "elapsed": "0:07",
-   "progress": null,
-   "eta": "~06:51"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -17566,6 +17550,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003041-sm238score",
+   "id": "SM238-SCORE",
+   "what": "Score Small history against control (SM238-SCORE)",
+   "outcome": "",
+   "ended": "06:18",
+   "date": "12-22",
+   "exit": 0,
+   "ran": "2:57:02"
+  },
+  {
    "ticket": "003031-sm239",
    "id": "SM239-HISTORY",
    "what": "Tiny with position and recent lapses (SM239-HISTORY)",
@@ -17614,16 +17608,6 @@
    "date": "12-20",
    "exit": 0,
    "ran": "11:33:00"
-  },
-  {
-   "ticket": "002750-sm238",
-   "id": "SM238-NONE",
-   "what": "Small without session inputs (SM238-NONE)",
-   "outcome": "",
-   "ended": "07:22",
-   "date": "12-20",
-   "exit": 0,
-   "ran": "11:25:05"
   }
  ],
  "plan": [
@@ -17725,11 +17709,12 @@
    "what": "Small history versus no sessions (SM238-SCORE).",
    "when": "Started December 22 at 03:21 Brussels · 210 GPU minutes estimated, 300 maximum",
    "decides": "Compare question-time and previous-answer predictions on 723 reused public histories. Require paired grade, calibration and ranking checks before interpreting results.",
-   "state": "running",
+   "state": "done",
+   "ended": "06:18",
+   "exit": 0,
    "started": "03:21",
-   "ticket": "003041-sm238score",
    "started_at": "2026-12-22T03:21:44+01:00",
-   "ends_at": "2026-12-22T06:51:44+01:00"
+   "ended_at": "2026-12-22T06:18:46+01:00"
   },
   {
    "id": "SM240-PAIR",
