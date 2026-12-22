@@ -13,6 +13,10 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1222-04 - Close the Small gap screen (Agent)
+
+The [paired results](../session-selector/GAP-RESULT.md) on 723 reused histories show that Small gap alone (SM238-GAP) beat no session (SM238-NONE) at question time by 0.6739% (97.5% interval 0.5835–0.7698% improvement). Previous-answer loss increased by 0.2821% (0.2267–0.3558%). Idle counts changed in 537 versus 257 pools at 82%. Small combined (SM238-BOTH) also worsened previous-answer accuracy versus history (SM238-HISTORY). Adding history to gap missed the live gain requirement. Grade costs passed. No promotion, release, exploration credit or automatic follow-up. Reopen only on a documented evidence correction or separately admitted comparison. Reassess remaining trained arms under [measurement first](#d-1221-06---measure-trained-arms-first-you).
+
 ### D-1222-03 - Admit the two Small gap arms (Agent)
 
 Under [measurement first](#d-1221-06---measure-trained-arms-first-you) and the [costed comparison](../session-selector/GAP.md), admit one exclusive timed evaluation of gap alone (SM238-GAP) and gap with history (SM238-BOTH). The [input and CPU checks](../session-selector/HANDOFF.md#small-gap-admission-sm238-gap-admit) passed. Keep the 723 reused public histories, matched six-bit state, preset mask, true updates and frozen losses, grade, calibration and ranking checks. Compare with the saved no-session and history controls. No rescoring controls, tuning, new users or training.

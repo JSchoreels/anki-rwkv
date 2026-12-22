@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-22
 
+- **Agent** - [Close the Small gap screen (D-1222-04)](DECISIONS-full.md#d-1222-04---close-the-small-gap-screen-agent). Gap alone reduced live loss by 0.6739% but raised previous-answer loss by 0.2821%. No comparison passed all safeguards.
+
 - **Agent** - [Admit the two Small gap arms (D-1222-03)](DECISIONS-full.md#d-1222-03---admit-the-two-small-gap-arms-agent). All 723 inputs and 1,446 saved control files matched. Allow one timed scoring ticket, 210 GPU minutes estimated and 300 maximum.
 
 - **Agent** - [Close Tiny lapse memory and prepare the Small gap comparison (D-1222-02)](DECISIONS-full.md#d-1222-02---close-tiny-lapse-memory-and-prepare-the-small-gap-comparison-agent). No Tiny follow-up. Verify the two remaining trained Small arms against the same 723 histories before a separate scoring decision.
