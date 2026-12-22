@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-23T00:27:26+01:00",
- "updated": "2026-12-23 00:27",
- "material": "7741120bf8e346c4",
+ "generated_at": "2026-12-23T00:29:02+01:00",
+ "updated": "2026-12-23 00:29",
+ "material": "6a9f128c1a07501e",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -18081,8 +18081,18 @@
    "kind": "gpu-eval",
    "minutes": 100,
    "what": "Score the Small grade-weight models (SM234) and Tiny at 10% (SM235).",
-   "when": "Started December 22 at 22:46 Brussels · about 100 GPU minutes, 180 maximum",
+   "when": "Finished December 23 at 00:25 Brussels · 99.2 GPU minutes",
    "decides": "Does a lower grade weight improve Instant recall by at least 0.05% on Small, and does 10% beat 20% on Tiny, inside the grade limits? Same 732 set as earlier screens.",
+   "state": "planned"
+  },
+  {
+   "id": "SM234-CONFIRM",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "minutes": 130,
+   "what": "Check Small at 20% grade weight (SM234) on the larger user set, then at the previous answer.",
+   "when": "Started December 23 at 00:26 Brussels · about 130 GPU minutes",
+   "decides": "Does the 0.11% question-time gain hold on 761 users without making the prediction that sets the due queue worse?",
    "state": "planned"
   },
   {
@@ -23251,6 +23261,27 @@
   }
  ],
  "results": [
+  {
+   "id": "SM234-READ",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "date": "12-23",
+   "ended_at": "2026-12-23T00:25:30+01:00",
+   "gpu_minutes": 99.2,
+   "name": "Lower grade weight for Small (SM234) and Tiny (SM235)",
+   "eval": "732 set, 723 users, reused for model selection",
+   "takeaway": "Small at 20% grade weight is 0.11% better at question time, inside all limits. Tiny at 10% only ties the current 20% recipe.",
+   "detail": {
+    "verdict": "Small at 20% passes the first screen. Confirmation is running. No change to any released model.",
+    "notes": [
+     "Small 20% vs 100%, 97.5% intervals: reference state -0.1114% [-0.1243, -0.0984], six-bit state -0.1171% [-0.1308, -0.1038].",
+     "Small 50% vs 100%: -0.0731% and -0.0783%, weaker than 20%.",
+     "Costs at 20%: four-grade loss +0.13% (limit 0.5%), grade given pass +0.39% (limit 1%).",
+     "Tiny 10% vs 20% before the extra pass: -0.0253% [-0.0314, -0.0199], with grade given pass at +0.77% vs full weight.",
+     "Tiny 10% vs 20% after its extra pass: -0.0159% per review, +0.0051% per user. Parked."
+    ]
+   }
+  },
   {
    "id": "T24-PEAK",
    "track": "size",
