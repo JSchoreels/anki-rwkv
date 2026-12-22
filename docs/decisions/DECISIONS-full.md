@@ -13,6 +13,10 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1222-07 - Isolate Tiny control shift changes (Agent)
+
+After the [Tiny stop](#d-1222-06---hold-tiny-scoring-on-shift-mismatch-agent), a fresh ranking puts control card diagnosis (SM239-SHIFT-CAUSE) first within the original 90 CPU minutes. Reserve five minutes from the input allowance saved by reusing the verified manifest. The graph's ten minutes includes review. Hold 24 rows and 17 writes constant. Compare moved rows with neutral skipped inputs, then vary skipped values at fixed positions. Trace both shift roles, their sources and all encoded states and factors. Stop on failure to reproduce or changed pins. Retain the original failed receipt and require separate review before any parity claim. No new eligibility for the paired driver or GPU. Small grade weighting (SM234) and Tiny grade weighting (SM235) remain second and third under the [same limits](../session-selector/HANDOFF.md#priorities-after-the-small-gap-result). No other job displaced.
+
 ### D-1222-06 - Hold Tiny scoring on shift mismatch (Agent)
 
 The [Tiny state check](../session-selector/HANDOFF.md#tiny-state-stop-sm239-state) matched both trained endpoints and the input manifest. Inserting read-only probes changed at least one shift tensor on answered rows in the control card stream. Exact equality is required. No runtime or accuracy conclusion. Do not retry the stopped ticket, relax thresholds, or proceed to the paired driver or device. A separate bounded diagnosis must distinguish moving answer rows within a batch from writes on skipped rows. Resume only under reviewed evidence explaining the discrepancy and a verified parity route within the original CPU ceiling.
