@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-23
 
+- **Agent** - [Close Tiny with grade weight kept in its last pass (D-1223-06)](DECISIONS-full.md#d-1223-06---close-tiny-with-grade-weight-kept-in-its-last-pass-agent). Grades improve by 0.28%, but recall is 0.002% to 0.004% worse and the rule allowed no loss.
+
 - **Agent** - [Score Tiny with grade weight kept in its last pass (D-1223-05)](DECISIONS-full.md#d-1223-05---score-tiny-with-grade-weight-kept-in-its-last-pass-agent). It was trained on December 17 and never scored. About 28 GPU minutes, cap 45.
 
 - **Agent** - [Propose the separate queue model for Small (D-1223-04)](DECISIONS-full.md#d-1223-04---propose-the-separate-queue-model-for-small-agent). It adds 0.2 ms per answer in a release build. Saved state and full replay grow by about half, so the app version waits for Jonathan.
