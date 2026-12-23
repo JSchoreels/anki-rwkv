@@ -18,6 +18,15 @@ workers and the scorer inherit it, and read it when they import this module):
             kind of THIS review, known before the answer: learning (state 1), review (2), relearning (3), filtered or
             other (>= 4); all 0 on a card's first review (state 0, already flagged by elapsed = -1).
 
+  nearby  : 6 columns (SM244) about the last answer on the cards created closest to this one, among the cards this user has
+            already reviewed: the closest one below and above by card id ("closest pair") and the next one out on each side
+            ("second pair"). Age = this show minus the end of that answer. pass = +1 (Hard, Good, Easy) or -1 (Again).
+            sm244_near1h    sum of pass over the closest pair, answers of the last hour
+            sm244_near1d    the same, 1 to 24 hours old
+            sm244_next1h    sum of pass over the second pair, last hour
+            sm244_near1h_n, sm244_near1d_n, sm244_next1h_n   how many answers each of those sums covers
+            Values are small integers, not scaled. Only earlier rows are read, and never this card's own.
+
 The columns are inserted after the 24 deterministic features (input indices 24 .. 24 + n - 1), so the card / note /
 deck / preset codes and the calendar move to 24 + n .. 91 + n; the model's first Linear gets n more input columns
 (sm179_prepare.py inserts zero columns there, so step 0 equals the release model). Every column has the same value on
@@ -39,7 +48,8 @@ AGAIN_WINDOW = 10
 
 SESSION = ["sm179_gap", "sm179_n10", "sm179_n60", "sm179_sess_min", "sm179_sess_pos", "sm179_sess_again"]
 STATE = ["sm179_st_learn", "sm179_st_review", "sm179_st_relearn", "sm179_st_other"]
-MODES = {"session": SESSION, "state": STATE}
+NEARBY = ["sm244_near1h", "sm244_near1d", "sm244_next1h", "sm244_near1h_n", "sm244_near1d_n", "sm244_next1h_n"]
+MODES = {"session": SESSION, "state": STATE, "nearby": NEARBY}
 
 # (mean, std) of the raw transformed value over the update rows of the 944 training users of the screen
 # (sm179_prepare.py stats; design.md "Inputs"). The state columns are plain 0/1.
@@ -122,6 +132,36 @@ def state_values(state):
             "sm179_st_relearn": (s == 3).astype(np.int64), "sm179_st_other": (s >= 4).astype(np.int64)}
 
 
+def nearby_values(card_id, show_ms, duration_ms, rating):
+    """The nearby columns per review, in revlog order. Row k reads only rows j < k and the ids of cards seen before k."""
+    from bisect import bisect_left
+    show = np.asarray(show_ms, dtype=np.int64)
+    end = show + np.asarray(duration_ms, dtype=np.int64)
+    n = len(show)
+    who = np.full((n, 4), -1, dtype=np.int64)                   # last row of: closest below, closest above, next below, next above
+    ids, last = [], []                                          # cards seen so far, sorted by id, and their latest row
+    for k, card in enumerate(np.asarray(card_id).tolist()):
+        i, m = bisect_left(ids, card), len(ids)
+        own = i < m and ids[i] == card
+        up = i + own
+        who[k] = (last[i - 1] if i >= 1 else -1, last[up] if up < m else -1,
+                  last[i - 2] if i >= 2 else -1, last[up + 1] if up + 1 < m else -1)
+        if own:
+            last[i] = k
+        else:
+            ids.insert(i, card)
+            last.insert(i, k)
+    seen = who >= 0
+    age = np.where(seen, np.maximum(show[:, None] - end[who], 0), np.iinfo(np.int64).max)
+    passed = np.where(np.asarray(rating)[who] > 1, 1, -1)
+    hour, day = age < 3_600_000, (age >= 3_600_000) & (age < 86_400_000)
+    near, second = slice(0, 2), slice(2, 4)
+    cells = ((near, hour), (near, day), (second, hour))
+    out = {name: (passed[:, s] * m[:, s]).sum(1).astype(np.float64) for name, (s, m) in zip(NEARBY[:3], cells)}
+    out.update({name: m[:, s].sum(1).astype(np.float64) for name, (s, m) in zip(NEARBY[3:], cells)})
+    return out
+
+
 def add_columns(df, data_path, user_id):
     """The mode's columns on get_rwkv_data's frame (one row per revlog row, review_th = row + 1)."""
     if not COLUMNS:
@@ -139,6 +179,12 @@ def add_columns(df, data_path, user_id):
             if mean is None:
                 raise RuntimeError("SM179: session scale constants are not set")
             df[name] = (values[name] - mean) / std
+    elif MODE == "nearby":
+        show, duration = _time_frame(data_path, user_id)
+        if len(show) != len(df) or not (duration == df["duration"].to_numpy()).all():
+            raise ValueError(f"SM244: user {user_id}: frame and time export differ")
+        for name, value in nearby_values(df["card_id"].to_numpy(), show, duration, df["rating"].to_numpy()).items():
+            df[name] = value
     else:
         for name, value in state_values(df["state"].to_numpy()).items():
             df[name] = value
