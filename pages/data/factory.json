@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-23T21:42:30+01:00",
- "updated": "2026-12-23 21:42",
- "material": "d537d48fe0404852",
+ "generated_at": "2026-12-23T21:52:38+01:00",
+ "updated": "2026-12-23 21:52",
+ "material": "1075aa500790eb34",
  "summary": "running 003102",
  "graph": {
   "version": 1,
@@ -7548,6 +7548,7 @@
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
+   "missing-plan",
    "unlinked-gpu"
   ],
   "reviews": [],
@@ -17740,17 +17741,17 @@
  },
  "now": [
   {
-   "what": "Small without session inputs, 20% grade weight (SM242-MIX)",
-   "id": "003102-sm242",
+   "what": "Train Small without session inputs at 20% grade weight (SM242).",
+   "id": "SM242-MIX, ticket 003102",
    "kind": "gpu-train",
-   "decides": "",
+   "decides": "Does the confirmed grade weight also help a Small that could replace the one in the app? It must beat both that model and its own matched control by at least 0.05%.",
    "why": "",
    "job": "Small without session inputs, 20% grade weight (SM242-MIX)",
-   "linked": false,
-   "track": "small model",
+   "linked": true,
+   "track": "accuracy",
    "ticket": "003102-sm242",
    "started": "21:42",
-   "elapsed": "0:00",
+   "elapsed": "0:10",
    "progress": null,
    "eta": "~09:12"
   }
@@ -18090,6 +18091,50 @@
    "started": "03:21",
    "started_at": "2026-12-22T03:21:44+01:00",
    "ended_at": "2026-12-22T06:18:46+01:00"
+  },
+  {
+   "id": "SM242-MIX",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 690,
+   "what": "Train Small without session inputs at 20% grade weight (SM242).",
+   "when": "Started December 23 at 21:42 Brussels · about 11.4 GPU hours",
+   "decides": "Does the confirmed grade weight also help a Small that could replace the one in the app? It must beat both that model and its own matched control by at least 0.05%.",
+   "state": "running",
+   "started": "21:42",
+   "ticket": "003102-sm242",
+   "started_at": "2026-12-23T21:42:00+01:00",
+   "ends_at": "2026-12-24T09:12:00+01:00"
+  },
+  {
+   "id": "SM242-SCORE",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "minutes": 100,
+   "what": "Score Small without session inputs (SM242) at question time and at the previous answer.",
+   "when": "Starts by itself after training",
+   "decides": "Same 723 users as the earlier screens, with grade, calibration and idle due-count checks.",
+   "state": "planned"
+  },
+  {
+   "id": "SM243-MIX",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 305,
+   "what": "Train Tiny without session inputs at 20% grade weight (SM243).",
+   "when": "Starts by itself after Small is scored · about 5 GPU hours",
+   "decides": "The same question for Tiny, against its matched control and the Tiny in the app.",
+   "state": "planned"
+  },
+  {
+   "id": "SM243-SCORE",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "minutes": 60,
+   "what": "Score Tiny without session inputs (SM243).",
+   "when": "Starts by itself after training",
+   "decides": "Question time and previous answer on the same 723 users.",
+   "state": "planned"
   },
   {
    "id": "SM233-READ",
@@ -22279,6 +22324,22 @@
    "since": "12-17T20:37"
   },
   {
+   "id": "NEARBY",
+   "track": "accuracy",
+   "status": "next",
+   "item": "Results on cards created next to this one (NEARBY)",
+   "why": "The one signal of 20 that the model misses. A simple correction gains 0.027%, almost all from answers in the last hour. A trained input could find more.",
+   "since": "12-23T22:00"
+  },
+  {
+   "id": "STREAK",
+   "track": "accuracy",
+   "status": "done",
+   "item": "Good and bad streaks (STREAK)",
+   "why": "The model already tracks them. Its own recent errors improve held-out LogLoss by only 0.001%.",
+   "since": "12-23T21:46"
+  },
+  {
    "id": "SM233",
    "track": "accuracy",
    "status": "done",
@@ -23309,6 +23370,25 @@
   }
  ],
  "results": [
+  {
+   "id": "SIGNAL-SCAN",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-23",
+   "gpu_minutes": 0,
+   "name": "What does the model still miss? (STREAK, SIGNAL-SCAN, NEARBY)",
+   "eval": "30.5M saved predictions of Small without session inputs (SM238-NONE), 723 users, corrections judged on users they were not fitted on",
+   "takeaway": "Streaks, time of day, days off and answer speed add nothing. Recent results on cards created next to this one do.",
+   "detail": {
+    "verdict": "Streaks closed. The nearby-cards signal is worth one training test.",
+    "notes": [
+     "Streaks: the model's errors over its last 5 to 500 answers improve LogLoss by 0.0011% [0.0004, 0.0017].",
+     "Nearby cards: errors on the 20 cards created before and after improve it by 0.0265% [0.0201, 0.0338], 469 of 723 users better.",
+     "Almost all of that comes from the closest two cards on each side, answered within the last hour (0.0257%).",
+     "The other 18 signals gave no gain. These are simple corrections, so they show what is easy to add, not a limit on a trained model."
+    ]
+   }
+  },
   {
    "id": "SM233-READ",
    "track": "accuracy",
