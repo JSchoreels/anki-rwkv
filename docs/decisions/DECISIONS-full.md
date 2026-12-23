@@ -13,6 +13,19 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1223-03 - Confirm the 20% grade weight for Small (Agent)
+
+The [second seed (SM234-MIXB)](https://github.com/JSchoreels/anki-rwkv/tree/sm234-read/artifacts/small-model/sm234-read) passed every [rule committed before training](https://github.com/JSchoreels/anki-rwkv/blob/6270d0f9/artifacts/small-model/sm234-read/design-seed.md) on its own. It used 669 GPU minutes of training and 145 of scoring.
+
+- **Question time, vs the matched full-weight control (SM234-STOCK).** Instant LogLoss fell 0.1127% [0.1020, 0.1238] at the reference state and 0.1154% [0.1043, 0.1275] at the six-bit state on the standard 732 set (723 users), and 0.1134% [0.1042, 0.1233] on the decisive set (761 users). Against session-input Small (SM205) the falls were 0.1091%, 0.1134% and 0.1130%.
+- **Grades.** Four-grade loss rose 0.13% and grade given pass at most 0.41%, inside the 0.5% and 1% limits.
+- **Previous answer.** LogLoss fell 0.0899% [0.0790, 0.1010] against SM205. Bias and calibration error rose by about 0.0001, limit 0.001.
+- **Seeds.** The two seeds differ by at most 0.002%, within noise.
+
+The recipe costs nothing in size or speed. It replaces full grade weight for the next session-input Small and counts as this week's go for the stopping rule (D-1207-01). Both user sets are reused for model selection.
+
+Prior Small (SM113) is still better at the previous answer, by 0.1428% [0.0825, 0.2224]. The session-input family stays off in the app until due counts stop moving while idle (D-1217-12). That fix is the next item, on CPU. To undo, train the next Small at full grade weight. No export, activation or release.
+
 ### D-1223-02 - Train a second seed of Small at 20% grade weight (Agent)
 
 The first seed (SM234-MIX) passed both [follow-up checks](https://github.com/JSchoreels/anki-rwkv/tree/sm234-read/artifacts/small-model/sm234-read), 134 GPU minutes. On the decisive set (761 users) Instant LogLoss fell 0.1116% [0.1023, 0.1214] against the matched control, with four-grade loss +0.13% and grade given pass +0.40%. At the previous answer it fell 0.1046% [0.0925, 0.1174] against session-input Small (SM205), with bias and calibration error no worse.
