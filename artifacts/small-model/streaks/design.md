@@ -23,3 +23,8 @@ measures what is missing from one trained model.
 
 Only recent errors on cards created next to this one help: 0.0265% [0.0201, 0.0338] with a linear correction, 0.0257% from the
 last hour alone. These looks were exploratory, so a trained test needs its own rules.
+
+## Input design (nearby2.py, nearby2.txt)
+
+Using only cards already reviewed (closest two created on each side), plain pass or fail with neighbour counts gains 0.0343%
+[0.0277, 0.0413]. It needs no model prediction, so it can be a normal input column. Closest pair and last hour matter most.
