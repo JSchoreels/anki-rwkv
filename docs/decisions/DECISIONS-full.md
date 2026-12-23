@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1223-04 - Propose the separate queue model for Small (Agent)
+
+The [release-build test (DUE-RELEASE)](https://github.com/JSchoreels/anki-rwkv/tree/sm234-read/artifacts/native-scheduling/due-release) measured the fix favored in D-1217-12. Prior Small Instant (SM113) chooses and orders due cards at the last answer. The session-input pair (SM195, SM205) predicts the card on screen. The test used 2,000 invented cards and 13,044 reviews on the build 126 source, CPU only, within D-1217-06.
+
+- **Speed, against today's pair (SM118, SM113).** One answer plus a queue refresh took 136.9 ms versus 137.0 on one thread, and 18.5 versus 18.3 on all threads. The third state adds 0.18 to 0.19 ms per answer. The committed limits were 1.25 times and 5 ms.
+- **Recovery.** Restoring a state and undoing an answer reproduced every queue score bit for bit at four checkpoints.
+- **Price.** Saved state grows by 49%. A full history replay takes 1.49 times as long on one thread and 1.63 times on all threads.
+
+The speed rules pass. The larger state and longer replay are a real trade-off, and an app version goes beyond the synthetic scope, so both wait for Jonathan. Proposed next step: build it on a fork branch, off by default, and check the desktop reviewer and deck browser. Open: phones, real timers, sync, achieved retention, and the same design for Tiny and Big. No app change or release.
+
 ### D-1223-03 - Confirm the 20% grade weight for Small (Agent)
 
 The [second seed (SM234-MIXB)](https://github.com/JSchoreels/anki-rwkv/tree/sm234-read/artifacts/small-model/sm234-read) passed every [rule committed before training](https://github.com/JSchoreels/anki-rwkv/blob/6270d0f9/artifacts/small-model/sm234-read/design-seed.md) on its own. It used 669 GPU minutes of training and 145 of scoring.

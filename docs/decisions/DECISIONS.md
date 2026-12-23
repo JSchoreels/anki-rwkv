@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-23
 
+- **Agent** - [Propose the separate queue model for Small (D-1223-04)](DECISIONS-full.md#d-1223-04---propose-the-separate-queue-model-for-small-agent). It adds 0.2 ms per answer in a release build. Saved state and full replay grow by about half, so the app version waits for Jonathan.
+
 - **Agent** - [Confirm the 20% grade weight for Small (D-1223-03)](DECISIONS-full.md#d-1223-03---confirm-the-20-grade-weight-for-small-agent). A second seed repeats the 0.11% gain on both user sets. It becomes the recipe for the next session-input Small and counts for the stopping rule. Next is the fix for moving due counts.
 
 - **Agent** - [Train a second seed of Small at 20% grade weight (D-1223-02)](DECISIONS-full.md#d-1223-02---train-a-second-seed-of-small-at-20-grade-weight-agent). The 0.11% gain holds on 761 users and at the previous answer. About 11.3 GPU hours. Prior Small still has to set the due queue.
