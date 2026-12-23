@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-23T16:35:30+01:00",
- "updated": "2026-12-23 16:35",
- "material": "152b00db6a99af9f",
+ "generated_at": "2026-12-23T16:40:37+01:00",
+ "updated": "2026-12-23 16:40",
+ "material": "99ff117e994682c0",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -7548,6 +7548,7 @@
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
+   "missing-plan",
    "unlinked-gpu"
   ],
   "reviews": [],
@@ -18076,6 +18077,16 @@
    "ended_at": "2026-12-22T06:18:46+01:00"
   },
   {
+   "id": "SM233-READ",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "minutes": 28,
+   "what": "Score Tiny with 20% grade weight kept in its last pass (SM233).",
+   "when": "Started December 23 at 16:35 Brussels · about 28 GPU minutes, cap 45",
+   "decides": "Does it predict grades at least 0.05% better than the saved model without that weight, with no loss in Instant recall?",
+   "state": "planned"
+  },
+  {
    "id": "SM234-READ",
    "track": "accuracy",
    "kind": "gpu-eval",
@@ -22254,9 +22265,9 @@
   {
    "id": "SM233",
    "track": "accuracy",
-   "status": "parked",
+   "status": "next",
    "item": "Tiny grade retention (SM233)",
-   "why": "Training completed. The historical binary export cannot verify individual grades. Scoring remains on hold.",
+   "why": "Scoring started December 23. Its training matches the saved control in everything except the grade weight.",
    "since": "12-17T18:53"
   },
   {
