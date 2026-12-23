@@ -13,6 +13,12 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1223-05 - Score Tiny with grade weight kept in its last pass (Agent)
+
+This arm (SM233-EXTRA) finished training on 17 December and was the last trained arm without a score. D-1217-10 held it for lack of proof that both arms saw the same labels. Its saved result and the control's (SM226, extra pass) agree on starting weights, code, wrapper, seed, 5,500 visits, 2,750 updates, 222,996,818 reviews and 186,745,172 labels. The recorded settings differ only in the grade weight, 0.2 against 0. That lifts the hold, as in D-1222-15.
+
+Scoring uses the reused 732 set at two state formats, about 28 GPU minutes, cap 45, under [rules committed first](https://github.com/JSchoreels/anki-rwkv/blob/4bed156f/artifacts/small-model/sm234-read/design-extra.md). A pass sets the recipe for the next Tiny extra pass. It earns no stopping-rule credit, export or release. To undo, stop the scorer.
+
 ### D-1223-04 - Propose the separate queue model for Small (Agent)
 
 The [release-build test (DUE-RELEASE)](https://github.com/JSchoreels/anki-rwkv/tree/sm234-read/artifacts/native-scheduling/due-release) measured the fix favored in D-1217-12. Prior Small Instant (SM113) chooses and orders due cards at the last answer. The session-input pair (SM195, SM205) predicts the card on screen. The test used 2,000 invented cards and 13,044 reviews on the build 126 source, CPU only, within D-1217-06.
