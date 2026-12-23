@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-23T16:16:12+01:00",
- "updated": "2026-12-23 16:16",
- "material": "41068fb2a914e6a4",
+ "generated_at": "2026-12-23T16:21:09+01:00",
+ "updated": "2026-12-23 16:21",
+ "material": "a7fb09d46c09008d",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -18101,15 +18101,11 @@
    "track": "accuracy",
    "kind": "gpu-train",
    "minutes": 680,
-   "what": "Train Small at 20% grade weight again with another seed (SM234-MIXB).",
-   "when": "Started December 23 at 02:41 Brussels · about 11.3 GPU hours, then scoring",
-   "decides": "Does the gain repeat? It must reach at least 0.05% alone on both user sets, stay inside the grade limits and be no worse at the previous answer.",
    "state": "done",
-   "ended": "13:50",
-   "exit": 0,
-   "started": "02:41",
-   "started_at": "2026-12-23T02:41:27+01:00",
-   "ended_at": "2026-12-23T13:50:34+01:00"
+   "ended_at": "2026-12-23T16:15:46+01:00",
+   "what": "Train Small at 20% grade weight again with another seed (SM234-MIXB).",
+   "when": "Finished December 23 at 16:15 Brussels · 669 GPU minutes of training, 145 of scoring",
+   "decides": "Does the gain repeat? It must reach at least 0.05% alone on both user sets, stay inside the grade limits and be no worse at the previous answer."
   },
   {
    "id": "SM239-SCORE",
@@ -22257,9 +22253,9 @@
   {
    "id": "SM234",
    "track": "accuracy",
-   "status": "parked",
+   "status": "done",
    "item": "Small live grade weighting (SM234)",
-   "why": "All three arms passed training checks. Before scoring, verify individual training masks and grades, fix the scoring precision and establish the calibration limit.",
+   "why": "Small at 20% grade weight is 0.11% better at question time on two seeds and two user sets. It stays off in the app until due counts stop moving while idle.",
    "since": "12-17T18:53"
   },
   {
@@ -23277,6 +23273,29 @@
   }
  ],
  "results": [
+  {
+   "id": "SM234-MIXB",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "date": "12-23",
+   "started_at": "2026-12-23T02:41:00+01:00",
+   "ended_at": "2026-12-23T16:15:46+01:00",
+   "gpu_minutes": 814,
+   "name": "Small at 20% grade weight, second seed (SM234-MIXB)",
+   "eval": "723 users of the standard set, 761 users of the decisive set, and the previous answer on 723 users",
+   "takeaway": "The gain repeats: Instant LogLoss is 0.11% lower at question time on both user sets, with the same small grade cost.",
+   "detail": {
+    "verdict": "Confirmed on two seeds. This becomes the recipe for the next session-input Small. No change to any released model.",
+    "notes": [
+     "Second seed alone vs the matched 100% control: standard set -0.1127% [-0.1238, -0.1020] at the reference state and -0.1154% [-0.1275, -0.1043] at the six-bit state. Decisive set -0.1134% [-0.1233, -0.1042], 611 of 761 users better.",
+     "Costs: four-grade loss +0.13% (limit 0.5%), grade given pass +0.39% to +0.41% (limit 1%).",
+     "The two seeds differ by at most 0.002%, which is within noise.",
+     "Previous answer vs session-input Small (SM205): -0.0899% [-0.1010, -0.0790]. Bias and calibration error rise by 0.0001 (limit 0.001).",
+     "Previous answer vs prior Small (SM113): +0.1428% [+0.0825, +0.2224]. Prior Small should still set the due queue.",
+     "Training ran at 28,871 and 28,924 reviews/s over two passes."
+    ]
+   }
+  },
   {
    "id": "SM234-CONFIRM",
    "track": "accuracy",
