@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-23T17:04:00+01:00",
- "updated": "2026-12-23 17:04",
- "material": "73caee6c219cfd58",
- "summary": "idle",
+ "generated_at": "2026-12-23T21:42:30+01:00",
+ "updated": "2026-12-23 21:42",
+ "material": "d537d48fe0404852",
+ "summary": "running 003102",
  "graph": {
   "version": 1,
   "paused": true,
@@ -7547,7 +7547,8 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED"
+   "failed:W01-OBSERVED",
+   "unlinked-gpu"
   ],
   "reviews": [],
   "milestones": [
@@ -17737,7 +17738,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Small without session inputs, 20% grade weight (SM242-MIX)",
+   "id": "003102-sm242",
+   "kind": "gpu-train",
+   "decides": "",
+   "why": "",
+   "job": "Small without session inputs, 20% grade weight (SM242-MIX)",
+   "linked": false,
+   "track": "small model",
+   "ticket": "003102-sm242",
+   "started": "21:42",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~09:12"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
