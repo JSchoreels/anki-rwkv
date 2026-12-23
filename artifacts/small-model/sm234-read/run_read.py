@@ -58,7 +58,7 @@ def score(tag, label, users, rows, minutes, cap, dump=True):
         cmd += ["--dump", str(DUMP)]
     child = "import os,subprocess,sys,time;open(os.environ['T0'],'w').write(str(time.time()));sys.exit(subprocess.call(sys.argv[1:]))"
     q = [PY, str(ROOT / "scripts/r01_queue.py"), "run", "--owner", "sm234-read", "--purpose",
-         f"Grade-weight read-out (SM234/SM235): scoring {tag} at {label} on the 732 set", "--claim", "gpu",
+         f"Grade-weight read-out (SM233/SM234/SM235): scoring {tag} at {label} on the 732 set", "--claim", "gpu",
          "--expected-minutes", str(minutes), "--launched-by", "detached run_read.py", "--", PY, "-c", child] + cmd
     (G / ".t0").unlink(missing_ok=True)
     with open(G / "score.out", "a", encoding="utf-8") as f:
