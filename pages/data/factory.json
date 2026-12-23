@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-23T02:41:56+01:00",
- "updated": "2026-12-23 02:41",
- "material": "c9d1a08fb89bb462",
+ "generated_at": "2026-12-23T02:47:02+01:00",
+ "updated": "2026-12-23 02:47",
+ "material": "2dee1e8145d501cc",
  "summary": "running 003091",
  "graph": {
   "version": 1,
@@ -17740,17 +17740,17 @@
  },
  "now": [
   {
-   "what": "Small with 20% grade weight, second seed (SM234-MIXB)",
-   "id": "003091-sm234",
+   "what": "Train Small at 20% grade weight again with another seed (SM234-MIXB).",
+   "id": "SM234-MIXB, ticket 003091",
    "kind": "gpu-train",
-   "decides": "",
+   "decides": "Does the gain repeat? It must reach at least 0.05% alone on both user sets, stay inside the grade limits and be no worse at the previous answer.",
    "why": "",
    "job": "Small with 20% grade weight, second seed (SM234-MIXB)",
-   "linked": false,
-   "track": "small model",
+   "linked": true,
+   "track": "accuracy",
    "ticket": "003091-sm234",
    "started": "02:41",
-   "elapsed": "0:00",
+   "elapsed": "0:05",
    "progress": null,
    "eta": "~14:01"
   }
@@ -18107,10 +18107,25 @@
    "track": "accuracy",
    "kind": "gpu-eval",
    "minutes": 130,
+   "state": "done",
+   "ended_at": "2026-12-23T02:40:52+01:00",
    "what": "Check Small at 20% grade weight (SM234) on the larger user set, then at the previous answer.",
-   "when": "Started December 23 at 00:26 Brussels · about 130 GPU minutes",
-   "decides": "Does the 0.11% question-time gain hold on 761 users without making the prediction that sets the due queue worse?",
-   "state": "planned"
+   "when": "Finished December 23 at 02:40 Brussels · 134 GPU minutes",
+   "decides": "Does the 0.11% question-time gain hold on 761 users without making the prediction that sets the due queue worse?"
+  },
+  {
+   "id": "SM234-MIXB",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 680,
+   "what": "Train Small at 20% grade weight again with another seed (SM234-MIXB).",
+   "when": "Started December 23 at 02:41 Brussels · about 11.3 GPU hours, then scoring",
+   "decides": "Does the gain repeat? It must reach at least 0.05% alone on both user sets, stay inside the grade limits and be no worse at the previous answer.",
+   "state": "running",
+   "started": "02:41",
+   "ticket": "003091-sm234",
+   "started_at": "2026-12-23T02:41:27+01:00",
+   "ends_at": "2026-12-23T14:01:27+01:00"
   },
   {
    "id": "SM239-SCORE",
@@ -23278,6 +23293,27 @@
   }
  ],
  "results": [
+  {
+   "id": "SM234-CONFIRM",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "date": "12-23",
+   "started_at": "2026-12-23T00:26:56+01:00",
+   "ended_at": "2026-12-23T02:40:52+01:00",
+   "gpu_minutes": 134,
+   "name": "Small at 20% grade weight, wider checks (SM234)",
+   "eval": "761 users of the decisive set, and 723 users at the previous answer",
+   "takeaway": "The 0.11% gain holds on the larger user set and at the previous answer. The older Small still predicts better at the previous answer.",
+   "detail": {
+    "verdict": "First seed passes every check. A second seed is training. No change to any released model.",
+    "notes": [
+     "Decisive set, question time, vs the matched 100% control: -0.1116% [-0.1214, -0.1023], 620 of 761 users better. Four-grade loss +0.13%, grade given pass +0.40%.",
+     "Previous answer vs session-input Small (SM205): -0.1046% [-0.1174, -0.0925]. Bias 0.0060 vs 0.0062, calibration error 0.0060 vs 0.0063.",
+     "Previous answer vs prior Small (SM113): +0.1280% [+0.0703, +0.2049]. Prior Small should still set the due queue.",
+     "Due counts at 82% still move during two idle minutes for 526 of 723 users (530 with SM205)."
+    ]
+   }
+  },
   {
    "id": "SM234-READ",
    "track": "accuracy",
