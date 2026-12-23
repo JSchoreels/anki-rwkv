@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-23T16:58:53+01:00",
- "updated": "2026-12-23 16:58",
- "material": "40e3f4d3a4fbe0c1",
+ "generated_at": "2026-12-23T17:04:00+01:00",
+ "updated": "2026-12-23 17:04",
+ "material": "73caee6c219cfd58",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -7547,8 +7547,7 @@
   "ready": [],
   "alerts": [
    "failed:W01-ELIGIBLE",
-   "failed:W01-OBSERVED",
-   "missing-plan"
+   "failed:W01-OBSERVED"
   ],
   "reviews": [],
   "milestones": [
@@ -18081,9 +18080,10 @@
    "kind": "gpu-eval",
    "minutes": 28,
    "what": "Score Tiny with 20% grade weight kept in its last pass (SM233).",
-   "when": "Started December 23 at 16:35 Brussels · about 28 GPU minutes, cap 45",
+   "when": "Finished December 23 at 16:58 Brussels · 23.4 GPU minutes",
    "decides": "Does it predict grades at least 0.05% better than the saved model without that weight, with no loss in Instant recall?",
-   "state": "planned"
+   "state": "done",
+   "ended_at": "2026-12-23T16:58:27+01:00"
   },
   {
    "id": "SM234-READ",
@@ -22264,9 +22264,9 @@
   {
    "id": "SM233",
    "track": "accuracy",
-   "status": "next",
+   "status": "done",
    "item": "Tiny grade retention (SM233)",
-   "why": "Scoring started December 23. Its training matches the saved control in everything except the grade weight.",
+   "why": "Keeping 20% grade weight in the last pass predicts grades 0.28% better, but Instant recall is 0.002% to 0.004% worse. The rule allowed no loss, so it is closed.",
    "since": "12-17T18:53"
   },
   {
@@ -23292,6 +23292,27 @@
   }
  ],
  "results": [
+  {
+   "id": "SM233-READ",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "date": "12-23",
+   "started_at": "2026-12-23T16:35:03+01:00",
+   "ended_at": "2026-12-23T16:58:27+01:00",
+   "gpu_minutes": 23.4,
+   "name": "Tiny with grade weight kept in its last pass (SM233)",
+   "eval": "732 set, 723 users, reused for model selection",
+   "takeaway": "Grade prediction improves by 0.28%, but Instant recall gets 0.002% to 0.004% worse. It misses the rule of no recall loss.",
+   "detail": {
+    "verdict": "Closed. The last pass keeps training on recall alone.",
+    "notes": [
+     "Against the saved model without grade weight in the last pass (SM226), reference state: Instant LogLoss +0.0040% [+0.0011, +0.0069], grade given pass -0.2813% [-0.3081, -0.2574], four-grade loss -0.13%.",
+     "Tiny's eight-bit state: Instant LogLoss +0.0021% [-0.0010, +0.0053], grade given pass -0.2776% [-0.3041, -0.2541].",
+     "Both versions stay about 0.11% to 0.12% better at recall than full grade weight throughout.",
+     "The recall cost is far below the usual 0.05% bar. Choosing grade quality over it would be a product decision."
+    ]
+   }
+  },
   {
    "id": "SM234-MIXB",
    "track": "accuracy",
