@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-23T16:21:09+01:00",
- "updated": "2026-12-23 16:21",
- "material": "a7fb09d46c09008d",
+ "generated_at": "2026-12-23T16:29:18+01:00",
+ "updated": "2026-12-23 16:29",
+ "material": "e2b31ee44ca56de1",
  "summary": "idle",
  "graph": {
   "version": 1,
@@ -22219,6 +22219,14 @@
    "since": "12-17T20:37"
   },
   {
+   "id": "DUE-RELEASE",
+   "track": "scheduling",
+   "status": "done",
+   "item": "Cost of a separate queue model for Small (DUE-RELEASE)",
+   "why": "In a release build the fix adds 0.2 ms per answer and leaves the queue refresh time unchanged. It needs 49% more saved state. Building it in the app needs Jonathan's decision.",
+   "since": "12-23T17:00"
+  },
+  {
    "id": "DUE-SMALL",
    "track": "scheduling",
    "status": "done",
@@ -27128,6 +27136,27 @@
     }
    },
    "ended_at": "2026-12-17T20:49:34+01:00"
+  },
+  {
+   "id": "DUE-RELEASE",
+   "track": "scheduling",
+   "kind": "cpu",
+   "date": "12-23",
+   "gpu_minutes": 0,
+   "name": "Cost of a separate queue model for Small (DUE-RELEASE)",
+   "eval": "2,000 invented cards · 13,044 past reviews · 40 answers · release build · one thread and all threads",
+   "takeaway": "Letting prior Small set the due queue costs 0.2 ms more per answer. The saved state grows by 49%.",
+   "detail": {
+    "verdict": "Passes the speed rules. An app version needs approval, because state size and full replay grow by about half.",
+    "notes": [
+     "Setups: today's pair (SM118 and SM113), and the fix (SM195 and SM205 with SM113 as the queue model).",
+     "One answer plus a refresh of about 2,000 cards: 137.0 ms today and 136.9 ms with the fix on one thread, 18.3 and 18.5 ms on all threads.",
+     "Replaying the whole history takes 1.49 times as long on one thread and 1.63 times on all threads. State goes from 5.75 to 8.59 MB for 2,000 cards.",
+     "Restoring a saved state and undoing an answer reproduced every queue score bit for bit at 4 checkpoints.",
+     "With the session-input pair alone, idle time changed the due count in most checks (for example 43 to 223 cards after 5 seconds). Today's pair kept its count, though its order still moved in half of the checks or more after one minute.",
+     "Invented reviews only. No desktop, phone, real timer or achieved retention was tested."
+    ]
+   }
   },
   {
    "id": "DUE-SMALL",
