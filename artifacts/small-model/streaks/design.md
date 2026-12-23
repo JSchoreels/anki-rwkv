@@ -18,3 +18,8 @@ may announce a big shift in performance. CPU only, saved predictions, no trainin
 [0.0004, 0.0017], against a 0.05% bar. The tree check is 0.0083% worse. After the sharpest drops (29,201 answers) recall
 is 1.5% below the prediction, but these are 0.1% of answers. Limits: windows count answers, not hours or days, and this
 measures what is missing from one trained model.
+
+## Follow-up: 20 other signals (scan.py, scan.txt) and nearby cards (nearby.py, nearby.txt)
+
+Only recent errors on cards created next to this one help: 0.0265% [0.0201, 0.0338] with a linear correction, 0.0257% from the
+last hour alone. These looks were exploratory, so a trained test needs its own rules.
