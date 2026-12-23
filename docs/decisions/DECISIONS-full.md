@@ -13,6 +13,26 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1223-09 - Plan the next 72 hours (Agent)
+
+Jonathan asked for accuracy work for the next 72 hours, and suggested that sudden good or bad stretches announce a shift in performance.
+
+**Streaks, closed.** On 30.5M saved question-time predictions of Small without session inputs (SM238-NONE, 723 users), the model's own errors over its last 5, 20, 100 and 500 answers improve LogLoss by 0.0011% [0.0004, 0.0017] on held-out users. The model already tracks them.
+
+**Nearby cards, open.** Of 20 other signals only one helped: recent errors on cards created next to this one. A linear correction gains 0.0265% [0.0201, 0.0338], nearly all from the last hour. It changes only after an answer, so it does not move due counts while idle. [Rules and code](https://github.com/JSchoreels/anki-rwkv/tree/sm234-read/artifacts/small-model/streaks).
+
+**Order.** Small (SM242), then Tiny (SM243), both chained. Next a second seed for whichever passes, a trained nearby-cards input on Small, and Big at 20% grade weight. The last two still need code and CPU parity checks. Each keeps its own rules and cap. Reorder on results. No export or release.
+
+### D-1223-08 - Test the 20% grade weight without session inputs (Agent)
+
+SM238-NONE is already a matched Small without session inputs. Against the Small in the app (SM113), at the six-bit state on 723 reused users, it is -0.0459% [-0.0578, -0.0347] at question time and -0.0057% [-0.0141, +0.0024] at the previous answer. The confirmed grade weight (D-1223-03) has not been tried on it.
+
+[SM242](https://github.com/JSchoreels/anki-rwkv/blob/67e9f2f9/artifacts/small-model/sm242/design.md) changes only the grade weight, about 690 GPU minutes, cap 840. [SM243](https://github.com/JSchoreels/anki-rwkv/blob/c5652b95/artifacts/small-model/sm243/design.md) does the same for Tiny against SM239-NONE, about 300, cap 380. Rules were committed before training. The control has more bias than SM113 at the previous answer (0.0022 against 0.0010), to review before any export. To undo, stop the runs at a snapshot.
+
+### D-1223-07 - Set session inputs aside (You)
+
+Jonathan: "I would put aside session input for now". This drops the separate queue model proposed in D-1223-04 and the planned session-input tests on Big and Tiny. The confirmed session-input Small recipe (SM234) stays on record. The app keeps today's models. Reverse if Jonathan reopens session inputs.
+
 ### D-1223-06 - Close Tiny with grade weight kept in its last pass (Agent)
 
 SM233-EXTRA used 23.4 GPU minutes on the reused 732 set (723 users), against the saved SM226 extra pass at zero grade weight.

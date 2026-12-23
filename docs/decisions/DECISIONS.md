@@ -5,6 +5,12 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-23
 
+- **Agent** - [Plan the next 72 hours (D-1223-09)](DECISIONS-full.md#d-1223-09---plan-the-next-72-hours-agent). Grade weight on models without session inputs, then a test of nearby cards. Good and bad streaks are closed.
+
+- **Agent** - [Test the 20% grade weight without session inputs (D-1223-08)](DECISIONS-full.md#d-1223-08---test-the-20-grade-weight-without-session-inputs-agent). Small (SM242) is training, Tiny (SM243) follows by itself.
+
+- **You** - [Set session inputs aside (D-1223-07)](DECISIONS-full.md#d-1223-07---set-session-inputs-aside-you). The due-count fix that needed two models is dropped for now.
+
 - **Agent** - [Close Tiny with grade weight kept in its last pass (D-1223-06)](DECISIONS-full.md#d-1223-06---close-tiny-with-grade-weight-kept-in-its-last-pass-agent). Grades improve by 0.28%, but recall is 0.002% to 0.004% worse and the rule allowed no loss.
 
 - **Agent** - [Score Tiny with grade weight kept in its last pass (D-1223-05)](DECISIONS-full.md#d-1223-05---score-tiny-with-grade-weight-kept-in-its-last-pass-agent). It was trained on December 17 and never scored. About 28 GPU minutes, cap 45.
