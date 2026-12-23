@@ -1,0 +1,22 @@
+== one thread(s): 13044 reviews, 2000 cards
+ setup            answer ms  queue ms  replay s  reviews/s  save ms  load ms  bytes
+ today               0.323    136.67      1.17      11186     3.93    11.15 5752521
+ new pair            0.299    136.21      1.16      11212     4.01    10.77 5753657
+ SM113 alone         0.177    136.31      0.57      22880     1.39     5.46 2838173
+ one card on screen 0.092 ms | answer + refresh: today 136.99 ms, fix 136.88 ms, ratio 0.999 | added per answer 0.177 ms
+ replay fix/today 1.487 | state fix/today 1.494
+ idle today        5 s: due [(1714, 1714), (2, 2), (163, 163), (479, 479)] same set 4/4 same order 3/4 same first 4/4
+ idle today       60 s: due [(1714, 1714), (2, 2), (163, 163), (479, 479)] same set 4/4 same order 2/4 same first 4/4
+ idle today      600 s: due [(1714, 1714), (2, 2), (163, 163), (479, 479)] same set 4/4 same order 1/4 same first 4/4
+ idle new pair     5 s: due [(1685, 1685), (1, 2), (3, 18), (43, 223)] same set 1/4 same order 0/4 same first 2/4
+ idle new pair    60 s: due [(1685, 1685), (1, 23), (3, 73), (43, 556)] same set 1/4 same order 0/4 same first 2/4
+ idle new pair   600 s: due [(1685, 1684), (1, 97), (3, 82), (43, 448)] same set 0/4 same order 0/4 same first 2/4
+ due per setup, first and last answer [1714, 1685, 1714] [16, 1, 16]
+== default thread(s): 13044 reviews, 2000 cards
+ setup            answer ms  queue ms  replay s  reviews/s  save ms  load ms  bytes
+ today               0.250     18.01      0.21      61194     3.93    11.49 5752521
+ new pair            0.240     18.00      0.21      61270     4.06    10.79 5753657
+ SM113 alone         0.190     17.99      0.13      97435     1.62     5.19 2838173
+ one card on screen 0.088 ms | answer + refresh: today 18.26 ms, fix 18.50 ms, ratio 1.014 | added per answer 0.190 ms
+ replay fix/today 1.627 | state fix/today 1.494
+ due per setup, first and last answer [1714, 1685, 1714] [16, 1, 16]
