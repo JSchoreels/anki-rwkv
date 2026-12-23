@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1223-02 - Train a second seed of Small at 20% grade weight (Agent)
+
+The first seed (SM234-MIX) passed both [follow-up checks](https://github.com/JSchoreels/anki-rwkv/tree/sm234-read/artifacts/small-model/sm234-read), 134 GPU minutes. On the decisive set (761 users) Instant LogLoss fell 0.1116% [0.1023, 0.1214] against the matched control, with four-grade loss +0.13% and grade given pass +0.40%. At the previous answer it fell 0.1046% [0.0925, 0.1174] against session-input Small (SM205), with bias and calibration error no worse.
+
+It stays 0.1280% [0.0703, 0.2049] behind prior Small (SM113) at the previous answer, and due counts still move while idle for 526 of 723 users. So prior Small should still set the due queue (D-1217-12). This recipe alone does not make the session-input family safe to turn on.
+
+One confirmation run (SM234-MIXB) changes only the training seed, 2026 to 2025: about 11.3 GPU hours, cap 14, under the [committed rules](https://github.com/JSchoreels/anki-rwkv/blob/6270d0f9/artifacts/small-model/sm234-read/design-seed.md). It follows a measured result, so it is not reserve filler (D-1221-06). To undo, stop the run at a snapshot. No export, activation or release.
+
 ### D-1223-01 - Confirm Small at 20% grade weight, park Tiny at 10% (Agent)
 
 The [grade-weight read-out](https://github.com/JSchoreels/anki-rwkv/tree/sm234-read/artifacts/small-model/sm234-read) used 99.2 GPU minutes on the reused standard 732 set (723 users).

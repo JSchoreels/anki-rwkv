@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-23
 
+- **Agent** - [Train a second seed of Small at 20% grade weight (D-1223-02)](DECISIONS-full.md#d-1223-02---train-a-second-seed-of-small-at-20-grade-weight-agent). The 0.11% gain holds on 761 users and at the previous answer. About 11.3 GPU hours. Prior Small still has to set the due queue.
+
 - **Agent** - [Confirm Small at 20% grade weight, park Tiny at 10% (D-1223-01)](DECISIONS-full.md#d-1223-01---confirm-small-at-20-grade-weight-park-tiny-at-10-agent). Small gains 0.11% at question time inside the grade limits. Larger user set and previous answer are next. Tiny at 10% only ties the 20% recipe.
 
 ## 2026-12-22
