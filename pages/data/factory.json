@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-23T02:47:02+01:00",
- "updated": "2026-12-23 02:47",
- "material": "2dee1e8145d501cc",
- "summary": "running 003091",
+ "generated_at": "2026-12-23T13:51:00+01:00",
+ "updated": "2026-12-23 13:51",
+ "material": "6a7cdf7a2d22fedf",
+ "summary": "idle, finished 003091",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16944,7 +16944,7 @@
     "start": "2026-11-26",
     "end": "2026-12-23",
     "seconds": {
-     "accuracy": 1585471,
+     "accuracy": 1625618,
      "size": 98107,
      "speed": 12316,
      "delivery": 73787,
@@ -16956,7 +16956,7 @@
     "start": "2026-12-21",
     "end": "2026-12-23",
     "seconds": {
-     "accuracy": 141139,
+     "accuracy": 181286,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16980,7 +16980,7 @@
     "start": "2026-12-01",
     "end": "2026-12-23",
     "seconds": {
-     "accuracy": 1233241,
+     "accuracy": 1273388,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17738,23 +17738,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Train Small at 20% grade weight again with another seed (SM234-MIXB).",
-   "id": "SM234-MIXB, ticket 003091",
-   "kind": "gpu-train",
-   "decides": "Does the gain repeat? It must reach at least 0.05% alone on both user sets, stay inside the grade limits and be no worse at the previous answer.",
-   "why": "",
-   "job": "Small with 20% grade weight, second seed (SM234-MIXB)",
-   "linked": true,
-   "track": "accuracy",
-   "ticket": "003091-sm234",
-   "started": "02:41",
-   "elapsed": "0:05",
-   "progress": null,
-   "eta": "~14:01"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -17925,6 +17909,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003091-sm234",
+   "id": "SM234-MIXB",
+   "what": "Small with 20% grade weight, second seed (SM234-MIXB)",
+   "outcome": "",
+   "ended": "13:50",
+   "date": "12-23",
+   "exit": 0,
+   "ran": "11:09:07"
+  },
+  {
    "ticket": "003068-sm239score",
    "id": "SM239-SCORE",
    "what": "Score Tiny history against control (SM239-SCORE)",
@@ -17973,16 +17967,6 @@
    "date": "12-22",
    "exit": 0,
    "ran": "4:58:04"
-  },
-  {
-   "ticket": "003027-sm239",
-   "id": "SM239-NONE",
-   "what": "Tiny without session inputs (SM239-NONE)",
-   "outcome": "Both control passes matched the training plan. Accuracy remains unmeasured.",
-   "ended": "22:23",
-   "date": "12-21",
-   "exit": 0,
-   "ran": "4:59:02"
   }
  ],
  "plan": [
@@ -18121,11 +18105,12 @@
    "what": "Train Small at 20% grade weight again with another seed (SM234-MIXB).",
    "when": "Started December 23 at 02:41 Brussels · about 11.3 GPU hours, then scoring",
    "decides": "Does the gain repeat? It must reach at least 0.05% alone on both user sets, stay inside the grade limits and be no worse at the previous answer.",
-   "state": "running",
+   "state": "done",
+   "ended": "13:50",
+   "exit": 0,
    "started": "02:41",
-   "ticket": "003091-sm234",
    "started_at": "2026-12-23T02:41:27+01:00",
-   "ends_at": "2026-12-23T14:01:27+01:00"
+   "ended_at": "2026-12-23T13:50:34+01:00"
   },
   {
    "id": "SM239-SCORE",
