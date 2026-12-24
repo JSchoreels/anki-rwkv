@@ -1,12 +1,13 @@
 """Read-out for SM242 (small) and SM243 (tiny): the arm against its control and, for Small, the app's model (SM113).
-Usage: report_one.py small|small-b|tiny [arm folder tag]. Pooled = equal weight per answer; 95% paired user bootstrap."""
+Usage: report_one.py small|small-b|tiny|nearby [arm folder tag]. Pooled = equal weight per answer; 95% paired user bootstrap."""
 import json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 H = Path(__file__).resolve().parent; D = Path("C:/Users/jonat/workspace/anki-rwkv/artifacts/factory-page/codex/approved")
-size = sys.argv[1]; second = size == "small-b"; size = size.replace("-b", "")
+size = sys.argv[1]; second = size == "small-b"; near = size == "nearby"; size = "small" if near else size.replace("-b", "")
 ctl, arm = {"small": ((D / "SM238-SCORE", "SM238-NONE"), (H / "sm242/score", "SM242-MIX")), "tiny": ((D / "SM239-SCORE", "SM239-NONE"), (H / "sm243/score", "SM243-MIX"))}[size]
+if near: ctl, arm = arm, (H / "sm244/score", "SM244-NEARBY")            # SM244: control = SM242-MIX
 if second: arm = (H / "sm242/score-b", "SM242-MIXB")
 if len(sys.argv) > 2: arm = (Path(sys.argv[2]), sys.argv[3])          # self-test on another scored model
 P = Path("C:/Users/jonat/.codex/worktrees/sm231/anki-rwkv/artifacts/small-model/sm231/gpu")
@@ -69,5 +70,7 @@ gates = {"question vs control": q["vs_control"][0] <= -.05 and q["vs_control"][2
          "calibration": all(b(c, k) <= 5e-4 for c in ("question", "previous") for k in ("bias", "ece")), "idle counts": idle["arm"][0] <= 1.1 * idle["ctl"][0]}
 if size == "small": gates.update({"question vs app": q["vs_app"][0] <= -.05 and q["vs_app"][2] < 0, "previous vs app": p["vs_app"][0] <= 0 and p["vs_app"][2] <= .02})
 else: gates["previous vs control"] = p["vs_control"][0] <= -.05 and p["vs_control"][2] < 0
+if near:                                                                 # sm244/design.md: the previous answer is judged against the control
+    del gates["question vs app"], gates["previous vs app"]; gates["previous vs control"] = p["vs_control"][0] <= 0 and p["vs_control"][2] <= .02
 res["gates"] = {k: bool(v) for k, v in gates.items()}; print("gates", res["gates"], "PASS" if all(gates.values()) else "FAIL")
 if len(sys.argv) == 2: (arm[0] / "readout.json").write_text(json.dumps(res, indent=1))
