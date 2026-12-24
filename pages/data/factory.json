@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-24T17:03:35+01:00",
- "updated": "2026-12-24 17:03",
- "material": "8df34f6042858534",
- "summary": "running 003109, finished 003108",
+ "generated_at": "2026-12-24T17:16:44+01:00",
+ "updated": "2026-12-24 17:16",
+ "material": "7253e8995e951a1b",
+ "summary": "running 003110, finished 003109",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,7 +16945,7 @@
     "start": "2026-11-27",
     "end": "2026-12-24",
     "seconds": {
-     "accuracy": 1627558,
+     "accuracy": 1628344,
      "size": 98107,
      "speed": 12316,
      "delivery": 73787,
@@ -16957,7 +16957,7 @@
     "start": "2026-12-21",
     "end": "2026-12-24",
     "seconds": {
-     "accuracy": 261022,
+     "accuracy": 261808,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16981,7 @@
     "start": "2026-12-01",
     "end": "2026-12-24",
     "seconds": {
-     "accuracy": 1353124,
+     "accuracy": 1353910,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17741,19 +17741,19 @@
  },
  "now": [
   {
-   "what": "Test the new Tiny (SM243) blended with the two-head model, as the app does (SM243-PAIR).",
-   "id": "SM243-PAIR, ticket 003109",
+   "what": "Score Small without session inputs (SM242) and its control on the larger user set.",
+   "id": "SM242-WIDE, ticket 003110",
    "kind": "gpu-eval",
-   "decides": "Is the blend at least 0.05% better than today's Tiny pair, without worse calibration?",
+   "decides": "Does the gain hold on 761 other users?",
    "why": "",
-   "job": "Tiny pair used by the app: scoring th (SM243-PAIR)",
+   "job": "Small without session inputs, 20% grade weight: decisive set (SM242), none",
    "linked": true,
    "track": "accuracy",
-   "ticket": "003109-sm243",
-   "started": "17:03",
+   "ticket": "003110-sm242",
+   "started": "17:16",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~17:16"
+   "eta": ""
   }
  ],
  "charts": [
@@ -17923,15 +17923,18 @@
    ]
   }
  ],
- "waiting": [
-  {
-   "ticket": "003110-sm242",
-   "id": "SM242-WIDE",
-   "what": "Small without session inputs, 20% grade weight: decisive set (SM242), none",
-   "flags": "expected 18 min"
-  }
- ],
+ "waiting": [],
  "recent": [
+  {
+   "ticket": "003109-sm243",
+   "id": "SM243-PAIR",
+   "what": "Tiny pair used by the app: scoring th (SM243-PAIR)",
+   "outcome": "",
+   "ended": "17:16",
+   "date": "12-24",
+   "exit": 0,
+   "ran": "0:13:06"
+  },
   {
    "ticket": "003108-sm242",
    "id": "SM242-WIDE",
@@ -17981,16 +17984,6 @@
    "date": "12-24",
    "exit": 0,
    "ran": "4:56:34"
-  },
-  {
-   "ticket": "003103-sm242",
-   "id": "",
-   "what": "Small without session inputs, 20% grade weight: scoring (SM242)",
-   "outcome": "",
-   "ended": "10:24",
-   "date": "12-24",
-   "exit": 0,
-   "ran": "1:31:42"
   }
  ],
  "plan": [
@@ -18129,11 +18122,9 @@
    "what": "Test the new Tiny (SM243) blended with the two-head model, as the app does (SM243-PAIR).",
    "when": "December 24, early evening · about 28 GPU minutes",
    "decides": "Is the blend at least 0.05% better than today's Tiny pair, without worse calibration?",
-   "state": "running",
-   "started": "17:03",
-   "ticket": "003109-sm243",
-   "started_at": "2026-12-24T16:48:56+01:00",
-   "ends_at": "2026-12-24T17:16:56+01:00"
+   "state": "partial",
+   "ended": "17:16",
+   "ended_at": "2026-12-24T17:16:14+01:00"
   },
   {
    "id": "SM242-WIDE",
@@ -18143,8 +18134,11 @@
    "what": "Score Small without session inputs (SM242) and its control on the larger user set.",
    "when": "Starts by itself after Tiny",
    "decides": "Does the gain hold on 761 other users?",
-   "state": "waiting",
-   "ticket": "003110-sm242"
+   "state": "running",
+   "started": "17:16",
+   "ticket": "003110-sm242",
+   "started_at": "2026-12-24T16:32:22+01:00",
+   "ends_at": "2026-12-24T17:12:22+01:00"
   },
   {
    "id": "SM242-MIXB",
