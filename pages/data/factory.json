@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-24T00:03:20+01:00",
- "updated": "2026-12-24 00:03",
- "material": "c6dd28024fcac2a0",
- "summary": "running 003102",
+ "generated_at": "2026-12-24T08:52:43+01:00",
+ "updated": "2026-12-24 08:52",
+ "material": "77b44c640201116c",
+ "summary": "running 003103, finished 003102",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,7 +16945,7 @@
     "start": "2026-11-27",
     "end": "2026-12-24",
     "seconds": {
-     "accuracy": 1557931,
+     "accuracy": 1598148,
      "size": 98107,
      "speed": 12316,
      "delivery": 73787,
@@ -16957,7 +16957,7 @@
     "start": "2026-12-21",
     "end": "2026-12-24",
     "seconds": {
-     "accuracy": 191395,
+     "accuracy": 231612,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16981,7 @@
     "start": "2026-12-01",
     "end": "2026-12-24",
     "seconds": {
-     "accuracy": 1283497,
+     "accuracy": 1323714,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17741,19 +17741,19 @@
  },
  "now": [
   {
-   "what": "Train Small without session inputs at 20% grade weight (SM242).",
-   "id": "SM242-MIX, ticket 003102",
-   "kind": "gpu-train",
-   "decides": "Does the confirmed grade weight also help a Small that could replace the one in the app? It must beat both that model and its own matched control by at least 0.05%.",
+   "what": "Score Small without session inputs (SM242) at question time and at the previous answer.",
+   "id": "SM242-SCORE, ticket 003103",
+   "kind": "gpu-eval",
+   "decides": "Same 723 users as the earlier screens, with grade, calibration and idle due-count checks.",
    "why": "",
-   "job": "Small without session inputs, 20% grade weight (SM242-MIX)",
+   "job": "Small without session inputs, 20% grade weight: scoring (SM242)",
    "linked": true,
    "track": "accuracy",
-   "ticket": "003102-sm242",
-   "started": "21:42",
-   "elapsed": "2:21",
+   "ticket": "003103-sm242",
+   "started": "08:52",
+   "elapsed": "0:00",
    "progress": null,
-   "eta": "~09:12"
+   "eta": "~10:32"
   }
  ],
  "charts": [
@@ -17926,6 +17926,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003102-sm242",
+   "id": "SM242-MIX",
+   "what": "Small without session inputs, 20% grade weight (SM242-MIX)",
+   "outcome": "",
+   "ended": "08:52",
+   "date": "12-24",
+   "exit": 0,
+   "ran": "11:10:17"
+  },
+  {
    "ticket": "003091-sm234",
    "id": "SM234-MIXB",
    "what": "Small with 20% grade weight, second seed (SM234-MIXB)",
@@ -17974,16 +17984,6 @@
    "date": "12-22",
    "exit": 0,
    "ran": "2:57:02"
-  },
-  {
-   "ticket": "003031-sm239",
-   "id": "SM239-HISTORY",
-   "what": "Tiny with position and recent lapses (SM239-HISTORY)",
-   "outcome": "",
-   "ended": "03:21",
-   "date": "12-22",
-   "exit": 0,
-   "ran": "4:58:04"
   }
  ],
  "plan": [
@@ -18100,11 +18100,12 @@
    "what": "Train Small without session inputs at 20% grade weight (SM242).",
    "when": "Started December 23 at 21:42 Brussels · about 11.4 GPU hours",
    "decides": "Does the confirmed grade weight also help a Small that could replace the one in the app? It must beat both that model and its own matched control by at least 0.05%.",
-   "state": "running",
+   "state": "done",
+   "ended": "08:52",
+   "exit": 0,
    "started": "21:42",
-   "ticket": "003102-sm242",
    "started_at": "2026-12-23T21:42:00+01:00",
-   "ends_at": "2026-12-24T09:12:00+01:00"
+   "ended_at": "2026-12-24T08:52:17+01:00"
   },
   {
    "id": "SM242-SCORE",
@@ -18114,7 +18115,11 @@
    "what": "Score Small without session inputs (SM242) at question time and at the previous answer.",
    "when": "Starts by itself after training",
    "decides": "Same 723 users as the earlier screens, with grade, calibration and idle due-count checks.",
-   "state": "planned"
+   "state": "running",
+   "started": "08:52",
+   "ticket": "003103-sm242",
+   "started_at": "2026-12-24T08:52:41+01:00",
+   "ends_at": "2026-12-24T10:32:41+01:00"
   },
   {
    "id": "SM243-MIX",
