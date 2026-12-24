@@ -13,3 +13,6 @@ The app blends two Tiny models for the instant prediction: SM130io at weight 0.6
   calibration error at most 0.0005 above today's pair.
 - **If it passes:** a second seed of SM243 is worth its 6 GPU hours, judged as a pair. If it fails: close SM243. The previous answer is
   not measured for the app's models here, so an export also needs that.
+
+**Amended 2026-12-24 17:40, before any blended score was read:** exact per-user agreement of SM130io failed only by rounding between two
+scorer versions (647 of 723 users exact, largest difference 3.5e-5, pooled 0.00004%). The check is now a pooled difference below 0.001%.

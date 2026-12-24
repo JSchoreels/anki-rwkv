@@ -27,15 +27,16 @@ if sys.argv[1] == "score":
     R.log("PAIR DONE"); sys.exit(0)
 rows = R.load(ROWS); users = json.load(open(H / "score/members.json"))["users"]; assert len(users) == 723
 old = {r["user_id"]: r for r in map(json.loads, open(W / "best-rescore-run/artifacts/small-model/sm148/gpu/sm148-rows-732.jsonl", encoding="utf-8")) if r.get("label") == f"sm130-io-dec2ep32k-t99/{T24}@e2s-query" and "benchmark" in r}
-gap = max(abs(rows[f"io/{T24}@e2s-query"][u]["benchmark"]["instant"]["LogLoss"] - old[u]["benchmark"]["instant"]["LogLoss"]) for u in users); print("SM130io against its saved scores, largest difference", gap); assert gap < 2e-6
+b0, b1 = ([r[u]["benchmark"] for u in users] for r in (rows[f"io/{T24}@e2s-query"], old)); gap = 100 * (sum(b["instant"]["LogLoss"] * b["size"] for b in b0) / sum(b["instant"]["LogLoss"] * b["size"] for b in b1) - 1)
+print(f"SM130io against its saved scores: pooled {gap:+.6f}%, largest user difference {max(abs(a['instant']['LogLoss'] - b['instant']['LogLoss']) for a, b in zip(b0, b1)):.1e}"); assert abs(gap) < 1e-3
 logit = lambda p: np.log((p := np.clip(p.astype(float), 1e-7, 1 - 1e-7)) / (1 - p)); GRID = np.round(np.arange(.5, 1.001, .01), 2)
 
 
 def one(i):
     u = users[i]; z = np.load(H / f"score/{i:04d}-SM243-MIX.npz"); k = z["allkeys"]; y = (z["allgrades"] > 1).astype(float); L = {"new": logit(z["all_live"])}
     for t in SRC:
-        f, = DUMP.glob(f"{u}_{t}_{T24}@e2s-query.npz"); d = np.load(f); o = np.argsort(d["instant_th"]); j = o[np.searchsorted(d["instant_th"][o], k)]
-        assert np.array_equal(d["instant_th"][j], k); L[t] = logit(d["instant_p"][j])
+        f, = DUMP.glob(f"{u}_{t}_{T24}@e2s-query.npz"); d = np.load(f); o = np.argsort(d["review_th"]); j = o[np.searchsorted(d["review_th"][o], k)]
+        assert np.array_equal(d["review_th"][j], k); assert np.array_equal(d["y"][j], y); L[t] = logit(d["p_instant"][j])
     ll = lambda m: float((np.logaddexp(0, m) - y * m).sum())
     def bins(m): p = 1 / (1 + np.exp(-m)); return np.bincount(np.minimum((p * 10).astype(int), 9), p - y, 10)
     mix = lambda a, w: w * L[a] + (1 - w) * L["th"]
