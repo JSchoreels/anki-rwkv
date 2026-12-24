@@ -13,6 +13,13 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1224-03 - Confirm the new Small and Tiny with second seeds (Agent)
+
+- **Small (SM242), decisive set, 761 users, question time:** -0.1406% [-0.1532, -0.1290] against the Small in the app (SM113) and -0.1060% [-0.1157, -0.0968] against its control. Passes the [rules written first](https://github.com/JSchoreels/anki-rwkv/blob/edaa96ac/artifacts/small-model/sm242/design-confirm.md). Its second seed (SM242-MIXB) started at 17:50.
+- **Tiny as the app blends it (SM243-PAIR), 723 users:** -0.1232% [-0.1350, -0.1121] against today's pair, calibration error 0.00125 against 0.00134. Passes its [rules](https://github.com/JSchoreels/anki-rwkv/blob/4f2bdebe/artifacts/small-model/sm243/design-pair.md). One integrity check was loosened before any blended score was read: exact per-user agreement with older scores failed only by rounding, 0.00004% in total.
+
+**Chained next:** Tiny's second seed (SM243-MIXB, about 6 GPU hours with scoring), then Small with nearby cards (SM244, about 13) against SM242. Expected end around 02:00 on 26 December. No export, app change or release. To undo, add the STOP file or stop at a snapshot.
+
 ### D-1224-02 - Test Tiny as the pair the app uses (Agent)
 
 SM243 (Tiny without session inputs, 20% grade weight) used 296 GPU minutes of training and 71 of scoring, under [rules committed before training](https://github.com/JSchoreels/anki-rwkv/blob/c5652b95/artifacts/small-model/sm243/design.md), on 723 reused users at the eight-bit state.
