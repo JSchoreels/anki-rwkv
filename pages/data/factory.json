@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-24T10:29:51+01:00",
- "updated": "2026-12-24 10:29",
- "material": "0a4c50d03cda9724",
- "summary": "running 003104",
+ "generated_at": "2026-12-24T15:21:19+01:00",
+ "updated": "2026-12-24 15:21",
+ "material": "8d6be637d411d5b7",
+ "summary": "running 003105, finished 003104",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,7 +16945,7 @@
     "start": "2026-11-27",
     "end": "2026-12-24",
     "seconds": {
-     "accuracy": 1603650,
+     "accuracy": 1621444,
      "size": 98107,
      "speed": 12316,
      "delivery": 73787,
@@ -16957,7 +16957,7 @@
     "start": "2026-12-21",
     "end": "2026-12-24",
     "seconds": {
-     "accuracy": 237114,
+     "accuracy": 254908,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16981,7 @@
     "start": "2026-12-01",
     "end": "2026-12-24",
     "seconds": {
-     "accuracy": 1329216,
+     "accuracy": 1347010,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17741,19 +17741,19 @@
  },
  "now": [
   {
-   "what": "Train Tiny without session inputs at 20% grade weight (SM243).",
-   "id": "SM243-MIX, ticket 003104",
-   "kind": "gpu-train",
-   "decides": "The same question for Tiny, against its matched control and the Tiny in the app.",
+   "what": "Score Tiny without session inputs (SM243).",
+   "id": "SM243-SCORE, ticket 003105",
+   "kind": "gpu-eval",
+   "decides": "Question time and previous answer on the same 723 users.",
    "why": "",
-   "job": "Tiny without session inputs, 20% grade weight (SM243-MIX)",
+   "job": "Tiny without session inputs, 20% grade weight: scoring (SM243)",
    "linked": true,
    "track": "accuracy",
-   "ticket": "003104-sm243",
-   "started": "10:24",
-   "elapsed": "0:05",
+   "ticket": "003105-sm243",
+   "started": "15:20",
+   "elapsed": "0:00",
    "progress": null,
-   "eta": "~15:29"
+   "eta": "~16:20"
   }
  ],
  "charts": [
@@ -17926,6 +17926,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003104-sm243",
+   "id": "SM243-MIX",
+   "what": "Tiny without session inputs, 20% grade weight (SM243-MIX)",
+   "outcome": "",
+   "ended": "15:20",
+   "date": "12-24",
+   "exit": 0,
+   "ran": "4:56:34"
+  },
+  {
    "ticket": "003103-sm242",
    "id": "SM242-SCORE",
    "what": "Small without session inputs, 20% grade weight: scoring (SM242)",
@@ -17974,16 +17984,6 @@
    "date": "12-22",
    "exit": 0,
    "ran": "2:56:29"
-  },
-  {
-   "ticket": "003047-sm240",
-   "id": "SM240-PAIR",
-   "what": "Compare four Tiny lapse variants (SM240-PAIR)",
-   "outcome": "All four Tiny variants verified. None qualified for follow-up on 1,598,066 outcomes.",
-   "ended": "06:46",
-   "date": "12-22",
-   "exit": 0,
-   "ran": "0:17:50"
   }
  ],
  "plan": [
@@ -18122,11 +18122,12 @@
    "what": "Train Tiny without session inputs at 20% grade weight (SM243).",
    "when": "Starts by itself after Small is scored · about 5 GPU hours",
    "decides": "The same question for Tiny, against its matched control and the Tiny in the app.",
-   "state": "running",
+   "state": "done",
+   "ended": "15:20",
+   "exit": 0,
    "started": "10:24",
-   "ticket": "003104-sm243",
    "started_at": "2026-12-24T10:24:23+01:00",
-   "ends_at": "2026-12-24T15:29:23+01:00"
+   "ended_at": "2026-12-24T15:20:57+01:00"
   },
   {
    "id": "SM243-SCORE",
@@ -18136,7 +18137,11 @@
    "what": "Score Tiny without session inputs (SM243).",
    "when": "Starts by itself after training",
    "decides": "Question time and previous answer on the same 723 users.",
-   "state": "planned"
+   "state": "running",
+   "started": "15:20",
+   "ticket": "003105-sm243",
+   "started_at": "2026-12-24T15:20:57+01:00",
+   "ends_at": "2026-12-24T16:20:57+01:00"
   },
   {
    "id": "SM242-WIDE",
