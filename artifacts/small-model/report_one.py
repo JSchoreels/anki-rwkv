@@ -5,10 +5,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 H = Path(__file__).resolve().parent; D = Path("C:/Users/jonat/workspace/anki-rwkv/artifacts/factory-page/codex/approved")
-size = sys.argv[1]; second = size == "small-b"; near = size == "nearby"; size = "small" if near else size.replace("-b", "")
+size = sys.argv[1]; second = size.endswith("-b"); near = size == "nearby"; size = "small" if near else size.replace("-b", "")
 ctl, arm = {"small": ((D / "SM238-SCORE", "SM238-NONE"), (H / "sm242/score", "SM242-MIX")), "tiny": ((D / "SM239-SCORE", "SM239-NONE"), (H / "sm243/score", "SM243-MIX"))}[size]
 if near: ctl, arm = arm, (H / "sm244/score", "SM244-NEARBY")            # SM244: control = SM242-MIX
-if second: arm = (H / "sm242/score-b", "SM242-MIXB")
+if second: arm = (H / "sm242/score-b", "SM242-MIXB") if size == "small" else (H / "sm243/score-b", "SM243-MIXB")
 if len(sys.argv) > 2: arm = (Path(sys.argv[2]), sys.argv[3])          # self-test on another scored model
 P = Path("C:/Users/jonat/.codex/worktrees/sm231/anki-rwkv/artifacts/small-model/sm231/gpu")
 CLK = {"question": "all_live", "controlled": "controlled", "previous": "previous"}

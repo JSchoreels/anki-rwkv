@@ -4,10 +4,10 @@ import hashlib, json, subprocess, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path("C:/Users/jonat/workspace/anki-rwkv"); D = ROOT / "artifacts/factory-page/codex/approved"
-size, mode = sys.argv[1:]; near = size == "nearby"
+size, mode = sys.argv[1:]; near = size == "nearby"; tiny = size.startswith("tiny")
 pkt, ctl, hist, arm = {"small": ("SM238-SCORE", "SM238-NONE", "SM238-HISTORY", "SM242-MIX"), "tiny": ("SM239-SCORE", "SM239-NONE", "SM239-HISTORY", "SM243-MIX"),
-                       "small-b": ("SM238-SCORE", "SM238-NONE", "SM238-HISTORY", "SM242-MIXB"), "nearby": ("SM238-SCORE", "SM238-NONE", "SM238-HISTORY", "SM244-NEARBY")}[size]
-OUT = HERE / arm.split("-")[0].lower() / (("check" if mode == "check" else "score") + ("-b" if size == "small-b" else "")); OUT.mkdir(parents=True, exist_ok=True)
+                       "tiny-b": ("SM239-SCORE", "SM239-NONE", "SM239-HISTORY", "SM243-MIXB"), "small-b": ("SM238-SCORE", "SM238-NONE", "SM238-HISTORY", "SM242-MIXB"), "nearby": ("SM238-SCORE", "SM238-NONE", "SM238-HISTORY", "SM244-NEARBY")}[size]
+OUT = HERE / arm.split("-")[0].lower() / (("check" if mode == "check" else "score") + ("-b" if size.endswith("-b") else "")); OUT.mkdir(parents=True, exist_ok=True)
 src = (D / pkt / "run.py").read_text(encoding="utf-8")
 
 
@@ -21,7 +21,7 @@ sub("masks={'%s':%s,'%s':[22,24,25,26,27]}" % (ctl, mask, hist), "masks={'%s':%s
 sub("dry=__name__=='__main__'", f"dry={mode == 'check'}")
 sub(" assert not (D/'PAUSE').exists() and not (C/'STOP').exists() and not (D/'events-off').exists()", " assert not (C/'STOP').exists()")
 sub("  p=D/'approved'/arm\n", "  p=D/'approved'/'%s';arm='%s'\n" % (ctl, ctl))     # receipts and mask of the matched control
-if size == "tiny":
+if tiny:
     sub(" for x in records:x['arms']={k.replace('SM238-','SM239-'):a for k,a in x['arms'].items()}\n", "")
 sub("set(x['arms'])==set(masks)", "'SM238-NONE' in x['arms']")
 i, j = src.index("  actual=dict(identity="), src.index("  assert torch.equal(pgaps[0]")
@@ -29,7 +29,7 @@ src = src[:i] + "  want=dict(ref[u]);want['arms']={'%s':want['arms']['SM238-NONE
 i, j = src.index(" for arm in masks:\n  path="), src.index(" return r,counts,ref,checkpoints")
 own = ROOT.parent / "wt/sm244-run/artifacts/small-model/sm244-nearby-p2/expertium/E89-F65e-F77a/master.pth" if near and mode == "run" else ROOT.parent / f"wt/sm226-run/artifacts/small-model/{(ctl if mode == 'check' else arm).lower()}-p2/expertium/E89-F65e-F77a/master.pth"
 src = src[:i] + f" checkpoints={{'{arm}':Path(r'{own}')}}\n assert sha(checkpoints['{arm}'])=='{hashlib.sha256(own.read_bytes()).hexdigest()}'\n" + src[j:]
-i, j = src.index("  assert __name__=='factory_packet'") if size != "tiny" else src.index("  assert sha(parent/'interleaved/passed.json')"), src.index("  os.environ['HELDOUT_GPU_MEMORY_FRACTION']")
+i, j = src.index("  assert __name__=='factory_packet'") if not tiny else src.index("  assert sha(parent/'interleaved/passed.json')"), src.index("  os.environ['HELDOUT_GPU_MEMORY_FRACTION']")
 src = src[:i] + src[j:]
 sub("C=Path(__file__).resolve().parent", f"C=Path(r'{OUT}')")
 sub("runner=sha(Path(__file__))", "runner='score_one'")
@@ -39,7 +39,7 @@ src, n = re.subn(r" assert sha\(M/'docs/session-selector/\w+\.md'\)==pins\['prot
 src, n = re.subn(r"  ?assert \(?(sha\(C/'protocol\.md'\)|\(C/'protocol\.md'\)).*\n", "", src); assert n == 1, n
 src = src[:src.index("if __name__=='__main__':")]
 sub(" for tag,path in masters.items():\n  sys.argv+=", " for tag,path in masters.items():\n  sys.argv+=")
-sub(" or (indices==[28,29] and tag=='SM239-NONE')", " or indices==[28,29]") if size == "tiny" else None
+sub(" or (indices==[28,29] and tag=='SM239-NONE')", " or indices==[28,29]") if tiny else None
 if near:
     TREE = ROOT.parent / "wt/sm244-score"; rev = subprocess.check_output(["git", "-C", str(TREE), "rev-parse", "HEAD"], text=True).strip()
     old = "7b7a86c7ca6be9bbbdbb14e07ac55453dda4e090"

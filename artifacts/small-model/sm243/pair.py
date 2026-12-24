@@ -7,6 +7,7 @@ H = Path(__file__).resolve().parent; sys.path.insert(0, str(H.parent / "sm234-re
 import run_read as R
 G = H / "gpu"; ROWS = G / "rows-pair.jsonl"; T24 = "w8+lr2.16.4q8x8"; W = R.W; DUMP = H.parents[2] / "work/sm243-pair-dump"
 SRC = {t: W / f"sm130/artifacts/small-model/sm130-{t}-dec2ep32k-p2/expertium/E89-F65e-F77a/master.pth" for t in ("io", "th")}
+NEW = ("score-b", "SM243-MIXB") if sys.argv[1] == "report-b" else ("score", "SM243-MIX")          # second seed: same rules, alone
 R.S, R.G, R.DUMP, R.CAP_MIN = H, G, DUMP, 45
 if sys.argv[1] == "score":
     import hashlib
@@ -33,7 +34,7 @@ logit = lambda p: np.log((p := np.clip(p.astype(float), 1e-7, 1 - 1e-7)) / (1 - 
 
 
 def one(i):
-    u = users[i]; z = np.load(H / f"score/{i:04d}-SM243-MIX.npz"); k = z["allkeys"]; y = (z["allgrades"] > 1).astype(float); L = {"new": logit(z["all_live"])}
+    u = users[i]; z = np.load(H / f"{NEW[0]}/{i:04d}-{NEW[1]}.npz"); k = z["allkeys"]; y = (z["allgrades"] > 1).astype(float); L = {"new": logit(z["all_live"])}
     for t in SRC:
         f, = DUMP.glob(f"{u}_{t}_{T24}@e2s-query.npz"); d = np.load(f); o = np.argsort(d["review_th"]); j = o[np.searchsorted(d["review_th"][o], k)]
         assert np.array_equal(d["review_th"][j], k); assert np.array_equal(d["y"][j], y); L[t] = logit(d["p_instant"][j])
@@ -57,4 +58,4 @@ def change(a, b=app): d = 100 * (a[idx].sum(1) / b[idx].sum(1) - 1); return [rou
 ece = (float(abs(B).sum() / n.sum()), float(abs(sum(x[6] for x in X)).sum() / n.sum()))
 res = dict(weights=pick, new_pair=change(best), better=int((best < app).sum()), fixed_069=change(np.array([x[4] for x in X])), new_alone=change(np.array([x[5] for x in X])), app_alone=change(np.array([x[8] for x in X])), app_best_weight=float(GRID[np.array([x[2] for x in X]).sum(0).argmin()]), ece_new_vs_app=ece)
 res["passed"] = res["new_pair"][0] <= -.05 and res["new_pair"][2] < 0 and ece[0] - ece[1] <= 5e-4
-print(json.dumps(res, indent=1)); (G / "readout-pair.json").write_text(json.dumps(res, indent=1))
+print(json.dumps(res, indent=1)); (G / f"readout-pair{NEW[0][5:]}.json").write_text(json.dumps(res, indent=1))
