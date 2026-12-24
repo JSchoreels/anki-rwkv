@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-24T17:50:21+01:00",
- "updated": "2026-12-24 17:50",
- "material": "04620971429631da",
- "summary": "running 003113, finished 003112",
+ "generated_at": "2026-12-24T17:51:07+01:00",
+ "updated": "2026-12-24 17:51",
+ "material": "1a1359341f23d20b",
+ "summary": "running 003114, finished 003113",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,7 +16945,7 @@
     "start": "2026-11-27",
     "end": "2026-12-24",
     "seconds": {
-     "accuracy": 1630363,
+     "accuracy": 1630405,
      "size": 98107,
      "speed": 12316,
      "delivery": 73787,
@@ -16957,7 +16957,7 @@
     "start": "2026-12-21",
     "end": "2026-12-24",
     "seconds": {
-     "accuracy": 263827,
+     "accuracy": 263869,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16981,7 @@
     "start": "2026-12-01",
     "end": "2026-12-24",
     "seconds": {
-     "accuracy": 1355929,
+     "accuracy": 1355971,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17741,19 +17741,19 @@
  },
  "now": [
   {
-   "what": "Score Small without session inputs (SM242) and its control on the larger user set.",
-   "id": "SM242-WIDE, ticket 003113",
-   "kind": "gpu-eval",
-   "decides": "Does the gain hold on 761 other users?",
+   "what": "Train Small without session inputs (SM242) again with another seed, then score it.",
+   "id": "SM242-MIXB, ticket 003114",
+   "kind": "gpu-train",
+   "decides": "Does the gain repeat on its own? Needed before proposing it for the app.",
    "why": "",
-   "job": "Small without session inputs, 20% grade weight: decisive set (SM242), app",
+   "job": "Small without session inputs, 20% grade weight, second seed (SM242-MIXB)",
    "linked": true,
    "track": "accuracy",
-   "ticket": "003113-sm242",
-   "started": "17:49",
+   "ticket": "003114-sm242",
+   "started": "17:50",
    "elapsed": "0:00",
    "progress": null,
-   "eta": ""
+   "eta": "~07:00"
   }
  ],
  "charts": [
@@ -17926,6 +17926,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003113-sm242",
+   "id": "SM242-WIDE",
+   "what": "Small without session inputs, 20% grade weight: decisive set (SM242), app",
+   "outcome": "",
+   "ended": "17:50",
+   "date": "12-24",
+   "exit": 0,
+   "ran": "0:00:42"
+  },
+  {
    "ticket": "003112-sm242",
    "id": "SM242-WIDE",
    "what": "Small without session inputs, 20% grade weight: decisive set (SM242), app",
@@ -17974,16 +17984,6 @@
    "date": "12-24",
    "exit": 0,
    "ran": "0:00:41"
-  },
-  {
-   "ticket": "003107-sm243",
-   "id": "SM243-PAIR",
-   "what": "Tiny pair used by the app: scoring io (SM243-PAIR)",
-   "outcome": "",
-   "ended": "17:02",
-   "date": "12-24",
-   "exit": 0,
-   "ran": "0:13:31"
   }
  ],
  "plan": [
@@ -18134,11 +18134,12 @@
    "what": "Score Small without session inputs (SM242) and its control on the larger user set.",
    "when": "Starts by itself after Tiny",
    "decides": "Does the gain hold on 761 other users?",
-   "state": "running",
-   "started": "17:49",
-   "ticket": "003113-sm242",
+   "state": "done",
+   "ended": "17:50",
+   "exit": 0,
+   "started": "16:32",
    "started_at": "2026-12-24T16:32:22+01:00",
-   "ends_at": "2026-12-24T17:12:22+01:00"
+   "ended_at": "2026-12-24T17:50:38+01:00"
   },
   {
    "id": "SM242-MIXB",
@@ -18148,7 +18149,11 @@
    "what": "Train Small without session inputs (SM242) again with another seed, then score it.",
    "when": "Starts by itself after the larger user set, if that passes · about 13 GPU hours",
    "decides": "Does the gain repeat on its own? Needed before proposing it for the app.",
-   "state": "planned"
+   "state": "running",
+   "started": "17:50",
+   "ticket": "003114-sm242",
+   "started_at": "2026-12-24T17:50:39+01:00",
+   "ends_at": "2026-12-25T07:00:39+01:00"
   },
   {
    "id": "SM233-READ",
