@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-24T16:32:34+01:00",
- "updated": "2026-12-24 16:32",
- "material": "ad4d60ccc0e51b4f",
- "summary": "running 003106, finished 003105",
+ "generated_at": "2026-12-24T16:35:00+01:00",
+ "updated": "2026-12-24 16:35",
+ "material": "d94a839ffa6a3e05",
+ "summary": "running 003106",
  "graph": {
   "version": 1,
   "paused": true,
@@ -17751,7 +17751,7 @@
    "track": "accuracy",
    "ticket": "003106-sm242",
    "started": "16:32",
-   "elapsed": "0:00",
+   "elapsed": "0:02",
    "progress": null,
    "eta": "~17:12"
   }
@@ -17923,11 +17923,18 @@
    ]
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "ticket": "003107-sm243",
+   "id": "SM243-PAIR",
+   "what": "Tiny pair used by the app: scoring io (SM243-PAIR)",
+   "flags": "expected 16 min"
+  }
+ ],
  "recent": [
   {
    "ticket": "003105-sm243",
-   "id": "SM243-SCORE",
+   "id": "",
    "what": "Tiny without session inputs, 20% grade weight: scoring (SM243)",
    "outcome": "",
    "ended": "16:32",
@@ -17947,7 +17954,7 @@
   },
   {
    "ticket": "003103-sm242",
-   "id": "SM242-SCORE",
+   "id": "",
    "what": "Small without session inputs, 20% grade weight: scoring (SM242)",
    "outcome": "",
    "ended": "10:24",
@@ -18104,45 +18111,26 @@
    "ended_at": "2026-12-24T08:52:17+01:00"
   },
   {
-   "id": "SM242-SCORE",
-   "track": "accuracy",
-   "kind": "gpu-eval",
-   "minutes": 100,
-   "what": "Score Small without session inputs (SM242) at question time and at the previous answer.",
-   "when": "Finished December 24 at 10:24 Brussels · 92 GPU minutes",
-   "decides": "Same 723 users as the earlier screens, with grade, calibration and idle due-count checks.",
-   "state": "done",
-   "ended_at": "2026-12-24T10:24:23+01:00"
-  },
-  {
    "id": "SM243-MIX",
    "track": "accuracy",
    "kind": "gpu-train",
    "minutes": 305,
    "what": "Train Tiny without session inputs at 20% grade weight (SM243).",
-   "when": "Starts by itself after Small is scored · about 5 GPU hours",
+   "when": "Finished December 24 at 15:20 Brussels · 296 GPU minutes",
    "decides": "The same question for Tiny, against its matched control and the Tiny in the app.",
    "state": "done",
-   "ended": "15:20",
-   "exit": 0,
-   "started": "10:24",
-   "started_at": "2026-12-24T10:24:23+01:00",
    "ended_at": "2026-12-24T15:20:57+01:00"
   },
   {
-   "id": "SM243-SCORE",
+   "id": "SM243-PAIR",
    "track": "accuracy",
    "kind": "gpu-eval",
-   "minutes": 60,
-   "what": "Score Tiny without session inputs (SM243).",
-   "when": "Starts by itself after training",
-   "decides": "Question time and previous answer on the same 723 users.",
-   "state": "done",
-   "ended": "16:32",
-   "exit": 0,
-   "started": "15:20",
-   "started_at": "2026-12-24T15:20:57+01:00",
-   "ended_at": "2026-12-24T16:32:05+01:00"
+   "minutes": 28,
+   "what": "Test the new Tiny (SM243) blended with the two-head model, as the app does (SM243-PAIR).",
+   "when": "December 24, early evening · about 28 GPU minutes",
+   "decides": "Is the blend at least 0.05% better than today's Tiny pair, without worse calibration?",
+   "state": "waiting",
+   "ticket": "003107-sm243"
   },
   {
    "id": "SM242-WIDE",
@@ -23402,6 +23390,29 @@
   }
  ],
  "results": [
+  {
+   "id": "SM243-MIX",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "date": "12-24",
+   "started_at": "2026-12-24T10:24:23+01:00",
+   "ended_at": "2026-12-24T16:32:05+01:00",
+   "gpu_minutes": 367,
+   "name": "Tiny without session inputs, 20% grade weight (SM243)",
+   "eval": "723 users, reused for model selection, eight-bit state",
+   "takeaway": "0.15% better than the Tiny Instant model in the app, but it misses the calibration rule by a small amount.",
+   "detail": {
+    "verdict": "Not a pass. Next is a test of the two-model pair the app really uses for Tiny.",
+    "notes": [
+     "Against the Tiny Instant model in the app (SM130io), question time: -0.1469% [-0.1621, -0.1324].",
+     "Against its matched control at full grade weight (SM239-NONE): question time -0.1433% [-0.1581, -0.1293], previous answer -0.1363% [-0.1496, -0.1236].",
+     "Calibration error over all answers rises by 0.0006 to 0.0007 (limit 0.0005), to 0.0013. Low predictions are up to 1 percentage point too high.",
+     "The benchmark's own calibration measure, per user, moves the other way: RMSE(bins) is 2.1% better than the app's Tiny Instant model.",
+     "Costs against the control: four-grade loss +0.13% (limit 0.5%), grade given pass +0.42% (limit 1%).",
+     "Training ran at 65,435 and 65,076 reviews/s."
+    ]
+   }
+  },
   {
    "id": "SM242-MIX",
    "track": "accuracy",
