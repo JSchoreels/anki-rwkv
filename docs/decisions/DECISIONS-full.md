@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1224-02 - Test Tiny as the pair the app uses (Agent)
+
+SM243 (Tiny without session inputs, 20% grade weight) used 296 GPU minutes of training and 71 of scoring, under [rules committed before training](https://github.com/JSchoreels/anki-rwkv/blob/c5652b95/artifacts/small-model/sm243/design.md), on 723 reused users at the eight-bit state.
+
+- **Accuracy passes.** Against SM239-NONE: -0.1433% [-0.1581, -0.1293] at question time and -0.1363% [-0.1496, -0.1236] at the previous answer. Against the app's Tiny Instant model (SM130io): -0.1469% [-0.1621, -0.1324] at question time.
+- **Calibration fails.** Pooled ten-bin error rises by 0.00064 and 0.00066, limit 0.0005. Low predictions are up to 1 percentage point too high. The benchmark's per-user RMSE(bins) improves by 1.2% against the control and 2.1% against SM130io.
+- **Grades pass:** +0.13% and +0.42%.
+
+The verdict stays a fail, since the limit was set before scoring. The app never uses this model alone for Tiny. It blends SM130io with the two-head model (SM130th) at weight 0.69. So the useful next test is that blend with SM243 in place of SM130io, against today's blend, with its own rules written first. No second seed, export or release until then.
+
 ### D-1224-01 - Confirm Small without session inputs (Agent)
 
 SM242 passed every [rule committed before training](https://github.com/JSchoreels/anki-rwkv/blob/67e9f2f9/artifacts/small-model/sm242/design.md): 669.5 GPU minutes of training and 92 of scoring, on 723 reused users at the six-bit state.

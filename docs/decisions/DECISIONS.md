@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-24
 
+- **Agent** - [Test Tiny as the pair the app uses (D-1224-02)](DECISIONS-full.md#d-1224-02---test-tiny-as-the-pair-the-app-uses-agent). SM243 is 0.15% better than the app's Tiny Instant model but narrowly misses the calibration rule. No second seed yet.
+
 - **Agent** - [Confirm Small without session inputs (D-1224-01)](DECISIONS-full.md#d-1224-01---confirm-small-without-session-inputs-agent). At 20% grade weight it beats the Small in the app by 0.15% at question time and 0.10% at the previous answer. Larger user set, then a second seed.
 
 ## 2026-12-23
