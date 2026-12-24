@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-24T17:51:07+01:00",
- "updated": "2026-12-24 17:51",
- "material": "1a1359341f23d20b",
- "summary": "running 003114, finished 003113",
+ "generated_at": "2026-12-24T17:56:13+01:00",
+ "updated": "2026-12-24 17:56",
+ "material": "f71538a0ee2b8b3d",
+ "summary": "running 003114",
  "graph": {
   "version": 1,
   "paused": true,
@@ -17751,7 +17751,7 @@
    "track": "accuracy",
    "ticket": "003114-sm242",
    "started": "17:50",
-   "elapsed": "0:00",
+   "elapsed": "0:05",
    "progress": null,
    "eta": "~07:00"
   }
@@ -18120,10 +18120,9 @@
    "kind": "gpu-eval",
    "minutes": 28,
    "what": "Test the new Tiny (SM243) blended with the two-head model, as the app does (SM243-PAIR).",
-   "when": "December 24, early evening · about 28 GPU minutes",
+   "when": "Finished December 24 at 17:16 Brussels · about 28 GPU minutes",
    "decides": "Is the blend at least 0.05% better than today's Tiny pair, without worse calibration?",
-   "state": "partial",
-   "ended": "17:16",
+   "state": "done",
    "ended_at": "2026-12-24T17:16:14+01:00"
   },
   {
@@ -18132,13 +18131,9 @@
    "kind": "gpu-eval",
    "minutes": 40,
    "what": "Score Small without session inputs (SM242) and its control on the larger user set.",
-   "when": "Starts by itself after Tiny",
+   "when": "Finished December 24 at 17:50 Brussels · about 50 GPU minutes",
    "decides": "Does the gain hold on 761 other users?",
    "state": "done",
-   "ended": "17:50",
-   "exit": 0,
-   "started": "16:32",
-   "started_at": "2026-12-24T16:32:22+01:00",
    "ended_at": "2026-12-24T17:50:38+01:00"
   },
   {
@@ -18147,13 +18142,33 @@
    "kind": "gpu-train",
    "minutes": 790,
    "what": "Train Small without session inputs (SM242) again with another seed, then score it.",
-   "when": "Starts by itself after the larger user set, if that passes · about 13 GPU hours",
+   "when": "Started December 24 at 17:50 Brussels · about 13 GPU hours with scoring",
    "decides": "Does the gain repeat on its own? Needed before proposing it for the app.",
    "state": "running",
    "started": "17:50",
    "ticket": "003114-sm242",
    "started_at": "2026-12-24T17:50:39+01:00",
    "ends_at": "2026-12-25T07:00:39+01:00"
+  },
+  {
+   "id": "SM243-MIXB",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 375,
+   "what": "Train Tiny without session inputs (SM243) again with another seed, then score it.",
+   "when": "Starts by itself after Small's second seed · about 6 GPU hours",
+   "decides": "Does the gain of the blended Tiny pair repeat on its own?",
+   "state": "planned"
+  },
+  {
+   "id": "SM244-NEARBY",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 790,
+   "what": "Train Small with recent results on the cards created next to this one (SM244), then score it.",
+   "when": "Starts by itself after Tiny's second seed · about 13 GPU hours",
+   "decides": "Does this new input improve Small by at least 0.05% over the same model without it (SM242)?",
+   "state": "planned"
   },
   {
    "id": "SM233-READ",
@@ -23389,6 +23404,45 @@
   }
  ],
  "results": [
+  {
+   "id": "SM243-PAIR",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "date": "12-24",
+   "ended_at": "2026-12-24T17:16:14+01:00",
+   "gpu_minutes": 28,
+   "name": "The new Tiny inside the app's blend (SM243)",
+   "eval": "723 users, question time, eight-bit state",
+   "takeaway": "Used as the app uses it, the new Tiny is 0.12% better than today's Tiny pair, with calibration no worse.",
+   "detail": {
+    "verdict": "Pass. A second training seed follows.",
+    "notes": [
+     "New pair (SM243 with SM130th) against today's pair (SM130io with SM130th): -0.1232% [-0.1350, -0.1121], 631 of 723 users better.",
+     "The new model gets a weight of 0.74 to 0.75, chosen on the other half of the users. At today's 0.69 the gain is 0.1211%.",
+     "Calibration error 0.00125 against 0.00134.",
+     "The previous answer is not measured yet for today's pair."
+    ]
+   }
+  },
+  {
+   "id": "SM242-WIDE",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "date": "12-24",
+   "ended_at": "2026-12-24T17:50:38+01:00",
+   "gpu_minutes": 50,
+   "name": "Small without session inputs on more users (SM242)",
+   "eval": "761 users of the decisive set, question time, reference state",
+   "takeaway": "The gain holds: 0.14% better than the Small in the app on 761 other users.",
+   "detail": {
+    "verdict": "Pass. A second training seed is running.",
+    "notes": [
+     "Against the Small in the app (SM113): -0.1406% [-0.1532, -0.1290], 630 of 761 users better.",
+     "Against its matched control (SM238-NONE): -0.1060% [-0.1157, -0.0968].",
+     "Four-grade loss +0.12% and grade given pass +0.37% against the control."
+    ]
+   }
+  },
   {
    "id": "SM243-MIX",
    "track": "accuracy",
