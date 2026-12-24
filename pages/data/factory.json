@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-24T10:24:44+01:00",
- "updated": "2026-12-24 10:24",
- "material": "f072de62dd2ce5c2",
- "summary": "running 003104, finished 003103",
+ "generated_at": "2026-12-24T10:29:51+01:00",
+ "updated": "2026-12-24 10:29",
+ "material": "0a4c50d03cda9724",
+ "summary": "running 003104",
  "graph": {
   "version": 1,
   "paused": true,
@@ -17751,7 +17751,7 @@
    "track": "accuracy",
    "ticket": "003104-sm243",
    "started": "10:24",
-   "elapsed": "0:00",
+   "elapsed": "0:05",
    "progress": null,
    "eta": "~15:29"
   }
@@ -18098,13 +18098,9 @@
    "kind": "gpu-train",
    "minutes": 690,
    "what": "Train Small without session inputs at 20% grade weight (SM242).",
-   "when": "Started December 23 at 21:42 Brussels · about 11.4 GPU hours",
+   "when": "Finished December 24 at 08:52 Brussels · 669.5 GPU minutes",
    "decides": "Does the confirmed grade weight also help a Small that could replace the one in the app? It must beat both that model and its own matched control by at least 0.05%.",
    "state": "done",
-   "ended": "08:52",
-   "exit": 0,
-   "started": "21:42",
-   "started_at": "2026-12-23T21:42:00+01:00",
    "ended_at": "2026-12-24T08:52:17+01:00"
   },
   {
@@ -18113,13 +18109,9 @@
    "kind": "gpu-eval",
    "minutes": 100,
    "what": "Score Small without session inputs (SM242) at question time and at the previous answer.",
-   "when": "Starts by itself after training",
+   "when": "Finished December 24 at 10:24 Brussels · 92 GPU minutes",
    "decides": "Same 723 users as the earlier screens, with grade, calibration and idle due-count checks.",
    "state": "done",
-   "ended": "10:24",
-   "exit": 0,
-   "started": "08:52",
-   "started_at": "2026-12-24T08:52:41+01:00",
    "ended_at": "2026-12-24T10:24:23+01:00"
   },
   {
@@ -18144,6 +18136,26 @@
    "what": "Score Tiny without session inputs (SM243).",
    "when": "Starts by itself after training",
    "decides": "Question time and previous answer on the same 723 users.",
+   "state": "planned"
+  },
+  {
+   "id": "SM242-WIDE",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "minutes": 40,
+   "what": "Score Small without session inputs (SM242) and its control on the larger user set.",
+   "when": "Starts by itself after Tiny",
+   "decides": "Does the gain hold on 761 other users?",
+   "state": "planned"
+  },
+  {
+   "id": "SM242-MIXB",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "minutes": 790,
+   "what": "Train Small without session inputs (SM242) again with another seed, then score it.",
+   "when": "Starts by itself after the larger user set, if that passes · about 13 GPU hours",
+   "decides": "Does the gain repeat on its own? Needed before proposing it for the app.",
    "state": "planned"
   },
   {
@@ -23380,6 +23392,29 @@
   }
  ],
  "results": [
+  {
+   "id": "SM242-MIX",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "date": "12-24",
+   "started_at": "2026-12-23T21:42:01+01:00",
+   "ended_at": "2026-12-24T10:24:23+01:00",
+   "gpu_minutes": 761.5,
+   "name": "Small without session inputs, 20% grade weight (SM242)",
+   "eval": "723 users, reused for model selection, six-bit state",
+   "takeaway": "0.15% better than the Small in the app when a card is shown, and 0.10% better at the previous answer, which sets the due queue.",
+   "detail": {
+    "verdict": "First seed passes every rule. A larger user set and a second seed come next. No change to any released model.",
+    "notes": [
+     "Against the Small in the app (SM113): question time -0.1516% [-0.1665, -0.1375], 598 of 723 users better. Previous answer -0.1042% [-0.1156, -0.0933].",
+     "Against its matched control at full grade weight (SM238-NONE): question time -0.1058% [-0.1152, -0.0968], previous answer -0.0985% [-0.1080, -0.0895].",
+     "Calibration improves. Average bias is 0.0001 at question time and 0.0003 at the previous answer, against 0.0015 and 0.0010 for SM113.",
+     "Costs against the control: four-grade loss +0.12% (limit 0.5%), grade given pass +0.37% (limit 1%).",
+     "Due counts changed during 10 idle minutes for 257 of 723 users, the same as the control. No session input is used.",
+     "Training ran at 28,823 and 28,883 reviews/s."
+    ]
+   }
+  },
   {
    "id": "SIGNAL-SCAN",
    "track": "accuracy",
