@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-24
+
+- **Agent** - [Confirm Small without session inputs (D-1224-01)](DECISIONS-full.md#d-1224-01---confirm-small-without-session-inputs-agent). At 20% grade weight it beats the Small in the app by 0.15% at question time and 0.10% at the previous answer. Larger user set, then a second seed.
+
 ## 2026-12-23
 
 - **Agent** - [Plan the next 72 hours (D-1223-09)](DECISIONS-full.md#d-1223-09---plan-the-next-72-hours-agent). Grade weight on models without session inputs, then a test of nearby cards. Good and bad streaks are closed.

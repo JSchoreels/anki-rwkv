@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1224-01 - Confirm Small without session inputs (Agent)
+
+SM242 passed every [rule committed before training](https://github.com/JSchoreels/anki-rwkv/blob/67e9f2f9/artifacts/small-model/sm242/design.md): 669.5 GPU minutes of training and 92 of scoring, on 723 reused users at the six-bit state.
+
+- **Against the Small in the app (SM113):** Instant LogLoss -0.1516% [-0.1665, -0.1375] at question time and -0.1042% [-0.1156, -0.0933] at the previous answer, which sets the due queue.
+- **Against its matched control (SM238-NONE):** -0.1058% [-0.1152, -0.0968] and -0.0985% [-0.1080, -0.0895].
+- **Safeguards:** four-grade loss +0.12%, grade given pass +0.37%. Bias and calibration error fall at both times, also against SM113. Idle due-count changes are level with the control.
+
+It has the same size and architecture as today's Small and uses no session input, so it does not have the problem that withdrew build 125. That makes it a candidate to replace SM113 directly.
+
+**Next.** The decisive set (761 users), then a second seed (about 11.4 GPU hours plus scoring), chained behind Tiny (SM243). The nearby-cards test (SM244) moves after that and uses SM242 as its control. An export, a new answer-time head and any app change need their own checks and Jonathan's approval. To undo, stop the chain.
+
 ### D-1223-09 - Plan the next 72 hours (Agent)
 
 Jonathan asked for accuracy work for the next 72 hours, and suggested that sudden good or bad stretches announce a shift in performance.
