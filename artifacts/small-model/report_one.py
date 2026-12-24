@@ -56,6 +56,12 @@ for c in CLK:
 A, C = cost(arm), cost(ctl); us = sorted(set(A) & set(C)); assert len(us) == 723
 ce, bi = ([np.array([r[u][k] * r[u]["instant_labels"] for u in us]) for r in (A, C)] for k in ("instant_rating_cross_entropy", "instant_log_loss"))
 res["four_grade"], res["grade_given_pass"] = change(*ce), change(ce[0] - bi[0], ce[1] - bi[1]); print("four-grade", show(res["four_grade"]), "| grade given pass", show(res["grade_given_pass"]))
+if size == "tiny":                                                       # question time only: the app's Tiny Instant (SM130io) on its saved rows
+    lab = "sm130-io-dec2ep32k-t99/w8+lr2.16.4q8x8@e2s-query"
+    O = {r["user_id"]: r["benchmark"] for r in map(json.loads, open("C:/Users/jonat/workspace/wt/best-rescore-run/artifacts/small-model/sm148/gpu/sm148-rows-732.jsonl", encoding="utf-8")) if r.get("label") == lab and "benchmark" in r}
+    assert len(O) == 723 and all(O[u]["size"] == A[u]["benchmark"]["size"] for u in us)
+    t = [np.array([b[u]["instant"]["LogLoss"] * b[u]["size"] for u in us]) for b in ({u: A[u]["benchmark"] for u in us}, O, {u: C[u]["benchmark"] for u in us})]
+    res["question"]["vs_app"] = change(t[0], t[1]); print("question   vs app Tiny Instant (SM130io)", show(res["question"]["vs_app"]), "| control vs app", show(change(t[2], t[1])))
 idle = {n: np.array([r[n, "idle"] for r in R]).sum(0).tolist() for n in ("arm", "ctl")}; res["idle"] = idle; print("idle 0-600 s at 82%: users with a changed count / changed cards / sum of ranges", idle)
 b = lambda c, k: abs(res[c][k][0]) - abs(res[c][k][1]); q, p = res["question"], res["previous"]
 gates = {"question vs control": q["vs_control"][0] <= -.05 and q["vs_control"][2] < 0, "four-grade": res["four_grade"][0] < .5, "grade given pass": res["grade_given_pass"][0] < 1,
