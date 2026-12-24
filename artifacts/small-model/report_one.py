@@ -1,12 +1,13 @@
 """Read-out for SM242 (small) and SM243 (tiny): the arm against its control and, for Small, the app's model (SM113).
-Usage: report_one.py small|tiny [arm folder tag]. Pooled = equal weight per answer; 95% paired user bootstrap."""
+Usage: report_one.py small|small-b|tiny [arm folder tag]. Pooled = equal weight per answer; 95% paired user bootstrap."""
 import json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 H = Path(__file__).resolve().parent; D = Path("C:/Users/jonat/workspace/anki-rwkv/artifacts/factory-page/codex/approved")
-size = sys.argv[1]
+size = sys.argv[1]; second = size == "small-b"; size = size.replace("-b", "")
 ctl, arm = {"small": ((D / "SM238-SCORE", "SM238-NONE"), (H / "sm242/score", "SM242-MIX")), "tiny": ((D / "SM239-SCORE", "SM239-NONE"), (H / "sm243/score", "SM243-MIX"))}[size]
+if second: arm = (H / "sm242/score-b", "SM242-MIXB")
 if len(sys.argv) > 2: arm = (Path(sys.argv[2]), sys.argv[3])          # self-test on another scored model
 P = Path("C:/Users/jonat/.codex/worktrees/sm231/anki-rwkv/artifacts/small-model/sm231/gpu")
 CLK = {"question": "all_live", "controlled": "controlled", "previous": "previous"}

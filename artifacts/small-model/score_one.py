@@ -6,8 +6,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path("C:/Users/jonat/workspace/anki-rwkv"); D = ROOT / "artifacts/factory-page/codex/approved"
 size, mode = sys.argv[1:]; near = size == "nearby"
 pkt, ctl, hist, arm = {"small": ("SM238-SCORE", "SM238-NONE", "SM238-HISTORY", "SM242-MIX"), "tiny": ("SM239-SCORE", "SM239-NONE", "SM239-HISTORY", "SM243-MIX"),
-                       "nearby": ("SM238-SCORE", "SM238-NONE", "SM238-HISTORY", "SM244-NEARBY")}[size]
-OUT = HERE / arm.split("-")[0].lower() / ("check" if mode == "check" else "score"); OUT.mkdir(parents=True, exist_ok=True)
+                       "small-b": ("SM238-SCORE", "SM238-NONE", "SM238-HISTORY", "SM242-MIXB"), "nearby": ("SM238-SCORE", "SM238-NONE", "SM238-HISTORY", "SM244-NEARBY")}[size]
+OUT = HERE / arm.split("-")[0].lower() / (("check" if mode == "check" else "score") + ("-b" if size == "small-b" else "")); OUT.mkdir(parents=True, exist_ok=True)
 src = (D / pkt / "run.py").read_text(encoding="utf-8")
 
 
