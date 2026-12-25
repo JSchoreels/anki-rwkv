@@ -207,7 +207,18 @@ MODELS["sm217tio"] = {"name": "the six-layer Tiny Instant-Only model with sessio
                       "sha256": "fb453127053689ce4dce00df5c7fcb1ab14ea84f2848b1746377eebe8e2d8beb",
                       "existing": None, "extra_inputs": "session"}
 SM219 = ("sm217tth", "sm217tio")
-ORDER = ("sm106", "sm98", "sm101", "sm99", "sm91s2", "sm92", "sm113", "sm115", "sm118", "sm130th", "sm130io") + NEXT_FAMILY     + LABELS_ONLY + SM214 + SM219
+# SM245: the two Instant-Only models without session inputs at 20% grade weight (SM242, SM243; first seeds), converted to
+# 92 inputs (session columns, all zero, removed). Entry shapes as sm113 / sm130io, existing None.
+MODELS["sm242io"] = {"name": "the Small Instant-Only model without session inputs, 20% grade weight (SM242)",
+                     "short": "Small Instant-Only (SM242)", "kind": "expertium", "arch": "w64", "package": None, "two_head": False,
+                     "label": "sm242io", "master": Path("C:/Users/jonat/workspace/wt/sm234-read/artifacts/small-model/sm245/masters/sm242io.pth"),
+                     "sha256": "87b858c82040a571ae8a903211a3e2f19d1c3904f8028e84be02c7a41e67ad5b", "existing": None}
+MODELS["sm243io"] = {"name": "the six-layer Tiny Instant-Only model without session inputs, 20% grade weight (SM243)",
+                     "short": "Tiny Instant-Only (SM243)", "kind": "expertium", "arch": "w64-c1-d2p1u1", "package": None, "two_head": False,
+                     "label": "sm243io", "master": Path("C:/Users/jonat/workspace/wt/sm234-read/artifacts/small-model/sm245/masters/sm243io.pth"),
+                     "sha256": "506b5d6f6dbef514e75a11394d61c5bcff404c73459c998f816acfe2c548d4f0", "existing": None}
+SM245 = ("sm242io", "sm243io")
+ORDER = ("sm106", "sm98", "sm101", "sm99", "sm91s2", "sm92", "sm113", "sm115", "sm118", "sm130th", "sm130io") + NEXT_FAMILY     + LABELS_ONLY + SM214 + SM219 + SM245
 # SM200 outputs (gate / result files); inputs (plan, priors, baselines) stay in HERE (SM117's). export-instant-lo runs
 # with SM117_RUN=sm200lo (artifacts/small-model/sm200lo/).
 RUN = os.environ.get("SM117_RUN", "sm200")
