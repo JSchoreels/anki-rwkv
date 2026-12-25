@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-25T23:22:01+01:00",
+ "generated_at": "2026-12-25T23:22:56+01:00",
  "updated": "2026-12-25 23:22",
- "material": "f0cf3169aa6270c9",
- "summary": "idle, finished 003126",
+ "material": "3afff00175c077b2",
+ "summary": "running 003127",
  "graph": {
   "version": 1,
   "paused": true,
@@ -7548,7 +7548,8 @@
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "missing-plan"
+   "missing-plan",
+   "unlinked-gpu"
   ],
   "reviews": [],
   "milestones": [
@@ -17738,7 +17739,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Train Small with recent results on the cards created next to this one (SM244), then score it.",
+   "id": "SM244-NEARBY, ticket 003127",
+   "kind": "gpu-train",
+   "decides": "Does this new input improve Small by at least 0.05% over the same model without it (SM242)?",
+   "why": "",
+   "job": "Small with nearby cards (SM244-NEARBY)",
+   "linked": true,
+   "track": "accuracy",
+   "ticket": "003127-sm244",
+   "started": "23:22",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~01:52"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -18175,12 +18192,11 @@
    "what": "Train Small with recent results on the cards created next to this one (SM244), then score it.",
    "when": "First of two passes on December 25 · pauses after it so the new models can go into Anki first, then resumes",
    "decides": "Does this new input improve Small by at least 0.05% over the same model without it (SM242)?",
-   "state": "done",
-   "ended": "18:20",
-   "exit": 1,
-   "started": "12:42",
+   "state": "running",
+   "started": "23:22",
+   "ticket": "003127-sm244",
    "started_at": "2026-12-25T12:42:52+01:00",
-   "ended_at": "2026-12-25T18:20:37+01:00"
+   "ends_at": "2026-12-26T01:52:52+01:00"
   },
   {
    "id": "SM233-READ",
