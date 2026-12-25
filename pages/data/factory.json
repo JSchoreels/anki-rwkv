@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-25T06:33:21+01:00",
- "updated": "2026-12-25 06:33",
- "material": "8a03500f70647df3",
- "summary": "running 003116, finished 003115",
+ "generated_at": "2026-12-25T06:38:27+01:00",
+ "updated": "2026-12-25 06:38",
+ "material": "4763f4299773c5cf",
+ "summary": "running 003116",
  "graph": {
   "version": 1,
   "paused": true,
@@ -17751,7 +17751,7 @@
    "track": "accuracy",
    "ticket": "003116-sm243",
    "started": "06:32",
-   "elapsed": "0:00",
+   "elapsed": "0:05",
    "progress": null,
    "eta": "~12:47"
   }
@@ -18142,13 +18142,9 @@
    "kind": "gpu-train",
    "minutes": 790,
    "what": "Train Small without session inputs (SM242) again with another seed, then score it.",
-   "when": "Started December 24 at 17:50 Brussels · about 13 GPU hours with scoring",
+   "when": "Finished December 25 at 06:32 Brussels · 669 GPU minutes of training, 92 of scoring",
    "decides": "Does the gain repeat on its own? Needed before proposing it for the app.",
    "state": "done",
-   "ended": "06:32",
-   "exit": 0,
-   "started": "17:50",
-   "started_at": "2026-12-24T17:50:39+01:00",
    "ended_at": "2026-12-25T06:32:51+01:00"
   },
   {
@@ -23426,6 +23422,28 @@
      "The new model gets a weight of 0.74 to 0.75, chosen on the other half of the users. At today's 0.69 the gain is 0.1211%.",
      "Calibration error 0.00125 against 0.00134.",
      "The previous answer is not measured yet for today's pair."
+    ]
+   }
+  },
+  {
+   "id": "SM242-MIXB",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "date": "12-25",
+   "started_at": "2026-12-24T17:50:40+01:00",
+   "ended_at": "2026-12-25T06:32:51+01:00",
+   "gpu_minutes": 761,
+   "name": "Small without session inputs, second seed (SM242-MIXB)",
+   "eval": "723 users, reused for model selection, six-bit state",
+   "takeaway": "The gain repeats: 0.14% better than the Small in the app when a card is shown, 0.10% at the previous answer.",
+   "detail": {
+    "verdict": "Confirmed on two seeds and two user sets. Export and app checks need approval. No change to any released model yet.",
+    "notes": [
+     "Second seed alone, against the Small in the app (SM113): question time -0.1448% [-0.1595, -0.1308], 610 of 723 users better. Previous answer -0.1015% [-0.1119, -0.0916].",
+     "Against its matched control (SM238-NONE): -0.0990% [-0.1092, -0.0894] and -0.0958% [-0.1046, -0.0875].",
+     "Average bias differs between seeds, about 0 for the first and -0.0017 for this one at question time. SM113 has -0.0015. So calibration is level with the app's model, not clearly better.",
+     "Costs against the control: four-grade loss +0.12%, grade given pass +0.35%.",
+     "Training ran at 28,830 and 28,897 reviews/s."
     ]
    }
   },
