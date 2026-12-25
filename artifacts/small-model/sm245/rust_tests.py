@@ -14,5 +14,6 @@ flt = sys.argv[1] if len(sys.argv) > 1 else "rwkv::"; bad = 0
 for name, extra in (("default", []), ("no-default", ["--no-default-features"])):
     r = sp.run([rust / "cargo.exe", "test", "--locked", "-p", "anki", "--lib", "-j", "8", *extra, "--", flt, "--test-threads=6"], cwd=F, env=e, capture_output=True, text=True, encoding="utf-8", errors="replace")
     t = r.stdout + r.stderr; (F / f"out/rust-{name}.log").write_text(t, encoding="utf-8"); bad |= r.returncode
-    print(f"== {name}: exit {r.returncode}", *(l for l in t.splitlines() if re.match(r"test result|error|test .*FAILED", l))[:25], sep="\n", flush=True) if False else print(f"== {name}: exit {r.returncode}\n" + "\n".join([l for l in t.splitlines() if re.match(r"test result|error|warning: unused|test .*FAILED", l)][:25]), flush=True)
+    keep = [l for l in t.splitlines() if re.match(r"test result|error|test .*FAILED", l)][:25]
+    print(f"== {name}: exit {r.returncode}", *keep, sep="\n", flush=True)
 sys.exit(bad)
