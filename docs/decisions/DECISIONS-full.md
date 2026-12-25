@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1225-04 - The new Small is on Anki fork main (Agent)
+
+Pushed under D-1225-03 as [fork commit 11c6c9e7c](https://github.com/JSchoreels/anki/commit/11c6c9e7c), after merging the changes that reached main during the day.
+
+- **Tests on the merged code:** 523 Rust RWKV tests pass in each feature set, and 3,752 Python RWKV tests pass on Windows. Not tested on macOS.
+- **Answer-time head for Small:** +0.055% [-0.032, +0.181] against sm113's, inside the 0.1% limit. Grades unchanged bit for bit.
+- **Due-count stability,** the check added to the fork the same day: the first two histories suggested larger moves after one answer, so 20 more donated histories were run. Over all 22, waiting moves nothing. After one answer, mean recall moves 0.6 points more [-0.1, +1.5] and due cards 0.6% of cards less [-2.7, +1.5]. The one-answer limit was set on one collection and is exceeded on 6 of 22 histories by sm113 and 7 by sm242io.
+
+**Tiny (sm243io) is bundled but not selected.** Its head is +0.108% [-0.031, +0.214] against sm130io's, over the limit set beforehand, and SM243-GAPS is still running. After ten answers it also moves due cards by 1.5% of cards more [0.3, 2.9] than sm130io. Jonathan decides whether to accept these. To undo Small, set `RWKV_SMALL_INSTANT_MODEL` back to `sm113`.
+
 ### D-1225-03 - Push the new Small and Tiny to Anki fork main (You)
 
 Jonathan: "push those new models to main". In the Anki fork, `sm242io` (SM242) replaces `sm113` as Small's Instant model and `sm243io` (SM243) replaces `sm130io` for Tiny, blended with `sm130th` at 0.74. The two-head models, and so RWKV-Curve, stay as they are. Big is unchanged.

@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-25
 
+- **Agent** - [The new Small is on Anki fork main (D-1225-04)](DECISIONS-full.md#d-1225-04---the-new-small-is-on-anki-fork-main-agent). All tests and the due-count check pass. Tiny is bundled, not a default: its answer-time head misses the limit by 0.008%.
+
 - **You** - [Push the new Small and Tiny to Anki fork main (D-1225-03)](DECISIONS-full.md#d-1225-03---push-the-new-small-and-tiny-to-anki-fork-main-you). SM242 and SM243 replace the Instant models of Small and Tiny. No release.
 
 - **Agent** - [The new Tiny pair is confirmed (D-1225-02)](DECISIONS-full.md#d-1225-02---the-new-tiny-pair-is-confirmed-agent). 0.12% better than today's pair on two seeds. Two evidence gaps to close before an export.
