@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1225-02 - The new Tiny pair is confirmed (Agent)
+
+The second seed (SM243-MIXB) passed its [rules](https://github.com/JSchoreels/anki-rwkv/blob/e1de4c9f/artifacts/small-model/sm243/design-confirm.md) alone, with 297 GPU minutes of training and 73 of scoring.
+
+- **As the app blends it:** SM243 with the two-head model (SM130th) against today's pair (SM130io, SM130th), question time, 723 users: -0.1193% [-0.1303, -0.1090]. The first seed gave -0.1232%. Calibration error 0.0008 against 0.0013. The chosen weight is 0.73 to 0.75 against today's 0.69.
+- **On its own against SM239-NONE:** -0.1365% at question time and -0.1238% at the previous answer. Four-grade loss +0.14%, grade given pass +0.43%. The calibration miss of the first seed did not repeat.
+
+**Before an export,** two gaps remain: today's pair at the previous answer, which sets the due queue, and a larger user set. Both need scoring only, about 3 GPU hours, after the nearby-cards run (SM244) that started at 12:42. No app change or release.
+
 ### D-1225-01 - Small without session inputs is confirmed (Agent)
 
 The second seed (SM242-MIXB) passed every [rule](https://github.com/JSchoreels/anki-rwkv/blob/edaa96ac/artifacts/small-model/sm242/design-confirm.md) alone, on 723 reused users at the six-bit state. It used 669 GPU minutes of training and 92 of scoring.

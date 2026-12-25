@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-25
 
+- **Agent** - [The new Tiny pair is confirmed (D-1225-02)](DECISIONS-full.md#d-1225-02---the-new-tiny-pair-is-confirmed-agent). 0.12% better than today's pair on two seeds. Two evidence gaps to close before an export.
+
 - **Agent** - [Small without session inputs is confirmed (D-1225-01)](DECISIONS-full.md#d-1225-01---small-without-session-inputs-is-confirmed-agent). Two seeds, two user sets. It is the candidate to replace the Small in the app. Export and app work wait for Jonathan.
 
 ## 2026-12-24
