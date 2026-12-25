@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-25T19:20:18+01:00",
- "updated": "2026-12-25 19:20",
- "material": "e0d46a3ad77dda44",
- "summary": "running 003120, finished 003119",
+ "generated_at": "2026-12-25T20:12:39+01:00",
+ "updated": "2026-12-25 20:12",
+ "material": "b8081c8699390016",
+ "summary": "running 003121, finished 003120",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,7 +16945,7 @@
     "start": "2026-11-28",
     "end": "2026-12-25",
     "seconds": {
-     "accuracy": 1668132,
+     "accuracy": 1671273,
      "size": 82134,
      "speed": 12316,
      "delivery": 73787,
@@ -16957,7 +16957,7 @@
     "start": "2026-12-21",
     "end": "2026-12-25",
     "seconds": {
-     "accuracy": 355616,
+     "accuracy": 358757,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16981,7 @@
     "start": "2026-12-01",
     "end": "2026-12-25",
     "seconds": {
-     "accuracy": 1447718,
+     "accuracy": 1450859,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17741,19 +17741,19 @@
  },
  "now": [
   {
-   "what": "Answer-time heads for the new Small and Tiny (SM245).",
-   "id": "SM245-HEADS, ticket 003120",
-   "kind": "gpu-train",
-   "decides": "Needed before the new models become the default on Anki fork main.",
+   "what": "Two remaining checks for the new Tiny pair (SM243).",
+   "id": "SM243-GAPS, ticket 003121",
+   "kind": "gpu-eval",
+   "decides": "Is it no worse than today's pair at the previous answer, and does the gain hold on 761 other users?",
    "why": "",
-   "job": "Answer-time head for the new Tiny (sm243io, SM245)",
+   "job": "Tiny pair used by the app at the previous answer: io (SM243-GAPS)",
    "linked": true,
-   "track": "delivery",
-   "ticket": "003120-sm245",
-   "started": "19:19",
+   "track": "accuracy",
+   "ticket": "003121-sm243",
+   "started": "20:12",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~20:30"
+   "eta": "~23:17"
   }
  ],
  "charts": [
@@ -17925,12 +17925,6 @@
  ],
  "waiting": [
   {
-   "ticket": "003121-sm243",
-   "id": "SM243-GAPS",
-   "what": "Tiny pair used by the app at the previous answer: io (SM243-GAPS)",
-   "flags": "expected 65 min"
-  },
-  {
    "ticket": "003122-sm245",
    "id": "SM245-HEADS",
    "what": "Answer-time head for the new Tiny (sm243io, SM245)",
@@ -17938,6 +17932,16 @@
   }
  ],
  "recent": [
+  {
+   "ticket": "003120-sm245",
+   "id": "SM245-HEADS",
+   "what": "Answer-time head for the new Tiny (sm243io, SM245)",
+   "outcome": "",
+   "ended": "20:12",
+   "date": "12-25",
+   "exit": 0,
+   "ran": "0:52:21"
+  },
   {
    "ticket": "003119-sm245",
    "id": "SM245-HEADS",
@@ -17987,16 +17991,6 @@
    "date": "12-25",
    "exit": 0,
    "ran": "1:32:17"
-  },
-  {
-   "ticket": "003114-sm242",
-   "id": "SM242-MIXB",
-   "what": "Small without session inputs, 20% grade weight, second seed (SM242-MIXB)",
-   "outcome": "",
-   "ended": "05:00",
-   "date": "12-25",
-   "exit": 0,
-   "ran": "11:09:55"
   }
  ],
  "plan": [
@@ -18179,11 +18173,8 @@
    "what": "Answer-time heads for the new Small and Tiny (SM245).",
    "when": "December 25, evening · about 65 GPU minutes each",
    "decides": "Needed before the new models become the default on Anki fork main.",
-   "state": "running",
-   "started": "19:19",
-   "ticket": "003120-sm245",
-   "started_at": "2026-12-25T18:20:37+01:00",
-   "ends_at": "2026-12-25T20:30:37+01:00"
+   "state": "waiting",
+   "ticket": "003122-sm245"
   },
   {
    "id": "SM243-GAPS",
@@ -18193,8 +18184,11 @@
    "what": "Two remaining checks for the new Tiny pair (SM243).",
    "when": "December 25, evening",
    "decides": "Is it no worse than today's pair at the previous answer, and does the gain hold on 761 other users?",
-   "state": "waiting",
-   "ticket": "003121-sm243"
+   "state": "running",
+   "started": "20:12",
+   "ticket": "003121-sm243",
+   "started_at": "2026-12-25T20:12:14+01:00",
+   "ends_at": "2026-12-25T23:17:14+01:00"
   },
   {
    "id": "SM244-NEARBY",
