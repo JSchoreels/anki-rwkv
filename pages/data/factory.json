@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-25T16:24:51+01:00",
- "updated": "2026-12-25 16:24",
- "material": "64bda5ed6a399736",
+ "generated_at": "2026-12-25T16:29:58+01:00",
+ "updated": "2026-12-25 16:29",
+ "material": "2fde467d01ea0dfc",
  "summary": "running 003118",
  "graph": {
   "version": 1,
@@ -17751,7 +17751,7 @@
    "track": "accuracy",
    "ticket": "003118-sm244",
    "started": "12:42",
-   "elapsed": "3:41",
+   "elapsed": "3:47",
    "progress": null,
    "eta": "~01:52"
   }
@@ -17926,13 +17926,13 @@
  "waiting": [
   {
    "ticket": "003119-sm245",
-   "id": "",
+   "id": "SM245-HEADS",
    "what": "Answer-time head for the new Small (sm242io, SM245)",
    "flags": "expected 65 min"
   },
   {
    "ticket": "003120-sm245",
-   "id": "",
+   "id": "SM245-HEADS",
    "what": "Answer-time head for the new Tiny (sm243io, SM245)",
    "flags": "expected 65 min"
   }
@@ -18172,12 +18172,33 @@
    "ended_at": "2026-12-25T12:42:51+01:00"
   },
   {
+   "id": "SM245-HEADS",
+   "track": "delivery",
+   "kind": "gpu-train",
+   "minutes": 130,
+   "what": "Answer-time heads for the new Small and Tiny (SM245).",
+   "when": "December 25, evening · about 65 GPU minutes each",
+   "decides": "Needed before the new models become the default on Anki fork main.",
+   "state": "waiting",
+   "ticket": "003119-sm245"
+  },
+  {
+   "id": "SM243-GAPS",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "minutes": 185,
+   "what": "Two remaining checks for the new Tiny pair (SM243).",
+   "when": "December 25, evening",
+   "decides": "Is it no worse than today's pair at the previous answer, and does the gain hold on 761 other users?",
+   "state": "planned"
+  },
+  {
    "id": "SM244-NEARBY",
    "track": "accuracy",
    "kind": "gpu-train",
    "minutes": 790,
    "what": "Train Small with recent results on the cards created next to this one (SM244), then score it.",
-   "when": "Started December 25 at 12:42 Brussels · about 13 GPU hours with scoring",
+   "when": "First of two passes on December 25 · pauses after it so the new models can go into Anki first, then resumes",
    "decides": "Does this new input improve Small by at least 0.05% over the same model without it (SM242)?",
    "state": "running",
    "started": "12:42",
