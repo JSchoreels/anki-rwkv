@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-25T23:22:56+01:00",
- "updated": "2026-12-25 23:22",
- "material": "3afff00175c077b2",
+ "generated_at": "2026-12-25T23:38:05+01:00",
+ "updated": "2026-12-25 23:38",
+ "material": "a630e4a103ae81b9",
  "summary": "running 003127",
  "graph": {
   "version": 1,
@@ -17751,7 +17751,7 @@
    "track": "accuracy",
    "ticket": "003127-sm244",
    "started": "23:22",
-   "elapsed": "0:00",
+   "elapsed": "0:15",
    "progress": null,
    "eta": "~01:52"
   }
@@ -18175,14 +18175,10 @@
    "kind": "gpu-eval",
    "minutes": 185,
    "what": "Two remaining checks for the new Tiny pair (SM243).",
-   "when": "December 25, evening",
+   "when": "Finished December 25 at 23:22 Brussels · about 180 GPU minutes",
    "decides": "Is it no worse than today's pair at the previous answer, and does the gain hold on 761 other users?",
    "state": "done",
-   "ended": "23:21",
-   "exit": 0,
-   "started": "20:12",
-   "started_at": "2026-12-25T20:12:14+01:00",
-   "ended_at": "2026-12-25T23:21:33+01:00"
+   "ended_at": "2026-12-25T23:22:11+01:00"
   },
   {
    "id": "SM244-NEARBY",
@@ -18190,7 +18186,7 @@
    "kind": "gpu-train",
    "minutes": 790,
    "what": "Train Small with recent results on the cards created next to this one (SM244), then score it.",
-   "when": "First of two passes on December 25 · pauses after it so the new models can go into Anki first, then resumes",
+   "when": "First pass finished December 25 at 18:20 · paused for the Anki work · second pass running since 23:22 Brussels, results about 06:40 on December 26",
    "decides": "Does this new input improve Small by at least 0.05% over the same model without it (SM242)?",
    "state": "running",
    "started": "23:22",
@@ -23449,6 +23445,28 @@
      "The new model gets a weight of 0.74 to 0.75, chosen on the other half of the users. At today's 0.69 the gain is 0.1211%.",
      "Calibration error 0.00125 against 0.00134.",
      "The previous answer is not measured yet for today's pair."
+    ]
+   }
+  },
+  {
+   "id": "SM243-GAPS",
+   "track": "accuracy",
+   "kind": "gpu-eval",
+   "date": "12-25",
+   "started_at": "2026-12-25T20:12:20+01:00",
+   "ended_at": "2026-12-25T23:22:11+01:00",
+   "gpu_minutes": 180,
+   "name": "Last two checks for the new Tiny pair (SM243)",
+   "eval": "Previous answer on 723 users, question time on 761 other users, eight-bit state",
+   "takeaway": "The new Tiny pair is 0.12% better than today's at the previous answer, and 0.12% better on 761 other users.",
+   "detail": {
+    "verdict": "Both checks pass. Switching it on in the Anki fork waits for Jonathan's decision on two small drawbacks.",
+    "notes": [
+     "Previous answer, which sets the due queue: -0.1150% [-0.1268, -0.1040], 628 of 723 users better.",
+     "Question time, 761 other users: -0.1158% [-0.1258, -0.1064], 671 users better.",
+     "The blend weight was fixed at 0.74 before these scores.",
+     "Calibration error differs by at most 0.0003 from today's pair.",
+     "Known drawbacks: answer-time prediction 0.108% worse [-0.031, +0.214], and after ten answers in a row due cards move by 1.5% of cards more [0.3, 2.9]."
     ]
    }
   },
