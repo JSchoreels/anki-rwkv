@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-25T23:04:10+01:00",
- "updated": "2026-12-25 23:04",
- "material": "ba92790f00291b81",
- "summary": "running 003126, finished 003125",
+ "generated_at": "2026-12-25T23:22:01+01:00",
+ "updated": "2026-12-25 23:22",
+ "material": "f0cf3169aa6270c9",
+ "summary": "idle, finished 003126",
  "graph": {
   "version": 1,
   "paused": true,
@@ -7548,8 +7548,7 @@
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "missing-plan",
-   "unlinked-gpu"
+   "missing-plan"
   ],
   "reviews": [],
   "milestones": [
@@ -16945,7 +16944,7 @@
     "start": "2026-11-28",
     "end": "2026-12-25",
     "seconds": {
-     "accuracy": 1681561,
+     "accuracy": 1682629,
      "size": 82134,
      "speed": 12316,
      "delivery": 73787,
@@ -16957,7 +16956,7 @@
     "start": "2026-12-21",
     "end": "2026-12-25",
     "seconds": {
-     "accuracy": 369045,
+     "accuracy": 370113,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16980,7 @@
     "start": "2026-12-01",
     "end": "2026-12-25",
     "seconds": {
-     "accuracy": 1461147,
+     "accuracy": 1462215,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17739,23 +17738,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Two remaining checks for the new Tiny pair (SM243).",
-   "id": "SM243-GAPS, ticket 003126",
-   "kind": "gpu-eval",
-   "decides": "Is it no worse than today's pair at the previous answer, and does the gain hold on 761 other users?",
-   "why": "",
-   "job": "New Tiny pair on the larger set: th (SM243-GAPS)",
-   "linked": true,
-   "track": "accuracy",
-   "ticket": "003126-sm243",
-   "started": "23:03",
-   "elapsed": "0:00",
-   "progress": null,
-   "eta": "~23:17"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -17926,6 +17909,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003126-sm243",
+   "id": "SM243-GAPS",
+   "what": "New Tiny pair on the larger set: th (SM243-GAPS)",
+   "outcome": "",
+   "ended": "23:21",
+   "date": "12-25",
+   "exit": 0,
+   "ran": "0:17:48"
+  },
+  {
    "ticket": "003125-sm243",
    "id": "SM243-GAPS",
    "what": "New Tiny pair on the larger set: io (SM243-GAPS)",
@@ -17974,16 +17967,6 @@
    "date": "12-25",
    "exit": 0,
    "ran": "1:14:24"
-  },
-  {
-   "ticket": "003120-sm245",
-   "id": "SM245-HEADS",
-   "what": "Answer-time head for the new Tiny (sm243io, SM245)",
-   "outcome": "",
-   "ended": "20:12",
-   "date": "12-25",
-   "exit": 0,
-   "ran": "0:52:21"
   }
  ],
  "plan": [
@@ -18177,11 +18160,12 @@
    "what": "Two remaining checks for the new Tiny pair (SM243).",
    "when": "December 25, evening",
    "decides": "Is it no worse than today's pair at the previous answer, and does the gain hold on 761 other users?",
-   "state": "running",
-   "started": "23:03",
-   "ticket": "003126-sm243",
+   "state": "done",
+   "ended": "23:21",
+   "exit": 0,
+   "started": "20:12",
    "started_at": "2026-12-25T20:12:14+01:00",
-   "ends_at": "2026-12-25T23:17:14+01:00"
+   "ended_at": "2026-12-25T23:21:33+01:00"
   },
   {
    "id": "SM244-NEARBY",
