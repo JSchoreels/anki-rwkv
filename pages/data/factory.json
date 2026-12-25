@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-25T16:29:58+01:00",
- "updated": "2026-12-25 16:29",
- "material": "2fde467d01ea0dfc",
- "summary": "running 003118",
+ "generated_at": "2026-12-25T18:21:06+01:00",
+ "updated": "2026-12-25 18:21",
+ "material": "386d6bec0cda7f40",
+ "summary": "running 003119, finished 003118",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,7 +16945,7 @@
     "start": "2026-11-28",
     "end": "2026-12-25",
     "seconds": {
-     "accuracy": 1644311,
+     "accuracy": 1664576,
      "size": 82134,
      "speed": 12316,
      "delivery": 73787,
@@ -16957,7 +16957,7 @@
     "start": "2026-12-21",
     "end": "2026-12-25",
     "seconds": {
-     "accuracy": 331795,
+     "accuracy": 352060,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16981,7 @@
     "start": "2026-12-01",
     "end": "2026-12-25",
     "seconds": {
-     "accuracy": 1423897,
+     "accuracy": 1444162,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17741,19 +17741,19 @@
  },
  "now": [
   {
-   "what": "Train Small with recent results on the cards created next to this one (SM244), then score it.",
-   "id": "SM244-NEARBY, ticket 003118",
+   "what": "Answer-time heads for the new Small and Tiny (SM245).",
+   "id": "SM245-HEADS, ticket 003119",
    "kind": "gpu-train",
-   "decides": "Does this new input improve Small by at least 0.05% over the same model without it (SM242)?",
+   "decides": "Needed before the new models become the default on Anki fork main.",
    "why": "",
-   "job": "Small with nearby cards (SM244-NEARBY)",
+   "job": "Answer-time head for the new Small (sm242io, SM245)",
    "linked": true,
-   "track": "accuracy",
-   "ticket": "003118-sm244",
-   "started": "12:42",
-   "elapsed": "3:47",
+   "track": "delivery",
+   "ticket": "003119-sm245",
+   "started": "18:20",
+   "elapsed": "0:00",
    "progress": null,
-   "eta": "~01:52"
+   "eta": "~20:30"
   }
  ],
  "charts": [
@@ -17925,19 +17925,29 @@
  ],
  "waiting": [
   {
-   "ticket": "003119-sm245",
-   "id": "SM245-HEADS",
-   "what": "Answer-time head for the new Small (sm242io, SM245)",
-   "flags": "expected 65 min"
-  },
-  {
    "ticket": "003120-sm245",
    "id": "SM245-HEADS",
    "what": "Answer-time head for the new Tiny (sm243io, SM245)",
    "flags": "expected 65 min"
+  },
+  {
+   "ticket": "003121-sm243",
+   "id": "SM243-GAPS",
+   "what": "Tiny pair used by the app at the previous answer: io (SM243-GAPS)",
+   "flags": "expected 65 min"
   }
  ],
  "recent": [
+  {
+   "ticket": "003118-sm244",
+   "id": "SM244-NEARBY",
+   "what": "Small with nearby cards (SM244-NEARBY)",
+   "outcome": "",
+   "ended": "18:20",
+   "date": "12-25",
+   "exit": 1,
+   "ran": "5:37:45"
+  },
   {
    "ticket": "003117-sm243",
    "id": "SM243-MIXB",
@@ -17987,16 +17997,6 @@
    "date": "12-24",
    "exit": 0,
    "ran": "0:00:42"
-  },
-  {
-   "ticket": "003112-sm242",
-   "id": "SM242-WIDE",
-   "what": "Small without session inputs, 20% grade weight: decisive set (SM242), app",
-   "outcome": "",
-   "ended": "17:49",
-   "date": "12-24",
-   "exit": 0,
-   "ran": "0:16:10"
   }
  ],
  "plan": [
@@ -18179,8 +18179,11 @@
    "what": "Answer-time heads for the new Small and Tiny (SM245).",
    "when": "December 25, evening · about 65 GPU minutes each",
    "decides": "Needed before the new models become the default on Anki fork main.",
-   "state": "waiting",
-   "ticket": "003119-sm245"
+   "state": "running",
+   "started": "18:20",
+   "ticket": "003119-sm245",
+   "started_at": "2026-12-25T18:20:37+01:00",
+   "ends_at": "2026-12-25T20:30:37+01:00"
   },
   {
    "id": "SM243-GAPS",
@@ -18190,7 +18193,8 @@
    "what": "Two remaining checks for the new Tiny pair (SM243).",
    "when": "December 25, evening",
    "decides": "Is it no worse than today's pair at the previous answer, and does the gain hold on 761 other users?",
-   "state": "planned"
+   "state": "waiting",
+   "ticket": "003121-sm243"
   },
   {
    "id": "SM244-NEARBY",
@@ -18200,11 +18204,12 @@
    "what": "Train Small with recent results on the cards created next to this one (SM244), then score it.",
    "when": "First of two passes on December 25 · pauses after it so the new models can go into Anki first, then resumes",
    "decides": "Does this new input improve Small by at least 0.05% over the same model without it (SM242)?",
-   "state": "running",
+   "state": "done",
+   "ended": "18:20",
+   "exit": 1,
    "started": "12:42",
-   "ticket": "003118-sm244",
    "started_at": "2026-12-25T12:42:52+01:00",
-   "ends_at": "2026-12-26T01:52:52+01:00"
+   "ended_at": "2026-12-25T18:20:37+01:00"
   },
   {
    "id": "SM233-READ",
