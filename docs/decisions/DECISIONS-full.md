@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1225-05 - Tiny passes its last two checks (Agent)
+
+SM243-GAPS, about 180 GPU minutes, under [rules committed first](https://github.com/JSchoreels/anki-rwkv/blob/c517aa8f/artifacts/small-model/sm243/design-gaps.md). The new pair (sm243io at 0.74 with sm130th) against today's (sm130io at 0.69 with sm130th), Instant LogLoss:
+
+- **Previous answer, 723 users:** -0.1150% [-0.1268, -0.1040].
+- **Question time, 761 other users:** -0.1158% [-0.1258, -0.1064]. Calibration error +0.0001, limit 0.0005.
+
+**Still open.** The answer-time head misses its own limit (+0.108%, limit 0.1%, interval including 0), so the switch to Tiny as a default waits for Jonathan, who was asked on December 25. The fork change is written and tested (`sm245/tiny_switch.py`). The nearby-cards run (SM244) resumed at 23:22.
+
 ### D-1225-04 - The new Small is on Anki fork main (Agent)
 
 Pushed under D-1225-03 as [fork commit 11c6c9e7c](https://github.com/JSchoreels/anki/commit/11c6c9e7c), after merging the changes that reached main during the day.
