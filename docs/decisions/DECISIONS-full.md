@@ -13,6 +13,20 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1225-01 - Small without session inputs is confirmed (Agent)
+
+The second seed (SM242-MIXB) passed every [rule](https://github.com/JSchoreels/anki-rwkv/blob/edaa96ac/artifacts/small-model/sm242/design-confirm.md) alone, on 723 reused users at the six-bit state. It used 669 GPU minutes of training and 92 of scoring.
+
+| Instant LogLoss against the Small in the app (SM113) | First seed | Second seed |
+|---|---|---|
+| Question time, 723 users | -0.1516% [-0.1665, -0.1375] | -0.1448% [-0.1595, -0.1308] |
+| Previous answer, 723 users | -0.1042% [-0.1156, -0.0933] | -0.1015% [-0.1119, -0.0916] |
+| Question time, 761 other users | -0.1406% [-0.1532, -0.1290] | not run |
+
+Against the matched control the second seed gains 0.0990% and 0.0958%, with four-grade loss +0.12% and grade given pass +0.35%. Average bias varies by seed (about 0, then -0.0017, against -0.0015 for SM113), so the better calibration seen with the first seed was partly chance. Calibration is level with the app's model.
+
+This is a confirmed go for week 52 under the stopping rule (D-1207-01). The first seed stays the export candidate, because it is the one tested on both user sets. Before any app use it needs an export, an answer-time head and app parity and speed checks. Jonathan has not approved those yet. Tiny's second seed is training.
+
 ### D-1224-03 - Confirm the new Small and Tiny with second seeds (Agent)
 
 - **Small (SM242), decisive set, 761 users, question time:** -0.1406% [-0.1532, -0.1290] against the Small in the app (SM113) and -0.1060% [-0.1157, -0.0968] against its control. Passes the [rules written first](https://github.com/JSchoreels/anki-rwkv/blob/edaa96ac/artifacts/small-model/sm242/design-confirm.md). Its second seed (SM242-MIXB) started at 17:50.

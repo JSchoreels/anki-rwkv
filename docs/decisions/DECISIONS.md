@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-25
+
+- **Agent** - [Small without session inputs is confirmed (D-1225-01)](DECISIONS-full.md#d-1225-01---small-without-session-inputs-is-confirmed-agent). Two seeds, two user sets. It is the candidate to replace the Small in the app. Export and app work wait for Jonathan.
+
 ## 2026-12-24
 
 - **Agent** - [Confirm the new Small and Tiny with second seeds (D-1224-03)](DECISIONS-full.md#d-1224-03---confirm-the-new-small-and-tiny-with-second-seeds-agent). Small holds at 0.14% on 761 other users. The new Tiny blend is 0.12% better than today's. Nearby cards follow.
