@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1225-03 - Push the new Small and Tiny to Anki fork main (You)
+
+Jonathan: "push those new models to main". In the Anki fork, `sm242io` (SM242) replaces `sm113` as Small's Instant model and `sm243io` (SM243) replaces `sm130io` for Tiny, blended with `sm130th` at 0.74. The two-head models, and so RWKV-Curve, stay as they are. Big is unchanged.
+
+**How.** Both are the first seeds, converted to 92 inputs by removing the masked session columns, which are all zero. Export parity is within 1.5e-6. Each gets a new answer-time head on the GPU, about 65 minutes. The nearby-cards run (SM244) pauses after its first pass to make room, then resumes. [Requirements before a push](https://github.com/JSchoreels/anki-rwkv/blob/409e8708/artifacts/small-model/sm245/design.md).
+
+**Order.** Small becomes the default once its head and the Rust tests pass. Tiny follows when its two remaining checks also pass (previous answer, larger user set). The approval covers the push to fork main, not a release, tag or Hugging Face upload. To undo, point the two sizes back to `sm113` and `sm130io`, which stay bundled.
+
 ### D-1225-02 - The new Tiny pair is confirmed (Agent)
 
 The second seed (SM243-MIXB) passed its [rules](https://github.com/JSchoreels/anki-rwkv/blob/e1de4c9f/artifacts/small-model/sm243/design-confirm.md) alone, with 297 GPU minutes of training and 73 of scoring.
