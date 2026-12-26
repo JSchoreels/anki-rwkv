@@ -244,6 +244,9 @@ def main():
             opt_muon.load_state_dict(s["muon"])
             opt_adamw.load_state_dict(s["adamw"])
             model.copy_downcast_(master, dtype=torch.bfloat16)
+            torch.set_rng_state(s["rng"].cpu())   # dropout
+            if s["cuda_rng"] is not None:
+                torch.cuda.set_rng_state(s["cuda_rng"].cpu())
             reviews, users_done, steps, nonfinite = s["reviews"], s["users_done"], s["steps"], s["nonfinite"]
             t0 -= s["seconds"]
             jobs = jobs[users_done:]
@@ -282,7 +285,8 @@ def main():
                 torch.save({"args": vars(args), "commit": provenance["commit"], "master": master.state_dict(),
                             "muon": opt_muon.state_dict(), "adamw": opt_adamw.state_dict(), "reviews": reviews,
                             "users_done": users_done, "steps": steps, "nonfinite": nonfinite,
-                            "seconds": time.perf_counter() - t0}, out / "snapshot.tmp")
+                            "seconds": time.perf_counter() - t0, "rng": torch.get_rng_state(),
+                            "cuda_rng": torch.cuda.get_rng_state() if device.type == "cuda" else None}, out / "snapshot.tmp")
                 os.replace(out / "snapshot.tmp", snap)
             if users_done % args.log_every == 0 or users_done == len(users) * args.passes:
                 dt = time.perf_counter() - t0
