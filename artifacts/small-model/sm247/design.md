@@ -21,3 +21,5 @@ Written on 2026-12-26 before the data was split and before any training. Approve
 There is no pass or fail bar. The result decides whether the long training is worth its two to three days. MIT Small follows with the same data and rules.
 
 **Amended on 2026-12-26 at 19:52, by Jonathan: about 15 constant passes before any cooldown.** `long.py` continues MIT Tiny from pass 3 (not from its short cooldown), then MIT Small from pass 1. Each pass is scored on the 300 stopping donors. A size stops early only after four passes without a new best. The cooldown is a separate step, decided on these results. The test donors are not scored again before that.
+
+**Learning-curve record, asked by Jonathan on 2026-12-26.** `history.py` keeps every epoch's model, its per-user losses and one line in `history.jsonl` (donors, reviews seen, updates, scores). When a size has all its epochs, they are also scored on the 700 test donors and the 678 public users. Those scores are only for comparing with later trainings on more donors, never for choosing an epoch: that uses the stopping donors. The 1,000 held-out donors must stay out of every later MIT training.
