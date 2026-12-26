@@ -13,6 +13,23 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1226-04 - RWKV use can be read from existing uploads (Agent)
+
+Jonathan asked for a way to recognise RWKV reviews without changing review-log entries and without new uploads.
+
+- **Preset switch.** The fork writes its settings into each preset's `other` JSON (`jschoreels.rwkv`, `jschoreels.fsrs`). `revlog_only_rules.preset_other` drops both, although the rules document says the fork's preset fields are kept. The archived originals still hold them. Of 126 test donors that uploaded from the fork, 84 have RWKV-Instant on and 21 RWKV-Curve.
+- **Per card.** RWKV-Curve stores its own S90 in `s` and leaves FSRS's state in `s_int` and `s_fast`. With the preset's FSRS-7 parameters, `s` can be recomputed. In RWKV-Curve presets, 75% of cards reviewed in the last 30 days do not match FSRS, against 11.5% in other presets. It only covers a card's last answer, and other causes exist, so it is a sign, not proof.
+- **Still unknown:** when RWKV was switched on, and donors who upload through the FSRS Helper add-on, which clears these settings.
+- **Proposed, waiting for Jonathan:** keep the two setting groups in the cleaning rules, and let the fork remember in the preset when RWKV was switched on or off.
+
+### D-1226-03 - The MIT family comes first (You)
+
+- **Names:** MIT Tiny, Small and Big are trained only on donations. Anki Tiny, Small and Big are trained on the public dataset. Mixed Tiny, Small and Big use both.
+- **Anki Tiny:** sm243io is the default on Anki fork main since commit [f917e4c51](https://github.com/JSchoreels/anki/commit/f917e4c51), with its two known drawbacks in the release notes. 3,754 Python RWKV tests pass. No release.
+- **MIT training starts,** Tiny first, then Small. Jonathan left the test-set size open: 2,000 donors now, or 700 now and 2,000 from later donors. Agent's choice: 700 test donors and 300 for choosing when to stop, now; donors who arrive later form a second, untouched test group.
+- **No teacher at first.** A teacher must itself be MIT. In SM174 a teacher gained 0.24% (curve) and 0.27% (instant) at 8,000 users, so MIT Big is not needed to start.
+- **Frozen copy:** 9,528 campaign donors, 1.02 billion reviews, December 26 at 11:05. Other sources are left out until their terms are confirmed.
+
 ### D-1226-02 - Small with nearby cards misses its calibration rule (Agent)
 
 SM244, one seed, two passes, 723 users, against SM242-MIX (the same model without the input).

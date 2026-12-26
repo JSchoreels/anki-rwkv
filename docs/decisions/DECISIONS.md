@@ -5,6 +5,10 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-26
 
+- **You** - [Focus on the MIT family; new model names; Tiny switched on in the fork (D-1226-03)](DECISIONS-full.md#d-1226-03---the-mit-family-comes-first-you). MIT = donations only, Anki = public dataset, Mixed = both.
+
+- **Agent** - [RWKV use can be read from existing uploads (D-1226-04)](DECISIONS-full.md#d-1226-04---rwkv-use-can-be-read-from-existing-uploads-agent). Our cleaning step drops it; the archived originals keep it.
+
 - **Agent** - [Small with nearby cards misses its calibration rule (D-1226-02)](DECISIONS-full.md#d-1226-02---small-with-nearby-cards-misses-its-calibration-rule-agent). LogLoss is 0.10% to 0.15% better. Closed unless Jonathan approves a second run.
 
 - **You** - [Compare public and donated data with Tiny trained from zero, scored on both kinds of users (D-1226-01)](DECISIONS-full.md#d-1226-01---public-against-donated-data-from-zero-you). Ready the same evening; nothing is published.
