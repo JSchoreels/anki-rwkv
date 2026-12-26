@@ -80,6 +80,25 @@
     "donated2025": -0.0005
    }
   },
+  "last 30 days, RWKV off": {
+   "users": 524,
+   "reviews": 1576020,
+   "recall": 0.7969,
+   "logloss": {
+    "tiny-app": 0.3747,
+    "tiny-new": 0.37431,
+    "small-new": 0.37302,
+    "public2025": 0.37775,
+    "donated2025": 0.3768
+   },
+   "predicted_minus_actual": {
+    "tiny-app": -0.0007,
+    "tiny-new": -0.0008,
+    "small-new": -0.0009,
+    "public2025": -0.0009,
+    "donated2025": -0.0008
+   }
+  },
   "donors: SM-2": {
    "users": 365,
    "reviews": 3263583,
@@ -118,6 +137,44 @@
     "donated2025": 0.0002
    }
   },
+  "last 30 days, RWKV on": {
+   "users": 67,
+   "reviews": 301572,
+   "recall": 0.7725,
+   "logloss": {
+    "tiny-app": 0.45151,
+    "tiny-new": 0.45098,
+    "small-new": 0.4498,
+    "public2025": 0.455,
+    "donated2025": 0.45292
+   },
+   "predicted_minus_actual": {
+    "tiny-app": -0.0033,
+    "tiny-new": -0.004,
+    "small-new": -0.0038,
+    "public2025": -0.0054,
+    "donated2025": 0.0
+   }
+  },
+  "last 30 days, only RWKV-Instant on": {
+   "users": 52,
+   "reviews": 264688,
+   "recall": 0.778,
+   "logloss": {
+    "tiny-app": 0.44892,
+    "tiny-new": 0.4484,
+    "small-new": 0.44739,
+    "public2025": 0.45241,
+    "donated2025": 0.45028
+   },
+   "predicted_minus_actual": {
+    "tiny-app": -0.0035,
+    "tiny-new": -0.0043,
+    "small-new": -0.0042,
+    "public2025": -0.0054,
+    "donated2025": 0.0001
+   }
+  },
   "last 30 days, FSRS range: uploaded from the fork": {
    "users": 95,
    "reviews": 345150,
@@ -135,6 +192,25 @@
     "small-new": -0.003,
     "public2025": -0.0048,
     "donated2025": -0.0016
+   }
+  },
+  "last 30 days, RWKV-Curve on": {
+   "users": 17,
+   "reviews": 36884,
+   "recall": 0.7332,
+   "logloss": {
+    "tiny-app": 0.47006,
+    "tiny-new": 0.46948,
+    "small-new": 0.4671,
+    "public2025": 0.47358,
+    "donated2025": 0.47189
+   },
+   "predicted_minus_actual": {
+    "tiny-app": -0.002,
+    "tiny-new": -0.0012,
+    "small-new": -0.0006,
+    "public2025": -0.0054,
+    "donated2025": -0.0006
    }
   }
  },
@@ -176,6 +252,15 @@
     "better": 289,
     "users": 484
    },
+   "last 30 days, RWKV off": {
+    "change": -0.252,
+    "ci": [
+     -0.34,
+     -0.172
+    ],
+    "better": 321,
+    "users": 524
+   },
    "donors: SM-2": {
     "change": 0.053,
     "ci": [
@@ -194,6 +279,24 @@
     "better": 175,
     "users": 376
    },
+   "last 30 days, RWKV on": {
+    "change": -0.456,
+    "ci": [
+     -0.592,
+     -0.285
+    ],
+    "better": 48,
+    "users": 67
+   },
+   "last 30 days, only RWKV-Instant on": {
+    "change": -0.471,
+    "ci": [
+     -0.618,
+     -0.286
+    ],
+    "better": 40,
+    "users": 52
+   },
    "last 30 days, FSRS range: uploaded from the fork": {
     "change": -0.442,
     "ci": [
@@ -202,6 +305,15 @@
     ],
     "better": 71,
     "users": 95
+   },
+   "last 30 days, RWKV-Curve on": {
+    "change": -0.357,
+    "ci": [
+     -0.678,
+     0.016
+    ],
+    "better": 10,
+    "users": 17
    },
    "donors minus public": {
     "change": -0.726,
@@ -248,6 +360,15 @@
     "better": 289,
     "users": 484
    },
+   "last 30 days, RWKV off": {
+    "change": -0.252,
+    "ci": [
+     -0.34,
+     -0.172
+    ],
+    "better": 321,
+    "users": 524
+   },
    "donors: SM-2": {
     "change": 0.053,
     "ci": [
@@ -266,6 +387,24 @@
     "better": 175,
     "users": 376
    },
+   "last 30 days, RWKV on": {
+    "change": -0.456,
+    "ci": [
+     -0.592,
+     -0.285
+    ],
+    "better": 48,
+    "users": 67
+   },
+   "last 30 days, only RWKV-Instant on": {
+    "change": -0.471,
+    "ci": [
+     -0.618,
+     -0.286
+    ],
+    "better": 40,
+    "users": 52
+   },
    "last 30 days, FSRS range: uploaded from the fork": {
     "change": -0.442,
     "ci": [
@@ -274,6 +413,15 @@
     ],
     "better": 71,
     "users": 95
+   },
+   "last 30 days, RWKV-Curve on": {
+    "change": -0.357,
+    "ci": [
+     -0.678,
+     0.016
+    ],
+    "better": 10,
+    "users": 17
    },
    "donors minus public": {
     "change": -0.726,
@@ -320,6 +468,15 @@
     "better": 91,
     "users": 484
    },
+   "last 30 days, RWKV off": {
+    "change": 0.813,
+    "ci": [
+     0.734,
+     0.895
+    ],
+    "better": 100,
+    "users": 524
+   },
    "donors: SM-2": {
     "change": 1.011,
     "ci": [
@@ -338,6 +495,24 @@
     "better": 103,
     "users": 376
    },
+   "last 30 days, RWKV on": {
+    "change": 0.774,
+    "ci": [
+     0.609,
+     0.909
+    ],
+    "better": 6,
+    "users": 67
+   },
+   "last 30 days, only RWKV-Instant on": {
+    "change": 0.777,
+    "ci": [
+     0.592,
+     0.923
+    ],
+    "better": 4,
+    "users": 52
+   },
    "last 30 days, FSRS range: uploaded from the fork": {
     "change": 0.788,
     "ci": [
@@ -346,6 +521,15 @@
     ],
     "better": 10,
     "users": 95
+   },
+   "last 30 days, RWKV-Curve on": {
+    "change": 0.75,
+    "ci": [
+     0.536,
+     1.059
+    ],
+    "better": 3,
+    "users": 17
    },
    "donors minus public": {
     "change": -0.289,
@@ -392,6 +576,15 @@
     "better": 96,
     "users": 484
    },
+   "last 30 days, RWKV off": {
+    "change": 0.559,
+    "ci": [
+     0.473,
+     0.653
+    ],
+    "better": 113,
+    "users": 524
+   },
    "donors: SM-2": {
     "change": 1.064,
     "ci": [
@@ -410,6 +603,24 @@
     "better": 98,
     "users": 376
    },
+   "last 30 days, RWKV on": {
+    "change": 0.314,
+    "ci": [
+     0.236,
+     0.405
+    ],
+    "better": 16,
+    "users": 67
+   },
+   "last 30 days, only RWKV-Instant on": {
+    "change": 0.303,
+    "ci": [
+     0.215,
+     0.397
+    ],
+    "better": 14,
+    "users": 52
+   },
    "last 30 days, FSRS range: uploaded from the fork": {
     "change": 0.343,
     "ci": [
@@ -418,6 +629,15 @@
     ],
     "better": 25,
     "users": 95
+   },
+   "last 30 days, RWKV-Curve on": {
+    "change": 0.39,
+    "ci": [
+     0.179,
+     0.706
+    ],
+    "better": 4,
+    "users": 17
    },
    "donors minus public": {
     "change": -1.022,
@@ -464,6 +684,15 @@
     "better": 315,
     "users": 484
    },
+   "last 30 days, RWKV off": {
+    "change": -0.104,
+    "ci": [
+     -0.124,
+     -0.085
+    ],
+    "better": 340,
+    "users": 524
+   },
    "donors: SM-2": {
     "change": -0.107,
     "ci": [
@@ -482,6 +711,24 @@
     "better": 221,
     "users": 376
    },
+   "last 30 days, RWKV on": {
+    "change": -0.116,
+    "ci": [
+     -0.154,
+     -0.066
+    ],
+    "better": 49,
+    "users": 67
+   },
+   "last 30 days, only RWKV-Instant on": {
+    "change": -0.115,
+    "ci": [
+     -0.155,
+     -0.057
+    ],
+    "better": 38,
+    "users": 52
+   },
    "last 30 days, FSRS range: uploaded from the fork": {
     "change": -0.112,
     "ci": [
@@ -490,6 +737,15 @@
     ],
     "better": 65,
     "users": 95
+   },
+   "last 30 days, RWKV-Curve on": {
+    "change": -0.123,
+    "ci": [
+     -0.267,
+     -0.033
+    ],
+    "better": 12,
+    "users": 17
    },
    "donors minus public": {
     "change": 0.035,
@@ -536,6 +792,15 @@
     "better": 348,
     "users": 484
    },
+   "last 30 days, RWKV off": {
+    "change": -0.344,
+    "ci": [
+     -0.385,
+     -0.306
+    ],
+    "better": 381,
+    "users": 524
+   },
    "donors: SM-2": {
     "change": -0.476,
     "ci": [
@@ -554,6 +819,24 @@
     "better": 265,
     "users": 376
    },
+   "last 30 days, RWKV on": {
+    "change": -0.262,
+    "ci": [
+     -0.358,
+     -0.174
+    ],
+    "better": 54,
+    "users": 67
+   },
+   "last 30 days, only RWKV-Instant on": {
+    "change": -0.226,
+    "ci": [
+     -0.322,
+     -0.121
+    ],
+    "better": 40,
+    "users": 52
+   },
    "last 30 days, FSRS range: uploaded from the fork": {
     "change": -0.288,
     "ci": [
@@ -562,6 +845,15 @@
     ],
     "better": 79,
     "users": 95
+   },
+   "last 30 days, RWKV-Curve on": {
+    "change": -0.506,
+    "ci": [
+     -0.977,
+     -0.283
+    ],
+    "better": 16,
+    "users": 17
    },
    "donors minus public": {
     "change": 0.207,

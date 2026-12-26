@@ -37,6 +37,8 @@ for pop in ("public", "donated"):
             if GROUP[u] == "random": cuts["donors"] = np.ones(len(th), bool)
             for i, n in enumerate(SCH): cuts["donors: " + n] = s == i
             cuts["last 30 days, FSRS range: " + ("uploaded from the fork" if u in FORK else "other donors")] = recent
+            with np.load(SCHED / f"{u}-rwkv.npz") as z: on, cu = (z["instant"] | z["curve"])[th - 1], z["curve"][th - 1]     # added 2026-12-26 after the first pair
+            cuts["last 30 days, RWKV on"] = recent & on; cuts["last 30 days, RWKV off"] = recent & ~on; cuts["last 30 days, RWKV-Curve on"] = recent & cu; cuts["last 30 days, only RWKV-Instant on"] = recent & on & ~cu
         E = {k: ll(p, y) for k, p in P.items()}
         for c, m in cuts.items():
             if m.any(): rows.setdefault(c, []).append(dict(n=int(m.sum()), y=float(y[m].sum()), **{k: (float(E[k][m].sum()), float(P[k][m].sum())) for k in P}))
