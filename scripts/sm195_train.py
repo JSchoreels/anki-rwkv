@@ -56,12 +56,14 @@ def sha256(path):
 def load_user(job):
     """Worker (SM189's, verbatim): (user, prepared batch on CPU, raw reviews) with the scorer's e2s-query / neighbour
     inputs, truncated to the user's first max_reviews reviews (None for users with fewer than 8 reviews)."""
-    user, max_reviews, seed = job
+    user, max_reviews, seed = job[:3]
     torch.set_num_threads(1)
     from scripts import compress_common as cc
     from scripts import sm31_inputs, sm71_leak
     from rwkv.prepare_batch import prepare
     data = cc.data_path()
+    if len(job) > 3:   # SM246 (opt-in): the slot's donor user from SM196's donations export; the batch seed stays the slot's
+        user, data = job[3], Path(job[4])
     frame = sm31_inputs.load_frame(data, user, "e2s-query")
     frame, _ = sm71_leak.neutralise(frame, "neighbour", data, user)
     frame = sm31_inputs.apply_frame(frame, "e2s-query")
@@ -71,7 +73,7 @@ def load_user(job):
         return user, None, len(frame)
     with sm31_inputs.query_patch("e2s-query"):
         samples = cc.make_samples(frame, user, len(frame))
-    return user, prepare(samples, seed=seed + user), len(frame)
+    return user, prepare(samples, seed=seed + job[0]), len(frame)
 
 
 def prefetch(pool, items, depth):

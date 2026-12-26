@@ -143,6 +143,9 @@ def main():
     ap.add_argument("--smoke", type=int, default=0, help="train only this many users (smoke; scratch out)")
     ap.add_argument("--user-list", default="", help="smoke only: comma-separated users")
     ap.add_argument("--log-every", type=int, default=100)
+    ap.add_argument("--plan", default="", help="SM246: SM196's plan.json; trains on its slots, cut at the slot's review count")
+    ap.add_argument("--donors", action="store_true", help="SM246: replace every slot by its donor (needs --plan)")
+    ap.add_argument("--passes", type=int, default=1, help="SM246: passes over the users, reshuffled each time; resumable per pass")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -168,6 +171,13 @@ def main():
     users = users[:args.users]
     if args.user_list:
         users = [int(u) for u in args.user_list.split(",")]
+    plan = None
+    if args.plan:
+        plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
+        provenance["plan_sha256"] = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
+        users = sorted(int(u) for u in plan["slots"])
+        random.Random(args.seed).shuffle(users)
+    assert plan is not None or not args.donors
     if args.smoke:
         users = users[:args.smoke]
     muon, decay, nodecay = optimizer_groups(master, writers)
@@ -178,7 +188,7 @@ def main():
                     if g["params"]]
     opt_adamw = torch.optim.AdamW(adamw_groups, betas=(0.9, 0.99), eps=1e-8)
     all_params = list(master.parameters()) + (list(writers.parameters()) if writers is not None else [])
-    total_steps = max(1, len(users) // args.accum_users)
+    total_steps = max(1, len(users) * args.passes // args.accum_users)
     groups_info = {"muon": [len(muon), sum(p.numel() for _, p in muon)],
                    "adamw_decay": [len(decay), sum(p.numel() for _, p in decay)],
                    "adamw_nodecay": [len(nodecay), sum(p.numel() for _, p in nodecay)]}
@@ -216,7 +226,28 @@ def main():
     model.train()
     if writers is not None:
         writers.train()
-    jobs = [(u, args.max_reviews, args.seed) for u in users]
+    jobs = []
+    for n in range(args.passes):   # SM246: pass 0 is the original order and batch seeds
+        order = list(users)
+        if n:
+            random.Random(args.seed + 10007 * n).shuffle(order)
+        for u in order:
+            cap = min(args.max_reviews, plan["slots"][str(u)][1]) if plan else args.max_reviews
+            jobs.append((u, cap, args.seed + 1000003 * n) + ((plan["slots"][str(u)][0], plan["data"]) if args.donors else ()))
+    snap, snap_every = out / "snapshot.pth", len(users)
+    if args.passes > 1:
+        assert args.accum_users == 1 and writers is None
+        if snap.exists():
+            s = torch.load(snap, map_location=device, weights_only=False)
+            assert s["args"] == vars(args) and s["commit"] == provenance["commit"], "snapshot of another run"
+            master.load_state_dict(s["master"])
+            opt_muon.load_state_dict(s["muon"])
+            opt_adamw.load_state_dict(s["adamw"])
+            model.copy_downcast_(master, dtype=torch.bfloat16)
+            reviews, users_done, steps, nonfinite = s["reviews"], s["users_done"], s["steps"], s["nonfinite"]
+            t0 -= s["seconds"]
+            jobs = jobs[users_done:]
+            print(json.dumps({"resumed_at_users": users_done}), flush=True)
     with ProcessPoolExecutor(max_workers=args.workers, mp_context=ctx) as pool:
         for user, batch, n_raw in prefetch(pool, jobs, args.workers):
             users_done += 1
@@ -247,7 +278,13 @@ def main():
                 mult = step_opt(steps)
                 steps += 1
                 acc = 0
-            if users_done % args.log_every == 0 or users_done == len(users):
+            if args.passes > 1 and users_done % snap_every == 0:
+                torch.save({"args": vars(args), "commit": provenance["commit"], "master": master.state_dict(),
+                            "muon": opt_muon.state_dict(), "adamw": opt_adamw.state_dict(), "reviews": reviews,
+                            "users_done": users_done, "steps": steps, "nonfinite": nonfinite,
+                            "seconds": time.perf_counter() - t0}, out / "snapshot.tmp")
+                os.replace(out / "snapshot.tmp", snap)
+            if users_done % args.log_every == 0 or users_done == len(users) * args.passes:
                 dt = time.perf_counter() - t0
                 if gate_n:
                     last_gates = {k: round(v / gate_n, 6) for k, v in gate_sum.items()}
