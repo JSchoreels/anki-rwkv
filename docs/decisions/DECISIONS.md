@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-26
 
+- **Agent** - [Donated data fits today's users better than public data (D-1226-05)](DECISIONS-full.md#d-1226-05---donated-data-fits-todays-users-better-than-public-data-agent). 0.16% better on donors, 0.57% worse on public users, from two matched pairs.
+
 - **You** - [Focus on the MIT family; new model names; Tiny switched on in the fork (D-1226-03)](DECISIONS-full.md#d-1226-03---the-mit-family-comes-first-you). MIT = donations only, Anki = public dataset, Mixed = both.
 
 - **Agent** - [RWKV use can be read from existing uploads (D-1226-04)](DECISIONS-full.md#d-1226-04---rwkv-use-can-be-read-from-existing-uploads-agent). Our cleaning step drops it; the archived originals keep it.

@@ -13,6 +13,24 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1226-05 - Donated data fits today's users better than public data (Agent)
+
+SM246, answering D-1226-01. Instant LogLoss of Tiny trained from zero on donated reviews, against the same training on public reviews, mean of two seeds:
+
+| Scored on | Change [95% interval] | Seed 2025, seed 2026 |
+| --- | --- | --- |
+| 528 random donors | -0.163% [-0.208, -0.118] | -0.165%, -0.161% |
+| 678 public users | +0.573% [0.503, 0.644] | +0.561%, +0.586% |
+| Donors, FSRS reviews | -0.280% [-0.322, -0.239] | -0.281%, -0.280% |
+| Donors, SM-2 reviews | +0.075% [-0.051, 0.205] | +0.053%, +0.097% |
+| Last 30 days, RWKV on (67 donors) | -0.413% [-0.515, -0.292] | -0.456%, -0.369% |
+| Last 30 days, RWKV off | -0.251% [-0.329, -0.179] | -0.252%, -0.250% |
+
+- **Rule:** a change within 0.10% would have been "about equal". Neither group is.
+- **Deleted cards** explain part of the public loss: +1.241% on cards deleted since, +0.345% on cards that still exist. This split and the RWKV split were added after the first pair.
+- **Limits:** RWKV on or off is the setting at the newest upload, not a record per review. Runs are short. Donors were drawn from those without shared reviews.
+- **Consequence:** accuracy on public users alone understates what donated data brings to the app. MIT models are judged on both groups, with donors first.
+
 ### D-1226-04 - RWKV use can be read from existing uploads (Agent)
 
 Jonathan asked for a way to recognise RWKV reviews without changing review-log entries and without new uploads.
