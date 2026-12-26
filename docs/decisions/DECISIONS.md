@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-26
 
+- **Agent** - [Small with nearby cards misses its calibration rule (D-1226-02)](DECISIONS-full.md#d-1226-02---small-with-nearby-cards-misses-its-calibration-rule-agent). LogLoss is 0.10% to 0.15% better. Closed unless Jonathan approves a second run.
+
 - **You** - [Compare public and donated data with Tiny trained from zero, scored on both kinds of users (D-1226-01)](DECISIONS-full.md#d-1226-01---public-against-donated-data-from-zero-you). Ready the same evening; nothing is published.
 
 ## 2026-12-25

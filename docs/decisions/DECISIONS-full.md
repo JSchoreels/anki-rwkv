@@ -13,6 +13,20 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1226-02 - Small with nearby cards misses its calibration rule (Agent)
+
+SM244, one seed, two passes, 723 users, against SM242-MIX (the same model without the input).
+
+| Rule | Result | Pass |
+| --- | --- | --- |
+| Question time at least 0.05% lower | -0.0994% [-0.1156, -0.0842] | yes |
+| Previous answer no higher | -0.1510% [-0.1712, -0.1321] | yes |
+| Four-grade loss, grade given pass | -0.075%, -0.045% | yes |
+| Calibration error at most 0.0005 higher | +0.0011 at question time, +0.0006 at the previous answer | **no** |
+| Idle due counts | 255 users changed, 257 without the input | yes |
+
+**The rule says close it, so it is closed.** The miss may be luck of the run: SM242's second seed has a calibration error of 0.00168 at question time, above this model's 0.00129, while the seed used as control has 0.00024. That was looked up after the result, so it does not change the verdict. It is a reason to ask Jonathan for a second seed (about 11 hours plus 1.8 hours of scoring), judged against SM242's second seed under the same rules. The app would also need a lookup of neighbouring cards, whose cost is not measured.
+
 ### D-1226-01 - Public against donated data, from zero (You)
 
 Jonathan asked for a comparison based on training from scratch, with time until 18:00 or 21:00, scored on both old and new data, and split by scheduler where possible. SM246, [rules committed before any score](https://github.com/JSchoreels/anki-rwkv/blob/a58fa071/artifacts/small-model/sm246/design.md).
