@@ -301,3 +301,53 @@ def apply_curve_terms(model, spec):
                 raise ValueError(f"curve_terms.{key} must be finite, got {val!r}")
             setattr(model, attr, val)
     return {key: getattr(model, attr) for key, attr in CURVE_TERM_KEYS.items()}
+
+
+DEFAULT_CONTRACTIVE_STREAMS = ("deck_id", "preset_id", "user_id")
+
+
+def apply_contractive_penalty(model, spec):
+    """Validate and apply the opt-in `contractive` training penalty (`true` or `{"scale": ..., "streams": [...]}`)."""
+    if spec is None or spec is False:
+        if hasattr(model, "contractive_scale"):
+            model.contractive_scale = 0.0
+            for i, layer in model.layer_steps:
+                block = getattr(getattr(model.rwkv_modules, str(i)).blocks, str(layer))
+                block.contractive_on = False
+                block._contractive_active = False
+                block._contractive_sq = []
+                block._contractive_n = []
+        return None
+    from expertium.variants import BATCH_STREAMS
+    if spec is True:
+        scale = 0.1
+        streams = list(DEFAULT_CONTRACTIVE_STREAMS)
+    elif isinstance(spec, dict):
+        unknown = set(spec) - {"scale", "streams"}
+        if unknown:
+            raise ValueError(f"Unknown contractive keys {sorted(unknown)}")
+        raw_scale = spec.get("scale", 0.1)
+        if isinstance(raw_scale, bool) or not isinstance(raw_scale, (int, float)):
+            raise ValueError(f"contractive.scale must be a finite float >= 0, got {raw_scale!r}")
+        scale = float(raw_scale)
+        if not math.isfinite(scale) or scale < 0.0:
+            raise ValueError(f"contractive.scale must be finite and >= 0, got {scale!r}")
+        raw_streams = spec.get("streams", list(DEFAULT_CONTRACTIVE_STREAMS))
+        if (not isinstance(raw_streams, (list, tuple)) or not raw_streams
+                or any(not isinstance(s, str) or s not in BATCH_STREAMS for s in raw_streams)
+                or len(set(raw_streams)) != len(raw_streams)):
+            raise ValueError(f"contractive.streams must be distinct names from {BATCH_STREAMS}")
+        streams = list(raw_streams)
+    else:
+        raise ValueError(f"contractive must be a bool or dict, got {type(spec).__name__}")
+    if not hasattr(model, "contractive_scale"):
+        raise ValueError("contractive needs the Expertium variant loss (VariantSrsRWKV)")
+    model.contractive_scale = scale
+    stream_indices = {BATCH_STREAMS.index(s) for s in streams}
+    for i, layer in model.layer_steps:
+        block = getattr(getattr(model.rwkv_modules, str(i)).blocks, str(layer))
+        block.contractive_on = scale > 0.0 and i in stream_indices
+        block._contractive_active = False
+        block._contractive_sq = []
+        block._contractive_n = []
+    return {"scale": scale, "streams": streams}
