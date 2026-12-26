@@ -15,14 +15,14 @@ def ticket(purpose, minutes, out, *cmd, claims=("gpu",)):
     log(f"ticket: {purpose}")
     with open(G / out, "a") as f:
         rc = subprocess.call([PY, str(ROOT / "scripts/r01_queue.py"), "run", "--owner", "sm246", "--purpose", purpose, *(x for c in claims for x in ("--claim", c)), "--expected-minutes", str(minutes), "--launched-by", "detached run_all.py", "--", PY, "-X", "utf8", *cmd],
-                             cwd=RUN, env=ENV, stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW)
+                             cwd=ROOT, env=ENV, stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW)
     if rc: log(f"SM246 STOP: exit {rc} in {purpose}"); sys.exit(1)
 
 
 def train(arm, seed):
     out = RUN / f"work/train/{arm}{seed}"; res = out / "result.json"
     if not res.exists():
-        ticket(f"Tiny from zero on {arm} reviews, seed {seed} (SM246)", 120, f"train-{arm}{seed}.out", "scripts/sm199_train.py", "--arch", "w64-c1-d2p1u1", "--writer", "none", "--seed", str(seed), "--out", str(out), "--plan", PLAN, "--passes", str(PASSES), *(["--donors"] if arm == "donated" else []), claims=("gpu", "training-source"))
+        ticket(f"Tiny from zero on {arm} reviews, seed {seed} (SM246)", 120, f"train-{arm}{seed}.out", str(RUN / "scripts/sm199_train.py"), "--arch", "w64-c1-d2p1u1", "--writer", "none", "--seed", str(seed), "--out", str(out), "--plan", PLAN, "--passes", str(PASSES), *(["--donors"] if arm == "donated" else []), claims=("gpu", "training-source"))
     r = json.loads(res.read_text()); assert r["status"] == "complete" and r["reviews"] == PASSES * REVIEWS and r["steps"] == PASSES * 2500 and not r["dirty"] and r["sm179_inputs"] == "", "training incomplete or unmatched"
     log(f"{arm}{seed}: {r['training_seconds'] / 60:.0f} min, {r['reviews_per_second']} reviews/s, {r['reviews']} reviews")
 

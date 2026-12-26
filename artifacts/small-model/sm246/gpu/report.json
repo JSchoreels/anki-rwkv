@@ -1,0 +1,258 @@
+{
+ "sets": [
+  "app"
+ ],
+ "groups": {
+  "public users": {
+   "users": 678,
+   "reviews": 24486974,
+   "recall": 0.8572,
+   "logloss": {
+    "tiny-app": 0.26896,
+    "tiny-new": 0.26859,
+    "small-new": 0.26706
+   },
+   "predicted_minus_actual": {
+    "tiny-app": 0.0003,
+    "tiny-new": 0.0004,
+    "small-new": -0.0001
+   }
+  },
+  "donors": {
+   "users": 528,
+   "reviews": 15694274,
+   "recall": 0.8114,
+   "logloss": {
+    "tiny-app": 0.35711,
+    "tiny-new": 0.35673,
+    "small-new": 0.35544
+   },
+   "predicted_minus_actual": {
+    "tiny-app": -0.0002,
+    "tiny-new": -0.0003,
+    "small-new": -0.0008
+   }
+  },
+  "donors: FSRS": {
+   "users": 586,
+   "reviews": 15203792,
+   "recall": 0.8044,
+   "logloss": {
+    "tiny-app": 0.37767,
+    "tiny-new": 0.37731,
+    "small-new": 0.37604
+   },
+   "predicted_minus_actual": {
+    "tiny-app": -0.001,
+    "tiny-new": -0.0011,
+    "small-new": -0.0015
+   }
+  },
+  "last 30 days, FSRS range: other donors": {
+   "users": 484,
+   "reviews": 1532442,
+   "recall": 0.7977,
+   "logloss": {
+    "tiny-app": 0.37489,
+    "tiny-new": 0.3745,
+    "small-new": 0.37322
+   },
+   "predicted_minus_actual": {
+    "tiny-app": -0.0006,
+    "tiny-new": -0.0009,
+    "small-new": -0.001
+   }
+  },
+  "donors: SM-2": {
+   "users": 365,
+   "reviews": 3263583,
+   "recall": 0.8581,
+   "logloss": {
+    "tiny-app": 0.29966,
+    "tiny-new": 0.29934,
+    "small-new": 0.29791
+   },
+   "predicted_minus_actual": {
+    "tiny-app": -0.0001,
+    "tiny-new": -0.0001,
+    "small-new": -0.0002
+   }
+  },
+  "donors: learning steps or unknown": {
+   "users": 376,
+   "reviews": 1362164,
+   "recall": 0.777,
+   "logloss": {
+    "tiny-app": 0.33769,
+    "tiny-new": 0.33724,
+    "small-new": 0.33595
+   },
+   "predicted_minus_actual": {
+    "tiny-app": 0.0019,
+    "tiny-new": 0.0016,
+    "small-new": 0.0004
+   }
+  },
+  "last 30 days, FSRS range: uploaded from the fork": {
+   "users": 95,
+   "reviews": 345150,
+   "recall": 0.7719,
+   "logloss": {
+    "tiny-app": 0.44098,
+    "tiny-new": 0.44048,
+    "small-new": 0.43921
+   },
+   "predicted_minus_actual": {
+    "tiny-app": -0.0034,
+    "tiny-new": -0.0034,
+    "small-new": -0.003
+   }
+  }
+ },
+ "changes": {
+  "new Tiny vs today's Tiny": {
+   "public users": {
+    "change": -0.14,
+    "ci": [
+     -0.153,
+     -0.127
+    ],
+    "better": 575,
+    "users": 678
+   },
+   "donors": {
+    "change": -0.105,
+    "ci": [
+     -0.116,
+     -0.094
+    ],
+    "better": 420,
+    "users": 528
+   },
+   "donors: FSRS": {
+    "change": -0.096,
+    "ci": [
+     -0.107,
+     -0.087
+    ],
+    "better": 469,
+    "users": 586
+   },
+   "last 30 days, FSRS range: other donors": {
+    "change": -0.105,
+    "ci": [
+     -0.126,
+     -0.085
+    ],
+    "better": 315,
+    "users": 484
+   },
+   "donors: SM-2": {
+    "change": -0.107,
+    "ci": [
+     -0.135,
+     -0.079
+    ],
+    "better": 253,
+    "users": 365
+   },
+   "donors: learning steps or unknown": {
+    "change": -0.131,
+    "ci": [
+     -0.167,
+     -0.097
+    ],
+    "better": 221,
+    "users": 376
+   },
+   "last 30 days, FSRS range: uploaded from the fork": {
+    "change": -0.112,
+    "ci": [
+     -0.152,
+     -0.073
+    ],
+    "better": 65,
+    "users": 95
+   },
+   "donors minus public": {
+    "change": 0.035,
+    "ci": [
+     0.018,
+     0.052
+    ]
+   }
+  },
+  "new Small vs new Tiny": {
+   "public users": {
+    "change": -0.57,
+    "ci": [
+     -0.61,
+     -0.533
+    ],
+    "better": 643,
+    "users": 678
+   },
+   "donors": {
+    "change": -0.363,
+    "ci": [
+     -0.396,
+     -0.333
+    ],
+    "better": 461,
+    "users": 528
+   },
+   "donors: FSRS": {
+    "change": -0.337,
+    "ci": [
+     -0.365,
+     -0.311
+    ],
+    "better": 510,
+    "users": 586
+   },
+   "last 30 days, FSRS range: other donors": {
+    "change": -0.34,
+    "ci": [
+     -0.38,
+     -0.302
+    ],
+    "better": 348,
+    "users": 484
+   },
+   "donors: SM-2": {
+    "change": -0.476,
+    "ci": [
+     -0.572,
+     -0.399
+    ],
+    "better": 258,
+    "users": 365
+   },
+   "donors: learning steps or unknown": {
+    "change": -0.383,
+    "ci": [
+     -0.458,
+     -0.314
+    ],
+    "better": 265,
+    "users": 376
+   },
+   "last 30 days, FSRS range: uploaded from the fork": {
+    "change": -0.288,
+    "ci": [
+     -0.386,
+     -0.205
+    ],
+    "better": 79,
+    "users": 95
+   },
+   "donors minus public": {
+    "change": 0.207,
+    "ci": [
+     0.158,
+     0.257
+    ]
+   }
+  }
+ }
+}
