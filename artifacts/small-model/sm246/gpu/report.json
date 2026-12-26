@@ -1,6 +1,7 @@
 {
  "sets": [
-  "app"
+  "app",
+  "s2025"
  ],
  "groups": {
   "public users": {
@@ -10,12 +11,16 @@
    "logloss": {
     "tiny-app": 0.26896,
     "tiny-new": 0.26859,
-    "small-new": 0.26706
+    "small-new": 0.26706,
+    "public2025": 0.27187,
+    "donated2025": 0.27339
    },
    "predicted_minus_actual": {
     "tiny-app": 0.0003,
     "tiny-new": 0.0004,
-    "small-new": -0.0001
+    "small-new": -0.0001,
+    "public2025": -0.0002,
+    "donated2025": -0.0011
    }
   },
   "donors": {
@@ -25,12 +30,16 @@
    "logloss": {
     "tiny-app": 0.35711,
     "tiny-new": 0.35673,
-    "small-new": 0.35544
+    "small-new": 0.35544,
+    "public2025": 0.35993,
+    "donated2025": 0.35934
    },
    "predicted_minus_actual": {
     "tiny-app": -0.0002,
     "tiny-new": -0.0003,
-    "small-new": -0.0008
+    "small-new": -0.0008,
+    "public2025": -0.0009,
+    "donated2025": -0.0008
    }
   },
   "donors: FSRS": {
@@ -40,12 +49,16 @@
    "logloss": {
     "tiny-app": 0.37767,
     "tiny-new": 0.37731,
-    "small-new": 0.37604
+    "small-new": 0.37604,
+    "public2025": 0.38072,
+    "donated2025": 0.37965
    },
    "predicted_minus_actual": {
     "tiny-app": -0.001,
     "tiny-new": -0.0011,
-    "small-new": -0.0015
+    "small-new": -0.0015,
+    "public2025": -0.002,
+    "donated2025": -0.0012
    }
   },
   "last 30 days, FSRS range: other donors": {
@@ -55,12 +68,16 @@
    "logloss": {
     "tiny-app": 0.37489,
     "tiny-new": 0.3745,
-    "small-new": 0.37322
+    "small-new": 0.37322,
+    "public2025": 0.37793,
+    "donated2025": 0.37698
    },
    "predicted_minus_actual": {
     "tiny-app": -0.0006,
     "tiny-new": -0.0009,
-    "small-new": -0.001
+    "small-new": -0.001,
+    "public2025": -0.0009,
+    "donated2025": -0.0005
    }
   },
   "donors: SM-2": {
@@ -70,12 +87,16 @@
    "logloss": {
     "tiny-app": 0.29966,
     "tiny-new": 0.29934,
-    "small-new": 0.29791
+    "small-new": 0.29791,
+    "public2025": 0.30269,
+    "donated2025": 0.30285
    },
    "predicted_minus_actual": {
     "tiny-app": -0.0001,
     "tiny-new": -0.0001,
-    "small-new": -0.0002
+    "small-new": -0.0002,
+    "public2025": -0.0007,
+    "donated2025": -0.0009
    }
   },
   "donors: learning steps or unknown": {
@@ -85,12 +106,16 @@
    "logloss": {
     "tiny-app": 0.33769,
     "tiny-new": 0.33724,
-    "small-new": 0.33595
+    "small-new": 0.33595,
+    "public2025": 0.34021,
+    "donated2025": 0.3403
    },
    "predicted_minus_actual": {
     "tiny-app": 0.0019,
     "tiny-new": 0.0016,
-    "small-new": 0.0004
+    "small-new": 0.0004,
+    "public2025": 0.0009,
+    "donated2025": 0.0002
    }
   },
   "last 30 days, FSRS range: uploaded from the fork": {
@@ -100,16 +125,308 @@
    "logloss": {
     "tiny-app": 0.44098,
     "tiny-new": 0.44048,
-    "small-new": 0.43921
+    "small-new": 0.43921,
+    "public2025": 0.44445,
+    "donated2025": 0.44249
    },
    "predicted_minus_actual": {
     "tiny-app": -0.0034,
     "tiny-new": -0.0034,
-    "small-new": -0.003
+    "small-new": -0.003,
+    "public2025": -0.0048,
+    "donated2025": -0.0016
    }
   }
  },
  "changes": {
+  "donated-trained vs public-trained, all seeds": {
+   "public users": {
+    "change": 0.561,
+    "ci": [
+     0.486,
+     0.639
+    ],
+    "better": 126,
+    "users": 678
+   },
+   "donors": {
+    "change": -0.165,
+    "ci": [
+     -0.211,
+     -0.119
+    ],
+    "better": 332,
+    "users": 528
+   },
+   "donors: FSRS": {
+    "change": -0.281,
+    "ci": [
+     -0.326,
+     -0.238
+    ],
+    "better": 400,
+    "users": 586
+   },
+   "last 30 days, FSRS range: other donors": {
+    "change": -0.25,
+    "ci": [
+     -0.341,
+     -0.16
+    ],
+    "better": 289,
+    "users": 484
+   },
+   "donors: SM-2": {
+    "change": 0.053,
+    "ci": [
+     -0.076,
+     0.185
+    ],
+    "better": 179,
+    "users": 365
+   },
+   "donors: learning steps or unknown": {
+    "change": 0.029,
+    "ci": [
+     -0.083,
+     0.144
+    ],
+    "better": 175,
+    "users": 376
+   },
+   "last 30 days, FSRS range: uploaded from the fork": {
+    "change": -0.442,
+    "ci": [
+     -0.583,
+     -0.316
+    ],
+    "better": 71,
+    "users": 95
+   },
+   "donors minus public": {
+    "change": -0.726,
+    "ci": [
+     -0.818,
+     -0.637
+    ]
+   }
+  },
+  "donated vs public, seed 2025": {
+   "public users": {
+    "change": 0.561,
+    "ci": [
+     0.486,
+     0.639
+    ],
+    "better": 126,
+    "users": 678
+   },
+   "donors": {
+    "change": -0.165,
+    "ci": [
+     -0.211,
+     -0.119
+    ],
+    "better": 332,
+    "users": 528
+   },
+   "donors: FSRS": {
+    "change": -0.281,
+    "ci": [
+     -0.326,
+     -0.238
+    ],
+    "better": 400,
+    "users": 586
+   },
+   "last 30 days, FSRS range: other donors": {
+    "change": -0.25,
+    "ci": [
+     -0.341,
+     -0.16
+    ],
+    "better": 289,
+    "users": 484
+   },
+   "donors: SM-2": {
+    "change": 0.053,
+    "ci": [
+     -0.076,
+     0.185
+    ],
+    "better": 179,
+    "users": 365
+   },
+   "donors: learning steps or unknown": {
+    "change": 0.029,
+    "ci": [
+     -0.083,
+     0.144
+    ],
+    "better": 175,
+    "users": 376
+   },
+   "last 30 days, FSRS range: uploaded from the fork": {
+    "change": -0.442,
+    "ci": [
+     -0.583,
+     -0.316
+    ],
+    "better": 71,
+    "users": 95
+   },
+   "donors minus public": {
+    "change": -0.726,
+    "ci": [
+     -0.818,
+     -0.637
+    ]
+   }
+  },
+  "public-trained vs today's Tiny": {
+   "public users": {
+    "change": 1.08,
+    "ci": [
+     1.007,
+     1.159
+    ],
+    "better": 13,
+    "users": 678
+   },
+   "donors": {
+    "change": 0.791,
+    "ci": [
+     0.738,
+     0.848
+    ],
+    "better": 35,
+    "users": 528
+   },
+   "donors: FSRS": {
+    "change": 0.808,
+    "ci": [
+     0.753,
+     0.864
+    ],
+    "better": 46,
+    "users": 586
+   },
+   "last 30 days, FSRS range: other donors": {
+    "change": 0.81,
+    "ci": [
+     0.729,
+     0.89
+    ],
+    "better": 91,
+    "users": 484
+   },
+   "donors: SM-2": {
+    "change": 1.011,
+    "ci": [
+     0.891,
+     1.144
+    ],
+    "better": 66,
+    "users": 365
+   },
+   "donors: learning steps or unknown": {
+    "change": 0.746,
+    "ci": [
+     0.631,
+     0.889
+    ],
+    "better": 103,
+    "users": 376
+   },
+   "last 30 days, FSRS range: uploaded from the fork": {
+    "change": 0.788,
+    "ci": [
+     0.657,
+     0.95
+    ],
+    "better": 10,
+    "users": 95
+   },
+   "donors minus public": {
+    "change": -0.289,
+    "ci": [
+     -0.386,
+     -0.196
+    ]
+   }
+  },
+  "donated-trained vs today's Tiny": {
+   "public users": {
+    "change": 1.647,
+    "ci": [
+     1.527,
+     1.777
+    ],
+    "better": 4,
+    "users": 678
+   },
+   "donors": {
+    "change": 0.625,
+    "ci": [
+     0.56,
+     0.693
+    ],
+    "better": 54,
+    "users": 528
+   },
+   "donors: FSRS": {
+    "change": 0.524,
+    "ci": [
+     0.477,
+     0.574
+    ],
+    "better": 67,
+    "users": 586
+   },
+   "last 30 days, FSRS range: other donors": {
+    "change": 0.558,
+    "ci": [
+     0.472,
+     0.654
+    ],
+    "better": 96,
+    "users": 484
+   },
+   "donors: SM-2": {
+    "change": 1.064,
+    "ci": [
+     0.894,
+     1.249
+    ],
+    "better": 74,
+    "users": 365
+   },
+   "donors: learning steps or unknown": {
+    "change": 0.775,
+    "ci": [
+     0.636,
+     0.939
+    ],
+    "better": 98,
+    "users": 376
+   },
+   "last 30 days, FSRS range: uploaded from the fork": {
+    "change": 0.343,
+    "ci": [
+     0.244,
+     0.455
+    ],
+    "better": 25,
+    "users": 95
+   },
+   "donors minus public": {
+    "change": -1.022,
+    "ci": [
+     -1.161,
+     -0.881
+    ]
+   }
+  },
   "new Tiny vs today's Tiny": {
    "public users": {
     "change": -0.14,
