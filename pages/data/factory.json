@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-26T19:52:36+01:00",
- "updated": "2026-12-26 19:52",
- "material": "91e03d04e5f368e5",
+ "generated_at": "2026-12-26T19:57:42+01:00",
+ "updated": "2026-12-26 19:57",
+ "material": "e66805b7b5258199",
  "summary": "running 003147",
  "graph": {
   "version": 1,
@@ -17741,17 +17741,17 @@
  },
  "now": [
   {
-   "what": "Train the first MIT Small from zero, on the same donated reviews and with the same rules as MIT Tiny (SM247).",
+   "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
    "id": "SM247-MIT-SMALL, ticket 003147",
    "kind": "gpu-train",
-   "decides": "Does the bigger model get more out of the donations, and which size gets the long training?",
+   "decides": "How good does MIT Small get before the cooldown?",
    "why": "",
    "job": "MIT Small on donations: pass 1 (SM247)",
    "linked": true,
    "track": "data",
    "ticket": "003147-sm247",
    "started": "18:47",
-   "elapsed": "1:05",
+   "elapsed": "1:10",
    "progress": null,
    "eta": ""
   }
@@ -17926,7 +17926,7 @@
  "waiting": [
   {
    "ticket": "003148-sm247",
-   "id": "SM247-MIT-TINY",
+   "id": "SM247-MIT-TINY-LONG",
    "what": "MIT Tiny on donations: pass 4 (SM247)",
    "flags": "expected 78 min"
   }
@@ -17944,7 +17944,7 @@
   },
   {
    "ticket": "003145-sm247",
-   "id": "SM247-MIT-TINY",
+   "id": "SM247-MIT-TINY-LONG",
    "what": "MIT Tiny: scoring on public users (SM247)",
    "outcome": "",
    "ended": "18:46",
@@ -17964,7 +17964,7 @@
   },
   {
    "ticket": "003143-sm247",
-   "id": "SM247-MIT-TINY",
+   "id": "SM247-MIT-TINY-LONG",
    "what": "MIT Tiny on donations: final pass (SM247)",
    "outcome": "",
    "ended": "18:38",
@@ -17974,7 +17974,7 @@
   },
   {
    "ticket": "003142-sm247",
-   "id": "SM247-MIT-TINY",
+   "id": "SM247-MIT-TINY-LONG",
    "what": "MIT Tiny: scoring on stop users (SM247)",
    "outcome": "",
    "ended": "17:34",
@@ -17984,7 +17984,7 @@
   },
   {
    "ticket": "003141-sm247",
-   "id": "SM247-MIT-TINY",
+   "id": "SM247-MIT-TINY-LONG",
    "what": "MIT Tiny on donations: pass 3 (SM247)",
    "outcome": "",
    "ended": "17:33",
@@ -18217,23 +18217,33 @@
    "what": "Train the first MIT Tiny from zero, on donated reviews only: 8,526 donors, 786 million reviews per pass, up to four passes (SM247).",
    "when": "Finished December 26 at 18:47 Brussels · 256 training minutes and 12 scoring minutes",
    "decides": "How far is a model trained only on donations from today's Anki Tiny?",
+   "state": "done",
+   "ended_at": "2026-12-26T18:46:57+01:00"
+  },
+  {
+   "id": "SM247-MIT-TINY-LONG",
+   "track": "data",
+   "kind": "gpu-train",
+   "minutes": 785,
+   "what": "Continue MIT Tiny on donations only, from epoch 3 to epoch 15 at a constant learning rate, before any cooldown (SM247).",
+   "when": "Starts December 26 about 20:45 Brussels · until about 10:00 on December 27",
+   "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
    "state": "waiting",
-   "ended_at": "2026-12-26T18:46:57+01:00",
    "ticket": "003148-sm247"
   },
   {
    "id": "SM247-MIT-SMALL",
    "track": "data",
    "kind": "gpu-train",
-   "minutes": 640,
-   "what": "Train the first MIT Small from zero, on the same donated reviews and with the same rules as MIT Tiny (SM247).",
-   "when": "Started December 26 at 18:47 Brussels · results about 05:30 on December 27",
-   "decides": "Does the bigger model get more out of the donations, and which size gets the long training?",
+   "minutes": 1800,
+   "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
+   "when": "Epoch 1 running since December 26 at 18:47 Brussels · epochs 2 to 15 after MIT Tiny, until about 14:00 on December 28",
+   "decides": "How good does MIT Small get before the cooldown?",
    "state": "running",
    "started": "18:47",
    "ticket": "003147-sm247",
    "started_at": "2026-11-26T19:44:47+01:00",
-   "ends_at": "2026-11-27T06:24:47+01:00"
+   "ends_at": "2026-11-28T01:44:47+01:00"
   },
   {
    "id": "SM233-READ",
