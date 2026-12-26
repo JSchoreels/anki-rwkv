@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-26T11:15:40+01:00",
- "updated": "2026-12-26 11:15",
- "material": "123c3a237c0c0ad4",
+ "generated_at": "2026-12-26T12:06:36+01:00",
+ "updated": "2026-12-26 12:06",
+ "material": "104223ede38335c2",
  "summary": "running 003133",
  "graph": {
   "version": 1,
@@ -17751,7 +17751,7 @@
    "track": "data",
    "ticket": "003133-sm246",
    "started": "10:35",
-   "elapsed": "0:40",
+   "elapsed": "1:31",
    "progress": null,
    "eta": "~14:39"
   }
@@ -17923,7 +17923,14 @@
    ]
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "ticket": "003134-sm247",
+   "id": "SM247-MIT-TINY",
+   "what": "MIT Tiny: trainer smoke test (SM247)",
+   "flags": "expected 6 min"
+  }
+ ],
  "recent": [
   {
    "ticket": "003132-sm246",
@@ -18208,12 +18215,13 @@
   {
    "id": "SM247-MIT-TINY",
    "track": "data",
-   "kind": "cpu",
-   "minutes": 120,
-   "what": "Prepare every campaign donation for the first MIT Tiny (SM247): one frozen copy, 1,000 donors set aside for tests, overlaps removed.",
-   "when": "Started December 26 at 11:01 Brussels · training follows once the checks pass",
-   "decides": "Is the data clean enough to train the first model that uses donations only?",
-   "state": "planned"
+   "kind": "gpu-train",
+   "minutes": 360,
+   "what": "Train the first MIT Tiny from zero, on donated reviews only: 8,526 donors, 786 million reviews per pass, up to four passes (SM247).",
+   "when": "Data ready December 26 at 12:05 Brussels · training starts after the dataset comparison, about 14:20 · results about 20:00",
+   "decides": "How far is a model trained only on donations from today's Anki Tiny?",
+   "state": "waiting",
+   "ticket": "003134-sm247"
   },
   {
    "id": "SM233-READ",
