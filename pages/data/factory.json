@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-26T06:57:55+01:00",
- "updated": "2026-12-26 06:57",
- "material": "becf97fe72b90aed",
- "summary": "running 003130, finished 003129",
+ "generated_at": "2026-12-26T07:03:01+01:00",
+ "updated": "2026-12-26 07:03",
+ "material": "8909e6a9aacad2b5",
+ "summary": "running 003130",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,11 +16945,11 @@
     "start": "2026-11-29",
     "end": "2026-12-26",
     "seconds": {
-     "accuracy": 1635190,
+     "accuracy": 1635886,
      "size": 74212,
      "speed": 12316,
      "delivery": 73787,
-     "unassigned": 696
+     "unassigned": 0
     }
    },
    {
@@ -16957,11 +16957,11 @@
     "start": "2026-12-21",
     "end": "2026-12-26",
     "seconds": {
-     "accuracy": 396718,
+     "accuracy": 397414,
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 696
+     "unassigned": 0
     }
    },
    {
@@ -16981,11 +16981,11 @@
     "start": "2026-12-01",
     "end": "2026-12-26",
     "seconds": {
-     "accuracy": 1488820,
+     "accuracy": 1489516,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 696
+     "unassigned": 0
     }
    }
   ]
@@ -17751,7 +17751,7 @@
    "track": "data",
    "ticket": "003130-sm246",
    "started": "06:57",
-   "elapsed": "0:00",
+   "elapsed": "0:05",
    "progress": null,
    "eta": "~14:39"
   }
@@ -18186,13 +18186,9 @@
    "kind": "gpu-train",
    "minutes": 790,
    "what": "Train Small with recent results on the cards created next to this one (SM244), then score it.",
-   "when": "First pass finished December 25 at 18:20 · second pass ends about 05:00 Brussels on December 26, results about 07:20",
+   "when": "Finished December 26 at 06:57 Brussels · 674 training minutes and 107 scoring minutes",
    "decides": "Does this new input improve Small by at least 0.05% over the same model without it (SM242)?",
    "state": "done",
-   "ended": "06:57",
-   "exit": 0,
-   "started": "12:42",
-   "started_at": "2026-12-25T12:42:52+01:00",
    "ended_at": "2026-12-26T06:57:30+01:00"
   },
   {
@@ -18201,7 +18197,7 @@
    "kind": "gpu-train",
    "minutes": 580,
    "what": "Train Tiny from zero on public reviews and on donated reviews, twice each, then score all of them on public users and on donors (SM246).",
-   "when": "Queued December 26 at 02:30 · first pair about 11:35 Brussels, both pairs about 16:00",
+   "when": "First training started December 26 at 06:57 · first pair about 11:20 Brussels, both pairs about 15:45",
    "decides": "How far apart are the two datasets for a model trained from zero, on each kind of user?",
    "state": "running",
    "started": "06:57",
@@ -23460,6 +23456,29 @@
      "The new model gets a weight of 0.74 to 0.75, chosen on the other half of the users. At today's 0.69 the gain is 0.1211%.",
      "Calibration error 0.00125 against 0.00134.",
      "The previous answer is not measured yet for today's pair."
+    ]
+   }
+  },
+  {
+   "id": "SM244-NEARBY",
+   "track": "accuracy",
+   "kind": "gpu-train",
+   "date": "12-26",
+   "started_at": "2026-12-25T12:43:00+01:00",
+   "ended_at": "2026-12-26T06:57:30+01:00",
+   "gpu_minutes": 781,
+   "name": "Small with nearby cards (SM244)",
+   "eval": "723 users, question time and previous answer, against the same model without the new input (SM242)",
+   "takeaway": "Knowing how the neighbouring cards just went makes Small 0.10% better when a card is shown and 0.15% better at the previous answer, but it misses the calibration rule.",
+   "detail": {
+    "verdict": "Not passed: calibration error rose by 0.0011, limit 0.0005. Closed unless Jonathan approves a second training run.",
+    "notes": [
+     "When a card is shown: -0.0994% [-0.1156, -0.0842], 536 of 723 users better.",
+     "Previous answer, which sets the due queue: -0.1510% [-0.1712, -0.1321], 580 users better.",
+     "Against the older Small (SM113): -0.25% at both times, with a slightly lower calibration error.",
+     "Calibration error 0.0013, against 0.0002 for the comparison model. A second training run of that same comparison model had 0.0017, so the miss may be run-to-run luck.",
+     "Waiting up to ten minutes changes the due count for as many users as without the input.",
+     "Trained at about 28,700 reviews/s."
     ]
    }
   },
