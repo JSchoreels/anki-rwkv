@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-26T14:19:10+01:00",
- "updated": "2026-12-26 14:19",
- "material": "b6b3b76efa31b6d9",
+ "generated_at": "2026-12-26T14:24:16+01:00",
+ "updated": "2026-12-26 14:24",
+ "material": "f68253125f7ceed8",
  "summary": "running 003137",
  "graph": {
   "version": 1,
@@ -17751,7 +17751,7 @@
    "track": "data",
    "ticket": "003137-sm247",
    "started": "14:18",
-   "elapsed": "0:00",
+   "elapsed": "0:05",
    "progress": null,
    "eta": "~18:25"
   }
@@ -18197,14 +18197,10 @@
    "kind": "gpu-train",
    "minutes": 580,
    "what": "Train Tiny from zero on public reviews and on donated reviews, twice each, then score all of them on public users and on donors (SM246).",
-   "when": "First training started December 26 at 06:57 · first pair about 11:20 Brussels, both pairs about 15:45",
+   "when": "Finished December 26 at 14:18 Brussels · 423 training minutes and 29 scoring minutes",
    "decides": "How far apart are the two datasets for a model trained from zero, on each kind of user?",
    "state": "done",
-   "ended": "14:18",
-   "exit": 0,
-   "started": "04:59",
-   "started_at": "2026-12-26T04:59:15+01:00",
-   "ended_at": "2026-12-26T14:18:06+01:00"
+   "ended_at": "2026-12-26T14:18:40+01:00"
   },
   {
    "id": "SM247-MIT-TINY",
@@ -18212,7 +18208,7 @@
    "kind": "gpu-train",
    "minutes": 360,
    "what": "Train the first MIT Tiny from zero, on donated reviews only: 8,526 donors, 786 million reviews per pass, up to four passes (SM247).",
-   "when": "Data ready December 26 at 12:05 Brussels · training starts after the dataset comparison, about 14:20 · results about 20:00",
+   "when": "First pass started December 26 at 14:18 Brussels · results about 20:00",
    "decides": "How far is a model trained only on donations from today's Anki Tiny?",
    "state": "running",
    "started": "14:18",
@@ -23471,6 +23467,29 @@
      "The new model gets a weight of 0.74 to 0.75, chosen on the other half of the users. At today's 0.69 the gain is 0.1211%.",
      "Calibration error 0.00125 against 0.00134.",
      "The previous answer is not measured yet for today's pair."
+    ]
+   }
+  },
+  {
+   "id": "SM246-DATA",
+   "track": "data",
+   "kind": "gpu-train",
+   "date": "12-26",
+   "started_at": "2026-12-26T05:00:00+01:00",
+   "ended_at": "2026-12-26T14:18:40+01:00",
+   "gpu_minutes": 452,
+   "name": "Public data against donated data, from zero (SM246)",
+   "eval": "Tiny trained from zero on each, twice; 678 public users and 624 donors that none of these trainings used",
+   "takeaway": "Each dataset is best on its own users: training on donations is 0.16% better on donors and 0.57% worse on public users.",
+   "detail": {
+    "verdict": "Confirmed by two training pairs. For people who use the app today, donated data is the better match.",
+    "notes": [
+     "Donors: -0.163% [-0.208, -0.118], 337 of 528 better.",
+     "Public users: +0.573% [0.503, 0.644]. On cards that still exist +0.345%, on cards deleted since +1.241% (split added after the first result).",
+     "Donors' FSRS reviews: -0.280% [-0.322, -0.239]. SM-2 reviews: +0.075% [-0.051, 0.205], no clear difference.",
+     "Last 30 days with RWKV on (67 donors): -0.413% [-0.515, -0.292]. With RWKV off: -0.251% [-0.329, -0.179].",
+     "A second training run moves these results by 0.02% or less on whole groups.",
+     "Both are short runs of 498 million reviews. On donors, the donated-data model is 0.62% behind today's Tiny."
     ]
    }
   },
