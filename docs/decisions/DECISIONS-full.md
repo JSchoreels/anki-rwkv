@@ -13,6 +13,22 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1226-06 - First MIT Tiny (Agent)
+
+SM247, [rules committed before the split and the training](https://github.com/JSchoreels/anki-rwkv/blob/f33cb987/artifacts/small-model/sm247/design.md). Random start, no teacher, 8,526 campaign donors, three passes at a constant rate and one falling to 0: 3.14 billion reviews in 256 minutes, about 205,000 reviews/s. LogLoss against today's Anki Tiny two-head model (sm130th):
+
+| Scored on | RWKV-Curve | RWKV-Instant |
+| --- | --- | --- |
+| 700 test donors | +0.711% [0.625, 0.800] | +0.933% [0.864, 1.008] |
+| Their FSRS reviews | +0.632% [0.551, 0.717] | +0.857% [0.793, 0.927] |
+| Their SM-2 reviews | +1.190% [0.857, 1.589] | +1.466% [1.265, 1.691] |
+| 678 public users | +2.065% [1.761, 2.468] | +2.017% [1.891, 2.148] |
+
+- **Expected 1 to 2% behind;** on donors it is closer than that.
+- **Stopping donors after each pass** (mean of both heads): 0.35178, 0.34512, 0.34430. The last gain is all on RWKV-Instant; RWKV-Curve stopped improving at pass 2.
+- **Not compared:** the app's blended RWKV-Instant for Tiny, which is better than sm130th alone. Only 22 test donors have recent reviews with RWKV on, too few for a firm split.
+- **Next:** MIT Small with the same data and rules, started at 18:47.
+
 ### D-1226-05 - Donated data fits today's users better than public data (Agent)
 
 SM246, answering D-1226-01. Instant LogLoss of Tiny trained from zero on donated reviews, against the same training on public reviews, mean of two seeds:

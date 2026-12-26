@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-26
 
+- **Agent** - [First MIT Tiny: under 1% behind Anki Tiny on donors (D-1226-06)](DECISIONS-full.md#d-1226-06---first-mit-tiny-agent). MIT Small runs overnight, then one of them gets the long training.
+
 - **Agent** - [Donated data fits today's users better than public data (D-1226-05)](DECISIONS-full.md#d-1226-05---donated-data-fits-todays-users-better-than-public-data-agent). 0.16% better on donors, 0.57% worse on public users, from two matched pairs.
 
 - **You** - [Focus on the MIT family; new model names; Tiny switched on in the fork (D-1226-03)](DECISIONS-full.md#d-1226-03---the-mit-family-comes-first-you). MIT = donations only, Anki = public dataset, Mixed = both.
