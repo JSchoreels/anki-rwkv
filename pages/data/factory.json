@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-26T08:42:47+01:00",
- "updated": "2026-12-26 08:42",
- "material": "d01af72d364ad1a0",
- "summary": "running 003131, finished 003130",
+ "generated_at": "2026-12-26T10:27:03+01:00",
+ "updated": "2026-12-26 10:27",
+ "material": "a7f310521665f791",
+ "summary": "running 003132, finished 003131",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,7 +16945,7 @@
     "start": "2026-11-29",
     "end": "2026-12-26",
     "seconds": {
-     "accuracy": 1642182,
+     "accuracy": 1648431,
      "size": 74212,
      "speed": 12316,
      "delivery": 73787,
@@ -16957,7 +16957,7 @@
     "start": "2026-12-21",
     "end": "2026-12-26",
     "seconds": {
-     "accuracy": 403710,
+     "accuracy": 409959,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16981,7 @@
     "start": "2026-12-01",
     "end": "2026-12-26",
     "seconds": {
-     "accuracy": 1495812,
+     "accuracy": 1502061,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17742,15 +17742,15 @@
  "now": [
   {
    "what": "Train Tiny from zero on public reviews and on donated reviews, twice each, then score all of them on public users and on donors (SM246).",
-   "id": "SM246-DATA, ticket 003131",
+   "id": "SM246-DATA, ticket 003132",
    "kind": "gpu-train",
    "decides": "How far apart are the two datasets for a model trained from zero, on each kind of user?",
    "why": "",
-   "job": "Tiny from zero on donated reviews, seed 2025 (SM246)",
+   "job": "Scoring on public and donated users: s2025 (SM246)",
    "linked": true,
    "track": "data",
-   "ticket": "003131-sm246",
-   "started": "08:42",
+   "ticket": "003132-sm246",
+   "started": "10:26",
    "elapsed": "0:00",
    "progress": null,
    "eta": "~14:39"
@@ -17926,6 +17926,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003131-sm246",
+   "id": "SM246-DATA",
+   "what": "Tiny from zero on donated reviews, seed 2025 (SM246)",
+   "outcome": "",
+   "ended": "10:26",
+   "date": "12-26",
+   "exit": 0,
+   "ran": "1:44:09"
+  },
+  {
    "ticket": "003130-sm246",
    "id": "SM246-DATA",
    "what": "Tiny from zero on public reviews, seed 2025 (SM246)",
@@ -17974,16 +17984,6 @@
    "date": "12-25",
    "exit": 0,
    "ran": "0:17:48"
-  },
-  {
-   "ticket": "003125-sm243",
-   "id": "SM243-GAPS",
-   "what": "New Tiny pair on the larger set: io (SM243-GAPS)",
-   "outcome": "",
-   "ended": "23:03",
-   "date": "12-25",
-   "exit": 0,
-   "ran": "0:17:45"
   }
  ],
  "plan": [
@@ -18200,8 +18200,8 @@
    "when": "First training started December 26 at 06:57 · first pair about 11:20 Brussels, both pairs about 15:45",
    "decides": "How far apart are the two datasets for a model trained from zero, on each kind of user?",
    "state": "running",
-   "started": "08:42",
-   "ticket": "003131-sm246",
+   "started": "10:26",
+   "ticket": "003132-sm246",
    "started_at": "2026-12-26T04:59:15+01:00",
    "ends_at": "2026-12-26T14:39:15+01:00"
   },
