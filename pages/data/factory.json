@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-26T19:57:42+01:00",
- "updated": "2026-12-26 19:57",
- "material": "e66805b7b5258199",
- "summary": "running 003147",
+ "generated_at": "2026-12-26T20:42:11+01:00",
+ "updated": "2026-12-26 20:42",
+ "material": "d636632ea6591f6a",
+ "summary": "running 003148, finished 003147",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,7 +16945,7 @@
     "start": "2026-11-29",
     "end": "2026-12-26",
     "seconds": {
-     "accuracy": 1678409,
+     "accuracy": 1685273,
      "size": 74212,
      "speed": 12316,
      "delivery": 73787,
@@ -16957,7 +16957,7 @@
     "start": "2026-12-21",
     "end": "2026-12-26",
     "seconds": {
-     "accuracy": 439937,
+     "accuracy": 446801,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16981,7 @@
     "start": "2026-12-01",
     "end": "2026-12-26",
     "seconds": {
-     "accuracy": 1532039,
+     "accuracy": 1538903,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17741,19 +17741,19 @@
  },
  "now": [
   {
-   "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
-   "id": "SM247-MIT-SMALL, ticket 003147",
+   "what": "Continue MIT Tiny on donations only, from epoch 3 to epoch 15 at a constant learning rate, before any cooldown (SM247).",
+   "id": "SM247-MIT-TINY-LONG, ticket 003148",
    "kind": "gpu-train",
-   "decides": "How good does MIT Small get before the cooldown?",
+   "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
    "why": "",
-   "job": "MIT Small on donations: pass 1 (SM247)",
+   "job": "MIT Tiny on donations: pass 4 (SM247)",
    "linked": true,
    "track": "data",
-   "ticket": "003147-sm247",
-   "started": "18:47",
-   "elapsed": "1:10",
+   "ticket": "003148-sm247",
+   "started": "20:41",
+   "elapsed": "0:00",
    "progress": null,
-   "eta": ""
+   "eta": "~01:30"
   }
  ],
  "charts": [
@@ -17923,15 +17923,18 @@
    ]
   }
  ],
- "waiting": [
-  {
-   "ticket": "003148-sm247",
-   "id": "SM247-MIT-TINY-LONG",
-   "what": "MIT Tiny on donations: pass 4 (SM247)",
-   "flags": "expected 78 min"
-  }
- ],
+ "waiting": [],
  "recent": [
+  {
+   "ticket": "003147-sm247",
+   "id": "SM247-MIT-SMALL",
+   "what": "MIT Small on donations: pass 1 (SM247)",
+   "outcome": "",
+   "ended": "20:41",
+   "date": "12-26",
+   "exit": 0,
+   "ran": "1:54:24"
+  },
   {
    "ticket": "003146-sm247",
    "id": "SM247-MIT-SMALL",
@@ -17981,16 +17984,6 @@
    "date": "12-26",
    "exit": 0,
    "ran": "0:01:08"
-  },
-  {
-   "ticket": "003141-sm247",
-   "id": "SM247-MIT-TINY-LONG",
-   "what": "MIT Tiny on donations: pass 3 (SM247)",
-   "outcome": "",
-   "ended": "17:33",
-   "date": "12-26",
-   "exit": 0,
-   "ran": "1:04:07"
   }
  ],
  "plan": [
@@ -18228,8 +18221,11 @@
    "what": "Continue MIT Tiny on donations only, from epoch 3 to epoch 15 at a constant learning rate, before any cooldown (SM247).",
    "when": "Starts December 26 about 20:45 Brussels · until about 10:00 on December 27",
    "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
-   "state": "waiting",
-   "ticket": "003148-sm247"
+   "state": "running",
+   "started": "20:41",
+   "ticket": "003148-sm247",
+   "started_at": "2026-12-26T12:25:26+01:00",
+   "ends_at": "2026-12-27T01:30:26+01:00"
   },
   {
    "id": "SM247-MIT-SMALL",
@@ -18239,11 +18235,12 @@
    "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
    "when": "Epoch 1 running since December 26 at 18:47 Brussels · epochs 2 to 15 after MIT Tiny, until about 14:00 on December 28",
    "decides": "How good does MIT Small get before the cooldown?",
-   "state": "running",
-   "started": "18:47",
-   "ticket": "003147-sm247",
+   "state": "done",
+   "ended": "20:41",
+   "exit": 0,
+   "started": "19:44",
    "started_at": "2026-11-26T19:44:47+01:00",
-   "ends_at": "2026-11-28T01:44:47+01:00"
+   "ended_at": "2026-12-26T20:41:44+01:00"
   },
   {
    "id": "SM233-READ",
