@@ -19,3 +19,5 @@ Written on 2026-12-26 before the data was split and before any training. Approve
 3. RWKV on or off, and SM-2 or FSRS, on the test donors.
 
 There is no pass or fail bar. The result decides whether the long training is worth its two to three days. MIT Small follows with the same data and rules.
+
+**Amended on 2026-12-26 at 19:52, by Jonathan: about 15 constant passes before any cooldown.** `long.py` continues MIT Tiny from pass 3 (not from its short cooldown), then MIT Small from pass 1. Each pass is scored on the 300 stopping donors. A size stops early only after four passes without a new best. The cooldown is a separate step, decided on these results. The test donors are not scored again before that.
