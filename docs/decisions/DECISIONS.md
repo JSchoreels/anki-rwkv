@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-26
+
+- **You** - [Compare public and donated data with Tiny trained from zero, scored on both kinds of users (D-1226-01)](DECISIONS-full.md#d-1226-01---public-against-donated-data-from-zero-you). Ready the same evening; nothing is published.
+
 ## 2026-12-25
 
 - **Agent** - [Tiny passes its last two checks (D-1225-05)](DECISIONS-full.md#d-1225-05---tiny-passes-its-last-two-checks-agent). 0.12% better at the previous answer and on 761 other users. Switching it on waits for Jonathan.

@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1226-01 - Public against donated data, from zero (You)
+
+Jonathan asked for a comparison based on training from scratch, with time until 18:00 or 21:00, scored on both old and new data, and split by scheduler where possible. SM246, [rules committed before any score](https://github.com/JSchoreels/anki-rwkv/blob/a58fa071/artifacts/small-model/sm246/design.md).
+
+- **Training:** Tiny from a random start, no teacher and no session inputs, on SM196's matched sets: 2,500 public users or 2,500 donors, 99.6 million reviews per pass on each side, five passes, two seeds.
+- **Scoring:** 678 public users and 624 donors with histories up to 200,000 reviews. None was used in these four trainings. 141 of 818 donors were dropped for sharing reviews with training data.
+- **Scheduler:** the ease field separates SM-2 (1300 or more) from FSRS (100 to 1100): 18% and 76% of the donors' reviews. RWKV writes the same values as FSRS and the exports do not keep the RWKV switch, so RWKV reviews cannot be labelled.
+- **Not covered:** a full-length MIT model. The question of preparing all donations for that is still open.
+
 ### D-1225-05 - Tiny passes its last two checks (Agent)
 
 SM243-GAPS, about 180 GPU minutes, under [rules committed first](https://github.com/JSchoreels/anki-rwkv/blob/c517aa8f/artifacts/small-model/sm243/design-gaps.md). The new pair (sm243io at 0.74 with sm130th) against today's (sm130io at 0.69 with sm130th), Instant LogLoss:
