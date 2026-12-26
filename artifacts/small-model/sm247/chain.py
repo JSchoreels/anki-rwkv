@@ -39,6 +39,7 @@ def folder(kind, n, start=None, offset=0):
 def train(kind, n, start=None, offset=0):
     out = folder(kind, n, start, offset); case = out / END; res = case / "result.json"; R = J(out / "decay.json")["training_reviews"]; dec = str(RUN / "scripts/expertium_decay.py"); env = dict(RWKV_DELETED_CARDS="neighbour")
     if not (G / f"smoke-{SIZE}.ok").exists(): ticket(f"MIT {SIZE.title()}: trainer smoke test", 6, f"smoke-{SIZE}.out", [PY, "-X", "utf8", dec, "smoke", "--out", str(out)], env); (G / f"smoke-{SIZE}.ok").touch()
+    while "SM246 DONE" not in (S.parent / "sm246/gpu/run.log").read_text() and "SM246 STOP" not in "".join((S.parent / "sm246/gpu/run.log").read_text().splitlines(True)[7:]): time.sleep(20)     # the dataset comparison goes first
     if not (res.exists() and J(res).get("status") == "complete" and not J(res).get("smoke_only")): ticket(f"MIT {SIZE.title()} on donations: {'pass ' + str(n) if kind == 'e' else 'final pass'}", round(R / SPEED / 60) + 5, f"train-{SIZE}.out", [PY, "-X", "utf8", dec, "run", "--out", str(out)], env, ("gpu", "training-source"))
     r = J(res); assert r["status"] == "complete" and r["review_presentations"] == R and r["progress_users"] == J(out / "decay.json")["training_users"], "pass incomplete"
     log(f"{kind}{n}: {r['training_seconds'] / 60:.0f} min, {r['reviews_per_second']:.0f} reviews/s, {R} reviews, {r['progress_users']} donors"); return case, r["update_offset_end"]
