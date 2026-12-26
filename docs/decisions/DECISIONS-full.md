@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1226-07 - 15 epochs before any cooldown (You)
+
+Jonathan: a cooldown is wasted if more epochs follow it, so train about 15 epochs first.
+
+- **MIT Tiny** continues from epoch 3, the state before its short cooldown. The short-cooldown model stays as a reference only.
+- **MIT Small** keeps the epoch that was running and skips the planned short cooldown.
+- **After each epoch** the 300 stopping donors are scored. A size stops early only after four epochs without a new best.
+- **Cooldown:** a separate decision once the epochs are done, planned as two epochs on long stretches of history.
+
 ### D-1226-06 - First MIT Tiny (Agent)
 
 SM247, [rules committed before the split and the training](https://github.com/JSchoreels/anki-rwkv/blob/f33cb987/artifacts/small-model/sm247/design.md). Random start, no teacher, 8,526 campaign donors, three passes at a constant rate and one falling to 0: 3.14 billion reviews in 256 minutes, about 205,000 reviews/s. LogLoss against today's Anki Tiny two-head model (sm130th):

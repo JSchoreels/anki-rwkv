@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-26
 
+- **You** - [About 15 epochs per MIT model before any cooldown (D-1226-07)](DECISIONS-full.md#d-1226-07---15-epochs-before-any-cooldown-you). MIT Tiny continues from epoch 3, then MIT Small.
+
 - **Agent** - [First MIT Tiny: under 1% behind Anki Tiny on donors (D-1226-06)](DECISIONS-full.md#d-1226-06---first-mit-tiny-agent). MIT Small runs overnight, then one of them gets the long training.
 
 - **Agent** - [Donated data fits today's users better than public data (D-1226-05)](DECISIONS-full.md#d-1226-05---donated-data-fits-todays-users-better-than-public-data-agent). 0.16% better on donors, 0.57% worse on public users, from two matched pairs.
