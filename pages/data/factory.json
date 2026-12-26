@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-26T04:59:36+01:00",
- "updated": "2026-12-26 04:59",
- "material": "b23ed2e6fe8e5c4d",
- "summary": "running 003128, finished 003127",
+ "generated_at": "2026-12-26T05:11:15+01:00",
+ "updated": "2026-12-26 05:11",
+ "material": "17a5b09a5411f634",
+ "summary": "running 003129, finished 003128",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16949,7 +16949,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 73787,
-     "unassigned": 0
+     "unassigned": 696
     }
    },
    {
@@ -16961,7 +16961,7 @@
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 0
+     "unassigned": 696
     }
    },
    {
@@ -16985,7 +16985,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 0
+     "unassigned": 696
     }
    }
   ]
@@ -17741,19 +17741,19 @@
  },
  "now": [
   {
-   "what": "Train Tiny from zero on public reviews and on donated reviews, twice each, then score all of them on public users and on donors (SM246).",
-   "id": "SM246-DATA, ticket 003128",
+   "what": "Train Small with recent results on the cards created next to this one (SM244), then score it.",
+   "id": "SM244-NEARBY, ticket 003129",
    "kind": "gpu-train",
-   "decides": "How far apart are the two datasets for a model trained from zero, on each kind of user?",
+   "decides": "Does this new input improve Small by at least 0.05% over the same model without it (SM242)?",
    "why": "",
-   "job": "Scoring on public and donated users: app (SM246)",
+   "job": "Small with nearby cards (SM244-NEARBY): scoring",
    "linked": true,
-   "track": "data",
-   "ticket": "003128-sm246",
-   "started": "04:59",
+   "track": "accuracy",
+   "ticket": "003129-sm244",
+   "started": "05:10",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~14:39"
+   "eta": ""
   }
  ],
  "charts": [
@@ -17923,15 +17923,18 @@
    ]
   }
  ],
- "waiting": [
-  {
-   "ticket": "003129-sm244",
-   "id": "SM244-NEARBY",
-   "what": "Small with nearby cards (SM244-NEARBY): scoring",
-   "flags": "expected 100 min"
-  }
- ],
+ "waiting": [],
  "recent": [
+  {
+   "ticket": "003128-sm246",
+   "id": "SM246-DATA",
+   "what": "Scoring on public and donated users: app (SM246)",
+   "outcome": "",
+   "ended": "05:10",
+   "date": "12-26",
+   "exit": 0,
+   "ran": "0:11:36"
+  },
   {
    "ticket": "003127-sm244",
    "id": "SM244-NEARBY",
@@ -17981,16 +17984,6 @@
    "date": "12-25",
    "exit": 0,
    "ran": "1:01:22"
-  },
-  {
-   "ticket": "003122-sm245",
-   "id": "SM245-HEADS",
-   "what": "Answer-time head for the new Tiny (sm243io, SM245)",
-   "outcome": "",
-   "ended": "21:26",
-   "date": "12-25",
-   "exit": 0,
-   "ran": "0:00:00"
   }
  ],
  "plan": [
@@ -18195,8 +18188,11 @@
    "what": "Train Small with recent results on the cards created next to this one (SM244), then score it.",
    "when": "First pass finished December 25 at 18:20 · second pass ends about 05:00 Brussels on December 26, results about 07:20",
    "decides": "Does this new input improve Small by at least 0.05% over the same model without it (SM242)?",
-   "state": "waiting",
-   "ticket": "003129-sm244"
+   "state": "running",
+   "started": "05:10",
+   "ticket": "003129-sm244",
+   "started_at": "2026-12-25T12:42:52+01:00",
+   "ends_at": "2026-12-26T01:52:52+01:00"
   },
   {
    "id": "SM246-DATA",
@@ -18206,11 +18202,12 @@
    "what": "Train Tiny from zero on public reviews and on donated reviews, twice each, then score all of them on public users and on donors (SM246).",
    "when": "Queued December 26 at 02:30 · first pair about 11:35 Brussels, both pairs about 16:00",
    "decides": "How far apart are the two datasets for a model trained from zero, on each kind of user?",
-   "state": "running",
+   "state": "done",
+   "ended": "05:10",
+   "exit": 0,
    "started": "04:59",
-   "ticket": "003128-sm246",
    "started_at": "2026-12-26T04:59:15+01:00",
-   "ends_at": "2026-12-26T14:39:15+01:00"
+   "ended_at": "2026-12-26T05:10:51+01:00"
   },
   {
    "id": "SM233-READ",
