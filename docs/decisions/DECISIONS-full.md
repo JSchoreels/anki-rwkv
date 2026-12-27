@@ -13,6 +13,22 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1227-03 - MIT Tiny matches Anki Tiny on donors (Agent)
+
+SM247, MIT Tiny after 15 constant epochs and the two-epoch long cooldown (tag `mit-tiny-e15-cool`), against today's Anki Tiny two-head model (sm130th). LogLoss change, 95% paired user bootstrap; minus is better:
+
+| Reviews | RWKV-Curve | RWKV-Instant |
+| --- | --- | --- |
+| 700 test donors | **-0.145%** [-0.206, -0.087] | +0.035% [+0.000, +0.073] |
+| Their FSRS reviews | -0.189% [-0.245, -0.132] | -0.011% [-0.044, +0.022] |
+| Their SM-2 reviews | +0.098% [-0.177, +0.377] | +0.293% [+0.158, +0.423] |
+| 678 public users | +0.846% [+0.656, +1.096] | +0.804% [+0.730, +0.880] |
+
+- **Cooldown gain over epoch 15, test donors:** curve -0.983%, instant -0.894%. The short run's one-epoch cooldown model is 0.85% and 0.89% behind this one.
+- **Limits:** the app's Tiny RWKV-Instant is a blend of two models, better than the single model compared here. MIT Tiny has no RWKV-Instant-only model and no answer-time head yet. Only 22 test donors have recent reviews with RWKV on.
+- **Next:** MIT Small continues with epoch 3 (up to 15), then its own long cooldown. No release, nothing in the app.
+- **Kept:** checkpoint and per-user losses in the local MIT history folder; report in `sm247/gpu/report-tiny-e15-cool.json`.
+
 ### D-1227-02 - The long cooldown starts from epoch 15 (You)
 
 Jonathan asked why not epoch 15. The rule was to start from the best epoch on the stopping donors (11), but 11 and 15 are level: mean 0.34204 and 0.34207. Single epochs swing by up to 0.5% while the learning rate is constant, so a tie should go to the epoch with more training. Epoch 15 has seen 11.8 billion reviews, 3.1 billion more. Launched on December 27 at 11:20: two epochs, 32,768-review stretches, no teacher, taking turns with MIT Small. The rule for MIT Small will be the same: the last epoch, unless an earlier one is clearly better.
