@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-27
 
+- **You** - [MIT Tiny's long cooldown starts from epoch 15 (D-1227-02)](DECISIONS-full.md#d-1227-02---the-long-cooldown-starts-from-epoch-15-you). Epochs 11 and 15 are level, and 15 has seen more reviews.
+
 - **Agent** - [MIT Tiny levels off after about 10 epochs (D-1227-01)](DECISIONS-full.md#d-1227-01---mit-tiny-levels-off-after-about-10-epochs-agent). Epoch 11 is the best. The long cooldown is ready and waits for Jonathan.
 
 ## 2026-12-26

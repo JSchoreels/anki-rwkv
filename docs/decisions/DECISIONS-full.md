@@ -13,6 +13,10 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1227-02 - The long cooldown starts from epoch 15 (You)
+
+Jonathan asked why not epoch 15. The rule was to start from the best epoch on the stopping donors (11), but 11 and 15 are level: mean 0.34204 and 0.34207. Single epochs swing by up to 0.5% while the learning rate is constant, so a tie should go to the epoch with more training. Epoch 15 has seen 11.8 billion reviews, 3.1 billion more. Launched on December 27 at 11:45: two epochs, 32,768-review stretches, no teacher, taking turns with MIT Small. The rule for MIT Small will be the same: the last epoch, unless an earlier one is clearly better.
+
 ### D-1227-01 - MIT Tiny levels off after about 10 epochs (Agent)
 
 SM247, 15 constant epochs, 11.8 billion donated reviews. Mean of curve and instant LogLoss on the 300 stopping donors, [every epoch in history.jsonl](https://github.com/JSchoreels/anki-rwkv/blob/sm234-read/artifacts/small-model/sm247/history.jsonl):
