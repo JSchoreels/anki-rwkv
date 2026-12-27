@@ -1,8 +1,8 @@
-"""SM247 read-out (design.md): report.py tiny|small. Paired bootstrap over users; aggregates only -> gpu/report-<size>.json"""
+"""SM247 read-out (design.md): report.py tiny|small [model tag, default the short run]. Paired bootstrap over users; aggregates only -> gpu/report-<size>.json"""
 import json, sys
 from pathlib import Path
 import numpy as np
-S = Path(__file__).resolve().parent; EV = Path("C:/Users/jonat/workspace/wt/sm246-run/work/mit-eval"); SC = Path("C:/Users/jonat/workspace/wt/sm246-run/data/sm247-sched"); size = sys.argv[1]; NEW, OLD = f"mit-{size}", f"anki-{size}"; DAY = 86_400_000
+S = Path(__file__).resolve().parent; EV = Path("C:/Users/jonat/workspace/wt/sm246-run/work/mit-eval"); SC = Path("C:/Users/jonat/workspace/wt/sm246-run/data/sm247-sched"); size = sys.argv[1]; TAG = sys.argv[2] if len(sys.argv) > 2 else f"mit-{size}"; NEW, OLD = TAG, f"anki-{size}"; DAY = 86_400_000
 def ll(p, y): p = np.clip(p.astype(float), 1e-5, 1 - 1e-5); return -np.where(y > 0, np.log(p), np.log1p(-p))
 rows = {}
 for g in ("test", "public"):
@@ -24,4 +24,4 @@ for c, R in rows.items():
     if len(R) < 10: continue
     A = np.array(R, float); i = np.random.default_rng(0).integers(0, len(A), (5000, len(A))); t = A.sum(0); res[c] = dict(users=len(A), reviews=int(t[0]), recall=round(t[1] / t[0], 4))
     for h, k in (("curve", 2), ("instant", 6)): d = 100 * (A[i, k].sum(1) / A[i, k + 2].sum(1) - 1); res[c][h] = dict(mit=round(t[k] / t[0], 5), anki=round(t[k + 2] / t[0], 5), change=round(100 * (t[k] / t[k + 2] - 1), 3), ci=np.percentile(d, [2.5, 97.5]).round(3).tolist(), better=int((A[:, k] < A[:, k + 2]).sum()), bias_mit=round((t[k + 1] - t[1]) / t[0], 4), bias_anki=round((t[k + 3] - t[1]) / t[0], 4))
-(S / f"gpu/report-{size}.json").write_text(json.dumps(res, indent=1)); [print(c, json.dumps(v)) for c, v in res.items()]
+(S / f"gpu/report-{TAG.removeprefix("mit-")}.json").write_text(json.dumps(res, indent=1)); [print(c, json.dumps(v)) for c, v in res.items()]
