@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-27
+
+- **Agent** - [MIT Tiny levels off after about 10 epochs (D-1227-01)](DECISIONS-full.md#d-1227-01---mit-tiny-levels-off-after-about-10-epochs-agent). Epoch 11 is the best. The long cooldown is ready and waits for Jonathan.
+
 ## 2026-12-26
 
 - **You** - [About 15 epochs per MIT model before any cooldown (D-1226-07)](DECISIONS-full.md#d-1226-07---15-epochs-before-any-cooldown-you). MIT Tiny continues from epoch 3, then MIT Small.

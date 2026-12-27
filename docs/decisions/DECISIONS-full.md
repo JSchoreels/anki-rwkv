@@ -13,6 +13,19 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1227-01 - MIT Tiny levels off after about 10 epochs (Agent)
+
+SM247, 15 constant epochs, 11.8 billion donated reviews. Mean of curve and instant LogLoss on the 300 stopping donors, [every epoch in history.jsonl](https://github.com/JSchoreels/anki-rwkv/blob/sm234-read/artifacts/small-model/sm247/history.jsonl):
+
+| Epoch | 1 | 2 | 3 | 6 | 10 | 11 | 12 | 15 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mean | 0.35178 | 0.34512 | 0.34430 | 0.34255 | 0.34206 | **0.34204** | 0.34217 | 0.34207 |
+
+- **Epoch 11 against epoch 3:** curve -0.614% [-0.888, -0.308], instant -0.704% [-0.809, -0.609].
+- **Epoch 15 against epoch 11:** curve -0.138% [-0.378, +0.090], instant +0.166% [+0.051, +0.324]. No overall difference.
+- **Next, waiting for Jonathan:** the release cooldown without a teacher, from epoch 11 (the best on the stopping donors, as the rules say). Two epochs on 32,768-review stretches, about 7 GPU hours. `cooldown.py` is ready; only the teacher differs from the release recipe.
+- **MIT Small** continues with epoch 2. All 15 Tiny epochs will also be scored on the test donors and public users for the learning-curve record, not to choose an epoch.
+
 ### D-1226-07 - 15 epochs before any cooldown (You)
 
 Jonathan: a cooldown is wasted if more epochs follow it, so train about 15 epochs first.
