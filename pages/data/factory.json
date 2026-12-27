@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-27T18:59:22+01:00",
- "updated": "2026-12-27 18:59",
- "material": "e86bb9f7cf9b0ecb",
- "summary": "running 003182, finished 003181",
+ "generated_at": "2026-12-27T19:04:29+01:00",
+ "updated": "2026-12-27 19:04",
+ "material": "b41679b2d2685a5a",
+ "summary": "running 003182",
  "graph": {
   "version": 1,
   "paused": true,
@@ -17751,7 +17751,7 @@
    "track": "data",
    "ticket": "003182-sm247",
    "started": "18:59",
-   "elapsed": "0:00",
+   "elapsed": "0:05",
    "progress": null,
    "eta": ""
   }
@@ -18230,14 +18230,10 @@
    "kind": "gpu-train",
    "minutes": 440,
    "what": "MIT Tiny's long cooldown from epoch 15: two epochs on 32,768-review stretches while the learning rate falls to 0, donations only, no teacher (SM247).",
-   "when": "Queued December 27 at 11:20 Brussels, taking turns with MIT Small · results about 21:15",
+   "when": "Finished December 27 at 18:59 Brussels · 392 training minutes and 8 scoring minutes",
    "decides": "How close does a fully trained MIT Tiny get to today's Anki Tiny?",
    "state": "done",
-   "ended": "18:50",
-   "exit": 0,
-   "started": "12:16",
-   "started_at": "2026-12-27T12:16:12+01:00",
-   "ended_at": "2026-12-27T18:50:46+01:00"
+   "ended_at": "2026-12-27T18:58:59+01:00"
   },
   {
    "id": "SM247-MIT-SMALL",
@@ -18245,7 +18241,7 @@
    "kind": "gpu-train",
    "minutes": 1800,
    "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
-   "when": "Epoch 2 of 15 started December 27 at 09:44 Brussels · until about 13:00 on December 28",
+   "when": "Epoch 3 of 15 started December 27 at 18:59 Brussels · until the evening of December 28",
    "decides": "How good does MIT Small get before the cooldown?",
    "state": "running",
    "started": "18:59",
@@ -23504,6 +23500,29 @@
      "The new model gets a weight of 0.74 to 0.75, chosen on the other half of the users. At today's 0.69 the gain is 0.1211%.",
      "Calibration error 0.00125 against 0.00134.",
      "The previous answer is not measured yet for today's pair."
+    ]
+   }
+  },
+  {
+   "id": "SM247-MIT-TINY-COOL",
+   "track": "data",
+   "kind": "gpu-train",
+   "date": "12-27",
+   "started_at": "2026-12-27T11:20:27+01:00",
+   "ended_at": "2026-12-27T18:58:59+01:00",
+   "gpu_minutes": 400,
+   "name": "MIT Tiny after its long cooldown (SM247)",
+   "eval": "700 test donors and 678 public users, never trained on; against today's Anki Tiny two-head model",
+   "takeaway": "Trained only on donations, MIT Tiny now matches today's Anki Tiny two-head model on donors: 0.15% better on RWKV-Curve, level on RWKV-Instant.",
+   "detail": {
+    "verdict": "MIT Tiny works. Before it can go in the app it needs its own RWKV-Instant model and an answer-time prediction. No release.",
+    "notes": [
+     "Donors, RWKV-Curve: 0.145% better [0.087, 0.206], 419 of 700 donors better. RWKV-Instant: +0.035% [0.000, 0.073], level.",
+     "Donors' FSRS reviews: curve 0.189% better, instant level. SM-2 reviews: curve level, instant 0.293% worse [0.158, 0.423].",
+     "Public users: 0.85% worse (curve) and 0.80% worse (instant).",
+     "The long cooldown improved epoch 15 by 0.98% (curve) and 0.89% (instant) on the test donors.",
+     "Two epochs on 32,768-review stretches at about 66,700 reviews/s, learning rate falling to 0, no teacher. 13.4 billion donated reviews in total.",
+     "The app's RWKV-Instant for Tiny blends two models and is better than the single model compared here."
     ]
    }
   },
