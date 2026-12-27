@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-27T09:42:47+01:00",
- "updated": "2026-12-27 09:42",
- "material": "f129a7d6123a378a",
- "summary": "running 003172, finished 003171",
+ "generated_at": "2026-12-27T09:44:02+01:00",
+ "updated": "2026-12-27 09:44",
+ "material": "821665a51764f1b8",
+ "summary": "running 003173, finished 003172",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,7 +16945,7 @@
     "start": "2026-11-30",
     "end": "2026-12-27",
     "seconds": {
-     "accuracy": 1660608,
+     "accuracy": 1660686,
      "size": 74212,
      "speed": 12316,
      "delivery": 71215,
@@ -16957,7 +16957,7 @@
     "start": "2026-12-21",
     "end": "2026-12-27",
     "seconds": {
-     "accuracy": 493633,
+     "accuracy": 493711,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16981,7 @@
     "start": "2026-12-01",
     "end": "2026-12-27",
     "seconds": {
-     "accuracy": 1585735,
+     "accuracy": 1585813,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17741,16 +17741,16 @@
  },
  "now": [
   {
-   "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
-   "id": "SM247-MIT-SMALL, ticket 003172",
+   "what": "Continue MIT Tiny on donations only, from epoch 3 to epoch 15 at a constant learning rate, before any cooldown (SM247).",
+   "id": "SM247-MIT-TINY-LONG, ticket 003173",
    "kind": "gpu-train",
-   "decides": "How good does MIT Small get before the cooldown?",
+   "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
    "why": "",
-   "job": "MIT Small: scoring on stop users (SM247)",
+   "job": "MIT Tiny learning curve: all epochs on test users (SM247)",
    "linked": true,
    "track": "data",
-   "ticket": "003172-sm247",
-   "started": "09:42",
+   "ticket": "003173-sm247",
+   "started": "09:43",
    "elapsed": "0:00",
    "progress": null,
    "eta": ""
@@ -17925,13 +17925,23 @@
  ],
  "waiting": [
   {
-   "ticket": "003173-sm247",
-   "id": "SM247-MIT-TINY-LONG",
-   "what": "MIT Tiny learning curve: all epochs on test users (SM247)",
-   "flags": "expected 15 min"
+   "ticket": "003174-sm247",
+   "id": "SM247-MIT-SMALL",
+   "what": "MIT Small on donations: pass 2 (SM247)",
+   "flags": "expected 157 min"
   }
  ],
  "recent": [
+  {
+   "ticket": "003172-sm247",
+   "id": "SM247-MIT-SMALL",
+   "what": "MIT Small: scoring on stop users (SM247)",
+   "outcome": "",
+   "ended": "09:43",
+   "date": "12-27",
+   "exit": 0,
+   "ran": "0:01:18"
+  },
   {
    "ticket": "003171-sm247",
    "id": "SM247-MIT-TINY-LONG",
@@ -17981,16 +17991,6 @@
    "date": "12-27",
    "exit": 0,
    "ran": "0:01:10"
-  },
-  {
-   "ticket": "003166-sm247",
-   "id": "SM247-MIT-TINY-LONG",
-   "what": "MIT Tiny on donations: pass 13 (SM247)",
-   "outcome": "",
-   "ended": "07:31",
-   "date": "12-27",
-   "exit": 0,
-   "ran": "1:03:26"
   }
  ],
  "plan": [
@@ -18226,10 +18226,14 @@
    "kind": "gpu-train",
    "minutes": 785,
    "what": "Continue MIT Tiny on donations only, from epoch 3 to epoch 15 at a constant learning rate, before any cooldown (SM247).",
-   "when": "Starts December 26 about 20:45 Brussels · until about 10:00 on December 27",
+   "when": "Finished December 27 at 09:42 Brussels · 12 more epochs in 13 hours",
    "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
-   "state": "waiting",
-   "ticket": "003173-sm247"
+   "state": "running",
+   "ended_at": "2026-12-27T09:42:21+01:00",
+   "started": "09:43",
+   "ticket": "003173-sm247",
+   "started_at": "2026-12-26T12:25:26+01:00",
+   "ends_at": "2026-12-27T01:30:26+01:00"
   },
   {
    "id": "SM247-MIT-SMALL",
@@ -18237,13 +18241,10 @@
    "kind": "gpu-train",
    "minutes": 1800,
    "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
-   "when": "Epoch 1 running since December 26 at 18:47 Brussels · epochs 2 to 15 after MIT Tiny, until about 14:00 on December 28",
+   "when": "Epoch 2 of 15 started December 27 at 09:44 Brussels · until about 13:00 on December 28",
    "decides": "How good does MIT Small get before the cooldown?",
-   "state": "running",
-   "started": "09:42",
-   "ticket": "003172-sm247",
-   "started_at": "2026-11-26T19:44:47+01:00",
-   "ends_at": "2026-11-28T01:44:47+01:00"
+   "state": "waiting",
+   "ticket": "003174-sm247"
   },
   {
    "id": "SM233-READ",
@@ -23496,6 +23497,28 @@
      "The new model gets a weight of 0.74 to 0.75, chosen on the other half of the users. At today's 0.69 the gain is 0.1211%.",
      "Calibration error 0.00125 against 0.00134.",
      "The previous answer is not measured yet for today's pair."
+    ]
+   }
+  },
+  {
+   "id": "SM247-MIT-TINY-LONG",
+   "track": "data",
+   "kind": "gpu-train",
+   "date": "12-27",
+   "started_at": "2026-12-26T20:41:44+01:00",
+   "ended_at": "2026-12-27T09:42:21+01:00",
+   "gpu_minutes": 780,
+   "name": "MIT Tiny, 15 epochs before the cooldown (SM247)",
+   "eval": "300 stopping donors after every epoch, both predictions",
+   "takeaway": "More epochs helped: epoch 11 is 0.6% to 0.7% better than epoch 3. After about 10 epochs the gains level off.",
+   "detail": {
+    "verdict": "Ready for the long cooldown, which waits for Jonathan. No test-donor score yet for these epochs.",
+    "notes": [
+     "Epoch 11 against epoch 3: RWKV-Curve -0.614% [-0.888, -0.308], RWKV-Instant -0.704% [-0.809, -0.609].",
+     "Average of both, epochs 1, 3, 6, 11, 15: 0.3518, 0.3443, 0.3426, 0.3420, 0.3421.",
+     "Epochs 10, 11, 12 and 15 are within 0.04% of each other.",
+     "Single epochs swing by up to 0.5%, partly because predictions run slightly high or low while the learning rate stays constant.",
+     "11.8 billion donated reviews in total, at about 205,000 reviews/s."
     ]
    }
   },
