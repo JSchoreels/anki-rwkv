@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-27T18:51:14+01:00",
- "updated": "2026-12-27 18:51",
- "material": "a93cf49155138705",
- "summary": "running 003179, finished 003178",
+ "generated_at": "2026-12-27T18:52:20+01:00",
+ "updated": "2026-12-27 18:52",
+ "material": "216842d436bf714b",
+ "summary": "running 003180, finished 003179",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,7 +16945,7 @@
     "start": "2026-11-30",
     "end": "2026-12-27",
     "seconds": {
-     "accuracy": 1693513,
+     "accuracy": 1693580,
      "size": 74212,
      "speed": 12316,
      "delivery": 71215,
@@ -16957,7 +16957,7 @@
     "start": "2026-12-21",
     "end": "2026-12-27",
     "seconds": {
-     "accuracy": 526538,
+     "accuracy": 526605,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16981,7 @@
     "start": "2026-12-01",
     "end": "2026-12-27",
     "seconds": {
-     "accuracy": 1618640,
+     "accuracy": 1618707,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17741,16 +17741,16 @@
  },
  "now": [
   {
-   "what": "Continue MIT Tiny on donations only, from epoch 3 to epoch 15 at a constant learning rate, before any cooldown (SM247).",
-   "id": "SM247-MIT-TINY-LONG, ticket 003179",
+   "what": "Train the first MIT Tiny from zero, on donated reviews only: 8,526 donors, 786 million reviews per pass, up to four passes (SM247).",
+   "id": "SM247-MIT-TINY, ticket 003180",
    "kind": "gpu-train",
-   "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
+   "decides": "How far is a model trained only on donations from today's Anki Tiny?",
    "why": "",
-   "job": "MIT Tiny: scoring on stop users (SM247)",
+   "job": "MIT Tiny: scoring on test users (SM247)",
    "linked": true,
    "track": "data",
-   "ticket": "003179-sm247",
-   "started": "18:50",
+   "ticket": "003180-sm247",
+   "started": "18:51",
    "elapsed": "0:00",
    "progress": null,
    "eta": ""
@@ -17926,6 +17926,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003179-sm247",
+   "id": "SM247-MIT-TINY-LONG",
+   "what": "MIT Tiny: scoring on stop users (SM247)",
+   "outcome": "",
+   "ended": "18:51",
+   "date": "12-27",
+   "exit": 0,
+   "ran": "0:01:07"
+  },
+  {
    "ticket": "003178-sm247",
    "id": "SM247-MIT-TINY-LONG",
    "what": "MIT Tiny long cooldown: pass 2 of 2 (SM247)",
@@ -17974,16 +17984,6 @@
    "date": "12-27",
    "exit": 0,
    "ran": "1:54:22"
-  },
-  {
-   "ticket": "003173-sm247",
-   "id": "SM247-MIT-TINY-LONG",
-   "what": "MIT Tiny learning curve: all epochs on test users (SM247)",
-   "outcome": "",
-   "ended": "10:01",
-   "date": "12-27",
-   "exit": 0,
-   "ran": "0:18:13"
   }
  ],
  "plan": [
@@ -18210,8 +18210,12 @@
    "what": "Train the first MIT Tiny from zero, on donated reviews only: 8,526 donors, 786 million reviews per pass, up to four passes (SM247).",
    "when": "Finished December 26 at 18:47 Brussels · 256 training minutes and 12 scoring minutes",
    "decides": "How far is a model trained only on donations from today's Anki Tiny?",
-   "state": "done",
-   "ended_at": "2026-12-26T18:46:57+01:00"
+   "state": "running",
+   "ended_at": "2026-12-26T18:46:57+01:00",
+   "started": "18:51",
+   "ticket": "003180-sm247",
+   "started_at": "2026-12-26T18:38:23+01:00",
+   "ends_at": "2026-12-27T00:38:23+01:00"
   },
   {
    "id": "SM247-MIT-TINY-LONG",
@@ -18223,8 +18227,8 @@
    "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
    "state": "running",
    "ended_at": "2026-12-27T09:42:21+01:00",
-   "started": "18:50",
-   "ticket": "003179-sm247",
+   "started": "18:51",
+   "ticket": "003180-sm247",
    "started_at": "2026-12-26T12:25:26+01:00",
    "ends_at": "2026-12-27T01:30:26+01:00"
   },
