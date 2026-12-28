@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-28T01:27:58+01:00",
- "updated": "2026-12-28 01:27",
- "material": "d6cdc71d89e9b152",
+ "generated_at": "2026-12-28T01:33:04+01:00",
+ "updated": "2026-12-28 01:33",
+ "material": "911530036cd8e0aa",
  "summary": "running 003188",
  "graph": {
   "version": 1,
@@ -17751,7 +17751,7 @@
    "track": "data",
    "ticket": "003188-sm247",
    "started": "00:46",
-   "elapsed": "0:41",
+   "elapsed": "0:46",
    "progress": null,
    "eta": ""
   }
@@ -18244,12 +18244,43 @@
    "ended_at": "2026-12-27T18:58:59+01:00"
   },
   {
+   "id": "SM248-MIT-TINY-IO",
+   "track": "data",
+   "kind": "gpu-train",
+   "minutes": 660,
+   "what": "MIT Tiny's own RWKV-Instant model, on donations only: four epochs without RWKV-Curve's loss, then the long cooldown (SM248).",
+   "when": "After MIT Small's 15 epochs, about December 28 at 21:00 Brussels · about 11 hours",
+   "decides": "How much better are RWKV-Instant predictions with a model of their own?",
+   "state": "waiting",
+   "ticket": "003189-sm248"
+  },
+  {
+   "id": "SM247-MIT-SMALL-COOL",
+   "track": "data",
+   "kind": "gpu-train",
+   "minutes": 930,
+   "what": "MIT Small's long cooldown: two epochs on 32,768-review stretches while the learning rate falls to 0, donations only (SM247).",
+   "when": "After MIT Tiny's RWKV-Instant model, about December 29 · about 15 hours",
+   "decides": "How close does a fully trained MIT Small get to today's Anki Small?",
+   "state": "planned"
+  },
+  {
+   "id": "SM248-MIT-SMALL-IO",
+   "track": "data",
+   "kind": "gpu-train",
+   "minutes": 1380,
+   "what": "MIT Small's own RWKV-Instant model, on donations only, same recipe as Tiny's (SM248).",
+   "when": "After MIT Small's long cooldown, until about the evening of December 30 · about 23 hours",
+   "decides": "How close does MIT Small's RWKV-Instant model get to today's Anki Small?",
+   "state": "planned"
+  },
+  {
    "id": "SM247-MIT-SMALL",
    "track": "data",
    "kind": "gpu-train",
    "minutes": 1800,
    "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
-   "when": "Epoch 3 of 15 started December 27 at 18:59 Brussels · until the evening of December 28",
+   "when": "Epoch 6 of 15 started December 28 at 00:46 Brussels · until about 20:00",
    "decides": "How good does MIT Small get before the cooldown?",
    "state": "running",
    "started": "00:46",
