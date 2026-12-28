@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T10:30:59+01:00",
- "updated": "2026-12-28 10:30",
- "material": "70c5c9be562ac74e",
- "summary": "running 003203",
+ "generated_at": "2026-12-28T10:57:01+01:00",
+ "updated": "2026-12-28 10:57",
+ "material": "b088fd39c9c04254",
+ "summary": "running 003205, finished 003204",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,11 +16945,11 @@
     "start": "2026-12-01",
     "end": "2026-12-28",
     "seconds": {
-     "accuracy": 1674619,
+     "accuracy": 1676291,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 56
+     "unassigned": 69
     }
    },
    {
@@ -16957,11 +16957,11 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "seconds": {
-     "accuracy": 37426,
+     "accuracy": 39098,
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 56
+     "unassigned": 69
     }
    },
    {
@@ -16981,11 +16981,11 @@
     "start": "2026-12-01",
     "end": "2026-12-28",
     "seconds": {
-     "accuracy": 1674619,
+     "accuracy": 1676291,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 56
+     "unassigned": 69
     }
    }
   ]
@@ -17742,16 +17742,16 @@
  "now": [
   {
    "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
-   "id": "SM247-MIT-SMALL, ticket 003203",
+   "id": "SM247-MIT-SMALL, ticket 003205",
    "kind": "gpu-train",
    "decides": "How good does MIT Small get before the cooldown?",
    "why": "",
-   "job": "MIT Small learning curve: all epochs on test users (SM247)",
+   "job": "MIT Small learning curve: all epochs on public users (SM247)",
    "linked": true,
    "track": "data",
-   "ticket": "003203-sm247",
-   "started": "10:28",
-   "elapsed": "0:02",
+   "ticket": "003205-sm247",
+   "started": "10:56",
+   "elapsed": "0:00",
    "progress": null,
    "eta": ""
   }
@@ -17925,13 +17925,33 @@
  ],
  "waiting": [
   {
-   "ticket": "003204-sm248",
+   "ticket": "003206-sm248",
    "id": "SM247-MIT-TINY-LONG",
-   "what": "MIT Tiny RWKV-Instant: trainer smoke test (SM248)",
-   "flags": "expected 6 min"
+   "what": "MIT Tiny RWKV-Instant: epoch 1 of 4 (SM248)",
+   "flags": "expected 70 min"
   }
  ],
  "recent": [
+  {
+   "ticket": "003204-sm248",
+   "id": "SM247-MIT-TINY-LONG",
+   "what": "MIT Tiny RWKV-Instant: trainer smoke test (SM248)",
+   "outcome": "",
+   "ended": "10:56",
+   "date": "12-28",
+   "exit": 0,
+   "ran": "0:00:13"
+  },
+  {
+   "ticket": "003203-sm247",
+   "id": "SM247-MIT-SMALL",
+   "what": "MIT Small learning curve: all epochs on test users (SM247)",
+   "outcome": "",
+   "ended": "10:56",
+   "date": "12-28",
+   "exit": 0,
+   "ran": "0:27:52"
+  },
   {
    "ticket": "003202-sm247",
    "id": "SM247-MIT-SMALL",
@@ -17971,26 +17991,6 @@
    "date": "12-28",
    "exit": 0,
    "ran": "1:53:51"
-  },
-  {
-   "ticket": "003198-sm248",
-   "id": "SM248-MIT-SMALL-IO",
-   "what": "MIT Small RWKV-Instant: trainer smoke test c (SM248)",
-   "outcome": "",
-   "ended": "06:34",
-   "date": "12-28",
-   "exit": 0,
-   "ran": "0:00:09"
-  },
-  {
-   "ticket": "003197-sm247",
-   "id": "SM247-MIT-SMALL",
-   "what": "MIT Small: scoring on stop users (SM247)",
-   "outcome": "",
-   "ended": "06:34",
-   "date": "12-28",
-   "exit": 0,
-   "ran": "0:01:19"
   }
  ],
  "plan": [
@@ -18230,7 +18230,7 @@
    "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
    "state": "waiting",
    "ended_at": "2026-12-27T09:42:21+01:00",
-   "ticket": "003204-sm248"
+   "ticket": "003206-sm248"
   },
   {
    "id": "SM247-MIT-TINY-COOL",
@@ -18252,7 +18252,7 @@
    "when": "After MIT Small's 15 epochs, about December 28 at 21:00 Brussels · about 11 hours",
    "decides": "How much better are RWKV-Instant predictions with a model of their own?",
    "state": "waiting",
-   "ticket": "003204-sm248"
+   "ticket": "003206-sm248"
   },
   {
    "id": "SM247-MIT-SMALL-COOL",
@@ -18288,8 +18288,8 @@
    "when": "Epoch 6 of 15 started December 28 at 00:46 Brussels · until about 20:00",
    "decides": "How good does MIT Small get before the cooldown?",
    "state": "running",
-   "started": "10:28",
-   "ticket": "003203-sm247",
+   "started": "10:56",
+   "ticket": "003205-sm247",
    "started_at": "2026-11-26T19:44:47+01:00",
    "ends_at": "2026-11-28T01:44:47+01:00"
   },
