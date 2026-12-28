@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T01:33:04+01:00",
- "updated": "2026-12-28 01:33",
- "material": "911530036cd8e0aa",
- "summary": "running 003188",
+ "generated_at": "2026-12-28T02:41:19+01:00",
+ "updated": "2026-12-28 02:41",
+ "material": "981c41d43b1c8ceb",
+ "summary": "running 003190, finished 003189",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,11 +16945,11 @@
     "start": "2026-12-01",
     "end": "2026-12-28",
     "seconds": {
-     "accuracy": 1639990,
+     "accuracy": 1646845,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 0
+     "unassigned": 12
     }
    },
    {
@@ -16957,11 +16957,11 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "seconds": {
-     "accuracy": 2797,
+     "accuracy": 9652,
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 0
+     "unassigned": 12
     }
    },
    {
@@ -16981,11 +16981,11 @@
     "start": "2026-12-01",
     "end": "2026-12-28",
     "seconds": {
-     "accuracy": 1639990,
+     "accuracy": 1646845,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 0
+     "unassigned": 12
     }
    }
   ]
@@ -17742,16 +17742,16 @@
  "now": [
   {
    "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
-   "id": "SM247-MIT-SMALL, ticket 003188",
+   "id": "SM247-MIT-SMALL, ticket 003190",
    "kind": "gpu-train",
    "decides": "How good does MIT Small get before the cooldown?",
    "why": "",
-   "job": "MIT Small on donations: pass 6 (SM247)",
+   "job": "MIT Small: scoring on stop users (SM247)",
    "linked": true,
    "track": "data",
-   "ticket": "003188-sm247",
-   "started": "00:46",
-   "elapsed": "0:46",
+   "ticket": "003190-sm247",
+   "started": "02:41",
+   "elapsed": "0:00",
    "progress": null,
    "eta": ""
   }
@@ -17923,15 +17923,28 @@
    ]
   }
  ],
- "waiting": [
+ "waiting": [],
+ "recent": [
   {
    "ticket": "003189-sm248",
    "id": "SM247-MIT-TINY-LONG",
    "what": "MIT Tiny RWKV-Instant: trainer smoke test i (SM248)",
-   "flags": "expected 6 min"
-  }
- ],
- "recent": [
+   "outcome": "",
+   "ended": "02:41",
+   "date": "12-28",
+   "exit": 0,
+   "ran": "0:00:12"
+  },
+  {
+   "ticket": "003188-sm247",
+   "id": "SM247-MIT-SMALL",
+   "what": "MIT Small on donations: pass 6 (SM247)",
+   "outcome": "",
+   "ended": "02:40",
+   "date": "12-28",
+   "exit": 0,
+   "ran": "1:54:15"
+  },
   {
    "ticket": "003187-sm247",
    "id": "SM247-MIT-SMALL",
@@ -17971,26 +17984,6 @@
    "date": "12-27",
    "exit": 0,
    "ran": "1:54:39"
-  },
-  {
-   "ticket": "003183-sm247",
-   "id": "SM247-MIT-SMALL",
-   "what": "MIT Small: scoring on stop users (SM247)",
-   "outcome": "",
-   "ended": "20:54",
-   "date": "12-27",
-   "exit": 0,
-   "ran": "0:01:29"
-  },
-  {
-   "ticket": "003182-sm247",
-   "id": "SM247-MIT-SMALL",
-   "what": "MIT Small on donations: pass 3 (SM247)",
-   "outcome": "",
-   "ended": "20:53",
-   "date": "12-27",
-   "exit": 0,
-   "ran": "1:54:24"
   }
  ],
  "plan": [
@@ -18228,9 +18221,8 @@
    "what": "Continue MIT Tiny on donations only, from epoch 3 to epoch 15 at a constant learning rate, before any cooldown (SM247).",
    "when": "Finished December 27 at 09:42 Brussels · 12 more epochs in 13 hours",
    "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
-   "state": "waiting",
-   "ended_at": "2026-12-27T09:42:21+01:00",
-   "ticket": "003189-sm248"
+   "state": "done",
+   "ended_at": "2026-12-27T09:42:21+01:00"
   },
   {
    "id": "SM247-MIT-TINY-COOL",
@@ -18251,8 +18243,12 @@
    "what": "MIT Tiny's own RWKV-Instant model, on donations only: four epochs without RWKV-Curve's loss, then the long cooldown (SM248).",
    "when": "After MIT Small's 15 epochs, about December 28 at 21:00 Brussels · about 11 hours",
    "decides": "How much better are RWKV-Instant predictions with a model of their own?",
-   "state": "waiting",
-   "ticket": "003189-sm248"
+   "state": "done",
+   "ended": "02:41",
+   "exit": 0,
+   "started": "02:40",
+   "started_at": "2026-12-28T02:40:52+01:00",
+   "ended_at": "2026-12-28T02:41:04+01:00"
   },
   {
    "id": "SM247-MIT-SMALL-COOL",
@@ -18283,8 +18279,8 @@
    "when": "Epoch 6 of 15 started December 28 at 00:46 Brussels · until about 20:00",
    "decides": "How good does MIT Small get before the cooldown?",
    "state": "running",
-   "started": "00:46",
-   "ticket": "003188-sm247",
+   "started": "02:41",
+   "ticket": "003190-sm247",
    "started_at": "2026-11-26T19:44:47+01:00",
    "ends_at": "2026-11-28T01:44:47+01:00"
   },
