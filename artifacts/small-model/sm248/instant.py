@@ -115,8 +115,8 @@ def smoke():
     for size in ("tiny", "small"):
         c = load(size)
         for t, x in ((c["RUN"], "i"), (COOL, "c")):
-            out = t / f"artifacts/small-model/sm248-dry-{size}-{x}"; clean(c); c["ticket"](f"MIT {size.title()} RWKV-Instant: trainer smoke test {x}", 6, f"smoke-{size}.out", [c["PY"], "-X", "utf8", str(t / "scripts/expertium_decay.py"), "smoke", "--out", str(out)], dict(RWKV_DELETED_CARDS="neighbour", PYTHONDONTWRITEBYTECODE="1"))
-            r = c["J"](out / c["END"] / "result.json"); log(f"smoke {size} {x}: {r['status']}, curve weight {r.get('curve_loss_weight')}, grade weight {r.get('instant_recall_kappa')}"); assert r["curve_loss_weight"] == 0.0 and r.get("instant_recall_kappa") == (KAPPA if x == "c" else None)
+            out = t / f"artifacts/small-model/sm248-dry-{size}-{x}"; clean(c); c["ticket"](f"MIT {size.title()} RWKV-Instant: trainer smoke test {x}", 6, f"smoke-{size}.out", [c["PY"], "-X", "utf8", str(S / "smoke_keep.py"), str(t / "scripts/expertium_decay.py"), str(out), str(G / f"smoke-{size}-{x}.json")], dict(RWKV_DELETED_CARDS="neighbour", PYTHONDONTWRITEBYTECODE="1"))
+            r = c["J"](G / f"smoke-{size}-{x}.json"); log(f"smoke {size} {x}: {r['status']}, curve weight {r.get('curve_loss_weight')}, grade weight {r.get('instant_recall_kappa')}"); assert r["curve_loss_weight"] == 0.0 and r.get("instant_recall_kappa") == (KAPPA if x == "c" else None)
     log("SMOKE DONE")
 
 
