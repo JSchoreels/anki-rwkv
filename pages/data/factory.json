@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T22:30:11+01:00",
- "updated": "2026-12-28 22:30",
- "material": "514c247d9f397b14",
- "summary": "running 003219, finished 003218",
+ "generated_at": "2026-12-28T22:34:38+01:00",
+ "updated": "2026-12-28 22:34",
+ "material": "5596b907228c9cc6",
+ "summary": "running 003220, finished 003219",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16949,7 +16949,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 39799
+     "unassigned": 40067
     }
    },
    {
@@ -16961,7 +16961,7 @@
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 39799
+     "unassigned": 40067
     }
    },
    {
@@ -16985,7 +16985,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 39799
+     "unassigned": 40067
     }
    }
   ]
@@ -17741,16 +17741,16 @@
  },
  "now": [
   {
-   "what": "Continue MIT Tiny on donations only, from epoch 3 to epoch 15 at a constant learning rate, before any cooldown (SM247).",
-   "id": "SM247-MIT-TINY-LONG, ticket 003219",
+   "what": "MIT Small's long cooldown: two epochs on 32,768-review stretches while the learning rate falls to 0, donations only (SM247).",
+   "id": "SM247-MIT-SMALL-COOL, ticket 003220",
    "kind": "gpu-train",
-   "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
+   "decides": "How close does a fully trained MIT Small get to today's Anki Small?",
    "why": "",
-   "job": "MIT Tiny: scoring on public users (SM248)",
+   "job": "MIT Small long cooldown: pass 1 of 2 (SM247)",
    "linked": true,
    "track": "data",
-   "ticket": "003219-sm248",
-   "started": "22:29",
+   "ticket": "003220-sm247",
+   "started": "22:34",
    "elapsed": "0:00",
    "progress": null,
    "eta": ""
@@ -17926,6 +17926,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003219-sm248",
+   "id": "SM247-MIT-TINY-LONG",
+   "what": "MIT Tiny: scoring on public users (SM248)",
+   "outcome": "",
+   "ended": "22:34",
+   "date": "12-28",
+   "exit": 0,
+   "ran": "0:04:28"
+  },
+  {
    "ticket": "003218-sm248",
    "id": "SM247-MIT-TINY",
    "what": "MIT Tiny: scoring on test users (SM248)",
@@ -17974,16 +17984,6 @@
    "date": "12-28",
    "exit": 0,
    "ran": "0:00:11"
-  },
-  {
-   "ticket": "003213-sm248",
-   "id": "SM247-MIT-TINY-LONG",
-   "what": "MIT Tiny: scoring on stop users (SM248)",
-   "outcome": "",
-   "ended": "15:49",
-   "date": "12-28",
-   "exit": 0,
-   "ran": "0:01:09"
   }
  ],
  "plan": [
@@ -18221,12 +18221,8 @@
    "what": "Continue MIT Tiny on donations only, from epoch 3 to epoch 15 at a constant learning rate, before any cooldown (SM247).",
    "when": "Finished December 27 at 09:42 Brussels · 12 more epochs in 13 hours",
    "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
-   "state": "running",
-   "ended_at": "2026-12-27T09:42:21+01:00",
-   "started": "22:29",
-   "ticket": "003219-sm248",
-   "started_at": "2026-12-26T12:25:26+01:00",
-   "ends_at": "2026-12-27T01:30:26+01:00"
+   "state": "done",
+   "ended_at": "2026-12-27T09:42:21+01:00"
   },
   {
    "id": "SM247-MIT-TINY-COOL",
@@ -18263,7 +18259,11 @@
    "what": "MIT Small's long cooldown: two epochs on 32,768-review stretches while the learning rate falls to 0, donations only (SM247).",
    "when": "After MIT Tiny's RWKV-Instant model, from the night of December 28 · about 15 hours",
    "decides": "How close does a fully trained MIT Small get to today's Anki Small?",
-   "state": "planned"
+   "state": "running",
+   "started": "22:34",
+   "ticket": "003220-sm247",
+   "started_at": "2026-12-28T22:34:16+01:00",
+   "ends_at": "2026-12-29T14:04:16+01:00"
   },
   {
    "id": "SM248-MIT-SMALL-IO",
@@ -18284,8 +18284,12 @@
    "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
    "when": "Finished December 28 at 10:25 Brussels · stopped after 10 epochs, no new best for four",
    "decides": "How good does MIT Small get before the cooldown?",
-   "state": "done",
-   "ended_at": "2026-12-28T10:24:45+01:00"
+   "state": "running",
+   "ended_at": "2026-12-28T10:24:45+01:00",
+   "started": "22:34",
+   "ticket": "003220-sm247",
+   "started_at": "2026-11-26T19:44:47+01:00",
+   "ends_at": "2026-11-28T01:44:47+01:00"
   },
   {
    "id": "SM233-READ",
