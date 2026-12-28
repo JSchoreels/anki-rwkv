@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T14:44:29+01:00",
- "updated": "2026-12-28 14:44",
- "material": "8bac9df128df79fb",
- "summary": "running 003212, finished 003211",
+ "generated_at": "2026-12-28T15:49:15+01:00",
+ "updated": "2026-12-28 15:49",
+ "material": "257d7d7cb1bd56e2",
+ "summary": "running 003213, finished 003212",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16949,7 +16949,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 11858
+     "unassigned": 15747
     }
    },
    {
@@ -16961,7 +16961,7 @@
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 11858
+     "unassigned": 15747
     }
    },
    {
@@ -16985,7 +16985,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 11858
+     "unassigned": 15747
     }
    }
   ]
@@ -17742,18 +17742,18 @@
  "now": [
   {
    "what": "Continue MIT Tiny on donations only, from epoch 3 to epoch 15 at a constant learning rate, before any cooldown (SM247).",
-   "id": "SM247-MIT-TINY-LONG, ticket 003212",
+   "id": "SM247-MIT-TINY-LONG, ticket 003213",
    "kind": "gpu-train",
    "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
    "why": "",
-   "job": "MIT Tiny RWKV-Instant: epoch 4 of 4 (SM248)",
+   "job": "MIT Tiny: scoring on stop users (SM248)",
    "linked": true,
    "track": "data",
-   "ticket": "003212-sm248",
-   "started": "14:44",
+   "ticket": "003213-sm248",
+   "started": "15:48",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~22:27"
+   "eta": ""
   }
  ],
  "charts": [
@@ -17926,6 +17926,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003212-sm248",
+   "id": "SM247-MIT-TINY-LONG",
+   "what": "MIT Tiny RWKV-Instant: epoch 4 of 4 (SM248)",
+   "outcome": "",
+   "ended": "15:48",
+   "date": "12-28",
+   "exit": 0,
+   "ran": "1:04:49"
+  },
+  {
    "ticket": "003211-sm248",
    "id": "SM247-MIT-TINY-LONG",
    "what": "MIT Tiny: scoring on stop users (SM248)",
@@ -17974,16 +17984,6 @@
    "date": "12-28",
    "exit": 0,
    "ran": "0:01:12"
-  },
-  {
-   "ticket": "003206-sm248",
-   "id": "SM247-MIT-TINY-LONG",
-   "what": "MIT Tiny RWKV-Instant: epoch 1 of 4 (SM248)",
-   "outcome": "",
-   "ended": "12:31",
-   "date": "12-28",
-   "exit": 0,
-   "ran": "1:03:35"
   }
  ],
  "plan": [
@@ -18223,8 +18223,8 @@
    "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
    "state": "running",
    "ended_at": "2026-12-27T09:42:21+01:00",
-   "started": "14:44",
-   "ticket": "003212-sm248",
+   "started": "15:48",
+   "ticket": "003213-sm248",
    "started_at": "2026-12-26T12:25:26+01:00",
    "ends_at": "2026-12-27T01:30:26+01:00"
   },
@@ -18248,11 +18248,9 @@
    "what": "MIT Tiny's own RWKV-Instant model, on donations only: four epochs without RWKV-Curve's loss, then the long cooldown (SM248).",
    "when": "Started December 28 at 11:27 Brussels · about 11 hours",
    "decides": "How much better are RWKV-Instant predictions with a model of their own?",
-   "state": "running",
-   "started": "14:44",
-   "ticket": "003212-sm248",
-   "started_at": "2026-12-28T11:27:29+01:00",
-   "ends_at": "2026-12-28T22:27:29+01:00"
+   "state": "partial",
+   "ended": "15:48",
+   "ended_at": "2026-12-28T15:48:49+01:00"
   },
   {
    "id": "SM247-MIT-SMALL-COOL",
