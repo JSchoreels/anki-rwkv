@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1228-02 - MIT Small's long cooldown starts from epoch 6 (Agent)
+
+SM247, MIT Small on donations only: constant-rate training stopped after epoch 10, four epochs without a new best. The rule written in `sm248/design.md` before the scores: start the cooldown from the last epoch, unless the best one is better with the whole 95% interval of the curve and instant mean below 0 on the 300 stopping donors.
+
+- **Result:** epoch 6 against epoch 10, mean -0.159% [-0.285, -0.027] (curve -0.245% [-0.466, -0.011], instant -0.069% [-0.133, -0.001]). So epoch 6.
+- **Check, not used for the choice:** 700 test donors, curve -0.313% [-0.431, -0.199], instant -0.048% [-0.089, -0.009]. 678 public users: level.
+- **Kept as designed:** MIT Small's RWKV-Instant model (SM248) starts from the last epoch, 10, and gets four more constant epochs. The rule was not changed after seeing scores.
+- **Against MIT Tiny,** best epochs before the cooldown, test donors: curve -0.122% [-0.211, -0.033], instant -0.139% [-0.171, -0.109].
+- **Evidence:** branch `sm234-read`, `artifacts/small-model/sm247/history.jsonl`.
+- **Undo:** before the cooldown starts, write another epoch in `sm248/gpu/small-start.txt`. All ten checkpoints are kept.
+
 ### D-1228-01 - MIT RWKV-Instant models for Tiny, then Small (You)
 
 Jonathan: do MIT Tiny's own RWKV-Instant model and Small's too, one then the other, no hurry; the MIT family ideally ready in one to two weeks.
