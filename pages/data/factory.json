@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T02:41:19+01:00",
- "updated": "2026-12-28 02:41",
- "material": "981c41d43b1c8ceb",
- "summary": "running 003190, finished 003189",
+ "generated_at": "2026-12-28T02:42:45+01:00",
+ "updated": "2026-12-28 02:42",
+ "material": "b24fd631e942b1cc",
+ "summary": "running 003191, finished 003190",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,7 +16945,7 @@
     "start": "2026-12-01",
     "end": "2026-12-28",
     "seconds": {
-     "accuracy": 1646845,
+     "accuracy": 1646924,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -16957,7 +16957,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "seconds": {
-     "accuracy": 9652,
+     "accuracy": 9731,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16981,7 @@
     "start": "2026-12-01",
     "end": "2026-12-28",
     "seconds": {
-     "accuracy": 1646845,
+     "accuracy": 1646924,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17742,15 +17742,15 @@
  "now": [
   {
    "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
-   "id": "SM247-MIT-SMALL, ticket 003190",
+   "id": "SM247-MIT-SMALL, ticket 003191",
    "kind": "gpu-train",
    "decides": "How good does MIT Small get before the cooldown?",
    "why": "",
-   "job": "MIT Small: scoring on stop users (SM247)",
+   "job": "MIT Small on donations: pass 7 (SM247)",
    "linked": true,
    "track": "data",
-   "ticket": "003190-sm247",
-   "started": "02:41",
+   "ticket": "003191-sm247",
+   "started": "02:42",
    "elapsed": "0:00",
    "progress": null,
    "eta": ""
@@ -17923,8 +17923,25 @@
    ]
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "ticket": "003192-sm248",
+   "id": "SM247-MIT-TINY-LONG",
+   "what": "MIT Tiny RWKV-Instant: trainer smoke test i (SM248)",
+   "flags": "expected 6 min"
+  }
+ ],
  "recent": [
+  {
+   "ticket": "003190-sm247",
+   "id": "SM247-MIT-SMALL",
+   "what": "MIT Small: scoring on stop users (SM247)",
+   "outcome": "",
+   "ended": "02:42",
+   "date": "12-28",
+   "exit": 0,
+   "ran": "0:01:19"
+  },
   {
    "ticket": "003189-sm248",
    "id": "SM247-MIT-TINY-LONG",
@@ -17974,16 +17991,6 @@
    "date": "12-27",
    "exit": 0,
    "ran": "0:01:25"
-  },
-  {
-   "ticket": "003184-sm247",
-   "id": "SM247-MIT-SMALL",
-   "what": "MIT Small on donations: pass 4 (SM247)",
-   "outcome": "",
-   "ended": "22:49",
-   "date": "12-27",
-   "exit": 0,
-   "ran": "1:54:39"
   }
  ],
  "plan": [
@@ -18221,8 +18228,9 @@
    "what": "Continue MIT Tiny on donations only, from epoch 3 to epoch 15 at a constant learning rate, before any cooldown (SM247).",
    "when": "Finished December 27 at 09:42 Brussels · 12 more epochs in 13 hours",
    "decides": "Do more epochs keep helping, and from which epoch should the cooldown start?",
-   "state": "done",
-   "ended_at": "2026-12-27T09:42:21+01:00"
+   "state": "waiting",
+   "ended_at": "2026-12-27T09:42:21+01:00",
+   "ticket": "003192-sm248"
   },
   {
    "id": "SM247-MIT-TINY-COOL",
@@ -18243,12 +18251,8 @@
    "what": "MIT Tiny's own RWKV-Instant model, on donations only: four epochs without RWKV-Curve's loss, then the long cooldown (SM248).",
    "when": "After MIT Small's 15 epochs, about December 28 at 21:00 Brussels · about 11 hours",
    "decides": "How much better are RWKV-Instant predictions with a model of their own?",
-   "state": "done",
-   "ended": "02:41",
-   "exit": 0,
-   "started": "02:40",
-   "started_at": "2026-12-28T02:40:52+01:00",
-   "ended_at": "2026-12-28T02:41:04+01:00"
+   "state": "waiting",
+   "ticket": "003192-sm248"
   },
   {
    "id": "SM247-MIT-SMALL-COOL",
@@ -18279,8 +18283,8 @@
    "when": "Epoch 6 of 15 started December 28 at 00:46 Brussels · until about 20:00",
    "decides": "How good does MIT Small get before the cooldown?",
    "state": "running",
-   "started": "02:41",
-   "ticket": "003190-sm247",
+   "started": "02:42",
+   "ticket": "003191-sm247",
    "started_at": "2026-11-26T19:44:47+01:00",
    "ends_at": "2026-11-28T01:44:47+01:00"
   },
