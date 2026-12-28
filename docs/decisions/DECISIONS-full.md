@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1228-03 - MIT Tiny's RWKV-Instant is nearly level with Anki Tiny (Agent)
+
+SM248, donations only, no teacher: four epochs from MIT Tiny's epoch 15 with RWKV-Curve's loss off, then the long cooldown with 20% weight on the choice between Hard, Good and Easy. LogLoss change of RWKV-Instant, plus = MIT Tiny worse:
+
+- **As the app uses it** (0.74 RWKV-Instant model + 0.26 two-head model on the logit, MIT pair against Anki pair): 700 test donors +0.070% [0.038, 0.104]; 678 public users +0.773% [0.707, 0.837].
+- **RWKV-Instant model alone** (against `sm243io`): donors +0.060% [0.028, 0.095]; public users +0.784% [0.718, 0.850].
+- **What the separate model brings** over MIT Tiny's two-head model: donors -0.248% [-0.267, -0.229]; public users -0.391% [-0.427, -0.358].
+- **The blend** adds 0.011% on donors and 0.035% on public users over the RWKV-Instant model alone. The 0.74 weight was chosen for the Anki pair and was not retuned.
+- **Decision:** keep this model as MIT Tiny's RWKV-Instant and continue with MIT Small as planned. No export or release. Still to do: answer-time prediction, four-grade loss, due-count checks.
+- **Evidence:** branch `sm234-read`, `artifacts/small-model/sm248/readout.py`.
+- **Undo:** nothing in Anki changed. All epochs are kept in `mit-history/20261226`.
+
 ### D-1228-02 - MIT Small's long cooldown starts from epoch 6 (Agent)
 
 SM247, MIT Small on donations only: constant-rate training stopped after epoch 10, four epochs without a new best. The rule written in `sm248/design.md` before the scores: start the cooldown from the last epoch, unless the best one is better with the whole 95% interval of the curve and instant mean below 0 on the 300 stopping donors.

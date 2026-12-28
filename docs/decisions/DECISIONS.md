@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-28
 
+- **Agent** - [MIT Tiny's RWKV-Instant is nearly level with Anki Tiny on donors (D-1228-03)](DECISIONS-full.md#d-1228-03---mit-tinys-rwkv-instant-is-nearly-level-with-anki-tiny-agent). 0.07% worse as the app uses it, 0.77% worse on public users. MIT Small continues.
+
 - **Agent** - [MIT Small's long cooldown starts from epoch 6 (D-1228-02)](DECISIONS-full.md#d-1228-02---mit-smalls-long-cooldown-starts-from-epoch-6-agent). Epoch 6 is clearly better than the last epoch, 10, by the rule set beforehand.
 
 - **You** - [MIT RWKV-Instant models for Tiny, then Small (D-1228-01)](DECISIONS-full.md#d-1228-01---mit-rwkv-instant-models-for-tiny-then-small-you). One after the other, the MIT family ideally ready in one to two weeks (SM248).
