@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-28
+
+- **You** - [MIT RWKV-Instant models for Tiny, then Small (D-1228-01)](DECISIONS-full.md#d-1228-01---mit-rwkv-instant-models-for-tiny-then-small-you). One after the other, the MIT family ideally ready in one to two weeks (SM248).
+
 ## 2026-12-27
 
 - **Agent** - [MIT Tiny matches Anki Tiny's two-head model on donors (D-1227-03)](DECISIONS-full.md#d-1227-03---mit-tiny-matches-anki-tiny-on-donors-agent). Curve 0.15% better, instant level. MIT Small continues.

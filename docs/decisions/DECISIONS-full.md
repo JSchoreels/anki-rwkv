@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1228-01 - MIT RWKV-Instant models for Tiny, then Small (You)
+
+Jonathan: do MIT Tiny's own RWKV-Instant model and Small's too, one then the other, no hurry; the MIT family ideally ready in one to two weeks.
+
+- **Recipe (SM248):** from the last constant epoch of the MIT two-head model, four constant epochs without RWKV-Curve's loss, then the two-epoch long cooldown with 20% weight on the choice between Hard, Good and Easy. Donations only, no teacher. Design committed before training.
+- **GPU order (Agent):** MIT Small's constant epochs finish first, then MIT Tiny RWKV-Instant, MIT Small's long cooldown, MIT Small RWKV-Instant. About December 30, late evening.
+- **Not decided:** whether the family includes MIT Big. It would need most of the first two weeks of January's GPU time.
+- **Undo:** create `sm248/gpu/STOP` in the `sm234-read` branch's folder; every step resumes. No release or change in Anki.
+
 ### D-1227-03 - MIT Tiny matches Anki Tiny on donors (Agent)
 
 SM247, MIT Tiny after 15 constant epochs and the two-epoch long cooldown (tag `mit-tiny-e15-cool`), against today's Anki Tiny two-head model (sm130th). LogLoss change, 95% paired user bootstrap; minus is better:
