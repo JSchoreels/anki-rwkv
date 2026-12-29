@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-29T15:37:30+01:00",
- "updated": "2026-12-29 15:37",
- "material": "388b2fca40df0258",
- "summary": "running 003228",
+ "generated_at": "2026-12-29T16:01:02+01:00",
+ "updated": "2026-12-29 16:01",
+ "material": "bc38906304483950",
+ "summary": "running 003229, finished 003228",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16949,7 +16949,7 @@
      "size": 72800,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 40081
+     "unassigned": 46922
     }
    },
    {
@@ -16961,7 +16961,7 @@
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 40081
+     "unassigned": 46922
     }
    },
    {
@@ -16985,7 +16985,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 40081
+     "unassigned": 46922
     }
    }
   ]
@@ -17741,17 +17741,17 @@
  },
  "now": [
   {
-   "what": "MIT Small's own RWKV-Instant model, on donations only, same recipe as Tiny's (SM248).",
-   "id": "SM248-MIT-SMALL-IO, ticket 003228",
+   "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
+   "id": "SM247-MIT-SMALL, ticket 003229",
    "kind": "gpu-train",
-   "decides": "How close does MIT Small's RWKV-Instant model get to today's Anki Small?",
+   "decides": "How good does MIT Small get before the cooldown?",
    "why": "",
-   "job": "MIT Small RWKV-Instant: epoch 1 of 4 (SM248)",
+   "job": "MIT Small: scoring on stop users (SM248)",
    "linked": true,
    "track": "data",
-   "ticket": "003228-sm248",
-   "started": "14:06",
-   "elapsed": "1:30",
+   "ticket": "003229-sm248",
+   "started": "16:00",
+   "elapsed": "0:00",
    "progress": null,
    "eta": ""
   }
@@ -17926,6 +17926,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003228-sm248",
+   "id": "SM248-MIT-SMALL-IO",
+   "what": "MIT Small RWKV-Instant: epoch 1 of 4 (SM248)",
+   "outcome": "",
+   "ended": "16:00",
+   "date": "12-29",
+   "exit": 0,
+   "ran": "1:54:01"
+  },
+  {
    "ticket": "003227-sm248",
    "id": "SM248-MIT-SMALL-IO",
    "what": "MIT Small RWKV-Instant: trainer smoke test (SM248)",
@@ -17974,16 +17984,6 @@
    "date": "12-29",
    "exit": 0,
    "ran": "7:35:34"
-  },
-  {
-   "ticket": "003222-sm247",
-   "id": "SM247-MIT-SMALL",
-   "what": "MIT Small: scoring on public users (SM247)",
-   "outcome": "",
-   "ended": "06:20",
-   "date": "12-29",
-   "exit": 0,
-   "ran": "0:05:12"
   }
  ],
  "plan": [
@@ -18267,11 +18267,9 @@
    "what": "MIT Small's own RWKV-Instant model, on donations only, same recipe as Tiny's (SM248).",
    "when": "Started December 29 at 14:06 Brussels · about 24 hours, until early afternoon on December 30",
    "decides": "How close does MIT Small's RWKV-Instant model get to today's Anki Small?",
-   "state": "running",
-   "started": "14:06",
-   "ticket": "003228-sm248",
-   "started_at": "2026-12-29T14:06:20+01:00",
-   "ends_at": "2026-12-30T13:56:20+01:00"
+   "state": "partial",
+   "ended": "16:00",
+   "ended_at": "2026-12-29T16:00:35+01:00"
   },
   {
    "id": "SM247-MIT-SMALL",
@@ -18283,8 +18281,8 @@
    "decides": "How good does MIT Small get before the cooldown?",
    "state": "running",
    "ended_at": "2026-12-28T10:24:45+01:00",
-   "started": "14:06",
-   "ticket": "003228-sm248",
+   "started": "16:00",
+   "ticket": "003229-sm248",
    "started_at": "2026-11-26T19:44:47+01:00",
    "ends_at": "2026-11-28T01:44:47+01:00"
   },
