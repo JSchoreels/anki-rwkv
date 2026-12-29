@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-29T00:00:11+01:00",
- "updated": "2026-12-29 00:00",
- "material": "2dec4dbcff29670b",
- "summary": "running 003220",
+ "generated_at": "2026-12-29T06:09:39+01:00",
+ "updated": "2026-12-29 06:09",
+ "material": "d02d39c1abf7b648",
+ "summary": "idle, finished 003220",
  "graph": {
   "version": 1,
   "paused": true,
@@ -7548,8 +7548,7 @@
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "missing-plan",
-   "unlinked-gpu"
+   "missing-plan"
   ],
   "reviews": [],
   "milestones": [
@@ -16945,7 +16944,7 @@
     "start": "2026-12-02",
     "end": "2026-12-29",
     "seconds": {
-     "accuracy": 1599186,
+     "accuracy": 1626487,
      "size": 72800,
      "speed": 12316,
      "delivery": 67655,
@@ -16957,7 +16956,7 @@
     "start": "2026-12-28",
     "end": "2026-12-29",
     "seconds": {
-     "accuracy": 40939,
+     "accuracy": 68240,
      "size": 0,
      "speed": 0,
      "delivery": 0,
@@ -16981,7 +16980,7 @@
     "start": "2026-12-01",
     "end": "2026-12-29",
     "seconds": {
-     "accuracy": 1678132,
+     "accuracy": 1705433,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
@@ -17739,23 +17738,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "MIT Small's long cooldown: two epochs on 32,768-review stretches while the learning rate falls to 0, donations only (SM247).",
-   "id": "SM247-MIT-SMALL-COOL, ticket 003220",
-   "kind": "gpu-train",
-   "decides": "How close does a fully trained MIT Small get to today's Anki Small?",
-   "why": "",
-   "job": "MIT Small long cooldown: pass 1 of 2 (SM247)",
-   "linked": true,
-   "track": "data",
-   "ticket": "003220-sm247",
-   "started": "22:34",
-   "elapsed": "1:25",
-   "progress": null,
-   "eta": ""
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -17926,6 +17909,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003220-sm247",
+   "id": "SM247-MIT-SMALL-COOL",
+   "what": "MIT Small long cooldown: pass 1 of 2 (SM247)",
+   "outcome": "",
+   "ended": "06:09",
+   "date": "12-29",
+   "exit": 0,
+   "ran": "7:35:01"
+  },
+  {
    "ticket": "003219-sm248",
    "id": "SM247-MIT-TINY-LONG",
    "what": "MIT Tiny: scoring on public users (SM248)",
@@ -17974,16 +17967,6 @@
    "date": "12-28",
    "exit": 0,
    "ran": "3:16:54"
-  },
-  {
-   "ticket": "003214-sm248",
-   "id": "SM247-MIT-TINY-LONG",
-   "what": "MIT Tiny RWKV-Instant: trainer smoke test (SM248)",
-   "outcome": "",
-   "ended": "15:50",
-   "date": "12-28",
-   "exit": 0,
-   "ran": "0:00:11"
   }
  ],
  "plan": [
@@ -18255,11 +18238,9 @@
    "what": "MIT Small's long cooldown: two epochs on 32,768-review stretches while the learning rate falls to 0, donations only (SM247).",
    "when": "Started December 28 at 22:34 Brussels · about 17 hours, until mid-afternoon on December 29",
    "decides": "How close does a fully trained MIT Small get to today's Anki Small?",
-   "state": "running",
-   "started": "22:34",
-   "ticket": "003220-sm247",
-   "started_at": "2026-12-28T22:34:16+01:00",
-   "ends_at": "2026-12-29T15:34:16+01:00"
+   "state": "partial",
+   "ended": "06:09",
+   "ended_at": "2026-12-29T06:09:17+01:00"
   },
   {
    "id": "SM248-MIT-SMALL-IO",
@@ -18280,12 +18261,8 @@
    "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
    "when": "Finished December 28 at 10:25 Brussels · stopped after 10 epochs, no new best for four",
    "decides": "How good does MIT Small get before the cooldown?",
-   "state": "running",
-   "ended_at": "2026-12-28T10:24:45+01:00",
-   "started": "22:34",
-   "ticket": "003220-sm247",
-   "started_at": "2026-11-26T19:44:47+01:00",
-   "ends_at": "2026-11-28T01:44:47+01:00"
+   "state": "done",
+   "ended_at": "2026-12-28T10:24:45+01:00"
   },
   {
    "id": "SM233-READ",
