@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-29T14:06:50+01:00",
- "updated": "2026-12-29 14:06",
- "material": "d943f3222c352d2f",
- "summary": "running 003228, finished 003227",
+ "generated_at": "2026-12-29T14:11:57+01:00",
+ "updated": "2026-12-29 14:11",
+ "material": "5567ae364954d054",
+ "summary": "running 003228",
  "graph": {
   "version": 1,
   "paused": true,
@@ -17751,7 +17751,7 @@
    "track": "data",
    "ticket": "003228-sm248",
    "started": "14:06",
-   "elapsed": "0:00",
+   "elapsed": "0:05",
    "progress": null,
    "eta": ""
   }
@@ -18251,31 +18251,27 @@
    "id": "SM247-MIT-SMALL-COOL",
    "track": "data",
    "kind": "gpu-train",
-   "minutes": 1020,
+   "minutes": 932,
    "what": "MIT Small's long cooldown: two epochs on 32,768-review stretches while the learning rate falls to 0, donations only (SM247).",
-   "when": "Started December 28 at 22:34 Brussels · about 17 hours, until mid-afternoon on December 29",
+   "when": "Finished December 29 at 14:06 Brussels · 15.5 hours",
    "decides": "How close does a fully trained MIT Small get to today's Anki Small?",
    "state": "done",
-   "ended": "13:56",
-   "exit": 0,
-   "started": "22:34",
-   "started_at": "2026-12-28T22:34:16+01:00",
-   "ended_at": "2026-12-29T13:56:11+01:00"
+   "ended_at": "2026-12-29T14:06:20+01:00"
   },
   {
    "id": "SM248-MIT-SMALL-IO",
    "track": "data",
    "kind": "gpu-train",
-   "minutes": 1500,
+   "minutes": 1430,
    "since": "12-28T12:00",
    "what": "MIT Small's own RWKV-Instant model, on donations only, same recipe as Tiny's (SM248).",
-   "when": "After MIT Small's long cooldown, until late afternoon on December 30 · about 25 hours",
+   "when": "Started December 29 at 14:06 Brussels · about 24 hours, until early afternoon on December 30",
    "decides": "How close does MIT Small's RWKV-Instant model get to today's Anki Small?",
    "state": "running",
    "started": "14:06",
    "ticket": "003228-sm248",
    "started_at": "2026-12-29T14:06:20+01:00",
-   "ends_at": "2026-12-30T15:06:20+01:00"
+   "ends_at": "2026-12-30T13:56:20+01:00"
   },
   {
    "id": "SM247-MIT-SMALL",
@@ -23543,6 +23539,30 @@
      "The new model gets a weight of 0.74 to 0.75, chosen on the other half of the users. At today's 0.69 the gain is 0.1211%.",
      "Calibration error 0.00125 against 0.00134.",
      "The previous answer is not measured yet for today's pair."
+    ]
+   }
+  },
+  {
+   "id": "SM247-MIT-SMALL-COOL",
+   "track": "data",
+   "kind": "gpu-train",
+   "date": "12-29",
+   "started_at": "2026-12-28T22:34:16+01:00",
+   "ended_at": "2026-12-29T14:06:20+01:00",
+   "gpu_minutes": 920,
+   "name": "MIT Small after its long cooldown (SM247)",
+   "eval": "700 test donors and 678 public users, never trained on; against today's Anki Small two-head model",
+   "takeaway": "Trained only on donations, MIT Small is close to today's Anki Small on donors but slightly behind: 0.08% on RWKV-Curve, 0.22% on RWKV-Instant.",
+   "detail": {
+    "verdict": "MIT Small works and beats MIT Tiny, by less than expected for its size. Its own RWKV-Instant model is training. No release.",
+    "notes": [
+     "Donors, RWKV-Curve: 0.078% worse than Anki Small [0.013, 0.142], 304 of 700 donors better. RWKV-Instant: 0.219% worse [0.178, 0.265].",
+     "Public users: 1.05% worse (curve) [0.867, 1.273] and 0.98% worse (instant) [0.906, 1.065].",
+     "Donors' FSRS reviews: curve level, instant 0.169% worse. SM-2 reviews: 0.450% and 0.508% worse.",
+     "Against MIT Tiny after its cooldown, donors: curve 0.106% better [0.065, 0.143], instant 0.191% better [0.172, 0.211]. Public users: 0.260% and 0.367% better.",
+     "The long cooldown improved epoch 6 by 1.04% (curve) and 0.87% (instant) on the test donors.",
+     "MIT Small's cooldown started after 6 epochs, MIT Tiny's after 15.",
+     "Two epochs on 32,768-review stretches at about 28,800 reviews/s, learning rate falling to 0, no teacher. The comparison is with the single two-head model; the app uses a separate RWKV-Instant model."
     ]
    }
   },
