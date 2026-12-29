@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1229-02 - Test whether tired or careless stretches can be detected (You)
+
+Jonathan asked whether a model could notice that someone is suddenly tired or no longer trying, and agreed to a test on donated histories. 660 donors, 22.0M saved question-time predictions of today's Anki Small, CPU only, rules fixed before the results.
+
+- **Detector:** 20 answers in a row in one session with far fewer recalled than predicted (z at most -3), split by the person's own usual pace; and 19 of 20 times the same passing button at 0.4 times the usual answer time.
+- **No more common than chance:** 14,679 bad stretches against 18,759 when outcomes are drawn from the model's own predictions.
+- **Failed cards later:** in fast bad stretches +0.99% recalled [-0.13, 2.17] against the person's other failed cards, in slow ones +0.03% [-0.86, 0.96]. Not established.
+- **Passed cards after clicking through:** -0.35% [-0.56, -0.15]. Real, too small to act on.
+- **Decision:** closed for scheduling and training. Together with the closed streak test (D-1223-09), the model already accounts for how a session is going.
+- **Evidence:** branch `sm234-read`, `artifacts/small-model/slump/`.
+- **Undo:** nothing changed.
+
 ### D-1229-01 - MIT Small is slightly behind Anki Small on donors (Agent)
 
 SM247, donations only, no teacher: six constant epochs, then the two-epoch long cooldown. LogLoss change of the two-head model, plus = MIT Small worse:
