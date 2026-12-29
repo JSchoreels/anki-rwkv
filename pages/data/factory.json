@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-29T14:02:14+01:00",
- "updated": "2026-12-29 14:02",
- "material": "37df96870788ffff",
- "summary": "running 003226, finished 003225",
+ "generated_at": "2026-12-29T14:06:50+01:00",
+ "updated": "2026-12-29 14:06",
+ "material": "d943f3222c352d2f",
+ "summary": "running 003228, finished 003227",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16945,11 +16945,11 @@
     "start": "2026-12-02",
     "end": "2026-12-29",
     "seconds": {
-     "accuracy": 1654770,
+     "accuracy": 1655040,
      "size": 72800,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 40067
+     "unassigned": 40081
     }
    },
    {
@@ -16957,11 +16957,11 @@
     "start": "2026-12-28",
     "end": "2026-12-29",
     "seconds": {
-     "accuracy": 96523,
+     "accuracy": 96793,
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 40067
+     "unassigned": 40081
     }
    },
    {
@@ -16981,11 +16981,11 @@
     "start": "2026-12-01",
     "end": "2026-12-29",
     "seconds": {
-     "accuracy": 1733716,
+     "accuracy": 1733986,
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 40067
+     "unassigned": 40081
     }
    }
   ]
@@ -17741,16 +17741,16 @@
  },
  "now": [
   {
-   "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
-   "id": "SM247-MIT-SMALL, ticket 003226",
+   "what": "MIT Small's own RWKV-Instant model, on donations only, same recipe as Tiny's (SM248).",
+   "id": "SM248-MIT-SMALL-IO, ticket 003228",
    "kind": "gpu-train",
-   "decides": "How good does MIT Small get before the cooldown?",
+   "decides": "How close does MIT Small's RWKV-Instant model get to today's Anki Small?",
    "why": "",
-   "job": "MIT Small: scoring on public users (SM247)",
+   "job": "MIT Small RWKV-Instant: epoch 1 of 4 (SM248)",
    "linked": true,
    "track": "data",
-   "ticket": "003226-sm247",
-   "started": "14:01",
+   "ticket": "003228-sm248",
+   "started": "14:06",
    "elapsed": "0:00",
    "progress": null,
    "eta": ""
@@ -17926,6 +17926,26 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003227-sm248",
+   "id": "SM248-MIT-SMALL-IO",
+   "what": "MIT Small RWKV-Instant: trainer smoke test (SM248)",
+   "outcome": "",
+   "ended": "14:06",
+   "date": "12-29",
+   "exit": 0,
+   "ran": "0:00:14"
+  },
+  {
+   "ticket": "003226-sm247",
+   "id": "SM247-MIT-SMALL",
+   "what": "MIT Small: scoring on public users (SM247)",
+   "outcome": "",
+   "ended": "14:06",
+   "date": "12-29",
+   "exit": 0,
+   "ran": "0:04:30"
+  },
+  {
    "ticket": "003225-sm247",
    "id": "SM247-MIT-SMALL",
    "what": "MIT Small: scoring on test users (SM247)",
@@ -17964,26 +17984,6 @@
    "date": "12-29",
    "exit": 0,
    "ran": "0:05:12"
-  },
-  {
-   "ticket": "003221-sm247",
-   "id": "SM247-MIT-SMALL",
-   "what": "MIT Small: scoring on test users (SM247)",
-   "outcome": "",
-   "ended": "06:15",
-   "date": "12-29",
-   "exit": 0,
-   "ran": "0:04:59"
-  },
-  {
-   "ticket": "003220-sm247",
-   "id": "SM247-MIT-SMALL-COOL",
-   "what": "MIT Small long cooldown: pass 1 of 2 (SM247)",
-   "outcome": "",
-   "ended": "06:09",
-   "date": "12-29",
-   "exit": 0,
-   "ran": "7:35:01"
   }
  ],
  "plan": [
@@ -18271,7 +18271,11 @@
    "what": "MIT Small's own RWKV-Instant model, on donations only, same recipe as Tiny's (SM248).",
    "when": "After MIT Small's long cooldown, until late afternoon on December 30 · about 25 hours",
    "decides": "How close does MIT Small's RWKV-Instant model get to today's Anki Small?",
-   "state": "planned"
+   "state": "running",
+   "started": "14:06",
+   "ticket": "003228-sm248",
+   "started_at": "2026-12-29T14:06:20+01:00",
+   "ends_at": "2026-12-30T15:06:20+01:00"
   },
   {
    "id": "SM247-MIT-SMALL",
@@ -18283,8 +18287,8 @@
    "decides": "How good does MIT Small get before the cooldown?",
    "state": "running",
    "ended_at": "2026-12-28T10:24:45+01:00",
-   "started": "14:01",
-   "ticket": "003226-sm247",
+   "started": "14:06",
+   "ticket": "003228-sm248",
    "started_at": "2026-11-26T19:44:47+01:00",
    "ends_at": "2026-11-28T01:44:47+01:00"
   },
