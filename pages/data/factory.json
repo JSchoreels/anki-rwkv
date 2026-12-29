@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-29T14:11:57+01:00",
- "updated": "2026-12-29 14:11",
- "material": "5567ae364954d054",
+ "generated_at": "2026-12-29T15:37:30+01:00",
+ "updated": "2026-12-29 15:37",
+ "material": "388b2fca40df0258",
  "summary": "running 003228",
  "graph": {
   "version": 1,
@@ -17751,7 +17751,7 @@
    "track": "data",
    "ticket": "003228-sm248",
    "started": "14:06",
-   "elapsed": "0:05",
+   "elapsed": "1:30",
    "progress": null,
    "eta": ""
   }
@@ -23539,6 +23539,26 @@
      "The new model gets a weight of 0.74 to 0.75, chosen on the other half of the users. At today's 0.69 the gain is 0.1211%.",
      "Calibration error 0.00125 against 0.00134.",
      "The previous answer is not measured yet for today's pair."
+    ]
+   }
+  },
+  {
+   "id": "SLUMP",
+   "track": "accuracy",
+   "kind": "cpu",
+   "date": "12-29",
+   "gpu_minutes": 0,
+   "name": "Can we detect that someone is tired or not trying? (SLUMP)",
+   "eval": "22.0M saved predictions of today's Anki Small, 660 donors never trained on",
+   "takeaway": "No useful signal for scheduling: unexpectedly bad stretches are no more common than chance, and the cards failed in them behave normally later.",
+   "detail": {
+    "verdict": "Do not change the schedule or the models for this. A hint in Anki would mostly react to bad luck.",
+    "notes": [
+     "Rules fixed before the results: 20 answers in a row, far fewer recalled than predicted (z at most -3), at a fast, slow or normal pace for that person; or 19 of 20 times the same passing button at 0.4 times their usual answer time.",
+     "Bad stretches found: 14,679. By chance, with the same cards and times: 18,759.",
+     "Cards failed in fast bad stretches, on a later day: 0.99% more recalled than the person's other failed cards suggest [-0.13, 2.17]. Slow ones: 0.03% [-0.86, 0.96].",
+     "Cards passed while clicking through: 0.35% less recalled than expected later [0.15, 0.56]. Real, but too small to act on.",
+     "More extreme definitions, tried afterwards, gave the same picture."
     ]
    }
   },
