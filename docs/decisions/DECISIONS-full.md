@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1229-01 - MIT Small is slightly behind Anki Small on donors (Agent)
+
+SM247, donations only, no teacher: six constant epochs, then the two-epoch long cooldown. LogLoss change of the two-head model, plus = MIT Small worse:
+
+- **Against Anki Small** (`sm118`): 700 test donors curve +0.078% [0.013, 0.142], instant +0.219% [0.178, 0.265]; 678 public users curve +1.050% [0.867, 1.273], instant +0.983% [0.906, 1.065].
+- **Against MIT Tiny after its cooldown:** donors curve -0.106% [-0.143, -0.065], instant -0.191% [-0.211, -0.172]; public users -0.260% and -0.367%.
+- **Not settled:** why MIT Small gains less over its Anki counterpart than MIT Tiny did. MIT Small's cooldown started after 6 epochs, MIT Tiny's after 15; Small's stopping rule ended it early. Untested.
+- **Interruption:** the chain stopped at 06:09 between the two passes on a short Windows lock during a folder rename. Pass 1 was intact, pass 2 started at 06:15 from it. Renames now retry for two minutes.
+- **Decision:** continue with MIT Small's RWKV-Instant model as designed (SM248). No export or release.
+- **Evidence:** branch `sm234-read`, `artifacts/small-model/sm247/report.py small mit-small-e6-cool`.
+- **Undo:** nothing in Anki changed. All checkpoints are kept in `mit-history/20261226`.
+
 ### D-1228-03 - MIT Tiny's RWKV-Instant is nearly level with Anki Tiny (Agent)
 
 SM248, donations only, no teacher: four epochs from MIT Tiny's epoch 15 with RWKV-Curve's loss off, then the long cooldown with 20% weight on the choice between Hard, Good and Easy. LogLoss change of RWKV-Instant, plus = MIT Tiny worse:

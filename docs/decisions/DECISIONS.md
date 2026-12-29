@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-29
+
+- **Agent** - [MIT Small is slightly behind Anki Small on donors (D-1229-01)](DECISIONS-full.md#d-1229-01---mit-small-is-slightly-behind-anki-small-on-donors-agent). Curve 0.08% worse, instant 0.22% worse. Its RWKV-Instant model continues as planned.
+
 ## 2026-12-28
 
 - **Agent** - [MIT Tiny's RWKV-Instant is nearly level with Anki Tiny on donors (D-1228-03)](DECISIONS-full.md#d-1228-03---mit-tinys-rwkv-instant-is-nearly-level-with-anki-tiny-agent). 0.07% worse as the app uses it, 0.77% worse on public users. MIT Small continues.
