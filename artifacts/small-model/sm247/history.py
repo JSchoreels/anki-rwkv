@@ -11,7 +11,7 @@ RUN = Path("C:/Users/jonat/workspace/wt/sm174-run/artifacts/small-model"); EV = 
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def write(p, b): p.parent.mkdir(parents=True, exist_ok=True); t = p.with_name("tmp-" + p.name); t.write_bytes(b) if isinstance(b, bytes) else np.savez(t, **b); os.replace(t, p)
+def write(p, b): p.parent.mkdir(parents=True, exist_ok=True); t = p.with_name("tmp-" + p.name); t.write_bytes(b) if isinstance(b, bytes) else np.savez(t, **b); __import__("steady").move(t, p)
 
 
 def heldout():

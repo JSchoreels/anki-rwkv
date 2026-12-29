@@ -42,7 +42,7 @@ def constant(c, size, n, start, offset, first, out=None):
     if out.exists(): return out
     keep, c["OUT"] = c["OUT"], c["RUN"] / f"artifacts/small-model/sm248-build-{size}"; shutil.rmtree(c["OUT"], ignore_errors=True); t = c["folder"]("e", first + n, start, offset); c["OUT"] = keep
     d, p = c["J"](t / "decay.json"), c["J"](t / "protocol.json"); d["options"]["curve_loss_weight"] = 0.0; d.update(kind="sm248 constant epoch, RWKV-Instant only", arm=f"mit-{size}-io", note=f"MIT {size.title()} RWKV-Instant (SM248): donations only, no teacher"); p["full_run"]["control_dir"] = (out / "control").relative_to(c["RUN"]).as_posix()
-    [(t / a).write_text(json.dumps(b, indent=1)) for a, b in (("protocol.json", p), ("decay.json", d))]; out.parent.mkdir(parents=True, exist_ok=True); t.rename(out); return out
+    [(t / a).write_text(json.dumps(b, indent=1)) for a, b in (("protocol.json", p), ("decay.json", d))]; out.parent.mkdir(parents=True, exist_ok=True); __import__("steady").move(t, out); return out
 
 
 def cool(c, size, n, start, offset, epoch, out=None):
@@ -51,7 +51,7 @@ def cool(c, size, n, start, offset, epoch, out=None):
     if out.exists(): return out
     t = c["RUN"] / f"artifacts/small-model/sm248-build-{size}-c"; shutil.rmtree(t, ignore_errors=True); cooldown.folder(c, size, n, epoch, start, offset, t)
     d, p = c["J"](t / "decay.json"), c["J"](t / "protocol.json"); d["options"].update(curve_loss_weight=0.0, instant_recall_kappa=KAPPA); d.update(kind=f"sm248 long cooldown, RWKV-Instant only, pass {n} of 2", arm=f"mit-{size}-io", note=f"MIT {size.title()} RWKV-Instant (SM248): donations only, no teacher"); p["full_run"]["control_dir"] = (out / "control").relative_to(COOL).as_posix()
-    [(t / a).write_text(json.dumps(b, indent=1)) for a, b in (("protocol.json", p), ("decay.json", d))]; out.parent.mkdir(parents=True, exist_ok=True); t.rename(out); return out
+    [(t / a).write_text(json.dumps(b, indent=1)) for a, b in (("protocol.json", p), ("decay.json", d))]; out.parent.mkdir(parents=True, exist_ok=True); __import__("steady").move(t, out); return out
 
 
 def train(c, size, out, tree, what, speed):

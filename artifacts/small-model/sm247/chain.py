@@ -33,7 +33,7 @@ def folder(kind, n, start=None, offset=0):
     if start: f.update(init_master=(start / "master.pth").as_posix(), init_optimizer=(start / "optimizer.pth").as_posix())
     if kind == "d": f["lr_schedule"] = dict(decay_start=0.0, decay_end=1.0, shape="one_minus_sin", final=0.0); f["lr_resume"] = dict(total_reviews=R, reviews_offset=0, segment=True)
     d["options"]["architecture"] = ARCH; d.update(kind=f"sm247 {'constant pass' if kind == 'e' else 'final pass'}", epoch=n, arm=f"mit-{SIZE}", arm_users=len(us), architecture=ARCH, training_users=len(us), training_reviews=R, start=str(start or "random"), note=f"MIT {SIZE.title()} (SM247): donations only, no teacher", lr="7e-4 constant" if kind == "e" else "7e-4 to 0, one_minus_sin"); [d.pop(k, None) for k in ("template", "template_decay_sha256")]
-    tmp = out.with_name(out.name + ".tmp"); shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True); [(tmp / a).write_text(json.dumps(b, indent=1)) for a, b in (("protocol.json", p), ("decay.json", d))]; tmp.rename(out); return out
+    tmp = out.with_name(out.name + ".tmp"); shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True); [(tmp / a).write_text(json.dumps(b, indent=1)) for a, b in (("protocol.json", p), ("decay.json", d))]; __import__("steady").move(tmp, out); return out
 
 
 def train(kind, n, start=None, offset=0):

@@ -33,7 +33,7 @@ def folder(c, size, n, epoch, start, offset, out=None):
     if n == 2: f["init_optimizer"] = (start / "optimizer.pth").as_posix()
     o = copy.deepcopy(d["options"]); [o.pop(k, None) for k in DROP]; o.update(architecture=c["ARCH"])
     d = dict(model=d["model"], track=d["track"], options=o, kind=f"sm247 long cooldown, pass {n} of 2", epoch=epoch + n, arm=f"mit-{size}", architecture=c["ARCH"], training_users=len(us), training_reviews=R, start=str(start), start_master_sha256=c["hashlib"].sha256((start / "master.pth").read_bytes()).hexdigest(), lr="7e-4 to 0 over both passes, one_minus_sin", note=f"MIT {size.title()} (SM247): donations only, no teacher")
-    tmp = out.with_name(out.name + ".tmp"); shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True); [(tmp / a).write_text(json.dumps(b, indent=1)) for a, b in (("protocol.json", p), ("decay.json", d))]; tmp.rename(out); return out
+    tmp = out.with_name(out.name + ".tmp"); shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True); [(tmp / a).write_text(json.dumps(b, indent=1)) for a, b in (("protocol.json", p), ("decay.json", d))]; __import__("steady").move(tmp, out); return out
 
 
 def go(size, epoch):

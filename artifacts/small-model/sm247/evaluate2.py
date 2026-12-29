@@ -48,7 +48,7 @@ def main():
             b = b.to(dev)
             for k, net in nets.items():
                 r = heads(net, b); c, i = r["c"], r["i"]; oc, oi = np.argsort(r["th"][c], kind="stable"), np.argsort(r["th"][i], kind="stable"); assert np.array_equal(r["th"][c][oc], r["th"][i][oi]) and np.array_equal(r["y"][c][oc], r["y"][i][oi]), "heads cover different reviews"
-                tmp = f(k, job[1]).with_suffix(".tmp.npz"); np.savez(tmp, th=r["th"][i][oi], y=r["y"][i][oi].astype(np.int8), curve=r["curve"][c][oc], instant=r["instant"][i][oi]); os.replace(tmp, f(k, job[1]))
+                tmp = f(k, job[1]).with_suffix(".tmp.npz"); np.savez(tmp, th=r["th"][i][oi], y=r["y"][i][oi].astype(np.int8), curve=r["curve"][c][oc], instant=r["instant"][i][oi]); __import__("steady").move(tmp, f(k, job[1]))
             del b
             if job[3] > 40000 and dev.type == "cuda": torch.cuda.empty_cache()
     for k in nets:
