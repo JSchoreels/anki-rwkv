@@ -15,3 +15,16 @@ Written on 2026-12-30, before any training. Asked by Jonathan the same day: no A
 **Read-out.** After each epoch: LogLoss of both heads on the stopping donors, next to the same epoch of MIT Tiny and MIT Small. If MIT Big is not ahead of MIT Small by epoch 3, stop and tell Jonathan: a teacher that is no better cannot help. After epoch 5: Jonathan decides on more epochs, the cooldown and the teacher step.
 
 **Amended on 2026-12-30 at 13:49, after epoch 1 crashed at 29.5M reviews.** A prediction became invalid (not a number), the GPU stopped and Windows reset the driver. Saved weights were valid and the last losses calm. But on the same donors in the same order, MIT Big's training loss had drifted from level with MIT Small to 2%, 7% and 11% worse. The rate of 7e-4 comes from the smaller models with twice the batch. Before epoch 1 restarts from zero: the first 340 donors (crash donor included) at 3.5e-4, 7e-4 (does the crash repeat?) and 1.75e-4, the two new rates with a 200-update warmup. The lowest mean LogLoss on the 300 stopping donors is used. The crashed attempt is kept as `e1-crashed`. Later crashes resume from the snapshot at most twice.
+
+**Result of the rate tests, 2026-12-30 at 14:58.** Learning rate 1.75e-4 is used; epoch 1 restarted from zero.
+
+| Constant learning rate | RWKV-Curve LogLoss | RWKV-Instant LogLoss |
+|---|---|---|
+| 7e-4 | crashed | crashed |
+| 3.5e-4 | 0.402786 | 0.376687 |
+| 1.75e-4 | 0.399728 | 0.370524 |
+| MIT Small after 400 donors, for reference | 0.389476 | 0.377429 |
+
+(300 stopping donors, 6.9M reviews; MIT Big after 340 donors, so MIT Small had seen more.)
+
+**The crash is in the training, not the GPU.** The repeat at 7e-4 stopped at the same place, and all 1,988 recorded updates have the same loss and gradient norm as the first attempt. The exact operation that produced the invalid value was not traced. Limits: 1.75e-4 was the lowest rate tried, and a test this short favours low rates, so a rate between 1.75e-4 and 3.5e-4 may be better over full epochs.
