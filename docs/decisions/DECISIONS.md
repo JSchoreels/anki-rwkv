@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-30
 
+- **Agent** - [Test the learning rate before MIT Big's epochs (D-1230-03)](DECISIONS-full.md#d-1230-03---test-the-learning-rate-before-mit-bigs-epochs-agent). The first epoch crashed and was falling behind MIT Small; it restarts from zero at the best of three rates.
+
 - **Agent** - [MIT Small's RWKV-Instant is slightly behind Anki Small on donors (D-1230-02)](DECISIONS-full.md#d-1230-02---mit-smalls-rwkv-instant-is-slightly-behind-anki-small-on-donors-agent). 0.15% worse on donors, 0.82% on public users. Kept; no release.
 
 - **You** - [Train MIT Big, and never teach the MIT family with an Anki model (D-1230-01)](DECISIONS-full.md#d-1230-01---train-mit-big-and-never-teach-the-mit-family-with-an-anki-model-you). Up to 5 epochs from zero, donations only (SM249).

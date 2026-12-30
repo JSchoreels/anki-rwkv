@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1230-03 - Test the learning rate before MIT Big's epochs (Agent)
+
+MIT Big's first epoch (SM249) crashed after 21 minutes and 29.5M reviews: a prediction became invalid, the GPU stopped and Windows reset the driver.
+
+- **What was normal:** the last losses and gradients were calm and the saved weights valid.
+- **What was not:** on the same donors in the same order, its training loss went from level with MIT Small's to 2%, 7% and 11% worse.
+- **Decision:** do not resume. First train on the first 340 donors at 3.5e-4, 7e-4 and 1.75e-4 (about 25 minutes each), score the 300 stopping donors, and start epoch 1 again from zero at the best rate. The repeat at 7e-4 shows whether the crash comes back.
+- **Not settled:** a GPU error is possible too. Windows files the reset under "UserOC", and the GPU runs an overclock profile. No setting was changed.
+- **Evidence:** branch `sm234-read`, `artifacts/small-model/sm249/design.md`. The crashed attempt is kept.
+- **Undo:** nothing to undo; about 20 minutes of training lost.
+
 ### D-1230-02 - MIT Small's RWKV-Instant is slightly behind Anki Small on donors (Agent)
 
 SM248, donations only, no teacher: four epochs from MIT Small's epoch 10 with RWKV-Curve's loss off, then the long cooldown with 20% weight on the choice between Hard, Good and Easy. LogLoss change of RWKV-Instant, plus = MIT Small worse:
