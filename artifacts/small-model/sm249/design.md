@@ -28,3 +28,9 @@ Written on 2026-12-30, before any training. Asked by Jonathan the same day: no A
 (300 stopping donors, 6.9M reviews; MIT Big after 340 donors, so MIT Small had seen more.)
 
 **The crash is in the training, not the GPU.** The repeat at 7e-4 stopped at the same place, and all 1,988 recorded updates have the same loss and gradient norm as the first attempt. The exact operation that produced the invalid value was not traced. Limits: 1.75e-4 was the lowest rate tried, and a test this short favours low rates, so a rate between 1.75e-4 and 3.5e-4 may be better over full epochs.
+
+**Second stop, 2026-12-30 at 16:25, fixed at 16:28.** After 1,364 donors, one batch had no review to score and the trainer refused it. The cuts that prevent this had been made for MIT Small's 16 stretches per batch and were reused by mistake for MIT Big's 8. `windows8.py` rescanned all 8,526 donors: 8 need their last few reviews cut (767 reviews in all). For the rest of epoch 1, 7 donors are cut (640 reviews); the eighth had already been trained without a problem. Later epochs use all 8 cuts. Epoch 1 resumed from the snapshot at 1,300 donors with the same learning rate and no second warmup.
+
+`big.py` also now accepts a resumed epoch: the trainer's result covers only the donors after the snapshot, so `whole()` checks that both parts add up and writes the totals. Tested on a copy of the folder before the restart.
+
+**Early sign (training loss, not LogLoss on held-out donors):** on the same donors in the same order, MIT Big is 2.3% to 3.0% below MIT Small over donors 680 to 1,360. At 7e-4 it had fallen behind.

@@ -41,9 +41,9 @@ def collect():
         for n in range(1, 100):
             d = RUN / f"sm247-{size}/e{n}"; r = d / END / "result.json"
             if not r.exists() or J(r).get("status") != "complete" or J(r).get("smoke_only"): break
-            x = J(r); seen += x["review_presentations"]; steps += x["updates"]; tag = f"mit-{size}-e{n}"; m = d / END / "master.pth"; c = KEEP / f"checkpoints/{tag}.pth"
+            x = {**J(r), **(J(d / "whole.json") if (d / "whole.json").exists() else {})}; seen += x["review_presentations"]; steps += x["updates"]; tag = f"mit-{size}-e{n}"; m = d / END / "master.pth"; c = KEEP / f"checkpoints/{tag}.pth"
             if not c.exists(): write(c, m.read_bytes())
-            assert sha(c) == sha(m); row = dict(model=f"MIT {size.title()}", snapshot="2026-12-26", phase="constant", epoch=n, donors=x["progress_users"], reviews_per_epoch=x["review_presentations"], reviews_seen=seen, updates=steps, minutes=round(x["training_seconds"] / 60, 1), reviews_per_second=round(x["reviews_per_second"]), learning_rate=7e-4, checkpoint_sha256=sha(c))
+            assert sha(c) == sha(m); row = dict(model=f"MIT {size.title()}", snapshot="2026-12-26", phase="constant", epoch=n, donors=x["progress_users"], reviews_per_epoch=x["review_presentations"], reviews_seen=seen, updates=steps, minutes=round(x["training_seconds"] / 60, 1), reviews_per_second=round(x["reviews_per_second"]), learning_rate=float(J(d / "decay.json")["lr"].split()[0]), checkpoint_sha256=sha(c))
             for g, k in (("stop", 300), ("test", 700), ("public", 678)):
                 q = losses(g, tag, k)
                 if q: t = q["reviews"].sum(); row[g] = dict(users=len(q["user"]), reviews=int(t), curve=round(q["curve"].sum() / t, 6), instant=round(q["instant"].sum() / t, 6), curve_bias=round((q["curve_p"].sum() - q["recalled"].sum()) / t, 5), instant_bias=round((q["instant_p"].sum() - q["recalled"].sum()) / t, 5))

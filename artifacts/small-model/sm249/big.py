@@ -9,11 +9,26 @@ OLD = Path("C:/Users/jonat/workspace/wt/sm99/artifacts/small-model/sm99-big-inst
 
 def load():
     src = (M / "chain.py").read_text(encoding="utf-8"); src = src[:src.index('log("start")')]
-    for a, b in (('small=("w64", 86_000,', 'big=("fork", 11_500, "none"), small=("w64", 86_000,'), ('"--owner", "sm247"', '"--owner", "sm249"'), ("(SM247)", "(SM249)"), ('d["options"]["architecture"] = ARCH', 'd["options"] = options(d["options"])'), ("f.update(epoch=n,", "f.update(epoch=n, snapshot_users=100,"), ('    if kind == "d":', '    if rate(): f["lr_schedule"] = dict(peak=rate(), warmup_updates=200)\n    if kind == "d":'), ('lr="7e-4 constant"', 'lr=f"{rate() or 7e-4:g} constant"')): assert src.count(a) >= 1, a; src = src.replace(a, b)
+    for a, b in (('small=("w64", 86_000,', 'big=("fork", 11_500, "none"), small=("w64", 86_000,'), ('"--owner", "sm247"', '"--owner", "sm249"'), ("(SM247)", "(SM249)"), ('d["options"]["architecture"] = ARCH', 'd["options"] = options(d["options"])'), ("f.update(epoch=n,", "f.update(epoch=n, snapshot_users=100,"), ('    if kind == "d":', '    if rate(): f["lr_schedule"] = dict(peak=rate(), warmup_updates=200)\n    if kind == "d":'), ('lr="7e-4 constant"', 'lr=f"{rate() or 7e-4:g} constant"'), ('J(L / "trims.json")', 'J(L / "trims8.json")'), ('r = J(res); assert r["status"]', 'r = whole(out, J(res)); assert r["status"]')): assert src.count(a) >= 1, a; src = src.replace(a, b)
     argv, sys.argv = sys.argv, ["chain.py", "big"]; c = {"__file__": str(M / "chain.py"), "__name__": "chain"}; exec(compile(src, "chain.py", "exec"), c); sys.argv = argv
     def log(m):
         with open(G / "big.log", "a", encoding="utf-8") as f: f.write(f"[sm249 {time.strftime('%m-%d %H:%M:%S')}] {m}\n")
-    c.update(log=log, G=G, options=lambda o: options(o, chosen()), rate=rate); return c
+    c.update(log=log, whole=whole, G=G, options=lambda o: options(o, chosen()), rate=rate); return c
+
+
+def whole(out, r):
+    """A resumed epoch's result covers only the donors left after its snapshot. Check that the parts add up to the epoch and return its totals (also in whole.json, read by history.py)."""
+    J = lambda p: json.loads(p.read_text(encoding="utf-8"))
+    if r["status"] != "complete" or not (out / "resume.json").exists() or not (out / "protocol.prepared.json").exists(): return r
+    s, p, q = J(out / "resume.json"), J(out / "protocol.prepared.json"), J(out / "protocol.json"); n = lambda rows: sum(x["train_range"][1] - x["train_range"][0] for x in rows); a, b, done = {x["user_id"] for x in p["rows"]}, {x["user_id"] for x in q["rows"]}, set(s["done_users"])
+    if "master" not in s: return r
+    assert done | b == a and not done & b and r["review_presentations"] == n(q["rows"]) and r["progress_users"] == len(b), "the parts of the resumed epoch do not add up"
+    sec = r["training_seconds"]
+    for k in s["attempts"]:
+        for f in (out / "attempts" / k).glob("*/*/snapshots/latest.json"):
+            stop = J(f)["updates"]
+            with open(f.parents[1] / "updates.jsonl", encoding="utf-8") as h: sec += next((json.loads(l)["host_started_s"] for i, l in enumerate(h, 1) if i == stop), 0)
+    t = dict(review_presentations=n(p["rows"]), progress_users=len(a), updates=r["update_offset_end"] - p["full_run"].get("update_offset", 0), training_seconds=sec, reviews_per_second=n(p["rows"]) / sec, resumed_from=[len(done), s["attempts"]]); (out / "whole.json").write_text(json.dumps(t, indent=1)); return {**r, **t}
 
 
 def options(small, kind):
