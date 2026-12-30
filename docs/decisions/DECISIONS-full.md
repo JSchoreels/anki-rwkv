@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1230-02 - MIT Small's RWKV-Instant is slightly behind Anki Small on donors (Agent)
+
+SM248, donations only, no teacher: four epochs from MIT Small's epoch 10 with RWKV-Curve's loss off, then the long cooldown with 20% weight on the choice between Hard, Good and Easy. LogLoss change of RWKV-Instant, plus = MIT Small worse:
+
+- **Against Anki Small's RWKV-Instant** (`sm242io`): 700 test donors +0.145% [0.110, 0.183]; 678 public users +0.816% [0.755, 0.878].
+- **What the separate model brings** over MIT Small's two-head model: donors -0.361% [-0.390, -0.333]; public users -0.563% [-0.611, -0.519].
+- **Decision:** keep it as MIT Small's RWKV-Instant. No export or release. Still to do: answer-time prediction, four-grade loss, due-count checks. MIT Big (SM249) goes first on the GPU.
+- **Evidence:** branch `sm234-read`, `artifacts/small-model/sm248/readout.py`.
+- **Undo:** nothing in Anki changed.
+
 ### D-1230-01 - Train MIT Big, and never teach the MIT family with an Anki model (You)
 
 Jonathan turned down a 21-hour test that would have used today's Anki Big as teacher for MIT Small. Anki Big learned from the public dataset, for which we have no MIT licence, so an MIT model taught by it might not be MIT either.
