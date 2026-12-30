@@ -13,6 +13,14 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1230-05 - Next MIT model milestones: 20k, 50k and 100k users (You)
+
+The campaign page's "Milestones: MIT models" had all three milestones reached (2,000, 7,000 and 10,000 users). Jonathan set the next ones at 20,000, 50,000 and 100,000 users.
+
+- **Agent:** each keeps the 2,000 test users of milestones 2 and 3 (18,000 / 48,000 / 98,000 train). Review targets are users x the 10k dataset's mean, as before. No accuracy estimate: the 10k dataset has too few users to measure one.
+- **Where:** `goals_block` in `scripts/publish_donations_page.py`. The MIT training dataset milestones are unchanged.
+- **Undo:** revert the commit.
+
 ### D-1230-04 - Two Hugging Face datasets, private and public (You)
 
 Jonathan created both in the `open-spaced-repetition` organization on 2026-12-30.

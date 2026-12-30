@@ -137,7 +137,7 @@ function Summary({ stats, history, requestUrl }: Awaited<ReturnType<typeof readC
       <div id="goals">{g.goals.map(goal => {
         const eta = rate?.estimate(goal);
         return <Milestone key={goal.id} goal={goal} description={goal.train_users
-          ? <>{fmt(goal.train_users)} train / {fmt(goal.test_users)} test · {goal.accuracy_estimate_pct == null ? 'accuracy estimate pending*' : `≈${goal.accuracy_estimate_pct}% of today’s accuracy*`}</>
+          ? <>{fmt(goal.train_users)} train / {fmt(goal.test_users)} test · {goal.accuracy_estimate_pct == null ? 'no accuracy estimate' : `≈${goal.accuracy_estimate_pct}% of today’s accuracy*`}</>
           : <>{fmt(goal.test_users)} test users</>}>
           <p className="sub">Users {fmt(a.donors_with_reviews)} / {fmt(goal.users_target)} · reviews {mill(a.reviews_unique)} / {mill(goal.reviews_target)}</p>
           {eta && eta.total > 0 && <p className="sub eta" id={'eta-'+goal.id}>{isFinite(eta.total)

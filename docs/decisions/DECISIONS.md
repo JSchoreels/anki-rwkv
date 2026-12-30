@@ -5,6 +5,8 @@ and logged here for review. Details, evidence and how to undo each one: [DECISIO
 
 ## 2026-12-30
 
+- **You** - [Next MIT model milestones: 20k, 50k and 100k users (D-1230-05)](DECISIONS-full.md#d-1230-05---next-mit-model-milestones-20k-50k-and-100k-users-you). Added after the three reached ones; the MIT dataset milestones are unchanged.
+
 - **You** - [Two Hugging Face datasets, private and public (D-1230-04)](DECISIONS-full.md#d-1230-04---two-hugging-face-datasets-private-and-public-you). Training data stays inside the organization; uploads with public consent go to the public one under MIT.
 
 - **Agent** - [Test the learning rate before MIT Big's epochs (D-1230-03)](DECISIONS-full.md#d-1230-03---test-the-learning-rate-before-mit-bigs-epochs-agent). The crash repeated exactly at the old rate, so it is the training, not the GPU. Epoch 1 restarted from zero at a quarter of that rate.
