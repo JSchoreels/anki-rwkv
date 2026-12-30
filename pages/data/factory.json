@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-30T13:07:28+01:00",
- "updated": "2026-12-30 13:07",
- "material": "8e37459d679d2e1b",
- "summary": "running 003241, finished 003240",
+ "generated_at": "2026-12-30T13:14:16+01:00",
+ "updated": "2026-12-30 13:14",
+ "material": "e5b66b369811e965",
+ "summary": "running 003242, finished 003241",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16949,7 +16949,7 @@
      "size": 43649,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 122908
+     "unassigned": 123308
     }
    },
    {
@@ -16961,7 +16961,7 @@
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 122908
+     "unassigned": 123308
     }
    },
    {
@@ -16985,7 +16985,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 122908
+     "unassigned": 123308
     }
    }
   ]
@@ -17741,19 +17741,19 @@
  },
  "now": [
   {
-   "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
-   "id": "SM247-MIT-SMALL, ticket 003241",
+   "what": "Train MIT Big from zero on donations only: up to 5 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
+   "id": "SM249-MIT-BIG, ticket 003242",
    "kind": "gpu-train",
-   "decides": "How good does MIT Small get before the cooldown?",
+   "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
    "why": "",
-   "job": "MIT Small: scoring on public users (SM248)",
+   "job": "MIT Big: speed and memory probe, small options (SM249)",
    "linked": true,
    "track": "data",
-   "ticket": "003241-sm248",
-   "started": "13:07",
+   "ticket": "003242-sm249",
+   "started": "13:14",
    "elapsed": "0:00",
    "progress": null,
-   "eta": ""
+   "eta": "~12:14"
   }
  ],
  "charts": [
@@ -17926,6 +17926,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003241-sm248",
+   "id": "SM247-MIT-SMALL",
+   "what": "MIT Small: scoring on public users (SM248)",
+   "outcome": "",
+   "ended": "13:13",
+   "date": "12-30",
+   "exit": 0,
+   "ran": "0:06:40"
+  },
+  {
    "ticket": "003240-sm248",
    "id": "SM247-MIT-SMALL",
    "what": "MIT Small: scoring on test users (SM248)",
@@ -17974,16 +17984,6 @@
    "date": "12-29",
    "exit": 0,
    "ran": "0:00:11"
-  },
-  {
-   "ticket": "003235-sm248",
-   "id": "SM247-MIT-SMALL",
-   "what": "MIT Small: scoring on stop users (SM248)",
-   "outcome": "",
-   "ended": "21:49",
-   "date": "12-29",
-   "exit": 0,
-   "ran": "0:01:23"
   }
  ],
  "plan": [
@@ -18267,7 +18267,11 @@
    "what": "Train MIT Big from zero on donations only: up to 5 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
    "when": "Next, after MIT Small's RWKV-Instant model on December 30 · 15 to 19 hours per epoch, until about January 3",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
-   "state": "planned"
+   "state": "running",
+   "started": "13:14",
+   "ticket": "003242-sm249",
+   "started_at": "2026-12-30T13:14:09+01:00",
+   "ends_at": "2027-01-03T12:14:09+01:00"
   },
   {
    "id": "SM248-MIT-SMALL-IO",
@@ -18293,12 +18297,8 @@
    "what": "Train MIT Small on donations only, up to 15 epochs at a constant learning rate, before any cooldown (SM247).",
    "when": "Finished December 28 at 10:25 Brussels · stopped after 10 epochs, no new best for four",
    "decides": "How good does MIT Small get before the cooldown?",
-   "state": "running",
-   "ended_at": "2026-12-28T10:24:45+01:00",
-   "started": "13:07",
-   "ticket": "003241-sm248",
-   "started_at": "2026-11-26T19:44:47+01:00",
-   "ends_at": "2026-11-28T01:44:47+01:00"
+   "state": "done",
+   "ended_at": "2026-12-28T10:24:45+01:00"
   },
   {
    "id": "SM233-READ",
