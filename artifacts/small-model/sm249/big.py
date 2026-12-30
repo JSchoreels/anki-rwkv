@@ -1,4 +1,5 @@
-"""SM249 (design.md): MIT Big from zero on the donations. Detached, resumable (rerun = continue). Stop between tickets: gpu/STOP.  big.py dry | run"""
+"""SM249 (design.md): MIT Big from zero on the donations. Detached, resumable (rerun = continue). Stop between tickets: gpu/STOP.  big.py dry | run
+Amended 2026-12-30: short learning-rate tests before epoch 1; a crashed epoch resumes from its snapshot at most twice."""
 import json, os, random, shutil, subprocess, sys, time
 from pathlib import Path
 S = Path(__file__).resolve().parent; G = S / "gpu"; M = S.parent / "sm247"; F = S.parent / "sm248/gpu/family.log"; EPOCHS = 5; MAX_MIB = 13_200
@@ -8,11 +9,11 @@ OLD = Path("C:/Users/jonat/workspace/wt/sm99/artifacts/small-model/sm99-big-inst
 
 def load():
     src = (M / "chain.py").read_text(encoding="utf-8"); src = src[:src.index('log("start")')]
-    for a, b in (('small=("w64", 86_000,', 'big=("fork", 11_500, "none"), small=("w64", 86_000,'), ('"--owner", "sm247"', '"--owner", "sm249"'), ("(SM247)", "(SM249)"), ('d["options"]["architecture"] = ARCH', 'd["options"] = options(d["options"])'), ("f.update(epoch=n,", "f.update(epoch=n, snapshot_users=100,")): assert src.count(a) >= 1, a; src = src.replace(a, b)
+    for a, b in (('small=("w64", 86_000,', 'big=("fork", 11_500, "none"), small=("w64", 86_000,'), ('"--owner", "sm247"', '"--owner", "sm249"'), ("(SM247)", "(SM249)"), ('d["options"]["architecture"] = ARCH', 'd["options"] = options(d["options"])'), ("f.update(epoch=n,", "f.update(epoch=n, snapshot_users=100,"), ('    if kind == "d":', '    if rate(): f["lr_schedule"] = dict(peak=rate(), warmup_updates=200)\n    if kind == "d":'), ('lr="7e-4 constant"', 'lr=f"{rate() or 7e-4:g} constant"')): assert src.count(a) >= 1, a; src = src.replace(a, b)
     argv, sys.argv = sys.argv, ["chain.py", "big"]; c = {"__file__": str(M / "chain.py"), "__name__": "chain"}; exec(compile(src, "chain.py", "exec"), c); sys.argv = argv
     def log(m):
         with open(G / "big.log", "a", encoding="utf-8") as f: f.write(f"[sm249 {time.strftime('%m-%d %H:%M:%S')}] {m}\n")
-    c.update(log=log, G=G, options=lambda o: options(o, chosen())); return c
+    c.update(log=log, G=G, options=lambda o: options(o, chosen()), rate=rate); return c
 
 
 def options(small, kind):
@@ -21,6 +22,9 @@ def options(small, kind):
 
 
 def chosen(): f = G / "options.txt"; return f.read_text().strip() if f.exists() else "small"
+
+
+def rate(): f = G / "rate.txt"; return float(f.read_text()) if f.exists() else None
 
 
 def clean(c):
@@ -56,14 +60,50 @@ def probe(c):
     best = max(got, key=lambda k: got[k][0]); x = c["score"]("stop", 12, **{"mit-big-probe": got[best][1] / "master.pth"})["mit-big-probe"]; assert 0.2 < x["mean"] < 0.6, x; c["log"](f"scorer works on Big: {x}"); (G / "options.txt").write_text(best); c["log"](f"options chosen: {best}")
 
 
+RATES = dict(half=3.5e-4, same=7e-4, quarter=1.75e-4); DONORS = 340
+
+
+def rate_test(c):
+    """The first 340 donors of epoch 1 (31M reviews, the crash donor included) at three constant learning rates; the best on the stopping donors is used."""
+    if (G / "rate.txt").exists(): return
+    J, got = c["J"], {}
+    for k, lr in RATES.items():
+        out = c["OUT"] / f"rate-{k}"
+        if not out.exists():
+            keep, c["OUT"] = c["OUT"], c["OUT"] / "build"; shutil.rmtree(c["OUT"], ignore_errors=True); c["rate"] = lambda: None if k == "same" else lr; t = c["folder"]("e", 1); c["OUT"] = keep; c["rate"] = rate
+            p, d = J(t / "protocol.json"), J(t / "decay.json"); p["rows"] = p["rows"][:DONORS]; R = sum(r["train_range"][1] for r in p["rows"]); d.update(kind="sm249 learning-rate test", training_users=DONORS, arm_users=DONORS, training_reviews=R); p["full_run"]["control_dir"] = (out / "control").relative_to(c["RUN"]).as_posix()
+            [(t / a).write_text(json.dumps(b, indent=1)) for a, b in (("protocol.json", p), ("decay.json", d))]; __import__("steady").move(t, out)
+        res = out / c["END"] / "result.json"
+        if not (res.exists() and J(res).get("status") == "complete"):
+            try: c["ticket"](f"MIT Big: learning-rate test, {lr:g}", 28, f"rate-{k}.out", [c["PY"], "-X", "utf8", str(c["RUN"] / "scripts/expertium_decay.py"), "run", "--out", str(out)], dict(RWKV_DELETED_CARDS="neighbour"), ("gpu", "training-source"))
+            except SystemExit:
+                if (G / "STOP").exists(): raise
+                c["log"](f"RATE {k} ({lr:g}): crashed"); continue
+        x = c["score"]("stop", 5, **{f"mit-big-rate-{k}": res.parent / "master.pth"})[f"mit-big-rate-{k}"]; got[k] = x["mean"]; c["log"](f"RATE {k} ({lr:g}): stopping donors curve {x['curve']}, instant {x['instant']}")
+    small = c["RUN"] / f"artifacts/small-model/sm247-small/e1/{c['END']}/snapshots/users-00400/master.pth"
+    if small.exists():
+        c["ticket"]("MIT Small after 400 donors: scoring on stop users", 5, "rate-small.out", [c["PY"], "-X", "utf8", str(M / "evaluate2.py"), "stop", f"mit-small-400donors=w64:{small}"]); [c["log"]("RATE reference, MIT Small after 400 donors: " + l[7:].strip()) for l in open(G / "rate-small.out", encoding="utf-8", errors="replace") if l.startswith("SCORES ")]
+    if not got: c["stop"]("every learning-rate test crashed")
+    best = min(got, key=got.get); (G / "rate.txt").write_text(str(RATES[best])); c["log"](f"RATE chosen: {RATES[best]:g}")
+
+
+def train(c, n, *prev):
+    """One epoch; after a crash, resume from its snapshot at most twice."""
+    for a in range(3):
+        try: return c["train"]("e", n, *prev)
+        except SystemExit:
+            if (G / "STOP").exists() or a == 2 or not list((c["OUT"] / f"e{n}").glob("expertium/*/snapshots/latest.json")): raise
+            c["log"](f"epoch {n} crashed; resuming from its snapshot, attempt {a + 2} of 3"); time.sleep(60)
+
+
 def run():
     c = load(); log = c["log"]; clean(c); log("start; waiting for MIT Small's RWKV-Instant model")
     while "FAMILY DONE" not in F.read_text(encoding="utf-8"):
         if (G / "STOP").exists(): c["stop"]("stop file")
         time.sleep(30)
-    probe(c); prev, seen = (None, 0), {}; other = {(r["model"], r["epoch"]): r["stop"] for r in map(json.loads, history.HIST.read_text().splitlines()) if "stop" in r}
+    probe(c); rate_test(c); prev, seen = (None, 0), {}; other = {(r["model"], r["epoch"]): r["stop"] for r in map(json.loads, history.HIST.read_text().splitlines()) if "stop" in r}
     for n in range(1, EPOCHS + 1):
-        clean(c); prev = c["train"]("e", n, *prev); tag = f"mit-big-e{n}"; q = history.losses("stop", tag, 300)
+        clean(c); prev = train(c, n, *prev); tag = f"mit-big-e{n}"; q = history.losses("stop", tag, 300)
         if q is None: c["score"]("stop", 12, **{tag: prev[0] / "master.pth"}); q = history.losses("stop", tag, 300)
         history.ARCH["big"] = "fork"; history.collect(); t = q["reviews"].sum(); a, b = q["curve"].sum() / t, q["instant"].sum() / t; seen[n] = (a + b) / 2; s = lambda k: (lambda o: f"{o['curve']} / {o['instant']}" if o else "-")(other.get((k, n)))
         log(f"EPOCH DONE {n} of {EPOCHS}: stopping donors curve / instant {a:.6f} / {b:.6f} | same epoch MIT Small {s('MIT Small')}, MIT Tiny {s('MIT Tiny')}")
