@@ -10,6 +10,6 @@ Written on 2026-12-30, before any training. Asked by Jonathan the same day: no A
 
 **Order.**
 1. Probe: the same 10 to 14 million reviews with two sets of speed options (Small's and Big's old ones), including the longest history. The faster one that finishes under 13.2 GB reserved is used.
-2. Up to 5 constant epochs, no cooldown. Expected 15 to 19 hours each. Each one is scored on the 300 stopping donors and kept in the learning-curve record.
+2. Up to 5 constant epochs, no cooldown. Expected 15 to 19 hours each before the probe; about 9 hours as measured by it (24,000 reviews/s). Each one is scored on the 300 stopping donors and kept in the learning-curve record.
 
 **Read-out.** After each epoch: LogLoss of both heads on the stopping donors, next to the same epoch of MIT Tiny and MIT Small. If MIT Big is not ahead of MIT Small by epoch 3, stop and tell Jonathan: a teacher that is no better cannot help. After epoch 5: Jonathan decides on more epochs, the cooldown and the teacher step.
