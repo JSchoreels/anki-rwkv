@@ -2,7 +2,7 @@
 Amended 2026-12-30: short learning-rate tests before epoch 1; a crashed epoch resumes from its snapshot at most twice."""
 import json, os, random, shutil, subprocess, sys, time
 from pathlib import Path
-S = Path(__file__).resolve().parent; G = S / "gpu"; M = S.parent / "sm247"; F = S.parent / "sm248/gpu/family.log"; EPOCHS = 5; MAX_MIB = 13_200
+S = Path(__file__).resolve().parent; G = S / "gpu"; M = S.parent / "sm247"; F = S.parent / "sm248/gpu/family.log"; EPOCHS = 10; MAX_MIB = 13_200
 sys.path.insert(0, str(M)); import history
 OLD = Path("C:/Users/jonat/workspace/wt/sm99/artifacts/small-model/sm99-big-inst-e1/decay.json"); CARRY = {"lanes": "strided", "table_gpu_mib": 768}
 
@@ -121,7 +121,7 @@ def run():
         clean(c); prev = train(c, n, *prev); tag = f"mit-big-e{n}"; q = history.losses("stop", tag, 300)
         if q is None: c["score"]("stop", 12, **{tag: prev[0] / "master.pth"}); q = history.losses("stop", tag, 300)
         history.ARCH["big"] = "fork"; history.collect(); t = q["reviews"].sum(); a, b = q["curve"].sum() / t, q["instant"].sum() / t; seen[n] = (a + b) / 2; s = lambda k: (lambda o: f"{o['curve']} / {o['instant']}" if o else "-")(other.get((k, n)))
-        log(f"EPOCH DONE {n} of {EPOCHS}: stopping donors curve / instant {a:.6f} / {b:.6f} | same epoch MIT Small {s('MIT Small')}, MIT Tiny {s('MIT Tiny')}")
+        if f"EPOCH DONE {n} of" not in (G / "big.log").read_text(encoding="utf-8"): log(f"EPOCH DONE {n} of {EPOCHS}: stopping donors curve / instant {a:.6f} / {b:.6f} | same epoch MIT Small {s('MIT Small')}, MIT Tiny {s('MIT Tiny')}")
         o = other.get(("MIT Small", n))
         if n >= 3 and o and seen[n] >= (o["curve"] + o["instant"]) / 2: c["stop"](f"MIT Big is not ahead of MIT Small at epoch {n}")
     log("BIG DONE")
