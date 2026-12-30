@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-30T13:55:06+01:00",
- "updated": "2026-12-30 13:55",
- "material": "40d09eda41a3b5a5",
- "summary": "running 003247",
+ "generated_at": "2026-12-30T14:11:26+01:00",
+ "updated": "2026-12-30 14:11",
+ "material": "dcb22cc6a93171ce",
+ "summary": "running 003248, finished 003247",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16949,7 +16949,7 @@
      "size": 43649,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 125188
+     "unassigned": 126484
     }
    },
    {
@@ -16961,7 +16961,7 @@
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 125188
+     "unassigned": 126484
     }
    },
    {
@@ -16985,7 +16985,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 125188
+     "unassigned": 126484
     }
    }
   ]
@@ -17742,16 +17742,16 @@
  "now": [
   {
    "what": "Train MIT Big from zero on donations only: up to 5 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
-   "id": "SM249-MIT-BIG, ticket 003247",
+   "id": "SM249-MIT-BIG, ticket 003248",
    "kind": "gpu-train",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
    "why": "",
-   "job": "MIT Big: learning-rate test, 0.00035 (SM249)",
+   "job": "MIT Big: scoring on stop users (SM249)",
    "linked": true,
    "track": "data",
-   "ticket": "003247-sm249",
-   "started": "13:49",
-   "elapsed": "0:05",
+   "ticket": "003248-sm249",
+   "started": "14:11",
+   "elapsed": "0:00",
    "progress": null,
    "eta": "~13:14"
   }
@@ -17926,6 +17926,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003247-sm249",
+   "id": "SM249-MIT-BIG",
+   "what": "MIT Big: learning-rate test, 0.00035 (SM249)",
+   "outcome": "",
+   "ended": "14:11",
+   "date": "12-30",
+   "exit": 0,
+   "ran": "0:21:36"
+  },
+  {
    "ticket": "003246-sm249",
    "id": "SM249-MIT-BIG",
    "what": "MIT Big on donations: pass 1 (SM249)",
@@ -17974,16 +17984,6 @@
    "date": "12-30",
    "exit": 1,
    "ran": "0:00:09"
-  },
-  {
-   "ticket": "003241-sm248",
-   "id": "SM247-MIT-SMALL",
-   "what": "MIT Small: scoring on public users (SM248)",
-   "outcome": "",
-   "ended": "13:13",
-   "date": "12-30",
-   "exit": 0,
-   "ran": "0:06:40"
   }
  ],
  "plan": [
@@ -18268,8 +18268,8 @@
    "when": "The first epoch crashed after 21 minutes on December 30; short learning-rate tests until about 15:15 Brussels, then up to 5 epochs of about 9 hours, until the afternoon of January 1",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
    "state": "running",
-   "started": "13:49",
-   "ticket": "003247-sm249",
+   "started": "14:11",
+   "ticket": "003248-sm249",
    "started_at": "2026-12-30T13:14:09+01:00",
    "ends_at": "2027-01-01T13:14:09+01:00"
   },
