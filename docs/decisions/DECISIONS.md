@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-30
+
+- **You** - [Train MIT Big, and never teach the MIT family with an Anki model (D-1230-01)](DECISIONS-full.md#d-1230-01---train-mit-big-and-never-teach-the-mit-family-with-an-anki-model-you). Up to 5 epochs from zero, donations only (SM249).
+
 ## 2026-12-29
 
 - **You** - [Test whether tired or careless stretches can be detected (D-1229-02)](DECISIONS-full.md#d-1229-02---test-whether-tired-or-careless-stretches-can-be-detected-you). **Agent** - No useful signal: bad stretches are no more common than chance.

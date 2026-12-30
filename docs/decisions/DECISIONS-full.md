@@ -13,6 +13,17 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1230-01 - Train MIT Big, and never teach the MIT family with an Anki model (You)
+
+Jonathan turned down a 21-hour test that would have used today's Anki Big as teacher for MIT Small. Anki Big learned from the public dataset, for which we have no MIT licence, so an MIT model taught by it might not be MIT either.
+
+- **Rule:** every model that trains, teaches or starts an MIT model must itself come from donations only. Anki models are used to compare, never to teach.
+- **Decision:** start MIT Big (SM249): random start, no teacher, the same 8,526 donors as MIT Tiny and MIT Small, up to 5 constant epochs without a cooldown, 15 to 19 hours each. MIT Big may later teach MIT Small and MIT Tiny.
+- **Check:** after each epoch, the 300 stopping donors. Training stops if MIT Big is not ahead of MIT Small by epoch 3.
+- **Evidence:** branch `sm234-read`, `artifacts/small-model/sm249/design.md`.
+- **Undo:** create `artifacts/small-model/sm249/gpu/STOP`; the finished epochs stay usable.
+- **Status:** queued behind MIT Small's RWKV-Instant model (SM248).
+
 ### D-1229-02 - Test whether tired or careless stretches can be detected (You)
 
 Jonathan asked whether a model could notice that someone is suddenly tired or no longer trying, and agreed to a test on donated histories. 660 donors, 22.0M saved question-time predictions of today's Anki Small, CPU only, rules fixed before the results.
