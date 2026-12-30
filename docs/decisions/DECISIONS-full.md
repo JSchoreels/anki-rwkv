@@ -38,6 +38,7 @@ Jonathan created both in the `open-spaced-repetition` organization on 2026-12-30
 - **`anki-revlogs-public`:** every upload whose donor consented to publication, under the MIT License, built with `scripts/dx_export.py` (new IDs, no dates).
 - **Changes:** this replaces the earlier rule that training-only uploads never go to Hugging Face. They still never go to the public dataset (D-1202-02).
 - **Automatic (asked by Jonathan the same day):** a scheduled task runs `scripts/push_datasets.py daily` at 04:30. New and changed donors go to the private dataset every day. A new public version goes out on Sundays if at least 50 more files have consent and every privacy check passes. The agent chose the times and limits. Guide: `docs/HF_DATASETS.md`.
+- **First public version (December 30, 19:11):** `dx-a-20261230`, 1,903 donors, 172.4 million reviews, 67.6 million cards. All 2,211 source files have public consent, and the privacy scan found nothing. 15 donors with a rare history were left out.
 - **Undo:** delete the files from the private repo. A public release is permanent.
 
 ### D-1230-03 - Test the learning rate before MIT Big's epochs (Agent)
