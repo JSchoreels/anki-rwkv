@@ -32,7 +32,7 @@ Jonathan turned down a 21-hour test that would have used today's Anki Big as tea
 - **Check:** after each epoch, the 300 stopping donors. Training stops if MIT Big is not ahead of MIT Small by epoch 3.
 - **Evidence:** branch `sm234-read`, `artifacts/small-model/sm249/design.md`.
 - **Undo:** create `artifacts/small-model/sm249/gpu/STOP`; the finished epochs stay usable.
-- **Status:** queued behind MIT Small's RWKV-Instant model (SM248).
+- **Status:** epoch 1 started on December 30 at 13:24. The speed test, with the longest history (3.5M reviews) included, ran at 24,000 reviews/s with 13.0 GB reserved: about 9 hours per epoch, not 15 to 19.
 
 ### D-1229-02 - Test whether tired or careless stretches can be detected (You)
 
