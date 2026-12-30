@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1230-04 - Two Hugging Face datasets, private and public (You)
+
+Jonathan created both in the `open-spaced-repetition` organization on 2026-12-30.
+
+- **`anki-revlogs-private`:** the training data, visible to members of the organization only. Jonathan's reading of the app's promise: "Never shared outside that organization". It has no public licence, but an internal notice: training and evaluation only, no copying outside. First content: the frozen donations of December 26 that the MIT family trains on (10,281 campaign donors, review logs without names or text), with the donor splits.
+- **`anki-revlogs-public`:** every upload whose donor consented to publication, under the MIT License, built with `scripts/dx_export.py` (new IDs, no dates).
+- **Changes:** this replaces the earlier rule that training-only uploads never go to Hugging Face. They still never go to the public dataset (D-1202-02).
+- **Undo:** delete the files from the private repo. A public release is permanent.
+
 ### D-1230-03 - Test the learning rate before MIT Big's epochs (Agent)
 
 MIT Big's first epoch (SM249) crashed after 21 minutes and 29.5M reviews: a prediction became invalid, the GPU stopped and Windows reset the driver.
