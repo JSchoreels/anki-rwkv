@@ -13,6 +13,15 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1230-06 - Train MIT Big for 10 epochs, not 5 (You)
+
+Jonathan wants MIT Big (SM249) to get about as many epochs as the previous big model.
+
+- **Reference:** the documented recipe of the original big model is about 10 epochs with a constant rate after the warmup, then 2 with a falling rate. Anki Big adds two of our own epochs to those weights. MIT Big's epochs hold about twice the reviews of ours (786 million against 370 million).
+- **Unchanged:** training stops if MIT Big is not ahead of MIT Small from epoch 3 on. The cooldown is decided after the last epoch.
+- **Worth a later test (Agent):** the original recipe reached a rate of 7e-4 over 20,000 warmup updates. Ours crashed at that rate after a 5-update warmup, and MIT Big now trains at 1.75e-4. If its scores level off, a higher rate with a long warmup is the first thing to try.
+- **Undo:** create `gpu/STOP` in the experiment folder to stop after the current epoch.
+
 ### D-1230-05 - Next MIT model milestones: 20k, 50k and 100k users (You)
 
 The campaign page's "Milestones: MIT models" had all three milestones reached (2,000, 7,000 and 10,000 users). Jonathan set the next ones at 20,000, 50,000 and 100,000 users.
