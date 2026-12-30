@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-30T13:14:16+01:00",
+ "generated_at": "2026-12-30T13:14:52+01:00",
  "updated": "2026-12-30 13:14",
- "material": "e5b66b369811e965",
- "summary": "running 003242, finished 003241",
+ "material": "65dae03383a83937",
+ "summary": "running 003243, finished 003242",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16949,7 +16949,7 @@
      "size": 43649,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 123308
+     "unassigned": 123316
     }
    },
    {
@@ -16961,7 +16961,7 @@
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 123308
+     "unassigned": 123316
     }
    },
    {
@@ -16985,7 +16985,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 123308
+     "unassigned": 123316
     }
    }
   ]
@@ -17742,14 +17742,14 @@
  "now": [
   {
    "what": "Train MIT Big from zero on donations only: up to 5 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
-   "id": "SM249-MIT-BIG, ticket 003242",
+   "id": "SM249-MIT-BIG, ticket 003243",
    "kind": "gpu-train",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
    "why": "",
-   "job": "MIT Big: speed and memory probe, small options (SM249)",
+   "job": "MIT Big: speed and memory probe, old options (SM249)",
    "linked": true,
    "track": "data",
-   "ticket": "003242-sm249",
+   "ticket": "003243-sm249",
    "started": "13:14",
    "elapsed": "0:00",
    "progress": null,
@@ -17926,6 +17926,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003242-sm249",
+   "id": "SM249-MIT-BIG",
+   "what": "MIT Big: speed and memory probe, small options (SM249)",
+   "outcome": "",
+   "ended": "13:14",
+   "date": "12-30",
+   "exit": 1,
+   "ran": "0:00:09"
+  },
+  {
    "ticket": "003241-sm248",
    "id": "SM247-MIT-SMALL",
    "what": "MIT Small: scoring on public users (SM248)",
@@ -17974,16 +17984,6 @@
    "date": "12-30",
    "exit": 0,
    "ran": "7:34:33"
-  },
-  {
-   "ticket": "003236-sm248",
-   "id": "SM248-MIT-SMALL-IO",
-   "what": "MIT Small RWKV-Instant: trainer smoke test (SM248)",
-   "outcome": "",
-   "ended": "21:49",
-   "date": "12-29",
-   "exit": 0,
-   "ran": "0:00:11"
   }
  ],
  "plan": [
@@ -18265,11 +18265,11 @@
    "minutes": 5700,
    "since": "12-30T12:00",
    "what": "Train MIT Big from zero on donations only: up to 5 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
-   "when": "Next, after MIT Small's RWKV-Instant model on December 30 · 15 to 19 hours per epoch, until about January 3",
+   "when": "Started December 30 at 13:14 Brussels with a speed test · 15 to 19 hours per epoch, until about January 3",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
    "state": "running",
    "started": "13:14",
-   "ticket": "003242-sm249",
+   "ticket": "003243-sm249",
    "started_at": "2026-12-30T13:14:09+01:00",
    "ends_at": "2027-01-03T12:14:09+01:00"
   },
@@ -18280,14 +18280,10 @@
    "minutes": 1430,
    "since": "12-28T12:00",
    "what": "MIT Small's own RWKV-Instant model, on donations only, same recipe as Tiny's (SM248).",
-   "when": "Started December 29 at 14:06 Brussels · about 24 hours, until early afternoon on December 30",
+   "when": "Finished December 30 at 13:13 Brussels · 23 hours",
    "decides": "How close does MIT Small's RWKV-Instant model get to today's Anki Small?",
    "state": "done",
-   "ended": "12:59",
-   "exit": 0,
-   "started": "14:06",
-   "started_at": "2026-12-29T14:06:20+01:00",
-   "ended_at": "2026-12-30T12:59:22+01:00"
+   "ended_at": "2026-12-30T13:13:47+01:00"
   },
   {
    "id": "SM247-MIT-SMALL",
@@ -23595,6 +23591,27 @@
      "The long cooldown improved epoch 6 by 1.04% (curve) and 0.87% (instant) on the test donors.",
      "MIT Small's cooldown started after 6 epochs, MIT Tiny's after 15.",
      "Two epochs on 32,768-review stretches at about 28,800 reviews/s, learning rate falling to 0, no teacher. The comparison is with the single two-head model; the app uses a separate RWKV-Instant model."
+    ]
+   }
+  },
+  {
+   "id": "SM248-MIT-SMALL-IO",
+   "track": "data",
+   "kind": "gpu-train",
+   "date": "12-30",
+   "started_at": "2026-12-29T14:06:20+01:00",
+   "ended_at": "2026-12-30T13:13:47+01:00",
+   "gpu_minutes": 1387,
+   "name": "MIT Small's own RWKV-Instant model (SM248)",
+   "eval": "700 test donors and 678 public users, never trained on; against today's Anki Small RWKV-Instant",
+   "takeaway": "Trained only on donations, MIT Small's RWKV-Instant is 0.15% behind today's Anki Small on donors.",
+   "detail": {
+    "verdict": "Close to Anki Small on donors, clearly behind on the public dataset's users. Still missing before the app: the answer-time prediction, the four-grade check and the due-count check. No release.",
+    "notes": [
+     "Against Anki Small's RWKV-Instant, donors: +0.145% [0.110, 0.183], 31% of donors better. Public users: +0.816% [0.755, 0.878].",
+     "Against MIT Small's two-head model's own instant prediction: 0.361% better on donors [0.333, 0.390], 0.563% better on public users [0.519, 0.611].",
+     "Average predicted recall is within 0.03 percentage points of actual recall in both groups.",
+     "Four epochs without RWKV-Curve's loss, then the two-epoch long cooldown at about 28,800 reviews/s. No teacher."
     ]
    }
   },
