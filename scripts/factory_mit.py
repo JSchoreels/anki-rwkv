@@ -25,6 +25,24 @@ def complete(folder):
     return False
 
 
+def when(d): return d.strftime("%d %b, %H:%M").lstrip("0")
+
+
+def spent(folder):
+    """(start, end, training seconds) of one epoch folder: only training that was kept, so no pauses, scoring, or donors trained twice after a crash."""
+    start = end = None; sec = 0.0
+    for a in sorted((folder / "attempts").glob("*/*/*/result.json")):
+        r = J(a); snap = a.parent / "snapshots/latest.json"; s = datetime.fromisoformat(r["started_utc"]).astimezone(); start = min(start or s, s)
+        if snap.exists():
+            stop = J(snap)["updates"]
+            with open(a.parent / "updates.jsonl", encoding="utf-8", errors="replace") as h: sec += next((json.loads(l)["host_started_s"] for i, l in enumerate(h, 1) if i == stop), 0)
+    for f in folder.glob("expertium/*/result.json"):
+        r = J(f); s = datetime.fromisoformat(r["started_utc"]).astimezone(); start = min(start or s, s)
+        if r.get("status") == "complete": sec += r["training_seconds"]; end = s + timedelta(seconds=r["case_elapsed_seconds"])
+        else: sec += r.get("training_elapsed_seconds", 0)
+    return start, end, sec
+
+
 def live(size, folder):
     """Progress of the epoch in `folder`; a resumed epoch counts the donors trained before its snapshot."""
     logs = [p for d in ("sm247", "sm248", "sm249") for p in (S / d / "gpu").glob(f"*{size.lower()}*.out") if p.name.startswith(("train", "cooldown", "io", "family"))]
@@ -32,7 +50,8 @@ def live(size, folder):
     with open(log, "rb") as f: f.seek(max(0, log.stat().st_size - 20000)); m = LINE.findall(f.read().decode("utf-8", "replace"))
     if not m: return None
     p = J(folder / "protocol.json"); left = sum(r["train_range"][1] - r["train_range"][0] for r in p["rows"]); q = p["full_run"].get("lr_resume") or {}; before = q.get("reviews_offset", 0) if p["full_run"].get("resumed") else 0
-    pct = 100 * min(1, (before + float(m[-1][0]) * 1e6) / (before + left)); return dict(pct=round(pct, 1), rev_s=int(m[-1][2].replace(",", "")), eta=(datetime.now() + timedelta(seconds=int(m[-1][3]))).strftime("%d %b, %H:%M").lstrip("0"))
+    speed = sum(int(x[2].replace(",", "")) for x in m[-100:]) / len(m[-100:]); left_now = (left - float(m[-1][0]) * 1e6) / speed      # the last few minutes, not the slow start
+    pct = 100 * min(1, (before + float(m[-1][0]) * 1e6) / (before + left)); return dict(pct=round(pct, 1), rev_s=round(speed), eta=when(datetime.now() + timedelta(seconds=left_now)), left=left_now, epoch=(before + left) / speed)
 
 
 def model(size):
@@ -43,7 +62,10 @@ def model(size):
     if not finished:
         for label, d in ((f"Epoch {done + 1}", T / f"e{done + 1}"), *((f"Cooldown epoch {x.name[-1]}", x) for x in cool), *((f"RWKV-Instant epoch {n}", A / f"sm248-{k}-io/i{n}") for n in range(1, 5)), *((f"RWKV-Instant cooldown epoch {n}", B / f"sm248-{k}-io/c{n}") for n in (1, 2))):
             if (d / "protocol.json").exists() and not complete(d) and (p := live(size, d)): run = dict(label=label, **p); break
-    return dict(size=size, id=c["id"], state="done" if finished else "training" if run else "waiting", epochs=done, planned=c["planned"], note=c.get("note", ""), cooldown=len(cooled), cooldown_from=int(re.match(r"c(\d+)", cool[0].name)[1]) if cool else None, instant=[len(i), len(ic)], live=run)
+    parts = [spent(d) for d in (*(T / f"e{n}" for n in range(1, done + 2)), *cool, *i, *ic) if (d / "protocol.json").exists()]; ends = [e for _, e, _ in parts if e]; starts = [s for s, _, _ in parts if s]; eta = None
+    if run:                                                                    # all planned epochs, with about 3 minutes of scoring after each; the cooldown is not planned yet
+        more = max(0, c["planned"] - done - 1) if run["label"].startswith("Epoch") else 0; eta = when(datetime.now() + timedelta(seconds=run.pop("left") + more * (run["epoch"] + 180))); run.pop("epoch")
+    return dict(start=when(min(starts)) if starts else None, end=when(max(ends)) if finished and ends else None, eta=eta, hours=round(sum(x for _, _, x in parts) / 3600, 1), size=size, id=c["id"], state="done" if finished else "training" if run else "waiting", epochs=done, planned=c["planned"], note=c.get("note", ""), cooldown=len(cooled), cooldown_from=int(re.match(r"c(\d+)", cool[0].name)[1]) if cool else None, instant=[len(i), len(ic)], live=run)
 
 
 def sums(tag, group):
@@ -91,7 +113,7 @@ def block():
 
 def material(b):
     """What makes a new page worth publishing: any score or state, and every 5% of an epoch."""
-    return {**b, "models": [{**m, "live": m["live"] and [m["live"]["label"], int(m["live"]["pct"] // 5)]} for m in b["models"]]}
+    return {**b, "models": [{**m, "eta": None, "hours": m["hours"] if m["state"] == "done" else None, "live": m["live"] and [m["live"]["label"], int(m["live"]["pct"] // 5)]} for m in b["models"]]}
 
 
 if __name__ == "__main__": print(json.dumps(block(), indent=1))

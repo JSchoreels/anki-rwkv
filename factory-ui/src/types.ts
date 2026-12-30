@@ -237,6 +237,10 @@ export interface MitModel {
   cooldown: number;
   cooldown_from: number | null;
   instant: [number, number];
+  start: string | null;
+  end: string | null;
+  eta: string | null;
+  hours: number;
   live: { label: string; pct: number; rev_s: number; eta: string } | null;
 }
 export interface MitScore {

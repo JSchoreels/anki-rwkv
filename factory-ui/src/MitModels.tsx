@@ -6,6 +6,11 @@ const loss = (n?: number | null) => n == null ? '–' : n.toFixed(4);
 const signed = (n: number, digits = 3) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(digits) + '%';
 const epochs = (n: number) => n + (n === 1 ? ' epoch' : ' epochs');
 
+function duration(hours: number) {
+  const minutes = Math.round(hours * 60), days = Math.floor(minutes / 1440), h = Math.floor(minutes % 1440 / 60);
+  return !minutes ? '–' : days ? `${days} d ${h} h` : h ? `${h} h ${minutes % 60} min` : `${minutes} min`;
+}
+
 function Change({ row }: { row: MitScore }) {
   if (row.change == null) return <>–</>;
   // Green or red only when the 95% interval leaves zero out.
@@ -50,15 +55,19 @@ export function MitModels({ data }: { data: MitBlock }) {
     <p>MIT models are trained only on reviews donated to the <a href="donations.html">data campaign</a>. Anki models are the ones in the app today, trained on the public dataset.</p>
     <h3>Training</h3>
     <div className="table-wrap free"><table className="mini" id="mit-training">
-      <thead><tr>{['Model', 'Status', 'Full epochs', 'Cooldown', 'Separate RWKV-Instant model'].map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>
+      <thead><tr>{['Model', 'Status', 'Full epochs', 'Cooldown', 'Separate RWKV-Instant model', 'Start', 'End or ETA', 'Training time'].map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>
       <tbody>{data.models.map(m => <tr key={m.size} className="mit-first">
         <th scope="row"><b>MIT {m.size}</b> <span className="id">({m.id})</span></th>
         <td><Status m={m} /></td>
         <td>{m.state === 'done' ? m.epochs : `${m.epochs} of ${m.planned}`}{m.note && <span className="hint">, {m.note}</span>}</td>
         <td>{m.cooldown ? `${epochs(m.cooldown)}, from epoch ${m.cooldown_from}` : 'Not started'}</td>
         <td>{m.instant[0] ? `${epochs(m.instant[0])} + ${m.instant[1]} of cooldown` : 'Not started'}</td>
+        <td className="mit-when">{m.start ?? '–'}</td>
+        <td className="mit-when">{m.end ?? (m.eta ? <>about {m.eta}<span className="hint">epoch {m.planned}</span></> : '–')}</td>
+        <td className="mit-when">{duration(m.hours)}{m.state === 'training' && <span className="hint">so far</span>}</td>
       </tr>)}</tbody>
     </table></div>
+    <p className="hint">Brussels time. Training time counts the GPU hours spent on training only: no pauses, scoring, or work lost to a crash. The ETA covers the planned full epochs, not the cooldown.</p>
     <h3>Accuracy of the finished models</h3>
     <p className="hint">Minus means the MIT model is better. Colour marks a difference that is clear of chance. No model was trained on these users.</p>
     <Scores rows={data.accuracy} id="mit-accuracy" first="Model" />

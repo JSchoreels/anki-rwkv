@@ -618,9 +618,10 @@ test('the MIT models block shows progress, both comparisons and stays out of the
   const score = (size, head, group, change, ci) => ({ size, head, group, users: 700, mit: 0.3734, anki: 0.3739, change, ci });
   const mit = {
     models: [
-      { size: 'Tiny', id: 'SM247', state: 'done', epochs: 15, planned: 15, note: '', cooldown: 2, cooldown_from: 15, instant: [4, 2], live: null },
+      { size: 'Tiny', id: 'SM247', state: 'done', epochs: 15, planned: 15, note: '', cooldown: 2, cooldown_from: 15, instant: [4, 2],
+        start: '26 Dec, 14:18', end: '28 Dec, 22:24', eta: null, hours: 32.5, live: null },
       { size: 'Big', id: 'SM249', state: 'training', epochs: 1, planned: 5, note: '', cooldown: 0, cooldown_from: null, instant: [0, 0],
-        live: { label: 'Epoch 2', pct: 41.6, rev_s: 23099, eta: '31 Dec, 11:00' } },
+        start: '30 Dec, 14:58', end: null, eta: '3 Jan, 13:00', hours: 3.25, live: { label: 'Epoch 2', pct: 41.6, rev_s: 23099, eta: '31 Dec, 11:00' } },
     ],
     accuracy: [score('Tiny', 'curve', 'test', -0.145, [-0.206, -0.087]), score('Tiny', 'curve', 'public', 0.846, [0.656, 1.096]),
       score('Tiny', 'instant', 'test', 0.01, [-0.02, 0.04])],
@@ -633,6 +634,8 @@ test('the MIT models block shows progress, both comparisons and stays out of the
   assert.match(html, /class="gain"[^>]*>−0\.145%/);
   assert.match(html, /class="cost"[^>]*>\+0\.846%/);
   assert.match(html, /<span title="95% interval −0\.020% to \+0\.040%">\+0\.010%/); // unclear differences stay uncoloured
+  assert.match(html, /28 Dec, 22:24<\/td><td class="mit-when">1 d 8 h<\/td>/);
+  assert.match(html, /about 3 Jan, 13:00<span class="hint">epoch 5<\/span><\/td><td class="mit-when">3 h 15 min<span class="hint">so far/);
   assert.match(html, /After epoch 1, on the 300 donors/);
   assert.match(html, /<th scope="row">2<\/th><td class="n">0\.3600<\/td><td class="n">0\.3400<\/td><td class="n">–<\/td>/);
   assert.ok(!render(overview, { ...snapshot, mit: undefined }).includes('id="mit-models"'));
