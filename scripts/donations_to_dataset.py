@@ -356,6 +356,8 @@ def main():
     ap.add_argument("--scratch", default="", help="scratch folder OUTSIDE the repository (default: a new temp dir)")
     ap.add_argument("--keep-scratch", action="store_true")
     ap.add_argument("--validate", type=int, default=5, help="users loaded with get_rwkv_data afterwards (0 = none)")
+    ap.add_argument("--drop-reviews", help="npz: upload name -> review ids left out of that donor (scripts/push_datasets.py: history "
+                                           "inherited from someone who did not consent)")
     ap.add_argument("--donor-map", default="", help="also write user_id -> files (sha256, source, donor ID) here, "
                     "outside the repository or under data/ (for scripts/dx_export.py)")
     args = ap.parse_args()
@@ -443,7 +445,11 @@ def main():
         totals = {"donors": len(donors), "users": 0, "skipped_no_reviews": 0, "skipped_no_learning_start": 0,
                   "reviews_dropped_bad_time": 0, "reviews_second_precision_copies": sum(c for c, _ in within),
                   "reviews_near_duplicates": sum(b for _, b in within),
-                  "reviews_cross_donor_copies": cross_stats["copies_dropped"]}
+                  "reviews_cross_donor_copies": cross_stats["copies_dropped"], "reviews_inherited_without_consent": 0}
+        drop_reviews = {}
+        if args.drop_reviews:
+            with np.load(args.drop_reviews) as z:
+                drop_reviews = {k: z[k] for k in z.files}
         next_user = USER_BASE + 1
         for gid, members in enumerate(donors):
             inv_unique, _ = inv.merge_group([idsets[i] for i in members], [catsets[i] for i in members])
@@ -456,6 +462,11 @@ def main():
             source = max(weight, key=weight.get)
             rev, cards, decks = (np.load(arrays_dir / f"donor{gid}-{s}.npy") for s in ("rev", "cards", "decks"))
             rev = rev[~cross_drops[gid]]  # inherited history kept by another donor
+            inherited = [drop_reviews[u] for i in members if (u := file_entry(rows[i]).get("upload_name")) in drop_reviews]
+            if inherited:
+                gone = np.isin(rev["id"], np.concatenate(inherited))
+                totals["reviews_inherited_without_consent"] += int(gone.sum())
+                rev = rev[~gone]
             prio = sorted(members, key=lambda i: (-answered[i], i))
             n_dedup = int(rev.size)
             bad_time = rev["id"] < MIN_REVIEW_MS

@@ -207,6 +207,45 @@ def private(dry=False):
 
 
 # ------------------------------------------------------------------------------------------------ public
+MIN_RUN = 20
+
+
+def ids_path(ckey): f, k = ckey.rsplit(":", 1); return CACHE / "files" / f / f"{k}.ids.npy"
+
+
+def runs(a, b, least=MIN_RUN):
+    """Positions in the sorted review ids `a` that lie in unbroken runs of `least` or more ids also held by `b`."""
+    if len(a) < least or not len(b): return np.zeros(0, np.int64)
+    lo, hi = np.searchsorted(b, [a[0], a[-1] + 1]); b = np.asarray(b[lo:hi])
+    if len(b) < least: return np.zeros(0, np.int64)
+    i = np.searchsorted(a, b); i[i == len(a)] = 0; h = np.unique(i[a[i] == b])
+    if len(h) < least: return np.zeros(0, np.int64)
+    start = np.r_[0, np.flatnonzero(np.diff(h) != 1) + 1]; size = np.diff(np.r_[start, len(h)]); return h[np.repeat(size >= least, size)]
+
+
+def shared_runs(job): x, others = job; a = np.load(ids_path(x)); got = [runs(a, np.load(ids_path(y), mmap_mode="r")) for y in others]; return x, a[np.unique(np.concatenate(got))] if got else a[:0]
+
+
+def inherited(out, staged):
+    """Reviews in consented files that also stand, as a run of 20 or more, in the history of someone outside the public set (a shared deck exported with its
+    author's reviews). Written to `out` per upload name, for the converter to leave out. People are told apart by the inventory's same-person links."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    idx = J(CACHE / "index.json")["files"]; name = {it["fkey"]: it["name"] for it in inc.scan([CONFORMED], inc.SOURCES, settle=0)}; ok = {f"{f}:{k}" for f, n in name.items() if n in staged and f in idx for k in range(len(idx[f]["subs"]))}
+    with np.load(CACHE / "pairs.npz", allow_pickle=False) as z: U, A, B, S, W = z["universe"].astype(str), z["ia"], z["ib"], z["sh"], z["win"]
+    n = np.array([idx[f]["subs"][int(k)]["n"] if f in idx else 0 for f, k in (u.rsplit(":", 1) for u in U)]); same = (S >= .1 * np.maximum(np.minimum(n[A], n[B]), 1)) | (W > 0)
+    who = connected_components(coo_matrix((np.ones(int(same.sum())), (A[same], B[same])), shape=(len(U),) * 2), directed=False)[1]; pub = np.array([u in ok for u in U]); inside = np.zeros(who.max() + 1, bool); inside[who[pub]] = True
+    if (missing := len(ok) - int(pub.sum())) > 0.2 * len(ok): raise Stop(f"{missing} consented collections are not compared with the others yet")
+    jobs = defaultdict(list)
+    for a, b in ((A, B), (B, A)):
+        for i in np.flatnonzero((S >= MIN_RUN) & pub[a] & ~inside[who[b]] & (n[b] > 0)): jobs[str(U[a[i]])].append(str(U[b[i]]))
+    drop = defaultdict(list)
+    with ProcessPoolExecutor(10) as ex:
+        for x, ids in ex.map(shared_runs, jobs.items(), chunksize=4):
+            if len(ids): drop[name[x.rsplit(":", 1)[0]]].append(ids)
+    np.savez(out, **{k: np.unique(np.concatenate(v)) for k, v in drop.items()}); log(f"public: {sum(len(np.unique(np.concatenate(v))) for v in drop.values())} reviews in {len(drop)} files also belong to someone without public consent; left out")
+
+
 def fresh_consents():
     s = J(HOME / "consents-refresh.json"); age = (time.time() - s["unix"]) / 3600
     if not s["result"].startswith("REFRESHED") or age > CONSENT_HOURS: raise Stop(f"the consent list is not fresh ({age:.0f} h, {s['result'][:40]})")
@@ -217,8 +256,8 @@ def py(script, *a):
     return r.returncode, r.stdout, r.stderr
 
 
-def public(dry=False, force=False, reuse=None):
-    fresh_consents(); state = J(LOCAL / "public.json") if (LOCAL / "public.json").exists() else dict(files=0, versions=[]); day = time.strftime("%Y%m%d"); version = f"dx-a-{day}"
+def public(dry=False, force=False, reuse=None, suffix=""):
+    fresh_consents(); state = J(LOCAL / "public.json") if (LOCAL / "public.json").exists() else dict(files=0, versions=[]); day = time.strftime("%Y%m%d"); version = f"dx-a-{day}{suffix}"
     if version in state["versions"]: return log(f"public: {version} is already out")
     if reuse: build_dir, dmap, staged = Path(reuse), Path(str(reuse) + "-donor-map.json"), None
     else:
@@ -227,7 +266,8 @@ def public(dry=False, force=False, reuse=None):
         if rc: raise Stop(f"staging failed ({rc})")
         staged = json.loads(o)["staged"]; log(f"public: {staged} consented files")
         if staged < state["files"] + MIN_NEW_PUBLIC and not force: return log("public: fewer than 50 more files than the last version, nothing to do")
-        rc, o, e = py("donations_to_dataset.py", "--validate", 0, "--folder", PUB / "stage", "--source-labels", "campaign", "--out", build_dir, "--donor-map", dmap)
+        inherited(PUB / "inherited.npz", {p.name for p in (PUB / "stage").iterdir()})
+        rc, o, e = py("donations_to_dataset.py", "--drop-reviews", PUB / "inherited.npz", "--validate", 0, "--folder", PUB / "stage", "--source-labels", "campaign", "--out", build_dir, "--donor-map", dmap)
         if rc: raise Stop(f"the build failed ({rc})")
     out = PUB / "export"; shutil.rmtree(out, ignore_errors=True)
     rc, o, e = py("dx_export.py", "--dataset", build_dir, "--donor-map", dmap, "--out", out, "--release-candidate", "--license", "MIT", "--version", version)
@@ -247,7 +287,7 @@ def public(dry=False, force=False, reuse=None):
 
 
 def main():
-    a = argparse.ArgumentParser(description=__doc__.splitlines()[0]); a.add_argument("what", choices=("private", "public", "daily")); a.add_argument("--dry-run", action="store_true"); a.add_argument("--force", action="store_true"); a.add_argument("--reuse-build"); a = a.parse_args()
+    a = argparse.ArgumentParser(description=__doc__.splitlines()[0]); a.add_argument("what", choices=("private", "public", "daily")); a.add_argument("--dry-run", action="store_true"); a.add_argument("--force", action="store_true"); a.add_argument("--reuse-build"); a.add_argument("--suffix", default="", help="second version on one day, for example -b"); a = a.parse_args()
     LOCAL.mkdir(parents=True, exist_ok=True); lock = LOCAL / "push.lock"
     if (LOCAL / "STOP").exists(): log("stop file present"); return 0
     try: fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
@@ -259,7 +299,7 @@ def main():
     try:
         jobs = dict(private=[("private", private)], public=[("public", public)], daily=[("private", private)] + ([("public", public)] if time.localtime().tm_wday == 6 else []))[a.what]
         for name, f in jobs:
-            try: f(a.dry_run, **(dict(force=a.force, reuse=a.reuse_build) if name == "public" else {}))
+            try: f(a.dry_run, **(dict(force=a.force, reuse=a.reuse_build, suffix=a.suffix) if name == "public" else {}))
             except Stop as e: log(f"STOP {name}: {e}"); rc = 1
             except Exception as e: log(f"STOP {name}: {type(e).__name__} at line {e.__traceback__.tb_lineno if not e.__traceback__.tb_next else e.__traceback__.tb_next.tb_lineno}"); rc = 1  # noqa: BLE001
     finally: lock.unlink(missing_ok=True)

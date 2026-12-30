@@ -20,9 +20,10 @@ Donations from outside the campaign (research shares, Fushi) are in neither.
 ## Public: a complete version each time
 
 1. Copy only the files with public consent (`dx_export.py --stage-to`). The consent list must be less than 26 hours old, and is checked again right before the upload.
-2. Build, give every ID a new random value, remove all dates, and leave out histories that fewer than 5 donors share in size and length.
-3. Scan with `dx_scan.py --for-publication`. Any violation stops the push.
-4. Upload, compare the remote files with the manifest, then tag the version (`dx-a-YYYYMMDD`).
+2. Leave out reviews that also stand, as an unbroken run of 20 or more, in the history of someone without public consent. They come from shared decks exported with their author's reviews. On December 30 this was at most 0.03% of the reviews.
+3. Build, give every ID a new random value, remove all dates, and leave out histories that fewer than 5 donors share in size and length.
+4. Scan with `dx_scan.py --for-publication`. Any violation stops the push.
+5. Upload, compare the remote files with the manifest, then tag the version (`dx-a-YYYYMMDD`).
 
 Published versions are permanent. A withdrawal takes effect in the next one.
 
