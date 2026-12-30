@@ -20,7 +20,8 @@ MIT Big's first epoch (SM249) crashed after 21 minutes and 29.5M reviews: a pred
 - **What was normal:** the last losses and gradients were calm and the saved weights valid.
 - **What was not:** on the same donors in the same order, its training loss went from level with MIT Small's to 2%, 7% and 11% worse.
 - **Decision:** do not resume. First train on the first 340 donors at 3.5e-4, 7e-4 and 1.75e-4 (about 25 minutes each), score the 300 stopping donors, and start epoch 1 again from zero at the best rate. The repeat at 7e-4 shows whether the crash comes back.
-- **Not settled:** a GPU error is possible too. Windows files the reset under "UserOC", and the GPU runs an overclock profile. No setting was changed.
+- **Result (14:58):** 7e-4 crashed at the same place, with all 1,988 recorded updates identical, so the cause is the training and not the GPU or its overclock. On the stopping donors, 1.75e-4 gave LogLoss 0.3997 (RWKV-Curve) and 0.3705 (RWKV-Instant), against 0.4028 and 0.3767 at 3.5e-4. Epoch 1 restarted from zero at 1.75e-4.
+- **Not settled:** which operation produced the invalid value, and whether a rate between 1.75e-4 and 3.5e-4 is better over full epochs.
 - **Evidence:** branch `sm234-read`, `artifacts/small-model/sm249/design.md`. The crashed attempt is kept.
 - **Undo:** nothing to undo; about 20 minutes of training lost.
 
