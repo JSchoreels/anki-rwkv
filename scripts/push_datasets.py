@@ -223,7 +223,19 @@ def runs(a, b, least=MIN_RUN):
     start = np.r_[0, np.flatnonzero(np.diff(h) != 1) + 1]; size = np.diff(np.r_[start, len(h)]); return h[np.repeat(size >= least, size)]
 
 
-def shared_runs(job): x, others = job; a = np.load(ids_path(x)); got = [runs(a, np.load(ids_path(y), mmap_mode="r")) for y in others]; return x, a[np.unique(np.concatenate(got))] if got else a[:0]
+def cards(ckey): return np.load(str(ids_path(ckey)).replace(".ids.npy", ".ev.npy"), mmap_mode="r")["cid"]
+
+
+def true_copies(a, card_a, b, card_b):
+    """`runs`, minus matches by accident: collections converted from other tools hold times in whole seconds, which fit any busy history. Those need the same card too."""
+    h = runs(a, b)
+    if not len(h) or len(whole := h[a[h] % 1000 == 0]) == 0: return h
+    ca, cb = card_a(), card_b()
+    if len(ca) != len(a) or len(cb) != len(b): return h                    # cannot tell: leave them out of the public set
+    bad = whole[ca[whole] != cb[np.searchsorted(b, a[whole])]]; return np.setdiff1d(h, bad)
+
+
+def shared_runs(job): x, others = job; a = np.load(ids_path(x)); got = [true_copies(a, lambda: cards(x), np.load(ids_path(y), mmap_mode="r"), lambda y=y: cards(y)) for y in others]; return x, a[np.unique(np.concatenate(got))] if got else a[:0]
 
 
 def inherited(out, staged):

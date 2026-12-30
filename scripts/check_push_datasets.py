@@ -26,4 +26,6 @@ u, gone, *_ = run([g("b"), g("b2", "y"), g("a"), g("t")], R, held=H); assert {tu
 assert P.assign([g("a")], R, set(), [])[0][1]["sig"] != P.assign([g("a", "a2")], R, set(), [])[0][1]["sig"]; import numpy as np  # noqa: E402
 a = np.arange(0, 3000, 3); b = np.r_[a[100:130], a[200:210], 1, 2]; b.sort(); assert P.runs(a, b).tolist() == list(range(100, 130))                                    # a run of 30 counts, a run of 10 does not
 assert len(P.runs(a, a[::2])) == 0 and len(P.runs(a, a[:19])) == 0 and len(P.runs(a, np.r_[a[:20], 10**9])) == 20 and len(P.runs(a[:5], a)) == 0                       # scattered matches never count
+c = lambda v: (lambda: np.asarray(v)); s = np.arange(1, 61) * 1000; o = np.arange(1, 61)                                                                               # whole seconds: only the same card counts
+assert len(P.true_copies(s, c(o), s, c(o + 100))) == 0 and len(P.true_copies(s, c(o), s, c(o))) == 60 and len(P.true_copies(s + 7, c(o), s + 7, c(o + 100))) == 60 and len(P.true_copies(s, c(o[:5]), s, c(o))) == 60
 print("check_push_datasets: PASS")
