@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-30T16:25:35+01:00",
- "updated": "2026-12-30 16:25",
- "material": "3f065418f9dd1832",
- "summary": "idle, finished 003253",
+ "generated_at": "2026-12-30T16:28:52+01:00",
+ "updated": "2026-12-30 16:28",
+ "material": "d3874aa06848e7fd",
+ "summary": "running 003254",
  "graph": {
   "version": 1,
   "paused": true,
@@ -7548,7 +7548,8 @@
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "missing-plan"
+   "missing-plan",
+   "unlinked-gpu"
   ],
   "reviews": [],
   "milestones": [
@@ -17738,7 +17739,23 @@
    }
   ]
  },
- "now": [],
+ "now": [
+  {
+   "what": "Train MIT Big from zero on donations only: up to 5 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
+   "id": "SM249-MIT-BIG, ticket 003254",
+   "kind": "gpu-train",
+   "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
+   "why": "",
+   "job": "MIT Big on donations: pass 1 (SM249)",
+   "linked": true,
+   "track": "data",
+   "ticket": "003254-sm249",
+   "started": "16:28",
+   "elapsed": "0:00",
+   "progress": null,
+   "eta": "~13:14"
+  }
+ ],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -18250,9 +18267,11 @@
    "what": "Train MIT Big from zero on donations only: up to 5 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
    "when": "Restarted from zero on December 30 at 14:58 Brussels, at a quarter of the first learning rate, which crashed twice at the same place · up to 5 epochs of about 9 hours, until the afternoon of January 1",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
-   "state": "partial",
-   "ended": "16:25",
-   "ended_at": "2026-12-30T16:25:06+01:00"
+   "state": "running",
+   "started": "16:28",
+   "ticket": "003254-sm249",
+   "started_at": "2026-12-30T13:14:09+01:00",
+   "ends_at": "2027-01-01T13:14:09+01:00"
   },
   {
    "id": "SM248-MIT-SMALL-IO",
