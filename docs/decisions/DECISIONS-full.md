@@ -20,6 +20,7 @@ Jonathan created both in the `open-spaced-repetition` organization on 2026-12-30
 - **`anki-revlogs-private`:** the training data, visible to members of the organization only. Jonathan's reading of the app's promise: "Never shared outside that organization". It has no public licence, but an internal notice: training and evaluation only, no copying outside. First content: the frozen donations of December 26 that the MIT family trains on (10,281 campaign donors, review logs without names or text), with the donor splits.
 - **`anki-revlogs-public`:** every upload whose donor consented to publication, under the MIT License, built with `scripts/dx_export.py` (new IDs, no dates).
 - **Changes:** this replaces the earlier rule that training-only uploads never go to Hugging Face. They still never go to the public dataset (D-1202-02).
+- **Automatic (asked by Jonathan the same day):** a scheduled task runs `scripts/push_datasets.py daily` at 04:30. New and changed donors go to the private dataset every day. A new public version goes out on Sundays if at least 50 more files have consent and every privacy check passes. The agent chose the times and limits. Guide: `docs/HF_DATASETS.md`.
 - **Undo:** delete the files from the private repo. A public release is permanent.
 
 ### D-1230-03 - Test the learning rate before MIT Big's epochs (Agent)

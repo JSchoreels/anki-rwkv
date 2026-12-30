@@ -80,7 +80,7 @@ SCHEMA = {
 }
 RELATIVE_TIME_COLUMN = "review_seconds"
 EXPORT_FORMAT = "anki-rwkv-dx"
-LICENSES = ("undecided", "CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "ODC-BY-1.0")
+LICENSES = ("undecided", "MIT", "CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "ODC-BY-1.0")
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -268,7 +268,9 @@ def read_user(dataset, user, relative_time):
 
 
 def export(dataset, donor_map_path, out, ledger_path, pretend=False, sample_users=0, k=5, relative_time=False,
-           version=None, release_candidate=False, seed=None, consents_path=None):
+           version=None, release_candidate=False, seed=None, consents_path=None, license_name="undecided"):
+    if license_name not in LICENSES:
+        sys.exit(f"unknown licence {license_name}")
     dataset, out = Path(dataset), check_output_path(out)
     donor_map = json.loads(Path(donor_map_path).read_text(encoding="utf-8"))
     ledger = load_ledger(ledger_path)
@@ -314,7 +316,7 @@ def export(dataset, donor_map_path, out, ledger_path, pretend=False, sample_user
         "format": EXPORT_FORMAT, "format_version": 1, "tier": "A",
         "version": version or f"dx-a-{time.strftime('%Y%m%d')}",
         "created_utc": time.strftime("%Y-%m-%d", time.gmtime()),
-        "license": "undecided",
+        "license": license_name,
         "schema": schema,
         "ids": "re-keyed per export: random permutation of 1..n per user and table; not stable across versions",
         "time": "relative: day_offset from the user's first day; no absolute dates",
@@ -358,6 +360,7 @@ def main():
     ap.add_argument("--release-candidate", action="store_true",
                     help="mark the manifest as a release candidate (dry_run false); publication still needs the "
                          "user's OK (first publication, DX05)")
+    ap.add_argument("--license", default="undecided", choices=LICENSES, help="MIT is the licence donors accept")
     ap.add_argument("--seed", type=int, default=None, help="tests only: fixed re-key secret")
     args = ap.parse_args()
     if args.stage_to:
@@ -369,7 +372,7 @@ def main():
         ap.error("--dataset, --donor-map and --out are required (or use --stage-to)")
     manifest, report = export(args.dataset, args.donor_map, args.out, args.ledger, args.pretend_all_consented,
                               args.sample_users, args.k, args.relative_review_time, args.version,
-                              args.release_candidate, args.seed, consents_path=args.consents)
+                              args.release_candidate, args.seed, consents_path=args.consents, license_name=args.license)
     agg = {k: v for k, v in report.items() if k not in ("export", "generated")}
     print(json.dumps({"manifest_users": manifest["users"], "manifest_reviews": manifest["reviews"],
                       "publishable": manifest["publishable"], **agg}, indent=1))

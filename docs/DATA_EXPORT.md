@@ -2,7 +2,7 @@
 
 This track designs and builds a pipeline that turns donated Anki collections into a dataset that could later be published, for example on Hugging Face, with every privacy and legal check built in. Its tasks are called "plain name (DXnn)", for example the review-log export (DX01). The design premise is the data export design (DX00, 2026-12-01).
 
-**Status on 2026-12-01: nothing is published, uploaded or installed, and nothing may be.** Today no donor has agreed to publication, so every real-data run is a local dry run whose outputs stay on this machine, outside the repository. The first publication (DX05) waits for the user.
+**Status since 2026-12-30: review logs are pushed automatically to two Hugging Face datasets (D-1230-04). See [HF_DATASETS.md](HF_DATASETS.md). Only uploads whose donors consented to publication reach the public one, under the MIT License. The sections below are the design from December 1.**
 
 ## 1. Rules that hold before anything else
 
