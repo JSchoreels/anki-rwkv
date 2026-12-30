@@ -5,6 +5,7 @@ import { Backlog, ExperimentPlan } from './Work';
 import { RecentResults } from './Results';
 import { Charts } from './Charts';
 import { JobGraph } from './JobGraph';
+import { MitModels } from './MitModels';
 import { Tag, Name } from './ui';
 import { isOpenItem, isPastPlan } from './data';
 import type { Roadmap, Running, Snapshot } from './types';
@@ -146,6 +147,7 @@ export const overview: Page = {
   archive: false,
   panels(data) {
     const panels: Panel[] = [{ id: 'leaders', label: 'Current leaders', content: <CurrentLeaders data={data.leaders} /> }];
+    if (data.mit) panels.push({ id: 'mit-models', label: 'MIT models', content: <MitModels data={data.mit} /> });
     if (data.leaders?.ranking?.length) panels.push({ id: 'leaderboard', label: 'Leaderboard', content: <Leaderboard data={data.leaders} /> });
     panels.push({ id: 'sec-now', label: "What's going on", content: <LiveWork data={data} /> });
     if (data.graph) panels.push({ id: 'jobs', label: 'Job graph', content: <JobGraph graph={data.graph} backlog={data.backlog} results={data.results} plans={data.plan} /> });

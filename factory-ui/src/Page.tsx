@@ -27,8 +27,11 @@ function DonationCount() {
   return counter && createPortal(stats, counter);
 }
 
+// Look for a newer snapshot every five minutes, and when the reader comes back to the tab.
+const always = () => true;
+
 function App({ page }: { page: Page }) {
-  return <Load read={readFactory} label="factory snapshot">{data => <>
+  return <Load read={readFactory} label="factory snapshot" refresh={page.archive ? undefined : always}>{data => <>
     {!page.archive && <DonationCount />}
     <Dashboard page={page} data={data} />
   </>}</Load>;

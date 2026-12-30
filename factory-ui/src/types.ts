@@ -227,7 +227,37 @@ export interface TaskGraph {
   alerts: string[];
   reviews?: { kind: string; id: string; detail: string }[];
 }
+export interface MitModel {
+  size: Size;
+  id: string;
+  state: 'done' | 'training' | 'waiting';
+  epochs: number;
+  planned: number;
+  note?: string;
+  cooldown: number;
+  cooldown_from: number | null;
+  instant: [number, number];
+  live: { label: string; pct: number; rev_s: number; eta: string } | null;
+}
+export interface MitScore {
+  size: Size;
+  head: Head;
+  group?: 'test' | 'public';
+  epoch?: number;
+  users: number;
+  mit: number;
+  anki: number | null;
+  change: number | null;
+  ci: [number, number] | null;
+}
+export interface MitBlock {
+  models: MitModel[];
+  accuracy: MitScore[];
+  interim: MitScore[];
+  epochs: ({ epoch: number } & Partial<Record<Size, [number, number]>>)[];
+}
 export interface Snapshot {
+  mit?: MitBlock;
   graph?: TaskGraph;
   updated: string;
   generated_at: string;

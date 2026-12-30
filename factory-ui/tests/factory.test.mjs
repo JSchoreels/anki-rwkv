@@ -613,3 +613,27 @@ test('missing consent or fewer than five public donors never show review counts 
     assert.match(html, status === 'ok' ? /Fewer than 5 donors/ : /Consent figures not updated/);
   }
 });
+
+test('the MIT models block shows progress, both comparisons and stays out of the way without data', () => {
+  const score = (size, head, group, change, ci) => ({ size, head, group, users: 700, mit: 0.3734, anki: 0.3739, change, ci });
+  const mit = {
+    models: [
+      { size: 'Tiny', id: 'SM247', state: 'done', epochs: 15, planned: 15, note: '', cooldown: 2, cooldown_from: 15, instant: [4, 2], live: null },
+      { size: 'Big', id: 'SM249', state: 'training', epochs: 1, planned: 5, note: '', cooldown: 0, cooldown_from: null, instant: [0, 0],
+        live: { label: 'Epoch 2', pct: 41.6, rev_s: 23099, eta: '31 Dec, 11:00' } },
+    ],
+    accuracy: [score('Tiny', 'curve', 'test', -0.145, [-0.206, -0.087]), score('Tiny', 'curve', 'public', 0.846, [0.656, 1.096]),
+      score('Tiny', 'instant', 'test', 0.01, [-0.02, 0.04])],
+    interim: [{ size: 'Big', head: 'curve', epoch: 1, users: 300, mit: 0.36, anki: null, change: null, ci: null }],
+    epochs: [{ epoch: 1, Tiny: [0.361, 0.3426], Big: [0.36, 0.34] }, { epoch: 2, Tiny: [0.36, 0.34] }],
+  };
+  const html = render(overview, { ...snapshot, mit });
+  assert.match(html, /aria-valuenow="42"/);
+  assert.match(html, /23,099 reviews\/s · ends about 31 Dec, 11:00/);
+  assert.match(html, /class="gain"[^>]*>−0\.145%/);
+  assert.match(html, /class="cost"[^>]*>\+0\.846%/);
+  assert.match(html, /<span title="95% interval −0\.020% to \+0\.040%">\+0\.010%/); // unclear differences stay uncoloured
+  assert.match(html, /After epoch 1, on the 300 donors/);
+  assert.match(html, /<th scope="row">2<\/th><td class="n">0\.3600<\/td><td class="n">0\.3400<\/td><td class="n">–<\/td>/);
+  assert.ok(!render(overview, { ...snapshot, mit: undefined }).includes('id="mit-models"'));
+});

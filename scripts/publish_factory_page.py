@@ -29,8 +29,10 @@ import subprocess
 import sys
 
 if __package__:
+    from . import factory_mit
     from .factory_tasks import public_graph
 else:
+    import factory_mit
     from factory_tasks import public_graph
 
 EPOCH_TICKET = re.compile(r"epoch \d+/\d+")  # training tickets that run one epoch of several
@@ -438,7 +440,13 @@ def build(previous):
 
     results = new_result_rows(curated, previous) + curated["results"]
     charts = now_charts(curated)
+    try:
+        mit = factory_mit.block()
+    except Exception as exc:  # noqa: BLE001 - optional block: keep the last good one, the rest of the page still updates
+        print(f"mit block kept: {type(exc).__name__}: {exc}"[:200])
+        mit = (previous or {}).get("mit")
     material_src = {
+        "mit": factory_mit.material(mit) if mit else None,
         "graph": graph,
         "roadmap": strategy,
         "charts": [(c.get("title"), c["points"]) for c in charts],
@@ -469,7 +477,7 @@ def build(previous):
         "generated_at": stamp.isoformat(timespec="seconds"), "updated": stamp.strftime("%Y-%m-%d %H:%M"),
         "material": material, "summary": ", ".join(parts),
         "graph": graph,
-        "roadmap": strategy, "leaders": curated["leaders"],
+        "roadmap": strategy, "leaders": curated["leaders"], "mit": mit,
         "headline": curated.get("headline", []), "family": curated.get("family"), "now": now_rows, "charts": charts, "waiting": waiting_rows,
         "recent": recent, "plan": plan, "gpu_break": curated.get("gpu_break"), "backlog": curated["backlog"], "results": results,
         "_sync": sync,
