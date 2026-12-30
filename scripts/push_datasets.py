@@ -57,7 +57,7 @@ def hf(*a, retries=1):
 def info(repo): return json.loads(hf("datasets", "info", repo, "--json", retries=3))
 
 
-def remote_files(repo): return {l.strip() for l in hf("datasets", "ls", repo, "-R", "-q", retries=3).splitlines() if l.strip() and not l.strip().endswith("/")}
+def remote_files(repo): return {x["rfilename"] for x in info(repo)["siblings"]}                 # `hf datasets ls -R` lists the same files, but takes minutes
 
 
 def tag(repo, name, message): hf("repos", "tag", "create", repo, name, "-m", message, "--type", "dataset", retries=3)
@@ -252,7 +252,8 @@ def main():
     if (LOCAL / "STOP").exists(): log("stop file present"); return 0
     try: fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
-        if time.time() - lock.stat().st_mtime < 20 * 3600: log("another run is active"); return 0
+        old = lock.read_text().strip(); alive = subprocess.run(["tasklist", "/FI", f"PID eq {old or 0}", "/NH"], capture_output=True, text=True, creationflags=FLAGS).stdout
+        if old and "python" in alive and time.time() - lock.stat().st_mtime < 20 * 3600: log("another run is active"); return 0
         lock.unlink(); fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     os.write(fd, str(os.getpid()).encode()); os.close(fd); rc = 0
     try:
