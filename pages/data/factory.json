@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-31T01:03:36+01:00",
- "updated": "2026-12-31 01:03",
- "material": "16f5985e05cbbaa6",
- "summary": "running 003257, finished 003256",
+ "generated_at": "2026-12-31T01:28:52+01:00",
+ "updated": "2026-12-31 01:28",
+ "material": "70d68a4e6e247032",
+ "summary": "running 003258, finished 003257",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16949,7 +16949,7 @@
      "size": 25297,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 162107
+     "unassigned": 163622
     }
    },
    {
@@ -16961,7 +16961,7 @@
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 162107
+     "unassigned": 163622
     }
    },
    {
@@ -16985,7 +16985,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 162107
+     "unassigned": 163622
     }
    }
   ]
@@ -18056,19 +18056,19 @@
  },
  "now": [
   {
-   "what": "Score today's Anki Big on the users that MIT Big is tested on, for comparison only (SM249).",
-   "id": "SM249-ANKI-BIG, ticket 003257",
-   "kind": "gpu-eval",
-   "decides": "How far is MIT Big from Anki Big after each epoch?",
+   "what": "Train MIT Big from zero on donations only: 10 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
+   "id": "SM249-MIT-BIG, ticket 003258",
+   "kind": "gpu-train",
+   "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
    "why": "",
-   "job": "Anki Big on the MIT test users, for comparison (SM249)",
+   "job": "MIT Big: scoring on stop users (SM249)",
    "linked": true,
    "track": "data",
-   "ticket": "003257-sm249",
-   "started": "01:03",
+   "ticket": "003258-sm249",
+   "started": "01:28",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~01:33"
+   "eta": "~08:54"
   }
  ],
  "charts": [
@@ -18238,15 +18238,18 @@
    ]
   }
  ],
- "waiting": [
-  {
-   "ticket": "003258-sm249",
-   "id": "SM249-MIT-BIG",
-   "what": "MIT Big: scoring on stop users (SM249)",
-   "flags": "expected 12 min"
-  }
- ],
+ "waiting": [],
  "recent": [
+  {
+   "ticket": "003257-sm249",
+   "id": "SM249-ANKI-BIG",
+   "what": "Anki Big on the MIT test users, for comparison (SM249)",
+   "outcome": "",
+   "ended": "01:28",
+   "date": "12-31",
+   "exit": 0,
+   "ran": "0:25:16"
+  },
   {
    "ticket": "003256-sm249",
    "id": "SM249-MIT-BIG",
@@ -18296,16 +18299,6 @@
    "date": "12-30",
    "exit": 0,
    "ran": "0:01:43"
-  },
-  {
-   "ticket": "003250-sm249",
-   "id": "SM249-MIT-BIG",
-   "what": "MIT Big: learning-rate test, 0.000175 (SM249)",
-   "outcome": "",
-   "ended": "14:55",
-   "date": "12-30",
-   "exit": 0,
-   "ran": "0:21:20"
   }
  ],
  "plan": [
@@ -18589,11 +18582,12 @@
    "what": "Score today's Anki Big on the users that MIT Big is tested on, for comparison only (SM249).",
    "when": "Queued behind MIT Big's first epoch, about 01:30 Brussels on December 31",
    "decides": "How far is MIT Big from Anki Big after each epoch?",
-   "state": "running",
+   "state": "done",
+   "ended": "01:28",
+   "exit": 0,
    "started": "01:03",
-   "ticket": "003257-sm249",
    "started_at": "2026-12-31T01:03:14+01:00",
-   "ends_at": "2026-12-31T01:33:14+01:00"
+   "ended_at": "2026-12-31T01:28:29+01:00"
   },
   {
    "id": "SM249-MIT-BIG",
@@ -18604,8 +18598,11 @@
    "what": "Train MIT Big from zero on donations only: 10 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
    "when": "Restarted from zero on December 30 at 14:58 Brussels, at a quarter of the first learning rate, which crashed twice at the same place · 10 epochs of about 9 hours, until the afternoon of January 3",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
-   "state": "waiting",
-   "ticket": "003258-sm249"
+   "state": "running",
+   "started": "01:28",
+   "ticket": "003258-sm249",
+   "started_at": "2026-12-30T13:14:09+01:00",
+   "ends_at": "2027-01-03T08:54:09+01:00"
   },
   {
    "id": "SM248-MIT-SMALL-IO",
