@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-31T01:30:48+01:00",
- "updated": "2026-12-31 01:30",
- "material": "aad9e01ac97ed639",
- "summary": "running 003259, finished 003258",
+ "generated_at": "2026-12-31T01:35:55+01:00",
+ "updated": "2026-12-31 01:35",
+ "material": "306e6c6215995144",
+ "summary": "running 003259",
  "graph": {
   "version": 1,
   "paused": true,
@@ -17282,11 +17282,11 @@
    {
     "start": "30 Dec, 14:58",
     "end": null,
-    "eta": null,
-    "hours": 9.7,
+    "eta": "3 Jan, 13:22",
+    "hours": 9.8,
     "size": "Big",
     "id": "SM249",
-    "state": "waiting",
+    "state": "training",
     "epochs": 1,
     "planned": 10,
     "note": "",
@@ -17296,7 +17296,12 @@
      0,
      0
     ],
-    "live": null
+    "live": {
+     "label": "Epoch 2",
+     "pct": 0.9,
+     "rev_s": 23540,
+     "eta": "31 Dec, 10:47"
+    }
    }
   ],
   "accuracy": [
@@ -18097,7 +18102,7 @@
    "track": "data",
    "ticket": "003259-sm249",
    "started": "01:30",
-   "elapsed": "0:00",
+   "elapsed": "0:05",
    "progress": null,
    "eta": "~08:54"
   }
@@ -18283,7 +18288,7 @@
   },
   {
    "ticket": "003257-sm249",
-   "id": "SM249-ANKI-BIG",
+   "id": "",
    "what": "Anki Big on the MIT test users, for comparison (SM249)",
    "outcome": "",
    "ended": "01:28",
@@ -18603,22 +18608,6 @@
    "decides": "How close does a fully trained MIT Small get to today's Anki Small?",
    "state": "done",
    "ended_at": "2026-12-29T14:06:20+01:00"
-  },
-  {
-   "id": "SM249-ANKI-BIG",
-   "track": "data",
-   "kind": "gpu-eval",
-   "minutes": 30,
-   "since": "12-30T17:00",
-   "what": "Score today's Anki Big on the users that MIT Big is tested on, for comparison only (SM249).",
-   "when": "Queued behind MIT Big's first epoch, about 01:30 Brussels on December 31",
-   "decides": "How far is MIT Big from Anki Big after each epoch?",
-   "state": "done",
-   "ended": "01:28",
-   "exit": 0,
-   "started": "01:03",
-   "started_at": "2026-12-31T01:03:14+01:00",
-   "ended_at": "2026-12-31T01:28:29+01:00"
   },
   {
    "id": "SM249-MIT-BIG",
@@ -23892,6 +23881,27 @@
   }
  ],
  "results": [
+  {
+   "id": "SM249-ANKI-BIG",
+   "track": "data",
+   "kind": "gpu-eval",
+   "date": "12-31",
+   "ended_at": "2026-12-31T01:29:00+01:00",
+   "gpu_minutes": 25,
+   "name": "MIT Big after 1 of 10 epochs, next to Anki Big (SM249)",
+   "eval": "300 stopping donors, never trained on; 6.9 million reviews. Today's finished Anki Big, for comparison only",
+   "takeaway": "After one epoch, MIT Big already beats MIT Small and MIT Tiny at the same stage, and is about 2.5% behind the finished Anki Big.",
+   "detail": {
+    "verdict": "A good start. MIT Big continues to epoch 10; its cooldown is decided after that.",
+    "notes": [
+     "LogLoss after epoch 1, RWKV-Curve / RWKV-Instant: MIT Big 0.3548 / 0.3364, MIT Small 0.3624 / 0.3405, MIT Tiny 0.3610 / 0.3426.",
+     "Against finished Anki Big: 2.55% worse on RWKV-Curve [2.18, 3.03] and 2.37% worse on RWKV-Instant [2.13, 2.65]. Anki Big is fully trained; MIT Big has had one epoch and no cooldown.",
+     "MIT Small needed 6 epochs to reach its best score before its cooldown (0.3501 / 0.3326).",
+     "Epoch 1: 785.8 million reviews from 8,526 donors in 9 h 43 min, 22,449 reviews/s.",
+     "Anki Big was also scored on the 700 test donors (0.3726 / 0.3530) and 678 public users (0.2935 / 0.2676). MIT Big is compared there once it is finished."
+    ]
+   }
+  },
   {
    "id": "SM243-PAIR",
    "track": "accuracy",
