@@ -20,6 +20,10 @@ Mark each item `ok`, `VIOLATION` (with evidence) or `n/a`.
 8. **No waiting agent.** The owner did not keep an agent alive for the job: the command is detached and no agent is listed as waiting on it. Read the `launcher` field of the ticket record: `launched_by` (from `--launched-by` / `R01_LAUNCHED_BY`), `stdin_tty`/`stdout_tty`, and `parents` (parent process chain with pid and command line). A detached runbook, or a `launched_by` naming one or \"agent, detached\", is `ok`; an interactive terminal parent (`stdout_tty` true) or an agent process in `parents` not marked detached is a violation. Records written before this field existed (tickets up to 000354) have no `launcher`: mark them `n/a (not verifiable)`.
 9. **Outside work.** Other GPU users while a timing job ran: note `nvidia-smi` processes if checked now, and any non-queue GPU jobs mentioned in handoffs. CPU-heavy accuracy steps (collection scoring/noise with threads) must have run through the queue with `--claim cpu-heavy --expected-minutes N` so they never overlapped a `--timing` ticket (it claims `cpu-heavy` automatically); flag any that ran unwrapped or overlapped a timing run, and any ticket without `--expected-minutes`.
 
+## Donor counts
+
+Do not count donors by hand. `.venv/Scripts/python.exe scripts/check_donor_counts.py --live` prints one line, `OK` or `FAIL` with the numbers that disagree (campaign page, donor IDs, both Hugging Face datasets). The donations health check runs it every 10 minutes and the hourly factory check prints it. Act only on `FAIL`.
+
 ## Handoff-rule overrides
 
 The main session may override a planning agent's handoff rule when the user's own instruction governs (for example a user-set cap or epoch count). Before launching, it must record the override, the reason and the user instruction in that track's HANDOFF. Item 5 also checks that this record exists whenever the job's command or limits differ from the handoff's original rule. Example: the small-model scale-up (cap 57 to 66 min per epoch, 3 epochs instead of 4), recorded in small-model HANDOFF commit 0b3fb7f.

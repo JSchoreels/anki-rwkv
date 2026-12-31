@@ -15,7 +15,9 @@ Checks, in order:
    STALE_MIN minutes ago and no refresh ran since, run scripts/update_donations_site.py (incremental refresh +
    privacy check + commit + push). The published fingerprint only covers the files before the last history point
    (points need 5+ new donors), so it is not compared with the folders;
-3. stats written but not committed, or committed but not pushed (a failed push), are pushed by the same script.
+3. stats written but not committed, or committed but not pushed (a failed push), are pushed by the same script;
+4. the donor counts of the page, the upload names and the two Hugging Face datasets agree (scripts/check_donor_counts.py):
+   reported only, never fixed here.
 Never edits code, never deletes donations, never force-pushes.
 """
 
@@ -112,6 +114,11 @@ def main():
             actions.append("pushed stats that were written but not pushed")
         elif not line.startswith(("UNCHANGED", "BUSY")):
             problems.append("push: " + line[:200])
+
+    # 4. the published donor counts agree with each other
+    code, line = run("check_donor_counts.py")
+    if code:
+        problems.append(line[:400])
 
     stamp = datetime.now().strftime("%m-%d %H:%M")
     if problems:
