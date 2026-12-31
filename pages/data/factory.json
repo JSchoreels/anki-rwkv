@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-31T20:48:38+01:00",
- "updated": "2026-12-31 20:48",
- "material": "7bb88cc4fee5451d",
- "summary": "running 003263, finished 003262",
+ "generated_at": "2026-12-31T20:50:35+01:00",
+ "updated": "2026-12-31 20:50",
+ "material": "2753dbad2174d5a3",
+ "summary": "running 003264, finished 003263",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16949,7 +16949,7 @@
      "size": 25297,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 233144
+     "unassigned": 233258
     }
    },
    {
@@ -16961,7 +16961,7 @@
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 233144
+     "unassigned": 233258
     }
    },
    {
@@ -16985,7 +16985,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 233144
+     "unassigned": 233258
     }
    }
   ]
@@ -17282,11 +17282,11 @@
    {
     "start": "30 Dec, 14:58",
     "end": null,
-    "eta": null,
+    "eta": "3 Jan, 14:17",
     "hours": 28.9,
     "size": "Big",
     "id": "SM249",
-    "state": "waiting",
+    "state": "training",
     "epochs": 3,
     "planned": 10,
     "note": "",
@@ -17296,7 +17296,12 @@
      0,
      0
     ],
-    "live": null
+    "live": {
+     "label": "Epoch 4",
+     "pct": 0.0,
+     "rev_s": 23451,
+     "eta": "1 Jan, 06:08"
+    }
    }
   ],
   "accuracy": [
@@ -17405,7 +17410,34 @@
     ]
    }
   ],
-  "interim": [],
+  "interim": [
+   {
+    "size": "Big",
+    "epoch": 3,
+    "head": "curve",
+    "users": 300,
+    "mit": 0.34933705,
+    "anki": 0.34595738,
+    "change": 0.977,
+    "ci": [
+     0.764,
+     1.194
+    ]
+   },
+   {
+    "size": "Big",
+    "epoch": 3,
+    "head": "instant",
+    "users": 300,
+    "mit": 0.33271998,
+    "anki": 0.32863624,
+    "change": 1.243,
+    "ci": [
+     1.133,
+     1.367
+    ]
+   }
+  ],
   "epochs": [
    {
     "epoch": 1,
@@ -17446,6 +17478,10 @@
     "Small": [
      0.352017,
      0.334263
+    ],
+    "Big": [
+     0.349337,
+     0.33272
     ]
    },
    {
@@ -18065,15 +18101,15 @@
  "now": [
   {
    "what": "Train MIT Big from zero on donations only: 10 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
-   "id": "SM249-MIT-BIG, ticket 003263",
+   "id": "SM249-MIT-BIG, ticket 003264",
    "kind": "gpu-train",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
    "why": "",
-   "job": "MIT Big: scoring on stop users (SM249)",
+   "job": "MIT Big on donations: pass 4 (SM249)",
    "linked": true,
    "track": "data",
-   "ticket": "003263-sm249",
-   "started": "20:48",
+   "ticket": "003264-sm249",
+   "started": "20:50",
    "elapsed": "0:00",
    "progress": null,
    "eta": "~08:54"
@@ -18249,6 +18285,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003263-sm249",
+   "id": "SM249-MIT-BIG",
+   "what": "MIT Big: scoring on stop users (SM249)",
+   "outcome": "",
+   "ended": "20:50",
+   "date": "12-31",
+   "exit": 0,
+   "ran": "0:01:54"
+  },
+  {
    "ticket": "003262-sm249",
    "id": "SM249-MIT-BIG",
    "what": "MIT Big on donations: pass 3 (SM249)",
@@ -18297,16 +18343,6 @@
    "date": "12-31",
    "exit": 0,
    "ran": "0:01:52"
-  },
-  {
-   "ticket": "003257-sm249",
-   "id": "",
-   "what": "Anki Big on the MIT test users, for comparison (SM249)",
-   "outcome": "",
-   "ended": "01:28",
-   "date": "12-31",
-   "exit": 0,
-   "ran": "0:25:16"
   }
  ],
  "plan": [
@@ -18591,8 +18627,8 @@
    "when": "Restarted from zero on December 30 at 14:58 Brussels, at a quarter of the first learning rate, which crashed twice at the same place · 10 epochs of about 9 hours, until the afternoon of January 3",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
    "state": "running",
-   "started": "20:48",
-   "ticket": "003263-sm249",
+   "started": "20:50",
+   "ticket": "003264-sm249",
    "started_at": "2026-12-30T13:14:09+01:00",
    "ends_at": "2027-01-03T08:54:09+01:00"
   },
