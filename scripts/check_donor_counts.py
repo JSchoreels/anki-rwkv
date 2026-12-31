@@ -23,7 +23,7 @@ HOME = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "anki-rwkv-donation
 DONOR_ID = re.compile(r"(?:^|[/:])anki-([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})-", re.I)
 MERGED_MAX = 0.05   # share of donor IDs that may turn out to be copies of another donor (2.3% on December 31)
 PRIVATE_MAX = 0.01  # private dataset against the page
-STALE_H = 30        # the private dataset is updated every day
+STALE_H = 6         # the private dataset is updated every hour
 PUBLIC_LEAD = 0.01
 
 

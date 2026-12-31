@@ -2,7 +2,7 @@
 
   push_datasets.py private [--dry-run]                 new or changed campaign donors -> anki-revlogs-private (members only)
   push_datasets.py public [--dry-run] [--force]        a complete new version of the consented uploads -> anki-revlogs-public (MIT)
-  push_datasets.py daily                               private every day, public on Sundays (the scheduled task)
+  push_datasets.py hourly                              private every hour, public once on Sundays from 04:00 (the scheduled task)
 
 Private: donors keep their number between runs (state: LOCAL/registry.json). A donor is rebuilt only when their files
 changed, and removed when their files are gone (withdrawn) or joined another donor. The donors of the held-out list
@@ -159,6 +159,16 @@ def first_registry():
 PRIVATE_CARD = (REPO / "docs/hf/private-README.md", REPO / "docs/hf/private-LICENSE.txt")
 
 
+def same(users, old, have):
+    """Nothing to upload: same donors, files, roles and row counts as the last run, and exactly these donors online."""
+    return users == old and have == {int(u) for u in users}
+
+
+def public_due(now, tried):
+    """The weekly public version: the first run on a Sunday from 04:00, one attempt a day."""
+    return now.tm_wday == 6 and now.tm_hour >= 4 and tried != time.strftime("%Y-%m-%d", now)
+
+
 def private(dry=False):
     if info(PRIVATE)["private"] is not True: raise Stop("the private dataset is not private")
     remote = remote_files(PRIVATE); reg = J(LOCAL / "registry.json") if (LOCAL / "registry.json").exists() else first_registry()
@@ -179,7 +189,7 @@ def private(dry=False):
                 if k % 500 == 0: log(f"private: {k}/{len(todo)} built")
         bad = {u for u, (n, e) in res.items() if e}; empty = {u for u, (n, e) in res.items() if not e and not n}
         if len(bad) > 0.02 * max(len(todo), 50): raise Stop(f"{len(bad)} donors failed to build: {dict(Counter(e for _, e in res.values() if e))}")
-        today = time.strftime("%Y-%m-%d"); R = {k: v for k, v in old.items() if int(k) not in removed}
+        today = time.strftime("%Y-%m-%d"); R = {k: dict(v) for k, v in old.items() if int(k) not in removed}
         for u, (n, e) in res.items():
             if u in bad: continue                                                                      # unchanged entry: tried again next time
             if u in empty: reg["empty"][users[u]["sig"]] = today; continue
@@ -187,6 +197,7 @@ def private(dry=False):
         for u, g in users.items():
             if str(u) in R: R[str(u)]["role"] = g["role"]
         by = defaultdict(list); [by[r["role"]].append(int(u)) for u, r in sorted(R.items(), key=lambda x: int(x[0]))]; lists = {k: by.get(k, []) for k in ("train", "stopping", "test", "left_out", "new")}
+        if same(R, old, have): save(LOCAL / "registry.json", dict(users=R, next=nxt, empty=reg["empty"])); return log(f"PRIVATE DONE: {len(R)} donors, nothing new, {len(bad)} to retry")
         (DELTA / "splits.json").write_text(json.dumps(dict(updated=today, **lists))); card, lic = (p.read_text(encoding="utf-8") for p in PRIVATE_CARD)
         for a, b in {"DATE": today, "DONORS": f"{len(R):,}", "REVIEWS": f"{sum(r['rows'] for r in R.values()) / 1e6:,.1f}", **{k.upper(): f"{len(v):,}" for k, v in lists.items()}}.items(): card = card.replace("{" + a + "}", b)
         (DELTA / "README.md").write_text(card, encoding="utf-8"); (DELTA / "LICENSE").write_text(lic, encoding="utf-8")
@@ -294,7 +305,7 @@ def public(dry=False, force=False, reuse=None, suffix=""):
 
 
 def main():
-    a = argparse.ArgumentParser(description=__doc__.splitlines()[0]); a.add_argument("what", choices=("private", "public", "daily")); a.add_argument("--dry-run", action="store_true"); a.add_argument("--force", action="store_true"); a.add_argument("--reuse-build"); a.add_argument("--suffix", default="", help="second version on one day, for example -b"); a = a.parse_args()
+    a = argparse.ArgumentParser(description=__doc__.splitlines()[0]); a.add_argument("what", choices=("private", "public", "hourly")); a.add_argument("--dry-run", action="store_true"); a.add_argument("--force", action="store_true"); a.add_argument("--reuse-build"); a.add_argument("--suffix", default="", help="second version on one day, for example -b"); a = a.parse_args()
     LOCAL.mkdir(parents=True, exist_ok=True); lock = LOCAL / "push.lock"
     if (LOCAL / "STOP").exists(): log("stop file present"); return 0
     try: fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
@@ -304,7 +315,9 @@ def main():
         lock.unlink(); fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     os.write(fd, str(os.getpid()).encode()); os.close(fd); rc = 0
     try:
-        jobs = dict(private=[("private", private)], public=[("public", public)], daily=[("private", private)] + ([("public", public)] if time.localtime().tm_wday == 6 else []))[a.what]
+        tried = LOCAL / "public-tried.txt"; now = time.localtime(); due = a.what == "hourly" and public_due(now, tried.read_text().strip() if tried.exists() else "")
+        if due and not a.dry_run: tried.write_text(time.strftime("%Y-%m-%d", now))
+        jobs = [("public", public)] if a.what == "public" else [("private", private)] + ([("public", public)] if due else [])
         for name, f in jobs:
             try: f(a.dry_run, **(dict(force=a.force, reuse=a.reuse_build, suffix=a.suffix) if name == "public" else {}))
             except Stop as e: log(f"STOP {name}: {e}"); rc = 1

@@ -29,4 +29,8 @@ a = np.arange(0, 3000, 3); b = np.r_[a[100:130], a[200:210], 1, 2]; b.sort(); as
 assert len(P.runs(a, a[::2])) == 0 and len(P.runs(a, a[:19])) == 0 and len(P.runs(a, np.r_[a[:20], 10**9])) == 20 and len(P.runs(a[:5], a)) == 0                       # scattered matches never count
 c = lambda v: (lambda: np.asarray(v)); s = np.arange(1, 61) * 1000; o = np.arange(1, 61)                                                                               # whole seconds: only the same card counts
 assert len(P.true_copies(s, c(o), s, c(o + 100))) == 0 and len(P.true_copies(s, c(o), s, c(o))) == 60 and len(P.true_copies(s + 7, c(o), s + 7, c(o + 100))) == 60 and len(P.true_copies(s, c(o[:5]), s, c(o))) == 60
+import time  # noqa: E402
+O = {"1": dict(role="new", rows=5), "2": dict(role="test", rows=3)}; N = {k: dict(v) for k, v in O.items()}; assert P.same(N, O, {1, 2}) and not P.same(N, O, {1}) and not P.same(N, O, {1, 2, 3})   # nothing new: no upload, unless the online set differs
+N["1"]["role"] = "left_out"; assert not P.same(N, O, {1, 2}) and O["1"]["role"] == "new"                                                                                # a changed role alone is uploaded
+T = lambda s: time.strptime(s, "%Y-%m-%d %H:%M"); assert [P.public_due(T(s), t) for s, t in (("2027-01-03 03:30", ""), ("2027-01-03 04:30", ""), ("2027-01-03 05:30", "2027-01-03"), ("2027-01-10 09:30", "2027-01-03"), ("2027-01-04 04:30", ""))] == [False, True, False, True, False]   # public: once, on Sundays
 print("check_push_datasets: PASS")

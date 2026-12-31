@@ -31,7 +31,7 @@ Published versions are permanent. A withdrawal takes effect in the next one.
 
 ## Running it
 
-A Windows scheduled task, `anki-rwkv push datasets`, runs `push_datasets.py daily` at 04:30, or later the same day if the PC was off. It needs Jonathan's Windows session to be open.
+A Windows scheduled task, `anki-rwkv push datasets`, runs `push_datasets.py hourly` every hour at half past (every hour since December 31, to stay level with the campaign page). A run with nothing new uploads nothing. On Sundays, the first run from 04:00 also builds the public version. It needs the PC on and Jonathan's Windows session open.
 
 - Log, totals only: `%LOCALAPPDATA%/anki-rwkv-donations/hf/push.log`. Look for `PRIVATE DONE`, `PUBLIC DONE` or `STOP`.
 - Pause: create the file `STOP` next to the log.

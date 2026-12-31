@@ -24,7 +24,7 @@ tags:
 
 Review histories donated through the Anki data campaign. **Private to this organization: for training and evaluating models only.** Do not copy, share or publish them outside it (see `LICENSE`). Histories whose donors agreed to publication are in [anki-revlogs-public](https://huggingface.co/datasets/open-spaced-repetition/anki-revlogs-public).
 
-Updated {DATE}: {DONORS} donors, {REVIEWS} million reviews. New donations are added every day, and donors keep their number.
+Updated {DATE}: {DONORS} donors, {REVIEWS} million reviews. New donations are added every hour, and donors keep their number.
 
 The tag `2026-12-26` is the frozen copy that the first MIT family of RWKV models is trained on (10,281 donors, 9,526 of them used, with 819.6 million reviews). Load that tag to reproduce those models.
 
