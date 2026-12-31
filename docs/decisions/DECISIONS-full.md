@@ -35,6 +35,7 @@ Jonathan wants MIT Big (SM249) to get about as many epochs as the previous big m
 - **Epoch 1 (December 31, 01:03):** 9 h 43 min at 22,449 reviews/s. On the 300 stopping donors, LogLoss is 0.3548 (RWKV-Curve) and 0.3364 (RWKV-Instant). MIT Small had 0.3624 and 0.3405 after its first epoch. The finished Anki Big has 0.3460 and 0.3286.
 - **Epoch 2 (December 31, 11:03):** 9 h 32 min at 22,886 reviews/s. LogLoss 0.3495 and 0.3333, against 0.3518 and 0.3359 for MIT Small after its second epoch.
 - **Epoch 3 crashed once (December 31, 19:14):** the computer ran out of virtual memory while the donation page's hourly recount ran next to training. It resumed by itself from its snapshot a minute later. The recount kept about 9 GB of review ids it did not need at the same time; `scripts/review_dedup.py` now handles one donor at a time, with identical results.
+- **Epoch 3 (December 31, 20:48):** 9 h 36 min at 22,737 reviews/s. LogLoss 0.3493 and 0.3327, against 0.3520 and 0.3343 for MIT Small after its third epoch: 0.77% and 0.48% better, both intervals clear of zero, so MIT Big continues. RWKV-Curve hardly moved since epoch 2 (0.06% better, interval includes zero). MIT Small and MIT Tiny also stood still between epochs 2 and 3.
 - **Undo:** create `gpu/STOP` in the experiment folder to stop after the current epoch.
 
 ### D-1230-05 - Next MIT model milestones: 20k, 50k and 100k users (You)
