@@ -65,7 +65,7 @@ ERROR_AFTER_S = 900
 BIN_MS = 15 * 60_000
 MIN_DONORS_PER_POINT = 5
 CHUNK_REVIEWS = 25_000_000  # reviews per id / hash range of the range passes (memory bound, ~1.5 GB)
-DT = {"ids": np.int64, "cats": np.uint8, "keys": np.uint32, "ev": rd.EVENT_DT, "win": np.int64}
+DT = {"ids": np.int64, "cats": np.uint8, "keys": np.uint32, "ev": rd.EVENT_DT}
 
 
 def log(msg):
@@ -210,7 +210,6 @@ def _save_arrays(d, k, ids, cats, keys, ev):
     np.save(d / f"{k}.cats.npy", cats)
     np.save(d / f"{k}.keys.npy", keys)
     np.save(d / f"{k}.ev.npy", ev)
-    np.save(d / f"{k}.win.npy", np.unique(ids // inv.WINDOW_MS))
 
 
 def _sub(label, kind, sha, row, ids):
@@ -482,24 +481,43 @@ def _shared_bulk(cache, info, keys, involve):
 
 
 def update_pairs(cache, cols, bulk=3):
-    """Shared review ids and the window rule for every pair of the processed collections; computes only the pairs
-    of collections not compared yet. Returns {(ckey_a, ckey_b): (shared, window)} for the pairs that share ids or
-    pass the window rule (ckey_a < ckey_b); every other pair shares nothing. Same rules as group_donors: same donor
-    when shared >= 10% of the smaller file, else the window rule (same_sessions)."""
+    """Shared review ids of every pair of the processed collections; computes only the pairs of collections not
+    compared yet. Returns {(ckey_a, ckey_b): shared} for the pairs that share ids (ckey_a < ckey_b); every other pair
+    shares nothing. As in group_donors, a pair whose many shared ids are reviews of other cards shares nothing."""
     path = cache.root / "pairs.npz"
     universe, pairs = [], {}
     if path.exists():
         with np.load(path, allow_pickle=False) as z:  # closed at once (Windows cannot replace an open file)
             universe = [str(x) for x in z["universe"]]
-            cols_ = (z["ia"].tolist(), z["ib"].tolist(), z["sh"].tolist(), z["win"].tolist())
-        for a, b, sh, w in zip(*cols_):
-            pairs[(universe[a], universe[b])] = (sh, bool(w))
+            checked = "cards_checked" in z.files  # older caches also hold ids equal by accident
+            cols_ = (z["ia"].tolist(), z["ib"].tolist(), z["sh"].tolist())
+        for a, b, sh in zip(*cols_):
+            pairs[(universe[a], universe[b])] = sh
+    else:
+        checked = True
     info = {c["ckey"]: c for c in cache_cols(cache)}
     universe = [u for u in universe if u in info]
     seen = set(universe)
     new = [c["ckey"] for c in cols if c["ckey"] not in seen]
-    if new:
+
+    def copies(items):
+        """Only the pairs that share reviews: a big share of ids must be reviews of the same cards."""
+        ev = lambda c: cache.arr(c["fkey"], c["k"], "ev", c["n"])  # noqa: E731
+        out = {}
+        for (x, y), sh in items:
+            a, b = info[x], info[y]
+            if sh >= inv.CARD_CHECK_SHARE * min(a["n"], b["n"]):
+                ea, eb = ev(a), ev(b)
+                if not inv.same_cards(ea["id"], ea["cid"], eb["id"], eb["cid"]):
+                    continue
+            if sh:
+                out[(x, y)] = int(sh)
+        return out
+
+    if new or not checked:
         t0 = time.time()
+        if not checked:
+            pairs = copies((k, v) for k, v in pairs.items() if k[0] in seen and k[1] in seen)
         if len(new) > bulk:
             shared = _shared_bulk(cache, info, universe + new, set(new))
         else:
@@ -517,43 +535,17 @@ def update_pairs(cache, cols, bulk=3):
                     if sh:
                         shared[(min(x, y), max(x, y))] = sh
         t1 = time.time()
-        win_of = {}
-
-        def win(key):
-            if key not in win_of:
-                c = info[key]
-                win_of[key] = cache.read(c["fkey"], c["k"], "win", c["n"])
-            return win_of[key]
-
-        compared = list(universe)
-        for x in new:
-            cx = info[x]
-            if cx["n"]:
-                wa = win(x)
-                for y in compared:
-                    cy = info[y]
-                    if not cy["n"]:
-                        continue
-                    k = (min(x, y), max(x, y))
-                    sh = shared.get(k, 0)
-                    w = False
-                    if not sh >= 0.1 * min(cx["n"], cy["n"]):
-                        wb = win(y)
-                        if wa.size and wb.size and not (wa[-1] < wb[0] or wb[-1] < wa[0]):
-                            w = bool(inv.same_sessions(wa, wb))
-                    if sh or w:
-                        pairs[k] = (int(sh), w)
-            compared.append(x)
-        universe = compared
+        pairs.update(copies(shared.items()))
+        universe = universe + new
         log(f"pairs: {len(new)} new collections vs {len(universe)}: shared ids {t1 - t0:.1f} s, "
-            f"windows {time.time() - t1:.1f} s")
+            f"cards {time.time() - t1:.1f} s")
         pos = {u: i for i, u in enumerate(universe)}
         keep = [(k, v) for k, v in pairs.items() if k[0] in pos and k[1] in pos]
         tmp = cache.root / f"pairs.tmp{os.getpid()}.npz"
         np.savez(tmp, universe=np.array(universe, dtype=str),
                  ia=np.array([pos[k[0]] for k, _ in keep], np.int32),
                  ib=np.array([pos[k[1]] for k, _ in keep], np.int32),
-                 sh=np.array([v[0] for _, v in keep], np.int64), win=np.array([v[1] for _, v in keep], bool))
+                 sh=np.array([v for _, v in keep], np.int64), cards_checked=np.array(True))
         _replace(tmp, path)
         return dict(keep)
     pos = set(universe)
@@ -577,8 +569,8 @@ def group_cols(cols, pairs, annotate=False):
     n = len(cols)
     pos = {c["ckey"]: i for i, c in enumerate(cols)}
     size = [c["n"] for c in cols]
-    edges = [(pos[a], pos[b], sh, w) for (a, b), (sh, w) in pairs.items() if a in pos and b in pos]
-    edges = [(max(i, j), min(i, j), sh, w) for i, j, sh, w in edges]
+    edges = [(pos[a], pos[b], sh) for (a, b), sh in pairs.items() if a in pos and b in pos]
+    edges = [(max(i, j), min(i, j), sh) for i, j, sh in edges]
     rows = [dict(c["row"], label=c["label"], kind=c["kind"], file_sha256=c["sha"], source=c["source"]) for c in cols]
     # exact duplicates: same file, or same set of review ids (an earlier collection)
     dup = [None] * n
@@ -587,12 +579,12 @@ def group_cols(cols, pairs, annotate=False):
         j = first_sha.setdefault(c["sha"], i)
         if j < i:
             dup[i] = j
-    for i, j, sh, _ in edges:
+    for i, j, sh in edges:
         if size[i] and size[i] == size[j] and sh == size[i] and (dup[i] is None or j < dup[i]):
             dup[i] = j
     # mostly contained: best share of this collection's ids found in a bigger collection
     best = [(0.0, None)] * n
-    for i, j, sh, _ in edges:
+    for i, j, sh in edges:
         for a, b in ((i, j), (j, i)):
             if dup[a] is None and size[a] and size[b] > size[a]:
                 share = sh / size[a]
@@ -607,10 +599,14 @@ def group_cols(cols, pairs, annotate=False):
             x = parent[x]
         return x
 
-    for i, j, sh, w in edges:
+    for i, j, sh in edges:
         small = min(size[i], size[j])
-        if (small > 0 and sh >= 0.1 * small) or w:
+        if small > 0 and sh >= inv.SAME_SHARE * small:
             parent[find(i)] = find(j)
+    first = {}
+    for i, c in enumerate(cols):
+        if uid := inv.donor_id(c["label"]):
+            parent[find(i)] = find(first.setdefault(uid, i))
     first_prefix = {}
     for i, c in enumerate(cols):  # files from one archive were sent by one donor
         p = c["label"].split("::")[0]
@@ -630,10 +626,7 @@ def group_cols(cols, pairs, annotate=False):
             rows[i]["duplicate_of"] = rows[dup[i]]["label"] if dup[i] is not None else None
             rows[i]["contained_in"] = ({"label": rows[contained[i]]["label"], "share": round(best[i][0], 4)}
                                        if contained[i] is not None else None)
-        for i, j, sh, w in sorted(edges, key=lambda e: (e[0], e[1])):
-            small = min(size[i], size[j])
-            if w and not (small > 0 and sh >= 0.1 * small):
-                rows[i].setdefault("window_links", []).append(rows[j]["label"])
+        for i, j, sh in sorted(edges, key=lambda e: (e[0], e[1])):
             if sh:
                 rows[i].setdefault("shared_review_ids", []).append({"with": rows[j]["label"], "shared": sh})
     return groups, sum(d is not None for d in dup), sum(c is not None for c in contained), rows

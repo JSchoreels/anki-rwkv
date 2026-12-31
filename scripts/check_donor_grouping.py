@@ -4,8 +4,8 @@
 
 Cases: a deck export inside its collection (subset), an older and a newer backup (partial overlap), a .revlog
 research export next to a .colpkg of the same collection (read through iter_sources), two people sharing a deck
-exported with its history (apart, copied reviews counted once), two evening studiers (apart), one person with two
-profiles studied in the same sessions (together) and a short file that must not chain heavy users together.
+exported with its history (apart, copied reviews counted once), people studying at the same time (always apart), one
+donor ID on two files (together) and whole-second review ids that are equal by accident (apart).
 """
 
 import sqlite3
@@ -83,10 +83,15 @@ def keys_of(rows):
     return np.array([d[i] for i in ids_of(rows)], np.uint32)
 
 
-def group(*files):
-    rows = [{"label": f"f{k}", "file_sha256": f"sha{k}"} for k in range(len(files))]
+def cids_of(rows):
+    d = {r[0]: r[1] for r in rows}
+    return np.array([d[i] for i in ids_of(rows)], np.int64)
+
+
+def group(*files, labels=None):
+    rows = [{"label": labels[k] if labels else f"f{k}", "file_sha256": f"sha{k}"} for k in range(len(files))]
     idsets = [ids_of(f) for f in files]
-    n, size, groups = inv.group_donors(rows, idsets)
+    n, size, groups = inv.group_donors(rows, idsets, lambda i: cids_of(files[i]))
     return rows, groups, idsets
 
 
@@ -110,7 +115,7 @@ class Rules(unittest.TestCase):
         life = reviews(self.rng, 300, 7 * 60, 30, 50)
         cut = T0 + 200 * DAY
         old = [r for r in life if r[0] < cut]
-        new = [r for r in life if r[0] >= T0 + 20 * DAY]  # newer backup: early cards deleted with their history
+        new = [r for r in life if r[0] >= T0 + 5 * DAY]  # newer backup: a few early cards deleted with their history
         rows, groups, idsets = group(old, new)
         self.assertEqual(donors(rows), 1)
         union = inv.merge_group(idsets, [np.zeros(a.size, np.uint8) for a in idsets])[0]
@@ -164,41 +169,38 @@ class Rules(unittest.TestCase):
         self.assertEqual(donors(rows), 2)
         self.assertEqual(inv.cross_donor_copies(groups, idsets, [keys_of(a), keys_of(b + clash)]), 0)
 
-    def test_two_evening_studiers(self):
-        # both study every evening 20:00-20:50 UTC: every window shared, but just as much with a day shift
-        a = reviews(self.rng, 120, 20 * 60, 50, 80)
-        b = reviews(self.rng, 120, 20 * 60, 50, 60, card_base=1_650_000_000_000)
-        wa, wb = (np.unique(ids_of(x) // inv.WINDOW_MS) for x in (a, b))
-        self.assertGreaterEqual(inv.count_shared(wa, wb), 0.9 * min(wa.size, wb.size))
-        rows, groups, idsets = group(a, b)
+    def test_partial_overlap_is_not_one_person(self):
+        a = reviews(self.rng, 200, 18 * 60, 40, 60)
+        b = reviews(self.rng, 100, 9 * 60, 40, 60, card_base=1_650_000_000_000)
+        rows, _, _ = group(a, b + a[:len(b)])  # half of the second file is the first person's history
         self.assertEqual(donors(rows), 2)
 
-    def test_two_profiles_same_sessions(self):
-        # one person, two profiles, session time varying day to day: profile 2 right after profile 1
-        rng = self.rng
-        p1, p2 = [], []
+    def test_same_time_is_not_one_person(self):
+        # two people in the same 10-minute periods every day, at varying hours: only the clock agrees
+        a, b = [], []
         for d in range(90):
-            start = int(rng.integers(6 * 60, 22 * 60))
-            for block in range(0, 40, 10):  # 5 minutes in one profile, then 5 in the other
-                p1 += reviews(rng, 1, start + block, 5, 8, first_day=d)
-                p2 += reviews(rng, 1, start + block + 5, 5, 6, first_day=d, card_base=1_650_000_000_000)
-        rows, groups, idsets = group(p1, p2)
-        self.assertEqual(donors(rows), 1)
-        self.assertTrue(rows[1].get("window_links"))
+            start = int(self.rng.integers(6 * 60, 22 * 60))
+            a += reviews(self.rng, 1, start, 40, 32, first_day=d)
+            b += reviews(self.rng, 1, start, 40, 24, first_day=d, card_base=1_650_000_000_000)
+        rows, _, _ = group(a, b)
+        self.assertEqual(donors(rows), 2)
 
-    def test_short_file_does_not_chain_heavy_users(self):
-        # two heavy users (06:00-12:30 and 11:30-18:00 every day: few common windows) and a 2-day file at
-        # 12:00-12:20 whose few windows both of them cover: the old rule (50% of the smaller file's windows) chained
-        # all three into one donor
-        heavy_a = reviews(self.rng, 60, 6 * 60, 390, 300)
-        heavy_b = reviews(self.rng, 60, 11 * 60 + 30, 390, 300, card_base=1_650_000_000_000)
-        short = reviews(self.rng, 2, 12 * 60, 20, 40, first_day=30, card_base=1_700_000_000_000)
-        wa, wb, ws = (np.unique(ids_of(x) // inv.WINDOW_MS) for x in (heavy_a, heavy_b, short))
-        self.assertLess(inv.count_shared(wa, wb), 0.5 * min(wa.size, wb.size))
-        self.assertGreaterEqual(inv.count_shared(ws, wa), 0.5 * ws.size)
-        self.assertGreaterEqual(inv.count_shared(ws, wb), 0.5 * ws.size)
-        rows, groups, idsets = group(heavy_a, heavy_b, short)
-        self.assertEqual(donors(rows), 3)
+    def test_one_donor_id_two_files(self):
+        uid = "aaaaaaaa-0000-4000-8000-00000000000"
+        a = reviews(self.rng, 60, 8 * 60, 40, 32)
+        b = reviews(self.rng, 60, 20 * 60, 40, 24, card_base=1_650_000_000_000)
+        name = lambda k, day: f"f0/anki-{uid}{k}-2026-12-{day}T10-00-00.000Z.revlog"  # noqa: E731
+        self.assertEqual(donors(group(a, b, labels=[name(1, 10), name(1, 20)])[0]), 1)
+        self.assertEqual(donors(group(a, b, labels=[name(1, 10), name(2, 20)])[0]), 2)
+
+    def test_whole_second_ids_equal_by_accident(self):
+        # one review per second in a busy history covers every whole-second id of a small converted one
+        busy = [(T0 + 1000 * k, 1_600_000_000_000 + k % 90, 3, 900) for k in range(4000)]
+        small = [(T0 + 7000 * k, 1_650_000_000_000 + k % 40, 2, 3000) for k in range(300)]
+        rows, _, _ = group(busy, small)
+        self.assertEqual(donors(rows), 2)
+        self.assertIsNone(rows[1]["contained_in"])
+        self.assertEqual(donors(group(busy, busy[:300])[0]), 1)  # the same cards: a real part of the history
 
 
 if __name__ == "__main__":

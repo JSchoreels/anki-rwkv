@@ -183,8 +183,9 @@ class Inventory(unittest.TestCase):
         self.assertEqual(donors, len(self.public))
         self.assertEqual(reviews, sum(revlog_count(self.files[r]) for r in self.public))
         # the full inventory groups the partial donor's two files into one donor holding the second file's extras
+        # and the research share with the donor whose ID its name carries
         full = inc.compute(self.cache, self.cols, history=False, pairs=self.pairs)["agg"]
-        self.assertEqual(full["donors_with_reviews"], len(self.files) + 1 - 1)  # 12 files + research - 1 merged
+        self.assertEqual(full["donors_with_reviews"], len(self.files) + 1 - 2)  # 12 files + research - 2 merged
         self.assertGreater(full["reviews_unique"], reviews)
         # the subset's counts equal the page's own steps on exactly the expected files
         names = {self.files[r].name for r in self.public}

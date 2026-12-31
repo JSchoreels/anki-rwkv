@@ -31,7 +31,7 @@ HELD = HOME / "mit-history/20261226/heldout.json"; DELTA = REPO / "data/hf-priva
 PRIVATE, PUBLIC = "open-spaced-repetition/anki-revlogs-private", "open-spaced-repetition/anki-revlogs-public"
 CONFORMED = "D:/anki-rwkv-revlog-only/Anki Data"; HF = str(Path.home() / ".local/bin/hf.exe"); TABLES = ("revlogs", "cards", "decks")
 FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
-MAX_REMOVED, MAX_CHANGED, MIN_NEW_PUBLIC, CONSENT_HOURS, BIG_GROUP = 0.02, 0.3, 50, 26, 40
+MAX_REMOVED, MAX_CHANGED, MIN_NEW_PUBLIC, CONSENT_HOURS, NEAR = 0.02, 0.3, 50, 26, 0.1
 UID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"); J = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
 
 
@@ -77,27 +77,20 @@ def current_donors(snap):
         meta = cache.index["files"].get(it["fkey"])
         if meta is None: waiting.add(it["name"]); continue
         cols += [dict(ckey=f"{it['fkey']}:{k}", fkey=it["fkey"], k=k, source=it["source"], label=s["label"], kind=s["kind"], sha=s["sha"], row=s["row"], n=s["n"], lo=s["lo"], hi=s["hi"], path=it["path"], name=it["name"]) for k, s in enumerate(meta["subs"])]
-    with np.load(snap / "pairs.npz", allow_pickle=False) as z: U, ia, ib, sh, win = [str(x) for x in z["universe"]], z["ia"].tolist(), z["ib"].tolist(), z["sh"].tolist(), z["win"].tolist()
+    with np.load(snap / "pairs.npz", allow_pickle=False) as z: U, ia, ib, sh, ready = [str(x) for x in z["universe"]], z["ia"].tolist(), z["ib"].tolist(), z["sh"].tolist(), "cards_checked" in z.files
+    if not ready: raise Stop("the watcher has not checked the shared reviews yet: run it first")
     known = set(U); waiting |= {c["name"] for c in cols if c["n"] and c["ckey"] not in known}; cols = [c for c in cols if not c["n"] or c["ckey"] in known]; keys = {c["ckey"]: i for i, c in enumerate(cols)}
-    pairs = {(U[a], U[b]): (s, bool(w)) for a, b, s, w in zip(ia, ib, sh, win) if U[a] in keys and U[b] in keys}; groups = inc.group_cols(cols, pairs)[0]; out = []
+    pairs = {(U[a], U[b]): s for a, b, s in zip(ia, ib, sh) if U[a] in keys and U[b] in keys}; groups = inc.group_cols(cols, pairs)[0]; out = []
+    near = defaultdict(set)                                                                             # files sharing 10%+: other donors, but never on both sides of a test
+    for (a, b), s in pairs.items():
+        a, b = keys[a], keys[b]
+        if s >= NEAR * min(cols[a]["n"], cols[b]["n"]) > 0: near[a].add(cols[b]["name"]); near[b].add(cols[a]["name"])
     led = dc.load_ledger(dc.DEFAULT_LEDGER); gone, hashes = dc.ledger_withdrawn(led)
     if hashes: raise Stop("the withdrawal ledger names files by hash: handle them by hand first")
     for g in groups:
         g = [i for i in g if cols[i]["source"] == inc.SOURCES[0]]                                    # campaign files only
         if any(u in cols[i]["name"].lower() for i in g for u in gone): continue                        # withdrawn
-        parts = [g]
-        if len({cols[i]["path"] for i in g}) > BIG_GROUP:                                              # a chain of tiny files, not a person: keep only links by shared reviews
-            root = {i: i for i in g}
-            def find(i):
-                while root[i] != i: root[i] = root[root[i]]; i = root[i]
-                return i
-            here = set(g)
-            for (a, b), (s, _) in pairs.items():
-                a, b = keys[a], keys[b]
-                if a in here and b in here and s >= .1 * max(min(cols[a]["n"], cols[b]["n"]), 1): root[find(a)] = find(b)
-            by = defaultdict(list); [by[find(i)].append(i) for i in g]; parts = list(by.values())
-        for q in parts:
-            if sum(cols[i]["n"] for i in q): out.append(dict(names=[cols[i]["name"] for i in q], ckeys=[cols[i]["ckey"] for i in q], paths=[cols[i]["path"] for i in q], subs=[cols[i]["k"] for i in q], members=q))
+        if sum(cols[i]["n"] for i in g): out.append(dict(names=[cols[i]["name"] for i in g], ckeys=[cols[i]["ckey"] for i in g], paths=[cols[i]["path"] for i in g], subs=[cols[i]["k"] for i in g], members=g, near={x for i in g for x in near[i]}))
     return out, waiting
 
 
@@ -109,6 +102,7 @@ def assign(groups, reg, waiting, held):
     claim = []
     for gi, g in enumerate(groups):
         roles = {role_of[x] for n in g["names"] for x in [n, *UID.findall(n.lower())] if x in role_of}; g["held"] = "test" if "test" in roles else next(iter(roles), None)
+        g["apart"] = any(x in role_of for n in g.get("near", ()) for x in [n, *UID.findall(n.lower())])       # shares reviews with a held-out donor: never for training
         for u, k in Counter(owner[n] for n in set(g["names"]) if n in owner).items():
             claim.append((not (g["held"] and reg["users"][str(u)]["role"] == g["held"]), -k, u, gi))
     users, taken = {}, set()
@@ -117,7 +111,7 @@ def assign(groups, reg, waiting, held):
     nxt = reg["next"]
     for gi, g in enumerate(groups):
         if gi not in taken: users[nxt] = g; nxt += 1
-    for u, g in users.items(): g["role"] = g["held"] or (reg["users"].get(str(u)) or {}).get("role", "new"); g["sig"] = hashlib.sha256("|".join(sorted(g["ckeys"])).encode()).hexdigest()
+    for u, g in users.items(): g["role"] = g["held"] or (reg["users"].get(str(u)) or {}).get("role", "new"); g["role"] = "left_out" if g["apart"] and g["role"] == "new" else g["role"]; g["sig"] = hashlib.sha256("|".join(sorted(g["ckeys"])).encode()).hexdigest()
     untouched = {int(u) for u, r in reg["users"].items() if waiting & set(r["names"])}               # a file is still being read: next run
     users = {u: g for u, g in users.items() if u not in untouched}; seen = {n for g in users.values() for n in g["names"]}
     users = {u: g for u, g in users.items() if str(u) in reg["users"] or not any(owner.get(n) in untouched for n in g["names"])}
@@ -244,9 +238,10 @@ def inherited(out, staged):
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
     idx = J(CACHE / "index.json")["files"]; name = {it["fkey"]: it["name"] for it in inc.scan([CONFORMED], inc.SOURCES, settle=0)}; ok = {f"{f}:{k}" for f, n in name.items() if n in staged and f in idx for k in range(len(idx[f]["subs"]))}
-    with np.load(CACHE / "pairs.npz", allow_pickle=False) as z: U, A, B, S, W = z["universe"].astype(str), z["ia"], z["ib"], z["sh"], z["win"]
-    n = np.array([idx[f]["subs"][int(k)]["n"] if f in idx else 0 for f, k in (u.rsplit(":", 1) for u in U)]); same = (S >= .1 * np.maximum(np.minimum(n[A], n[B]), 1)) | (W > 0)
-    who = connected_components(coo_matrix((np.ones(int(same.sum())), (A[same], B[same])), shape=(len(U),) * 2), directed=False)[1]; pub = np.array([u in ok for u in U]); inside = np.zeros(who.max() + 1, bool); inside[who[pub]] = True
+    with np.load(CACHE / "pairs.npz", allow_pickle=False) as z: U, A, B, S = z["universe"].astype(str), z["ia"], z["ib"], z["sh"]
+    n = np.array([idx[f]["subs"][int(k)]["n"] if f in idx else 0 for f, k in (u.rsplit(":", 1) for u in U)]); same = S >= inc.inv.SAME_SHARE * np.maximum(np.minimum(n[A], n[B]), 1); first = {}
+    ids = [(i, first.setdefault(d, i)) for i, u in enumerate(U) if (f := u.rsplit(":", 1)[0]) in idx and (d := inc.inv.donor_id(idx[f]["name"]))]; A1, B1 = (np.r_[x[same], [q[k] for q in ids]].astype(np.int64) for k, x in enumerate((A, B)))
+    who = connected_components(coo_matrix((np.ones(len(A1)), (A1, B1)), shape=(len(U),) * 2), directed=False)[1]; pub = np.array([u in ok for u in U]); inside = np.zeros(who.max() + 1, bool); inside[who[pub]] = True
     if (missing := len(ok) - int(pub.sum())) > 0.2 * len(ok): raise Stop(f"{missing} consented collections are not compared with the others yet")
     jobs = defaultdict(list)
     for a, b in ((A, B), (B, A)):

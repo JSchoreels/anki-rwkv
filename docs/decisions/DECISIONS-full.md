@@ -13,6 +13,18 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-1231-01 - Merge donors strictly, never by study time (You)
+
+Expertium noticed that the private dataset had 11,057 donors and the campaign page 10,436. The page was wrong. Jonathan asked for a much stricter rule.
+
+- **Old rule:** files were one donor if they shared 10% of their review times, or if at least half of the smaller file's 10-minute study periods were also in the other file.
+- **What was wrong:** of 1,340 pairs joined only by study time, 1,320 had answered cards within 5 seconds of each other at least 30 times, so they are two people. One chain held 1,149 files. Of 1,838 pairs joined by shared review times, 190 matched on other cards: some files store whole seconds, which match a busy history by accident.
+- **New rule:** the same donor ID (stable across uploads from the add-on), or at least 95% of the smaller file's reviews in the other file, for the same cards.
+- **Why 95% and not 99% (Agent):** among pairs with the same donor ID, 91% overlap by 95% or more, and 82% by 99% or more, because people delete cards between uploads. 99% would add only 34 donors.
+- **Effect on December 31:** 11,659 donors with reviews on the page, 11,414 of them through the add-on. The page's history was recalculated from the first day. Review totals barely change.
+- **Test donors stay protected (Agent):** a new donor who shares 10% or more with a held-out donor is counted, but gets the role `left_out` in the private dataset, never training.
+- **Undo:** `SAME_SHARE` in `scripts/donor_inventory.py`; then `scripts/update_donations_site.py --rebuild-history`.
+
 ### D-1230-06 - Train MIT Big for 10 epochs, not 5 (You)
 
 Jonathan wants MIT Big (SM249) to get about as many epochs as the previous big model.

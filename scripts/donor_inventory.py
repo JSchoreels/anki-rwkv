@@ -20,9 +20,8 @@ Memory: review ids are kept as sorted unique int64 numpy arrays with a parallel 
 ranges (scripts/donations_incremental.py), so the full run stays under a few GB; the page refresh uses the same code
 with a persistent cache and reads only new files.
 
-Donors (group_donors): files sharing >= 10% of the smaller file's answered review ids (subset, older/newer backup,
-.revlog of the same collection), studied in the same sessions (window rule, see WINDOW_SHARE) or sent in one archive
-are one donor. reviews_unique = the union of each donor's review ids, minus reviews copied into several donors' files
+Donors (group_donors): files sharing >= 95% of the smaller file's answered review ids (subset, older/newer backup,
+.revlog of the same collection), with the same donor ID in their names or sent in one archive are one donor (SAME_SHARE). reviews_unique = the union of each donor's review ids, minus reviews copied into several donors' files
 (cross_donor_copies: shared decks exported with their history). Tests: scripts/check_donor_grouping.py.
 reviews_after_review_dedup additionally removes review-level duplicates (scripts/review_dedup.py, DQ06): near-duplicate
 rows, whole-second copies of ms reviews and inherited history across donors; each file's review rows wait in the
@@ -213,17 +212,14 @@ CODES = (*CATEGORIES, "Deleted cards")  # uint8 category code = index here
 CODE = {c: i for i, c in enumerate(CODES)}
 DELETED = CODE["Deleted cards"]
 UNKNOWN = CODE["Unknown"]
-WINDOW_MS = 600_000  # 10-minute review windows
-DAY_WINDOWS = 86_400_000 // WINDOW_MS
-# window rule (same person, disjoint review ids: two profiles or collections studied in the same sessions): the
-# files share >= WINDOW_SHARE of the smaller file's windows, at least WINDOW_MIN_SHARED windows, and WINDOW_MIN_LIFT
-# times more windows than with one file shifted by 1-3 days. The shift is the baseline of two people who study at
-# the same hours every day (two evening studiers match as well at a 1-day shift as at none); the minimum count stops
-# a file of a few sessions from chaining heavy daily users together.
-WINDOW_SHARE = 0.5
-WINDOW_MIN_SHARED = 30
-WINDOW_MIN_LIFT = 1.5
-WINDOW_SHIFT_DAYS = (-3, -2, -1, 1, 2, 3)
+# Same person (user 12-31, strict on purpose): the same donor ID in the file names (the add-on's, stable across
+# uploads), or at least SAME_SHARE of the smaller file's review ids in the other file, on the same cards. Studying at
+# the same time never counts: with 10,000 donors that rule merged 1,340 pairs, 1,320 of them two people answering
+# at the same moment. The card check drops whole-second ids, which match any busy history by accident.
+SAME_SHARE = 0.95
+CARD_CHECK_SHARE = 0.1  # pairs sharing less are never one person, a duplicate or contained: their cards are not read
+DONOR_UUID = re.compile(r"(?:^|[/:])anki-([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})-",
+                        re.I)  # client uploads: anki-<donor ID>-<UTC time>.colpkg or .revlog (donations-integration)
 KEY_MASK = 0xFFFFFFFF
 _MED = re.compile(r"anking|zanki|step ?[123]|usmle|comlex|mcat|nclex|nursing|medic|pharm|anatom|physio|patho|"
                   r"microbio|biochem|boards|lightyear|pepper|sketchy|pathoma|b&b|bnb|uworld|amboss|immunol|clinical",
@@ -416,16 +412,18 @@ def peak_memory_gb():
         return None
 
 
-def same_sessions(wa, wb):
-    """Window rule on two sorted unique arrays of 10-minute window indices (see WINDOW_SHARE)."""
-    small = min(wa.size, wb.size)
-    if not small:
-        return False
-    both = count_shared(wa, wb)
-    if both < WINDOW_MIN_SHARED or both < WINDOW_SHARE * small:
-        return False
-    shifted = np.mean([count_shared(wa, wb + k * DAY_WINDOWS) for k in WINDOW_SHIFT_DAYS])
-    return both >= WINDOW_MIN_LIFT * max(shifted, 1.0)
+def same_cards(ids_a, cids_a, ids_b, cids_b):
+    """True when most review ids shared by two files (sorted unique ids, their card ids) are reviews of one card."""
+    a, b = np.asarray(ids_a), np.asarray(ids_b)
+    if len(cids_a) != a.size or len(cids_b) != b.size:
+        return True  # cards unknown: keep the shared ids
+    _, i, j = np.intersect1d(a, b, assume_unique=True, return_indices=True)
+    return bool(i.size) and 2 * int((np.asarray(cids_a)[i] == np.asarray(cids_b)[j]).sum()) >= i.size
+
+
+def donor_id(name):
+    m = DONOR_UUID.search(name or "")
+    return m[1].lower() if m else None
 
 
 def cross_donor_copies(groups, idsets, keysets):
@@ -479,20 +477,24 @@ def review_dedup_total(groups, size, load_events, progress=None):
     return total, stats
 
 
-def group_donors(rows, idsets):
+def group_donors(rows, idsets, cids_of=None):
     """Exact duplicates, mostly-contained files and same-donor groups of the collections read by main().
 
+    cids_of(i) gives the card ids of idsets[i] (needed to tell copies from ids equal by accident).
     rows: per-collection dicts with label and file_sha256 (annotated in place: duplicate_of, contained_in,
     donor_group, shared_review_ids); idsets: their sorted unique answered review ids. Returns (n, sizes, groups),
     groups = {root index: [member indices]} (members in file order). Also used by scripts/donations_to_dataset.py."""
     n = len(rows)
     size = [int(a.size) for a in idsets]
-    windows = [np.unique(a // WINDOW_MS) for a in idsets]  # 10-minute windows with at least one review
     # shared review ids of every pair (computed once; used by the duplicate, containment and same-donor rules)
     shared = np.zeros((n, n), dtype=np.int64)
     for i in range(n):
         for j in range(i):
-            shared[i, j] = shared[j, i] = count_shared(idsets[i], idsets[j])
+            sh = count_shared(idsets[i], idsets[j])
+            if cids_of and sh and sh >= CARD_CHECK_SHARE * min(size[i], size[j]) and not same_cards(
+                    idsets[i], cids_of(i), idsets[j], cids_of(j)):
+                sh = 0
+            shared[i, j] = shared[j, i] = sh
     # exact duplicates: same file, or same set of review ids
     for i in range(n):
         rows[i]["duplicate_of"] = None
@@ -515,9 +517,8 @@ def group_donors(rows, idsets):
                 best = (share, rows[j]["label"])
         if best[0] >= 0.5:
             rows[i]["contained_in"] = {"label": best[1], "share": round(best[0], 4)}
-    # same-donor groups: union-find over shared review ids (review ids are millisecond timestamps, so two
-    # collections sharing 100+ of them come from the same person; preset ids are not used: shared decks
-    # and default presets make them collide across people)
+    # same-donor groups: union-find over shared review ids and donor IDs (preset ids are not used: shared decks and
+    # default presets make them collide across people)
     parent = list(range(n))
     pair_notes = []
 
@@ -531,15 +532,13 @@ def group_donors(rows, idsets):
         for j in range(i):
             sh = int(shared[i, j])
             small = min(size[i], size[j])
-            # same person: they share many exact review ids (a subset, an older backup, a .revlog of the same
-            # collection), or (two profiles, disjoint review ids) they review in the same sessions (window rule)
-            same = small > 0 and sh >= 0.1 * small
-            if not same and small > 0 and same_sessions(windows[i], windows[j]):
-                same = True
-                rows[i].setdefault("window_links", []).append(rows[j]["label"])
             pair_notes.append((i, j, sh, small))
-            if same:
+            if small > 0 and sh >= SAME_SHARE * small:
                 parent[find(i)] = find(j)
+    first = {}
+    for i in range(n):
+        if uid := donor_id(rows[i]["label"]):
+            parent[find(i)] = find(first.setdefault(uid, i))
     # files from one archive were sent by one donor
     for i in range(n):
         for j in range(i):

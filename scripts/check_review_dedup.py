@@ -204,8 +204,7 @@ class Inventory(unittest.TestCase):
                 row, ids, cats, keys, rows = inv.read_collection(tmp / f"f{k}.anki21", keys=True, events=True)
                 np.testing.assert_array_equal(rows["id"], ids)
                 events.append(rows)
-            # donors as group_donors would give them for a real donor's two files (the window rule); this file is too
-            # short for it, so the groups are set here
+            # one donor's two files (group_donors joins them by donor ID); these have none, so the groups are set here
             groups = {0: [0, 1], 2: [2]}
             size = [e.size for e in events]
             total, stats = inv.review_dedup_total(groups, size, lambda i: events[i])

@@ -76,8 +76,7 @@ REV_DT = np.dtype([("id", np.int64), ("cid", np.int64), ("ease", np.int8), ("tim
                    ("factor", np.int64)])
 CARD_DT = np.dtype([("id", np.int64), ("nid", np.int64), ("did", np.int64)])
 DECK_DT = np.dtype([("id", np.int64), ("parent", np.int64), ("preset", np.int64)])
-DONOR_UUID = re.compile(r"(?:^|[/:])anki-([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})-",
-                        re.I)  # client uploads: anki-<donor ID>-<UTC time>.colpkg or .revlog (donations-integration)
+DONOR_UUID = inv.DONOR_UUID
 REVLOG_COLUMNS = ["card_id", "day_offset", "rating", "state", "duration", "elapsed_days", "elapsed_seconds",
                   "review_time"]
 
@@ -413,7 +412,13 @@ def main():
                   f"({time.time() - t0:.0f} s, peak {peak_memory_gb()} GB)", file=sys.stderr, flush=True)
 
         # group ----------------------------------------------------------------------------------------------
-        n, size, groups = inv.group_donors(rows, idsets)
+        def cids_of(i):
+            rev = np.load(arrays_dir / f"{i}-rev.npy")
+            ids, first = np.unique(rev["id"], return_index=True)
+            keep = np.isin(ids, idsets[i], assume_unique=True)
+            return rev["cid"][first[keep]]
+
+        n, size, groups = inv.group_donors(rows, idsets, cids_of)
         donors = sorted(groups.values(), key=lambda members: members[0])  # inventory's donor_group order
 
         # dedup ----------------------------------------------------------------------------------------------

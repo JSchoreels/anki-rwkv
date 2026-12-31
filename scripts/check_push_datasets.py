@@ -23,6 +23,7 @@ u, gone, *_ = run([g("a"), g("t")], R, held=H); assert gone == [2] and 2 not in 
 u, gone, wait, _ = run([g("a"), g("t")], R, waiting=["b"], held=H); assert not gone and wait == {2}, (gone, wait)                                                   # a file is still being read: not removed
 u, gone, wait, _ = run([g("a"), g("b2", "z"), g("t")], R, waiting=["b"], held=H); assert set(u) == {1, 3} and not gone, (u, gone)                                   # nor given a second number
 u, gone, *_ = run([g("b"), g("b2", "y"), g("a"), g("t")], R, held=H); assert {tuple(v[0]) for v in u.values()} == {("a",), ("b",), ("b2", "y"), ("t",)} and not gone, u   # a split keeps one number and adds one
+u, *_ = run([g("a"), g("b", "b2"), g("t"), {**g("n"), "near": {"t"}}, {**g("m"), "near": {"a"}}], R, held=H); assert u[100][1] == "left_out" and u[101][1] == "new", u   # another donor who shares reviews with a held-out one: not for training
 assert P.assign([g("a")], R, set(), [])[0][1]["sig"] != P.assign([g("a", "a2")], R, set(), [])[0][1]["sig"]; import numpy as np  # noqa: E402
 a = np.arange(0, 3000, 3); b = np.r_[a[100:130], a[200:210], 1, 2]; b.sort(); assert P.runs(a, b).tolist() == list(range(100, 130))                                    # a run of 30 counts, a run of 10 does not
 assert len(P.runs(a, a[::2])) == 0 and len(P.runs(a, a[:19])) == 0 and len(P.runs(a, np.r_[a[:20], 10**9])) == 20 and len(P.runs(a[:5], a)) == 0                       # scattered matches never count

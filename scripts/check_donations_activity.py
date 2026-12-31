@@ -18,18 +18,22 @@ def events(end, n):
     return [(int(end.timestamp()*1000) - 1, i) for i in range(n)]
 
 
+UUID = "aaaaaaaa-0000-4000-8000-000000000001"
+
+
 class CampaignAudit(unittest.TestCase):
     def test_completed_campaign_groups(self):
-        # A and B have 10% in common. C and D share a session. D and E share only 9%.
+        # A and B are copies (95% in common). C and D carry one donor ID. D and E share only 90%.
         files = {}
         for i, key in enumerate("abcdefg"):
-            sub = dict(label=key, kind="revlog", sha=key, row={}, n=100 if key != "g" else 0)
+            label = f"anki-{UUID}-{key}.revlog" if key in "cd" else key
+            sub = dict(label=label, kind="revlog", sha=key, row={}, n=100 if key != "g" else 0)
             files[key] = dict(source="Fushi" if key == "f" else "campaign", arrival=i, subs=[sub])
         index = dict(version=audit.inc.CACHE_VERSION, files=files)
         with TemporaryDirectory() as temp:
             path = Path(temp)/"pairs.npz"
-            np.savez(path, universe=[f"{k}:0" for k in files], ia=[0, 2, 3], ib=[1, 3, 4],
-                     sh=[10, 0, 9], win=[False, True, False])
+            np.savez(path, universe=[f"{k}:0" for k in files], ia=[0, 3], ib=[1, 4],
+                     sh=[95, 90], cards_checked=True)
             rows = dict(audit.donor_events(index, path))
             self.assertEqual(set(rows), set(range(5)))
             self.assertEqual(rows[0], rows[1])

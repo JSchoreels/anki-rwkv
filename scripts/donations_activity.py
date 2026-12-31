@@ -41,15 +41,17 @@ def donor_events(index, pairs_path):
         keys = data["universe"].tolist()
         if not sizes.keys() <= set(keys):
             raise ValueError("pair cache is updating")
-        a, b, shared, win = (data[key] for key in ("ia", "ib", "sh", "win"))
+        if "cards_checked" not in data.files:
+            raise ValueError("pair cache is updating")
+        a, b, shared = (data[key] for key in ("ia", "ib", "sh"))
     counts = np.array([sizes.get(key, 0) for key in keys], dtype=np.int64)
     pairs = {}
     for start in range(0, len(a), 100_000):
         span = slice(start, start + 100_000)
         small = np.minimum(counts[a[span]], counts[b[span]])
-        keep = (small > 0) & (win[span] | (10 * shared[span] >= small))
+        keep = (small > 0) & (shared[span] >= inc.inv.SAME_SHARE * small)
         for i in np.flatnonzero(keep) + start:
-            pairs[keys[a[i]], keys[b[i]]] = (int(shared[i]), bool(win[i]))
+            pairs[keys[a[i]], keys[b[i]]] = int(shared[i])
     groups = inc.group_cols(cols, pairs)[0]
     return [(cols[i]["arrival"], group) for group, members in enumerate(groups) for i in members]
 

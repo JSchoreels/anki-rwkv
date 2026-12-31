@@ -3,6 +3,10 @@
 One line per decision, newest first. **You** = decided by Jonathan; **Agent** = obvious call taken by the agent
 and logged here for review. Details, evidence and how to undo each one: [DECISIONS-full.md](DECISIONS-full.md).
 
+## 2026-12-31
+
+- **You** - [Merge donors strictly, never by study time (D-1231-01)](DECISIONS-full.md#d-1231-01---merge-donors-strictly-never-by-study-time-you). The campaign page counted about 1,200 people too few. Now: same donor ID, or at least 95% identical reviews.
+
 ## 2026-12-30
 
 - **You** - [Train MIT Big for 10 epochs, not 5 (D-1230-06)](DECISIONS-full.md#d-1230-06---train-mit-big-for-10-epochs-not-5-you). About as many as the original big model; the cooldown comes after them.

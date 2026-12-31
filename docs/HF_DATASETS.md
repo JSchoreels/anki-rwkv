@@ -13,6 +13,7 @@ Donations from outside the campaign (research shares, Fushi) are in neither.
 
 - A donor keeps the same number for good. New donors get the next one.
 - Only donors with new files are rebuilt, with the rules of the frozen December 26 set (tag `2026-12-26`). On December 30, 40 of 40 rebuilt donors were identical to it.
+- Files are one donor when they carry the same donor ID or share at least 95% of their reviews (D-1231-01). A new donor who shares 10% or more with a held-out donor is `left_out`.
 - A donor whose files are withdrawn is removed. If two donors turn out to be one person, the number with the most files stays.
 - `splits.json` holds the roles. The 1,000 held-out donors stay held out, also when they upload again. Donors who arrived after December 26 are `new`.
 - The run stops without pushing if the dataset is not private, if over 2% of donors would disappear, or if over 30% changed.

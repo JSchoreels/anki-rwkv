@@ -97,8 +97,8 @@ def campaign_inputs(cache, cutoff):
         keys = pairs["universe"].tolist()
         if not {c["ckey"] for c in cols}.issubset(keys):
             raise ValueError("Incomplete campaign group links")
-        links = {(keys[i], keys[j]): (int(shared), bool(win))
-                 for i, j, shared, win in zip(pairs["ia"], pairs["ib"], pairs["sh"], pairs["win"], strict=True)}
+        links = {(keys[i], keys[j]): int(shared)
+                 for i, j, shared in zip(pairs["ia"], pairs["ib"], pairs["sh"], strict=True)}
     groups = inc.group_cols(cols, links)[0]
     return cols, [g for g in groups if any(cols[i]["n"] for i in g)]
 
