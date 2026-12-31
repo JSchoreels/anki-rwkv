@@ -20,6 +20,7 @@ Jonathan wants MIT Big (SM249) to get about as many epochs as the previous big m
 - **Reference:** the documented recipe of the original big model is about 10 epochs with a constant rate after the warmup, then 2 with a falling rate. Anki Big adds two of our own epochs to those weights. MIT Big's epochs hold about twice the reviews of ours (786 million against 370 million).
 - **Unchanged:** training stops if MIT Big is not ahead of MIT Small from epoch 3 on. The cooldown is decided after the last epoch.
 - **Worth a later test (Agent):** the original recipe reached a rate of 7e-4 over 20,000 warmup updates. Ours crashed at that rate after a 5-update warmup, and MIT Big now trains at 1.75e-4. If its scores level off, a higher rate with a long warmup is the first thing to try.
+- **Epoch 1 (December 31, 01:03):** 9 h 43 min at 22,449 reviews/s. On the 300 stopping donors, LogLoss is 0.3548 (RWKV-Curve) and 0.3364 (RWKV-Instant). MIT Small had 0.3624 and 0.3405 after its first epoch. The finished Anki Big has 0.3460 and 0.3286.
 - **Undo:** create `gpu/STOP` in the experiment folder to stop after the current epoch.
 
 ### D-1230-05 - Next MIT model milestones: 20k, 50k and 100k users (You)
