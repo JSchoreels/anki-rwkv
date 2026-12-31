@@ -869,24 +869,34 @@ def review_dedup(cache, cols, groups, used, scope=""):
                 got = {"parts": parts, "cuts": npy_bounds(hs[d], sizes[d], edges).tolist()}
                 _atomic_json(meta_path, got)
             cut[d] = got["cuts"]
-        found = []
-        for p in range(parts):
-            h = np.concatenate([npy_read(hs[d], cut[d][p], cut[d][p + 1]) for d in live])
-            donor = np.concatenate([np.full(cut[d][p + 1] - cut[d][p], d, np.int32) for d in live])
-            row = np.concatenate([npy_read(rows[d], cut[d][p], cut[d][p + 1]) for d in live])
-            o = np.argsort(h, kind="stable")
-            found.append(rd.run_pairs(h[o], donor[o], row[o]))
-            del h, donor, row, o
-        candidates = rd.orient_pairs(*found)
-        del hs, rows, found
+
+        def by_hash_range():
+            for p in range(parts):
+                h = np.concatenate([npy_read(hs[d], cut[d][p], cut[d][p + 1]) for d in live])
+                donor = np.concatenate([np.full(cut[d][p + 1] - cut[d][p], d, np.int32) for d in live])
+                row = np.concatenate([npy_read(rows[d], cut[d][p], cut[d][p + 1]).astype(np.int32) for d in live])
+                o = np.argsort(h, kind="stable")
+                h, donor, row = h[o], donor[o], row[o]
+                del o
+                yield rd.orient_pairs(rd.run_pairs(h, donor, row))
+
+        candidates = by_hash_range()
     # strict blocks of donor pairs, keyed by the two donors' contents (reused while neither donor changes)
     spath = cache.root / f"strict-blocks{scope}.json"
     try:
         sc = {tuple(k.split("|")): v for k, v in json.loads(spath.read_text(encoding="utf-8")).items()}
     except Exception:  # noqa: BLE001
         sc = {}
-    drops, cstats = rd.cross_donor(_Lazy(paths, sizes, rd.CROSS_DT), candidates=candidates, strict_cache=sc,
-                                   donor_keys=hpaths)
+    EXTRACT_ROOT.mkdir(parents=True, exist_ok=True)
+    for old in EXTRACT_ROOT.glob("pairs-*"):  # left by a run that was killed
+        if time.time() - old.stat().st_mtime > 6 * 3600:
+            shutil.rmtree(old, ignore_errors=True)
+    scratch = tempfile.mkdtemp(prefix="pairs-", dir=EXTRACT_ROOT)
+    try:
+        drops, cstats = rd.cross_donor(_Lazy(paths, sizes, rd.CROSS_DT), candidates=candidates, strict_cache=sc,
+                                       donor_keys=hpaths, scratch=scratch)
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
     live_keys = set(hpaths)
     _atomic_json(spath, {f"{a}|{b}": v for (a, b), v in sc.items() if a in live_keys and b in live_keys})
     stats.update({f"cross_donor_{k}": v for k, v in cstats.items()})
