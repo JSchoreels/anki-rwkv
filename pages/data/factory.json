@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-31T23:47:24+01:00",
- "updated": "2026-12-31 23:47",
- "material": "86f0ed6b4a0df0f6",
+ "generated_at": "2027-01-01T00:02:35+01:00",
+ "updated": "2027-01-01 00:02",
+ "material": "50b5d6cfa9161780",
  "summary": "running 003264",
  "graph": {
   "version": 1,
@@ -16942,20 +16942,20 @@
   "windows": [
    {
     "label": "Four weeks",
-    "start": "2026-12-04",
-    "end": "2026-12-31",
+    "start": "2026-12-05",
+    "end": "2027-01-01",
     "seconds": {
-     "accuracy": 1541005,
-     "size": 25297,
+     "accuracy": 1526430,
+     "size": 17,
      "speed": 12316,
-     "delivery": 67655,
+     "delivery": 31238,
      "unassigned": 233258
     }
    },
    {
     "label": "This week",
     "start": "2026-12-28",
-    "end": "2026-12-31",
+    "end": "2027-01-01",
     "seconds": {
      "accuracy": 96793,
      "size": 0,
@@ -16978,14 +16978,14 @@
    },
    {
     "label": "This month",
-    "start": "2026-12-01",
-    "end": "2026-12-31",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
     "seconds": {
-     "accuracy": 1733986,
-     "size": 74212,
-     "speed": 12316,
-     "delivery": 67655,
-     "unassigned": 233258
+     "accuracy": 0,
+     "size": 0,
+     "speed": 0,
+     "delivery": 0,
+     "unassigned": 0
     }
    }
   ]
@@ -17282,8 +17282,8 @@
    {
     "start": "30 Dec, 14:58",
     "end": null,
-    "eta": "3 Jan, 17:05",
-    "hours": 31.8,
+    "eta": "3 Jan, 15:24",
+    "hours": 32.1,
     "size": "Big",
     "id": "SM249",
     "state": "training",
@@ -17298,9 +17298,9 @@
     ],
     "live": {
      "label": "Epoch 4",
-     "pct": 30.7,
-     "rev_s": 22476,
-     "eta": "1 Jan, 06:31"
+     "pct": 33.4,
+     "rev_s": 23076,
+     "eta": "1 Jan, 06:20"
     }
    }
   ],
@@ -18110,9 +18110,9 @@
    "track": "data",
    "ticket": "003264-sm249",
    "started": "20:50",
-   "elapsed": "2:57",
+   "elapsed": "3:12",
    "progress": null,
-   "eta": "~08:54"
+   "eta": "~16:30"
   }
  ],
  "charts": [
@@ -18629,8 +18629,8 @@
    "state": "running",
    "started": "20:50",
    "ticket": "003264-sm249",
-   "started_at": "2026-12-30T13:14:09+01:00",
-   "ends_at": "2027-01-03T08:54:09+01:00"
+   "started_at": "2026-12-31T20:50:11+01:00",
+   "ends_at": "2027-01-04T16:30:11+01:00"
   },
   {
    "id": "SM248-MIT-SMALL-IO",
@@ -20952,12 +20952,7 @@
    "kind": "gpu-train",
    "minutes": 900,
    "decides": "The reference for leak-free scores: &minus;0.23% / &minus;0.16% vs the shipped big model on 722 users",
-   "state": "done",
-   "ended": "05:56",
-   "exit": 0,
-   "started": "11:13",
-   "started_at": "2026-10-25T11:13:59+01:00",
-   "ended_at": "2026-10-26T05:56:55+01:00"
+   "state": "planned"
   },
   {
    "id": "SM72",
@@ -20967,12 +20962,7 @@
    "kind": "gpu-score",
    "minutes": 240,
    "decides": "",
-   "state": "done",
-   "ended": "09:56",
-   "exit": 0,
-   "started": "05:56",
-   "started_at": "2026-10-26T05:56:56+01:00",
-   "ended_at": "2026-10-26T09:56:02+01:00"
+   "state": "planned"
   },
   {
    "id": "SM72",
@@ -20982,12 +20972,7 @@
    "kind": "gpu-score",
    "minutes": 13,
    "decides": "The bar for the new model: +0.51% / +0.50% vs the big model (1 leak-free epoch), 722 users",
-   "state": "done",
-   "ended": "10:13",
-   "exit": 0,
-   "started": "10:01",
-   "started_at": "2026-10-26T10:01:05+01:00",
-   "ended_at": "2026-10-26T10:13:27+01:00"
+   "state": "planned"
   },
   {
    "id": "SM72",
@@ -20997,12 +20982,7 @@
    "minutes": 625,
    "decides": "Whether more epochs before the cool-down still help: the released model&rsquo;s cool-down from epoch 15 beat the one from epoch 10 (&minus;0.00022 / &minus;0.00030), and gains per epoch had not stopped",
    "what": "More epochs for the new small model (leak-free) (SM72s): epochs 16&ndash;20 at the same constant LR, each scored on the 464 set",
-   "state": "done",
-   "ended": "18:31",
-   "exit": 0,
-   "started": "08:36",
-   "started_at": "2026-10-28T08:36:57+01:00",
-   "ended_at": "2026-10-28T18:31:44+01:00"
+   "state": "planned"
   },
   {
    "id": "SM72",
@@ -21024,12 +21004,7 @@
    "kind": "gpu-train",
    "minutes": 520,
    "decides": "Whether the leak-free small model stays within +1.0% of the big model (1 leak-free epoch) on both heads; the bar is the released small model (leak inputs) (SM56) at +0.51% / +0.50% on leak-free inputs",
-   "state": "done",
-   "ended": "07:24",
-   "exit": 0,
-   "started": "20:05",
-   "started_at": "2026-10-27T20:05:52+01:00",
-   "ended_at": "2026-10-28T07:24:56+01:00"
+   "state": "planned"
   },
   {
    "id": "SM72",
@@ -21039,12 +21014,7 @@
    "kind": "gpu-score",
    "minutes": 18,
    "decides": "Whether the leak-free small model stays within +1.0% of the big model (1 leak-free epoch) on both heads; the bar is the released small model (leak inputs) (SM56) at +0.51% / +0.50% on leak-free inputs",
-   "state": "done",
-   "ended": "07:38",
-   "exit": 0,
-   "started": "07:25",
-   "started_at": "2026-10-28T07:25:07+01:00",
-   "ended_at": "2026-10-28T07:38:08+01:00"
+   "state": "planned"
   },
   {
    "id": "SM72",
@@ -21086,12 +21056,7 @@
    "minutes": 520,
    "decides": "Whether 20 epochs beat 15 after the cool-down; if so it replaces the release (cool-down from epoch 15)",
    "what": "Cool-down of the new small model (leak-free) (SM72s) from epoch 20, same recipe (paused for the 10-28 break, resumed 01:04 from its snapshot)",
-   "state": "done",
-   "ended": "06:53",
-   "exit": 0,
-   "started": "18:32",
-   "started_at": "2026-10-28T18:32:01+01:00",
-   "ended_at": "2026-10-29T06:53:56+01:00"
+   "state": "done"
   },
   {
    "id": "SM72",
@@ -21101,12 +21066,7 @@
    "minutes": 18,
    "decides": "Cool-down from epoch 20 beats the one from epoch 15: &minus;0.00020 / &minus;0.00023, both significant (722 users)",
    "what": "Score the epoch-20 cool-down on the 732 set, paired against the cool-down from epoch 15",
-   "state": "done",
-   "ended": "07:07",
-   "exit": 0,
-   "started": "06:54",
-   "started_at": "2026-10-29T06:54:21+01:00",
-   "ended_at": "2026-10-29T07:07:19+01:00"
+   "state": "done"
   },
   {
    "what": "Deleted-card leak check: about 1 review in 5 is on a card deleted before the data export, and both models see that in their inputs (Anki never does). Score the big model and the best small model without it, and on the cards that still exist only",
@@ -21221,12 +21181,7 @@
    "what": "More epochs for the very last run (SM63): epochs 21&ndash;25 of the new small model (leak-free) (SM72s) at the same constant LR, each scored on the 464 set",
    "when": "Started Thu 10-29 14:45 (epoch 21 ticket 000757); epochs 21&ndash;23 before the 21:00 break (epoch 23 scored ~20:45), epochs 24&ndash;25 after 02:00; done ~06:00 Fri 10-30",
    "decides": "Whether the late epochs still gain before a second cool-down: epochs 16&ndash;20 gave no steady gain on the 464 set (curve swings &plusmn;0.001), the cool-down from epoch 20 beat the one from epoch 15 by &minus;0.00020 / &minus;0.00023",
-   "state": "done",
-   "ended": "04:57",
-   "exit": 0,
-   "started": "14:45",
-   "started_at": "2026-10-29T14:45:34+01:00",
-   "ended_at": "2026-10-30T04:57:10+01:00"
+   "state": "planned"
   },
   {
    "id": "SM63",
@@ -21236,12 +21191,7 @@
    "minutes": 520,
    "what": "Cool-down of the new small model (leak-free) (SM72s) from epoch 25, same recipe as from epoch 20: one epoch at 32k-review windows with Muon (segments across the nightly break)",
    "decides": "25 epochs beat 20 after the cool-down: +0.36% / +0.28% vs the big model (1 leak-free epoch), vs +0.41% / +0.32% for the release",
-   "state": "done",
-   "ended": "12:55",
-   "exit": 0,
-   "started": "04:57",
-   "started_at": "2026-10-30T04:57:26+01:00",
-   "ended_at": "2026-10-30T12:55:12+01:00"
+   "state": "done"
   },
   {
    "id": "SM63",
@@ -21251,12 +21201,7 @@
    "minutes": 18,
    "what": "Score the epoch-25 cool-down on the 732 set (723 users it fits, then the 3 long users), paired against the released cool-down from epoch 20",
    "decides": "Cool-down from epoch 25 beats the released one from epoch 20: &minus;0.00016 (interval just touching zero) / &minus;0.00010 (significant), 722 users",
-   "state": "done",
-   "ended": "13:08",
-   "exit": 0,
-   "started": "12:55",
-   "started_at": "2026-10-30T12:55:39+01:00",
-   "ended_at": "2026-10-30T13:08:40+01:00"
+   "state": "done"
   },
   {
    "id": "SM65",
@@ -21267,12 +21212,7 @@
    "what": "Better teacher (SM65): the big model (1 leak-free epoch) trained one more leak-free epoch on the 3,969 final-tier training users it has never seen (ids below 5000, 285.9M reviews; disjoint from the 732 / 464 sets and the final test), same recipe as its leak-free epoch, then scored on the 732 set",
    "when": "Done Fri 10-30 20:27 (training 13:10&ndash;20:10, 732-set scoring 20:10&ndash;20:27): grey, between the go and stop bars; parked by the user (checkpoint kept)",
    "decides": "Whether a better teacher exists at all: go on (teacher targets for the 8,000 users, ~4 h, then the same cool-down of the small model with only the targets swapped, ~8.5 h, paired against the existing one) if it beats the big model (1 leak-free epoch) by &ge; 0.20 points curve or &ge; 0.15 instant on 722 users; stop if both heads gain under 0.10. An average of the shipped and leak-free big models was checked on CPU first: only 0.03&ndash;0.09 points, dropped. Expected student gain about 0.03&ndash;0.13 points per head",
-   "state": "done",
-   "ended": "20:27",
-   "exit": 0,
-   "started": "13:09",
-   "started_at": "2026-10-30T13:09:52+01:00",
-   "ended_at": "2026-10-30T20:27:14+01:00"
+   "state": "planned"
   },
   {
    "id": "SM67",
@@ -21283,12 +21223,7 @@
    "what": "Data augmentation (SM67): the leak-free small model&rsquo;s (SM72s) 1-epoch cool-down from epoch 25 again, with 959 large training users each split into two pseudo-users by a random half of their notes (32% of reviews in halves; every card keeps its full history, labels and teacher targets; only the cross-card context changes). Same reviews and labels as the control, 2.5% more updates; control = the existing cool-down from epoch 25; scored on the 732 set",
    "when": "Done Sat 10-31 09:24 (cool-down 01:04&ndash;09:10, scoring to 09:24): stop, no gain",
    "decides": "Go if curve &ge; 0.20 points or instant &ge; 0.15 better on 722 users (CI clear of zero), other head no worse than +0.03%; stop if both under 0.10; in between, report. The design expects a small gain (0 to 0.05 points)",
-   "state": "done",
-   "ended": "09:24",
-   "exit": 0,
-   "started": "01:04",
-   "started_at": "2026-10-31T01:04:21+01:00",
-   "ended_at": "2026-10-31T09:24:00+01:00"
+   "state": "planned"
   },
   {
    "id": "SM77",
@@ -21299,12 +21234,7 @@
    "what": "Tiny architecture additions (SM77): GPU check re-run with the corrected bars (the 01:03 failures were bf16 summation order in the gradients and 8-bit state rounding, not bugs; checked on CPU)",
    "when": "Ran Sat 10-31 09:10 between the next experiment&rsquo;s (SM67) tickets: ALL OK",
    "decides": "Whether the tiny architecture additions (SM77) launcher can be relaunched after the data augmentation run (SM67)",
-   "state": "done",
-   "ended": "09:10",
-   "exit": 0,
-   "started": "09:10",
-   "started_at": "2026-10-31T09:10:34+01:00",
-   "ended_at": "2026-10-31T09:10:53+01:00"
+   "state": "planned"
   },
   {
    "id": "SM77",
@@ -21315,12 +21245,7 @@
    "what": "Tiny architecture additions (SM77): separate removal / insertion keys plus r/k biases in all 13 layers, and a learned starting state for the card and note streams (+6,720 parameters, +26.9 KB export, no extra stored state). Warm start from the leak-free small model&rsquo;s (SM72s) epoch 20 with the new parameters at zero (outputs bit-identical at the start, checked on CPU), one constant-LR epoch plus cool-down, against the leak-free small model&rsquo;s (SM72s) own epoch 21 as the free reference; scored on the 732 set",
    "when": "Done Sat 10-31 16:06 (arm epoch 09:25&ndash;11:25, cool-downs 11:27&ndash;15:26, 732-set scoring 15:28&ndash;16:06): stop, slightly worse than without the additions",
    "decides": "Go if curve &ge; 0.20 points or instant &ge; 0.15 better on 722 users (CI clear of zero), other head no worse than +0.03%; stop if both under 0.10; in between, report. From the literature review (SM60)",
-   "state": "done",
-   "ended": "16:06",
-   "exit": 0,
-   "started": "01:01",
-   "started_at": "2026-10-31T01:01:08+01:00",
-   "ended_at": "2026-10-31T16:06:14+01:00"
+   "state": "planned"
   },
   {
    "id": "SM80",
@@ -21331,12 +21256,7 @@
    "what": "Data-order re-seed (SM80): epoch 21 of the leak-free small model (SM72s) trained again from its epoch 20 with a new data seed (every epoch so far used the same seed, so the same window sampling), everything else identical (checked on CPU: same users, order, reviews, labels and teacher targets); then the same quarter-epoch Muon cool-down as the reference already scored in the tiny architecture additions run (SM77); scored on the 732 set",
    "when": "Smoke OK Sat 10-31 16:20; epoch 21 done 18:26 (125.7 min, 77,163 reviews/s); cool-down 18:26&ndash;19:57, 01:00&ndash;01:16 (killed by a stop), 01:50&ndash;02:21 from the 1,481-user snapshot; scored and ruled 03:04 Sun: <strong>stop</strong> (see results)",
    "decides": "Go if curve &ge; 0.20 points or instant &ge; 0.15 better on 722 users (CI clear of zero), other head no worse than +0.03%; stop if both under 0.10; in between, report. A go means re-seeding every epoch in the final run (free)",
-   "state": "done",
-   "ended": "03:03",
-   "exit": 0,
-   "started": "16:20",
-   "started_at": "2026-10-31T16:20:03+01:00",
-   "ended_at": "2026-11-01T03:03:57+01:00"
+   "state": "planned"
   },
   {
    "id": "SM81",
@@ -21347,12 +21267,7 @@
    "what": "Scheduling-time vs review-time accuracy (SM81): how much of the small model&rsquo;s accuracy a scheduler can use. Three points on the same reviews: at scheduling time (the curve made at the card&rsquo;s previous answer), at the start of the review day (instant head from the state before that day, new scorer pass), at review time (instant head). For the released small model and the big model (1 leak-free epoch), and FSRS-7 (per-user fit and default parameters) and FSRS7-Instant on the benchmark&rsquo;s test reviews of the 732 set",
    "when": "FSRS-7 side on CPU 01:00&ndash;01:55 (killed by a stop at 01:16, finished from 01:46); small and big model start-of-day scoring 01:18&ndash;03:06; table 03:06 Sun (see results)",
    "decides": "Whether the small model&rsquo;s lead over FSRS-7 holds at scheduling time, and what share of the review-time gain is known at the start of the day (usable for daily rescheduling)",
-   "state": "done",
-   "ended": "03:05",
-   "exit": 0,
-   "started": "01:18",
-   "started_at": "2026-11-01T01:18:19+01:00",
-   "ended_at": "2026-11-01T03:05:56+01:00"
+   "state": "planned"
   },
   {
    "id": "SM82",
@@ -21363,12 +21278,7 @@
    "what": "Response-time prediction (SM82), answer-time head: an answer-time head (per grade, 16 log-time bins from 0.5 s to the 60 s cap, cap = censored; +8,256 parameters, export +8.7 KB) added during the usual quarter-epoch Muon cool-down from the leak-free small model&rsquo;s (SM72s) epoch 21, against the same-recipe reference already scored in the tiny architecture additions run (SM77). Trained and scored only on reviews on a later day than the card&rsquo;s previous one (70% of reviews): the interval input of same-day reviews contains the answer time itself (stage 0 audit)",
    "when": "Stage 0 audit and CPU proof done 03:41 Sun; smoke OK 03:42; cool-down 03:42&ndash;05:42 (20,147 reviews/s); scoring and rule 06:08 Sun: <strong>fail on grade, pass on time</strong> (see results)",
    "decides": "Go if grade curve and instant stay within +0.03 points of the reference on 722 users and the time head beats both baselines (card&rsquo;s last time: 2.445 nats, 0.721 |ln error|; user&rsquo;s running median per grade: 2.364 / 0.642). A go opens stage 2: answer-time curves and answer-time-aware workload in the simulator",
-   "state": "done",
-   "ended": "06:08",
-   "exit": 0,
-   "started": "03:41",
-   "started_at": "2026-11-01T03:41:39+01:00",
-   "ended_at": "2026-11-01T06:08:25+01:00"
+   "state": "planned"
   },
   {
    "id": "SM82b",
@@ -21379,12 +21289,7 @@
    "what": "Frozen-model answer-time head (SM82b): the answer-time head of response-time prediction (SM82) trained alone on a frozen copy of the released small model, so its grade predictions cannot change (only the head trains: 1,991 users, first 400k reviews each, 10k AdamW steps); then time scoring on the 732 set against the same baselines and a bitwise grade check against the released model",
    "when": "Smoke OK 06:28 Sun; head training 06:29&ndash;07:10 (40.9 min); grade check and time scoring, rule 07:23 Sun: <strong>fail on time, grade unchanged</strong> (see results)",
    "decides": "Pass if the grade predictions are bitwise those of the released model and the head beats both time baselines (card&rsquo;s last time 2.447 nats, user&rsquo;s running median per grade 2.366); also shows how much time accuracy freezing costs vs the jointly trained head of response-time prediction (SM82) (1.930). A pass gives a deployable answer-time head for stage 2 (answer-time curves and workload in the simulator)",
-   "state": "done",
-   "ended": "12:07",
-   "exit": 0,
-   "started": "06:28",
-   "started_at": "2026-11-01T06:28:23+01:00",
-   "ended_at": "2026-11-01T12:07:18+01:00"
+   "state": "planned"
   },
   {
    "id": "SM82c",
@@ -21395,12 +21300,7 @@
    "what": "Answer-time head on richer frozen features (SM82c): the released small model stays frozen (grade unchanged), the answer-time head becomes a small network reading earlier internal states of the model plus simple causal time features the model was never asked to keep (the card&rsquo;s previous answer times, the user&rsquo;s running median per grade, the interval); with an ablation on the time features alone",
    "when": "CPU proof PASS 07:41 Sun; smoke OK 07:42; head training 07:42&ndash;08:27 (45.0 min); grade check and time scoring, rule 08:41 Sun: <strong>pass</strong> (see results)",
    "decides": "Pass if grade is bitwise unchanged and the head beats both time baselines (2.447 / 2.366) with CIs clear of zero; shows how close a frozen model gets to the jointly trained head of response-time prediction (SM82) (1.930) and what the model&rsquo;s states add over the time features alone",
-   "state": "done",
-   "ended": "08:50",
-   "exit": 0,
-   "started": "07:41",
-   "started_at": "2026-11-01T07:41:19+01:00",
-   "ended_at": "2026-11-04T08:50:03+01:00"
+   "state": "planned"
   },
   {
    "id": "SM82",
@@ -21411,12 +21311,7 @@
    "what": "Response-time prediction (SM82), answer-time curves: answer-time curves (recall, expected answer time and the chance of a fast Good as a function of the interval, from the frozen released model with the answer-time head on richer frozen features (SM82c)), patterns behind fast Goods, and answer-time-aware workload in the simulator instead of fixed per-grade costs",
    "when": "Curve queries 08:56&ndash;09:17 Sun (150 users), CPU analysis 09:40: done (see results)",
    "decides": "Whether predicted answer times change the least-total-review-time choice (objective: least total review time for a given recall) and what a scheduler could do with them",
-   "state": "done",
-   "ended": "09:16",
-   "exit": 0,
-   "started": "08:56",
-   "started_at": "2026-11-01T08:56:06+01:00",
-   "ended_at": "2026-11-01T09:16:56+01:00"
+   "state": "done"
   },
   {
    "id": "ST01a",
@@ -21427,12 +21322,7 @@
    "what": "Curve consistency on real rapid Good pairs (ST01a): how much the curve&rsquo;s far tail (7, 30, 90, 365 days) jumps between two close Goods, released small model vs the big model (1 leak-free epoch), and which curve was closer where real later reviews exist",
    "when": "Stage 1 from 10:33 Sun; a penalty cool-down (stage 2) only if the tail is jumpy",
    "decides": "Whether the curve&rsquo;s long-term tail needs a consistency penalty (a cool-down judged against the reference: curve and instant within +0.03 points)",
-   "state": "done",
-   "ended": "12:53",
-   "exit": 0,
-   "started": "10:33",
-   "started_at": "2026-11-01T10:33:17+01:00",
-   "ended_at": "2026-11-01T12:53:41+01:00"
+   "state": "planned"
   },
   {
    "id": "SM31",
@@ -21443,12 +21333,7 @@
    "what": "Duration-leak scoring (SM31): the released small model and the big model (1 leak-free epoch) scored with intervals as Anki knows them when it shows the card (without the review&rsquo;s own answer time)",
    "when": "Done 07:09 Mon",
    "decides": "Honest deployment numbers for both models and the small-vs-big gap without the leak",
-   "state": "done",
-   "ended": "05:53",
-   "exit": 0,
-   "started": "03:31",
-   "started_at": "2026-11-02T03:31:35+01:00",
-   "ended_at": "2026-11-02T05:53:48+01:00"
+   "state": "done"
   },
   {
    "id": "SM29",
@@ -21459,12 +21344,7 @@
    "what": "Robustness to other apps (SM29): the released small model and the big model scored with pass/fail-only ratings, without answer times, and both (grade heads only)",
    "when": "Done 07:09 Mon",
    "decides": "How gently the models degrade for apps or users without full ratings or answer times",
-   "state": "done",
-   "ended": "07:09",
-   "exit": 0,
-   "started": "05:53",
-   "started_at": "2026-11-02T05:53:48+01:00",
-   "ended_at": "2026-11-02T07:09:51+01:00"
+   "state": "done"
   },
   {
    "id": "SM33",
@@ -21475,12 +21355,7 @@
    "what": "Grade-order sanity (SM33): how often the released model&rsquo;s button intervals break Again &le; Hard &le; Good &le; Easy and whether the fork hides it; then, if needed, a soft penalty on breaks in a cool-down against the reference",
    "when": "Done 02:33 Mon: verdict cost (curve +0.14 points for nearly ordered buttons)",
    "decides": "Whether to enforce the order in training (user&rsquo;s wish); outside research saw +0.002 curve for a hard constraint",
-   "state": "done",
-   "ended": "02:33",
-   "exit": 0,
-   "started": "01:00",
-   "started_at": "2026-11-02T01:00:13+01:00",
-   "ended_at": "2026-11-02T02:33:24+01:00"
+   "state": "done"
   },
   {
    "id": "SM87",
@@ -21491,12 +21366,7 @@
    "what": "Frozen-model grade side head (SM87): the released model frozen, a small head adding a correction to its instant prediction from its internal states plus simple explicit features (the card&rsquo;s last grades and times, the user&rsquo;s recent pass rate)",
    "when": "Building since 10:45 Sun; ~1 GPU h, before 16:00",
    "decides": "Go if instant improves by &ge; 0.15 points (CI clear of zero), stop if &lt; 0.05; the curve is unchanged by construction",
-   "state": "done",
-   "ended": "12:07",
-   "exit": 0,
-   "started": "11:03",
-   "started_at": "2026-11-01T11:03:40+01:00",
-   "ended_at": "2026-11-01T12:07:18+01:00"
+   "state": "planned"
   },
   {
    "id": "SM83",
@@ -21520,12 +21390,7 @@
    "what": "Codebook state compression sweep (SM90): GPU check, a 40-user screen of codebook budgets one stream at a time (cards 5,902 &rarr; 1,470 bits with notes int8; notes 3,964 &rarr; 1,524 bits with cards int4), then the smallest near-free rung of each on the 732 set",
    "when": "Done 08:35 Mon: no practical budget",
    "decides": "The smallest codebook budget within +0.02 points of the fork&rsquo;s int4 + int8 state, with its codebook size and speed",
-   "state": "done",
-   "ended": "08:35",
-   "exit": 0,
-   "started": "01:22",
-   "started_at": "2026-11-02T01:22:05+01:00",
-   "ended_at": "2026-11-02T08:35:17+01:00"
+   "state": "done"
   },
   {
    "id": "SM96",
