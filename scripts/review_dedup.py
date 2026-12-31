@@ -285,21 +285,18 @@ def cross_donor(donor_events, min_block=MIN_BLOCK, owner_window_ms=OWNER_WINDOW_
         shared[int(d)][pra[pa == d]] = True
     for d in np.unique(pb):
         shared[int(d)][prb[pb == d]] = True
-    own_ids = {d: np.sort(donor_events[d]["id"][~shared[d]]) for d in live if shared[d].any()}
-
-    def density(d, rows):
-        ids = donor_events[d]["id"][rows]
-        own = own_ids[d]
-        return np.searchsorted(own, ids + owner_window_ms, side="right") - np.searchsorted(own, ids - owner_window_ms)
-
     da = np.empty(pa.size, np.int64)
     db = np.empty(pa.size, np.int64)
-    for d in np.unique(pa):
-        m = pa == d
-        da[m] = density(int(d), pra[m])
-    for d in np.unique(pb):
-        m = pb == d
-        db[m] = density(int(d), prb[m])
+    # one donor's own ids at a time: keeping them for every donor took 9 GB at 1.1 billion reviews
+    for d in np.union1d(pa, pb):
+        ids = donor_events[int(d)]["id"]
+        own = np.sort(ids[~shared[int(d)]])
+        for side, rows, out in ((pa, pra, da), (pb, prb, db)):
+            m = side == d
+            x = ids[rows[m]]
+            out[m] = (np.searchsorted(own, x + owner_window_ms, side="right")
+                      - np.searchsorted(own, x - owner_window_ms))
+    ids = own = None
     size_a = np.array(sizes, np.int64)[pa]
     size_b = np.array(sizes, np.int64)[pb]
     a_wins = (da > db) | ((da == db) & ((size_a > size_b) | ((size_a == size_b) & (pa < pb))))
