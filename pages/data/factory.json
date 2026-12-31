@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-31T18:49:59+01:00",
- "updated": "2026-12-31 18:49",
- "material": "fc1dc5a10fe8a5e0",
- "summary": "running 003261",
+ "generated_at": "2026-12-31T19:15:15+01:00",
+ "updated": "2026-12-31 19:15",
+ "material": "b1d4337f60586b9e",
+ "summary": "idle, finished 003261",
  "graph": {
   "version": 1,
   "paused": true,
@@ -7548,8 +7548,7 @@
   "alerts": [
    "failed:W01-ELIGIBLE",
    "failed:W01-OBSERVED",
-   "missing-plan",
-   "unlinked-gpu"
+   "missing-plan"
   ],
   "reviews": [],
   "milestones": [
@@ -16949,7 +16948,7 @@
      "size": 25297,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 198206
+     "unassigned": 227602
     }
    },
    {
@@ -16961,7 +16960,7 @@
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 198206
+     "unassigned": 227602
     }
    },
    {
@@ -16985,7 +16984,7 @@
      "size": 74212,
      "speed": 12316,
      "delivery": 67655,
-     "unassigned": 198206
+     "unassigned": 227602
     }
    }
   ]
@@ -17282,8 +17281,8 @@
    {
     "start": "30 Dec, 14:58",
     "end": null,
-    "eta": "3 Jan, 17:53",
-    "hours": 27.0,
+    "eta": "3 Jan, 17:35",
+    "hours": 27.4,
     "size": "Big",
     "id": "SM249",
     "state": "training",
@@ -17298,8 +17297,8 @@
     ],
     "live": {
      "label": "Epoch 3",
-     "pct": 80.8,
-     "rev_s": 22204,
+     "pct": 85.1,
+     "rev_s": 22296,
      "eta": "31 Dec, 20:43"
     }
    }
@@ -18094,23 +18093,7 @@
    }
   ]
  },
- "now": [
-  {
-   "what": "Train MIT Big from zero on donations only: 10 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
-   "id": "SM249-MIT-BIG, ticket 003261",
-   "kind": "gpu-train",
-   "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
-   "why": "",
-   "job": "MIT Big on donations: pass 3 (SM249)",
-   "linked": true,
-   "track": "data",
-   "ticket": "003261-sm249",
-   "started": "11:04",
-   "elapsed": "7:45",
-   "progress": null,
-   "eta": "~08:54"
-  }
- ],
+ "now": [],
  "charts": [
   {
    "title": "Small model, leak-free (SM72s): LogLoss per epoch, 458-user set (lower is better)",
@@ -18281,6 +18264,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003261-sm249",
+   "id": "SM249-MIT-BIG",
+   "what": "MIT Big on donations: pass 3 (SM249)",
+   "outcome": "",
+   "ended": "19:14",
+   "date": "12-31",
+   "exit": 3221226505,
+   "ran": "8:09:56"
+  },
+  {
    "ticket": "003260-sm249",
    "id": "SM249-MIT-BIG",
    "what": "MIT Big: scoring on stop users (SM249)",
@@ -18329,16 +18322,6 @@
    "date": "12-31",
    "exit": 0,
    "ran": "7:36:15"
-  },
-  {
-   "ticket": "003255-sm249",
-   "id": "SM249-MIT-BIG",
-   "what": "MIT Big on donations: pass 1 (SM249)",
-   "outcome": "",
-   "ended": "17:21",
-   "date": "12-30",
-   "exit": 3221226505,
-   "ran": "0:03:25"
   }
  ],
  "plan": [
@@ -18622,11 +18605,9 @@
    "what": "Train MIT Big from zero on donations only: 10 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
    "when": "Restarted from zero on December 30 at 14:58 Brussels, at a quarter of the first learning rate, which crashed twice at the same place · 10 epochs of about 9 hours, until the afternoon of January 3",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
-   "state": "running",
-   "started": "11:04",
-   "ticket": "003261-sm249",
-   "started_at": "2026-12-30T13:14:09+01:00",
-   "ends_at": "2027-01-03T08:54:09+01:00"
+   "state": "partial",
+   "ended": "19:14",
+   "ended_at": "2026-12-31T19:14:52+01:00"
   },
   {
    "id": "SM248-MIT-SMALL-IO",
