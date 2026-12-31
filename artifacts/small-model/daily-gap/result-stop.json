@@ -1,0 +1,213 @@
+{
+ "users": 300,
+ "reviews": 6883108,
+ "days": 36109,
+ "min_reviews": 50,
+ "models": {
+  "always the user's average so far": {
+   "gap": 5.9629,
+   "luck": 2.3807,
+   "real": 8.1308,
+   "over5": 42.02,
+   "bias": 0.0099,
+   "logloss": 0.4079,
+   "rmse_bins": 9.6032
+  },
+  "mit-tiny-e2 curve": {
+   "gap": 3.8581,
+   "luck": 2.285,
+   "real": 4.5196,
+   "over5": 26.3231,
+   "bias": -0.7806,
+   "logloss": 0.3531,
+   "rmse_bins": 4.1515
+  },
+  "mit-tiny-e2 instant": {
+   "gap": 2.5492,
+   "luck": 2.178,
+   "real": 1.7921,
+   "over5": 13.1629,
+   "bias": 0.1852,
+   "logloss": 0.3372,
+   "rmse_bins": 2.9641
+  },
+  "mit-small-e2 curve": {
+   "gap": 3.7753,
+   "luck": 2.2577,
+   "real": 4.4517,
+   "over5": 25.2901,
+   "bias": -0.3602,
+   "logloss": 0.3518,
+   "rmse_bins": 4.0181
+  },
+  "mit-small-e2 instant": {
+   "gap": 2.5111,
+   "luck": 2.1717,
+   "real": 1.7074,
+   "over5": 12.5093,
+   "bias": 0.3033,
+   "logloss": 0.3359,
+   "rmse_bins": 2.8841
+  },
+  "mit-big-e1 curve": {
+   "gap": 4.1655,
+   "luck": 2.3747,
+   "real": 4.753,
+   "over5": 30.0645,
+   "bias": -1.5204,
+   "logloss": 0.3548,
+   "rmse_bins": 4.7371
+  },
+  "mit-big-e1 instant": {
+   "gap": 2.3924,
+   "luck": 2.1635,
+   "real": 1.6284,
+   "over5": 11.1828,
+   "bias": -0.2616,
+   "logloss": 0.3364,
+   "rmse_bins": 2.9511
+  },
+  "mit-big-e2 curve": {
+   "gap": 3.6557,
+   "luck": 2.2297,
+   "real": 4.291,
+   "over5": 24.1685,
+   "bias": 0.0277,
+   "logloss": 0.3495,
+   "rmse_bins": 3.8181
+  },
+  "mit-big-e2 instant": {
+   "gap": 2.3919,
+   "luck": 2.1066,
+   "real": 1.5459,
+   "over5": 11.5844,
+   "bias": 0.8055,
+   "logloss": 0.3333,
+   "rmse_bins": 2.667
+  },
+  "mit-small-e6-cool curve": {
+   "gap": 3.5458,
+   "luck": 2.2298,
+   "real": 4.1835,
+   "over5": 22.8835,
+   "bias": -0.2156,
+   "logloss": 0.3461,
+   "rmse_bins": 3.3654
+  },
+  "mit-small-e6-cool instant": {
+   "gap": 2.1384,
+   "luck": 2.1494,
+   "real": 0.0,
+   "over5": 8.6405,
+   "bias": -0.0503,
+   "logloss": 0.3297,
+   "rmse_bins": 2.0718
+  },
+  "mit-small-e6-cool instant-only": {
+   "gap": 2.1378,
+   "luck": 2.1399,
+   "real": 0.1223,
+   "over5": 8.7541,
+   "bias": -0.0076,
+   "logloss": 0.3285,
+   "rmse_bins": 2.0088
+  },
+  "anki-big curve": {
+   "gap": 3.5764,
+   "luck": 2.2355,
+   "real": 4.2188,
+   "over5": 23.4401,
+   "bias": -0.463,
+   "logloss": 0.346,
+   "rmse_bins": 3.3785
+  },
+  "anki-big instant": {
+   "gap": 2.1533,
+   "luck": 2.1457,
+   "real": 0.2529,
+   "over5": 8.8011,
+   "bias": -0.1814,
+   "logloss": 0.3286,
+   "rmse_bins": 2.0638
+  },
+  "anki-big instant-only": {
+   "gap": 2.1447,
+   "luck": 2.144,
+   "real": 0.0941,
+   "over5": 8.6959,
+   "bias": -0.1544,
+   "logloss": 0.3284,
+   "rmse_bins": 2.0487
+  }
+ },
+ "changes": {
+  "mit-big-e2 vs mit-small-e2, curve": {
+   "logloss": [
+    -0.65,
+    -0.83,
+    -0.5
+   ],
+   "gap": [
+    -3.17,
+    -4.4,
+    -1.98
+   ],
+   "rmse_bins": [
+    -4.98,
+    -7.43,
+    -2.61
+   ]
+  },
+  "mit-big-e2 vs mit-small-e2, instant": {
+   "logloss": [
+    -0.77,
+    -0.89,
+    -0.7
+   ],
+   "gap": [
+    -4.75,
+    -6.69,
+    -2.9
+   ],
+   "rmse_bins": [
+    -7.53,
+    -10.08,
+    -4.97
+   ]
+  },
+  "mit-big-e2 vs anki-big, curve": {
+   "logloss": [
+    1.01,
+    0.83,
+    1.22
+   ],
+   "gap": [
+    2.22,
+    0.53,
+    4.06
+   ],
+   "rmse_bins": [
+    13.01,
+    9.11,
+    16.99
+   ]
+  },
+  "mit-big-e2 vs anki-big, instant": {
+   "logloss": [
+    1.43,
+    1.3,
+    1.54
+   ],
+   "gap": [
+    11.08,
+    9.32,
+    12.92
+   ],
+   "rmse_bins": [
+    29.23,
+    26.0,
+    32.6
+   ]
+  }
+ }
+}
