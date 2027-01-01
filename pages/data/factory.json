@@ -1,7 +1,7 @@
 {
- "generated_at": "2027-01-01T16:30:47+01:00",
- "updated": "2027-01-01 16:30",
- "material": "1561161e41fa2a52",
+ "generated_at": "2027-01-01T16:35:54+01:00",
+ "updated": "2027-01-01 16:35",
+ "material": "f748fda442a047e6",
  "summary": "running 003268",
  "graph": {
   "version": 1,
@@ -17282,13 +17282,13 @@
    {
     "start": "30 Dec, 14:58",
     "end": null,
-    "eta": "3 Jan, 15:25",
+    "eta": "7 Jan, 11:41",
     "hours": 48.5,
     "size": "Big",
     "id": "SM249",
     "state": "training",
     "epochs": 5,
-    "planned": 10,
+    "planned": 20,
     "note": "",
     "cooldown": 0,
     "cooldown_from": null,
@@ -17298,9 +17298,9 @@
     ],
     "live": {
      "label": "Epoch 6",
-     "pct": 5.3,
-     "rev_s": 23118,
-     "eta": "2 Jan, 01:27"
+     "pct": 6.2,
+     "rev_s": 23561,
+     "eta": "2 Jan, 01:17"
     }
    }
   ],
@@ -18108,7 +18108,7 @@
  },
  "now": [
   {
-   "what": "Train MIT Big from zero on donations only: 10 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
+   "what": "Train MIT Big from zero on donations only: up to 20 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
    "id": "SM249-MIT-BIG, ticket 003268",
    "kind": "gpu-train",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
@@ -18118,9 +18118,9 @@
    "track": "data",
    "ticket": "003268-sm249",
    "started": "15:59",
-   "elapsed": "0:30",
+   "elapsed": "0:36",
    "progress": null,
-   "eta": "~11:39"
+   "eta": "~15:39"
   }
  ],
  "charts": [
@@ -18629,16 +18629,16 @@
    "id": "SM249-MIT-BIG",
    "track": "data",
    "kind": "gpu-train",
-   "minutes": 5500,
+   "minutes": 11500,
    "since": "12-30T12:00",
-   "what": "Train MIT Big from zero on donations only: 10 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
-   "when": "Restarted from zero on December 30 at 14:58 Brussels, at a quarter of the first learning rate, which crashed twice at the same place · 10 epochs of about 9 hours, until the afternoon of January 3",
+   "what": "Train MIT Big from zero on donations only: up to 20 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
+   "when": "Restarted from zero on December 30 at 14:58 Brussels, at a quarter of the first learning rate, which crashed twice at the same place · epochs of about 9.6 hours; epoch 10 on the afternoon of January 3, epoch 20 on the evening of January 7 at the latest. Ends earlier after four epochs without a new best",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
    "state": "running",
    "started": "15:59",
    "ticket": "003268-sm249",
    "started_at": "2027-01-01T15:59:48+01:00",
-   "ends_at": "2027-01-05T11:39:48+01:00"
+   "ends_at": "2027-01-09T15:39:48+01:00"
   },
   {
    "id": "SM248-MIT-SMALL-IO",
@@ -23769,11 +23769,11 @@
    "date": "01-01",
    "ended_at": "2027-01-01T15:59:24+01:00",
    "gpu_minutes": 25,
-   "name": "MIT Big after 5 of 10 epochs, next to Anki Big (SM249)",
+   "name": "MIT Big after 5 of up to 20 epochs, next to Anki Big (SM249)",
    "eval": "300 stopping donors, never trained on; 6.9 million reviews. Today's finished Anki Big, for comparison only",
    "takeaway": "Epoch 5 slipped back a little from epoch 4. MIT Big stays ahead of MIT Small and MIT Tiny at the same stage, and is 1.0% behind the finished Anki Big.",
    "detail": {
-    "verdict": "MIT Big passes the check again (ahead of MIT Small at the same epoch) and continues to epoch 10. Its cooldown is decided after that.",
+    "verdict": "MIT Big passes the check again (ahead of MIT Small at the same epoch) and continues. Its cooldown is decided after that.",
     "notes": [
      "LogLoss after epoch 5, RWKV-Curve / RWKV-Instant: MIT Big 0.3494 / 0.3320, MIT Small 0.3530 / 0.3338, MIT Tiny 0.3538 / 0.3357.",
      "Against MIT Small after epoch 5: 1.02% better on RWKV-Curve [0.80, 1.15] and 0.54% better on RWKV-Instant [0.44, 0.63].",
