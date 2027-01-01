@@ -1,8 +1,9 @@
 """SM249 (design.md): MIT Big from zero on the donations. Detached, resumable (rerun = continue). Stop between tickets: gpu/STOP.  big.py dry | run
-Amended 2026-12-30: short learning-rate tests before epoch 1; a crashed epoch resumes from its snapshot at most twice."""
+Amended 2026-12-30: short learning-rate tests before epoch 1; a crashed epoch resumes from its snapshot at most twice.
+Amended 2027-01-01: up to 20 epochs; from epoch 10 on, ends after 4 epochs in a row without a new best (MIT Small's and MIT Tiny's rule)."""
 import json, os, random, shutil, subprocess, sys, time
 from pathlib import Path
-S = Path(__file__).resolve().parent; G = S / "gpu"; M = S.parent / "sm247"; F = S.parent / "sm248/gpu/family.log"; EPOCHS = 10; MAX_MIB = 13_200
+S = Path(__file__).resolve().parent; G = S / "gpu"; M = S.parent / "sm247"; F = S.parent / "sm248/gpu/family.log"; EPOCHS, FULL, PATIENCE = 20, 10, 4; MAX_MIB = 13_200
 sys.path.insert(0, str(M)); import history
 OLD = Path("C:/Users/jonat/workspace/wt/sm99/artifacts/small-model/sm99-big-inst-e1/decay.json"); CARRY = {"lanes": "strided", "table_gpu_mib": 768}
 
@@ -111,6 +112,9 @@ def train(c, n, *prev):
             c["log"](f"epoch {n} crashed; resuming from its snapshot, attempt {a + 2} of 3"); time.sleep(60)
 
 
+def levelled(seen): n = max(seen); return n >= FULL and n - min(seen, key=seen.get) >= PATIENCE
+
+
 def run():
     c = load(); log = c["log"]; clean(c); log("start; waiting for MIT Small's RWKV-Instant model")
     while "FAMILY DONE" not in F.read_text(encoding="utf-8"):
@@ -124,6 +128,7 @@ def run():
         if f"EPOCH DONE {n} of" not in (G / "big.log").read_text(encoding="utf-8"): log(f"EPOCH DONE {n} of {EPOCHS}: stopping donors curve / instant {a:.6f} / {b:.6f} | same epoch MIT Small {s('MIT Small')}, MIT Tiny {s('MIT Tiny')}")
         o = other.get(("MIT Small", n))
         if n >= 3 and o and seen[n] >= (o["curve"] + o["instant"]) / 2: c["stop"](f"MIT Big is not ahead of MIT Small at epoch {n}")
+        if levelled(seen): log(f"no new best for {PATIENCE} epochs; best epoch {min(seen, key=seen.get)}"); break
     log("BIG DONE")
 
 

@@ -36,3 +36,5 @@ Written on 2026-12-30, before any training. Asked by Jonathan the same day: no A
 **Early sign (training loss, not LogLoss on held-out donors):** on the same donors in the same order, MIT Big is 2.3% to 3.0% below MIT Small over donors 680 to 1,360. At 7e-4 it had fallen behind.
 
 **Amended on 2026-12-30 at 18:05, by Jonathan: 10 epochs instead of 5** (D-1230-06), about as many as the original big model. The launcher already running stops after epoch 5; `more.py` then starts `big.py` again, which skips the finished epochs. The stop rule from epoch 3 stays. Anki Big's two released models are scored on the same users with `anki_big.py`, for comparison only.
+
+**Amended on 2027-01-01, by Jonathan: on to 15 or 20 epochs while it still improves** (D-0101-01). At least 10 epochs, at most 20. From epoch 10 on, training ends after four epochs in a row without a new best mean of the two LogLosses on the stopping donors, the rule MIT Tiny and MIT Small had. The check against MIT Small stays where MIT Small has the same epoch (up to 10). The launcher already running stops after epoch 10; `more.py` then starts `big.py` again.
