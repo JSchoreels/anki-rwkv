@@ -8,7 +8,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
 W = Path("C:/Users/jonat/workspace/wt"); EV = W / "sm246-run/work/mit-eval"; DON = "C:/Users/jonat/workspace/anki-rwkv/data/mit-donors-20261226-answer-time"; MIN = 50; FIRST = "--first" in sys.argv
-SETS = {"test": ["anki-tiny", "mit-tiny-e15-cool", "anki-small", "mit-small-e6-cool", "anki-big"], "public": ["anki-tiny", "mit-tiny-e15-cool", "anki-small", "mit-small-e6-cool", "anki-big"], "stop": ["mit-tiny-e2", "mit-small-e2", "mit-big-e1", "mit-big-e2", "mit-tiny-e3", "mit-small-e3", "mit-big-e3", "mit-small-e6-cool", "anki-big"]}
+SETS = {"test": ["anki-tiny", "mit-tiny-e15-cool", "anki-small", "mit-small-e6-cool", "anki-big"], "public": ["anki-tiny", "mit-tiny-e15-cool", "anki-small", "mit-small-e6-cool", "anki-big"], "stop": ["mit-tiny-e2", "mit-small-e2", "mit-big-e1", "mit-big-e2", "mit-tiny-e3", "mit-small-e3", "mit-big-e3", "mit-tiny-e4", "mit-small-e4", "mit-big-e4", "mit-small-e6-cool", "anki-big"]}
 IO = {"anki-tiny": "anki-tiny-io", "anki-small": "anki-small-io", "anki-big": "anki-big-io", "mit-tiny-e15-cool": "mit-tiny-io-cool", "mit-small-e6-cool": "mit-small-io-cool"}
 
 
@@ -47,7 +47,7 @@ def main():
     for k, A in X.items(): res[k] = {m: round(float(v), 4) for m, v in f(A.sum(0)).items()}
     T = next(iter(X.values())).sum(0); print(f"== {g}{' first review of the day' if FIRST else ''}: {len(R)} users, {int(T[7]):,} reviews; {int(T[0]):,} days with {MIN}+ reviews (average {T[10] / T[0]:.0f})")
     for k, v in res.items(): print(f"{k:34s}", " ".join(f"{m} {x:7.3f}" if m != "logloss" else f"{m} {x:.4f}" for m, x in v.items()))
-    pairs = [(a, b, h) for a, b in (("mit-tiny-e15-cool", "anki-tiny"), ("mit-small-e6-cool", "anki-small"), ("anki-big", "anki-small"), ("anki-small", "anki-tiny"), ("mit-big-e2", "mit-small-e2"), ("mit-big-e2", "anki-big"), ("mit-big-e3", "mit-small-e3"), ("mit-big-e3", "mit-tiny-e3"), ("mit-big-e3", "mit-big-e2"), ("mit-big-e3", "mit-small-e6-cool"), ("mit-big-e3", "anki-big")) for h in ("curve", "instant", "instant-only") if f"{a} {h}" in X and f"{b} {h}" in X]; cmp = {}
+    pairs = [(a, b, h) for a, b in (("mit-tiny-e15-cool", "anki-tiny"), ("mit-small-e6-cool", "anki-small"), ("anki-big", "anki-small"), ("anki-small", "anki-tiny"), ("mit-big-e2", "mit-small-e2"), ("mit-big-e2", "anki-big"), ("mit-big-e3", "mit-small-e3"), ("mit-big-e3", "mit-tiny-e3"), ("mit-big-e3", "mit-big-e2"), ("mit-big-e3", "mit-small-e6-cool"), ("mit-big-e3", "anki-big"), ("mit-big-e4", "mit-small-e4"), ("mit-big-e4", "mit-tiny-e4"), ("mit-big-e4", "mit-big-e3"), ("mit-big-e4", "mit-small-e6-cool"), ("mit-big-e4", "anki-big")) for h in ("curve", "instant", "instant-only") if f"{a} {h}" in X and f"{b} {h}" in X]; cmp = {}
     for a, b, h in pairs:
         p, q = f"{a} {h}", f"{b} {h}"; c = cmp[f"{a} vs {b}, {h}"] = {m: [round(float(100 * (res[p][m] / res[q][m] - 1)), 2), *np.percentile(100 * (boot[p][m] / boot[q][m] - 1), [2.5, 97.5]).round(2).tolist()] for m in ("logloss", "gap", "rmse_bins")}; print(f"{a} vs {b}, {h}:", " | ".join(f"{m} {x[0]:+.2f}% [{x[1]:+.2f}, {x[2]:+.2f}]" for m, x in c.items()))
     (Path(__file__).resolve().parent / f"result-{g}{'-first' if FIRST else ''}.json").write_text(json.dumps(dict(users=len(R), reviews=int(T[7]), days=int(T[0]), min_reviews=MIN, models=res, changes=cmp), indent=1))
