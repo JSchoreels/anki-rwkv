@@ -13,6 +13,16 @@ bootstrap; "732 set" = the standard 732-user evaluation pool (722 to 723 rule us
 
 ---
 
+### D-0101-01 - Train MIT Big for 15 to 20 epochs while it still improves (You)
+
+Jonathan, January 1: "if we can still grind it out we can go to 15 20". This extends the 10 epochs of D-1230-06.
+
+- **Limits:** at least 10 epochs, at most 20. Epoch 10 is due on the afternoon of January 3, epoch 15 on January 5 and epoch 20 on January 7.
+- **When it ends earlier (Agent):** from epoch 10 on, after four epochs in a row without a new best average of the two LogLosses on the 300 stopping donors. MIT Tiny and MIT Small had the same rule. Single epochs swing at a constant learning rate, so one worse epoch is not a reason to stop.
+- **Unchanged:** the check against MIT Small, which has scores up to epoch 10. The cooldown is decided after the last epoch.
+- **Later as a result:** the cooldown and the start-of-day recall forecast scoring, which wait for the GPU.
+- **Undo:** create `gpu/STOP` in the experiment folder to stop after the current epoch.
+
 ### D-1231-01 - Merge donors strictly, never by study time (You)
 
 Expertium noticed that the private dataset had 11,057 donors and the campaign page 10,436. The page was wrong. Jonathan asked for a much stricter rule.

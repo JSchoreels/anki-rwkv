@@ -13,7 +13,7 @@ from pathlib import Path
 
 W = Path("C:/Users/jonat/workspace/wt"); S = W / "sm234-read/artifacts/small-model"; A, B = W / "sm174-run/artifacts/small-model", W / "sm226-run/artifacts/small-model"
 LOSSES = Path(os.environ.get("LOCALAPPDATA", ".")) / "anki-rwkv-donations/mit-history/20261226/losses"
-SIZES = dict(Tiny=dict(id="SM247", planned=15), Small=dict(id="SM247", planned=10, note="stopped after four epochs without a new best"), Big=dict(id="SM249", planned=10))
+SIZES = dict(Tiny=dict(id="SM247", planned=15), Small=dict(id="SM247", planned=10, note="stopped after four epochs without a new best"), Big=dict(id="SM249", planned=20))
 USERS = dict(stop=300, test=700, public=678); HEADS = ("curve", "instant")
 LINE = re.compile(r"([\d.]+)M \|\s+([\d,]+) rev/s avg\s+([\d,]+) now \|\s+\d+s ETA (\d+)s"); J = lambda p: json.loads(Path(p).read_text(encoding="utf-8")); _memo = {}
 
