@@ -1,8 +1,8 @@
 {
- "generated_at": "2027-01-01T06:23:59+01:00",
- "updated": "2027-01-01 06:23",
- "material": "55653d7fa7e60b9f",
- "summary": "running 003265, finished 003264",
+ "generated_at": "2027-01-01T06:25:55+01:00",
+ "updated": "2027-01-01 06:25",
+ "material": "2842aa4799c579d0",
+ "summary": "running 003266, finished 003265",
  "graph": {
   "version": 1,
   "paused": true,
@@ -16949,7 +16949,7 @@
      "size": 17,
      "speed": 12316,
      "delivery": 31238,
-     "unassigned": 267660
+     "unassigned": 267771
     }
    },
    {
@@ -16961,7 +16961,7 @@
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 267660
+     "unassigned": 267771
     }
    },
    {
@@ -16985,7 +16985,7 @@
      "size": 0,
      "speed": 0,
      "delivery": 0,
-     "unassigned": 23013
+     "unassigned": 23124
     }
    }
   ]
@@ -17282,11 +17282,11 @@
    {
     "start": "30 Dec, 14:58",
     "end": null,
-    "eta": null,
+    "eta": "3 Jan, 22:31",
     "hours": 38.4,
     "size": "Big",
     "id": "SM249",
-    "state": "waiting",
+    "state": "training",
     "epochs": 4,
     "planned": 10,
     "note": "",
@@ -17296,7 +17296,12 @@
      0,
      0
     ],
-    "live": null
+    "live": {
+     "label": "Epoch 5",
+     "pct": 0.0,
+     "rev_s": 20513,
+     "eta": "1 Jan, 17:04"
+    }
    }
   ],
   "accuracy": [
@@ -17405,7 +17410,34 @@
     ]
    }
   ],
-  "interim": [],
+  "interim": [
+   {
+    "size": "Big",
+    "epoch": 4,
+    "head": "curve",
+    "users": 300,
+    "mit": 0.34878144,
+    "anki": 0.34595738,
+    "change": 0.816,
+    "ci": [
+     0.651,
+     1.016
+    ]
+   },
+   {
+    "size": "Big",
+    "epoch": 4,
+    "head": "instant",
+    "users": 300,
+    "mit": 0.33147725,
+    "anki": 0.32863624,
+    "change": 0.864,
+    "ci": [
+     0.782,
+     0.955
+    ]
+   }
+  ],
   "epochs": [
    {
     "epoch": 1,
@@ -17461,6 +17493,10 @@
     "Small": [
      0.352321,
      0.333622
+    ],
+    "Big": [
+     0.348781,
+     0.331477
     ]
    },
    {
@@ -18069,18 +18105,18 @@
  "now": [
   {
    "what": "Train MIT Big from zero on donations only: 10 epochs at a constant learning rate, no teacher and no cooldown yet (SM249).",
-   "id": "SM249-MIT-BIG, ticket 003265",
+   "id": "SM249-MIT-BIG, ticket 003266",
    "kind": "gpu-train",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
    "why": "",
-   "job": "MIT Big: scoring on stop users (SM249)",
+   "job": "MIT Big on donations: pass 5 (SM249)",
    "linked": true,
    "track": "data",
-   "ticket": "003265-sm249",
-   "started": "06:23",
+   "ticket": "003266-sm249",
+   "started": "06:25",
    "elapsed": "0:00",
    "progress": null,
-   "eta": "~02:03"
+   "eta": "~02:05"
   }
  ],
  "charts": [
@@ -18253,6 +18289,16 @@
  "waiting": [],
  "recent": [
   {
+   "ticket": "003265-sm249",
+   "id": "SM249-MIT-BIG",
+   "what": "MIT Big: scoring on stop users (SM249)",
+   "outcome": "",
+   "ended": "06:25",
+   "date": "01-01",
+   "exit": 0,
+   "ran": "0:01:51"
+  },
+  {
    "ticket": "003264-sm249",
    "id": "SM249-MIT-BIG",
    "what": "MIT Big on donations: pass 4 (SM249)",
@@ -18301,16 +18347,6 @@
    "date": "12-31",
    "exit": 0,
    "ran": "0:01:52"
-  },
-  {
-   "ticket": "003259-sm249",
-   "id": "SM249-MIT-BIG",
-   "what": "MIT Big on donations: pass 2 (SM249)",
-   "outcome": "",
-   "ended": "11:03",
-   "date": "12-31",
-   "exit": 0,
-   "ran": "9:32:40"
   }
  ],
  "plan": [
@@ -18595,10 +18631,10 @@
    "when": "Restarted from zero on December 30 at 14:58 Brussels, at a quarter of the first learning rate, which crashed twice at the same place · 10 epochs of about 9 hours, until the afternoon of January 3",
    "decides": "Does MIT Big get far enough ahead of MIT Small to teach MIT Small and MIT Tiny?",
    "state": "running",
-   "started": "06:23",
-   "ticket": "003265-sm249",
-   "started_at": "2027-01-01T06:23:33+01:00",
-   "ends_at": "2027-01-05T02:03:33+01:00"
+   "started": "06:25",
+   "ticket": "003266-sm249",
+   "started_at": "2027-01-01T06:25:26+01:00",
+   "ends_at": "2027-01-05T02:05:26+01:00"
   },
   {
    "id": "SM248-MIT-SMALL-IO",
