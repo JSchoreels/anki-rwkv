@@ -22,6 +22,7 @@ Jonathan, January 1: "if we can still grind it out we can go to 15 20". This ext
 - **Unchanged:** the check against MIT Small, which has scores up to epoch 10. The cooldown is decided after the last epoch.
 - **Epoch 6 (January 2, 01:34):** 9 h 35 min at 22,789 reviews/s. LogLoss 0.3479 and 0.3308, the best so far: 0.26% and 0.21% better than epoch 4, 0.63% and 0.54% better than MIT Small after its sixth epoch, and 0.55% and 0.67% behind the finished Anki Big.
 - **Epoch 7 (January 2, 11:09):** 9 h 32 min at 22,881 reviews/s. LogLoss 0.3476 and 0.3309, level with epoch 6 (0.09% better, within the noise, and 0.03% worse). It is 0.97% and 0.60% better than MIT Small after its seventh epoch, and 0.46% and 0.70% behind the finished Anki Big.
+- **Epoch 8 (January 2, 20:45):** 9 h 34 min at 22,810 reviews/s. LogLoss 0.3495 and 0.3311: 0.55% worse than epoch 7 on RWKV-Curve, level on RWKV-Instant (0.06% worse, within the noise). MIT Small and MIT Tiny also got worse at their epoch 8. It is 1.22% and 0.69% better than MIT Small after its eighth epoch, and 1.01% and 0.76% behind the finished Anki Big. Epoch 7 stays the best.
 - **Later as a result:** the cooldown and the start-of-day recall forecast scoring, which wait for the GPU.
 - **Undo:** create `gpu/STOP` in the experiment folder to stop after the current epoch.
 
