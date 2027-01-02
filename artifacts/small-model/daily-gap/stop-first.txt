@@ -26,6 +26,12 @@ mit-small-e5 curve                 gap   5.062 luck   2.644 real   6.088 over5  
 mit-small-e5 instant               gap   2.572 luck   2.397 real   1.404 over5  13.726 bias  -0.344 logloss 0.3285 rmse_bins   2.681
 mit-big-e5 curve                   gap   4.722 luck   2.585 real   5.784 over5  34.463 bias  -1.824 logloss 0.3478 rmse_bins   4.549
 mit-big-e5 instant                 gap   2.716 luck   2.445 real   1.556 over5  15.310 bias  -1.006 logloss 0.3269 rmse_bins   2.704
+mit-tiny-e6 curve                  gap   4.494 luck   2.522 real   5.683 over5  31.192 bias  -0.052 logloss 0.3495 rmse_bins   4.426
+mit-tiny-e6 instant                gap   2.536 luck   2.365 real   1.361 over5  13.266 bias   0.631 logloss 0.3293 rmse_bins   2.709
+mit-small-e6 curve                 gap   4.491 luck   2.499 real   5.733 over5  31.043 bias   0.453 logloss 0.3485 rmse_bins   4.416
+mit-small-e6 instant               gap   2.462 luck   2.407 real   0.803 over5  12.343 bias   0.100 logloss 0.3279 rmse_bins   2.524
+mit-big-e6 curve                   gap   4.396 luck   2.513 real   5.546 over5  30.326 bias   0.033 logloss 0.3462 rmse_bins   4.136
+mit-big-e6 instant                 gap   2.435 luck   2.354 real   0.920 over5  12.035 bias   0.410 logloss 0.3261 rmse_bins   2.446
 mit-small-e6-cool curve            gap   4.255 luck   2.486 real   5.390 over5  29.016 bias  -0.120 logloss 0.3441 rmse_bins   3.737
 mit-small-e6-cool instant          gap   2.405 luck   2.395 real   0.468 over5  11.693 bias  -0.028 logloss 0.3247 rmse_bins   2.195
 mit-small-e6-cool instant-only     gap   2.401 luck   2.383 real   0.503 over5  11.676 bias   0.028 logloss 0.3236 rmse_bins   2.137
@@ -72,3 +78,15 @@ mit-small-e5 vs mit-small-e4, curve: logloss -0.06% [-0.40, +0.25] | gap +2.54% 
 mit-small-e5 vs mit-small-e4, instant: logloss -0.12% [-0.20, +0.03] | gap -2.69% [-5.13, +0.73] | rmse_bins -1.81% [-4.96, +2.48]
 mit-tiny-e5 vs mit-tiny-e4, curve: logloss -0.06% [-0.38, +0.24] | gap +4.72% [+1.41, +8.28] | rmse_bins +4.22% [-0.73, +9.45]
 mit-tiny-e5 vs mit-tiny-e4, instant: logloss +0.12% [-0.09, +0.41] | gap +5.45% [+1.31, +10.95] | rmse_bins +4.35% [-0.73, +12.13]
+mit-big-e6 vs mit-small-e6, curve: logloss -0.66% [-0.88, -0.48] | gap -2.11% [-2.99, -1.24] | rmse_bins -6.35% [-9.57, -3.43]
+mit-big-e6 vs mit-small-e6, instant: logloss -0.55% [-0.60, -0.47] | gap -1.10% [-2.07, -0.01] | rmse_bins -3.10% [-4.84, -1.39]
+mit-big-e6 vs mit-tiny-e6, curve: logloss -0.94% [-1.13, -0.81] | gap -2.18% [-3.08, -1.30] | rmse_bins -6.55% [-9.24, -4.29]
+mit-big-e6 vs mit-tiny-e6, instant: logloss -0.97% [-1.06, -0.88] | gap -4.01% [-5.21, -2.75] | rmse_bins -9.74% [-11.74, -7.83]
+mit-big-e6 vs mit-big-e5, curve: logloss -0.46% [-0.75, -0.19] | gap -6.90% [-9.73, -4.26] | rmse_bins -9.08% [-13.84, -4.27]
+mit-big-e6 vs mit-big-e5, instant: logloss -0.24% [-0.33, -0.19] | gap -10.37% [-12.08, -8.72] | rmse_bins -9.57% [-12.60, -6.43]
+mit-big-e6 vs mit-big-e4, curve: logloss -0.29% [-0.49, -0.11] | gap -1.96% [-3.81, -0.31] | rmse_bins -2.44% [-6.09, +1.14]
+mit-big-e6 vs mit-big-e4, instant: logloss -0.18% [-0.24, -0.13] | gap -3.95% [-4.84, -3.00] | rmse_bins -1.00% [-2.68, +0.65]
+mit-big-e6 vs mit-small-e6-cool, curve: logloss +0.61% [+0.34, +0.88] | gap +3.32% [+1.94, +4.82] | rmse_bins +10.69% [+5.34, +15.38]
+mit-big-e6 vs mit-small-e6-cool, instant: logloss +0.43% [+0.37, +0.49] | gap +1.21% [+0.44, +2.06] | rmse_bins +11.41% [+9.41, +13.42]
+mit-big-e6 vs anki-big, curve: logloss +0.49% [+0.23, +0.79] | gap +2.65% [+0.65, +4.74] | rmse_bins +10.13% [+5.77, +14.88]
+mit-big-e6 vs anki-big, instant: logloss +0.71% [+0.62, +0.81] | gap +0.37% [-0.42, +1.27] | rmse_bins +11.41% [+9.54, +13.31]
