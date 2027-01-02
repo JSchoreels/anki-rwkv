@@ -1,8 +1,8 @@
 {
- "generated_at": "2027-01-02T11:11:27+01:00",
- "updated": "2027-01-02 11:11",
- "material": "bd737c49c010da36",
- "summary": "running 003272, finished 003271",
+ "generated_at": "2027-01-02T11:16:34+01:00",
+ "updated": "2027-01-02 11:16",
+ "material": "144eeb6057ca67d1",
+ "summary": "running 003272",
  "graph": {
   "version": 1,
   "paused": true,
@@ -17282,7 +17282,7 @@
    {
     "start": "30 Dec, 14:58",
     "end": null,
-    "eta": "8 Jan, 13:45",
+    "eta": "7 Jan, 16:28",
     "hours": 67.1,
     "size": "Big",
     "id": "SM249",
@@ -17298,9 +17298,9 @@
     ],
     "live": {
      "label": "Epoch 8",
-     "pct": 0.0,
-     "rev_s": 19439,
-     "eta": "2 Jan, 22:25"
+     "pct": 0.9,
+     "rev_s": 22757,
+     "eta": "2 Jan, 20:46"
     }
    }
   ],
@@ -18126,7 +18126,7 @@
    "track": "data",
    "ticket": "003272-sm249",
    "started": "11:11",
-   "elapsed": "0:00",
+   "elapsed": "0:05",
    "progress": null,
    "eta": "~10:51"
   }
@@ -23775,20 +23775,20 @@
    "track": "data",
    "kind": "gpu-eval",
    "date": "01-02",
-   "ended_at": "2027-01-02T01:36:38+01:00",
+   "ended_at": "2027-01-02T11:11:06+01:00",
    "gpu_minutes": 25,
-   "name": "MIT Big after 6 of up to 20 epochs, next to Anki Big (SM249)",
+   "name": "MIT Big after 7 of up to 20 epochs, next to Anki Big (SM249)",
    "eval": "300 stopping donors, never trained on; 6.9 million reviews. Today's finished Anki Big, for comparison only",
-   "takeaway": "Epoch 6 is MIT Big's best so far. It is ahead of MIT Small and MIT Tiny at the same stage, and 0.6% to 0.7% behind the finished Anki Big.",
+   "takeaway": "Epoch 7 is level with epoch 6. MIT Big is ahead of MIT Small and MIT Tiny at the same stage, and 0.5% to 0.7% behind the finished Anki Big.",
    "detail": {
     "verdict": "MIT Big passes the check again (ahead of MIT Small at the same epoch) and continues. Its cooldown is decided after that.",
     "notes": [
-     "LogLoss after epoch 6, RWKV-Curve / RWKV-Instant: MIT Big 0.3479 / 0.3308, MIT Small 0.3501 / 0.3326, MIT Tiny 0.3511 / 0.3340.",
-     "Against MIT Small after epoch 6: 0.63% better on RWKV-Curve [0.46, 0.77] and 0.54% better on RWKV-Instant [0.50, 0.62].",
-     "Epoch 5 had slipped back; epoch 6 more than makes up for it. Against epoch 4, the previous best: 0.26% better on RWKV-Curve [0.11, 0.40] and 0.21% better on RWKV-Instant [0.17, 0.26].",
-     "Earlier MIT Big epochs: 0.3548 / 0.3364, 0.3495 / 0.3333, 0.3493 / 0.3327, 0.3488 / 0.3315 and 0.3494 / 0.3320 after epochs 1 to 5.",
-     "Against finished Anki Big: 0.55% worse on RWKV-Curve [0.35, 0.79] and 0.67% worse on RWKV-Instant [0.58, 0.72]. Anki Big is fully trained; MIT Big has had six epochs and no cooldown.",
-     "Average gap between predicted and actual recall per user and day, first review of the day (days with 50+ reviews), RWKV-Curve / RWKV-Instant: MIT Big 4.40% / 2.44% after epoch 6, 4.72% / 2.72% after epoch 5; Anki Big 4.28% / 2.43%. Luck alone gives about 2.5% / 2.4%.",
+     "LogLoss after epoch 7, RWKV-Curve / RWKV-Instant: MIT Big 0.3476 / 0.3309, MIT Small 0.3510 / 0.3329, MIT Tiny 0.3516 / 0.3344.",
+     "Against MIT Small after epoch 7: 0.97% better on RWKV-Curve [0.80, 1.15] and 0.60% better on RWKV-Instant [0.53, 0.63].",
+     "Against its own epoch 6: RWKV-Curve 0.09% better [-0.07, 0.24], within the noise; RWKV-Instant 0.03% worse [0.00, 0.10].",
+     "Earlier MIT Big epochs: 0.3548 / 0.3364, 0.3495 / 0.3333, 0.3493 / 0.3327, 0.3488 / 0.3315, 0.3494 / 0.3320 and 0.3479 / 0.3308 after epochs 1 to 6.",
+     "Against finished Anki Big: 0.46% worse on RWKV-Curve [0.26, 0.72] and 0.70% worse on RWKV-Instant [0.63, 0.77]. Anki Big is fully trained; MIT Big has had seven epochs and no cooldown.",
+     "Average gap between predicted and actual recall per user and day, first review of the day (days with 50+ reviews), RWKV-Curve / RWKV-Instant: MIT Big 4.32% / 2.52% after epoch 7, 4.40% / 2.44% after epoch 6; Anki Big 4.28% / 2.43%. Luck alone gives about 2.5% / 2.4%.",
      "Each epoch: 785.8 million reviews from 8,526 donors in about 9 h 35 min, 22,449 to 22,903 reviews/s.",
      "Anki Big was also scored on the 700 test donors (0.3726 / 0.3530) and 678 public users (0.2935 / 0.2676). MIT Big is compared there once it is finished."
     ]
