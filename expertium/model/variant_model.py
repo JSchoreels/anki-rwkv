@@ -72,7 +72,29 @@ def _stripped_value_lora():
         _rwkv_model.LoraSimple = original
 
 
+def contractive_excess(w: torch.Tensor, a: torch.Tensor, kd: torch.Tensor, skip: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+    """Sufficient rank-1 contraction bound excess on WKV transitions M_t = diag(w_t) - kd (a_t * kd)^T.
+
+    Writing a_t = a_bar + da_t splits M_t into symmetric M_sym = diag(w_t) - a_bar kd kd^T and rank-1
+    perturbation -kd (da_t * kd)^T. By Weyl's inequality + triangle inequality,
+        ||M_t||_2 <= max(max(w_t), a_bar ||kd||^2 - min(w_t)) + ||kd|| * ||(a_t - a_bar) * kd||.
+    Returns (sum of squared excess over active ~skip positions, active count). Zero when ||M_t||_2 <= 1
+    is guaranteed (uniform a_t preserves w_t -> 1 long memory with zero penalty).
+    """
+    w, a, kd = w.float(), a.float(), kd.float()
+    a_bar = a.mean(dim=-1, keepdim=True)
+    e_norm = torch.linalg.vector_norm(kd, dim=-1) * torch.linalg.vector_norm((a - a_bar) * kd, dim=-1)
+    rho_sym = torch.maximum(w.amax(dim=-1), a_bar.squeeze(-1) * kd.square().sum(dim=-1) - w.amin(dim=-1))
+    excess = torch.relu(rho_sym + e_norm - 1.0)
+    active = (~skip).unsqueeze(-1).expand_as(excess)
+    sq = torch.where(active, excess.square(), torch.zeros_like(excess)).sum()
+    return sq, active.sum()
+
+
 class VariantRWKV7Layer(RWKV7Layer):
+    _contractive_sq: List[torch.Tensor]
+    _contractive_n: List[torch.Tensor]
+
     def __init__(self, config: RWKV7Config, layer_id, strip_cmix=False, strip_v_lora=False):
         # RWKV7Layer.__init__ in the same order (same random draws when both switches are off).
         ModuleType.__init__(self)
@@ -84,11 +106,39 @@ class VariantRWKV7Layer(RWKV7Layer):
         else:
             self.time_mixer = RWKV7TimeMixer(config, layer_id)
         self.cmix_stripped = bool(strip_cmix)
+        self.contractive_on = False
+        self._contractive_active = False
+        self._contractive_sq = []
+        self._contractive_n = []
         self.channel_mixer = StrippedChannelMixer() if strip_cmix else RWKV7ChannelMixer(config, layer_id)
         self.dropout = torch.nn.Dropout(p=config.dropout_layer)
 
+    @torch.jit.ignore
+    def _record_contractive(self, in_BTC: torch.Tensor, time_shift_select_BT: torch.Tensor, skip_BT: torch.Tensor) -> None:
+        tm = self.time_mixer
+        B, T, C = in_BTC.shape
+        H, K = tm.H, tm.K
+        x_BTC = tm.layer_norm.forward(in_BTC)
+        x_shift_BTC = torch.gather(
+            x_BTC, dim=1, index=time_shift_select_BT.unsqueeze(-1).expand(-1, -1, tm.d_model),
+        )
+        rkvdag_8BTC = torch.lerp(x_BTC.unsqueeze(0), x_shift_BTC.unsqueeze(0), tm.rkvdag_lerp)
+        _, k_BTC, _, d_BTC, a_BTC, _, k_scale_BTC, _ = rkvdag_8BTC.unbind(dim=0)
+        k_BTC = tm.W_k.forward(k_BTC)
+        k_scale_BTH = torch.nn.functional.sigmoid(tm.k_scale_linear.forward(k_scale_BTC))
+        a_BTHK = torch.nn.functional.sigmoid(tm.a_lora_simple.forward(a_BTC)).view(B, T, H, K)
+        _d_BTC = -0.5 - torch.nn.functional.softplus(-tm.d_lora_mlp.forward(d_BTC))
+        w_BTHK = torch.exp(-torch.exp(_d_BTC.float())).view(B, T, H, K)
+        kd_BTHK = k_scale_BTH.unsqueeze(-1) * torch.nn.functional.normalize(k_BTC.view(B, T, H, K), dim=-1, p=2.0)
+        sq, n = contractive_excess(w_BTHK, a_BTHK, kd_BTHK, skip_BT)
+        # Reassign rather than .append() so ScriptModule writes back to the underlying attribute.
+        self._contractive_sq = self._contractive_sq + [sq]
+        self._contractive_n = self._contractive_n + [n]
+
     @FunctionType
     def forward(self, in_BTC, v0_BTC, time_shift_select_BT, skip_BT):
+        if self.training and self.contractive_on and self._contractive_active:
+            self._record_contractive(in_BTC, time_shift_select_BT, skip_BT)
         x_BTC, v0_BTC = self.time_mixer(in_BTC=in_BTC, v0_BTC=v0_BTC, time_shift_select_BT=time_shift_select_BT,
                                         skip_BT=skip_BT)
         if self.cmix_stripped:
@@ -141,6 +191,8 @@ class VariantSrsRWKV(SrsRWKV):
         self.ahead_weight = 0.5
         self.ahead_raw_weight = 0.5
         self.residual_reg_weight = 1.0
+        # Opt-in training-only contraction penalty on long-lived WKV transitions (default 0.0 = bit-identical).
+        self.contractive_scale = 0.0
         self.stream_depths: List[int] = [config.n_layers for _, config in anki_rwkv_config.modules]
         # (stream, layer) execution order, round-major; check_expertium_catch_up.py swaps in stream-major order to
         # prove the canonical gather/scatter path reproduces the sequential forward.
@@ -413,6 +465,32 @@ class VariantSrsRWKV(SrsRWKV):
         x = x.view(batch_num_data, -1, self.d_model)
         return self.head_and_out_variant(x)
 
+    @torch.jit.ignore
+    def _reset_contractive_parts(self) -> None:
+        for i, layer in self.layer_steps:
+            block = getattr(getattr(self.rwkv_modules, str(i)).blocks, str(layer))
+            block._contractive_sq = []
+            block._contractive_n = []
+            block._contractive_active = bool(block.contractive_on)
+
+    @torch.jit.ignore
+    def _collect_contractive_penalty(self, device: torch.device) -> torch.Tensor:
+        means: List[torch.Tensor] = []
+        for i, layer in self.layer_steps:
+            block = getattr(getattr(self.rwkv_modules, str(i)).blocks, str(layer))
+            block._contractive_active = False
+            sqs = block._contractive_sq
+            ns = block._contractive_n
+            block._contractive_sq = []
+            block._contractive_n = []
+            if block.contractive_on and sqs:
+                sq = torch.stack(sqs).sum()
+                n = torch.stack(ns).sum().clamp(min=1).float()
+                means.append(sq / n)
+        if not means:
+            return torch.zeros((), dtype=torch.float32, device=device)
+        return torch.stack(means).mean()
+
     @FunctionType
     def _get_loss_variant(
         self,
@@ -426,6 +504,9 @@ class VariantSrsRWKV(SrsRWKV):
         batch_label_review_th: torch.Tensor,
         kd_mix: Optional[Tuple[torch.Tensor, torch.Tensor, float]] = None,
     ):
+        contractive_on = self.training and self.contractive_scale > 0.0
+        if contractive_on:
+            self._reset_contractive_parts()
         out_ahead_logits, out_w, out_w_log_p, out_p_logits, out_s_raw, out_d_raw = self.forward_batch_variant(
             batch_start,
             batch_sub_gather,
@@ -434,6 +515,9 @@ class VariantSrsRWKV(SrsRWKV):
             batch_skips,
             batch_num_data,
         )
+        contractive_pen: Optional[torch.Tensor] = None
+        if contractive_on:
+            contractive_pen = self._collect_contractive_penalty(batch_start.device)
         nan_probe = out_p_logits if self.no_ahead_residual else out_ahead_logits
         if not self.sync_free_loss and torch.isnan(nan_probe).any():
             return None
@@ -550,6 +634,8 @@ class VariantSrsRWKV(SrsRWKV):
             loss_avg = loss_avg + self.reentry_lambda * (mono_rises * ahead_mask).sum() / (
                 1e-8 + ahead_mask.sum()
             )
+        if contractive_pen is not None:
+            loss_avg = loss_avg + self.contractive_scale * contractive_pen
         loss_tensor = (
             AHEAD_SCALE * curve_loss.detach()
             + p_loss.detach()

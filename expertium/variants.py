@@ -8,6 +8,8 @@ A variant is selected by ONE key, the R01 track option `"architecture"`:
     "architecture": "w80-sequential"            # same without the round-robin layer schedule
     "architecture": "w64"                       # s64h, his shipped d=64 trunk (w80 recipe, 4 heads, mults 2)
     "architecture": "iter36"                    # the default model through the variant class (KD-capable)
+    "architecture": "fork"                      # the 2.76M model (rwkv.architecture), sequential stream order
+    "architecture": "fork-interleaved"          # same 2.76M weights on the round-robin interleaved schedule
     "architecture": {"base": "iter36", "zero_features": [22]}   # any preset plus field overrides
 
 Each field below mirrors one upstream environment switch, named in its comment. Upstream sources are pinned
@@ -77,9 +79,25 @@ W64_PARAMETERS = 331_511  # 332,922 upstream at 103 inputs, minus 11 x 128 input
 ITER36_PARAMETERS = 192_800
 
 
+def fork_config():
+    # The 2,762,884-parameter Big RWKV (rwkv.architecture.DEFAULT_ANKI_RWKV_CONFIG) in expertium config types.
+    from dataclasses import asdict
+    from rwkv import architecture as fork
+    keep = {f.name for f in fields(RWKV7Config)}
+    modules = [(name, RWKV7Config(**{k: v for k, v in asdict(c).items() if k in keep}))
+               for name, c in fork.DEFAULT_ANKI_RWKV_CONFIG.modules]
+    return AnkiRWKVConfig(d_model=fork.DEFAULT_ANKI_RWKV_CONFIG.d_model, modules=modules,
+                          dropout=fork.DEFAULT_ANKI_RWKV_CONFIG.dropout, num_curves=128, num_points=128,
+                          head_fc_mult=4, features_fc_mult=4)
+
+
 def preset(name):
     if name == "iter36":
         return VariantConfig(name="iter36", base=DEFAULT_ANKI_RWKV_CONFIG)
+    if name == "fork":
+        return VariantConfig(name="fork", base=fork_config())
+    if name == "fork-interleaved":
+        return VariantConfig(name="fork-interleaved", base=fork_config(), interleave=True)
     if name in ("w80", "w80-sequential"):
         return VariantConfig(name=name, base=w80_config(), gru_head=3, no_ahead_residual=True, zero_features=(22,),
                              interleave=name == "w80", strip_l0_vlora=True, strip_cmix=W80_STRIP_CMIX)
